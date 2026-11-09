@@ -85,6 +85,21 @@ const domains = (meta.domains || []).map((d) => ({
   w: Number(((Number(d.weight_min) || 0) + (Number(d.weight_max) || 0)) / 2) || 1 / (meta.domains || []).length,
 }));
 
+// Blueprint context per node: section name + its weight. Derived from cert_meta,
+// never invented — this is the "why the exam asks this" line.
+const domainMeta = new Map((meta.domains || []).map((d) => [d.id, d]));
+const blueprint = {};
+for (const n of nodes) {
+  const d = domainMeta.get(n.d);
+  if (!d) continue;
+  const lo = Math.round((Number(d.weight_min) || 0) * 100);
+  const hi = Math.round((Number(d.weight_max) || 0) * 100);
+  blueprint[n.id] = {
+    section: d.name || d.id,
+    weight: lo === hi ? lo + "%" : lo + "–" + hi + "%",
+  };
+}
+
 const payload = {
   cert: meta.code || cert,
   title: meta.title || cert,
@@ -93,6 +108,7 @@ const payload = {
   nodes,
   items,
   theory: sections,
+  blueprint,
   target: { readiness: 0.85, coverage: 0.8 },
   built: new Date().toISOString().slice(0, 10),
   dropped,
@@ -305,6 +321,27 @@ function statBox(label, value, hint, cls) {
   if (hint) d.append(el("div", "h", hint));
   return d;
 }
+/** "Why the exam asks this" — the blueprint section and its weight. */
+function whyLine(nodeId) {
+  const b = DATA.blueprint[nodeId];
+  if (!b) return null;
+  const p = el("p", "note");
+  p.append(el("b", null, "Why the exam asks this: "));
+  p.append(document.createTextNode(b.section + " is " + b.weight + " of the scored content, and this topic is one of the tasks it tests."));
+  return p;
+}
+
+/** "You last saw this N days ago and got it wrong" — the learner's own history. */
+function historyLine(itemId) {
+  const r = S.items[itemId];
+  if (!r || !r.seen) return null;
+  const days = Math.max(0, Math.round((Date.now() - r.seen) / 86400000));
+  const p = el("p", "note");
+  p.textContent = days === 0 ? "You worked on this earlier today." :
+    "You last saw this " + days + " day" + (days === 1 ? "" : "s") + " ago — " + (r.last ? "you got it right." : "you got it wrong.");
+  return p;
+}
+
 function progressBar(ratio, ok) {
   const b = el("div", "bar"), i = el("i", ok ? "ok" : null);
   i.style.width = Math.min(100, Math.round(ratio * 100)) + "%";
@@ -467,13 +504,23 @@ function renderQuestion() {
     row.append(b);
     card.append(row);
   } else {
-    const b = el("button", "primary", "Next question →"); b.type = "button";
-    b.addEventListener("click", () => startPractice(run.nodeFilter));
-    row.append(b);
+    // Self-direction: after the verdict the learner picks the next move instead of
+    // being pushed down one fixed path.
+    const same = el("button", "primary", "Same topic"); same.type = "button";
+    same.addEventListener("click", () => startPractice(it.n));
+    const anywhere = el("button", "ghost", "Anywhere"); anywhere.type = "button";
+    anywhere.addEventListener("click", () => startPractice(null));
+    const read = el("button", "ghost", "Read the theory"); read.type = "button";
+    read.addEventListener("click", () => renderTheory(it.n));
+    row.append(same, anywhere, read);
     card.append(row);
     card.append(el("p", "verdict " + (run.ok ? "good" : "bad"), run.ok ? "Correct" : "Incorrect"));
     card.append(el("p", "expl", "Answer: " + it.a.join(", ") + (it.e ? "\\n\\n" + it.e : "")));
     if (it.u) { const a = el("a", "src", "Source: " + it.u); a.href = it.u; a.target = "_blank"; a.rel = "noreferrer"; card.append(a); }
+    const hy = historyLine(it.id);
+    if (hy) card.append(hy);
+    const why2 = whyLine(it.n);
+    if (why2) card.append(why2);
   }
   m.append(card);
   setTabs(run.kind);
@@ -502,6 +549,8 @@ function renderTheory(nodeId) {
   const n = nodeOf(theoryNode);
   sec.append(el("h2", null, n?.t || theoryNode));
   if (n?.u) { const a = el("a", "src", n.u); a.href = n.u; a.target = "_blank"; a.rel = "noreferrer"; sec.append(a); }
+  const why = whyLine(theoryNode);
+  if (why) sec.append(why);
   const body = DATA.theory[n?.a || theoryNode] || DATA.theory[theoryNode];
   const div = el("div");
   div.innerHTML = body ? md(body) : "<p class='note'>No theory section is embedded for this topic.</p>";
