@@ -385,6 +385,16 @@ export function selectQuestion(c, opts = {}) {
     const gap = cands.filter((x) => x.it.box === 1 || (x.it.box === 2 && x.it.due));
     if (gap.length) cands = gap;
     else fallback = "no-gaps";
+  } else {
+    // Practice used to be a pure weighted draw over the WHOLE bank, so an item
+    // answered minutes ago could come straight back and a review due in three
+    // days could appear today. Order of preference: never-seen (grows coverage),
+    // then due for review, then — only when nothing else exists — anything.
+    const unseen = cands.filter((x) => (x.it.attempts || 0) === 0);
+    const dueNow = cands.filter((x) => x.due);
+    if (unseen.length) cands = unseen;
+    else if (dueNow.length) cands = dueNow;
+    else fallback = "all-seen";
   }
   const picked = pickWeighted(cands, weights, mode === "drill", opts.rng || Math.random);
   return picked ? { ...picked, fallback } : null;

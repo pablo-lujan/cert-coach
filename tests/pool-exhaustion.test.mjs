@@ -44,11 +44,30 @@ test("drill reports no-gaps when nothing is a gap or due", () => {
   assert.equal(picked.fallback, "no-gaps", "serving a mastered item is a fallback, not a drill hit");
 });
 
-test("practice never claims a fallback (repeats are the point)", () => {
-  const { c } = withBankExhausted();
+// The contract changed on 2026-11-09: practice used to be a pure weighted draw
+// over the whole bank, which served an item answered minutes earlier and a review
+// due in three days. The learner reported exactly that ("questions are being
+// repeated"). Practice now prefers never-seen (coverage), then due (retention),
+// and only then anything — and it says so instead of repeating silently.
+test("practice prefers unseen items over seen ones", () => {
+  const { root } = makeWorkspace();
+  const c = core.loadCert(root, "DP600");
+  const [first, ...rest] = c.bank.filter((q) => q.gradeable);
+  c.progress.items[first.id] = { box: 2, attempts: 1, correct: 1, wrong: 0, streak: 0, due: new Date(Date.now() + 3 * 864e5).toISOString(), last_seen: new Date().toISOString(), confidence: 2, node: first.node, domain: first.domain, lastCorrect: true };
+  for (let i = 0; i < 20; i++) {
+    const picked = core.selectQuestion(c, { mode: "practice" });
+    assert.ok(picked);
+    assert.notEqual(picked.q.id, first.id, "a seen item that is not due must not be drawn while unseen items remain");
+    assert.equal(picked.fallback, "");
+  }
+  assert.ok(rest.length > 0);
+});
+
+test("practice falls back honestly once everything is seen and nothing is due", () => {
+  const { c } = withBankExhausted(); // every item box 2, attempts 1, due null
   const picked = core.selectQuestion(c, { mode: "practice" });
-  assert.ok(picked);
-  assert.equal(picked.fallback, "");
+  assert.ok(picked, "practice must still serve something");
+  assert.equal(picked.fallback, "all-seen", "repeating is reported, not silent");
 });
 
 test("a probe that runs out of unseen items completes instead of counting repeats", async () => {
