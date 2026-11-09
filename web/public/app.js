@@ -291,7 +291,11 @@ async function bootstrap() {
     // Opening the console should show a question, not a menu: if the loop is
     // idle (fresh workspace, or stopped last time), start practice right away.
     if (!inExam && String(data.state?.phase || "") === "idle") {
-      await startPractice("practice");
+      // Resume an interrupted probe rather than silently restarting it as
+      // practice: the learner had already answered part of it.
+      const pending = data.state?.meta?.probe;
+      const resumeProbe = data.state?.meta?.lastMode === "probe" && pending && !pending.done && pending.answered > 0;
+      await startPractice(resumeProbe ? "probe" : "practice");
     }
   } catch (e) {
     only(el.loading);

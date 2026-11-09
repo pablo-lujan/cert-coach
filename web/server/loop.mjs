@@ -36,6 +36,10 @@ export class StudyLoop extends EventEmitter {
     this.root = opts.root;
     this.certCode = core.normCode(opts.cert);
     this.mode = opts.mode || "practice";
+    // True when a caller pinned the mode (CLI --mode, a test). When false, a
+    // restart adopts the mode recorded in page state, so an interrupted probe
+    // resumes as a probe instead of silently becoming practice.
+    this.modePinned = Boolean(opts.mode);
     this.domain = opts.domain;
     this.node = opts.node;
     this.includeUnverified = opts.includeUnverified === true;
@@ -239,6 +243,22 @@ export class StudyLoop extends EventEmitter {
 
     const c = this._load();
     const prev = st.readState(this.root, c.code);
+    if (prev && !this.modePinned) {
+      const remembered = prev.phase === "idle" ? prev.meta?.lastMode : prev.mode;
+      // `mock` is deliberately excluded: its answer list lives in memory, so a
+      // half-finished test cannot be resumed honestly.
+      if (remembered && remembered !== "mock") this.mode = remembered;
+    }
+    // A probe that was interrupted (stop, answer timeout, or a server restart)
+    // must continue where it stopped. The counter lives in memory, so without
+    // this the learner re-answers questions they had already done.
+    if (this.mode === "probe" && prev?.meta?.probe) {
+      const done = Number(prev.meta.probe.answered || 0);
+      if (!prev.meta.probe.done && done > 0 && done < this.probeSize) {
+        this.asked = done;
+        st.appendStatus(this.root, this.certCode, `probe resumed at ${done}/${this.probeSize}`);
+      }
+    }
     if (this.mode === "mock") {
       const defaults = core.examDefaults(c.meta);
       if (this.mockSizeAuto) this.mockSize = Math.max(1, defaults.size);
@@ -272,6 +292,13 @@ export class StudyLoop extends EventEmitter {
       this.emit("state", resumed);
 
       if (resumed.phase === "question") {
+        if (resumed.meta?.probe) {
+          // `answered` in page state counts the question on screen, so subtract
+          // it: the learner continues at this question, not after it.
+          const pending = Math.max(0, Number(resumed.meta.probe.answered || 0) - 1);
+          this.asked = pending;
+          this.probeDone = Boolean(resumed.meta.probe.done);
+        }
         this._armAnswerTimer(resumed.rev);
         return resumed;
       }
@@ -1118,7 +1145,20 @@ export class StudyLoop extends EventEmitter {
         cert: this.certCode,
         // `reason` is a diagnostic for the log ("stopped by client", "server
         // SIGINT"); the idle card is learner-facing, so it gets a sentence.
-        meta: { ...(s.meta || {}), note: humanStopNote(reason) },
+        meta: {
+          ...(s.meta || {}),
+          note: humanStopNote(reason),
+          lastMode: this.mode,
+          // Keep the probe counter across the stop: `asked` is memory-only.
+          ...(this.mode === "probe"
+            ? {
+                // `asked` includes the question currently on screen; the probe
+                // counter must resume from what was actually ANSWERED, otherwise
+                // a stop costs the learner a question.
+                probe: { answered: Math.max(0, this.asked - (s.phase === "question" ? 1 : 0)), total: this.probeSize, done: false },
+              }
+            : {}),
+        },
       });
     }
     this.last = reason;
