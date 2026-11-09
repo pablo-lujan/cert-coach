@@ -1,0 +1,51 @@
+[
+  {
+    "target": "q_ba863558f298215804897716d600d79a",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-analysis-services-tabular-data",
+    "confidence": "high",
+    "note": "The doc: with a live connection to a tabular model \"you are always looking at the latest data\", and publishing a live connection to a workspace requires an on-premises data gateway. Personal-mode gateways are not the supported path for shared live connections, so Connect live on an enterprise gateway is correct."
+  },
+  {
+    "target": "q_71e1e5e3062e19611b7f46511e5f0b98",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-analysis-services-tabular-data",
+    "confidence": "high",
+    "note": "Same doc: a published report needs the on-premises data gateway, and a live connection always queries the tabular model, so the report sees current data. Import would only see the last refresh."
+  },
+  {
+    "target": "q_2e89d3338bcd4dc30454abf43f653d26",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources",
+    "confidence": "high",
+    "note": "The doc defines PBIDS files as the way to streamline Get Data for a data source: opening one prompts for credentials and then the Navigator. A .pbids is exactly the \"simplify the connection to the data source\" artefact; XLSX/PBIT/PBIX do not carry a connection."
+  },
+  {
+    "target": "q_093dce76cfdf55079933c61ec1471545",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/privacy-levels",
+    "confidence": "high",
+    "note": "The privacy-levels doc: Private data sources contain sensitive or confidential information, visibility is restricted to authorized users, and private data cannot be folded into other data sources. Tax records must be Private so other queries cannot combine with them."
+  },
+  {
+    "target": "q_795c4882cc082c624e6d0863f40c1d58",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters",
+    "confidence": "high",
+    "note": "The parameters doc describes the \"step argument\" pattern: the parameter is passed as the argument of a transformation or data source function, so putting DataSourceExcel in the source step replaces the hard-coded path. Yes."
+  },
+  {
+    "target": "q_44d7c8aec854ee44542ae99267a0e782",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters",
+    "confidence": "high",
+    "note": "A parameter is consumed as a step argument. Creating a separate query that references it does not change the file path used by the other queries, so the hard-coded locations remain: No."
+  },
+  {
+    "target": "q_8ef07069f20d70fa044913c191ba4939",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters",
+    "confidence": "high",
+    "note": "The documented way to make a source value changeable is a parameter referenced by the queries, which the service can then edit; per-query duplication or JSON files are not the mechanism. So create a parameter and update the queries."
+  }
+]

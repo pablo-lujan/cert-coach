@@ -1,0 +1,302 @@
+[
+  {
+    "node": "identity_security",
+    "stem": "A company with 2,000 employees uses Microsoft Entra ID as its identity provider. Employees must sign in once with corporate credentials and reach multiple AWS accounts and AWS-managed applications, without managing separate AWS credentials. Which solution meets these requirements with the LEAST administrative overhead?",
+    "options": [
+      { "value": "A", "text": "Enable an IAM Identity Center organization instance, connect Entra ID as the external IdP with SAML 2.0, and provision users with SCIM." },
+      { "value": "B", "text": "Create an IAM user per employee and configure cross-account IAM roles in every account for them to assume." },
+      { "value": "C", "text": "Use an Amazon Cognito user pool to federate with Entra ID and issue temporary AWS credentials to each employee." },
+      { "value": "D", "text": "Issue each employee an X.509 certificate and use IAM Roles Anywhere to obtain temporary AWS credentials." }
+    ],
+    "answer": ["A"],
+    "explanation": "IAM Identity Center is AWS's workforce-SSO solution: it federates once against a SAML 2.0 IdP so employees use corporate credentials, and SCIM keeps their identities in sync. Option B gives long-term IAM users, which is not single sign-on and multiplies administrative overhead. Option C misuses Cognito: a user pool authenticates application users and issues JWTs, but it is not the mechanism for granting workforce access to AWS accounts. Option D is for non-AWS *workloads* (servers, containers) proving themselves with X.509 certificates, not for human workforce sign-in.",
+    "source_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "With IAM Identity Center, you only federate once, and you have only one certificate to manage when using a SAML 2.0 identity provider."
+  },
+  {
+    "node": "identity_security",
+    "stem": "A mobile app lets customers sign in with Google and must let each customer read objects directly from a private Amazon S3 bucket using temporary credentials, with no long-term AWS keys shipped in the app. Which combination meets these requirements?",
+    "options": [
+      { "value": "A", "text": "A Cognito user pool for sign-in, then an identity pool that exchanges the token for temporary AWS credentials." },
+      { "value": "B", "text": "A Cognito identity pool alone to store user profiles and issue JWTs for sign-in." },
+      { "value": "C", "text": "An IAM Identity Center instance with a permission set assigned to each customer." },
+      { "value": "D", "text": "An IAM user with long-term access keys embedded in the mobile application." }
+    ],
+    "answer": ["A"],
+    "explanation": "The user pool answers 'who is this user' (authentication) and the identity pool answers 'what AWS resources may they reach' by exchanging the token for temporary credentials — used together, this matches the requirement. Option B inverts the components: an identity pool does not store profiles or issue sign-in JWTs; it brokers credentials from a trusted token. Option C is workforce SSO, not consumer sign-in. Option D embeds long-term keys, a security anti-pattern that fails the 'no long-term keys' constraint.",
+    "source_url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "confidence": "high",
+    "doc_quote": "Use them together when your app signs users in and needs to grant them direct AWS resource access: authenticate with a user pool, then exchange the user pool token with an identity pool for AWS credentials."
+  },
+  {
+    "node": "identity_security",
+    "stem": "A team runs Kubernetes on Amazon EKS and must grant individual pods scoped IAM permissions without creating OIDC identity providers, and without exposing the node's instance role to every pod on that node. Which solution meets these requirements with the least operational overhead?",
+    "options": [
+      { "value": "A", "text": "Use EKS Pod Identity to associate an IAM role with each Kubernetes service account." },
+      { "value": "B", "text": "Use IAM roles for service accounts (IRSA) with a per-cluster OIDC provider." },
+      { "value": "C", "text": "Attach the permissions to the node's EC2 instance profile." },
+      { "value": "D", "text": "Embed static access keys in each pod's environment variables." }
+    ],
+    "answer": ["A"],
+    "explanation": "EKS Pod Identity maps an IAM role to a service account and explicitly does not use OIDC identity providers, satisfying both constraints. Option B (IRSA) also scopes permissions per service account but requires OIDC providers, violating the stated constraint. Option C shares one node-level role across every pod on the node, breaking least privilege. Option D ships static keys, a security anti-pattern.",
+    "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html",
+    "confidence": "high",
+    "doc_quote": "EKS Pod Identity is a simpler method than IAM roles for service accounts, as this method doesn't use OIDC identity providers."
+  },
+  {
+    "node": "identity_security",
+    "stem": "A security administrator must delegate IAM user creation to a junior engineer, while guaranteeing that any user the engineer creates can never exceed a fixed set of permitted services — even if the engineer attaches AdministratorAccess. Which mechanism enforces this maximum?",
+    "options": [
+      { "value": "A", "text": "Attach a permissions boundary to every user the engineer creates." },
+      { "value": "B", "text": "Pass a session policy each time the engineer assumes a role." },
+      { "value": "C", "text": "Attach a service control policy (SCP) to the account." },
+      { "value": "D", "text": "Attach an inline policy that grants only the permitted services." }
+    ],
+    "answer": ["A"],
+    "explanation": "A permissions boundary is a managed policy that sets the *maximum* permissions an identity-based policy can grant, so a created user's effective permissions are the intersection of the boundary and any attached policy — AdministratorAccess cannot exceed it. Option B caps a single temporary session, not a durable user, and does not constrain what the engineer creates. Option C is an org-level guardrail on the account's principals; it does not let the engineer safely create bounded users and would constrain the engineer too. Option D grants permissions but does not set a ceiling, so an attached AdministratorAccess would still win.",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+    "confidence": "high",
+    "doc_quote": "A permissions boundary is an advanced feature for using a managed policy to set the maximum permissions that an identity-based policy can grant to an IAM entity."
+  },
+  {
+    "node": "encryption_kms",
+    "stem": "A regulator requires annual rotation of the encryption keys protecting customer data, with no application code changes. The company uses a customer managed symmetric KMS key whose material AWS KMS generated. Which action meets the requirement?",
+    "options": [
+      { "value": "A", "text": "Enable automatic key rotation on the KMS key." },
+      { "value": "B", "text": "Create a new KMS key each year and re-encrypt all ciphertext." },
+      { "value": "C", "text": "Enable automatic rotation on an asymmetric KMS key." },
+      { "value": "D", "text": "Delete and re-import the key material every year." }
+    ],
+    "answer": ["A"],
+    "explanation": "Automatic key rotation defaults to yearly and swaps only the key material while the logical key (and its ARN) stays the same, so applications decrypt transparently with no code changes. Option B is manual rotation and forces re-encryption or key migrations — unnecessary work. Option C is unsupported: automatic rotation applies only to symmetric encryption keys with AWS-generated material. Option D describes imported (EXTERNAL-origin) key handling and is a manual burden, not the supported automatic path for this key.",
+    "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "confidence": "high",
+    "doc_quote": "By default, when you enable automatic key rotation for a KMS key, AWS KMS generates new cryptographic material for the KMS key every year."
+  },
+  {
+    "node": "encryption_kms",
+    "stem": "An enterprise must issue thousands of internal TLS certificates to servers, IoT devices, and API endpoints under its own private root and subordinate certificate authorities, with revocation, at the lowest operational overhead. Which service provides this?",
+    "options": [
+      { "value": "A", "text": "AWS Private CA." },
+      { "value": "B", "text": "AWS Certificate Manager public certificates." },
+      { "value": "C", "text": "AWS CloudHSM." },
+      { "value": "D", "text": "Self-managed OpenSSL certificates on each host." }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS Private CA lets you create a private root/subordinate CA hierarchy and issue end-entity certificates to arbitrary endpoints without running an on-premises CA — exactly the requirement. Option B issues publicly trusted certificates for ACM-integrated services, not an internal PKI where you are your own trust anchor for devices and IoT. Option C is dedicated cryptographic hardware, not a managed CA. Option D is the high-overhead, on-premises approach the requirement is trying to avoid.",
+    "source_url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html",
+    "confidence": "high",
+    "doc_quote": "AWS Private CA enables creation of private certificate authority (CA) hierarchies, including root and subordinate CAs, without the investment and maintenance costs of operating an on-premises CA."
+  },
+  {
+    "node": "encryption_kms",
+    "stem": "A payments company must run cryptographic operations on single-tenant, FIPS 140-3 level-3 validated hardware that it fully controls, with key material invisible to AWS, to satisfy a regulation mandating dedicated HSMs. Which service meets these requirements?",
+    "options": [
+      { "value": "A", "text": "AWS CloudHSM." },
+      { "value": "B", "text": "AWS KMS." },
+      { "value": "C", "text": "AWS Certificate Manager." },
+      { "value": "D", "text": "AWS Private CA." }
+    ],
+    "answer": ["A"],
+    "explanation": "CloudHSM provides single-tenant HSMs validated to FIPS 140-3 level-3 whose data plane is end-to-end encrypted and invisible to AWS, and where you manage users outside IAM — the dedicated-HSM requirement. Option B (KMS) is a managed multi-tenant service; its keys live in AWS-operated HSMs, so it does not satisfy 'single-tenant, invisible to AWS.' Option C manages certificates and option D manages a private CA — neither provides general-purpose dedicated HSMs.",
+    "source_url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+    "confidence": "high",
+    "doc_quote": "We offer HSMs that are standards-compliant, single-tenant, and are either FIPS 140-2 level-3 or FIPS 140-3 level-3 validated for clusters in FIPS mode."
+  },
+  {
+    "node": "encryption_kms",
+    "stem": "An organization must begin migrating to post-quantum cryptography now: it must protect long-term data confidentiality from 'harvest now, decrypt later' attacks and sign firmware artifacts that cannot be updated after deployment. Which AWS KMS capabilities address both needs?",
+    "options": [
+      { "value": "A", "text": "ML-KEM keys for post-quantum key establishment and ML-DSA keys for post-quantum signatures." },
+      { "value": "B", "text": "RSA 2048 keys for signing and elliptic curve P-256 keys for key exchange." },
+      { "value": "C", "text": "A single symmetric AES-256 key used for both signing and key exchange." },
+      { "value": "D", "text": "Hybrid ML-KEM TLS used for both artifact signing and key exchange." }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS KMS offers two post-quantum key types: ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) for digital signatures — exactly the two needs. Option B relies on classical algorithms vulnerable to Shor's algorithm. Option C is wrong twice: AES-256 is already quantum-resistant for encryption but a symmetric key cannot produce digital signatures or asymmetric key exchange. Option D protects only the transport (in-transit TLS), not the signing of firmware artifacts.",
+    "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
+    "confidence": "high",
+    "doc_quote": "ML-DSA keys in AWS KMS: choose these keys when you need post-quantum digital signatures. ML-KEM keys in AWS KMS: choose these keys when you need post-quantum key establishment."
+  },
+  {
+    "node": "multiaccount_governance",
+    "stem": "An enterprise with 40 existing AWS accounts must establish a governed multi-account landing zone with preventive and detective guardrails and standardized, pre-approved account provisioning for its teams, without building governance tooling from scratch. Which service orchestrates this?",
+    "options": [
+      { "value": "A", "text": "AWS Control Tower." },
+      { "value": "B", "text": "AWS Organizations alone." },
+      { "value": "C", "text": "AWS Config alone." },
+      { "value": "D", "text": "AWS Service Catalog alone." }
+    ],
+    "answer": ["A"],
+    "explanation": "Control Tower orchestrates Organizations, Service Catalog, and IAM Identity Center to build a landing zone with guardrails and an Account Factory for standardized account provisioning. Option B supplies the underlying primitives (accounts, OUs, SCPs) but does not itself stand up a landing zone or Account Factory. Option C records and evaluates configuration; it does not orchestrate governance. Option D is one component Control Tower builds on, and alone provides neither guardrails nor a landing zone.",
+    "source_url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+    "confidence": "high",
+    "doc_quote": "AWS Control Tower orchestrates the capabilities of several other AWS services, including AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center, to build a landing zone in less than an hour."
+  },
+  {
+    "node": "multiaccount_governance",
+    "stem": "A company must (1) stop principals in its member accounts from using a disabled AWS Region, and (2) prevent principals in external accounts from reading an S3 bucket in a member account even when that bucket's policy grants them access. Which organization policies should be used, respectively?",
+    "options": [
+      { "value": "A", "text": "An SCP to deny the Region, and an RCP to limit external access to the bucket." },
+      { "value": "B", "text": "An RCP to deny the Region, and an SCP to limit external access to the bucket." },
+      { "value": "C", "text": "Two service control policies (SCPs)." },
+      { "value": "D", "text": "Two resource control policies (RCPs)." }
+    ],
+    "answer": ["A"],
+    "explanation": "The two policies are directional: an SCP caps what principals *inside* member accounts may do (so it denies a Region), while an RCP caps what *external* principals may do to *resources* inside member accounts (so it fences the bucket). Option B reverses the directions. Option C fails because SCPs do not affect users or roles from accounts outside the organization. Option D fails because RCPs do not restrict which Regions internal principals use, and RCPs cover only a subset of services.",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html",
+    "confidence": "high",
+    "doc_quote": "Use an SCP when you need to limit permissions of IAM principals within your organization's member accounts. Use an RCP when you need to restrict IAM principals that are external to your organization accounts making requests to access resources within your organization's member accounts."
+  },
+  {
+    "node": "multiaccount_governance",
+    "stem": "An organization needs a single immutable audit trail of API activity across every member account, and a single read-only view of resource configuration and compliance across accounts and Regions. Which combination provides both?",
+    "options": [
+      { "value": "A", "text": "A CloudTrail organization trail and an AWS Config aggregator." },
+      { "value": "B", "text": "A per-account CloudTrail trail and Amazon CloudWatch Logs." },
+      { "value": "C", "text": "An AWS Config aggregator and Amazon Security Lake." },
+      { "value": "D", "text": "A CloudTrail organization trail and AWS CloudTrail Insights." }
+    ],
+    "answer": ["A"],
+    "explanation": "A CloudTrail organization trail logs every member account and cannot be turned off or modified by members, and an AWS Config aggregator collects configuration and compliance data across accounts and Regions into one read-only view. Option B's per-account trails can be altered by each member and CloudWatch Logs is not a compliance/config view. Option C's Security Lake normalizes security *logs*, not resource configuration. Option D's Insights adds anomaly detection to the trail but no cross-account configuration view.",
+    "source_url": "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html",
+    "confidence": "high",
+    "doc_quote": "An aggregator is an AWS Config resource type that collects AWS Config configuration and compliance data from the following: Multiple accounts and multiple AWS Regions."
+  },
+  {
+    "node": "multiaccount_governance",
+    "stem": "A company shares a central VPC subnet with 30 accounts in its organization. Consuming accounts must see the subnet in their own VPC console as if it were native, and the owner must not enumerate 30 account IDs. Which mechanism meets these requirements?",
+    "options": [
+      { "value": "A", "text": "AWS Resource Access Manager (RAM) shared with the organization or an OU." },
+      { "value": "B", "text": "A resource-based policy attached to the subnet." },
+      { "value": "C", "text": "VPC peering between every pair of accounts." },
+      { "value": "D", "text": "A Transit Gateway attachment for each account." }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS RAM shares a resource with an organization or OU without enumerating account IDs, and consumers see the shared subnet in their own VPC console as if it were theirs. Option B requires listing account IDs and the shared resource is not visible as native in the consuming account's console. Option C is pairwise connectivity, not subnet sharing, and does not scale cleanly to 30 accounts. Option D provides network connectivity, not resource sharing or native console visibility.",
+    "source_url": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "If your account is managed by AWS Organizations, you can share resources with all the other accounts in the organization or only those accounts contained by one or more specified organizational units (OUs)."
+  },
+  {
+    "node": "compliance",
+    "stem": "A company's external auditor requires the SOC 2 and ISO 27001 reports for AWS, plus PCI DSS attestations, as evidence of AWS's security and compliance posture, downloadable on demand. Which service provides these documents?",
+    "options": [
+      { "value": "A", "text": "AWS Artifact." },
+      { "value": "B", "text": "AWS Security Hub CSPM." },
+      { "value": "C", "text": "AWS Config." },
+      { "value": "D", "text": "Amazon GuardDuty." }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS Artifact provides on-demand downloads of AWS's own compliance reports (ISO, PCI, SOC) and agreements — the AWS side of the shared-responsibility evidence. Option B aggregates security findings and runs standards checks; it does not host AWS compliance reports. Option C records resource configuration. Option D is threat detection. None of B, C, or D produces the third-party attestation documents an auditor requests.",
+    "source_url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+    "confidence": "high",
+    "doc_quote": "AWS Artifact provides on-demand downloads of AWS security and compliance documents. For example, reports on compliance with International Organization for Standardization (ISO) standards and Payment Card Industry (PCI) Security Standards, and System and Organization Controls (SOC) reports."
+  },
+  {
+    "node": "compliance",
+    "stem": "A European bank must guarantee that customer data stored in the Europe (Frankfurt) Region never moves to another Region without an explicit, bank-initiated action. Which statement about AWS behavior is the correct basis for meeting this requirement?",
+    "options": [
+      { "value": "A", "text": "AWS does not move customer data between Regions; only a customer-initiated replication moves it." },
+      { "value": "B", "text": "AWS automatically replicates data to a backup Region for durability." },
+      { "value": "C", "text": "Data must be stored on-premises to remain within the country." },
+      { "value": "D", "text": "AWS moves customer data between Regions only for billing purposes." }
+    ],
+    "answer": ["A"],
+    "explanation": "The residency guarantee rests on AWS's documented behavior that data placed in a Region stays there unless the customer organizes cross-Region replication or movement; the bank then adds controls to prevent those actions. Option B is false — AWS does not auto-replicate customer data across Regions. Option C is false; the Region itself satisfies in-Region residency. Option D is false; customer content is not moved for billing.",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/hybrid-architectures-to-address-personal-data-processing-requirements/actions-recommendations-and-best-practices.html",
+    "confidence": "high",
+    "doc_quote": "AWS will not move data between Regions, meaning that data placed in Frankfurt (or any other AWS Region) will remain within the specified Region, unless the customer organizes cross-region Replication or data movement."
+  },
+  {
+    "node": "compliance",
+    "stem": "A regulated bank runs an Amazon Bedrock agent that invokes foundation models. Its compliance team must capture an audit record of every model invocation and guardrail evaluation. Which service records these API calls?",
+    "options": [
+      { "value": "A", "text": "AWS CloudTrail." },
+      { "value": "B", "text": "Amazon CloudWatch Logs." },
+      { "value": "C", "text": "AWS Artifact." },
+      { "value": "D", "text": "AWS Config." }
+    ],
+    "answer": ["A"],
+    "explanation": "CloudTrail records every Amazon Bedrock API call, and guardrail evaluations are captured as ApplyGuardrail data events, giving the bank its API-level audit trail. Option B collects application logs and metrics but is not the authoritative record of who called which API. Option C provides compliance reports, not API activity. Option D records resource configuration changes, not invocations.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+    "confidence": "high",
+    "doc_quote": "Amazon Bedrock is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service in Amazon Bedrock."
+  },
+  {
+    "node": "compliance",
+    "stem": "An architecture team must systematically enumerate potential threats to a new payment workload and prioritize mitigations before building, so that fixes cost less than late-lifecycle changes. Which practice does AWS recommend?",
+    "options": [
+      { "value": "A", "text": "Threat modeling performed as early as possible in the workload lifecycle." },
+      { "value": "B", "text": "Enabling Amazon Inspector after deployment to scan for vulnerabilities." },
+      { "value": "C", "text": "Configuring AWS Config rules to detect misconfiguration after deployment." },
+      { "value": "D", "text": "Running a penetration test only after the system reaches production." }
+    ],
+    "answer": ["A"],
+    "explanation": "Threat modeling is a proactive, shift-left practice: it enumerates threats and prioritizes mitigations early, when fixes are cheap, per SEC01-BP07. Options B, C, and D are all post-deployment detective or reactive controls — they find problems after the fact rather than identifying and mitigating threats during design, so they cannot satisfy the 'before building, lower cost' requirement.",
+    "source_url": "https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/sec_securely_operate_threat_model.html",
+    "confidence": "high",
+    "doc_quote": "Start threat modeling as early as possible in the lifecycle of your workload, this gives you better flexibility on what to do with the threats you have identified."
+  },
+  {
+    "node": "responsible_ai",
+    "stem": "A customer-support chatbot must block toxic responses, prevent users from extracting personally identifiable information, and refuse topics the company has banned — all without retraining the foundation model. Which service applies these controls at inference time?",
+    "options": [
+      { "value": "A", "text": "Amazon Bedrock Guardrails." },
+      { "value": "B", "text": "Amazon GuardDuty." },
+      { "value": "C", "text": "AWS WAF." },
+      { "value": "D", "text": "Amazon Macie." }
+    ],
+    "answer": ["A"],
+    "explanation": "Bedrock Guardrails applies content filters, denied topics, word filters, and sensitive-information (PII) filters to model inputs and outputs at inference, with no model retraining. Option B detects threats in CloudTrail/logs — it does not filter LLM content. Option C filters web traffic at the edge, not model responses. Option D discovers sensitive data in S3, not in chatbot output.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "confidence": "high",
+    "doc_quote": "Amazon Bedrock Guardrails provides configurable safeguards to help you build safe generative AI applications. With comprehensive safety and privacy controls across foundation models (FMs), Amazon Bedrock Guardrails offers a consistent user experience to help detect and filter undesirable content and protect sensitive information that might be present in user inputs or model responses."
+  },
+  {
+    "node": "responsible_ai",
+    "stem": "An agent built on Amazon Bedrock AgentCore must call third-party APIs and AWS resources on behalf of users, storing each user's OAuth tokens and API keys securely so the agent can act without holding credentials in its own code. Which service provides this?",
+    "options": [
+      { "value": "A", "text": "Amazon Bedrock AgentCore Identity." },
+      { "value": "B", "text": "AWS Secrets Manager." },
+      { "value": "C", "text": "IAM Roles Anywhere." },
+      { "value": "D", "text": "Amazon Cognito identity pools." }
+    ],
+    "answer": ["A"],
+    "explanation": "AgentCore Identity is a credential-management service built for agents: it vaults users' OAuth tokens and API keys and brokers access on the user's behalf with audit trails. Option B stores secrets but does not provide per-user OAuth consent, token vaulting, or agent workload identity. Option C issues temporary AWS credentials to non-AWS workloads via X.509 certificates, not per-user third-party tokens. Option D brokers AWS credentials for app users, not a credential vault for agent tool access.",
+    "source_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+    "confidence": "high",
+    "doc_quote": "Amazon Bedrock AgentCore Identity is an identity and credential management service designed specifically for AI agents and automated workloads. It provides secure authentication, authorization, and credential management capabilities that enable agents and tools to access AWS resources and third-party services on behalf of users while helping to maintain strict security controls and audit trails."
+  },
+  {
+    "node": "responsible_ai",
+    "stem": "A workflow must pause and wait for a human reviewer to approve or reject a high-value transaction before the next step runs, resuming only when the reviewer's decision is returned. Which Step Functions integration pattern supports this?",
+    "options": [
+      { "value": "A", "text": "Wait for Callback with Task Token (.waitForTaskToken)." },
+      { "value": "B", "text": "Request Response." },
+      { "value": "C", "text": "Run a Job (.sync)." },
+      { "value": "D", "text": "An Express Workflow using Request Response." }
+    ],
+    "answer": ["A"],
+    "explanation": "The callback pattern pauses the workflow and resumes only when the task token is returned via SendTaskSuccess or SendTaskFailure — the canonical human-approval gate. Option B proceeds immediately after the HTTP response, so it cannot wait for a human. Option C waits for a job to complete, not for a human decision. Option D cannot wait at all: Express Workflows support only Request Response and no wait-for-callback.",
+    "source_url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+    "confidence": "high",
+    "doc_quote": "Callback tasks provide a way to pause a workflow until a task token is returned. A task might need to wait for a human approval, integrate with a third party, or call legacy systems."
+  },
+  {
+    "node": "responsible_ai",
+    "stem": "A retrieval-augmented generation (RAG) assistant answers from a curated knowledge base. The compliance team must block responses that are factually inaccurate or that add information not present in the retrieved sources. Which Bedrock Guardrails filter addresses this?",
+    "options": [
+      { "value": "A", "text": "Contextual grounding checks." },
+      { "value": "B", "text": "Content filters." },
+      { "value": "C", "text": "Word filters." },
+      { "value": "D", "text": "Sensitive information filters." }
+    ],
+    "answer": ["A"],
+    "explanation": "Contextual grounding checks detect hallucinations — responses that are factually inaccurate, add new information, or are irrelevant to the query — which is the RAG-grounded requirement. Option B blocks predefined harmful categories (hate, violence, insults). Option C blocks specific words or phrases. Option D masks or blocks PII. None of B, C, or D evaluates whether a response is factually grounded in the retrieved sources.",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "confidence": "high",
+    "doc_quote": "Contextual grounding checks – This filter helps you detect hallucinations in model responses if they are not grounded (factually inaccurate or add new information) in the source or are irrelevant to the user's query."
+  }
+]

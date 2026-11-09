@@ -1,0 +1,328 @@
+﻿{
+  "certification": "PL-300",
+  "cert_name": "Microsoft Power BI Data Analyst",
+  "domains": [
+    {
+      "id": "prepare_data",
+      "name": "Prepare the Data",
+      "weight": 0.28,
+      "nodes": [
+        {
+          "id": "power_query_engine",
+          "title": "Power Query is the Exclusive Transformation Layer",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "All data shaping in Power BI happens in Power Query Editor before data loads into the semantic model; you cannot modify source data after loading."
+        },
+        {
+          "id": "query_folding_definition",
+          "title": "Query Folding: Native Query Translation",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Query folding translates Power Query M steps into the native query language of the data source (e.g., SQL), so the source — not Power BI — executes transformations."
+        },
+        {
+          "id": "storage_mode_foundation",
+          "title": "Import vs. DirectQuery vs. Dual Storage Modes",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Import caches data in VertiPaq for fastest performance; DirectQuery queries the source live per visual interaction; Dual tables can act as either depending on context."
+        },
+        {
+          "id": "gateway_requirement",
+          "title": "On-Premises Gateway Requirement",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "A standard on-premises data gateway is required for any scheduled refresh connecting to on-premises data sources from the Power BI Service."
+        },
+        {
+          "id": "data_privacy_levels",
+          "title": "Data Privacy Levels: Public, Organizational, Private",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Privacy levels control cross-source data combination in Power Query; mismatched levels between Public and Private sources trigger Formula.Firewall errors."
+        },
+        {
+          "id": "incremental_refresh_params",
+          "title": "Incremental Refresh: RangeStart and RangeEnd Parameters",
+          "type": "derived_concept",
+          "dependencies": ["query_folding_definition"],
+          "description": "Incremental refresh requires two exact Power Query parameters named RangeStart and RangeEnd (case-sensitive, Date/Time type) to define the rolling refresh window."
+        },
+        {
+          "id": "folding_breaks",
+          "title": "Operations That Break Query Folding",
+          "type": "derived_concept",
+          "dependencies": ["query_folding_definition"],
+          "description": "Index columns, complex custom M columns, and merges with non-foldable sources break query folding for all subsequent steps in the Applied Steps list."
+        },
+        {
+          "id": "reference_vs_duplicate",
+          "title": "Reference vs. Duplicate Query Semantics",
+          "type": "derived_concept",
+          "dependencies": ["power_query_engine"],
+          "description": "Reference chains a new query to an upstream query's output (shared source call); Duplicate creates an independent copy that re-executes the source from scratch."
+        },
+        {
+          "id": "data_profiling_tools",
+          "title": "Column Quality, Distribution, and Profile Tools",
+          "type": "derived_concept",
+          "dependencies": ["power_query_engine"],
+          "description": "Power Query's View tab provides Column Quality (valid/error/empty %), Column Distribution (distinct vs unique counts), and Column Profile (min/max/avg stats)."
+        },
+        {
+          "id": "merge_append_patterns",
+          "title": "Merge (JOIN) vs. Append (UNION) Queries",
+          "type": "derived_concept",
+          "dependencies": ["power_query_engine"],
+          "description": "Merge combines columns from two queries based on a matching key (equivalent to SQL JOIN); Append stacks rows from multiple queries vertically (equivalent to SQL UNION ALL)."
+        },
+        {
+          "id": "disable_load_staging",
+          "title": "Disabling Load on Staging Queries",
+          "type": "derived_concept",
+          "dependencies": ["reference_vs_duplicate"],
+          "description": "Staging/helper queries used only as intermediate steps should have 'Enable load' unchecked to prevent unnecessary data from entering the semantic model."
+        },
+        {
+          "id": "incremental_refresh_folding",
+          "title": "Configuring Incremental Refresh End-to-End",
+          "type": "exam_competency",
+          "dependencies": ["incremental_refresh_params", "folding_breaks", "storage_mode_foundation"],
+          "description": "Set up RangeStart/RangeEnd parameters, apply them to a date filter step while ensuring query folding is active, then configure the incremental refresh policy in Power BI Desktop and publish."
+        },
+        {
+          "id": "gateway_mode_selection",
+          "title": "Choosing Gateway Mode for Team vs. Personal Use",
+          "type": "exam_competency",
+          "dependencies": ["gateway_requirement", "storage_mode_foundation"],
+          "description": "Choose Standard Gateway for multi-user shared scheduled refresh on on-premises sources; Personal Gateway is restricted to a single user and cannot support team sharing."
+        }
+      ]
+    },
+    {
+      "id": "model_data",
+      "name": "Model the Data",
+      "weight": 0.28,
+      "nodes": [
+        {
+          "id": "vertipaq_engine",
+          "title": "VertiPaq: In-Memory Columnar Storage Engine",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Power BI imports data into VertiPaq, a columnar in-memory engine that compresses data and enables extremely fast aggregations; high-cardinality columns reduce compression efficiency."
+        },
+        {
+          "id": "star_schema_design",
+          "title": "Star Schema: Fact Tables Surrounded by Dimensions",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "The optimal Power BI model has central Fact tables (transactional, numeric, high-row-count) connected to Dimension tables (descriptive, lower-row-count) with filters flowing Dimension → Fact."
+        },
+        {
+          "id": "dax_context_foundation",
+          "title": "Row Context vs. Filter Context Are Distinct",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Row context evaluates one row at a time and exists in calculated columns and iterator functions; filter context is created by slicers/report filters and is what measures evaluate against."
+        },
+        {
+          "id": "calculate_function",
+          "title": "CALCULATE Is the Only Function That Modifies Filter Context",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "CALCULATE evaluates an expression in a modified filter context defined by its filter arguments; it is the foundation of every advanced DAX pattern."
+        },
+        {
+          "id": "active_relationship_rule",
+          "title": "One Active Relationship Allowed Between Two Tables",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Only one active relationship (solid line) can exist between any two tables; additional relationships are inactive (dashed line) and must be activated via USERELATIONSHIP inside CALCULATE."
+        },
+        {
+          "id": "date_table_requirement",
+          "title": "Time Intelligence Requires a Marked, Contiguous Date Table",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "DAX time intelligence functions require a dedicated date table marked as a Date Table in Power BI, with a Date-type column, no gaps, and full coverage of fact table date ranges."
+        },
+        {
+          "id": "context_transition",
+          "title": "Context Transition: Row Context → Filter Context via CALCULATE",
+          "type": "derived_concept",
+          "dependencies": ["dax_context_foundation", "calculate_function"],
+          "description": "When CALCULATE is used inside a calculated column or an iterator, it converts the current row's values into equivalent filter context filters — a process called context transition."
+        },
+        {
+          "id": "filter_modifiers",
+          "title": "CALCULATE Filter Modifiers: ALL, REMOVEFILTERS, KEEPFILTERS",
+          "type": "derived_concept",
+          "dependencies": ["calculate_function"],
+          "description": "ALL removes filters; REMOVEFILTERS is the modern alias for clearing filters inside CALCULATE; KEEPFILTERS intersects new filters with existing context instead of overwriting."
+        },
+        {
+          "id": "relationship_cardinality",
+          "title": "Relationship Cardinality and Cross-Filter Direction",
+          "type": "derived_concept",
+          "dependencies": ["star_schema_design"],
+          "description": "One-to-Many is the gold standard; Many-to-Many requires bridge tables or careful bidirectional configuration; cross-filter direction controls whether filters propagate from Fact back to Dimension."
+        },
+        {
+          "id": "rls_static_dynamic",
+          "title": "RLS: Static Hardcoded vs. Dynamic USERPRINCIPALNAME()",
+          "type": "derived_concept",
+          "dependencies": ["calculate_function", "star_schema_design"],
+          "description": "Static RLS uses hardcoded DAX filters per role; Dynamic RLS uses USERPRINCIPALNAME() matched against a security table for scalable, user-adaptive data restriction."
+        },
+        {
+          "id": "time_intelligence_patterns",
+          "title": "Time Intelligence DAX Functions",
+          "type": "derived_concept",
+          "dependencies": ["date_table_requirement", "calculate_function"],
+          "description": "SAMEPERIODLASTYEAR, TOTALYTD, TOTALMTD, DATEADD, and PARALLELPERIOD require a marked Date table and operate by shifting or expanding date ranges within CALCULATE."
+        },
+        {
+          "id": "calc_col_vs_measure",
+          "title": "Choosing Calculated Column vs. Measure",
+          "type": "exam_competency",
+          "dependencies": ["dax_context_foundation", "vertipaq_engine"],
+          "description": "Use calculated columns for row-level categorization needed in slicers/filters; use measures for aggregated values in report visuals — measures never increase model storage size."
+        },
+        {
+          "id": "userelationship_pattern",
+          "title": "Activating Inactive Relationships with USERELATIONSHIP",
+          "type": "exam_competency",
+          "dependencies": ["active_relationship_rule", "calculate_function"],
+          "description": "Wrap USERELATIONSHIP(FactTable[AltDate], 'Date'[Date]) inside CALCULATE to activate a role-playing dimension relationship for a specific measure calculation."
+        },
+        {
+          "id": "rls_full_workflow",
+          "title": "Implementing and Testing RLS End-to-End",
+          "type": "exam_competency",
+          "dependencies": ["rls_static_dynamic", "relationship_cardinality"],
+          "description": "Create roles and DAX filters in Desktop (Manage Roles), test with View as Roles, publish to Service, then assign Azure AD users/groups to roles in the semantic model Security settings."
+        }
+      ]
+    },
+    {
+      "id": "visualize_analyze",
+      "name": "Visualize and Analyze the Data",
+      "weight": 0.44,
+      "nodes": [
+        {
+          "id": "report_vs_dashboard",
+          "title": "Report vs. Dashboard: Core Distinction",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Reports are multi-page interactive documents connected to one semantic model; dashboards are single-page pinned-tile canvases that aggregate visuals from multiple reports and support data alerts."
+        },
+        {
+          "id": "filter_hierarchy",
+          "title": "Filter Scope Hierarchy: Visual → Page → Report",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Filters in Power BI apply at Visual, Page, or Report scope — each level affects only the visuals within its scope; report-level filters apply to all pages and all visuals."
+        },
+        {
+          "id": "cross_filter_vs_highlight",
+          "title": "Cross-Filtering vs. Cross-Highlighting Behavior",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Cross-highlighting (default) dims unrelated data in other visuals; cross-filtering completely removes unrelated rows; configured per visual pair via Edit Interactions."
+        },
+        {
+          "id": "rls_model_enforced",
+          "title": "RLS Is Always Enforced at the Model Layer",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Row-Level Security defined in the semantic model automatically applies to all reports and apps built on that model — there is no report-level RLS override."
+        },
+        {
+          "id": "apps_vs_workspaces",
+          "title": "Power BI Apps for Consumer Distribution",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "description": "Workspaces are collaboration environments for creators; Power BI Apps are the recommended mechanism to publish curated, read-only report content to business consumers."
+        },
+        {
+          "id": "bookmark_mechanics",
+          "title": "Bookmarks Capture Complete Page State",
+          "type": "derived_concept",
+          "dependencies": ["filter_hierarchy"],
+          "description": "Bookmarks save the current filter state, slicer values, visual visibility (from Selection Pane), and sort order of a report page; they enable navigation buttons and show/hide toggle panels."
+        },
+        {
+          "id": "drill_patterns",
+          "title": "Drill-Down (Hierarchy) vs. Drill-Through (Page Navigation)",
+          "type": "derived_concept",
+          "dependencies": ["report_vs_dashboard"],
+          "description": "Drill-down navigates within one visual across a predefined hierarchy; drill-through right-click navigates to a separate detail page carrying the selected context as an automatic filter."
+        },
+        {
+          "id": "ai_visuals_suite",
+          "title": "AI Visuals: Decomposition Tree, Key Influencers, Q&A, Smart Narrative",
+          "type": "derived_concept",
+          "dependencies": ["report_vs_dashboard"],
+          "description": "AI visuals surface automated insights: Decomposition Tree for dynamic root-cause analysis; Key Influencers for factor analysis; Q&A for natural language queries; Smart Narrative for auto-generated summaries."
+        },
+        {
+          "id": "sync_slicers",
+          "title": "Sync Slicers Across Report Pages",
+          "type": "derived_concept",
+          "dependencies": ["filter_hierarchy"],
+          "description": "The Sync Slicers pane allows a slicer selection on one page to automatically propagate to other specified pages, maintaining consistent filter state across a multi-page report."
+        },
+        {
+          "id": "sensitivity_labels",
+          "title": "Sensitivity Labels: Classification, Not Access Control",
+          "type": "derived_concept",
+          "dependencies": ["apps_vs_workspaces"],
+          "description": "Sensitivity labels classify content (Confidential, Highly Confidential) for governance; they do NOT restrict access or filter rows — that is the job of workspace roles and RLS respectively."
+        },
+        {
+          "id": "paginated_reports",
+          "title": "Paginated Reports for Pixel-Perfect Printable Output",
+          "type": "derived_concept",
+          "dependencies": ["report_vs_dashboard"],
+          "description": "Paginated reports (built in Report Builder) produce precise, multi-page printable output (invoices, regulatory documents); they require Premium capacity and lack interactive Power BI visuals."
+        },
+        {
+          "id": "alerts_vs_subscriptions",
+          "title": "Dashboard Alerts vs. Report Subscriptions",
+          "type": "derived_concept",
+          "dependencies": ["report_vs_dashboard"],
+          "description": "Alerts trigger notifications when a dashboard numeric tile crosses a threshold; subscriptions send scheduled email snapshots of report pages or dashboards regardless of data values."
+        },
+        {
+          "id": "visual_selection_competency",
+          "title": "Selecting the Right Visual for a Business Requirement",
+          "type": "exam_competency",
+          "dependencies": ["ai_visuals_suite", "drill_patterns"],
+          "description": "Match business requirement to visual: use Decomposition Tree for root-cause analysis, Key Influencers for factor identification, Line chart + Analytics pane for anomaly/forecast, Matrix for tabular hierarchies."
+        },
+        {
+          "id": "interactive_report_design",
+          "title": "Designing Interactive Reports with Bookmarks and Drill-Through",
+          "type": "exam_competency",
+          "dependencies": ["bookmark_mechanics", "drill_patterns", "sync_slicers"],
+          "description": "Combine bookmarks (Selection Pane visibility + filter state) with buttons (Action = Bookmark) and drill-through pages to create guided, self-service analytical navigation experiences."
+        },
+        {
+          "id": "workspace_role_assignment",
+          "title": "Workspace Roles and Content Distribution Strategy",
+          "type": "exam_competency",
+          "dependencies": ["apps_vs_workspaces", "sensitivity_labels"],
+          "description": "Assign Admin/Member/Contributor/Viewer roles in workspaces for collaboration; publish Apps for read-only consumer distribution; apply sensitivity labels for governance compliance on exported content."
+        },
+        {
+          "id": "deployment_pipelines",
+          "title": "Deployment Pipelines: Dev → Test → Production",
+          "type": "exam_competency",
+          "dependencies": ["apps_vs_workspaces"],
+          "description": "Deployment pipelines (requires Premium/Fabric) manage content promotion across Development, Test, and Production stages with data source rules for automatic connection string substitution per stage."
+        }
+      ]
+    }
+  ]
+}

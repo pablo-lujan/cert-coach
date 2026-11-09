@@ -1,0 +1,227 @@
+[
+  {
+    "node": "migration_strategies",
+    "stem": "A company runs a self-managed Microsoft SQL Server database on premises. The team spends hours each week on patching, backups, and failover, and wants to move to AWS while keeping the application code unchanged and reducing operational overhead. Which solution meets these requirements with the LEAST operational overhead?",
+    "options": [
+      { "value": "A", "text": "Replatform the database to Amazon RDS for SQL Server and let RDS manage patching, backups, and Multi-AZ failover" },
+      { "value": "B", "text": "Rehost the database on Amazon EC2 instances and continue managing patching, backups, and failover yourself" },
+      { "value": "C", "text": "Refactor the application to Amazon DynamoDB and rewrite the data-access layer to a NoSQL model" },
+      { "value": "D", "text": "Repurchase a SaaS analytics product and decommission the custom database entirely" }
+    ],
+    "answer": ["A"],
+    "explanation": "The requirement is managed operations with unchanged code, which is exactly replatforming to a managed database. Key A is correct because moving from a self-service model to Amazon RDS for SQL Server eliminates provisioning, patching, and backups. B (rehost on EC2) keeps all database administration on the team, so operational overhead does not drop. C (refactor to DynamoDB) rewrites the data-access layer and the data model, violating 'code unchanged' and adding migration risk. D (repurchase SaaS) replaces the product rather than keeping the application, which is a different 7-R strategy than the requirement asks for.",
+    "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-microsoft-workloads-aws/cloud-paths.html",
+    "confidence": "high",
+    "doc_quote": "On the database side, moving from a self-service model to a managed database service, like Amazon RDS for SQL Server, eliminates the need for provisioning, patching, and backups."
+  },
+  {
+    "node": "migration_strategies",
+    "stem": "A company plans to migrate hundreds of on-premises databases and analytics servers to AWS and needs to inventory them and identify which are migration candidates before planning migration waves. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Use AWS DMS Fleet Advisor to collect data and build an inventory of servers, databases, and schemas" },
+      { "value": "B", "text": "Use AWS DataSync to transfer the database files into Amazon S3 for later analysis" },
+      { "value": "C", "text": "Use AWS DMS Schema Conversion to assess and convert each source schema to a target engine" },
+      { "value": "D", "text": "Use AWS CloudFormation to template the target databases and deploy them in parallel" }
+    ],
+    "answer": ["A"],
+    "explanation": "Portfolio discovery and dependency mapping is the discovery phase, and DMS Fleet Advisor is the purpose-built tool. Key A is correct because Fleet Advisor collects data from on-premises database and analytics servers and builds the inventory of servers, databases, and schemas to plan from. B (DataSync) transfers file or object data, not a database inventory. C (Schema Conversion) converts a schema you have already selected into a target engine — it does not build the portfolio inventory first. D (CloudFormation) deploys infrastructure as code; it discovers and inventories nothing.",
+    "source_url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "confidence": "high",
+    "doc_quote": "To discover your source data infrastructure, you can use DMS Fleet Advisor. This service collects data from your on-premises database and analytic servers, and builds an inventory of servers, databases, and schemas that you can migrate to the AWS Cloud."
+  },
+  {
+    "node": "migration_strategies",
+    "stem": "A company must migrate 400 on-premises servers running Windows and Linux to AWS with minimal downtime and no application changes. The migration must proceed wave by wave, with cutover windows measured in minutes. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Use AWS Transform MGN for continuous block-level replication, then cut over each wave in minutes" },
+      { "value": "B", "text": "Use AWS DataSync to copy the server images to Amazon S3 and re-import them as AMIs" },
+      { "value": "C", "text": "Use AWS Database Migration Service to replicate each server's system volume into Amazon RDS" },
+      { "value": "D", "text": "Reinstall the applications on new EC2 instances and replay logs to synchronize state" }
+    ],
+    "answer": ["A"],
+    "explanation": "Rehosting hundreds of servers with minimal downtime is the Transform MGN profile. Key A is correct because MGN performs continuous block-level replication and converts servers to launch on AWS with cutover windows of minutes, and it supports grouping servers into applications and waves. B (DataSync) transfers file or object data, not running server images, and re-importing AMIs is a manual rebuild. C (DMS) migrates databases, not server operating systems or volumes. D (reinstall + log replay) rewrites the workload and forfeits both 'no changes' and minute-level cutover.",
+    "source_url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
+    "confidence": "high",
+    "doc_quote": "AWS Transform MGN (MGN) automates the migration of physical, virtual, and cloud servers to AWS with minimal downtime, typically cutover windows of minutes."
+  },
+  {
+    "node": "migration_strategies",
+    "stem": "A company must move 60 TB of NFS file data from an on-premises NAS to Amazon S3 before decommissioning the NAS. The transfer must be encrypted, validate data integrity, and require the least operational effort. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Use AWS DataSync to transfer the NFS data to Amazon S3 over the network" },
+      { "value": "B", "text": "Use AWS Database Migration Service to migrate the NAS file system into Amazon RDS" },
+      { "value": "C", "text": "Write and maintain a custom rsync-to-S3 script that handles encryption and retries" },
+      { "value": "D", "text": "Deploy a Storage Gateway File Gateway to expose S3 and copy files through it" }
+    ],
+    "answer": ["A"],
+    "explanation": "This is a file-data migration, which is DataSync's job. Key A is correct because DataSync is a managed, high-speed file transfer service for NFS data into AWS storage, with automatic encryption and integrity validation built in. B (DMS) migrates databases, not NFS file shares. C (custom script) forces the team to build and operate encryption, retries, and validation — the opposite of least operational effort. D (File Gateway) is for ongoing low-latency on-premises access to S3, not a one-time migration, and adds a gateway appliance to run.",
+    "source_url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "confidence": "high",
+    "doc_quote": "AWS DataSync is a secure, reliable, high-speed file transfer service that helps you quickly and easily transfer your file or object data to, from, and between AWS storage services."
+  },
+  {
+    "node": "migration_strategies",
+    "stem": "A company wants to refactor a large monolithic application into microservices without a big-bang rewrite, so new features can ship while the monolith keeps running. Which approach meets these requirements with the LEAST business disruption?",
+    "options": [
+      { "value": "A", "text": "Use the strangler fig pattern with a proxy layer that routes each call to the monolith or a new microservice, extracting features one at a time" },
+      { "value": "B", "text": "Rewrite the entire monolith into microservices in a single release and switch all traffic at once" },
+      { "value": "C", "text": "Rehost the monolith on EC2 without changes and defer microservices indefinitely" },
+      { "value": "D", "text": "Replatform the monolith into a single container without changing its internal structure" }
+    ],
+    "answer": ["A"],
+    "explanation": "Incremental refactoring is exactly what the strangler fig pattern provides. Key A is correct because it replaces specific functionality one component at a time behind a proxy, so new features ship while the monolith keeps running. B (big-bang rewrite) is the high-risk approach the pattern exists to avoid. C (rehost) makes no code changes, so the application stays a monolith and the refactor never happens. D (single container) moves the monolith but preserves its internal coupling, which is replatforming, not refactoring.",
+    "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+    "confidence": "high",
+    "doc_quote": "In the strangler fig pattern, you replace specific functionality with a new service or application, one component at a time."
+  },
+  {
+    "node": "disaster_recovery",
+    "stem": "A workload tolerates an RTO of 24 hours and an RPO of 24 hours. The company wants the lowest-cost disaster recovery that still meets these targets, and does not require regional failover in minutes. Which strategy meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Backup and restore: replicate backups to a second Region and redeploy from IaC when needed" },
+      { "value": "B", "text": "Pilot light: keep data replication and core infrastructure always running in a second Region" },
+      { "value": "C", "text": "Warm standby: run a scaled-down, fully functional copy in a second Region" },
+      { "value": "D", "text": "Multi-site active/active: serve traffic from all Regions continuously" }
+    ],
+    "answer": ["A"],
+    "explanation": "A 24-hour RTO/RPO is loose enough for the cheapest strategy, so anything always-on is over-provisioned. Key A is correct because backup and restore is the lowest-cost approach and meets a 24-hour target when backups are replicated to a second Region and infrastructure is redeployed from IaC. B (pilot light) keeps data replication and core infrastructure running, an ongoing cost the RTO does not justify. C (warm standby) runs an always-on scaled-down copy, costlier still. D (active/active) is the most complex and expensive and exists for near-zero RTO, which is not required here.",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "confidence": "high",
+    "doc_quote": "Disaster recovery strategies available to you within AWS can be broadly categorized into four approaches, ranging from the low cost and low complexity of making backups to more complex strategies using multiple active Regions."
+  },
+  {
+    "node": "disaster_recovery",
+    "stem": "A company runs its ERP on-premises on VMware and needs continuous, block-level replication of its servers to AWS so it can launch recovery instances within minutes and recover to a previous point in time after a disaster. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "AWS Elastic Disaster Recovery, replicating to a staging area subnet and launching recovery instances on demand" },
+      { "value": "B", "text": "AWS Backup with daily snapshots of the on-premises servers restored manually to EC2" },
+      { "value": "C", "text": "AWS Database Migration Service with ongoing replication of the ERP database only" },
+      { "value": "D", "text": "Amazon S3 Cross-Region Replication of exported VM images" }
+    ],
+    "answer": ["A"],
+    "explanation": "Continuous server replication with point-in-time recovery is Elastic Disaster Recovery's exact function. Key A is correct because DRS continuously block-replicates servers to a staging area and launches recovery instances within minutes, at any chosen point in time. B (AWS Backup snapshots) is periodic, not continuous, and recovery is manual. C (DMS) replicates only the database, not the whole server stack, so the application layer is left unreplicated. D (S3 CRR) copies exported images as objects, not running servers, and gives you no launch-ready recovery instance.",
+    "source_url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+    "confidence": "high",
+    "doc_quote": "AWS Elastic Disaster Recovery minimizes downtime and data loss with fast, reliable recovery of on-premises and cloud-based applications using affordable storage, minimal compute, and point-in-time recovery."
+  },
+  {
+    "node": "disaster_recovery",
+    "stem": "A company runs a global application in two Regions and needs a highly available, manually-initiated failover that reroutes all traffic from the primary to the standby Region without depending on a control-plane operation. Which solution meets these requirements MOST reliably?",
+    "options": [
+      { "value": "A", "text": "Amazon Application Recovery Controller (ARC) routing controls acting as on/off switches tied to Route 53 health checks" },
+      { "value": "B", "text": "A Route 53 weighted routing policy where you edit the weights to shift traffic" },
+      { "value": "C", "text": "A Global Accelerator traffic dial that you adjust to move traffic between endpoints" },
+      { "value": "D", "text": "CloudFront origin failover that retries each failed request against the secondary origin" }
+    ],
+    "answer": ["A"],
+    "explanation": "The requirement is a data-plane failover, which is what ARC routing controls provide. Key A is correct because routing controls are simple on/off switches integrated with Route 53 health checks that reroute all traffic between Regional replicas through a data-plane API. B (weighted routing) works but changing weights is a control-plane operation, which is explicitly less resilient than the data-plane approach. C (Global Accelerator traffic dial) is also a control-plane operation. D (CloudFront origin failover) retries only the failing request and sends subsequent requests back to the primary origin, so it is per-request, not a full failover.",
+    "source_url": "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html",
+    "confidence": "high",
+    "doc_quote": "Routing controls are simple on-off switches that enable you to switch your client traffic from one Regional replica to another."
+  },
+  {
+    "node": "disaster_recovery",
+    "stem": "A company must continuously validate that its workloads can meet their RTO and RPO targets and needs automated, repeatable recovery procedures for its DR runbook. Which solution meets these requirements with the LEAST operational overhead?",
+    "options": [
+      { "value": "A", "text": "AWS Resilience Hub to assess resilience posture against RTO/RPO, and AWS Systems Manager Automation runbooks to execute recovery steps" },
+      { "value": "B", "text": "AWS Trusted Advisor to review best practices, with manual runbooks stored in a wiki" },
+      { "value": "C", "text": "AWS Config rules to audit resource configuration compliance" },
+      { "value": "D", "text": "AWS CloudTrail to log recovery API calls for later review" }
+    ],
+    "answer": ["A"],
+    "explanation": "Assessing RTO/RPO posture plus automated recovery is the Resilience Hub + SSM Automation pairing. Key A is correct because Resilience Hub defines resilience goals and assesses the workload against them, while SSM Automation runbooks execute repeatable recovery procedures. B (Trusted Advisor) checks best practices but does not measure RTO/RPO, and wiki runbooks are manual. C (Config) audits configuration compliance, not resilience or recovery. D (CloudTrail) records API calls for audit — it neither assesses nor performs recovery.",
+    "source_url": "https://docs.aws.amazon.com/resilience-hub/latest/userguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "AWS Resilience Hub enables you to define your resilience goals, assess your resilience posture against those goals, and implement recommendations for improvement based on the AWS Well-Architected Framework."
+  },
+  {
+    "node": "disaster_recovery",
+    "stem": "A company has implemented multi-Region disaster recovery but has never tested it. Leadership requires regular confidence that failover will work without disrupting production. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Run non-disruptive recovery and failback drills, and use AWS Resilience Hub to validate RTO/RPO targets" },
+      { "value": "B", "text": "Declare DR complete after the initial architecture review without recurring tests" },
+      { "value": "C", "text": "Perform a full production failover every month during business hours" },
+      { "value": "D", "text": "Test only the backup job completion status in CloudWatch, never the restore path" }
+    ],
+    "answer": ["A"],
+    "explanation": "Untested DR is not DR; the requirement is recurring, non-disruptive validation. Key A is correct because regular non-disruptive recovery drills plus Resilience Hub RTO/RPO validation build the required confidence without a production outage. B (one-time review) never exercises failover, so there is no evidence it works. C (monthly full failover in business hours) disrupts production, directly contradicting the non-disruptive constraint. D (backup completion only) proves backups ran, not that you can restore or fail over — the exact failure mode the requirement is guarding against.",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "confidence": "high",
+    "doc_quote": "It is critical to regularly assess and test your disaster recovery strategy so that you have confidence in invoking it, should it become necessary."
+  },
+  {
+    "node": "business_continuity",
+    "stem": "A company with many accounts under AWS Organizations needs one centrally managed backup policy applied across all accounts, so backups stay consistent and compliance is auditable without duplicating plans in each account. Which solution meets these requirements with the LEAST operational overhead?",
+    "options": [
+      { "value": "A", "text": "AWS Backup cross-account management with backup policies that apply backup plans across the organization" },
+      { "value": "B", "text": "A separate AWS Backup plan manually recreated in every account" },
+      { "value": "C", "text": "Native per-service snapshots scheduled by individual team scripts" },
+      { "value": "D", "text": "AWS Backup Audit Manager used without any backup plans" }
+    ],
+    "answer": ["A"],
+    "explanation": "Central governance across accounts is AWS Backup cross-account management. Key A is correct because backup policies automatically apply backup plans across the accounts in the organization, eliminating per-account duplication. B (a plan per account) recreates the exact operational overhead the requirement wants to remove. C (per-service snapshots via scripts) has no central governance or consistent policy. D (Audit Manager alone) reports on compliance but does not create any backups.",
+    "source_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "confidence": "high",
+    "doc_quote": "With cross-account management, you can automatically use backup policies to apply backup plans across the AWS accounts within your organization."
+  },
+  {
+    "node": "business_continuity",
+    "stem": "A financial firm must ensure that even an attacker with root access to the AWS account cannot delete or shorten the retention of its backups. Which solution meets this requirement MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "AWS Backup Vault Lock in compliance mode, which becomes immutable after the grace period" },
+      { "value": "B", "text": "AWS Backup Vault Lock in governance mode, which authorized IAM users can still remove" },
+      { "value": "C", "text": "An IAM policy denying backup:DeleteRecoveryPoint to all roles" },
+      { "value": "D", "text": "S3 bucket versioning on a bucket holding exported backup copies" }
+    ],
+    "answer": ["A"],
+    "explanation": "The requirement is immutability that survives even root, which only compliance-mode Vault Lock provides. Key A is correct because a vault lock in compliance mode cannot be altered or deleted by any user or by AWS once the grace period ends. B (governance mode) can be removed by users with sufficient IAM permissions, so it does not defeat a privileged attacker. C (IAM deny) can be edited or assumed around by a compromised administrator. D (versioning) is not a lock — versions can still be deleted.",
+    "source_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+    "confidence": "high",
+    "doc_quote": "A vault lock in Compliance mode cannot be altered or deleted by any user or by AWS."
+  },
+  {
+    "node": "business_continuity",
+    "stem": "A healthcare company stores regulated records in Amazon S3 that must be protected from deletion or overwrite for seven years, with no user, including the account root user, able to delete them early. Which solution meets this requirement MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "S3 Object Lock in compliance mode with a 7-year retention period on the bucket" },
+      { "value": "B", "text": "S3 Object Lock in governance mode with s3:BypassGovernanceRetention granted to administrators" },
+      { "value": "C", "text": "S3 Versioning alone, with MFA Delete enabled on the bucket" },
+      { "value": "D", "text": "A bucket policy denying s3:DeleteObject to all principals" }
+    ],
+    "answer": ["A"],
+    "explanation": "Seven-year WORM with no root override is S3 Object Lock in compliance mode. Key A is correct because a compliance-mode object version cannot be overwritten or deleted by any user, including root, for the retention period. B (governance mode) allows any principal with the bypass permission to delete, so it does not meet 'no user.' C (MFA Delete) gates deletion behind MFA but does not prevent overwrite and is not a retention lock. D (a deny policy) is itself mutable — anyone who can edit the policy can delete the objects.",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "confidence": "high",
+    "doc_quote": "In compliance mode, a protected object version can't be overwritten or deleted by any user, including the root user in your AWS account."
+  },
+  {
+    "node": "business_continuity",
+    "stem": "A company must guarantee that its Amazon EBS snapshots cannot be deleted by any user or role, even an administrator, for the duration of a retention window, to protect against ransomware and accidental deletion. Which solution meets this requirement MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Lock the snapshots with EBS snapshot lock in compliance mode for the retention duration" },
+      { "value": "B", "text": "Tag the snapshots and add an IAM deny policy that privileged admins can still edit" },
+      { "value": "C", "text": "Copy the snapshots to another account and rely on that account's administrator credentials" },
+      { "value": "D", "text": "Enable EBS fast snapshot restore to protect the snapshots" }
+    ],
+    "answer": ["A"],
+    "explanation": "The requirement is tamper-proof snapshot retention, which is EBS snapshot lock. Key A is correct because a locked snapshot cannot be deleted by any user regardless of their IAM permissions for the lock duration. B (IAM deny) is not immutable — a privileged admin can edit the policy and then delete. C (copy to another account) does not stop that account's own administrators from deleting the copies. D (fast snapshot restore) is a performance feature that speeds volume creation; it offers no deletion protection.",
+    "source_url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshot-lock.html",
+    "confidence": "high",
+    "doc_quote": "While a snapshot is locked, it can't be deleted by any user, regardless of their IAM permissions."
+  },
+  {
+    "node": "business_continuity",
+    "stem": "A team wants to inject controlled failures into a production application to observe how it behaves under fault conditions, with automatic rollback if a defined metric threshold is exceeded. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "AWS Fault Injection Service experiment templates with actions, targets, and stop conditions tied to CloudWatch alarms" },
+      { "value": "B", "text": "Manually terminating EC2 instances in the console during business hours" },
+      { "value": "C", "text": "AWS Config rules that detect non-compliant resources" },
+      { "value": "D", "text": "CloudWatch Synthetics canaries that monitor endpoint availability" }
+    ],
+    "answer": ["A"],
+    "explanation": "Controlled fault injection with an automatic stop is AWS FIS experiment templates. Key A is correct because an experiment template defines the actions, targets, and stop conditions, and a stop condition halts the experiment when a CloudWatch alarm threshold is reached. B (manual termination) injects faults with no template and no automatic rollback, which is exactly the uncontrolled risk the requirement excludes. C (Config) detects configuration drift; it does not inject failures. D (Synthetics canaries) observe availability but never inject faults, so they cannot test the response to failure.",
+    "source_url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "A stop condition is a mechanism to stop an experiment if it reaches a threshold that you define as an Amazon CloudWatch alarm."
+  }
+]

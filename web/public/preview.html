@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cert Coach — Design Preview</title>
+  <link rel="stylesheet" href="/preview.css">
+</head>
+<body>
+  <div class="preview-banner">
+    <span><strong>Design preview</strong> · Editorial Light</span>
+    <span class="banner-note">Static sample · not the study app</span>
+  </div>
+
+  <div class="preview-app" id="previewApp" data-layout="triptych">
+    <header class="preview-topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">CC</div>
+        <div>
+          <div class="brand-name">Cert Coach</div>
+          <div class="brand-sub">Microsoft Fabric Analytics Engineer</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <label class="cert-control"><span>Cert</span><select><option>DP600</option><option>PL300</option></select></label>
+        <span class="phase-pill phase-probe">Probe</span>
+        <span class="top-metric"><strong>62%</strong><span>readiness</span></span>
+        <span class="live-dot">Live</span>
+      </div>
+
+      <div class="layout-switch" role="group" aria-label="Preview layout">
+        <button type="button" data-layout="triptych" class="active">Studio Triptych</button>
+        <button type="button" data-layout="command">Command Center</button>
+      </div>
+    </header>
+
+    <div class="topnav">
+      <button class="active">Study</button>
+      <button>Path</button>
+      <button>Dashboard</button>
+      <button>Theory</button>
+      <button>Logs</button>
+    </div>
+
+    <div class="preview-body">
+      <aside class="side-nav">
+        <div class="side-item active"><span class="side-icon">◈</span><span>Study</span></div>
+        <div class="side-item"><span class="side-icon">↗</span><span>Path</span></div>
+        <div class="side-item"><span class="side-icon">▦</span><span>Dashboard</span></div>
+        <div class="side-item"><span class="side-icon">✦</span><span>Theory</span></div>
+        <div class="side-item"><span class="side-icon">≋</span><span>Logs</span></div>
+        <div class="side-spacer"></div>
+        <div class="side-item"><span class="side-icon">⚙</span><span>Settings</span></div>
+      </aside>
+
+      <main class="preview-main">
+        <div class="crumb-row">
+          <span class="eyebrow">QUESTION 07 / 20</span>
+          <span class="timer">12:45</span>
+        </div>
+
+        <article class="question-panel">
+          <div class="question-meta">
+            <span class="domain-tag">Prepare data</span>
+            <span class="node-tag">direct_lake</span>
+            <span class="question-count">3 options</span>
+          </div>
+          <h1>Which statement describes Direct Lake on OneLake?</h1>
+          <div class="exhibit">
+            <div class="exhibit-art">
+              <span class="art-line art-one"></span>
+              <span class="art-line art-two"></span>
+              <span class="art-line art-three"></span>
+              <span class="art-label">OneLake → VertiPaq</span>
+            </div>
+            <div class="exhibit-caption">Exhibit 1 · Direct Lake path</div>
+          </div>
+
+          <div class="options">
+            <button class="option">
+              <span class="option-key">A</span>
+              <span>Copies Delta files into VertiPaq on a scheduled refresh.</span>
+            </button>
+            <button class="option selected">
+              <span class="option-key">B</span>
+              <span>Loads Delta Parquet column segments into VertiPaq at query time.</span>
+            </button>
+            <button class="option">
+              <span class="option-key">C</span>
+              <span>Translates DAX into SQL and runs the query on the SQL endpoint.</span>
+            </button>
+            <button class="option">
+              <span class="option-key">D</span>
+              <span>Requires an imported aggregation table in a composite model.</span>
+            </button>
+          </div>
+
+          <div class="confidence-row">
+            <span class="field-label">Confidence</span>
+            <div class="confidence">
+              <button>1 guess</button>
+              <button>2 unsure</button>
+              <button class="active">3 confident</button>
+            </div>
+          </div>
+
+          <div class="question-actions">
+            <button class="primary">Submit answer</button>
+            <span class="key-hint">A–H select · Enter submit</span>
+          </div>
+        </article>
+
+        <section class="analytics-strip">
+          <div class="analytics-head">
+            <span class="eyebrow">PATH SNAPSHOT</span>
+            <span class="muted">Target: 85% readiness / 80% coverage</span>
+          </div>
+          <div class="analytics-grid">
+            <div class="stat"><span>Readiness</span><strong>62%</strong><div class="meter"><i style="--value:62%"></i></div></div>
+            <div class="stat"><span>Coverage</span><strong>48%</strong><div class="meter"><i style="--value:48%"></i></div></div>
+            <div class="stat"><span>Due now</span><strong>12</strong><span class="stat-note">Review queue</span></div>
+            <div class="stat"><span>Weakest</span><strong>Semantic</strong><span class="stat-note">Composite models</span></div>
+          </div>
+          <div class="domain-row"><span>Prepare data</span><div class="domain-meter"><i style="--value:68%"></i></div><b>68%</b></div>
+          <div class="domain-row"><span>Semantic models</span><div class="domain-meter"><i style="--value:45%"></i></div><b>45%</b></div>
+          <div class="domain-row"><span>Maintain solutions</span><div class="domain-meter"><i style="--value:57%"></i></div><b>57%</b></div>
+        </section>
+      </main>
+
+      <aside class="preview-rail">
+        <section class="chat-panel">
+          <div class="rail-head">
+            <div><span class="eyebrow">TEACHING</span><h2>Chat</h2></div>
+            <span class="chat-state">ready</span>
+          </div>
+          <div class="chat-log">
+            <div class="msg assistant">Direct Lake reads the Delta/Parquet files in OneLake directly into the semantic model, so it gets import-like speed without an import refresh.</div>
+            <div class="msg user">How is that different from DirectQuery?</div>
+            <div class="msg assistant">DirectQuery keeps no data in the model; it queries the source on every interaction. Direct Lake still holds column segments in memory.</div>
+            <div class="tool-card"><div><strong>cert_theory</strong><span>done</span></div><pre>direct_lake · semantic_models</pre></div>
+          </div>
+          <form class="composer">
+            <textarea rows="2" placeholder="Ask about this question..."></textarea>
+            <div class="composer-row"><span>Enter send · Shift+Enter newline</span><button class="primary small">Send</button></div>
+          </form>
+        </section>
+
+        <section class="coach-log">
+          <div class="rail-head"><div><span class="eyebrow">HISTORY</span><h2>Coach log</h2></div><span class="muted">newest first</span></div>
+          <div class="log-line log-miss"><b>12:42</b><span>graded q_7a1d → MISS · box 1</span></div>
+          <div class="log-line log-pick"><b>12:42</b><span>learner picked B in 18s</span></div>
+          <div class="log-line"><b>12:41</b><span>asked q_7a1d · direct_lake</span></div>
+          <div class="log-line log-teach"><b>12:38</b><span>teach gate → direct_lake</span></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div class="preview-footer">
+    <span class="swatch" style="--c:#2457d6"></span> cobalt
+    <span class="swatch" style="--c:#0f8f7f"></span> teal
+    <span class="swatch" style="--c:#d95c6a"></span> coral
+    <span class="swatch" style="--c:#b87912"></span> amber
+    <span class="preview-footnote">Editorial Light · serif display + sans UI</span>
+  </div>
+
+  <script src="/preview.js"></script>
+</body>
+</html>

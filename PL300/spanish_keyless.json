@@ -1,0 +1,380 @@
+[
+  {
+    "sim_id": "Q233",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un tenant de Power BI que contiene un área de trabajo. El área de trabajo contiene un conjunto de datos llamado datasetA.\nNecesitas crear un informe de tabla dinámica en Microsoft Excel. El informe debe usar datasetA como origen de datos. La solución debe cumplir los siguientes requisitos:\n- Garantizar que el informe se pueda actualizar para obtener los datos\nmás recientes disponibles del servicio de Power BI.\n- Garantizar que todos los datos visibles en datasetA estén disponibles\npara su uso en Excel.\n¿Qué debes hacer para conectar Excel a datasetA, y qué elemento de datasetA será incompatible con la conexión de Excel? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Para que Excel lea el modelo publicado y se pueda actualizar, se conecta con  Analizar en Excel  (o Excel › Obtener datos › Desde Power BI). Excel usa el modelo como origen OLAP y solo puede agregar mediante  medidas explícitas : las columnas numéricas que solo se resumen de forma implícita no se pueden arrastrar a Valores. Comprueba en la imagen cuál es el elemento señalado."
+  },
+  {
+    "sim_id": "Q234",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un tenant de Power BI que aloja los conjuntos de datos que se muestran en la siguiente tabla.\nTienes los siguientes requisitos:\n- Se debe impedir la exportación de informes que contengan Información\nde Identificación Personal (PII).\n- Los datos usados para decisiones financieras deben revisarse y\naprobarse antes de su uso.\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto",
+    "mine": "Las  etiquetas de confidencialidad  (con protección) pueden impedir la exportación del contenido con PII. Para que los datos financieros se revisen antes de usarse, se usa la  certificación  (endorsement) del modelo."
+  },
+  {
+    "sim_id": "Q235",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás usando Microsoft Power BI Desktop para perfilar datos en el Editor de Power Query.\nLos datos de la tabla se muestran como en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Lee la imagen con estas reglas:  Calidad de columna  da % válido/error/vacío.  Distribución de columna  da  distintos  (valores diferentes) y  únicos  (valores que aparecen una sola vez). El perfil se calcula por defecto sobre las primeras 1000 filas, salvo que cambies a \"Generación de perfiles de columnas basada en todo el conjunto de datos\"."
+  },
+  {
+    "sim_id": "Q236",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes el modelo de datos de Power BI que se muestra en el siguiente ejemplo.\nLa tabla Sales tiene las siguientes columnas.\nEl modelo de datos debe admitir el siguiente análisis:\n- Ventas totales por producto por mes en el que se realizó el pedido\n- Cantidades vendidas por producto por día en el que se realizó el pedido\n- Número de transacciones de venta por trimestre en el que se realizó el pedido. Para cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Para analizar por mes, día y trimestre del pedido, la tabla Sales debe estar relacionada con la tabla de fechas por la fecha de pedido (a nivel de día). El recuento de transacciones sale de una medida (COUNTROWS o DISTINCTCOUNT del ID). Comprueba en la imagen qué columnas y relaciones existen."
+  },
+  {
+    "sim_id": "Q238",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nPlaneas crear un informe que mostrará datos de ventas del último año para varias regiones.\nNecesitas restringir el acceso a filas individuales de datos por región mediante el uso de roles.\n¿Qué cuatro acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q240",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás creando un modelo de Power BI en Power BI Desktop.\nNecesitas crear una tabla calculada llamada Numbers que contenga todos los números enteros del -100 al 100.\n¿Cómo debes completar el cálculo DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:   Numbers = GENERATESERIES(-100, 100, 1) . GENERATESERIES crea una tabla de una columna (llamada Value) con todos los enteros entre el inicio y el fin, ambos incluidos, con el incremento indicado."
+  },
+  {
+    "sim_id": "Q241",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes una tabla que contiene una columna llamada Phone. A continuación se muestra una muestra de los datos de la columna Phone.\nNecesitas agregar una nueva columna que contenga los datos en el formato nnn-nnn-nnnn.\n¿Cómo debes completar la fórmula del Editor de consultas? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón M:  se combinan funciones de texto como  Text.Start ,  Text.Middle  y  Text.End  con \"-\" para construir nnn-nnn-nnnn, normalmente tras limpiar los caracteres sobrantes con  Text.Replace / Text.Remove ."
+  },
+  {
+    "sim_id": "Q242",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene dos tablas como se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Comprueba en la imagen la  cardinalidad  (1:* o *:*), la  dirección del filtro cruzado  (única o ambas) y si la relación está  activa  (línea continua) o inactiva (discontinua). Recuerda que el filtro va del lado \"uno\" al lado \"varios\"."
+  },
+  {
+    "sim_id": "Q244",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un modelo semántico de Power BI que contiene dos tablas llamadas Dim Location y Fact Deliveries. Las relaciones entre las tablas están configuradas como se muestra en la siguiente tabla.\nEl modelo contiene una medida con la siguiente fórmula.\nDeliveries = COUNTROWS('Fact Deliveries')\nNecesitas crear una nueva medida que cuente el número de entregas según la ubicación de destino.\n¿Cómo debes completar la expresión DAX? Para responder, arrastra las funciones adecuadas a los destinos correctos. Cada función puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q245",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un área de trabajo de Power BI que contiene un informe de una sola página llamado Sales.\nNecesitas agregar todos los visuales de Sales a un panel (dashboard). La solución debe garantizar que los visuales adicionales que se añadan a la página se agreguen automáticamente al panel.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q248",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nUsas el Editor de Power Query para importar tres tablas llamadas Customers, Address y Country.\nEn el sistema de origen, no todos los clientes tienen una dirección relacionada, pero toda dirección tiene un país relacionado.\nNecesitas combinar las tres tablas en una sola consulta. La solución debe optimizar el rendimiento de actualización de la consulta.\n¿Qué tipo de combinación (join) debes usar para cada operación de fusión? Para responder, arrastra los tipos de combinación adecuados a las operaciones correctas. Cada tipo de combinación puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:  Customers con Address mediante  externa izquierda , porque hay clientes sin dirección y no se pueden perder. Address con Country mediante  interna , porque toda dirección tiene país y la combinación interna es la más eficiente."
+  },
+  {
+    "sim_id": "Q255",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene una tabla llamada Item. La tabla Item contiene una columna llamada Quantity.\nNecesitas crear una consulta DAX que cumpla los siguientes requisitos:\n- El ranking de los artículos debe calcularse según los valores de\nQuantity.\n- El ranking NO debe saltarse números si dos o más artículos tienen el\nmismo valor en Quantity.\n- Si un artículo no está filtrado, el total de Quantity debe mostrar un\nvalor en blanco.\n¿Cómo debes completar la fórmula DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:   IF(ISINSCOPE(Item[Item]), RANKX(ALL(Item[Item]), [Quantity], , DESC, Dense)) .  ISINSCOPE  devuelve FALSE en la fila de total, así que el total queda en blanco.  ALL  compara contra todos los artículos y  Dense  no se salta posiciones en los empates."
+  },
+  {
+    "sim_id": "Q256",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás perfilando datos mediante el Editor de Power Query.\nLa columna AddressLine2 de una tabla llamada Address se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Lee la imagen: Calidad de columna (% válido, error y vacío) y Distribución de columna (distintos y únicos). En AddressLine2 lo habitual es un porcentaje alto de vacíos, porque es un campo opcional."
+  },
+  {
+    "sim_id": "Q257",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo de Power BI con las siguientes tablas:\nProduct (Product_id, Product_Name)\nSales (Order_id, Order_Date, Product_id, Salesperson_id, Sales_Amount)\nSalesperson (Salesperson_id, Salesperson_name, address)\nPlaneas crear la siguiente medida.\nMeasure1 = DISTINCTCOUNT(Sales[ProductID])\nNecesitas crear las siguientes relaciones:\nSales a Product\nSales a Salesperson\nLa solución debe garantizar que puedas usar Measure1 para mostrar el recuento de productos vendidos por cada vendedor.\n¿Cómo debes configurar las relaciones? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:  Sales → Product:  varios a uno , filtro  único . Sales → Salesperson:  varios a uno , filtro  único . Un filtro desde Salesperson llega a Sales, y DISTINCTCOUNT(Sales[ProductID]) cuenta los productos vendidos por cada vendedor sin necesidad de filtros bidireccionales."
+  },
+  {
+    "sim_id": "Q258",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nEstás construyendo un conjunto de datos a partir de un archivo JSON que contiene una matriz de documentos.\nNecesitas importar los atributos como columnas de todos los documentos del archivo JSON. La solución debe garantizar que los atributos de fecha puedan usarse como jerarquías de fecha en informes de Microsoft Power BI.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Solución:  1) Obtener datos ›  JSON . 2) Convertir la lista  a tabla  y  expandir  los registros en columnas. 3) Cambiar el  tipo de datos  de los atributos de fecha a Fecha, que es lo que habilita las jerarquías."
+  },
+  {
+    "sim_id": "Q259",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI.\nNecesitas crear una columna que contenga los ingresos interanuales (YOY). La columna debe contener un ratio del factor de cambio comparado con los ingresos mensuales del año anterior.\n¿Cómo debes completar la fórmula DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   VAR PY = CALCULATE([Revenue], SAMEPERIODLASTYEAR('Date'[Date])) RETURN DIVIDE([Revenue] - PY, PY) . DIVIDE evita el error de división por cero cuando no hay año anterior. Comprueba en la imagen las funciones exactas de cada recuadro."
+  },
+  {
+    "sim_id": "Q262",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI que contiene los campos que se muestran en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Fíjate en los iconos del panel de campos:  Σ  = columna numérica que se resume,  calculadora  = medida,  tabla con fx  = columna o tabla calculada,  globo  = categoría geográfica,  jerarquía  = jerarquía de fecha automática o creada."
+  },
+  {
+    "sim_id": "Q263",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI llamado ModelA que contiene las siguientes columnas:\nTodas las columnas usan el tipo de datos Texto.\nBasándote en el modelo, creas un informe llamado ReportA que contiene las siguientes columnas:\n- OrderID\n- OrderDate\n- CustomerID\n- ShippingAddress\nReportA es el único informe conectado a ModelA.\nDescubres que ReportA tiene problemas de rendimiento causados por el tamaño de ModelA.\n¿Qué debes hacer para optimizar y reducir el tamaño de ModelA? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:   quitar las columnas  que ReportA no usa (solo necesita OrderID, OrderDate, CustomerID y ShippingAddress) y  cambiar OrderDate de Texto a Fecha . Los tipos numéricos y de fecha comprimen mucho mejor que el texto."
+  },
+  {
+    "sim_id": "Q264",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un área de trabajo de Power BI que contiene un modelo semántico y un informe llamado Sales report.\nTodos los usuarios del departamento de ventas tienen asignado el rol Viewer en el área de trabajo.\nEl informe Sales report está configurado como se muestra en el ejemplo Sales report. (Haz clic en la pestaña Sales report.)\nDesde Power BI Desktop, configuras la configuración del informe como se muestra en el ejemplo Report settings. (Haz clic en la pestaña Report settings.)\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Recuerda: un  Viewer  no puede editar el informe. Lo que pueda hacer (exportar datos, personalizar visuales, guardar filtros) depende de la configuración del informe que se ve en la imagen, por ejemplo la opción de \"Permitir a los usuarios personalizar visuales\" o el tipo de exportación permitido."
+  },
+  {
+    "sim_id": "Q265",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico que tiene los permisos que se muestran en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Leer  = ver informes.  Compartir de nuevo  = poder compartir el modelo.  Compilar (Build)  = crear contenido nuevo sobre el modelo (informes, Analizar en Excel). Los permisos de cada grupo en la imagen determinan qué puede hacer."
+  },
+  {
+    "sim_id": "Q267",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás creando un gráfico de líneas en un informe de Power BI como se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Repasa el panel  Análisis  (líneas de referencia, tendencia, previsión) y la  exploración en profundidad  (drill down) de los ejes con jerarquía, para comparar con lo que muestra la imagen."
+  },
+  {
+    "sim_id": "Q271",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nAbres powerbi.com como se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "La etiqueta que aparece junto al nombre del panel es la  clasificación de datos / etiqueta de confidencialidad , y la configura el administrador del inquilino."
+  },
+  {
+    "sim_id": "Q272",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nEstás usando informes existentes para construir un panel (dashboard) que se verá con frecuencia en modo vertical en teléfonos móviles.\nNecesitas construir el panel.\n¿Qué cuatro acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Pasos:  anclar los visuales de los informes existentes a un panel → abrir el panel →  Editar › Diseño para móvil  → reorganizar y redimensionar los mosaicos para la vista vertical del teléfono."
+  },
+  {
+    "sim_id": "Q275",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes una carpeta que contiene 100 archivos CSV.\nNecesitas hacer disponibles los metadatos de los archivos como un único conjunto de datos usando Power BI.\nLa solución NO debe almacenar los datos de los archivos CSV.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente. NOTA: Más de un orden de las opciones de respuesta es correcto. Recibirás crédito por cualquiera de los órdenes correctos que selecciones.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q276",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nPublicas un conjunto de datos que contiene datos de una base de datos local (on-premises) de Microsoft SQL Server.\nEl conjunto de datos debe actualizarse diariamente.\nNecesitas garantizar que el servicio de Power BI pueda conectarse a la base de datos y actualizar el conjunto de datos.\n¿Qué cuatro acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente",
+    "mine": "Solución:  1) Instalar la  puerta de enlace de datos local  (modo estándar) en un equipo con acceso a SQL Server. 2) En el servicio,  agregar el origen de datos  SQL Server a la puerta de enlace, con sus credenciales. 3) En la configuración del modelo semántico, asignarle esa  conexión de puerta de enlace . 4) Configurar la  actualización programada  diaria."
+  },
+  {
+    "sim_id": "Q277",
+    "kind": "hotspot",
+    "has_mine": false,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene los orígenes de datos que se muestran en la siguiente tabla.\nNecesitas configurar los niveles de privacidad de los orígenes de datos.\n¿Qué debes configurar para cada origen de datos? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada respuesta correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q278",
+    "kind": "hotspot",
+    "has_mine": false,
+    "question": "Pregunta Hotspot\nTienes un conjunto de datos importado de Power BI que contiene el modelo de datos que se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q279",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nNota: Esta pregunta forma parte de una serie de preguntas que presentan el mismo escenario. Por comodidad, el escenario se repite en cada pregunta. Cada pregunta presenta un objetivo y opciones de respuesta distintos, pero el texto del escenario es exactamente el mismo en cada pregunta de esta serie.\nInicio del escenario repetido\nTienes una base de datos de Microsoft SQL Server que tiene las tablas que se muestran en el ejemplo Database Diagram.\nPlaneas desarrollar un modelo de Power BI como se muestra en el ejemplo Power BI Model.\nPlaneas usar Power BI para importar datos de 2013 a 2015.\nProduct Subcategory [Subcategory] contiene valores NULL.\nFin del escenario repetido.\nImplementas el modelo de Power BI.\nNecesitas editar la consulta de la tabla Product Category para que coincida con el modelo de Power BI deseado.\n¿Cómo debes completar la consulta avanzada? Para responder, arrastra los valores adecuados a los destinos correctos. Cada valor puede usarse una vez, más de una vez o ninguna.\nEs posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "En M, las consultas se construyen con  let … in , encadenando pasos como  Table.SelectRows  (filtrar, por ejemplo los NULL) y  Table.RemoveColumns / Table.SelectColumns . Compara cada recuadro con el modelo deseado de la imagen."
+  },
+  {
+    "sim_id": "Q281",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nRecibes datos de ingresos que deben incluirse en informes de Microsoft Power BI.\nPrevisualizas los datos de un origen de Microsoft Excel en Power Query como se muestra en el siguiente ejemplo.\nPlaneas crear varios visuales a partir de los datos, incluyendo uno que muestre los ingresos divididos por año y producto.\nNecesitas transformar los datos para poder construir los visuales. La solución debe garantizar que las columnas tengan nombres adecuados para los datos que contienen.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q282",
+    "kind": "hotspot",
+    "has_mine": false,
+    "question": "Pregunta Hotspot\nTienes una dimensión de organización llamada DimOrganizations.\nTienes cuatro tablas relacionadas como se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q283",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes una tabla de Power BI llamada Customer que contiene un campo llamado Email Address.\nDescubres que varios registros contienen la misma dirección de correo electrónico.\nNecesitas crear una columna calculada para identificar qué registros tienen direcciones de correo electrónico duplicadas.\n¿Cómo debes completar la expresión DAX de la columna calculada? Para responder, arrastra los valores adecuados a los destinos correctos. Cada valor puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   IF(CALCULATE(COUNTROWS(Customer), ALLEXCEPT(Customer, Customer[Email Address])) &gt; 1, \"Duplicado\", \"Único\") . ALLEXCEPT quita todos los filtros de la fila salvo el email, así que se cuentan las filas que comparten ese correo."
+  },
+  {
+    "sim_id": "Q284",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nUsas Power BI Desktop para crear un modelo de datos de Power BI y un informe en blanco.\nNecesitas agregar al informe el visual Word Cloud (nube de palabras) que se muestra en el siguiente ejemplo.\nLa solución debe minimizar el esfuerzo de desarrollo.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Solución:  1) En el panel Visualizaciones,  Obtener más objetos visuales . 2) Buscar  Word Cloud  en AppSource y agregarlo. 3) Insertarlo en el informe y arrastrar el campo de texto a Categoría."
+  },
+  {
+    "sim_id": "Q287",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nUsas el Editor de Power Query para previsualizar los datos que se muestran en el siguiente ejemplo.\nConfirmas que los datos siempre comenzarán en la fila 3, y que la fila 3 siempre contendrá los nombres de las columnas.\n¿Cómo debes dar forma a la consulta? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:  1)  Quitar las 2 primeras filas  (Quitar filas superiores, 2). 2)  Usar la primera fila como encabezado , ya que tras quitar dos filas la fila 3 pasa a ser la primera."
+  },
+  {
+    "sim_id": "Q289",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes el modelo de datos de Power BI que se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Revisa en la imagen la cardinalidad, la dirección del filtro y las relaciones activas e inactivas. Un filtro solo se propaga en la dirección indicada por la flecha; con varias relaciones entre dos tablas solo una puede estar activa."
+  },
+  {
+    "sim_id": "Q290",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Caso práctico 4 - Contoso Ltd 2\nIntroducción\nContoso, Ltd. es una empresa de fabricación que produce equipamiento deportivo. Contoso celebra reuniones trimestrales de junta directiva para las que los analistas financieros preparan manualmente informes en Microsoft Excel, incluyendo balances generales y estados de pérdidas y ganancias de cada una de las cuatro unidades de negocio de la empresa.\nEntorno existente\nDatos y orígenes\nLos datos de los informes provienen de los orígenes que se muestran en la siguiente tabla.\nLos datos del balance general no están relacionados con los resultados de pérdidas y ganancias, salvo que ambos se relacionan con fechas.\nDatos del balance general\nLos datos del balance general se importan e incluyen los saldos finales mensuales de cada cuenta en el formato que se muestra en la siguiente tabla.\nLos datos del balance general siempre incluyen una fila para cada cuenta en cada mes.\nDatos del catálogo de productos\nEl catálogo de productos muestra cómo los productos se agrupan en categorías de producto, las cuales a su vez se agrupan en las unidades de negocio. La lista de productos se proporciona en el formato que se muestra en la siguiente tabla.\nLos datos de ingresos se proporcionan a nivel de fecha y producto. Los datos de gastos se proporcionan a nivel de fecha y departamento.\nProblemas de negocio\nHistóricamente, ha tomado a dos analistas una semana preparar los informes para las reuniones trimestrales de la junta. Además, suele haber al menos un problema cada trimestre en el que un valor de un informe es incorrecto debido a una referencia de celda errónea en una fórmula de Excel. En ocasiones, hay resultados contradictorios en los informes porque los productos y departamentos que se agrupan en cada unidad de negocio no están definidos de forma coherente.\nRequisitos\nCambios planeados\nContoso planea automatizar y estandarizar el proceso de generación de informes trimestrales mediante Power BI.\nLa empresa quiere reducir el tiempo que se tarda en generar los informes a menos de dos días.\nLa empresa quiere crear una lógica común para las unidades de negocio, productos y departamentos.\nEsta lógica se usará en todos los informes, incluyendo, entre otros, los informes trimestrales para la junta.\nRequisitos técnicos\nContoso quiere que los informes y conjuntos de datos se actualicen con el mínimo esfuerzo manual.\nLa empresa quiere proporcionar a la junta un único paquete de informes que contenga navegación personalizada y enlaces a información complementaria.\nEl mantenimiento, incluida la actualización manual de datos y accesos, debe minimizarse lo máximo posible.\nRequisitos de seguridad\nLos informes deben estar disponibles para la junta desde powerbi.com. Se usará un grupo de Azure Active Directory (Azure AD) para compartir información con la junta.\nContoso identifica los siguientes requisitos de seguridad para el acceso de los analistas:\n- Los analistas deben poder acceder a todos los datos del balance general y del catálogo de productos.\n- Los analistas deben poder acceder únicamente a los datos de pérdidas y ganancias de su respectiva unidad de negocio.\n- Los analistas deben poder crear nuevos informes a partir del conjunto de datos que contiene los datos de pérdidas y ganancias, pero los informes creados por los analistas NO deben incluirse en los informes trimestrales para la junta.\n- Los analistas NO deben poder compartir los informes trimestrales con nadie.\n- Los analistas NO deben poder crear nuevos informes usando los datos del balance general.\nRequisitos de los informes\nPlaneas relacionar la tabla del balance general con una tabla de fechas en Power BI mediante una relación de varios a uno basada en el último día del mes. Al menos uno de los informes del balance general en el paquete de informes trimestrales debe mostrar los saldos finales del trimestre, así como los del trimestre anterior.\nLa tabla de fechas contendrá las columnas que se muestran en la siguiente tabla.\nLas definiciones y atributos de los productos, departamentos y unidades de negocio deben ser coherentes en todos los informes.\nLa junta debe poder obtener la siguiente información de los informes trimestrales:\n- Tendencias de ingresos a lo largo del tiempo\n- Los saldos finales de cada cuenta\n- Cambios en los pasivos a largo plazo respecto al trimestre anterior\n- El porcentaje de ingresos totales aportado por cada categoría de producto\n- Una comparación de los ingresos trimestrales frente al mismo trimestre del año anterior\n- Los informes deben actualizarse con los datos más recientes antes de las 5 AM cada día.\nPregunta de Arrastrar y Soltar\nUna vez creado el conjunto de datos de pérdidas y ganancias, ¿qué cuatro acciones debes realizar en orden para garantizar que los analistas de unidad de negocio vean los datos de pérdidas y ganancias adecuados? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Solución habitual:  1) En Power BI Desktop, crear un  rol RLS  con un filtro por unidad de negocio (uno por unidad o uno dinámico). 2)  Publicar  el modelo. 3) En el servicio,  agregar los analistas  (sus grupos) al rol correspondiente. 4) Darles el permiso  Build  sobre el modelo de pérdidas y ganancias para que creen sus propios informes."
+  },
+  {
+    "sim_id": "Q291",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un informe de Power BI que contiene cinco marcadores (bookmarks).\nNecesitas agregar al informe un objeto desde el cual los usuarios puedan navegar entre tres marcadores específicos.\n¿Cómo debes completar la tarea? Para responder, arrastra las acciones adecuadas a los pasos correctos.\nCada acción puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:  1) En el panel Marcadores,  agrupar  los tres marcadores. 2) Insertar › Botones › Navegador ›  Navegador de marcadores . 3) En el formato del navegador, seleccionar ese  grupo de marcadores ."
+  },
+  {
+    "sim_id": "Q292",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nPlaneas usar Power BI para crear un informe trimestral de ganancias que cumpla los siguientes requisitos:\n- Destacar el porcentaje del total de ganancias aportado por cada\ncategoría de producto, en dólares y como porcentaje\n- Comparar los márgenes de ganancia entre regiones de venta\n¿Qué tipo de visual debes usar para cada requisito? Para responder, arrastra los visuales adecuados a los requisitos correctos. Cada visual puede usarse una vez, más de una vez o ninguna.\nEs posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución habitual:  para el porcentaje del beneficio total por categoría, en dólares y en %, un  gráfico de anillos o circular  con etiquetas de valor y porcentaje del total. Para comparar márgenes entre regiones, un  gráfico de barras o columnas agrupadas ."
+  },
+  {
+    "sim_id": "Q293",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nEstás preparando un informe financiero en Power BI.\nTe conectas a los datos almacenados en una hoja de cálculo de Microsoft Excel mediante el Editor de Power Query como se muestra en el siguiente ejemplo.\nNecesitas preparar los datos para admitir lo siguiente:\n- Visualizaciones que incluyan todas las medidas de los datos a lo largo del tiempo\n- Cálculos interanuales para todas las medidas\n¿Qué cuatro acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Pasos habituales:  usar la primera fila como encabezado →  anular la dinamización  de las columnas de periodo → renombrar Atributo y Valor → cambiar el tipo a fecha/número. Así las medidas quedan en filas a lo largo del tiempo y se pueden hacer cálculos interanuales."
+  },
+  {
+    "sim_id": "Q295",
+    "kind": "hotspot",
+    "has_mine": false,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI que contiene una página. La página contiene los siguientes visuales:\n- Una tarjeta (card)\n- Una matriz\n- Un gráfico de barras\nNecesitas configurar la página para garantizar que la tarjeta y el gráfico de barras no se vean afectados cuando un usuario profundice (drill down) en la matriz. La tarjeta y el gráfico de barras deben cambiar cuando un usuario seleccione una celda en la matriz.\n¿Qué debes configurar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q296",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un modelo semántico de Power BI.\nNecesitas configurar la seguridad de nivel de fila (RLS) para restringir el acceso a los datos de los usuarios que tienen permisos de Viewer.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Solución:  1) En Power BI Desktop, Modelado ›  Administrar roles  y crear el rol con su expresión DAX de filtro. 2)  Publicar  en el servicio. 3) En el modelo semántico › Seguridad,  agregar los usuarios o grupos  al rol. La RLS solo se aplica a usuarios con rol Viewer (o con acceso compartido)."
+  },
+  {
+    "sim_id": "Q297",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás mejorando un modelo de Power BI que tiene cálculos DAX.\nNecesitas crear una medida que devuelva el total de ventas acumulado del año (year-to-date) hasta la misma fecha del año calendario anterior.\n¿Qué funciones DAX debes usar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   CALCULATE([Total Sales], DATESYTD(SAMEPERIODLASTYEAR('Date'[Date])))  o  TOTALYTD([Total Sales], SAMEPERIODLASTYEAR('Date'[Date])) . Primero desplazas al año anterior y luego acumulas hasta la misma fecha."
+  },
+  {
+    "sim_id": "Q298",
+    "kind": "hotspot",
+    "has_mine": false,
+    "question": "Pregunta Hotspot\nTienes un modelo de datos de Power BI que contiene una tabla llamada Stores. La tabla tiene las siguientes columnas:\n- Store Name\n- Open Date\n- Status\n- State\n- City\nNecesitas crear una columna calculada llamada Active Store Name que cumpla los siguientes requisitos:\n- Cuando el valor de la columna Status sea \"A\", se debe devolver el\nvalor de la columna Store Name.\n- Cuando el valor de la columna Status NO sea \"A\", se debe devolver el\nvalor de la columna Store Name con el prefijo \"Inactive - \".\n¿Cómo debes completar la expresión DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q299",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes una hoja de cálculo de Microsoft Excel que contiene los datos que se muestran en la siguiente tabla.\nPlaneas construir un modelo de datos para un informe de Power BI.\nNecesitas preparar los datos para que estén disponibles para el modelo en el formato que se muestra en la siguiente tabla.\n¿Qué tres acciones debes realizar en orden en el Editor de Power Query? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q301",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene dos tablas llamadas Sales y Forecast. Ambas tablas contienen una columna de fecha.\nNecesitas crear una tabla calculada que cubra el rango de fechas de ambas tablas.\n¿Cómo debes completar la expresión DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   CALENDAR(MIN(MIN(Sales[Date]), MIN(Forecast[Date])), MAX(MAX(Sales[Date]), MAX(Forecast[Date]))) . MIN/MAX con dos argumentos comparan escalares, así que el rango va desde la fecha más antigua hasta la más reciente de ambas tablas."
+  },
+  {
+    "sim_id": "Q302",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene una tabla llamada Opportunity.\nLa tabla Opportunity contiene una columna llamada Qualification. La columna Qualification contiene valores entre 0 y 1.\nNecesitas construir una nueva medida para puntuar las oportunidades en una escala de baja, media y alta.\n¿Cómo debes completar la fórmula DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   SWITCH(TRUE(), [Qualification] &lt; 0.33, \"Low\", [Qualification] &lt; 0.66, \"Medium\", \"High\") . SWITCH(TRUE()) evalúa condiciones en orden y devuelve la primera que se cumple."
+  },
+  {
+    "sim_id": "Q303",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un panel de Power BI llamado DashboardA que contiene un mosaico llamado TileA. TileA contiene un visual de mapa de árbol (treemap) de un informe llamado ReportA.\nNecesitas proporcionar a los usuarios de DashboardA mosaicos adicionales relacionados con el contenido de TileA.\n¿Qué tres acciones debes realizar en orden? Para responder, mueve las acciones adecuadas de la lista de acciones al área de respuesta y ordénalas correctamente.",
+    "mine": "Solución:  1) En DashboardA, abrir el menú (…) del mosaico TileA. 2)  Ver información detallada  (Quick insights / View insights). 3)  Anclar  al panel los visuales de información que interesen."
+  },
+  {
+    "sim_id": "Q304",
+    "kind": "drag-drop",
+    "has_mine": false,
+    "question": "Pregunta de Arrastrar y Soltar\nUsas el Editor de Power Query para cargar dos consultas llamadas Query1 y Query2.\nQuery1 produce el siguiente error.\nQuery2 produce el siguiente error.\n¿Qué tipo de error ocurrió en cada consulta? Para responder, arrastra los tipos de error adecuados a las consultas correctas. Cada tipo de error puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q305",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás creando una visualización de gráfico de columnas.\nConfiguras los grupos como se muestra en el ejemplo Groups. (Haz clic en la pestaña Groups.)\nLa visualización aparece como se muestra en el ejemplo Chart. (Haz clic en la pestaña Chart.)\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Recuerda que la agrupación de tipo  Lista  agrupa valores de texto concretos, y la de tipo  Contenedor (Bin)  agrupa números o fechas en rangos. Los valores no incluidos en ningún grupo van a  \"Otros\"  si está activada esa opción. Contrasta cada afirmación con la imagen."
+  },
+  {
+    "sim_id": "Q306",
+    "kind": "case",
+    "has_mine": false,
+    "question": "Caso práctico 3 - Northwind Traders\nIntroducción. Visión general\nNorthwind Traders es una empresa especializada en la importación de alimentos.\nLa empresa implementó recientemente Power BI para comprender mejor a sus principales clientes, productos y proveedores.\nIntroducción. Problemas de negocio\nEl departamento de ventas depende del departamento de TI para generar informes en Microsoft SQL Server Reporting Services (SSRS). El departamento de TI tarda demasiado en generar los informes y a menudo malinterpreta los requisitos de los informes.\nEntorno existente. Orígenes de datos\nNorthwind Traders usa los orígenes de datos que se muestran en la siguiente tabla.\nSource2 se exporta diariamente desde un sistema de terceros y se almacena en Microsoft SharePoint Online.\nEntorno existente. Hoja de cálculo de clientes\nSource2 contiene una única hoja de cálculo llamada Customer Details. Las primeras 11 filas de la hoja se muestran en la siguiente tabla.\nTodos los campos de Source2 son obligatorios.\nLa columna Address de Customer Details es la dirección de facturación, que puede diferir de la dirección de envío.\nEntorno existente. Base de datos Azure SQL\nSource1 contiene la siguiente tabla:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nLa tabla Orders contiene las siguientes columnas.\nLa tabla Order Details contiene las siguientes columnas.\nLa dirección de la tabla Orders es la dirección de envío, que puede diferir de la dirección de facturación.\nLa tabla Products contiene las siguientes columnas.\nLa tabla Categories contiene las siguientes columnas.\nLa tabla Suppliers contiene las siguientes columnas.\nLa tabla Sales Employees contiene las siguientes columnas.\nCada empleado de la tabla Sales Employees está asignado a una región de ventas. Pueden asignarse varios empleados a cada región.\nRequisitos. Requisitos de los informes\nNorthwind Traders requiere los siguientes informes:\nTop Products\nTop Customers\nOn-Time Shipping\nEl informe Top Customers mostrará los 20 principales clientes según los montos de venta más altos en un mes o trimestre de pedido, categoría de producto y región de ventas seleccionados.\nEl informe Top Products mostrará los 20 principales productos según los montos de venta más altos vendidos en un mes o trimestre de pedido, región de ventas y categoría de producto seleccionados. El informe también debe mostrar qué proveedores suministran los productos principales.\nEl informe On-Time Shipping mostrará las siguientes métricas para un mes o trimestre de envío seleccionado:\nEl porcentaje de pedidos que se enviaron con retraso, por país y región de envío\nClientes que tuvieron múltiples envíos tardíos durante el último trimestre\nNorthwind Traders define los pedidos tardíos como aquellos enviados después de la fecha de envío requerida.\nEl departamento de envíos del almacén debe recibir una notificación si el porcentaje de pedidos tardíos dentro del mes en curso supera el 5%.\nLos informes deben mostrar datos históricos del año calendario en curso y de los últimos tres años calendario.\nRequisitos. Requisitos técnicos\nNorthwind Traders identifica los siguientes requisitos técnicos:\nUn único conjunto de datos debe admitir los tres informes.\nLos informes deben almacenarse en un único área de trabajo de Power BI.\nLos datos del informe deben estar actualizados a las 7 AM hora del Pacífico cada día.\nLos informes deben proporcionar tiempos de respuesta rápidos cuando los usuarios interactúan con una visualización.\nEl modelo de datos debe minimizar el tamaño del conjunto de datos lo máximo posible, cumpliendo a la vez con\nlos requisitos de los informes y los requisitos técnicos.\nRequisitos. Requisitos de seguridad\nEl acceso a los informes debe otorgarse únicamente a grupos de seguridad de Azure Active Directory (Azure AD).\nExiste un grupo de seguridad de Azure AD para cada departamento.\nEl departamento de ventas debe poder realizar las siguientes tareas en Power BI:\nCrear, editar y eliminar contenido en los informes.\nAdministrar permisos de áreas de trabajo, conjuntos de datos e informes.\nPublicar, anular la publicación, actualizar y cambiar los permisos de una aplicación.\nAsignar a los grupos de Azure AD acceso basado en roles al área de trabajo de los informes.\nLos usuarios del departamento de ventas deben poder acceder únicamente a los datos de la región de ventas a la que están asignados en la tabla Sales Employees.\nPower BI tiene la siguiente expresión DAX de filtro de tabla de seguridad de nivel de fila (RLS) para la tabla Sales Employees.\n[EmailAddress] = USERNAME()\nLa RLS se aplicará únicamente a los usuarios del departamento de ventas. Los usuarios de todos los demás departamentos deben poder ver todos los datos.\nPregunta Hotspot\nNecesitas diseñar el modelo de datos y las relaciones para la hoja de cálculo Customer Details y la tabla Orders usando Power BI. La solución debe cumplir los requisitos de los informes.\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": null
+  },
+  {
+    "sim_id": "Q310",
+    "kind": "case",
+    "has_mine": true,
+    "question": "Caso práctico 4 - Contoso Ltd 2\nIntroducción\nContoso, Ltd. es una empresa de fabricación que produce equipamiento deportivo. Contoso celebra reuniones trimestrales de junta directiva para las que los analistas financieros preparan manualmente informes en Microsoft Excel, incluyendo balances generales y estados de pérdidas y ganancias de cada una de las cuatro unidades de negocio de la empresa.\nEntorno existente\nDatos y orígenes\nLos datos de los informes provienen de los orígenes que se muestran en la siguiente tabla.\nLos datos del balance general no están relacionados con los resultados de pérdidas y ganancias, salvo que ambos se relacionan con fechas.\nDatos del balance general\nLos datos del balance general se importan e incluyen los saldos finales mensuales de cada cuenta en el formato que se muestra en la siguiente tabla.\nLos datos del balance general siempre incluyen una fila para cada cuenta en cada mes.\nDatos del catálogo de productos\nEl catálogo de productos muestra cómo los productos se agrupan en categorías de producto, las cuales a su vez se agrupan en las unidades de negocio. La lista de productos se proporciona en el formato que se muestra en la siguiente tabla.\nLos datos de ingresos se proporcionan a nivel de fecha y producto. Los datos de gastos se proporcionan a nivel de fecha y departamento.\nProblemas de negocio\nHistóricamente, ha tomado a dos analistas una semana preparar los informes para las reuniones trimestrales de la junta. Además, suele haber al menos un problema cada trimestre en el que un valor de un informe es incorrecto debido a una referencia de celda errónea en una fórmula de Excel. En ocasiones, hay resultados contradictorios en los informes porque los productos y departamentos que se agrupan en cada unidad de negocio no están definidos de forma coherente.\nRequisitos\nCambios planeados\nContoso planea automatizar y estandarizar el proceso de generación de informes trimestrales mediante Power BI.\nLa empresa quiere reducir el tiempo que se tarda en generar los informes a menos de dos días.\nLa empresa quiere crear una lógica común para las unidades de negocio, productos y departamentos.\nEsta lógica se usará en todos los informes, incluyendo, entre otros, los informes trimestrales para la junta.\nRequisitos técnicos\nContoso quiere que los informes y conjuntos de datos se actualicen con el mínimo esfuerzo manual.\nLa empresa quiere proporcionar a la junta un único paquete de informes que contenga navegación personalizada y enlaces a información complementaria.\nEl mantenimiento, incluida la actualización manual de datos y accesos, debe minimizarse lo máximo posible.\nRequisitos de seguridad\nLos informes deben estar disponibles para la junta desde powerbi.com. Se usará un grupo de Azure Active Directory (Azure AD) para compartir información con la junta.\nContoso identifica los siguientes requisitos de seguridad para el acceso de los analistas:\n- Los analistas deben poder acceder a todos los datos del balance general y del catálogo de productos.\n- Los analistas deben poder acceder únicamente a los datos de pérdidas y ganancias de su respectiva unidad de negocio.\n- Los analistas deben poder crear nuevos informes a partir del conjunto de datos que contiene los datos de pérdidas y ganancias, pero los informes creados por los analistas NO deben incluirse en los informes trimestrales para la junta.\n- Los analistas NO deben poder compartir los informes trimestrales con nadie.\n- Los analistas NO deben poder crear nuevos informes usando los datos del balance general.\nRequisitos de los informes\nPlaneas relacionar la tabla del balance general con una tabla de fechas en Power BI mediante una relación de varios a uno basada en el último día del mes. Al menos uno de los informes del balance general en el paquete de informes trimestrales debe mostrar los saldos finales del trimestre, así como los del trimestre anterior.\nLa tabla de fechas contendrá las columnas que se muestran en la siguiente tabla.\nLas definiciones y atributos de los productos, departamentos y unidades de negocio deben ser coherentes en todos los informes.\nLa junta debe poder obtener la siguiente información de los informes trimestrales:\n- Tendencias de ingresos a lo largo del tiempo\n- Los saldos finales de cada cuenta\n- Cambios en los pasivos a largo plazo respecto al trimestre anterior\n- El porcentaje de ingresos totales aportado por cada categoría de producto\n- Una comparación de los ingresos trimestrales frente al mismo trimestre del año anterior\n- Los informes deben actualizarse con los datos más recientes antes de las 5 AM cada día.\nPregunta Hotspot\nNecesitas crear una medida que devuelva el porcentaje de ingresos por categoría de producto.\n¿Cómo debes completar la medida? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón:   DIVIDE(SUM(Revenue[Amount]), CALCULATE(SUM(Revenue[Amount]), ALL(Product[Category]))) . El denominador quita el filtro de categoría para obtener el total y DIVIDE evita la división por cero."
+  },
+  {
+    "sim_id": "Q311",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás creando informes en Power BI Desktop. El modelo tiene las siguientes tablas.\nExiste una relación entre las tablas.\nPlaneas publicar un informe en el servicio de Power BI que muestre Order_amount por Order_date por Full_name.\nNecesitas garantizar que solo aparezcan en la vista de informe las columnas necesarias para el informe. La solución debe minimizar el tamaño del conjunto de datos que se publica.\n¿Cómo debes configurar las columnas en Power BI Desktop? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Regla:  las columnas que se muestran (Order_amount, Order_date y Full_name) quedan visibles. Las claves usadas en relaciones se  ocultan  (no se pueden borrar). Las columnas que no se usan se  eliminan  para reducir el tamaño."
+  },
+  {
+    "sim_id": "Q314",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nEstás creando un modelo de Power BI para analizar inventario.\nCargas datos en tres tablas llamadas Date, Product e Inventory. La tabla Inventory se relaciona con las tablas Date y Product mediante relaciones de uno a varios.\nLos datos de inventario se registran diariamente sin excepciones. La cantidad de inventario correcta para un producto dado en un mes es el último valor registrado de ese mes.\nNecesitas escribir una medida DAX que muestre el valor correcto de inventario cuando un usuario analiza el inventario por año, mes o fecha.\n¿Cómo debes completar la medida? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Patrón semiaditivo:   CALCULATE(SUM(Inventory[Quantity]), LASTDATE('Date'[Date])) . LASTDATE devuelve el último día del periodo (mes o año), así no se suman los saldos diarios. Si puede haber días sin dato, se usa LASTNONBLANK."
+  },
+  {
+    "sim_id": "Q317",
+    "kind": "drag-drop",
+    "has_mine": true,
+    "question": "Pregunta de Arrastrar y Soltar\nUsas Microsoft Power BI Desktop para previsualizar una consulta en el Editor de Power Query. La consulta contiene una columna llamada Location Name.\nNecesitas identificar la longitud máxima de cada valor en la columna Location Name sin modificar los datos.\n¿Qué acciones debes realizar en orden? Para responder, arrastra las acciones adecuadas al orden correcto. Cada acción puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Solución:  1) Pestaña Vista › activar  Perfil de columna . 2) Seleccionar la columna Location Name. 3) En la distribución de valores, menú (…) ›  Agrupar por › Longitud del texto . Así ves las longitudes sin crear columnas ni modificar los datos."
+  },
+  {
+    "sim_id": "Q319",
+    "kind": "hotspot",
+    "has_mine": true,
+    "question": "Pregunta Hotspot\nTu empresa planea usar Power BI para 20 usuarios del departamento de ventas. Los usuarios realizarán las siguientes tareas:\n- Acceder a una aplicación de Power BI publicada\n- Modificar informes en un área de trabajo de aplicación\n- Compartir paneles creados en Mi área de trabajo\nNecesitas identificar qué licencias de Power BI se requieren para las tareas. La solución debe usar licencias de Power BI (gratuitas) siempre que sea posible.\n¿Qué licencia debes identificar para cada tarea? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "mine": "Para  ver una aplicación  publicada en capacidad compartida hace falta licencia  Pro  (o PPU). Para  editar informes en un área de trabajo , Pro. Para  compartir paneles desde Mi área de trabajo  también hace falta Pro. La licencia gratuita solo sirve para contenido personal o en capacidad Premium/Fabric F64+."
+  }
+]

@@ -1,0 +1,537 @@
+[
+  {
+    "id": "q_6cbaab7c042e31e37f105229099ed1dd",
+    "status": "confirmed",
+    "answer_text": "Split column by delimiter; Set Split into Rows.",
+    "summary": "ProductIDList is comma-separated; splitting into rows gives one ProductCategory/ProductID combination per row. The final answer area selects By delimiter + Set Split into Rows."
+  },
+  {
+    "id": "q_d7c7e7d73edaa9f758b3cc593d99ff94",
+    "status": "confirmed",
+    "answer_text": "Product → ProductSubCategory: Inner; ProductSubCategory → ProductCategory: Left outer",
+    "summary": "Every product has a subcategory; not every subcategory has a parent category. Answer area shows Inner then Left outer."
+  },
+  {
+    "id": "q_e8e439aaa62b10f23e0e00efd4e6d498",
+    "status": "confirmed",
+    "answer_text": "Different values including nulls: 69; non-null values occurring once: 4",
+    "summary": "Column profile shows 69 distinct and 4 unique values. Answer area selects 69 and 4."
+  },
+  {
+    "id": "q_67db0417da160643a2eef85db0840c18",
+    "status": "confirmed",
+    "answer_text": "1) Select Department and Stage and unpivot the other columns; 2) Rename Attribute to School and Value to Score; 3) Group by Department and School and average Score",
+    "summary": "The school columns become rows, then the attribute/value columns are renamed, then grouped to the required output."
+  },
+  {
+    "id": "q_269e813e5001c104908bb43add4010e2",
+    "status": "confirmed",
+    "answer_text": "Remove top rows; Use first row as headers",
+    "summary": "To start at the metric_order row, remove the two rows above it, then promote the first remaining row to headers. The screenshot's final 'Keep top rows' selection is a wrong attempt."
+  },
+  {
+    "id": "q_cfca3f0c5e14a492465982fa6cf82ca3",
+    "status": "confirmed",
+    "answer_text": "Date column: change the data type to Date; amount column: change the data type",
+    "summary": "The date column is text and the amount column has errors. Changing the data type is the prerequisite for Date > Day and fixes the amount error. The screenshot's 'Parse' selection is a wrong attempt."
+  },
+  {
+    "id": "q_63530cef21694b7b38a1052b3b0ffb3a",
+    "status": "confirmed",
+    "answer_text": "1) Use First Row as Headers; 2) Select Department and Product and Unpivot Other Columns; 3) Rename Attribute to Year and Value to Revenue",
+    "summary": "The year columns become rows; the final answer area matches this sequence."
+  },
+  {
+    "id": "q_74a846bea9ba05505c855c9aba2d96d4",
+    "status": "unverifiable",
+    "summary": "The phone-normalization formula in the answer area is too small to read reliably. The intended operation is a text replace/format on the Phone column, but the exact function/offset is not settled."
+  },
+  {
+    "id": "q_fc9cbb976b7b96126bbade8543ed4acf",
+    "status": "confirmed",
+    "answer_text": "Employee review data: Private; Sales opportunities: Organizational",
+    "summary": "Sensitive data that must not be folded is Private; internal shared data is Organizational. Answer area selects Private and Organizational."
+  },
+  {
+    "id": "q_9baeedc57f19cb73e173d8ebfbc20e53",
+    "status": "confirmed",
+    "answer_text": "9 CSV files; removing duplicates by Date reduces the dataset to 10 rows",
+    "summary": "Source.Name has 9 distinct values; Date has 10 distinct values. Answer area selects 9 and 10."
+  },
+  {
+    "id": "q_9aa17e1e45c7b75d59d2d102b43f68ba",
+    "status": "confirmed",
+    "answer_text": "Combine by Merge; on the Categories query, Disable the query load",
+    "summary": "Merge adds CategoryName/CategoryDescription to Products; Categories is only a lookup so its load is disabled."
+  },
+  {
+    "id": "q_bfc62fc040264e3fa4f22e98a36f595b",
+    "status": "confirmed",
+    "answer_text": "Error caused by mismatched data types; desired custom column outcome A1",
+    "summary": "The & operator cannot combine Text and Number; the fix is to convert the number to text, producing A1."
+  },
+  {
+    "id": "q_8cdd8f3c028d068461fecbc0b712192f",
+    "status": "confirmed",
+    "answer_text": "Value: Whole number; Datetime: Date",
+    "summary": "Both columns are stored at a lower cardinality: whole number for Value and Date (no time) for Datetime. Answer area confirms."
+  },
+  {
+    "id": "q_92fefb48e3bd4f3c429f204a09d7a84e",
+    "status": "confirmed",
+    "answer_text": "What customers provide feedback about: Key Phrase Extraction; whether they like the product: Sentiment Analysis; language: Language Detection",
+    "summary": "The three AI Insights services map to the three requested outputs."
+  },
+  {
+    "id": "q_f16877455104621296e90acf41e6d204",
+    "status": "confirmed",
+    "answer_text": "Percentage of errors: Column quality; maximum value: Column profile",
+    "summary": "Column quality shows the error percentage; Column profile shows the max statistic."
+  },
+  {
+    "id": "q_9eb9e337a1332be3fb8de955d2a9b9fc",
+    "status": "confirmed",
+    "answer_text": "1) Import from Excel and select Table1 and Table2; 2) Append Table2 to Table1; 3) Select Table1 and Remove duplicates",
+    "summary": "Append combines the two product lists; remove duplicates produces one column with unique products."
+  },
+  {
+    "id": "q_ef0ddbaff25a7fec0d3f70700459af6a",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "Access a published app: Power BI (free); modify a report in an app workspace: Power BI Pro; share dashboards created in My Workspace: Power BI Pro",
+    "summary": "App consumers can use the free license; editing app-workspace content and sharing My Workspace dashboards require Pro."
+  },
+  {
+    "id": "q_6493be77bf724627e20f5ab9542478c8",
+    "status": "confirmed",
+    "node": "bookmarks_navigation",
+    "answer_text": "Minimum number of bookmarks: 2; property: Display",
+    "summary": "Two views need two bookmarks; Display captures the visibility of the two containers on the same page. The screenshot shows Current page, which is a wrong attempt."
+  },
+  {
+    "id": "q_bad7efb71fbf576c221a4a1f300e89f5",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "Type: Multi-row card; format: Set Stepped layout to Off",
+    "summary": "The exhibit is a multi-row card with the stepped layout turned off."
+  },
+  {
+    "id": "q_c07a14a8e5fcd0275ab25968f1bfe5f1",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "KPI visual; Indicator: Sales[sales_amount]; Trend axis: Date[month]; Target goals: Targets[sales_target]",
+    "summary": "KPI visual with sales as the indicator, month as the trend axis, and sales target as the goal."
+  },
+  {
+    "id": "q_8f65750609bde07b0f4591ab24392ff0",
+    "status": "confirmed",
+    "node": "transformations",
+    "answer_text": "1) Select Transpose; 2) Select the Month and MonthNumber columns; 3) Select Unpivot other columns",
+    "summary": "Transpose the year columns, keep Month/MonthNumber, and unpivot the remaining year columns."
+  },
+  {
+    "id": "q_13a987ef9a814286f0d2180baecc80ac",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "Indicator: Sales[sales_amount]; Trend axis: Date[month]; Target goals: Targets[sales_target]",
+    "summary": "KPI field wells confirmed by the answer area."
+  },
+  {
+    "id": "q_ed20a5dbc455706ba41527c6bd5e4920",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "Percentage of total profits by product category: Pie chart; profit margins across sales regions: Stacked bar chart",
+    "summary": "Pie for part-to-whole by category; stacked bar for comparison across regions."
+  },
+  {
+    "id": "q_8d67bae66e672d0251910be7368bfe94",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "1) Download the PBIVIZ file for the Word Cloud visual from Microsoft AppSource in a web browser; 2) Populate the Category, Value, and Excludes fields; 3) Format the data colors and title",
+    "summary": "Word Cloud custom visual fields are Category, Value, and Excludes. The screenshot selects drillthrough fields, which is a wrong attempt."
+  },
+  {
+    "id": "q_31c4069440f911dd04e61a8fc7503119",
+    "status": "confirmed",
+    "node": "distribution",
+    "answer_text": "Grant access by: Using an app; grant access to: A mail-enabled security group",
+    "summary": "An app is the distribution mechanism; a mail-enabled security group is the audience."
+  },
+  {
+    "id": "q_ccfa1bf9ddb54c647cd480276753b7e1",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "CALCULATE(COUNTROWS(Customer), ALL(Customer), Customer[Email Address] = Email)",
+    "summary": "Counts rows for the same email after removing the Customer filter; ALL(Customer) is the key. Answer area confirms CALCULATE/COUNTROWS/ALL."
+  },
+  {
+    "id": "q_c18760524e2139c1b293477cd41cfb1d",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "CALCULATE(DISTINCTCOUNT(Product[ProductCategory]), Sales)",
+    "summary": "Restrict Product to categories with sales rows in the current date context. The screenshot shows Date as the filter, which does not filter Product; Sales is the correct filter."
+  },
+  {
+    "id": "q_35f6808b79ae8324457d676fdb3126bf",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "Base value: Total Sales; Date: Date; Period: Months",
+    "summary": "Quick measure rolling average over a monthly period, based on Total Sales and the Date column."
+  },
+  {
+    "id": "q_7708ab1539e45dd1e3a51f73ee3f9787",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "CALCULATE([Sales], KEEPFILTERS('Unit'[Color] = blue))",
+    "summary": "KEEPFILTERS preserves the existing Unit[Color] filter instead of replacing it. The screenshot selects CROSSFILTER, which changes relationship direction and is wrong."
+  },
+  {
+    "id": "q_3678e46db1cb6a8c570240e0d18a5eb2",
+    "status": "unverifiable",
+    "node": "model_performance",
+    "summary": "The relationship key between Product and Sales is not visible, so whether removing ProductID from Sales breaks the relationship cannot be settled. The answer area shows Yes/Yes/No."
+  },
+  {
+    "id": "q_c88aebdd9890e891f32d7cc5dba59572",
+    "status": "confirmed",
+    "node": "calculated_columns_tables",
+    "answer_text": "Value: Total Sales This Year; Maximum value: Total Sales Last Year; Target value: Total Sales Last Year",
+    "summary": "Gauge measure mapping confirmed by the answer area."
+  },
+  {
+    "id": "q_5d8c71b6c4edd14a36b1dc18ad4ff23d",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(Product[ProductCategoryName])))",
+    "summary": "DIVIDE with ALLSELECTED removes the category filter for the denominator while respecting the outer slicer context."
+  },
+  {
+    "id": "q_91f8de97c2337fe0fff3328b9651d2ce",
+    "status": "confirmed",
+    "node": "calculated_columns_tables",
+    "answer_text": "CALENDAR(MAX(Sales[Date]), MIN(Forecast[Date]))",
+    "summary": "A calculated table spanning the earliest forecast date to the latest sales date."
+  },
+  {
+    "id": "q_9c430f9e8e5b3004a50ffc22be197fcc",
+    "status": "confirmed",
+    "node": "time_intelligence",
+    "answer_text": "CALCULATE(SUM(Sales[Sales Amount]), SAMEPERIODLASTYEAR(Sales[Sales Date]))",
+    "summary": "Previous-year total using SAMEPERIODLASTYEAR over the Sales date column."
+  },
+  {
+    "id": "q_dd3264a626c53c8d2221a2107b77ebb5",
+    "status": "confirmed",
+    "node": "calculated_columns_tables",
+    "answer_text": "IF(Opportunity[Qualification] < 0.5, Low, IF(Opportunity[Qualification] > 0.7, High, Medium))",
+    "summary": "Nested IF: less than 0.5 Low, greater than 0.7 High, otherwise Medium."
+  },
+  {
+    "id": "q_2ad3b29a87adad889907d43aae46288e",
+    "status": "confirmed",
+    "node": "calculated_columns_tables",
+    "answer_text": "VAR SalesTotal = Sales[Sales]; VAR FilterSegment = FILTER('Transaction Size', AND('Transaction Size'[Min] <= SalesTotal, 'Transaction Size'[Max] >= SalesTotal)); VAR Result = CALCULATE(DISTINCT('Transaction Size'[Transaction Size]), FilterSegment); RETURN Result",
+    "summary": "FILTER selects the band whose Min/Max contains the sales total; AND combines the bounds; CALCULATE applies the segment filter."
+  },
+  {
+    "id": "q_b93e181112797e950e95bb756593b315",
+    "status": "confirmed",
+    "node": "time_intelligence",
+    "answer_text": "TOTALYTD([Total Sales], 'Date'[Date])",
+    "summary": "Year-to-date total using the marked Date table."
+  },
+  {
+    "id": "q_21e97ae354a27cd59e877551b8a04739",
+    "status": "confirmed",
+    "node": "time_intelligence",
+    "answer_text": "CALCULATE(SUM(Sales[Sales]), DATESBETWEEN('Calendar'[Date], startyear, enddate))",
+    "summary": "PYTD uses CALCULATE + SUM with a DATESBETWEEN filter over the calculated start/end dates."
+  },
+  {
+    "id": "q_14fa68ff235b3c94068e5f732163807a",
+    "status": "confirmed",
+    "node": "rls_security",
+    "answer_text": "Human Resources: [Manager] = CFO; Country: True()",
+    "summary": "RLS table filters: the HR role filters on Manager; the Country role uses True() to allow all rows."
+  },
+  {
+    "id": "q_ed94e1fb34fb25ccc5a920aa66003c61",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "CALCULATE(COUNTROWS(Employees), ISBLANK(Employees[TermDate]))",
+    "summary": "Active employees are those with a blank TermDate; CALCULATE applies the ISBLANK filter."
+  },
+  {
+    "id": "q_b13b3e80a226a04f67fb7d28ce240a9d",
+    "status": "confirmed",
+    "node": "dax_measures_calculate",
+    "answer_text": "CALCULATE(SUM(Transactions[Amount]), TOPN(50, Transactions, Transactions[Amount], DESC))",
+    "summary": "TOPN returns the 50 highest-amount transactions; CALCULATE sums their Amount."
+  },
+  {
+    "id": "q_0abe1a20869474d0b2af352bdcf027f1",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "On-premises gateway: Yes; scheduled refresh: Yes; Basic authentication: No",
+    "summary": "The answers require a gateway and a schedule; Basic authentication is not supported for this dataset connection."
+  },
+  {
+    "id": "q_5fe2ba33fa2c70ba113baf8b40769c7a",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "Data classification shorthand: Insurance Data; dataset: Insurance Data",
+    "summary": "The Q&A page is in the Insurance Data workspace; the final answer area selects Insurance Data for both the classification shorthand and the dataset."
+  },
+  {
+    "id": "q_23a391bea581824f5deb603396c4b792",
+    "status": "confirmed",
+    "node": "distribution",
+    "answer_text": "Open powerbi.com; open the Sales report; pin the page",
+    "summary": "Pinning the page adds all visuals on the page to the dashboard in one action."
+  },
+  {
+    "id": "q_efe8d7c1c0a52196915f0124412f234d",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "CONTOSO dataset consumed directly by the CONTOSO BIKE report; the Realtime dashboard depends on three datasets",
+    "summary": "Lineage: the dataset feeds the report; the Realtime dashboard draws from the three upstream datasets."
+  },
+  {
+    "id": "q_6f10c7fc22bf4cdec174dd6e23f3743e",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "Finance group: use Analyze in Excel with the semantic model; corp group: grant the Read permission for the semantic model",
+    "summary": "Finance has Read+Build; corp has Reshare, which lets it grant Read."
+  },
+  {
+    "id": "q_70ec5862832d472b54d4e52952f63042",
+    "status": "confirmed",
+    "node": "data_profiling_cleaning",
+    "answer_text": "Percentage of errors: Column quality; count of empty values: Column quality",
+    "summary": "Column quality shows valid/error/empty percentages for the column."
+  },
+  {
+    "id": "q_528276ef79e4bbc6ca1fe7b2999137f6",
+    "status": "confirmed",
+    "node": "transformations",
+    "answer_text": "Column: Region; action: Fill down",
+    "summary": "Fill down propagates the first non-blank Region value to the blank rows below it."
+  },
+  {
+    "id": "q_d57476351c7506dbde81d8b8a38f0c02",
+    "status": "confirmed",
+    "node": "data_profiling_cleaning",
+    "answer_text": "20 values occur only once; the Pear, Flowering species is found more often than Elm, American",
+    "summary": "Unique count is 20; the value distribution bars place Pear, Flowering above Elm, American."
+  },
+  {
+    "id": "q_9f4633873b0c8c0a2a040da7bd496d16",
+    "status": "confirmed",
+    "node": "data_profiling_cleaning",
+    "answer_text": "Gain insight: Column quality; resolve errors: Replace Errors",
+    "summary": "Column quality exposes the errors; Replace Errors resolves them."
+  },
+  {
+    "id": "q_d22d7cb196cfcf454cd6c8d75cb344c3",
+    "status": "confirmed",
+    "node": "model_performance",
+    "answer_text": "51 rows; changing Summarize By will reduce the number of rows",
+    "summary": "UnitsInStock has 51 unique values and Summarize By is None; adding it to a table shows 51 rows. Summarizing reduces the row count."
+  },
+  {
+    "id": "q_65ab02282829eda5a53a18803037a81c",
+    "status": "confirmed",
+    "node": "relationships",
+    "answer_text": "Relationship required: Yes; data type must be Text: No; Region must come from Orders: No",
+    "summary": "CustomerID links the tables; the types must match but need not be Text; Region belongs to Customer Details."
+  },
+  {
+    "id": "q_116d9fc5fec8ed2fd7ac18a48a151cdf",
+    "status": "confirmed",
+    "node": "relationships",
+    "answer_text": "One-to-many relationship between Sales Employees and the Customer Details worksheet",
+    "summary": "One employee owns many customers; the relationship supports the RLS filter."
+  },
+  {
+    "id": "q_c66fabb02f98c46e4b0997e35116de35",
+    "status": "confirmed",
+    "node": "relationships",
+    "answer_text": "RELATED() from Sales to CityData: Yes; ALL(Sales) measure per state: Yes; table visual shows TX: No",
+    "summary": "RELATED works from the many side to the one side; the CityData filter still applies per state; TX has no CityData row so it does not appear."
+  },
+  {
+    "id": "q_53360c6113352230db611cc44aaef49d",
+    "status": "confirmed",
+    "node": "relationships",
+    "answer_text": "List of the distinct StoreID values; a Sales[StoreID] page filter affects all tables related to Sales",
+    "summary": "A table visual displays a list of distinct values, not a count. The Sales filter propagates to related tables. The screenshot shows distinct count, which is a wrong attempt."
+  },
+  {
+    "id": "q_c9224fc5af2598f374d647c4984552fb",
+    "status": "confirmed",
+    "node": "workspaces_apps",
+    "answer_text": "On-premises gateway: Yes; scheduled refresh: Yes; Basic authentication: No",
+    "summary": "Duplicate of the gateway/refresh/authentication item; same answers."
+  },
+  {
+    "id": "q_e03d564c4538c618a1f34f78d8cae76f",
+    "status": "confirmed",
+    "node": "table_design_load",
+    "answer_text": "Append Queries as New; disable loading the original two queries to the data model",
+    "summary": "Append combines the two same-shaped Customer tables into a new query; the originals are staging queries and should not load."
+  },
+  {
+    "id": "q_c9719a54aa6b0bcf49f6b31274ad788c",
+    "status": "confirmed",
+    "node": "table_design_load",
+    "answer_text": "Reference the All Sales query to create Sales Fact; clear Enable data load for All Sales",
+    "summary": "Reference shares the upstream query; the All Sales staging query should not load into the model."
+  },
+  {
+    "id": "q_90e3fbfec14584b2bc915e23fca1cfea",
+    "status": "confirmed",
+    "node": "table_design_load",
+    "answer_text": "2018 columns: Yes; 2019 columns: Yes; Data Type Detection based on first 200 rows improves import times: No",
+    "summary": "Combining files includes the columns across the extracts; first-200-rows detection risks misclassification and does not improve reliability."
+  },
+  {
+    "id": "q_f91c460542ff1a2504c47f1c472d04cc",
+    "status": "confirmed",
+    "node": "storage_mode_selection",
+    "answer_text": "Customer: Dual; Date: Dual; Sales: DirectQuery; SalesAggregate: Import",
+    "summary": "Dual dimensions serve both paths; the large Sales fact is DirectQuery; the aggregate table is Import."
+  },
+  {
+    "id": "q_de1b1c93f5539abb4cfc721a8990453e",
+    "status": "confirmed",
+    "node": "storage_mode_selection",
+    "answer_text": "Customer: Dual; Geography: Dual",
+    "summary": "Set the dimensions to Dual to avoid limited relationships across DirectQuery/Import tables."
+  },
+  {
+    "id": "q_6afd688fd385027d45a731f0937f064b",
+    "status": "confirmed",
+    "node": "storage_mode_selection",
+    "answer_text": "DimCustomer: Dual; FactSales: DirectQuery; FactMarketingEmail: Import",
+    "summary": "Dual customer dimension, DirectQuery for the minute-level 500M-row fact, Import for the small daily fact."
+  },
+  {
+    "id": "q_703cf9e674cba8158e5342c8df9bb0e5",
+    "status": "confirmed",
+    "node": "relationships",
+    "answer_text": "Assume Referential Integrity improves query performance; the model is a star schema",
+    "summary": "The many-to-one relationships form a star; assuming referential integrity lets the engine skip null checks."
+  },
+  {
+    "id": "q_5d049117e904bf72be3a36ef89f61115",
+    "status": "confirmed",
+    "node": "model_performance",
+    "answer_text": "Time to retrieve data from the source: DAX query; time waiting for other visuals: Other",
+    "summary": "Performance Analyzer buckets the source retrieval under the DAX query and inter-visual waiting under Other."
+  },
+  {
+    "id": "q_7d0a505b083ab4f379627564e2d91f39",
+    "status": "confirmed",
+    "node": "model_performance",
+    "answer_text": "1) Add ProductName from the text between the third and fourth > symbol; 2) create the hierarchy ProductCategory → ProductSubcategory → Manufacturer → ProductName → ProductSpecifications; 3) replace ProductDescription in the report with the hierarchy",
+    "summary": "Extract the product name, build the hierarchy, then use it in the report."
+  },
+  {
+    "id": "q_8eafebb32039cf28ca27195088947f73",
+    "status": "confirmed",
+    "node": "model_performance",
+    "answer_text": "Slowest load time: Adoption Button; waits longest for other visuals: August 2024 Active and Enabled Users",
+    "summary": "Performance Analyzer timings identify the slowest visual and the visual with the largest Other wait."
+  },
+  {
+    "id": "q_031122152334af3a6078da51b144d8fe",
+    "status": "confirmed",
+    "node": "model_performance",
+    "answer_text": "Summarizing by CustomerID/OrderID/OrderDate: No; removing CustomerID: No; removing UnitPrice and Discount: Yes",
+    "summary": "The required analysis needs order/customer grain; UnitPrice and Discount are not needed when total sales is stored."
+  },
+  {
+    "id": "q_d66280e925cca583c33924699a7a2643",
+    "status": "confirmed",
+    "node": "visual_selection",
+    "answer_text": "Segmented into 10 groups: Yes; split into deciles: No; to increase bin size, decrease bin count: Yes",
+    "summary": "Bin count 10 creates 10 equal-width groups, not deciles; bin size and bin count move inversely."
+  },
+  {
+    "id": "q_8b80a00c214b5fca9300ac55a3530a70",
+    "status": "confirmed",
+    "node": "star_schema_model",
+    "answer_text": "Teacher First Name: Class dimension; Period Number: Class dimension",
+    "summary": "The Class dimension contains the teacher and period attributes; no separate teacher/period dimensions are needed."
+  },
+  {
+    "id": "q_1b63156df7447c83cb52609ecd7a8a15",
+    "status": "confirmed",
+    "node": "rls_security",
+    "answer_text": "Human Resources: [Email] = userprincipalname(); Country: [Country] = \"USA\"",
+    "summary": "HR uses dynamic RLS on the email; the Country role filters to USA."
+  },
+  {
+    "id": "q_264277f4e59c695252614ca55facb9d8",
+    "status": "confirmed",
+    "node": "report_design",
+    "answer_text": "Report1: Power BI paginated (.rdl); Report2: Power BI (.pbix)",
+    "summary": "Paginated reports are optimized for printing and scheduled delivery; the interactive report stays a .pbix."
+  },
+  {
+    "id": "q_062a66cc07788c6bed1c0e8b19f56ce2",
+    "status": "confirmed",
+    "node": "transformations",
+    "answer_text": "Row label: Cost Center; key column: ID; is featured table: Yes",
+    "summary": "Organizational data types need a row label, a key column, and the featured-table flag."
+  },
+  {
+    "id": "q_9c5de3f15ca963657332dcd48565d41d",
+    "status": "confirmed",
+    "node": "gateway_refresh",
+    "answer_text": "Data sources: 2; license mode: Premium Per User (PPU)",
+    "summary": "Two data sources and a PPU workspace are required for this refresh setup."
+  },
+  {
+    "id": "q_f57d785f96166b1027f5e4d9d003924f",
+    "status": "confirmed",
+    "node": "analytics_features",
+    "answer_text": "Analyze: Total Sales; explain by: Occupation; expand by: City",
+    "summary": "Key Influencers analyzes Total Sales, explains by Occupation, and expands by City."
+  },
+  {
+    "id": "q_1e072c6e366fb426476a1ea09bfbe2a3",
+    "status": "confirmed",
+    "node": "date_table",
+    "answer_text": "An M custom column; Date.EndOfMonth(#date([Year], [Month], 1))",
+    "summary": "M has Date.EndOfMonth; a Power Query custom column computes the month-end date."
+  },
+  {
+    "id": "q_0cecbc22db318416e74e66c669b37adc",
+    "status": "confirmed",
+    "node": "date_table",
+    "answer_text": "ROLLUP(Sales, Date[Year], \"Sales\", SUM(Sales[Sale]))",
+    "summary": "ROLLUP groups by year and adds the total row for the calculated summary table."
+  },
+  {
+    "id": "q_77df5d69f6faa034dfd0426d04d20878",
+    "status": "confirmed",
+    "node": "rls_security",
+    "answer_text": "Sales model requires a sensitivity label: Yes; Operations must be certified: No; Finance requires a label: Yes",
+    "summary": "Sales and Finance contain sensitive data; Operations does not require certification."
+  },
+  {
+    "id": "q_78a90c213a9f4df93aca30e0784da7d7",
+    "status": "confirmed",
+    "node": "report_design",
+    "answer_text": "1) Open the Background color dialog; 2) set Format style to Rules; 3) add and configure a rule for each value range",
+    "summary": "Conditional background colors by range use Rules and one rule per range."
+  },
+  {
+    "id": "q_5cd645c68bc96072d836cc5631f1366e",
+    "status": "confirmed",
+    "node": "analytics_features",
+    "answer_text": "Chart type: Line; chart configuration: Populate the axis with a date field",
+    "summary": "Anomaly detection requires a line chart with a date axis."
+  }
+]

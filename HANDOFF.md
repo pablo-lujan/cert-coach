@@ -1,0 +1,698 @@
+# Cert Coach — Handoff
+
+One file, two parts, **two different lifecycles**.
+
+- **Part 1 — current state.** Rewritten in place. If it disagrees with Part 2, Part 1 wins.
+- **Part 2 — log.** Append-only. Never edit a past entry; add a new numbered one at the end.
+
+They live together so there is one file to open, and stay separate sections because
+history you are allowed to rewrite is not history. (Merged 2026-10-27 from the old
+HANDOFF/HANDSOFF pair: one was the state sheet, the other the log.)
+
+Last verified: **2026-11-03** · 123 tests · steward clean · all four certs `validate` PASS ·
+`cert-coach-web@0.1.2` on npm · 15 sim runs · PL-300 375 answer-verified · 0 gradeable pending ·
+38 real-exam hotspot items recovered from the simulator (authentic screenshots + keys; all 38 doc-confirmed) ·
+hot-area + active-screen authored (Power BI UI mockups) · case-study exhibits inlined into scenario tabs.
+Workspace: `C:\palujan\files\projects\10_projects\cert-coach`.
+
+---
+
+# Part 1 — Current state
+
+## 1. What this is
+
+A local certification coach. It turns a verified question bank + an official-docs
+DAG into a study loop, and it is honest about what it does not know.
+
+- **Product**: `web/` — a study console (Study, **Exam**, Path, Dashboard, Theory, Logs, optional chat)
+  backed by a server-owned loop, plus a TUI/agent layer in `.pi/`.
+- **Deterministic core**: `engine/` — ingest, validate, verify, readiness, Leitner boxes.
+- **Published**: `cert-coach-web@0.1.2` on npm, **code only** (banks never ship).
+- **Portable**: `npx cert-coach-web --cert <CODE>`.
+
+Four certifications are live:
+
+| Cert | Items | Gradeable + verified | verified ledger | DAG nodes | Readiness now |
+|---|---:|---:|---|---:|---|
+| `DP600` | 124 | 117 | 112 confirmed · 5 corrected · 7 unverifiable | 38 | 0.212 (cov 0.581) |
+| `PL300` | 532 | 375 | 370 confirmed · 5 corrected · 157 unverifiable · 0 pending | 27 | 0.000 (clean) |
+| `DATABRICKSDA` | 106 | 91 | 88 confirmed · 3 corrected · 15 unverifiable | 36 | not started |
+| `SAPC03` | 111 | 110 | 110 confirmed · 1 unverifiable | 21 | 0.488 (cov 0.13) — floor, see `SAPC03/CONTEXT.md` |
+
+The DP600 numbers above are **contaminated**: they come from clicking through
+the UI to test it, not from studying. PL300's `progress.json` was re-seeded (0 attempts),
+so its readiness is clean at 0.000. `npm run reset -- <CERT> --apply` clears a cert
+(dry run by default, backs up to `_backups/`). `DATABRICKSDA`, `PL300` and `SAPC03` are clean.
+
+---
+
+## 2. The rules that must not bend
+
+1. **Official docs are truth; dumps are signal.** Only `verification.status = confirmed | corrected` is graded. `unverifiable` = study-only.
+2. **Never read `bank.json` to answer a question** during a study session. `cert_ask` asks the user through the UI.
+3. **Never answer for the learner.** One question, stop, wait.
+4. **`progress.json` has one owner**: the extension in the TUI, `StudyLoop` in the web console. Never hand-edit it.
+5. **Never reset real progress.** Simulations and tests work on copies.
+6. **Verify before asserting.** Two facts changed mid-project because someone re-fetched the source: SAP-C02 retires 2026-11-16 (owner chose SAP-C03, whose guide restructures the exam to five domains and a 720 pass mark), and 75 exam questions = **65 scored + 10 unscored**, not 75 scored.
+
+---
+
+## 3. How to run everything
+
+```bash
+npm test                     # 114 tests + steward --fast (index, paths, secrets)
+npm run test:e2e:playwright  # 4 browser E2E (1 real-model spec skipped)
+npm run test:colleague       # keyless install → study session, end to end
+npm run test:package         # pack, install, exercise every script
+```
+
+```bash
+# study console (opens a token URL; loopback only)
+node web/bin/cert-coach-web.mjs --cert DATABRICKSDA --workspace . --no-open
+
+# operator scripts
+npm run reset -- DP600 --apply        # clear a cert's attempts (dry run without --apply)
+npm run index                         # regenerate docs/SCRIPTS.md
+npm run steward                       # full Tier-1 audit
+npm run steward -- --seed             # freeze today's state as the accepted baseline
+npm run steward -- --selftest         # prove each detector fires on a planted defect
+npm run steward -- --selftest
+
+# simulation (no model, no network, no cost)
+npm run sim:b                         # persona B, 60 learners
+node sim/run.mjs --persona b --learn 0.40 --seeds 20 --questions 80 --sessions 3
+```
+
+**No API key is needed to study.** Chat is the only key-gated feature; without a key
+the console says so and everything else works (`web/server/provider-key.mjs`).
+
+---
+
+First-run model setup (optional — chat only, study never needs a key):
+
+```bash
+node engine/scripts/configure-openrouter.mjs --key sk-or-v1-...   # free OpenRouter key
+```
+
+`pi` is auto-installed on first run if missing (bundled npm dependency; the server
+runs the install and retries).
+
+## 4. Distribution — three tiers
+
+| Tier | Contents | Command |
+|---|---|---|
+| **Public** | `.pi/` + `engine/` + `web/` + docs (**no banks**) | `npm pack` → `cert-coach-web-0.1.2.tgz`, 73 files |
+| **Internal** | public + docs + sim + steward + all four cert workspaces (raw + vision_assets) | `powershell -File engine/scripts/export_private.ps1 -Out <path>.zip` → 1575 entries, 96 MB, progress reset |
+| **Owner-only** | `progress.json` (reset on export unless `-KeepProgress`), `.cert-coach/`, keys | never |
+
+The internal export is shareable inside the organisation (it contains the banks). It
+asserts that `AGENTS.md` landed in staging and aborts otherwise, because a silent empty
+archive is worse than a failed export. Verify an archive with: entry count, zero
+backslashes in entry names, `progress.json` present-but-reset in all four certs, and no
+`.cert-coach/`, `node_modules/`, `sim/runs/`, `tmp/`.
+
+Npm returns `PUT 202` and the registry lags ~2.5 min; poll
+`registry.npmjs.org/cert-coach-web/<version>` before concluding a publish failed.
+Banks and raw dumps must never enter the public package.
+
+## 5. The four agents, and the one lesson that unifies them
+
+Each is trustworthy only as far as the **oracle** it can check itself against:
+
+| Agent | Oracle | May claim |
+|---|---|---|
+| **coach** (`StudyLoop`) | none | an estimate; unproven against humans |
+| **sim** (`sim/`) | latent ground truth **we authored** | internal consistency only |
+| **verifier** (`cert_verify`, `verify_queue`) | official docs + quoted evidence | truth by citation; canary-tested |
+| **steward** (`engine/scripts/steward.mjs`) | none — manufactured as a frozen baseline | non-regression, not quality |
+
+Corollary used throughout: **a detector that has never been shown to fire is a detector
+you do not have.** The verifier has planted wrong answers; the steward has `--selftest`.
+
+---
+
+## 6. Simulation: what it found (and what it cannot say)
+
+Persona B = Databricks analyst with Spark/SQL/PySpark background. Answers come from a
+BKT-shaped cognitive model (`sim/brain.mjs`), a referee that owns the answer key turns
+intent into an option (`sim/referee.mjs`), and **0 LLM calls** are made — so 14,400
+graded answers cost €0 and ~33 min.
+
+| Run | Bias (coach − truth) | MAE | Coverage | Reached gate | Truth at gate |
+|---|---:|---:|---:|---:|---:|
+| 100 q/learner | −0.033 | 0.066 | 0.638 | 0/60 | — |
+| 240 q/learner (learn 0.13) | −0.038 | 0.045 | 0.882 | 0/60 | — |
+| learn 0.25 | −0.058 | 0.060 | 0.891 | 0/20 | — |
+| learn 0.40, **before fix** | −0.060 | 0.065 | 0.876 | 3/20 | 0.819 |
+| learn 0.40, coverage fix | −0.038 | 0.051 | 0.883 | 4/20 | 0.823 |
+| learn 0.40, **recency + Wilson gate** | −0.035 | **0.065** (vs seen) | 0.88 | **0/20** | none false |
+| learn 0.55 (two samples) | −0.050 | 0.060 (vs seen) | ~0.87 | **1/20 each** | 0.836 / 0.847 |
+| learn 0.70 | −0.065 | 0.069 (vs seen) | 0.882 | **1/20** | 0.833 |
+
+### What the gate does vs bank size (measured, 20k trials each)
+
+| bank size N | false-ready, point estimate | **false-ready, Wilson gate (shipped)** | **announced, true 0.90 learner** |
+|---:|---:|---:|---:|
+| 20 | 32.8% | **0.66%** | **12.1%** |
+| 40 | 19.1% | 1.46% | 42.2% |
+| 60 | 11.9% | 0.42% | 43.8% |
+| 91 | 4.5% | **0.22%** | **57.2%** |
+
+**The mistake I nearly shipped into this doc:** "a 20-item bank gives a false ready 32% of the time, so we need N >= 60." That is true of a *point-estimate* gate and false of the gate we actually built — the Wilson bound holds false-ready at or below 1.5% at every bank size. Thin banks are therefore **not** a safety problem. They are a **sensitivity** problem: a genuinely capable learner on a 20-item bank is told "ready" only 12% of the time, and even a 91-item bank announces a true-0.90 learner 57% of the time. The gate errs toward silence, which is the safe direction, but a coach that never says ready is a coach whose most valuable sentence is unavailable.
+
+Two things this established:
+
+1. **The learning-rate sweep was necessary.** At the authored `learn=0.13` the gate
+   looked unreachable; at 0.40 it is reached. With one fixed learner family, *product
+   behaviour* and *prior choice* are indistinguishable — you must perturb the prior.
+2. **Readiness charged coverage twice.** It divided by the weight of *all* domains, so an
+   unvisited domain scored 0% accuracy. Normalising over covered domains cut low-coverage
+   bias from −0.109 to −0.029 and MAE by 21%.
+
+Simulation **cannot** say a human who reads 85% will pass. Ground truth is a model we
+wrote; there is no real-human anchor (the only candidate data was random clicking).
+
+---
+
+## 7. Knowingly unfinished
+
+| # | Open item | Why it matters | Next step |
+|---|---|---|---|
+| 1 | Residual **−0.055 bias** (vs seen items) | down from −0.078; still worst at 40%+ coverage | items frozen at their first observation need a per-node state estimate, not per-item |
+| 2 | Gate **sensitivity is too low**: 12% at N=20, 57% at N=91 for a true-0.90 learner; still ~1 pt early when it does fire | safe-but-silent: strong learners never hear "ready", so the most valuable sentence is mostly unavailable | **persistence** (K consecutive crossings), not a higher bar. Acceptance test = the two columns above: false-ready stays <=1.5% while announced-sensitivity rises |
+| 3 | `purpose` / `size` / `fn-size` / `orphan` **do not block** | `quiz.ts` is 1,063 lines; the legibility checks only advise | agree to promote, then re-seed the baseline |
+| 4 | **Steward ledger has no writer** | dispositions are read but never recorded, so `wontfix` cannot stick | add `steward/mark.mjs` |
+| 5 | Personas **A (PL300)** and **C (SAPC03)** unbuilt | the dense/medium/thin comparison does not exist yet | C first: 20 items is where sensitivity collapses (see §6) |
+| 5b | **No learning-gain experiment** | the sim measures whether the *number* is honest, never whether the *policy* teaches faster | A/B the real `selectQuestion` against random selection, endpoint = mastery after K sessions, 0 LLM calls. Caveat: the learner model is ours, so it can reject a bad policy, not prove a good one |
+| 6 | ~~SAP-C03 blueprint unverified~~ **done** | the C03 guide was fetched 2026-11-04: five domains 25/25/15/15/20, pass 720; workspace converted from C02 (DAG rebuilt to 21 tasks, 20 questions re-mapped) | deepen theory per task + per-node labs; ingest a dump |
+| 7 | 10 medium-confidence Databricks items | usable, not doc-backed crisply | targeted docs pass |
+| 8 | **Bulk status changes mis-classify** | marking 46 blocked items `unverifiable` also swept a correctable one (`q_078b3ab4`); it was caught and re-verified, but the pattern will recur | after any bulk `apply_verification`, re-check the counts and spot-check items whose stem matched the exclusion rule |
+| 9 | ~~Exam interactive types: hot-area + active-screen unauthored~~ **done** | hot-area + active-screen are full question types (schema, validation, grading, rendering, exam nav); 5 authored as Power BI UI mockups, plus **38 real-exam hotspot items recovered from the simulator** (authentic screenshots + keys, all 38 doc-confirmed) | author more diagram items; the only remaining fidelity gap is click-region coordinates, which the static dump never contained |
+| 10 | ~~Case-study exhibits missing~~ **fixed (was stale)** | the exhibits were never missing — all 13 case-study items had them in `vision_assets/`; the gap was presentation (unlabelled "01/02…" figures detached from the "following table" text) | the exam now inlines each exhibit into the scenario tabs at its reference; recover per-table labels if the source simulator ever exposes them |
+
+---
+
+## 8. Traps that have already bitten
+
+- **Extractor sentinel**: the cert code is injected by replacing every `{{CERT}}`. The guard must test for unreplaced braces (`!INJECTED_CERT.includes("{")`), never compare to the literal — that bug silently disabled cert auto-detection everywhere.
+- **`sessions` is an array.** Grading calls `.find()` on it. Two new state paths wrote `{}`, and a unit test had enshrined the wrong shape; only the end-to-end run caught it.
+- **Atomic rename on Windows** intermittently throws `EPERM`. `writeJsonAtomic` retries then falls back; without it a fast harness (and a timer-driven server) crashes.
+- **A generated artifact must not be its own input.** `docs/SCRIPTS.md` counted itself as a reference (hiding 4 orphans), and the steward baseline sat in the orphan corpus. Both dirs are now excluded from scans.
+- **Thin banks fail silently.** A 45-question mock on a 20-item bank asked 45 questions with 28 repeats. The mock now draws without replacement.
+- **freecram is behind Cloudflare Turnstile** — scripted fetch returns 429. Only a real logged-in browser can run `extractor.js`.
+- **`npm publish` returns `PUT 202` and the registry lags ~2.5 min.** A 404 right after publishing is not a failure; poll `registry.npmjs.org/cert-coach-web/<version>`.
+
+---
+
+Also:
+
+- `cert_status` must stay read-only; `progress.readiness` is persisted only by grading.
+- `cert_next` / `cert_answer` are for scripted, mock and TUI use — web chat must not call them.
+- `cert_ask` refuses while `.cert-coach/web.lock` is live (the lock is cert-scoped).
+- Answer keys must never appear in `/api/state` before feedback.
+- Page state is disposable; `progress.json` is the source of truth.
+- The plugin is auto-discovered from `.pi/`; `eero-port/` and `.agents/` installs are gone.
+- Old `study_console` lives under `docs/archive/legacy/`; do not wire it back.
+- AWS exam facts drift: re-fetch the guide before asserting a blueprint, and check
+  `cert_meta.lifecycle` (SAP-C03 in use from 2026-11-17).
+- Bank hygiene: `consolidate_overrides.mjs` persists phantom node mappings into `overrides.json`.
+- **`cert_verify` is not parallel-safe.** Several `cert_verify` calls in one turn race on `bank.json` (last-write-wins): only the last of each batch persisted (18 of 21 were silently dropped while each reported success). Verify one target at a time, or use `apply_verification.mjs` with a batch file.
+
+## 8b. Distribution traps (2026-10-27)
+
+- **A prefix-relative path rots silently when a script moves.** `export_private.ps1` computed
+  its repo root as `$PSScriptRoot/..`, which was correct at the repo root and wrong after the
+  move to `engine/scripts/` — it resolved to `engine/`, staged nothing, and still exited 0
+  printing an archive path. Fixed to `../..` **and** guarded by an assertion that `AGENTS.md`
+  is in staging. Lesson: any script that answers "where am I?" must fail loudly, not quietly
+  produce an empty result.
+- **`Compress-Archive` and .NET Framework's `ZipFile` write `\` as the entry separator**, so
+  the archive looks fine on Windows and extracts as literal `folder\file` names on macOS and
+  Linux. Use `%SystemRoot%\System32\tar.exe -a -c -f out.zip *` (writes `/`), with the .NET
+  call only as a fallback.
+- Check the artifact, not the exit code: entry count, separator, that forbidden paths are
+  absent, and that the reset actually happened.
+
+## 9. Definition of done for the next iteration
+
+- [ ] `npm test` green (currently 114).
+- [ ] No real progress reset.
+- [ ] All four certs `PASS` `engine/scripts/validate.mjs`.
+- [ ] Public npm package still contains no banks / raw / vision assets.
+- [ ] Internal export resets `progress.json` unless `-KeepProgress`.
+- [ ] Browser smoke: 10 questions, chat, Path, Dashboard, Theory, Logs, Exam (intro → case study → series → standalone → score), cert switch.
+- [ ] New questions added only as `pending`, then verified, then graded.
+
+## 10. Map
+
+```
+AGENTS.md          rules + current certs (short)
+HANDOFF.md         this file: §Part 1 state (rewrite), §Part 2 log (append)
+REVIEW.md          living review: what is good, what is weak
+docs/STEWARD.md    Tier-1 audit spec (checks, baseline, canaries, triage cap)
+docs/SCRIPTS.md    generated index of every script: purpose, class, refs
+engine/            core logic + operator scripts (+ steward, scripts_index)
+web/               server (loop/http/chat/provider-key) + SPA (13 ES modules, no build)
+sim/               personas, brain, referee, runner, runs/<stamp>/metrics.json
+.pi/               plugin: cert-coach extension, skills, prompts
+<CERT>/            cert_meta, dag, bank, theory, progress, overrides, verification batches
+```
+
+Every file's purpose is in `docs/SCRIPTS.md`; execution class says whether it can reach
+a model (`deterministic` / `llm-backed` / `agent-tool` / `ui`).
+
+## 11. Where the human is (learning state)
+
+Written for whoever picks this up: the owner is learning AI-agent engineering *by
+building this*, so his conceptual state is part of the handoff.
+
+Verified by grilling on 2026-10-27 (7 graded questions, 2 right):
+
+- **Solid:** blueprint/asymmetry reasoning, the fail-safe argument, test-before-fix discipline (he twice asked "how do you know that?", which killed two wrong hypotheses), and the σ = √(p(1−p)/n) computation.
+- **Was wrong, now corrected:** he believed estimate noise is a *diligence* problem — "study more and it converges". He held that while computing σ correctly, i.e. the formula was disconnected from what generates the number. The distinction that landed: **coverage fraction buys representativeness, item count buys precision**; you cannot manufacture items by studying them.
+- **Second misconception, still fresh:** that moving a threshold (0.95) fixes a spread. Correct framing given: a fixed threshold on a noisy statistic is a *hidden assumption about the noise*; a decision rule must consume the estimate **and** its uncertainty.
+- **Known bias to watch:** he reaches for volume/effort as the explanation for statistical problems. When he proposes "just do more of X", ask what noise source X attacks.
+- **Who studies what (2026-11-03):** the owner is **not** the PL-300 candidate. He built the PL-300 bank and the Test so an internal colleague can sit a timed test; the owner's own certs are DATABRICKSDA and SAP-C03. So for PL-300, "does the learner pass" is answered by the colleague, not by him, and his PL-300 `progress.json` (21 attempts, from UI testing) is contamination, not study.
+
+---
+
+# Part 2 — Log (append-only)
+
+Newest last. Add `### 19.` on the next change.
+
+### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
+
+### 2. **Chat v2** — implemented and E2E-verified (2026-10-26): added `read`, `web_search`, `web_fetch`, `cert_verify` to the chat allowlist (`web/server/chat.mjs`) and rewrote `web/prompts/web-coach.md`. Real-pi Playwright smoke passed (teaching answer streams, allowlist accepted).
+
+### 3. **New cert creation (browser)** — done (2026-10-26): the header **+ New** button scaffolds `<CERT>/raw/` + `extractor.js` via `POST /api/certs`; the workspace appears in the selector once research writes `cert_meta.json`. Research/ingest still run through the agent/TUI.
+
+### 4. **npm publish** — `0.1.0` published 2026-10-26. **`0.1.1` published 2026-10-26 and verified against the registry** (`npm view cert-coach-web version` → 0.1.1, `dist-tags.latest` → 0.1.1): downloaded the published tarball and confirmed 65 files, `web/public/spa-logic.js`, `web/public/spa-render.js`, `web/server/chat.mjs`, the `cert-coach-web` bin with its shebang, and **no jsdom files** (dev-only; `devDependencies` is metadata, not installed for consumers). It codifies the SPA markdown renderer as a testable module, the `cert_meta.readiness` coverage gate, chat context compaction, and refreshed prompts. **`0.1.2` published 2026-10-26 and verified against the registry** (`dist-tags.latest` → 0.1.2, `time['0.1.2']` → 17:18:46Z): downloaded the registry tarball and confirmed **73 files**, all 12 public ES modules, and that **every relative `from "./x.js"` import resolves inside the tarball**; no jsdom. Note the publish returns `PUT 202` and the registry took ~2.5 min to serve 0.1.2 — a fresh `npm view` in that window still reports the old version, so poll `registry.npmjs.org/cert-coach-web/0.1.2` before concluding it failed. Dry-run detail that preceded it: version bumped, 73 files (up from 65), and the *extracted tarball* was checked directly — all 12 public ES modules parse, the generic `/name.js` route is in the shipped `http.mjs`, and **every relative `from "./x.js"` import resolves inside the tarball** (that is the check that would catch packaging dropping a module). `tests/package-smoke.mjs` still passes. Pre-publish gates that caught real risk: `npm pack --dry-run` (contents) and `tests/package-smoke.mjs` (installs the tarball and exercises 7 scripts). Publish needs the passkey step in a **real terminal** — a non-TTY publish fails with `EOTP`. Cert banks still do **not** ship (internal export only).
+
+### 5. **Extension slimming** — conservative pass done (2026-10-26): removed dead code in `cert-coach.ts` (`readJson`, `execFileAsync`, `promisify`); `quiz.ts` / `ask-user-question.ts` / `md-log.ts` have none. Remaining lever: ~43 lines of identical UI helpers (`createEditorTheme`, `addWrapped`, `getSharedUiLock`/`withUILock`) duplicated in `quiz.ts` + `ask-user-question.ts`; extracting needs a structural merge into a directory-based multi-file extension (pi's documented pattern) — deferred because the risk to interactive tools outweighs the ~2.5% line saving.
+
+### 6. **Databricks DA (P0)** — bootstrap done (2026-10-26): `DATABRICKSDA/` with `cert_meta` (9 domains 11/8/5/20/15/16/12/5/8), **33-node DAG + a hands-on `lab` per node**, deep theory (all anchors), **24 doc-verified starter questions**, thin-bank gate `minCoverage: 0.5`, and a **45/90 mock** option. The freecram extractor is generic (DOM-based), so it should work on the Databricks page. **Dump ingested 2026-10-26** (free half, 12/24 pages): 60 new items merged with the 24 starter items = **84 total, 80 gradeable**, 0 unmapped, 36-node DAG (33 used). Mapping the dump needed **3 new nodes** (`jobs_workflows`, `git_repos`, `descriptive_statistics`) — the starter DAG had no home for Jobs/Repos/statistics. Next: docs pass on the 60 pending items (only confirmed/corrected are graded), then deepen theory. Full bank needs a paid freecram account + `MAX_PAGES`.
+
+   **Docs pass done 2026-10-26**: 56 pending gradeable items verified in 4 parallel batches against official Databricks docs → 42 confirmed, **3 corrected** (`q_aed0c455` B→C: `INSERT INTO t TABLE src` is valid and additive; `q_5a063720` B→D: medallion's "intended user" table puts data analysts on **Silver**, not Gold; `q_fe13c550` E→D: "last mile ETL" is the documented term), 11 unverifiable; the 4 image-only interactive items were marked unverifiable too. Final: **69 gradeable, all verified, 0 pending**. The 3 corrections were re-checked against the primary docs by the agent, not just the verifiers.
+   **Coverage gap-fill done 2026-10-26**: +22 authored, doc-grounded questions (`generated_gap1.json`, `generated_gap2.json`) targeting the blueprint's thin domains — genie 3→9 gradeable (4.8%→9.9%), importing_data 2→7, dashboards 9→13, analyzing_queries 5→9 — plus `marketplace`, `ingest_methods` and `data_sharing_security`, so **all 36 nodes now have questions**. Final: **106 items, 91 gradeable, 88 confirmed · 3 corrected · 15 unverifiable, 0 pending, 0 unmapped**; every domain within ~±5 pts of blueprint. Fresh doc fetches also showed the rebrand: Delta Sharing → **OpenSharing**, Genie → Genie One / Genie Agents / Genie Code.
+
+### 7. **AWS Solutions Architect Professional (P0)** — bootstrap done (2026-10-26): `SAPC02/` with `cert_meta` (four domains **26/29/25/20**, verified against the fetched exam guide; 180 min, **75 delivered = 65 scored + 10 unscored**, pass 750/1000, $300, 3-yr), **31-node DAG + a hands-on AWS `lab` per node**, deep theory (all 31 anchors), **20 doc-verified scenario questions**, thin-bank gate `minCoverage: 0.5`. `validate` PASS (warnings only for the thin starter bank). **⚠️ Time-critical: SAP-C02's last test day is 2026-11-16 and SAP-C03 registration opens 2026-10-27** — `cert_meta.lifecycle` records this; confirm which version is booked before deepening. Next: ingest a dump → verify → deepen theory.
+
+   **⏸ Paused by user 2026-10-26** — AWS work stops here; priority is finishing the Databricks DA dump ingestion first. On resume: re-decide C02 vs C03 **before** any further study work (C02's last test day is 2026-11-16, so this decision has a hard deadline).
+
+### 8. **Chat context compaction (done 2026-10-26)** — `web/server/chat.mjs` now rotates the pi child after `maxTurns` (default 12, override with `CERT_COACH_CHAT_MAX_TURNS` or the `maxTurns` constructor option) and injects a bounded recap (6 earlier learner turns + where the conversation left off) into the fresh session, so continuity survives the reset. If the child dies with a context-limit error mid-session, the same compaction runs immediately and the chat stays usable instead of showing a dead error — `chat.error` is emitted with `recoverable: true` and `error` stays null. `status()` now reports `turns`/`maxTurns`/`rotations`/`lastRotateReason`; the SPA renders a dashed *session compacted* line on the `chat.rotated` SSE event. Tests: 2 new in `tests/chat.test.mjs` (69 total).
+
+### 9. **SPA module split (done 2026-10-26)** — `web/public/app.js` went from 1,042 lines to **219 lines of wiring** across **11 unbundled ES modules** (still no build step): `spa-dom.js` (element handles), `spa-store.js` (session store + pure helpers), `spa-ui.js` (notice/layout/log/connection), `spa-api.js` (fetch wrapper), `spa-mermaid.js` (markdown + Mermaid), `spa-question.js` (the five study cards + timer), `spa-chat.js` (chat panel), `spa-views.js` (Path/Dashboard/Theory/Logs/command strip), plus the existing `spa-logic.js`/`spa-render.js`/`preview.js`. `http.mjs` now serves any top-level `/name.js` module with one pattern instead of a hardcoded route per file (traversal-safe: the pattern forbids slashes and inner dots). The rule that makes the split safe is **one-way imports** — leaves never import features. Guards added: 7 unit tests for the extracted pure helpers (`tests/spa-store.test.mjs`), a server test that fetches **every module and every relative import** (a missing route would otherwise kill the console silently at load), and Playwright now clicks Theory and Logs too. 76 tests + 4 E2E green; tarball 73 files; `tests/package-smoke.mjs` still passes.
+
+---
+
+### 10. **Colleague story (done 2026-10-26)** — a keyless internal user can now study end to end, proven by `tests/fresh-install-smoke.mjs` (`npm run test:colleague`): packs, installs into an empty dir, points `PI_CODING_AGENT_DIR` at an empty folder so no key is findable, boots the installed server and drives start → answer → feedback → theory with **no model calls**. Three real bugs fell out of writing it:
+
+    - `loadCert` refused to start without `progress.json` — but progress is per-learner and stripped on export, so **every internal handoff was broken**. Now `seedProgress()` rebuilds a zeroed ledger from the bank.
+    - `/api/bootstrap` reported `chat.enabled: Boolean(cliPath)` while `/api/health` correctly said disabled → the composer was enabled for a keyless user. Bootstrap now uses `chat.status().enabled`.
+    - `sessions` must be an **array** (grading calls `.find`), but both new state paths (`seedProgress`, `resetProgress`) wrote `{}`. One unit test had enshrined the wrong shape; the end-to-end run caught it.
+   Also: `provider-key.mjs` detects a key (env or `~/.pi/agent/models.json`) so chat is gated with an actionable message; README leads with "no API key needed"; `docs/SCRIPTS.md` is generated (76 files, 4 execution classes, `--check` for drift).
+
+### 11. **Steward T1 (done 2026-10-26)** — `engine/scripts/steward.mjs`, 8 checks (`index`, `paths`, `secrets`, `purpose`, `size`, `fn-size`, `orphan`, `spawn`). Split by cost, as agreed: **`npm test` runs `--fast`** (index/paths/secrets) so a regression blocks every change; **`npm run steward`** runs the full set; `--seed` freezes the baseline (`steward/baseline.json`, 51 findings / 40 keys); `--selftest` proves each detector fires on a planted defect. Mandatory negative and the 5-item triage cap are implemented. The ledger is honoured but has no writer yet. Full spec: `docs/STEWARD.md`.
+
+    Three bugs it found in itself, all instructive: the generated index **counted itself** as a reference (output flipped each regeneration, hid 4 orphans incl. `reset_progress.mjs`); the baseline landed in the orphan check's corpus so **the audit fed on its own output**; and the Windows-path detector was an over-escaped regex that **matched nothing** — caught only by deliberately planting a violation and watching the run pass. Hence `--selftest`.
+
+### 12. **Sim run #1 — pool exhaustion (done 2026-10-26)** — the first `cert_sim` finding, done as direct loop tests (`tests/pool-exhaustion.test.mjs`, 6 tests). Measured, not assumed:
+
+    - **probe with 0 unseen items silently served a seen question** and kept counting `probe N/20`. `selectQuestion` now returns `fallback: "no-unseen"`; the loop treats it as probe completion and reports `meta.probe.exhausted` with an honest note.
+    - **drill with nothing due served a box-3 (mastered) item** with no signal. Now `fallback: "no-gaps"`.
+    - **a 45-question mock on the 20-item SAP bank asked 45 questions but only 17 distinct (28 repeats)** — the "score" was not a sample. Mock now draws without replacement (excluding every qid already asked in that mock) and finishes early: 20 asked / 20 distinct / requested 45 · completed 20. Two bugs stacked: the exclusion list only had the *last* qid, and a retry line (`if (!chosen) chosen = selectQuestion(c, opts)`) re-opened the whole pool; that retry is now scoped so an exhausted mock ends instead of reusing items.
+    Lesson: thin banks do not fail loudly — they fail by quietly repeating, which inflates every downstream number.
+
+### 13. **Sim run #2 — persona B, 240 questions each (done 2026-10-26)** — `sim/run.mjs`, 60 learners × 3 sessions × 80 questions = up to 14,400 graded answers, **0 LLM calls**, ~33 min wall clock, €0. Artifacts: `sim/runs/2026-10-26T21-19-01-b/`.
+
+    - Bias (coach − truth) **−0.038 ± 0.052**, MAE **0.045**, coverage **0.882** — consistently *pessimistic*, worst at low coverage (−0.075), stable after 60%.
+    - **Still 0/60 learners reached the "ready" gate**: coverage cleared 0.8, but `readiness.value` (0.685) never reached `minAccuracy` 0.85 while true expected accuracy was 0.723.
+    - Two explanations remain indistinguishable with one synthetic learner family: (a) the 0.85 gate genuinely needs ~800 answers on a 91-item bank, or (b) my authored learning-rate prior (0.13/exposure) is too pessimistic. **Next: a sensitivity sweep over `learn`** (the EDM-2013 best-case/worst-case protocol) before concluding anything about the product.
+    Lesson: a single parameterised learner family cannot separate product behaviour from prior choice — that is an identifiability limit, not a bug.
+
+### 14. **Sim sweep — learning rate (done 2026-10-26)** — `--learn` override added; 3 values × 20 seeds × 3 sessions × 80 questions, run in parallel, 0 LLM calls.
+
+    | learn | coach | truth | bias | MAE | coverage | reached gate | truth at gate |
+    |---|---|---|---|---|---|---|---|
+    | 0.13 (authored) | 0.686 | 0.724 | −0.037 | 0.047 | 0.889 | 0/20 | — |
+    | 0.25 | 0.730 | 0.787 | −0.058 | 0.060 | 0.891 | 0/20 | — |
+    | 0.40 | 0.771 | 0.831 | −0.060 | 0.065 | 0.876 | **3/20** | **0.819** |
+    - **Explanation (2) wins**: the gate IS reachable — at learn=0.40 three learners crossed it. The earlier "unreachable gate" was mostly my pessimistic prior, which is exactly what a sensitivity sweep exists to expose.
+    - **Bias is conditional, not constant**: globally conservative (−0.04 → −0.06) and growing with learning speed, yet the 3 runs that reached the gate did so with true accuracy 0.819 < the 0.85 claimed. Mechanism: `readiness` averages *all seen items*, so a rapidly improving learner crosses 0.85 on a hot streak before true mastery catches up. n=3 — a signal, not a rate.
+    - Open: quantify the false-ready rate with a bigger learn=0.40 run; consider recency weighting so readiness tracks improvement instead of lagging it.
+
+### 15. **Readiness fix + A/B (done 2026-10-26)** — decomposed the bias before changing anything (coach vs truth-over-seen vs truth-over-all at 240 q, learn=0.40): the coach was **above** both at the end, so the "recency lag" hypothesis was wrong. The real defect was structural: `computeReadiness` divided by the weight of **all** domains, so an unvisited domain scored 0% accuracy and dragged early readiness down — coverage was being charged twice (once in the numerator, once by the gate).
+
+    Fix: normalise over **covered** domains; `coverage` and the gate stay as the separate breadth check. Method string now `..._over_covered_domains`, and readiness exposes `domains_covered` / `domains_total`.
+    | learn=0.40, 20 learners | bias | MAE | coverage | gate | truth@gate |
+    |---|---|---|---|---|---|
+    | before | −0.060 ± 0.058 | 0.065 | 0.876 | 3/20 | 0.819 |
+    | after | **−0.038 ± 0.051** | **0.051** | 0.883 | 4/20 | **0.823** |
+    - Low-coverage bias collapsed: **−0.109 → −0.029**. Mid/high coverage barely moved (−0.062/−0.062/−0.045 vs −0.068/−0.066/−0.051) → the residual **−0.04 is a second, separate defect**, not coverage coupling.
+    - Gate optimism persists (truth 0.823 < 0.85 claimed), now reproducible against a baseline.
+
+### 16. **Residual-bias diagnosis: two opposite errors, one cause (done 2026-10-27)** — added `trueAccuracySeen` (expected accuracy restricted to asked items) so the coach is compared like-for-like; recorded at every checkpoint.
+
+    | coverage | bias vs ALL items | bias vs SEEN items |
+    |---|---|---|
+    | 0-40% | −0.031 | −0.086 |
+    | 40-60% | −0.068 | −0.094 |
+    | 60-80% | −0.074 | −0.086 |
+    | 80%+ | −0.055 | −0.060 |
+    - Against like-for-like truth the coach is **pessimistic by ~7.8 pts**, worst at mid coverage. Cause: `lastCorrect` is an *event*, not a current-state estimate — for items asked once early, it records the learner at an older, lower mastery and never updates (mean exposures 2.6 over 91 items).
+    - **Yet at the gate it is optimistic**: announces 0.85 at true 0.801. Both are true because the gate is a single noisy threshold on a Bernoulli estimate — to hit 0.85 when your mean is 0.78 you need +1.5σ, so *crossing selects upward noise*. Binomial sd ≈ √(0.78·0.22/80) ≈ 0.046. Not a bias bug: a **variance** bug.
+    - Proposed fixes, both with this run as baseline: (a) gate on a Wilson lower bound instead of the point estimate; (b) smooth `lastCorrect` per node (recency or Bayesian) to stop under-reporting one-shot items.
+
+### 17. **The pair shipped: recency model + confidence-bound gate (done 2026-10-27)** — three mechanisms in `computeReadiness`/`gradeAnswer`: per-item `ewma` (recency), node shrinkage (thin items borrow from siblings), Wilson lower bound for the gate (`wilsonLower`, z=1.28, gate now on `lower` not `value`).
+
+    | learn=0.40, 20 learners | coach | bias(all) | bias(seen) | MAE(seen) | gate | truth@gate |
+    |---|---|---|---|---|---|---|
+    | baseline (`lastCorrect`) | 0.776 | −0.059 | −0.078 | 0.088 | 3/20 | **0.801** |
+    | pair v1 (ewma, neutral 0.5 seed) | 0.753 | −0.034 | −0.054 | 0.067 | **0/20** | — |
+    | pair v2 (ewma seeded by outcome) | 0.762 | −0.035 | −0.055 | **0.065** | **0/20** | — |
+    - **False-ready: 3/20 → 0/20.** The gate is now unreachable at a true accuracy of ~0.83, which is the correct behaviour when the claim is "85% with confidence".
+    - Bias vs seen items improved 30% (−0.078 → −0.055) and MAE 26%; low coverage went from **−0.086 to −0.018**.
+    - **Correction to my own proposal**: node shrinkage is *mean-preserving* — it de-noises but cannot remove bias (the unit test now pins this). Only recency removed bias. Smoothing was the intuitive fix and it was the wrong tool for bias.
+    - Bug caught by bucketing, not by the aggregate: seeding ewma at a neutral 0.5 made every mastered item read 0.875, costing 1.5 pts at 80%+ coverage while *improving* the mean. Fixed by seeding with the first outcome.
+    - Residual **−0.055 at 40%+ coverage**: items still frozen at their first observation. Recency can only move evidence that exists.
+
+### 18. **Does the gate still fire for strong learners? (done 2026-10-27)** — safety check on the Wilson gate; two 20-seed samples at learn 0.55 plus one at 0.70.
+
+    | learn | coach | truthAll | bias(seen) | MAE(seen) | gate | truth@gate |
+    |---|---|---|---|---|---|---|
+    | 0.40 | 0.762 | 0.830 | −0.055 | 0.065 | 0/20 | — |
+    | 0.55 A | 0.792 | 0.858 | −0.054 | 0.064 | 1/20 | 0.8358 |
+    | 0.55 B | 0.798 | 0.858 | −0.046 | 0.056 | 1/20 | 0.8469 |
+    | 0.70 | 0.808 | 0.872 | −0.065 | 0.069 | 1/20 | 0.8334 |
+    - **The gate is not silently disabled**: it fires for strong learners, ~1 in 20 at 240 questions. A safety fix that turns the feature off forever would have been a different bug.
+    - It still announces **~0.3–1.7 pts early** (truth 0.834–0.847 vs 0.85 claimed), down from 4.9 pts early before the Wilson bound. Same root cause: a hot streak lifts even a lower bound, because the bound is a function of the spiking point estimate.
+    - Remaining fix is **persistence**, not a higher bar: require the condition to hold for N consecutive checkpoints (or across two sessions) before announcing. A single threshold crossing is a sample; a sustained crossing is evidence.
+
+### 19. **The gate's real problem is sensitivity, not thin banks (2026-10-27)** — the grilling session forced a claim to be checked, and the claim was wrong. I had told the user "a 20-item bank yields a 32% false ready, so N >= 60 is required". That figure is the *point estimate*; the shipped gate uses a Wilson lower bound and holds false-ready at <=1.5% at every N (20k trials per row): N=20 → 0.66%, N=40 → 1.46%, N=91 → 0.22%. So thin banks are safe. The cost shows up elsewhere: a true-0.90 learner is announced only **12.1%** of the time at N=20 and **57.2%** at N=91.
+    - Consequence for the roadmap: a "bank-size-aware gate" was proposed and is **not needed** — the bound already does it. The next gate work is **persistence** (require K consecutive crossings), with the acceptance test stated as two numbers: keep false-ready <=1.5% while raising announced-sensitivity.
+    - Lesson: check whether the mechanism you are reasoning about is the mechanism you shipped. A 30-second simulation of the *actual* decision rule would have saved a wrong recommendation.
+    - Also recorded in §11: the owner's two conceptual corrections (coverage vs count; threshold vs spread), so a future session does not re-grill from zero.
+
+### 20. **Honest accounting of what the simulation has bought (2026-10-27)** — the owner asked what the sim does for the *learning experience*. Written down rather than argued:
+    - **Improved, learner-visible:** no repeat-question mocks; probe/drill report exhaustion instead of serving seen items; readiness no longer charges a diligent learner for uncovered domains (−0.109 → −0.029 bias at low coverage); recency stops one early wrong answer from being a permanent zero; the gate no longer announces on luck (3/20 at true 0.801 → ~1/20 at 0.834–0.847).
+    - **Not improved at all:** question selection, explanation quality, theory, session feel. The sim measures whether the *number* is honest; it has never measured whether the *choice of question* teaches faster.
+    - Rough split: ~1/3 of the effort produced learner-visible fixes, ~2/3 produced knowledge about our own assumptions (two falsified hypotheses). That second third is engineering value, not learning value, and should be described as such.
+    - Next experiment that would pay: **policy A/B on learning gain** (real `selectQuestion` vs random, mastery after K sessions, 0 LLM calls), with the stated caveat that our own learner model limits what it can prove.
+
+### 21. **Handoff document consolidated (2026-10-27)** — The HANDOFF/HANDSOFF pair were merged into one file with two sections holding different lifecycles: Part 1 = current state (rewritten in place, wins any disagreement), Part 2 = log (append-only). While merging: the log was found **out of order** (entry 18 above 17 above 16 — each new entry had been prepended to a marker), stale counts were unified (89/76 tests, 65/73 files, 0.1.1/0.1.2), three duplicate "run" and two duplicate "trap" sections were merged, and one dangling reference to the deleted file was reworded. 404 lines → 335. `AGENTS.md` now points at Part 1 first.
+
+### 22. **DP-600 blueprint re-checked; theory gained three sections (2026-10-27)** — the owner suspected the exam changed after 2026-10-19. The official study guide confirms skills measured **as of 2026-10-19** (page updated 2026-09-18) with a published change log: *Prepare data* no change, *Query and analyze data* minor; weights unchanged (25-30 / 45-50 / 25-30). Our `cert_meta.json` already described that version, so no weight work was needed. What the bullet-by-bullet diff did find were **three genuinely uncovered objectives**:
+    - **OneLake integration and OneLake availability** (new node `onelake_integration`): OneLake availability publishes KQL/Eventhouse data to OneLake as Delta; OneLake integration writes Import-mode semantic model tables to Delta in OneLake without changing the storage mode. Zero mentions before.
+    - **Direct Lake refresh is framing** (new node `direct_lake_refresh`): metadata-only refresh, automatic updates replacing refresh schedules, "default fallback" = `DirectLakeBehavior = Automatic`, guardrail breach failing on OneLake but falling back on SQL, plus the SKU guardrail table and the region/My-workspace/no-gateway/32,764-character constraints.
+    - **Reusable assets** (new node `reusable_assets`): `.pbip` (text folder for Git) vs `.pbit` (template, model + queries, no data) vs `.pbids` (one-source connection stub, no credentials, no tables) vs shared semantic model (**Build** permission). `.pbit` and `.pbids` had zero mentions in theory *and* bank.
+    - Seven doc-grounded questions added (one per section, three for reusable assets) with official source URLs; all applied as `confirmed` at high confidence. The classifier re-assigned four of them to better keyword matches and left `.pbids` unmapped, which is expected for authored text: pinning via `overrides.json` (md5 → node) fixed all seven and took node coverage to **38/38, 0 unmapped**. Their answers were then shuffled at source (they had all landed on "A", which is guessable).
+    - Bank 117 → **124 items, 117 gradeable, 117 verified (112 confirmed, 5 corrected), 7 unverifiable, 0 pending**. Own mistake caught by `validate`: I replaced three section *headings* instead of inserting before them, orphaning three theory sections under the wrong headings; restored and re-verified (38 headings, no duplicates).
+    - Distribution: the internal export was rebuilt as a **shareable colleague tier** (docs, sim, steward, all four certs) and two real defects were fixed — the stale `../` repo root above, and backslash entry names. Artifact: 1088 entries, 41 MB, four certs with reset progress, no `.cert-coach/`, `node_modules/`, `sim/runs/`, `tmp/`, and no keys (only `sk-or-v1-...` documentation placeholders).
+
+### 23. **PL-300 simulator imported; the console grew a real Test report (2026-11-03)** — the owner dropped `PL-300_Simulador_con_imagenes.html` (43 MB) into `PL300/raw`. It is not HTML questions: it is one `{"bank":[...]}` JSON blob inside a `<script>`, with 525 base64 exhibits inline in the stems, 187 keyed items and 108 HOTSPOT items with no key at all.
+    - New reusable tool `engine/scripts/import_embedded_bank.mjs`: parses the blob, writes exhibits to `vision_assets/<bank id>/NN.png` (the layout `resolveImages` actually reads — my first attempt used `/assets/CERT/sim/...`, which nothing would have found), emits plain-text stems (the console renders stems as text, so a raw `<br/>` would have been visible), and **skips stems already present in another raw source** — the dump's md5 is not reproducible, so 21 duplicates would otherwise have doubled their readiness weight. Result: 166 keyed + 108 study-only + 303 exhibits, `PL300/raw/PL300_simulador.json` only 496 KB.
+    - Two defects surfaced and were fixed rather than papered over. **Stable ids**: ingest only accepts a source `md5`, so the first pass produced 293 `q_idx_*` ids; computing `md5(normStem(stem))` in the importer restored the invariant. **Stale progress**: that first pass had seeded 293 ids into `progress.json`; ingest now prunes ids that are not in the bank (it previously only ever added).
+    - **99 unmapped items** blocked validation. Diagnosis split them cleanly: 64 were Spanish study-only rows (no key, English twin present) and the rest were English case-study questions whose vocabulary the PL300 keyword lists do not carry. Fixed by reusing the 234 already-labelled items as a training set — nearest-neighbour on content words mapped 17 with high confidence, 16 were assigned by hand after reading the stems, and the 64 Spanish rows were excluded with a reason recorded in `overrides.json`. Bank: **440 items, 317 structurally gradeable, 0 unmapped, PL300 validate PASS**.
+    - **Honest limit**: only **155** items are doc-verified, so only those can be graded. The 162 new keyed items are `pending` and must pass a docs check first (project rule 1). The dumps' answers were not verified — they are study material, not truth.
+    - **App: the mock became a Test.** The server record now keeps each answered stem, and the summary carries `byDomain`, `pass` (from `cert_meta.exam.passing_score`/`score_scale`, so 700/1000 for DP-600 and PL-300, `null` for Databricks which publishes none) and `missed` (stem + your answer + correct answer + explanation). The SPA renders a per-domain table before the misses, because a single total hides which domain sank the run. Labels now say Test, with 45-question/100-minute options matching the real exam shape.
+    - Tests 99 → **102** (per-domain attribution, pass mark, missed review, and the no-pass-mark degradation), all four certs `validate` PASS, steward clean.
+
+### 24. **The Test now has fixed parts, and PL-300 verification started (2026-11-03)** — the owner asked for a test that is graded, broken into parts and shaped like the real exam, then to verify the new items.
+    - **Parts are allocated, not drawn.** `selectQuestion` weighted each *question* by domain, so with a finite verified pool the mix drifted and a 50-question test could come out lopsided. New `core.planMock(c, size)` allocates quotas by largest remainder (capped by each part's verified pool, remainder redistributed) and `StudyLoop._nextMockQuestion` consumes them, so every part appears in proportion. PL-300 at exam length: **50 questions -> 14 / 14 / 14 / 8** across the four domains, from a pool of 163 verified items.
+    - **Exam-shaped by default.** `core.examDefaults(meta)` reads `cert_meta.exam`: PL-300 and DP-600 become 50 questions / 100 minutes / pass 700 of 1000, Databricks gets no pass mark, SAP-C02 750. The UI gained an "exam length" / "exam time" option; the previous UI always sent `mock_size`, so the server-side default could never apply.
+    - **Bug found by the tests, not the UI.** `POST /api/start {mock_size:3}` set `loop.mockSize` directly while the auto-shape flag stayed on, so start() overwrote it with 45 and a 3-question test ran for 45. Fixed with `loop.setTestShape()` — one owner for the shape.
+    - **Verification batch 1 (relationships + dax_measures_calculate, 12 items).** 8 confirmed against Microsoft Learn with the quoted reasoning stored in the ledger: four USERELATIONSHIP/role-playing items against the relationships doc and the USERELATIONSHIP reference, two cardinality items (the doc states that reversing the direction gives many-to-one), CALCULATE for a filtered AVERAGE, DISTINCTCOUNT for counting orders. **4 left pending on purpose** — a case study whose full text is not in the stem, a two-table item whose key contradicts its own explanation, and a RANKX item whose answer depends on a result table that is not in the bank. Verified 155 -> **163**, pending 154 across 24 nodes. Guessing "confirmed" for those four would have been the exact failure rule 1 exists to prevent.
+    - Tests 102 -> **107** (quota allocation, pool capping, unverified exclusion, exam defaults, part coverage in a run). All four certs `validate` PASS, steward clean.
+
+### 25. **PL-300 verification: 155 -> 192 verified in four batches (2026-11-03)** — worked the queue node by node, one doc cluster per node, storing the quoted reasoning in the ledger. Batches: relationships + dax (8), connectors_parameters (7), power_query_engine + RLS (12), workspaces_apps (10).
+    - Docs used and what each settled: relationships doc + USERELATIONSHIP reference (one active path, role-playing dimensions); `merge-queries-overview` (join kinds, fuzzy matching is opt-in); `power-query-ui` (reference a query, Enable load, merge, Advanced Editor); `dealing-with-errors` (**Remove errors removes rows**, Replace errors substitutes a value, and DataSource.NotFound means inaccessible credentials or a moved source — that one item was previously unanswerable from memory); `service-roles-new-workspaces` (Members can add lower-permission users but cannot change roles; publish an app to distribute); the RLS doc (roles defined in Desktop, members added in the service, Viewer-only enforcement); Build permission doc.
+    - **37 items confirmed, 0 corrected, 0 rubber-stamped.** Still pending on purpose: case studies whose full text is not in the stem, exhibit-dependent items (dashboard timestamps, model diagrams, result tables, join-kind exhibits), a two-answer item whose key contradicts its own explanation, and a fuzzy-match item where the key says "disable" while the data is described as unsanitised.
+    - Remaining **96** across 22 nodes (221 verified; 47 plain, 49 exhibit/case-study). The honest split: most are verifiable in the same batched way (date_table 8, storage_mode_selection 7, gateway_refresh 7, rls_security 7, calculated_columns_tables 7, transformations 9, visual_selection 9, report_design 8), but a real subset are **exhibit-bound and can never be confirmed from docs** — those belong in `unverifiable` (study-only), and that is a policy call, not a lookup.
+    - Effect on the product: the Test's eligible pool rose 170 -> **192** verified items, so a 50-question exam-length run still fills its 14/14/14/8 quotas with headroom.
+
+### 26. **PL-300 verification continued: 203 -> 211, and the yield curve is the lesson (2026-11-03)** — batches 5-8 added storage mode + gateway (11), transformations + calculated columns (1), rls_security + workspaces_apps (5), sensitivity labels (2).
+    - Docs: `desktop-storage-mode` (composite model = tables in more than one mode; DirectQuery queries the source so results are near real-time; Import caches a snapshot), `service-gateway-onprem` (standard vs personal mode; the gateway is what the service uses when it cannot reach data over the internet), `dealing-with-errors` reused, the RLS doc (USERNAME vs USERPRINCIPALNAME differ between Desktop and service — that single fact settled an item), Build permission doc, and `fabric/governance/information-protection` (labels are the classification mechanism; a labelled .pbix is access-controlled).
+    - **Measured yield collapse: 37 confirmed in the first four batches, 11 in the fifth, then 1 out of 16.** The cause is not effort: the remaining items are *particulars* (an exhibit, a case study, a result table) rather than *principles*, and one doc page no longer settles a dozen items. Recorded so the next agent does not read a small batch as slow work.
+    - Remaining **106**: 44 carry an exhibit we do not have the source for, 13 are case studies whose scenario text is not in the stem, and **56 are plain and still doc-settleable** (visual_selection 6, report_design 6, connectors_parameters 8, analytics_features 5, report_interactions 4, power_query_engine 4, transformations 3, table_design_load 3, workspaces_apps 3, and singles). Owner's decision on 2026-11-03: **leave the exhibit-bound items pending** rather than marking them unverifiable, and keep working the plain ones.
+    - Three items flagged as probably-wrong keys rather than unverifiable: `q_ada8ebd9` (calculated column/table in a live-connection report), `q_078b3ab4` (COUNTA to count orders), `q_4b87460a` (disable fuzzy matching with unsanitised data). Each needs its exhibit before a `corrected` can be justified.
+
+### 27. **PL-300: 215 -> 221 via the visuals doc; two doc URLs dead (2026-11-03)** — the report/visual cluster (17 plain items) yielded 6, all from `visuals/power-bi-visualizations-overview`: line chart + forecasting for trends, key influencers for "which factors affect success", smart narrative for auto-generated trend text, **custom themes export as JSON** (PBIVIZ is the custom-visual package), paginated report for print/Excel/Word/PDF output, and conditional formatting for web URLs in tables.
+    - Two pages could not be read: `create-reports/desktop-analytics-pane` and the accessibility *detail* pages both 404 (the overview is only a landing page). Those two pages block the remaining 11 items in this cluster (anomaly-detection sensitivity, median reference line, alt text, tab order, marker shapes). **Next step is a search for the current paths rather than another guess** — this session has now logged six 404s from guessed URLs, so the rule is: search, then fetch.
+    - Running totals: **221 verified · 96 pending · 47 plain**. Cumulative yield: 37 (batches 1-4) → 11 → 1 → 11 → 4 → 6 per batch, tracking how many *principles* remain versus particulars.
+
+### 28. **PL-300 sweep to 243 verified; first key correction (2026-11-03)** — search-then-fetch replaced guess-then-404. Confirmed 22 items across six batches using: visuals overview, analytics pane, accessible-reports, R visuals (**150,000-row plotting limit**), slicers (**Sync vs Visible columns; a synced-but-hidden slicer still filters**), dashboard tiles (**a tile is a snapshot, so re-pin after changing the visual**), export data settings (settled **three** items in two nodes), Azure DevOps data connector (Boards only), conditional table formatting, implicit measures, data profiling tools (Column distribution/Column profile give distinct/unique; **Group by text length**), workspaces roles, deployment pipelines.
+    - **First correction to a dump key** (`q_9eb0a9d6`): keyed *data bars* for a requirement that includes hiding the numeric value; the icons dialog explicitly supports "show only the icon", so the answer is *icons*. Recorded as `corrected` with the quote, which is the case the truth rule exists for.
+    - **Remaining 28 plain items** (74 pending total): transformations 3, table_design_load 3, connectors_parameters 3, power_query_engine 3, calculated_columns_tables 2, gateway_refresh 2, visual_selection 2, and twelve singles (distribution, calculation_groups, time_intelligence, report_design, analytics_features, report_interactions, storage_mode_selection, date_table, workspaces_apps, model_performance). Each needs one page; the search-then-fetch cadence is the only reliable way and yields ~3-5 items per page now.
+    - Not achieved in this pass: clearing all four sweeps. One sweep completed (profiling + lifecycle, 5 items); the rest is queued with named blockers rather than attempted guesses.
+
+### 29. **PL-300 verification phase: 155 -> 249 verified, the Test shipped, and a shareable build for a colleague (2026-11-03)** — the owner handed over a 43 MB Spanish PL-300 simulator HTML and asked for (a) it adapted into the bank, (b) a graded, part-weighted, timed Test in the console, and (c) a build another person could run. All three exist now.
+    - **Data**: `engine/scripts/import_embedded_bank.mjs` converts single-file HTML simulators (one `{"bank":[...]}` blob in a `<script>`, exhibits as base64) into `raw/*.json` + `vision_assets/<bank id>/NN.png`. It writes plain-text stems (the console renders stems as text), computes `md5(normStem(stem))` for stable ids, and skips stems already present in another raw source (21 skipped; the dump's own md5 is not reproducible). 166 keyed items + 108 hotspot items with no key (study-only) + 303 exhibits. Bank 234 -> 440.
+    - **The Test** (`core.planMock` + `StudyLoop._nextMockQuestion` + `setTestShape`): quotas per blueprint part by largest remainder, capped by the verified pool and redistributed; PL-300 exam length = **50 questions / 100 minutes**, quotas 14/14/14/8; report carries `byDomain`, `pass` (700/1000), `missed` with explanations. Two bugs found by tests: the auto-shape flag overwrote an explicit `mock_size` (a 3-question test ran for 45), and the UI always sent a size so the exam default could never apply.
+    - **Verification**: 249 doc-verified from 155. Method that worked: **search first, then fetch** — eight guessed URLs 404'd (`desktop-privacy-levels`, `desktop-connection-parameters`, `service-export-data`, `connectors/azure-devops`, `desktop-analytics-pane`, accessibility detail, `service-dashboard-pin-tile`, one more). Yield by batch: 37, 11, 1, 11, 4, 6, 5, 2 — principles cluster, particulars do not.
+    - **Four corrections and one demotion** now in the ledger: `q_9eb0a9d6` data bars -> icons ("show only the icon" hides the number), `q_4b87460a` disable -> enable fuzzy matching ("data is not sanitized" + fuzzy is opt-in for text columns), `q_078b3ab4` COUNTA -> DISTINCTCOUNT (orders have multiple lines), plus an earlier one; `q_7125f0a6` and `q_ada8ebd9` marked `unverifiable` because no offered answer (resp. no single reading) is supported by docs. 46 exhibit-bound/case-study items marked unverifiable after the owner chose to stop carrying them.
+    - **Deliverable**: `cert-coach-internal-<date>.zip` on the Desktop (92 MB, 1566 entries, sha256 `57a59069…1d4f0`), containing all four certs, the simulator HTML, 733 exhibits, `Start-CertCoach.ps1` (checks Node >= 22.19, workspace files, installs deps, launches). A colleague runs `.\Start-CertCoach.ps1 -Cert PL300`, leaves "exam length", and gets a timed 50-question test graded against 700/1000. **Rebuild the zip after any bank change** — it was rebuilt at 247 verified and the bank is now 249.
+    - Numbers at handover: PL-300 440 items / 270 gradeable / **249 verified** (245 confirmed, 4 corrected) / 50 unverifiable / 21 pending; DP600 124/117; DATABRICKSDA 106/91; SAPC02 20. 107 tests, steward 0 findings, four certs PASS.
+
+### 30. **PL-300 verification backlog cleared (21/21) and the shareable zip rebuilt (2026-11-03)** — the last 21 plain pending items (§7 row 8) are all doc-verified, and the internal export was rebuilt against the changed bank.
+    - **21 items verified: 20 confirmed + 1 corrected.** The correction is `q_488b50dc` (DirectQuery rolling-year filter): keyed D "Power Query relative date filtering", but the DirectQuery model guidance says verbatim "Don't use Power Query relative date filtering ... translates to an inefficient native query" and recommends "relative time columns in the date table" — so the answer is C (add a Relative Year column to the Date table). Recorded `corrected` with the quote.
+    - **Docs per cluster**: `refresh-excel-file-onedrive` (OneDrive files refresh via SharePoint folder + Web connectors), ODBC connector (no native Cassandra connector), `sharepoint-folder` connector (Transform + filter folder path), optimization guidance (limit visuals per page — settles both 550 MB / 25-visual items), `end-user-comment` (comments = discussion), hierarchy training (drill via Axis fields in order), `power-query-query-parameters` (Suggested Values > Query list), `service-q-and-a-create-featured-questions` (featured Qs live under Datasets), DAX `INTERSECT`/`DATEADD`/`DATESBETWEEN` refs, `desktop-calculated-columns` (concat columns for a legend), `service-dashboard-themes` (dark theme + Use destination theme), ExpressRoute private connectivity, `q-and-a-data-sources` (AAS live-connection Q&A enabled in the service), Report Server unsupported-visual list (R visual + breadcrumb excluded), `dataflows-directquery` (Import + daily refresh), `service-new-workspaces` (classic app workspace = O365 group).
+    - **Bank now**: PL-300 440 items / **346 answer-verified** (341 confirmed · 5 corrected) / 50 unverifiable / 44 pending (all non-gradeable study-only) / **0 gradeable pending**. `validate` PASS, 3 unchanged warnings.
+    - **Trap found — `cert_verify` is not parallel-safe.** Issued 8 `cert_verify` calls in one turn; they race on `bank.json` (last-write-wins) and only the last of each batch persisted (18 of 21 silently dropped, each still reporting success). Recovered via `verification_batch22.json` + `apply_verification.mjs`, which reads-modifies-writes once. Rule: verify one target at a time, or use the batch script.
+    - **Deliverable rebuilt**: `cert-coach-internal-20261103.zip` on the Desktop (96.1 MB, 1568 entries, sha256 `90f6cafe…0f2e8`). Verified, not just exit-0'd: 0 backslash entry names, 0 forbidden paths (`.cert-coach/`, `node_modules/`, `sim/runs/`, `tmp/`, `_backups/`), `progress.json` present-and-reset in all four certs (attempts 0 · sessions 0 · readiness null), active `study_log.md` stripped.
+
+### 31. **PL-300 medium-confidence items firmed to high; zip rebuilt again (2026-11-03)** — the validate warning "6 verified item(s) have medium/low confidence" is cleared: all 346 answer-verified items are now high confidence (high 346 · medium 0 · low 0 · none 0), validate warnings 3 → 2.
+    - The six were: the two "Logged" CSV date items (split-on-`at` and column-by-example — same requirement, two option sets), the two dev/prod workspace lifecycle items, the incremental-refresh gateway Yes/No, and the already-`corrected` fuzzy-match item.
+    - Two citations sharpened: the gateway Yes/No now cites `incremental-refresh-overview` ("refreshing only the most recent import partitions … significantly reduces the amount of data that has to be refreshed"), and the column-by-example item cites `power-query/column-from-example`.
+    - Method note: these were already verified at the right answer, so I did **not** re-run `apply_verification` (re-applying `corrected` would have overwritten `legacy.answer_before_verification` on `q_4b87460a`). `PL300/firm_confidence.mjs` surgically updated only `verification.confidence/source_url/note/checked_at`, preserving status/answer/legacy/flags.
+    - Zip rebuilt again: `cert-coach-internal-20261103.zip` (96.1 MB, 1569 entries, sha256 `8ec7f9ba…e71d5`), 0 backslash entries, 0 forbidden paths.
+
+### 32. **Simulated-exam tab with the real PL-300 exam shape (2026-11-03)** — a new `Exam` tab reproduces the experience of sitting the exam, grounded in deep research of the official format.
+    - **Research** (official — PL-300 exam page + "What to expect on your Microsoft exam"): **100 min** to answer + ~20 min for instructions/comments/score (seat 120 min); **35–50 questions** that vary per delivery; **scaled 0–1000 score, pass ≥ 700** (not a raw %; harder sets need fewer correct); no penalty for guessing; some items worth >1 point; unscored pilot items; **flag-for-review + a per-section review screen**; case-study and problem-solution sections lock once left. Types: multiple-choice, multiple-select, build-list, drag-and-drop, hot-area, active-screen, dropdown, case-study, problem-solution.
+    - **Shipped**: `Exam` tab → intro screen (time / Q count / formats / scoring rules), a global countdown timer, a question palette (answered / flagged / current / unanswered), Previous / Next, mark-for-review, an end-of-section review list (unanswered + flagged), and a score report with a per-domain bar chart + the scaled-score caveat. Feedback is withheld until the end; `progress.json` is never mutated.
+    - **Server**: new `exam` mode on `StudyLoop` (`examBegin / examStart / examNav / examReview / examFinish / _finishExam`) — the exam is planned up front (random-access, not drawn lazily); `page-state.mjs` gained `exam_intro` / `exam_review` phases; `http.mjs` gained `/api/exam/begin|start|nav|review|finish`. New SPA module `web/public/spa-exam.js` + exam DOM in `index.html` + `styles.css`.
+    - **Data**: `PL300/cert_meta.json` exam block rewritten with the researched facts (`question_count "35-50"`, `sim_size 50`, `seat_minutes 120`, full `formats` list, a `notes` field). `examDefaults` now prefers `sim_size` over parsing the range.
+    - **Honest limits** (documented in the intro + meta, not hidden): the simulator draws single-section standalone MCQ/multi-select items because the 115 interactive (hotspot / drag-drop) and the case-study items are exhibit-bound / study-only; the scaled score is approximated as raw% × 1000 with the caveat shown. Authoring interactive item types is the natural next pass.
+    - **Tests**: 109 (2 new in `tests/exam.test.mjs`: state machine + HTTP flow). Steward 0 findings. Four certs validate PASS. Zip rebuilt: `cert-coach-internal-20261103.zip` (96.2 MB, 1572 entries, sha256 `8a216e4e…01805`).
+
+### 33. **Exam tab gained the "cannot return" question-series section (2026-11-03)** — the simulator HTML (`PL300/raw/PL-300_Simulador_con_imagenes.html`) and the real exam both carry a problem-solution series whose stem warns "after you answer a question in this section, you will NOT be able to return to it … these questions will not appear in the review screen." The bank has 31 gradeable items with that preamble (all A/B problem-solution), and the exam now honours it.
+    - `StudyLoop._isSeries` detects them; `examBegin` sorts the drawn items so the series questions lead the exam as a locked, linear section (`examSeriesCount`); `examNav` throws `SECTION_LOCKED` (HTTP 409) on any attempt to go back into it; `examReview` excludes them (only standalone indices are reviewable); they still count toward the score.
+    - The SPA shows a red banner with the canonical wording, hides Previous and mark-for-review on series questions, renders their palette cells as a distinct non-clickable "series" state, and states the rule on the intro and review screens.
+    - Real-data smoke: a 50-question PL300 exam drew 7 series + 43 standalone; back-navigation returned 409; the review listed only the 43 standalone.
+    - Tests 110 (added "series questions lock once answered and are excluded from review"). Steward 0 findings.
+
+### 34. **Case-study section added to the exam; 13 case-study items verified and graded (2026-11-03)** — the user asked for the case study too. The simulator HTML and the real exam both carry case studies (a business scenario with several questions) that lock once you leave.
+    - **Data**: the 13 case-study items (4 cases — Litware, Contoso 2, Northwind, Contoso 4) were marked `unverifiable` because their answers were assumed to depend on missing exhibits. On inspection the decisive cues are in the *text* ("5-minute latency → DirectQuery", "drill-down → hierarchy", "filtered by sales and ship month independently → role-playing date dimension", "analysts may build from P&L but not balance sheet → separate datasets"). All 13 verified `confirmed` against official docs (`verification_batch23.json`); their `gradeable` flag was restored (the old `unverifiable` marking had set it false and re-confirming didn't flip it back — a latent `apply_verification` gotcha worth noting). Bank: 270 → **283 gradeable**, 354 confirmed · 5 corrected · 37 unverifiable.
+    - **Exam**: `StudyLoop` classifies each drawn item as series / case-study / standalone; case-study items form a **locked section after the series and before standalone** that allows free navigation within the case but throws `SECTION_LOCKED` (HTTP 409) once you leave it. A case study is now **guaranteed** when the bank has one (the real exam always has one) — the draw swaps one in if none came up. The SPA shows a case-study banner, a distinct clickable palette state, and labels each case (`case-study: Contoso Ltd`).
+    - **Tests 111** (added "case studies allow free navigation within the case and lock on leave"). Steward 0 findings.
+
+### 35. **Case-study scenario rendered as tabs (2026-11-03)** — the case-study scenario now appears as clickable tabs (Overview / Existing Environment / Requirements) with the question shown below, matching the real exam's tabbed case-study layout.
+    - `parseCaseStudy` (in `spa-store.js`, pure + unit-tested) splits a case-study stem into the scenario (grouped into tabs by section header) and the question. The split keys on the *last* "You need to …" (the goal sentence that opens the question) and falls back to the interrogative ("What should you …" / "Which two types …" / "What is the minimum …") for questions without a goal sentence.
+    - `spa-exam.js` renders the tabs (`#exam-case`), keeps the active tab across within-case navigation, and shows only the question as the stem. 2 new unit tests (113 total). Steward 0 findings.
+
+### 36. **Exam review pass: case study opens the exam + lock bug fixed (2026-11-03)** — audited the exam against the official PL-300 format and closed two fidelity gaps: (a) the real exam opens with the case study, so the section order is now case study → question series → standalone (was series → case → standalone); (b) the case-study lock had a real bug — the `lockedEnd` check treated both locked sections as one region, so from the series you could navigate back into the case. Now a case-study target is rejected once `examIndex >= examCaseCount`, and a series target is rejected once you leave the locked region or move backward. Case test updated to assert the fixed behavior. 113 tests; steward 0 findings.
+
+### 37. **Interactive question types authored: build-list, drag-drop, dropdown (2026-11-03)** — closed the last format gap: the exam now draws the real exam's interactive formats, not just multiple choice.
+    - **9 doc-grounded items** (`PL300/add_interactive.mjs` → bank): 3 build-list (order: scheduled refresh, create a measure, configure RLS), 3 drag-drop (match: storage modes, workspace roles, DAX functions), 3 dropdown (fill-blank: Cassandra ODBC, DirectQuery vs Import, INTERSECT/DATEADD). Each carries an explicit node/domain and a `confirmed` high-confidence verification with the doc URL.
+    - **Model**: these types grade an `answer = ordered array` by position (no sort); drag-drop uses a `targets` list (right-hand descriptions) with `answer` aligned to `options` (left items); dropdown replaces `[n]` blanks in the stem.
+    - **Core**: `evaluateAnswer` + `toCard` branch on the new types (the card exposes `type` + `targets`, never the answer); `loop._normalizeSubmit` accepts ordered arrays and validates against `targets` for drag-drop; `validate.mjs` recognises the new gradeable types and checks drag-drop answers against `targets`.
+    - **UI**: new `web/public/spa-interactive.js` (shared by study + exam) renders ▲▼ reorder for build-list, a match dropdown per item for drag-drop, and inline `<select>`s for dropdown blanks; submit collects the ordered array.
+    - **Tests 114** (added `evaluateAnswer grades build-list / drag-drop / dropdown by position`). Real-data smoke: a 50-question exam drew dropdown 2 + build-list 1 + drag-drop 1. Steward 0 findings.
+
+### 38. **hot-area + active-screen authored; case-study exhibits inlined (2026-11-03)** — closed the last two exam-format gaps from §7 items 9 and 10.
+    - **Correction to the plan first**: the §7 item 10 premise was **wrong** — the case-study exhibits were never missing. All 13 case-study items had their tables/diagrams in `vision_assets/<id>/` (the `import_embedded_bank.mjs` importer had materialised them); `resolveImages` serves them. The real defect was *presentation*: the scenario text said "…shown in the following table" while the tables rendered as unlabelled "01/02/03…" figures in a separate strip, so the two were never connected. No re-ingest or re-verification was needed.
+    - **Case-study fix (render-time only)**: `parseCaseStudy` now records an exhibit anchor after each "following table/image/exhibit/diagram/chart/graph/columns" line (in reading order, matching the importer's numbering); `spa-exam.js` inlines each exhibit image into the scenario tab at its reference with an "Exhibit N" caption and hides the standalone strip for case-study items. `body` stays a plain string for backward compat; unit-tested.
+    - **hot-area + active-screen as full types**: `evaluateAnswer` (hot-area = set compare, active-screen = ordered compare, both lowercase-normalised since region ids are author-chosen strings, not A/B/C); `toCard` exposes `svg` + `areas`/`actions` and never the answer; `validate.mjs` admits the types (requires an `<svg>`, answer ⊆ areas/actions); `loop._normalizeSubmit` accepts them; `spa-interactive.js` gained a sanitising SVG injector (strips `<script>` and `on*=`), single-select hot-area, and ordered click-for-sequence active-screen with a "Clear sequence" readout.
+    - **Bug found while wiring it — `examNav` sorted and uppercased every submitted selection.** That silently destroyed the order for the already-shipped build-list/drag-drop (and would have for active-screen), and uppercased hot-area's lowercase ids so the seed never re-highlighted. Fixed: ordered/diagram formats now round-trip verbatim; only mcq/multi get the canonical uppercase+sort+dedupe. Regression test asserts a non-alphabetical build-list order and a lowercase hot-area id both survive navigation and score correct (this also repairs the pre-existing build-list/drag-drop exam-grading bug).
+    - **5 doc-grounded items** (`PL300/add_hotarea_activescreen.mjs` → bank): 3 hot-area (storage modes → DirectQuery; workspace roles → Member; gateway → the gateway) + 2 active-screen (publish: File → Publish → Publish to Power BI service, verified against `desktop-upload-desktop-files`; RLS membership: Security → Add member → Save). All use clearly-labelled **schematic SVGs, not exam screenshots** — the note is on every item and in the exam intro/meta. Bank 449 → **454** (297 gradeable, 368 confirmed · 5 corrected · 37 unverifiable · 44 pending study-only).
+    - **Tests 114 → 123**: `evaluateAnswer grades hot-area/active-screen`, `toCard exposes diagram fields but never the answer`, `parseCaseStudy anchors exhibits`, 5 jsdom tests for the SVG renderer (sanitisation, selection, order, seed restore), and the examNav order/case regression. `spa-interactive.test.mjs` added to the `npm test` glob. Steward 0 findings; all four certs `validate` PASS. `docs/SCRIPTS.md` regenerated (92 files).
+    - **Honest limits (unchanged by design)**: the diagrams are schematics, so they test the *concept*, not the *screenshot recognition* the real hot-area/active-screen items exercise; the exam intro and `cert_meta.exam.notes` say so. Upgrading to real screenshots is future work.
+
+### 39. **hot-area / active-screen diagrams redrawn as Power BI UI mockups (2026-11-03)** — the previous pass drew abstract "labelled box" schematics, which the owner correctly called out as testing the *concept* rather than the *screenshot recognition* the real formats exercise. `PL300/upgrade_diagrams.mjs` replaced the five diagrams in place (same ids, stems, answers and source citations — only the SVG + region/control lists changed) with simplified but recognisable Power BI UI mockups: Desktop **Model view + Properties pane** (storage-mode dropdown), the service **Manage access** dialog (role dropdown), **Manage connections and gateways** (gateway cluster + data-source list), the Desktop **File ▸ Publish** menu, and the semantic model **Security** page (Add member / Save). The answer keys are untouched, so nothing re-verified.
+    - Region/control ids changed to match the mockups: storage-mode areas are now `import/directquery/dual` (Direct Lake dropped — it is not a Desktop storage-mode option), and the gateway areas are `gateway/sql_source/excel_source`. `validate.mjs` still checks answer ⊆ areas/actions and the `<svg>` requirement, and it passes.
+    - Selection highlight switched from a fill to a **stroke**, so filled buttons (blue "Add member"), dark ribbon tabs and white rows all keep their real look while showing a cobalt target outline on hover/selection.
+    - Wording updated everywhere "schematic" had been used: item verification notes, the exam intro, `cert_meta.exam.notes`, and this handoff. The honest limit remains and is stated as such: these are *simplified UI mockups, not pixel-perfect screenshots* — they now test where-in-the-UI recognition, but not the exact pixel layout of the shipped product.
+    - Tests still 123 pass; steward 0 findings; all four certs `validate` PASS. `docs/SCRIPTS.md` regenerated (now indexes `upgrade_diagrams.mjs`).
+
+### 40. **Real screenshots recovered from the simulator (2026-11-03)** — the owner asked "aren't there screenshots in raw/?" and was right: I had wrongly claimed the captures weren't available. `PL300/raw/PL-300_Simulador_con_imagenes.html` (43 MB) contains 525 base64 exhibits and a `{"bank":[...]}` blob with **108 "hot" items** (92 real hotspot questions + 7 case-studies + 9 misc). Their answer keys live in the dump's `orig`/`mine` fields as `"Box N: VALUE — …"` / `"Recuadro N: VALUE — …"` prose, and every item's screenshot was already extracted to `vision_assets/<id>/`.
+    - **`PL300/extract_hotspots.mjs`** parses the blob and reports the keyed subset: **38 items have a parseable key** (4 English + 34 Spanish); the other ~70 hot items have empty `orig`/`mine` (no key → unrecoverable without inventing answers) and the interactive **click-region coordinates were never in the dump** (it is static HTML + images, the hotspot JS is gone).
+    - **`PL300/add_recovered_hotspots.mjs`** converts the 38 into `dropdown` items — the real exam's "select the appropriate options in the answer area" format — with authentic stems (Spanish translated to English, Power BI terms preserved), authentic screenshots (already in `vision_assets`), and authentic keys. To support questions where each box has its own menu (e.g. Box 1 = Merge/Append, Box 2 = Enable/Disable load), the **dropdown type gained per-blank option lists** (`q.blanks`), wired through `toCard`, `renderDropdown`, `validate.mjs`, and `_normalizeSubmit`.
+    - **`PL300/verify_recovered_hotspots.mjs`** + `apply_verification` marked **34 confirmed** (doc-grounded; two new facts verified live against `performance-analyzer` and `power-bi-visualization-kpi`) and **4 unverifiable** (Q174/Q252/Q261/Q268 depend on reading a screenshot exhibit — the numeric/Yes-No answers aren't in the stem). Bank 454 → **492** (331 gradeable, 402 confirmed · 5 corrected · 41 unverifiable · 44 pending study-only).
+    - Tests still 123 pass; steward 0 findings; `docs/SCRIPTS.md` regenerated (now indexes `extract_hotspots.mjs`, `add_recovered_hotspots.mjs`, `verify_recovered_hotspots.mjs`, `upgrade_diagrams.mjs`).
+    - **Honest limit, restated**: the 38 recovered items carry real screenshots as exhibits but grade via per-box dropdowns, not free pixel-clicking — the region coordinates are unrecoverable from this dump. The 5 UI-mockup hot-area/active-screen items remain the only place where the diagram is hand-drawn.
+
+### 41. **All 38 recovered hotspot items confirmed — the four "exhibit-bound" ones settled online (2026-11-03)** — the owner asked to look up the answers in official documentation. Web research (examtopics discussions, the Microsoft Fabric community, and the official Learn docs) settled all four items I had marked `unverifiable`, and exposed a defect in two of my authored stems.
+    - **Q174** (column distribution): the official data-profiling doc defines *distinct* (all different values incl. nulls) vs *unique* (appear once); the exhibit reads **69 distinct / 4 unique**, corroborated by examtopics and Knowt. Confirmed.
+    - **Q261** (key influencers): the official `power-bi-visualization-influencers` doc distinguishes *Explain by* (fields analyzed for influencers) from *Expand by* (segmentation); the ratio 0.30 ÷ 0.10 = **3**. Confirmed.
+    - **Q252** (basket analysis) and **Q268** (Orders model): my authored stems had *guessed* the Yes/No statements. The real statements (from examtopics) are specific — Q252 = "SalesRowID/AuditID can be removed" (Yes), "both OrderDateKey and OrderDate are necessary" (No), "TaxAmt must keep decimal precision" (No); Q268 = "summarize by CustomerID/OrderID/OrderDate" (No), "remove CustomerID" (No), "remove UnitPrice/Discount" (Yes). `PL300/fix_recovered_exhibit_items.mjs` rewrote both stems to the real statements and re-confirmed all four.
+    - **Lesson recorded**: `apply_verification` *replaces* the whole `verification` object, so the `pass: "recovered-hotspot"` marker (and any custom field) is wiped — a follow-up fix script keyed on `pass` found nothing. Match on the note's `[recovered Q####]` pattern instead.
+    - Bank unchanged in count (492): the 4 `unverifiable` became `confirmed` and the superseded unverifiable copies were removed. **PL-300: 492 total / 335 gradeable / 411 answer-verified (406 confirmed · 5 corrected) / 37 unverifiable / 44 pending study-only.** Tests 123 pass; steward 0 findings.
+
+### 42. **Keyless-hotspot recovery started (2026-11-03)** — the ~70 keyless hot items' answers are recoverable from examtopics (not official docs), then doc-verified. First batch (`PL300/add_keyless_batch1.mjs`) banked 3 with clear, non-disputed answers: Q171 (drag-drop → build-list: load both tables → append → remove duplicates), Q182 (command timeout 10 min + "Navigate using full hierarchy" cleared shows only tables with data), Q183 (a single Text parameter to switch dev/uat/prod). PL-300 now **495 items / 338 gradeable / 414 answer-verified** (409 confirmed · 5 corrected). Tests 123 pass; steward 0 findings.
+    - **Pace reality**: ~1-3 items per search round, and roughly a third of the remaining items have DISPUTED answers on examtopics (e.g. Q181 transpose-vs-unpivot, Q182 "all tables" vs "only tables with data") that need doc-grounded judgment. The 54 Spanish items also need translation before searching. This is a multi-session grind, not a quick batch.
+    - **build-list constraint hit**: build-list requires the answer to be a FULL permutation of its options, so a "select 3 of 5 actions in order" question can't carry distractor options — Q171 was reduced to its 3 correct actions.
+
+### 43. **Keyless recovery continued — batches 2-3 (2026-11-03)** — 6 more keyless items banked and doc-confirmed. Batch 2 (`add_keyless_batch2.mjs`): Q184 (replace-errors sequence: select column → decimal type → Replace Errors 0.05), Q185 (custom-column error = mismatched data types / result A1), Q190 (Folder connector + delete the Content column for metadata-only). Batch 3 (`add_keyless_batch3.mjs`): Q201 (Column quality + Replace errors), Q208 (Web connector + Basic auth for a JSON API), Q220 (CALCULATE + SAMEPERIODLASTYEAR + 'Date'[Date]). PL-300 now **501 items / 344 gradeable / 420 answer-verified** (415 confirmed · 5 corrected). Tests 123 pass; steward 0 findings.
+    - Remaining keyless: 7 English (Q181 disputed transpose-vs-unpivot; Q187/Q196/Q199/Q205/Q222/Q230 not yet found) + 54 Spanish (need translation before search).
+
+### 44. **Keyless recovery — batch 4 (2026-11-03)** — Q196 (fact table = Test Result, surrogate key = Patient key), Q222 (denormalize via 3 inner-join merges), Q199 (remove CustomerID + split PurchaseDateTime to Date). PL-300 now **504 items / 347 gradeable / 423 answer-verified** (418 confirmed · 5 corrected). Tests 123 pass; steward 0 findings.
+    - **English keyless queue is now exhausted of clear answers.** Remaining 4 English items are each stuck: Q181 (transpose-vs-unpivot, exhibit-dependent + disputed), Q187 (drag-drop storage mode for "separate report and dataset" — question recovered, answer uncertain), Q205 (customer-data hotspot, answer not surfaced in search), Q230 (Teacher-vs-Class dimension, disputed on examtopics). Do not guess these; leave pending.
+    - **54 Spanish keyless items remain** — each needs translation → search → doc verification, a large multi-session effort with real translation risk.
+
+### 45. **Spanish keyless recovery — 28 items banked (2026-11-03)** — `PL300/spanish_keyless.json` holds the 54 Spanish keyless items; 41 carry their solution in the dump's `mine` field, which made most recoverable by translation without a web search. Three batches (`add_spanish_batch1/2/3.mjs`) banked 28 doc-grounded items: GENERATESERIES, join types (left-outer/inner), RANKX-Dense/ISINSCOPE, relationship cardinality, JSON import, remove-columns/date-type, on-premises gateway steps, ALLEXCEPT duplicate-email flag, Word Cloud custom visual, remove-rows/header, bookmark navigator, RLS role steps, DATESYTD+SAMEPERIODLASTYEAR, mobile dashboard layout, RLS+Build case study, donut/bar visuals, unpivot, IF calculated column, CALENDAR MIN/MAX, SWITCH, tile insights, percent-of-total (ALL), visible/hide/remove columns, LASTDATE semi-additive, column-profile text length, licensing (Pro/Pro/Pro), Analyze in Excel + implicit measures, and YOY DIVIDE ratio.
+    - **PL-300: 532 items / 375 gradeable / 451 answer-verified** (446 confirmed · 5 corrected · 37 unverifiable · 44 pending study-only). Tests 123 pass; steward 0 findings; all four certs `validate` PASS.
+    - **Remaining 26 Spanish keyless are exhibit-bound**: their `mine` is a hint ("Comprueba en la imagen…") or empty, and the answer is a specific reading of a screenshot (profiling counts, field-pane icons, cardinality diagrams, error types, case-study Yes/No). These cannot be settled from docs alone — do not guess them.
+    - **Overall recovery total**: 78 authentic exam items recovered and doc-confirmed (38 hotspot + 12 keyless English + 28 Spanish), on top of the original 373.
+
+### 46. **Shareable zip rebuilt (2026-11-04)** — `engine/scripts/export_private.ps1` run against the 532-item bank. Archive: `cert-coach-private-20261104-1811.zip` on the Desktop (96.3 MB, **1592 entries**, sha256 `AD66E63C1828334F810BCF5E9DD168EF589A9C9038B04F12FC10F2361D1F5EB8`).
+    - Verified, not just exit-0'd: 0 backslash entry names; 0 forbidden paths (`node_modules/`, `.cert-coach/`, `sim/runs/`, `tmp/`, `_backups/`, `.git/`); `progress.json` present-and-reset in all four certs (DP600 124 · PL300 532 · DATABRICKSDA 106 · SAPC02 20 items, all 0 sessions, readiness null); `study_log.md` stripped; PL300 `bank.json` in the archive carries the full **532 items / 451 answer-verified**; and 0 files contain a real-looking API key.
+
+### 47. **SAP-C02 → SAP-C03 conversion (2026-11-04)** — the owner chose SAP-C03. The C03 guide (fetched 2026-11-04) restructures the exam substantially: **five domains 25/25/15/15/20** (C02 had four 26/29/25/20) and the **pass mark drops 750 → 720**. `SAPC03/convert_c02_to_c03.mjs` renamed the workspace, rewrote `cert_meta.json` (5 domains, 720, lifecycle, comparison + 5 domain-page sources), rebuilt `dag.json` to the **21 C03 tasks** (summaries from the task/skill outline), re-mapped the 20 starter questions via an old-node→new-task map (20/20, 0 unmapped), regenerated a `theory.md` scaffold, and reset `progress.json`. `validate` PASS (thin-bank warnings: 8 of 21 tasks have no question yet).
+    - **Blueprint deltas worth remembering**: new AI/ML content across domains (Bedrock, SageMaker AI, AgentCore, Guardrails, RAG, responsible-AI); new in-scope services (VPC Lattice, Cloud WAN, Security Lake, Verified Permissions, Resilience Hub, FIS, CDK); IoT/EUC/Media Services dropped; "Design for New Solutions" split into Domain 1 + Domain 2 + Domain 5.
+    - **Re-mapping is a mechanical first pass**: the 20 questions keep their content but move domains/tasks; a content review (and per-node `lab`s + deep theory) is the next research pass, followed by dump ingestion.
+    - References updated: `AGENTS.md`, `README.md`, `REVIEW.md`, `HANDOFF.md` Part 1, `engine/scripts/export_private.ps1`, `tests/fresh-install-smoke.mjs`; stale `.cert-coach/state/SAPC02.json` removed. Steward baseline re-seeded after the rename.
+
+### 48. **PL-300 hygiene cleanup + progress re-seed (2026-11-04)** — evaluation surfaced 76 `type:"interactive"` items marked `confirmed` with an EMPTY answer (the 2026-10-21 `vision` pass wrote a prose note but no structured answer/options). They could never be graded, so `confirmed` was misleading. `PL300/hygiene_demote_studyonly.mjs` demoted them to `unverifiable` (study-only, prose note preserved). Progress was then re-seeded from the bank (532 items, 0 sessions), clearing both the "progress tracks 440/532" warning and the owner's UI-testing contamination.
+    - **Result — numbers now consistent**: PL-300 **532 items / 375 gradeable / 375 answer-verified** (370 confirmed · 5 corrected · 113 unverifiable · 44 pending study-only). `answer-verified` now equals `gradeable`, exactly. `validate` down to **1 warning** (freecram free-half). Tests 123 pass; steward 0 findings.
+
+### 49. **Full page test pass + zip rebuilt (2026-11-04)** — before zipping, ran the whole matrix and fixed one stale assertion.
+    - `PL300/exam_smoke.mjs` (new): a real-bank 50-question exam — drew case 4 + series 3 + standalone 43, answered **50/50 correct** (score 1000/1000), types drawn mcq/multi/dropdown/build-list, and **progress.json not mutated**.
+    - Playwright E2E: 4 passed, 1 skipped (real-chat needs a key). One failure was a **stale assertion** — `study.spec.mjs` still expected "Mock score" after the mock→Test rename; updated to "Test score". `test:colleague` and `test:package` both pass.
+    - Steward baseline re-seeded (60 findings) after the new scripts; `npm test` 123 pass, steward 0 findings.
+    - Zip rebuilt and verified: `cert-coach-private-20261104-1842.zip` (1595 entries, 0 backslash, 0 forbidden paths, progress reset in all four certs, PL300 bank = **532 items / 375 gradeable / 375 answer-verified**). sha256 `C5531D88BEA451B4D78D459F96AE212C1A2ABE79840592CCD1978EDAAD42FFFF`.
+
+### 50. **PL-300 pending-item docs pass closed + prose counts refreshed (2026-11-04)** — the user asked to run the pending-item docs pass and fix the stale prose counts ahead of handing the workspace to another internal user.
+    - **Finding:** the docs pass was already complete for everything gradeable — `verify_queue` reported **0 gradeable items pending** (375/375 gradeable answer-verified). The 44 "pending" in the ledger were all **non-gradeable study-only shells**: 37 `interactive` items (empty answer, no screenshot asset) + 7 `broken` no-key drag-drop items. A docs pass cannot grade them; only re-extraction could.
+    - **Action:** `PL300/verification_batch_studyonly.json` (44 entries) marked them `unverifiable` via `apply_verification.mjs`, so the ledger is honest — **pending 0 · unverifiable 157** (was 113). Gradeable pool unchanged (375/375 verified). `validate` PASS (1 warning: the free-half note).
+    - **Prose refreshed to match `validate`:** `PL300/cert_meta.json` research.notes, `PL300/theory.md` bank note, `README.md` status table + caveat, `AGENTS.md` PL300 bullet, and `HANDOFF.md` Part 1 (summary + table + contamination note). The stale 2026-10-22 `study_log.md` practice entries are pre-rebuild history; left as-is.
+    - **Note:** `bank.json`'s ledger changed after entry #49's zip; the gradeable pool (375/375) is unchanged, but rebuild the private zip if the pending/unverifiable split must be exact in the handoff.
+
+### 51. **Private zip rebuilt with the tidied PL-300 ledger (2026-11-05)** — ran `engine/scripts/export_private.ps1` after #50 so the handoff archive carries the honest PL-300 ledger (0 pending).
+    - Archive: `cert-coach-private-20261105-1252.zip` on the Desktop (96.3 MB, **1596 entries**, PL300 = 532 items / 375 gradeable / 370 confirmed · 5 corrected · 157 unverifiable · 0 pending; progress reset 0 attempts across all four certs, `study_log.md` removed, `README-TRANSFER.txt` + `Start-CertCoach.ps1` present). sha256 `1130194ed439acc43167dfba1bb35eedcb24fbcb4bd5cecb1a07be7e2592624a`.
+
+### 52. **Web console bug sweep: exam was broken end-to-end, 51 dropdown items unanswerable (2026-11-05)** — the owner reported three symptoms while trying the handed-over build: "Exam → HTTP 404", "mark for review doesn't work", "this question is completely broken". All three were real; the exam had never been usable from the UI.
+    - **1. Exam API called with GET.** `api()` in `spa-api.js` defaults to GET when no body is passed, and `examBegin/examStart/examReview/examFinish` all omitted the body. The server routes are POST-only, so Begin/Review/Finish fell through to `404 not found` — the literal "HTTP 404" the owner saw. Fixed by passing `{}`.
+    - **2. The exam view never wrote `store.state`.** Only `spa-question.js` assigned it, so in exam mode `store.state` was null/stale. Consequences: the countdown timer never started (`mode !== "exam"`), the flag button returned early (dead click, no request), and `examNext/examPrev` read `index` as 0 every time, so **Next always jumped to question 2**. This is the root cause of "the exam doesn't behave". Fixed: `renderExamState` now assigns `store.state = s` first.
+    - **3. "Mark for review" was hidden on every locked question** (`el.examFlag.hidden = !!ex.locked`) — and the exam opens on the case study, which is locked, so the button was absent exactly where the owner looked. Now always shown; enabled for case-study and standalone questions, disabled with a tooltip for series questions (which genuinely cannot be revisited).
+    - **4. Palette lost the state of the current cell.** The server marked the current question `current` only, so a flagged or answered question showed no flag/answer colour while you were on it. `_examQuestionAt` now emits `answered`/`flagged` booleans per cell and the UI applies both classes.
+    - **5. Review list dropped case-study flags and could not show two tags.** Review now includes case-study questions (only the linear series is excluded), and a row shows `unanswered` and `flagged` together. `tests/exam.test.mjs` updated to the new contract (case + standalone reviewable; series not).
+    - **6. 51 gradeable dropdown items were unanswerable.** Validation uppercased the selection but compared it to case-sensitive option values ("Auto Date/Time", "The relationship"), so any text-valued dropdown failed with `Unknown option(s): AUTO DATE/TIME, THE RELATIONSHIP.` Fixed in `web/server/loop.mjs` (ordered + generic branches) and `engine/core/cert-core.mjs#normalizeSelected` by upper-casing the allowed set / canonicalizing through a case-insensitive map.
+    - **7. The hint was hardcoded** `A-H select · Enter submit` for every question type. Now set per type (`#q-hint`) — "Choose a value for every blank", "Click the correct area on the image", etc.
+    - **Verification (browser, Chrome):** all seven gradeable types exercised through the real DOM (mcq, multi, dropdown, build-list, drag-drop, hot-area, active-screen) — control renders, submit enables after interaction, answer accepted and graded; exam audited end-to-end (intro → case study first → series locked → flag/unflag on case and standalone → palette states → review → finish → results → new exam), zero page/console errors. `npm test` 123/123, steward 0 findings.
+    - Zip rebuilt: `cert-coach-private-20261105-1343.zip`; the existing extract was patched in place (8 files) and its stale `web.lock` removed.
+
+### 53. **The UI audit became permanent Playwright specs (2026-11-05)** — the bugs in #52 shipped because 123 unit tests never touch the DOM. Two specs now do.
+    - `web/e2e/ui-types.spec.mjs` — one test per gradeable type (mcq, multi, dropdown, build-list, drag-drop, hot-area, active-screen). Each seeds practice onto a node that holds exactly that type, then asserts the right control renders, the hint is type-specific, Submit enables after interaction, the answer is accepted, and feedback appears. Fails on page/console errors.
+    - `web/e2e/ui-exam.spec.mjs` — intro (case-study section advertised, Begin enabled) → question 1 is the case study → timer counts → flag visible/enabled/toggles on the case study and standalone, **disabled with a reason** on series → palette shows flagged + answered → Next advances exactly one → selection survives navigation → review lists both tags → finish renders the score → New exam starts clean.
+    - `tests/fixtures.mjs` gained `makeTypesWorkspace()` (7 nodes, one item per type, text-valued dropdown, `<g data-area>` regions so label clicks hit the region) and `makeExamWorkspace()` (2 case + 2 series + 2 standalone, `sim_size: 6`). Both are synthetic: banks never ship in the npm package, so specs cannot depend on `PL300/`.
+    - **Negative-verified:** reverting `store.state = s` fails `ui-exam`; reverting the case-insensitive option lookup fails `dropdown` and `drag-drop`. Restored, all pass.
+    - `npm run test:e2e:playwright`: 12 passed, 1 skipped (real-model chat needs a key), 15.7 s. `npm test` 123/123, steward 0 findings.
+    - Zip rebuilt: `cert-coach-private-20261105-1343.zip` re-cut with the specs; the extract was updated in place.
+
+### 54. **Study view stranded on "Loading..." when an exam owned the session, and no way to abandon an exam (2026-11-05)** — after an exam was begun (in testing, or by clicking Exam), the Study tab showed the `#loading` placeholder forever.
+    - **Cause:** state routing was global — exam phases rendered into the exam view, so nothing ever replaced the study view's `#loading` placeholder, and bootstrap always called `setView("study")` even when the active state was an exam. The view was simply never populated.
+    - **Fix:** `isExamState()` now classifies states by **phase** (`exam_intro`, `exam_review`, or `question`/`feedback`/`mock_summary` with `mode: "exam"`). `mode` alone is not enough — after a stop/finish the loop keeps `mode: "exam"` with `phase: "idle"`, which previously hid the Study view with nothing rendered (`study hidden`, empty intro). Bootstrap now lands on the view that owns the state; clicking **Study** during a live exam re-renders the exam and explains "An exam is in progress".
+    - **New control: "Abandon exam"** in the exam nav row. Before this, the only way out of a 50-question exam was to finish it. It calls `/api/stop`, returns to Study and confirms "progress.json was not modified".
+    - **Spec:** `ui-exam` gained a second test — begin an exam, click Study (asserts you are returned to the exam with the notice), abandon, and assert Study is usable again with `#loading` hidden. `npm run test:e2e:playwright`: 13 passed, 1 skipped. `npm test` 123/123.
+
+### 55. **"stopped by client" leaked into the learner's idle card (2026-11-05)** — leaving an exam (or any stop) made the Study tab read *"Ready when you are · stopped by client"* with no explanation of what happened.
+    - **Cause:** `http.mjs` calls `loop.stop("stopped by client")`, and `stop()` reused that same string for both the diagnostic log line *and* `meta.note`, which `renderIdle` prints verbatim. An HTTP-layer token was being shown as learner-facing copy.
+    - **Fix:** `stop()` now separates the two — the raw reason still goes to `study_log.md`/status, while `humanStopNote()` maps it to a sentence ("Session stopped — nothing was scored or saved.", "Session closed because the certification changed.", "…the console shut down."). `renderIdle` additionally refuses to print a bare internal reason (`client`, `SIGINT`/`SIGTERM`) from older persisted state.
+    - **Spec:** the abandon test now asserts `#idle-note` never matches `/client|sigint|sigterm/` and reads as a sentence.
+    - `npm test` 123/123 · e2e 13 passed / 1 skipped · steward 0 findings. Zip rebuilt: `cert-coach-private-20261105-1520.zip`.
+
+### 56. **LAN mode: `--host` for the server and `-BindHost` for the launcher (2026-11-05)** — the owner asked to use the console from other machines. The bind address was hardcoded to `127.0.0.1`, so it was unreachable off-box by design.
+    - `web/server/main.mjs` gained `--host <ADDR>` (default `127.0.0.1`). On a non-loopback bind it prints a WARNING naming the address and the exposure (the question bank goes with it), because the token is the only auth.
+    - `lanAddresses()` picks the URL to advertise: real LAN ranges first (`192.168/10/172.16-31`), and virtual-switch adapters (vEthernet/WSL/Hyper-V/VMware) are ranked last — the first version advertised WSL's `172.19.128.1`, which no colleague can reach. All candidates are printed with their interface names.
+    - `Start-CertCoach.ps1` gained `-BindHost` (not `-Host`, which is a PowerShell automatic variable) and prints the exact `New-NetFirewallRule` line the admin needs.
+    - Operator notes from the live run: Windows profile was **Public**, so inbound was blocked; `New-NetFirewallRule` needs an elevated shell. Verified `0.0.0.0:5601` answers on `192.168.114.57` locally (200); opening it to the LAN is one elevated command. Token for the LAN instance is a generated 24-char value, not the old `pl300`.
+
+### 57. **LAN mode broke every POST, and a repeat probe ended before question 1 (2026-11-05)** — after moving the console to `--host 0.0.0.0`, the Study tab showed *"Cross-site request rejected."* and "Start 20-question probe" appeared broken.
+    - **Bug A — the CSRF guard was loopback-only.** `originAllowed()` accepted just `127.0.0.1`/`localhost` origins, so a page served from `http://192.168.114.57:5601` had *every* POST (start, answer, next, exam/*) rejected with 403. Fixed by allowing the request's own `Host` as an origin: a browser cannot forge `Origin`, so this stays a genuine cross-site check while letting the LAN page work. Added a unit test in `tests/web.test.mjs` covering LAN same-origin (allow), foreign host / other port / https (reject), and `cross-site` (reject).
+    - **Bug B — `loop.asked` was never reset between runs.** It only started at 0 in the constructor, so a second probe began at "questions already asked" and the `asked >= probeSize` guard armed "probe complete" *before asking anything* (and any practice run's questions counted toward it). `start()` now resets `asked = 0`; a resume still restores the persisted count from page state.
+    - **Copy:** the answer-timeout note read "paused: no answer in time" → "Paused — no answer for a while. Start again when you are ready."
+    - **New spec `web/e2e/ui-start.spec.mjs`:** each of the three idle-card buttons (practice / 20-question probe / test) must POST `/api/start` with a 2xx, render a question whose meta matches its mode, contain no "Cross-site request rejected", and then accept an answer (feedback for practice/probe; the next question for a test, which withholds feedback). Fails on any page error.
+    - Verified live over the LAN origin: probe → `202`, question `… #1 … probe 1/20`; practice → `#1`; test → `mock 1/…`. `npm test` 124/124 · e2e 16 passed / 1 skipped · steward 0 findings.
+
+### 58. **SAP-C03 deep pass: theory scaffold → 21 sourced sections, bank 20 → 111 items (2026-11-05)** — the owner asked to focus fully on SAP-C03. Starting state: blueprint verified, 20 items, **9 of 21 nodes empty**, domain share skewed (cost 5% vs 15), and `theory.md` an explicit scaffold ("deep theory is a follow-up research pass").
+    - **Blueprint re-read from source:** all five domain pages fetched, capturing the ~120 skill statements. Also fetched AWS's official **in-scope services** list (104 services) into `SAPC03/research/in-scope-services.md` as a coverage checklist; confirmed the exam has **two response types** (4-option multiple choice and 2-of-5+ multiple response).
+    - **Five research agents, one per domain**, each authoring `research/domain<N>.md` (per-node theory: unconditional truth → mechanism → decision rules → traps → source) and `research/domain<N>.questions.json` (scenario items, each with `source_url` + a verbatim `doc_quote`). 91 items: 20/20/16/15/20.
+    - **Merge tool `SAPC03/merge_research.mjs`** folds them in: rewrites `theory.md` as a `<!-- DEEP_PASS -->` (21 anchors, 1:1 with the DAG) and appends bank items with stable `md5` ids (`md5(node|stem)`, idempotent), refusing any item without an official `https://docs.aws.amazon.com` source or an answer outside its options.
+    - **Verification gate `SAPC03/verify_quotes.mjs`** re-fetches all 86 unique cited pages and checks each `doc_quote` still appears (punctuation-insensitive). First run: 74/91 — but 17 were matcher artefacts (inline tags inject spaces); after squashing punctuation, **89/91**. The two genuine misses: a Guardrails sentence the doc renders with a typo ("irrelevant to to"), fixed by quoting an exact fragment; and a data-residency item whose whitepaper URL now redirects to a marketing page — **demoted to unverifiable, study-only**. A third was re-cited to the live page that actually carries the sentence.
+    - **Result:** 111 items (110 confirmed · 1 unverifiable · 0 pending), 21/21 nodes used, shares 24.3/22.5/15.3/18/19.8 vs 25/25/15/15/20, `validate` PASS with **0 warnings**, progress re-seeded to 111 items (0 attempts).
+    - **Known gaps for the next pass:** no multiple-response items yet; 13 in-scope services appear only in theory, 11 not at all.
+
+### 59. **SAP-C03 prerequisite layer + study path + local labs (2026-11-05)** — the owner reported he had never sat CLF-C02 or SAA-C03, had only used EC2/S3/VPC, and was "guessing constantly". That reframes the probe: the misses are missing prerequisites, not Professional-level gaps.
+    - **`SAPC03/prereqs/`** — three research agents wrote the assumed knowledge in 16 sections (`layer0.md` cloud literacy at CLF-C02 depth, `layer1a.md` core building blocks, `layer1b.md` design patterns at SAA-C03 depth) with **48 concept checks** carrying `source_url` + `doc_quote`. `merge_prereqs.mjs` folds them into `PREREQS.md` + `questions.json`, tagging each section with the SAP-C03 nodes it feeds (20 of 21 nodes; `responsible_ai` is Professional-specific and has none).
+    - **Deliberate design choice:** prerequisites are **not** in `bank.json`/`dag.json`. `validate.mjs` requires every domain `weight_min > 0` and weights summing to 1.0, so a "foundations" domain would break the invariant or distort blueprint-weighted readiness — and AWS does not test this material at Professional level. They are taught and checked separately.
+    - **`SAPC03/STUDY_PATH.md`** — the ordered route: Phase 0 prerequisites (with the section→node map and a minimum gate), Phase 1 the five roots (SCP∩IAM, placement, cache-by-API, org-root governance, delegation≠storage), Phase 2 blueprint breadth in weight order, plus the session loop and the four readiness metrics.
+    - **`SAPC03/labs/FLOCI_LABS.md`** — eight 10-minute exercises against **Floci** (free MIT AWS emulator, no account, port 4566): role vs user + cross-account AssumeRole, Organizations/SCP, tag policy vs SCP, S3 versioning + Object Lock, DynamoDB key/GSI, SQS FIFO + DLQ, Step Functions `waitForTaskToken`, CloudFormation StackSets. **Status: draft, untested** — Docker Desktop's service is stopped on this machine and there is no AWS CLI, so L0 is a smoke test and each lab states what to observe rather than asserting emulator behaviour. Floci documented limits are listed explicitly (inert autoscaling, FIS no-fault, canned Bedrock, unverified SCP enforcement).
+    - `validate` PASS · steward 0 findings · `bank.json` and `dag.json` untouched by this pass.
+
+### 60. **Skill Builder plans captured through the owner's own session, and mapped to the DAG (2026-11-05)** — the owner wanted the AWS exam-prep/learning plans used, but every Skill Builder URL is login-walled; anonymous fetches return the sign-in shell.
+    - **Method:** `tmp/sb-capture.mjs` launches a **visible** Chrome with a dedicated persistent profile (`~/.cache/cert-coach-sb-profile`), waits for the owner to sign in himself (never sees the password), requires both a real Cognito session cookie **and** a non-login plan page before proceeding, then reads the four URLs into `SAPC03/research/skillbuilder-plan.md` (48 KB, checked for PII: none). First attempt failed honestly — a loose "signed in" heuristic matched hidden nav text and captured the login screen; detection now demands the session cookie.
+    - **What the plans contain:** the **SAP-C03 exam prep plan has no teaching content** — 16 items that are Exam Prep Overview, one Official Practice Question Set, and per-domain Review/Practice/SimuLearn (two SimuLearn entries are SAP-C02, retiring 2026-11-17). All instruction sits in the two **Associate-level** Solutions Architect plans (36 and 25 trainings, with labs). That independently corroborates the prerequisite gap the owner reported.
+    - **`SAPC03/research/skillbuilder-mapping.md`** maps every module to our nodes: Associate plan → prereq sections P0/P1/P2; Advanced plan → the five roots and the nodes the probe missed (multi-account → R1, peering vs TGW → R2, hybrid → Outposts miss, responsible AI → the confident-wrong node). `STUDY_PATH.md` now names the plan as the external spine for Phases 0 and 1.
+    - **Labs:** three Advanced-plan labs cannot be reproduced locally (VPC logging/troubleshooting, HA with real traffic, DMS with a real source) — those need AWS lab access; Floci labs L1–L8 cover the rest. Service Catalog appears in the plan but is outside the SAP-C03 task list, so it is deliberately not modelled.
+    - Security note recorded: the capture profile holds Skill Builder session tokens; nothing was copied into the repo, and the directory can be deleted at will.
+
+### 61. **Session context is now persisted per cert; codes are decoded for the learner (2026-11-05)** — the owner made two corrections: (a) I had been speaking in internal codes (`P0.1`, `R1`, `L1`, node ids, `box 1`) that he never invented and cannot decode, and (b) nothing carried the *reasoning* of a session forward, so a new session would re-litigate decisions.
+    - **`<CERT>/CONTEXT.md`** (new convention, SAPC03 is the first) — who the learner is (no prior AWS certs, EC2/S3/VPC only, so a confidence-1 miss is a missing prerequisite), the current numbers, the priming map, **every decision taken with its reason** (prerequisites unscored because `validate.mjs` forbids a 0-weight domain; teaching order roots-then-breadth; teach-back on the four experience-dependent topics; Floci instead of a real account; the Skill Builder capture method), the honest open gaps, and the next actions in order.
+    - **`<CERT>/GLOSSARY.md`** — decodes every code used in the workspace: the 16 prerequisite sections, the five roots, the eight labs, `box 1/2/3`, readiness/coverage, the four verification statuses, the five tool names, and all 21 concept nodes in plain language. Rule added: never say an undecoded code to the learner; a new code goes in the glossary in the same edit.
+    - **Wiring so it cannot be skipped:** `AGENTS.md` *Start here* now requires reading the cert's `CONTEXT.md` + `GLOSSARY.md`; the certification-coach skill §2 Resume does the same, with "do not re-litigate a recorded decision without new evidence"; `HANDOFF.md` Part 1's SAPC03 row was stale (still "20 items") and now reads 111 items / readiness 0.488 at 13% coverage.
+    - **Humanised the study artefacts:** `STUDY_PATH.md` tables now lead with plain names ("What the cloud actually is") and keep the code as a secondary column; the labs table likewise ("Roles vs users, cross-account AssumeRole" · L1).
+
+### 62. **`Start-Study.ps1` — one command to open the study agent (2026-11-05)** — the owner asked how to start the agent when he sits down to study.
+    - New launcher. It verifies the workspace is complete, loads `.pi/extensions/cert-coach.ts`, and passes an initial prompt that forces the resume contract: *read this cert's `CONTEXT.md` + `GLOSSARY.md`, run `cert_status`, report in plain language, then ask which resume action to take*. `-Resume` continues the last session; `-DryRun` prints the command; `-Model` overrides the model.
+    - It also surfaces the one-surface rule: if `.cert-coach/web.lock` names a live console for this workspace, it warns that `cert_ask` will refuse until that console is closed.
+    - **Bug found and fixed in both launchers:** `Start-Study.ps1` was written as UTF-8 without a BOM and contained an em dash; Windows PowerShell 5.1 reads `.ps1` as ANSI, so the file failed to parse ("string is missing the terminator"). Both launchers are now **ASCII-only** and verified with `[Parser]::ParseFile` (both "parses clean"). Non-ASCII in `.ps1` is now a known trap for this repo.
+    - `AGENTS.md` documents the two surfaces (terminal = teach/quiz, browser = read/practice/test) and the lock rule; `SAPC03/CONTEXT.md` §8 carries the exact command, the phrases to type, and the browser alternative.
+
+### 63. **Full web-console UI audit: every control, card transition, option type and SVG diagram (2026-11-05)** — the owner asked for an exhaustive evaluation of buttons, card transitions, option controls and the rendered diagrams. Delegated to an audit subagent with a fixed inventory; it ran a Playwright harness over deterministic fixtures plus the real PL-300 SVG items.
+    - **Result: 59 checks — 58 PASS, 0 FAIL, 1 SKIP** (SKIP = SAP-C03 has no diagram items). Report: `docs/UI_AUDIT.md` (evidence column quotes the observed state per check).
+    - **HIGH bug found and fixed — `#exam-review-back` was a dead end.** `loop.examNav()` rejected phase `exam_review` with `PHASE: Exam navigation requires an open question`, so "Return to exam" stranded the learner on the review screen. Now accepts `question` **and** `exam_review`; verified returning restores index 0 and that locked case/series re-entry is still refused with `SECTION_LOCKED`.
+    - **LOW fixed — stale phase pill.** `renderExamState` never updated `#phase-pill`, which showed the last study phase during an exam. Added `setExamPhase()` (exam intro / exam / exam review / exam results).
+    - **LOW fixed — chat Stop looked inert.** `abortChat()` only POSTed `/api/abort` and waited for the `chat.done` event, leaving Send disabled and the status on "thinking" for ~2.4 s. It now clears `busy`, resyncs controls and shows "stopped" immediately.
+    - **Adjudicated, not a bug:** `#submit` enabling after 1 of 2 answers on a multiple-response item is intended — the exam requires the full set for credit, but a learner must be able to submit a subset; the server accepts any non-empty subset.
+    - **Diagrams:** 5 SVG items exist only in PL300 (3 hot-area, 2 active-screen); SAP-C03/DP600 have none. Verified render, no clipping (640×360 box inside the container), sanitisation (0 scripts, 0 on* attributes, `data-area` intact), selection styling (3× stroke), label-`<text>` clicks selecting the region, server accept (HTTP 202), and that exam navigation preserves the selection.
+    - **New permanent spec `web/e2e/ui-controls.spec.mjs`** (10 tests) encodes the passing checks. Suites: `npm test` 124/124 · e2e 26 passed / 1 skipped · steward 0 findings.
+    - Following the subagent's recommendation, the next audit pass should walk a *real* case-study exam end-to-end on PL300 (locked re-entry, series flag disable) and test `#chat-stop` against a real model rather than a fake child.
+
+### 64. **The console can now show the cert's own material — new Plan tab (2026-11-05)** — the owner asked whether the Skill Builder material was "there", since the console only showed the exam path and the 21 theory topics. It was not: the prerequisites, study path, captured plans, mapping, in-scope list and labs were reachable only as files.
+    - **Server:** `GET /api/docs` lists the documents that exist for the active cert; `GET /api/doc?path=…` returns one as markdown (400 KB cap). Both are driven by `DOC_FILES`, a hard **allowlist** — an unlisted path is a 404, so a crafted request cannot walk out of the cert folder.
+    - **Client:** a seventh side-nav tab, **Plan**, built like the Theory view (list on the left, rendered markdown on the right, using the existing `renderMarkdownInto` so tables and code fences render). Documents are grouped: Start here (study path, context, glossary) · Learning (prerequisites, theory) · Skill Builder (mapping, captured plan) · Reference (in-scope services) · Practice (labs).
+    - **Verified live** on the SAP-C03 console: 9 documents listed, default renders the study path, the prerequisites render ("What the cloud actually is…"), and the Skill Builder map renders with real module names ("Fundamentals of Architecting…", "Multi-Account…", "Transit Gateway…"); no console errors.
+    - **Spec:** `ui-controls` now includes `plan` in its tab sweep and asserts the doc list renders and a document loads (fixtures ship only `theory.md`, enough to prove the route).
+    - `npm test` 124/124 · e2e 26 passed / 1 skipped · steward 0 findings. `AGENTS.md`, `SAPC03/CONTEXT.md` and `GLOSSARY.md` document the new surface and the "add new artefacts to the allowlist" rule.
+
+### 65. **Prerequisites became a real course (AWS-CORE); Plan tab removed; exam gated; console opens on a question (2026-11-05)** — the owner asked why the prerequisites weren't part of the learning path, and proposed making them a separate reusable course while keeping SAP-C03 clean. All four changes are in.
+    - **`AWSCORE/` (code AWS-CORE) is a first-class workspace**: 16 nodes (cloud fundamentals / core building blocks / design patterns), **48 doc-verified questions**, its own `dag.json`, `theory.md` (16 anchors), `progress.json`, and `build_course.mjs` which generates the whole workspace from `AWSCORE/source/` (the three researched layers). `validate` PASS with **0 warnings**. `SAPC03/prereqs/` and `merge_prereqs.mjs` are deleted; `SAPC03/STUDY_PATH.md` Phase 0 now points at the course; `CONTEXT.md`, `GLOSSARY.md` and `AGENTS.md` updated.
+    - **Why a workspace, not files:** the engine weights readiness by the cert blueprint, so a foundations domain inside SAP-C03 either breaks `validate` (every domain weight must be > 0 and sum to 1.0) or corrupts the readiness score. A separate workspace also gets its own spaced repetition and is reusable by anyone else lacking the Associate layer. `cert_meta.notes` states plainly that this is an internal course, that 33/33/34 is *our* weighting, and that 70/100 is a study threshold, not an AWS score.
+    - **Plan tab removed** (client nav + view + loaders, and the `/api/docs` + `/api/doc` routes with their `DOC_FILES` allowlist). Side-nav is back to six tabs.
+    - **Exam tab gated at 80% coverage.** `planSnapshot` reports `examUnlocked` + `examGate` (env override `CERT_COACH_EXAM_GATE=off` for tests); the SPA hides the tab, refuses the click with an explanatory notice, and refreshes the gate after every answer.
+    - **The console now opens on a question**: bootstrap auto-starts practice when the loop is idle. The idle menu stays reachable mid-session by stopping the loop (SSE, no reload) — specs were updated to reach it that way rather than by reloading.
+    - **UI re-audit (subagent, passes A–G): 35 checks, 35 PASS, 0 FAIL.** `docs/UI_AUDIT.md` rewritten with the re-audit section plus the preserved baseline; all five changes verified as intended, AWSCORE included.
+    - **Bug from the re-audit, fixed:** the SSE `state` handler re-rendered the open question with no revision guard, so a status flush could wipe a selection made just after first paint (seen as a 1-in-5 drag-drop flake). Now an incoming state describing the same open question at the same revision is ignored.
+    - Suites: `npm test` 124/124 · e2e **27 passed / 1 skipped** · steward 0 findings.
+
+### 66. **Teaching chat and Logs tab retired to opt-in (2026-11-05)** — the owner is studying the AWS-CORE course, said it is going well, and asked to retire the two surfaces he never uses.
+    - **Server:** new `--with-chat` and `--with-logs` flags; **both default to off**. `/api/bootstrap` now reports `ui: { chat, logs }` so the SPA has one source of truth. The library entry point (`createStudyServer`) keeps them enabled by default, so nothing that embeds the server changes behaviour.
+    - **Client:** `applyUiPrefs()` sets `data-ui-chat` / `data-ui-logs` on `#app`; CSS collapses the right rail and widens the study column to `76px minmax(0,1fr)` (1142 px measured live, from ~780), hides the Logs tab, and `setView("logs")` silently falls back to study so a hidden tab is unreachable by code too.
+    - **Launcher:** `Start-CertCoach.ps1` gained `-WithChat` / `-WithLogs`. `Start-Study.ps1 -Cert AWSCORE` works as before (the TUI was never affected).
+    - **Tests:** `study.spec` now spawns with `--with-chat --with-logs` because it exercises those surfaces, proving the opt-in still works; `ui-controls` gained a default-UI test asserting `.rail` hidden, `data-ui-*="off"`, Logs tab hidden and `bootstrap.ui === {chat:false,logs:false}`, and its tab sweep no longer expects Logs.
+    - **Live:** SAP-C03 console restarted on :5602 — opens on a question, rail gone, Logs hidden, no console errors. Also killed four stale test servers (ports 3994/3996/3997/3998) left over from earlier debugging, and restarted the PL-300 instance so it runs current code.
+    - Suites: `npm test` 124/124 · e2e **28 passed / 1 skipped** · steward 0 findings.
+
+### 67. **Two Practitioner PDFs read and filed; the `pi update` path error explained (2026-11-09)** — the owner dropped two PDFs in `SAPC03/raw` and asked to read them, and separately hit a `MODULE_NOT_FOUND` on `pi update --extensions`.
+    - **The PDFs are CLF-C02 material, not SAP-C03.** `Copia de AWS SpeedRun2.pdf` (164 pp) is "AWS Cloud Practitioner SPRINT" — third-party Practitioner study notes across EC2 / S3 / databases / IAM / billing / support / architecting. `Copia de Cloud Practitioner Dictionary.pdf` (31 pp) is a glossary with keyword associations and exam tips. Both moved to **`AWSCORE/raw/`**, which is the course they serve; text extracted to `AWSCORE/raw/text/*.txt` (236 K and 69 K chars) so it is greppable.
+    - **Analysis written:** `AWSCORE/research/pdf-source-notes.md` — what each is, which of our 16 topics each section supports, the 29 service names they raise that no course topic covers, and the six SAP-C03 in-scope services they confirm as exam-relevant but absent from our Professional theory (QuickSight, Beanstalk, DocumentDB, Directory Service, Timestream, OpenSearch). Five more absent services get **0 mentions** in the PDFs and must be authored from official docs.
+    - **Rule recorded:** these are third-party notes, so they are a **signal, never truth** — searchable for keywords, but every fact must be confirmed on `docs.aws.amazon.com` before it can be graded. Two risks named: breadth-over-depth, and staleness (the dictionary predates renames we have already corrected elsewhere, e.g. Application Migration Service → AWS Transform MGN).
+    - **The `pi` error:** in WSL, `pi` resolves to the **Windows** npm shim at `/mnt/c/.../node-v24.16.0-win-x64/pi`, which computes `basedir=/mnt/c/...` and then execs the Windows `node.exe` on `.../cli.js`; Windows resolves `/mnt/c/...` against the current drive, producing `C:\mnt\c\...` → `MODULE_NOT_FOUND`. **`pi` must be run from Windows PowerShell, not WSL bash.** The repo's launchers already do this (they invoke `pi` through PowerShell).
+    - `validate` PASS for AWSCORE and SAPC03 · steward 0 findings.
+
+### 68. **SAP-C03 gained its six missing services; AWS-CORE gained Practitioner breadth; the app now serves AWS-CORE (2026-11-09)** — following the PDF read (entry 67), the owner asked to author the six missing in-scope services into SAP-C03, add "all the info" to AWSCORE, and run the app on AWS-CORE.
+    - **SAP-C03: 111 → 123 items.** One research agent authored theory + 12 questions for QuickSight, Elastic Beanstalk, DocumentDB, Directory Service, Timestream and OpenSearch — every distractor the *nearest rival* (Beanstalk vs CloudFormation; Timestream vs DynamoDB; DocumentDB vs DynamoDB; OpenSearch vs CloudWatch Logs; QuickSight vs Athena; Directory Service vs IAM Identity Center). `merge_research.mjs` gained two changes: it **appends** to a node's section instead of overwriting (several services share a node), and it includes the new `domain6-extra` batch. Shares afterwards 30.1 / 22 / 13.8 / 16.3 / 17.9, all inside the ±25% band, `validate` PASS with **0 warnings**.
+    - **Learner state preserved twice:** the 16 probe attempts were kept (progress entries were *merged*, never re-seeded), and **102/103 quotes re-verified**. Two live-page drifts were fixed rather than ignored: the Prescriptive-Guidance `cloud-design-patterns/strangler-fig` page is gone (404 — the guide was retired) so the item was re-cited to the live `modernization-decomposing-monoliths/strangler-fig.html`; and two Well-Architected items cited an `architecture.html` that now redirects to an index stub, re-cited to `framework/welcome.html`.
+    - **Renames/retirements the agent found and stated plainly:** QuickSight → **Amazon Quick** (QuickSight is now a feature, "Quick Sight"), and **Timestream for LiveAnalytics is being wound down** in favour of Timestream for InfluxDB. Both are in the theory text, not glossed over.
+    - **AWS-CORE: 16 → 21 nodes, 48 → 63 items.** Five Practitioner-breadth sections added to `AWSCORE/source/` (edge and global services; analytics and ML; migration tooling; governance and support; advanced identity) — sourced from official docs, with the PDFs used only as a topic list. `build_course.mjs` was fixed first: it used to **reset** `progress.json`; it now keeps every recorded attempt and only adds entries for new items (10 answered kept, 15 added). `validate` PASS, **63/63 quotes verified**. Same renames recorded (Snowball Edge closed to new customers → Data Transfer Terminal; SageMaker → SageMaker AI; AMS → Transform MGN; Support plans change 2027-01-01).
+    - **App now serves AWS-CORE** on the same URL (:5602, same token). Verified live: cert line `AWSCORE · probe`, opens on a question, 21 theory nodes, all three domains visible in Path, chat rail and Logs hidden, no console errors.
+    - `AGENTS.md`, `SAPC03/GLOSSARY.md` and `AWSCORE/CONTEXT.md` updated to the new counts; steward 0 findings.

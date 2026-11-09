@@ -1,0 +1,58 @@
+[
+  {
+    "target": "q_f2fc8bef56a89c93e94fc84bdbe39147",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "The doc states that only one active filter-propagation path can exist between two tables and that inactive relationships are activated only by USERELATIONSHIP. Adding only inactive relationships therefore leaves no default filtering, so the answer No is correct."
+  },
+  {
+    "target": "q_2dc3c2c11524608c69a5a60ce1cacf39",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax",
+    "confidence": "high",
+    "note": "USERELATIONSHIP enables a named relationship for the calculation. Pointing it at the active relationship does not create coverage for the other two date keys, so the proposed solution misses the goal: No."
+  },
+  {
+    "target": "q_d9ea7d1587b14b894847fc80b15d540b",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax",
+    "confidence": "high",
+    "note": "The doc example is exactly this pattern (ShippingDate instead of OrderDate): USERELATIONSHIP activates an inactive relationship for the calculation, so analysis by each date key is supported: Yes."
+  },
+  {
+    "target": "q_d009167f4e14599eec148b291afdaf10",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "One active path plus inactive role-playing relationships activated with USERELATIONSHIP is the documented design when visuals do not filter by both roles at once; it avoids duplicating the date table, which is what the size and query-count constraints ask for."
+  },
+  {
+    "target": "q_5fd0e87dcfddd01ad6191b889c58f3cf",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "The doc: relating Product to Sales gives one-to-many, and relating the tables in the reverse direction (Sales to Product) gives many-to-one, so FactSales to DimProduct is many-to-one."
+  },
+  {
+    "target": "q_cf64ff3c72179f1a6b8799cc41f58a7f",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "Multiple fact rows share one CustomerID, so the fact-to-dimension relationship is many-to-one. The same doc notes bi-directional relationships can negatively impact performance, so single direction is the optimised choice."
+  },
+  {
+    "target": "q_e57f429cbe5b3d7fe728fe18f88caa03",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+    "confidence": "high",
+    "note": "CALCULATE evaluates an expression in a modified filter context, so wrapping AVERAGE and filtering the Department column to Sales is the correct way to average only that department."
+  },
+  {
+    "target": "q_29ea4d98f29428d173d213b4ae725661",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/distinctcount-function-dax",
+    "confidence": "high",
+    "note": "DISTINCTCOUNT counts distinct values in a column; the doc example counts distinct sales orders, which is exactly the number of orders when a table holds several order lines per order."
+  }
+]

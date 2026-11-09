@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cert Coach</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-layout="triptych">
+    <header class="topbar">
+      <div class="brandblock">
+        <div class="brand">Cert Coach</div>
+        <div id="cert-line" class="muted">connecting...</div>
+      </div>
+      <div class="topmeta">
+        <select id="cert-select" class="cert-select" aria-label="Certification"></select>
+        <button id="cert-new" class="cert-new" type="button" title="Create a certification workspace">+ New</button>
+        <span id="phase-pill" class="pill">idle</span>
+        <span id="readiness" class="muted"></span>
+        <span id="connection" class="connection" title="live connection"></span>
+      </div>
+      <div class="layout-switch app-layout-switch" role="group" aria-label="Appearance">
+        <button type="button" data-app-layout="triptych" class="active">Studio</button>
+        <button type="button" data-app-layout="command">Command</button>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Sections">
+      <button type="button" data-tab="study" class="active">Study</button>
+      <button type="button" data-tab="path">Path</button>
+      <button type="button" data-tab="dashboard">Dashboard</button>
+      <button type="button" data-tab="theory">Theory</button>
+      <button type="button" data-tab="logs">Logs</button>
+      <button type="button" data-tab="exam">Exam</button>
+    </nav>
+
+    <div id="notice" class="notice" hidden role="alert"></div>
+
+    <div class="layout">
+      <aside class="side-nav" aria-label="Sections">
+        <button type="button" class="side-item active" data-tab="study"><span class="side-icon">◈</span><span>Study</span></button>
+        <button type="button" class="side-item" data-tab="path"><span class="side-icon">↗</span><span>Path</span></button>
+        <button type="button" class="side-item" data-tab="dashboard"><span class="side-icon">▦</span><span>Dashboard</span></button>
+        <button type="button" class="side-item" data-tab="theory"><span class="side-icon">✦</span><span>Theory</span></button>
+        <button type="button" class="side-item" data-tab="logs"><span class="side-icon">≋</span><span>Logs</span></button>
+        <button type="button" class="side-item" data-tab="exam"><span class="side-icon">◉</span><span>Exam</span></button>
+      </aside>
+      <main class="main">
+        <div id="study-view">
+        <section id="loading" class="card">Loading...</section>
+
+        <section id="idle-card" class="card" hidden>
+          <h1>Ready when you are</h1>
+          <p id="idle-note" class="muted"></p>
+          <div class="mock-controls">
+            <label>Test <select id="mock-size"><option value="" selected>exam length</option><option value="10">10 questions</option><option value="20">20 questions</option><option value="45">45 questions</option><option value="65">65 questions</option></select></label>
+            <label>Time <select id="mock-minutes"><option value="" selected>exam time</option><option value="0">untimed</option><option value="90">90 min</option><option value="100">100 min</option><option value="130">130 min</option></select></label>
+          </div>
+          <div class="actions">
+            <button id="start" class="primary" type="button">Start practice</button>
+            <button id="start-probe" class="ghost" type="button">Start 20-question probe</button>
+            <button id="start-mock" class="ghost" type="button">Start test</button>
+          </div>
+        </section>
+
+        <section id="question-card" class="card" hidden>
+          <div class="qhead">
+            <span id="qmeta" class="muted"></span>
+            <span id="timer" class="timer"></span>
+          </div>
+          <h1 id="stem" class="stem"></h1>
+          <p id="question-note" class="muted" hidden></p>
+          <div id="images" class="images"></div>
+          <div id="options" class="options" role="group" aria-label="Answer options"></div>
+          <div class="confidence-row">
+            <span class="label">Confidence</span>
+            <div id="confidence-buttons" class="segmented" role="group" aria-label="Confidence">
+              <button type="button" data-confidence="1">1 guess</button>
+              <button type="button" data-confidence="2">2 unsure</button>
+              <button type="button" data-confidence="3">3 confident</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="submit" class="primary" type="button" disabled>Submit</button>
+            <span class="hint muted" id="q-hint">A-H select · Enter submit</span>
+          </div>
+        </section>
+
+        <section id="feedback-card" class="card" hidden>
+          <div class="qhead">
+            <span id="verdict" class="verdict"></span>
+            <span id="feedback-meta" class="muted"></span>
+          </div>
+          <h1 id="feedback-title" class="stem"></h1>
+          <p id="answer-line" class="answer-line"></p>
+          <p id="explanation" class="explanation"></p>
+          <p class="source-line"><span class="muted">Source: </span><a id="source" href="#" target="_blank" rel="noreferrer" hidden></a></p>
+          <div class="actions">
+            <button id="next" class="primary" type="button">Next question</button>
+            <span class="hint muted">Enter next</span>
+          </div>
+        </section>
+
+        <section id="mock-card" class="card" hidden>
+          <div class="qhead">
+            <span class="pill">Test</span>
+            <span id="mock-meta" class="muted"></span>
+          </div>
+          <h1 id="mock-title" class="stem"></h1>
+          <p id="mock-note" class="muted"></p>
+          <div id="mock-results" class="mock-results"></div>
+          <div class="actions">
+            <button id="mock-new" class="primary" type="button">New test</button>
+            <button id="mock-practice" class="ghost" type="button">Back to practice</button>
+          </div>
+        </section>
+
+        <section id="teach-card" class="card" hidden>
+          <div class="qhead">
+            <span class="pill teach">Teach</span>
+            <span id="teach-meta" class="muted"></span>
+          </div>
+          <h1 id="teach-title" class="stem"></h1>
+          <p id="teach-summary" class="muted"></p>
+          <div id="teach-section" class="teach-section"></div>
+          <p class="source-line"><span class="muted">Source: </span><a id="teach-doc" href="#" target="_blank" rel="noreferrer" hidden></a></p>
+          <div class="actions">
+            <button id="teach-next" class="primary" type="button">Drill this node</button>
+            <span class="hint muted">Enter next</span>
+          </div>
+        </section>
+        </div>
+
+        <section id="path-view" class="card view" hidden>
+          <div class="view-head"><h1>Probe → Plan → Progress</h1><span id="path-meta" class="muted"></span></div>
+          <div id="path-route"></div>
+          <div id="path-detail"></div>
+        </section>
+
+        <section id="dashboard-view" class="card view" hidden>
+          <div class="view-head"><h1>Dashboard</h1><span id="dashboard-meta" class="muted"></span></div>
+          <div id="dashboard-body"></div>
+        </section>
+
+        <section id="theory-view" class="card view" hidden>
+          <div class="view-head"><h1>Theory</h1><span class="muted">Concept map and source notes</span></div>
+          <div class="theory-layout">
+            <div id="theory-nodes" class="theory-nodes"></div>
+            <article id="theory-body" class="theory-body"><p class="muted">Loading...</p></article>
+          </div>
+        </section>
+
+        <section id="logs-view" class="card view" hidden>
+          <div class="view-head"><h1>Study log</h1><span class="muted">Append-only session history</span></div>
+          <pre id="logs-body" class="logs-body">Loading...</pre>
+        </section>
+
+        <section id="exam-view" class="card view" hidden>
+          <div id="exam-intro">
+            <div class="view-head"><h1>Simulated exam</h1><span id="exam-intro-meta" class="muted"></span></div>
+            <div id="exam-intro-body" class="exam-intro-body"></div>
+            <div class="actions"><button id="exam-begin" class="primary" type="button">Begin exam</button></div>
+          </div>
+          <div id="exam-question" hidden>
+            <div class="qhead">
+              <span id="exam-qmeta" class="muted"></span>
+              <span id="exam-timer" class="timer"></span>
+            </div>
+            <div id="exam-locked-note" class="exam-locked-note" hidden></div>
+            <div id="exam-case" hidden>
+              <div id="exam-case-title" class="exam-case-title"></div>
+              <div id="exam-case-tabs" class="exam-case-tabs" role="tablist"></div>
+              <div id="exam-case-body" class="exam-case-body"></div>
+            </div>
+            <h1 id="exam-stem" class="stem"></h1>
+            <div id="exam-images" class="images"></div>
+            <div id="exam-options" class="options" role="group" aria-label="Answer options"></div>
+            <div class="exam-nav-row">
+              <button id="exam-prev" class="ghost" type="button">← Previous</button>
+              <button id="exam-flag" class="ghost" type="button">Mark for review</button>
+              <button id="exam-review-btn" class="ghost" type="button">Review</button>
+              <button id="exam-quit" class="ghost" type="button">Abandon exam</button>
+              <button id="exam-next" class="primary" type="button">Next →</button>
+            </div>
+            <div id="exam-palette" class="exam-palette" aria-label="Question palette"></div>
+          </div>
+          <div id="exam-review" hidden>
+            <div class="view-head"><h1>Review your answers</h1><span id="exam-review-meta" class="muted"></span></div>
+            <div id="exam-review-list" class="exam-review-list"></div>
+            <div class="actions">
+              <button id="exam-finish" class="primary" type="button">End exam and score</button>
+              <button id="exam-review-back" class="ghost" type="button">Return to exam</button>
+            </div>
+          </div>
+          <div id="exam-results" hidden>
+            <div class="qhead"><span class="pill">Exam results</span><span id="exam-results-meta" class="muted"></span></div>
+            <h1 id="exam-results-title" class="stem"></h1>
+            <p id="exam-results-note" class="muted"></p>
+            <div id="exam-results-body" class="mock-results"></div>
+            <div class="actions">
+              <button id="exam-again" class="primary" type="button">New exam</button>
+              <button id="exam-to-study" class="ghost" type="button">Back to study</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="rail">
+        <section class="chat-panel" aria-label="Teaching chat">
+          <div class="chat-head">
+            <h2>Teaching chat</h2>
+            <span id="chat-status" class="chat-status">connecting</span>
+          </div>
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="chat-input" rows="2" placeholder="Ask about this question or the concept..." aria-label="Message"></textarea>
+            <div class="chat-actions">
+              <span class="hint muted">Enter send · Shift+Enter newline</span>
+              <button id="chat-stop" class="ghost" type="button" hidden>Stop</button>
+              <button id="chat-send" class="primary" type="submit">Send</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="status-panel" aria-label="Coach log">
+          <h2>Coach log</h2>
+          <div id="status-log" class="status-log"></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="command-strip" class="command-strip" aria-label="Progress snapshot">
+      <div class="command-head"><span class="eyebrow">PROGRESS SNAPSHOT</span><span class="muted">Ready at 85% readiness / 80% coverage</span></div>
+      <div class="command-grid">
+        <div class="command-stat"><span>Readiness</span><strong id="cmd-readiness">—</strong><div class="meter"><i id="cmd-readiness-bar" style="--value:0%"></i></div></div>
+        <div class="command-stat"><span>Coverage</span><strong id="cmd-coverage">—</strong><div class="meter"><i id="cmd-coverage-bar" style="--value:0%"></i></div></div>
+        <div class="command-stat"><span>Due now</span><strong id="cmd-due">—</strong><span class="stat-note">Review queue</span></div>
+        <div class="command-stat"><span>Weakest</span><strong id="cmd-weak">—</strong><span class="stat-note" id="cmd-weak-note">No attempts yet</span></div>
+      </div>
+      <div id="cmd-domains" class="command-domains"></div>
+    </section>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const repo = process.cwd();
+const INGEST = path.join(repo, "engine", "scripts", "ingest.mjs");
+
+// 32-char md5-ish ids; distinct on purpose.
+const MD5 = {
+  mcq: "a".repeat(32),
+  dup: "b".repeat(32),
+  interactive: "c".repeat(32),
+  multi: "d".repeat(32),
+  excluded: "e".repeat(32),
+};
+
+const DUMP = {
+  questions: [
+    {
+      md5: MD5.mcq,
+      domain: "d1",
+      question: "alpha beta one",
+      options: [
+        { value: "A", text: "A. alpha" },
+        { value: "B", text: "B. beta" },
+        { value: "C", text: "C. gamma" },
+      ],
+      correct: "B",
+      explanation: "Because B.",
+    },
+    {
+      md5: MD5.dup,
+      domain: "d1",
+      // same normalized stem as MD5.mcq -> duplicate_of
+      question: "alpha beta one",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+        { value: "C", text: "gamma" },
+      ],
+      correct: "A",
+      explanation: "Because A.",
+    },
+    {
+      md5: MD5.interactive,
+      domain: "d1",
+      question: "Drag the items into the answer area.",
+      options: [],
+      correct: "",
+      explanation: "",
+    },
+    {
+      md5: MD5.multi,
+      domain: "d1",
+      question: "multi select alpha beta",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+        { value: "C", text: "gamma" },
+      ],
+      correct: "A,C",
+      explanation: "Because A and C.",
+    },
+    {
+      md5: MD5.excluded,
+      domain: "d1",
+      question: "excluded alpha beta item",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+      ],
+      correct: "A",
+      explanation: "x",
+    },
+  ],
+};
+
+function makeWorkspace({ overrides } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cert-ingest-"));
+  const dir = path.join(root, "INGTEST");
+  fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "cert_meta.json"),
+    JSON.stringify({
+      schema: 2,
+      code: "IN-TEST",
+      folder: "INGTEST",
+      domains: [{ id: "d1", name: "D1", weight_min: 1, weight_max: 1, skills: ["s"], source: "https://example.com" }],
+    })
+  );
+  fs.writeFileSync(
+    path.join(dir, "dag.json"),
+    JSON.stringify({
+      nodes: [
+        { id: "n1", domain: "d1", title: "Node 1", summary: "s", anchor: "n1", doc_url: "https://example.com/n1", keywords: ["alpha beta"] },
+        { id: "n2", domain: "d1", title: "Node 2", summary: "s", anchor: "n2", doc_url: "https://example.com/n2", keywords: ["zeta"] },
+      ],
+    })
+  );
+  fs.writeFileSync(path.join(dir, "raw", "dump.json"), JSON.stringify(DUMP));
+  if (overrides) fs.writeFileSync(path.join(dir, "overrides.json"), JSON.stringify(overrides));
+  return { root, dir };
+}
+
+function ingest(root) {
+  const r = spawnSync(process.execPath, [INGEST, "INGTEST"], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 0, `ingest failed (exit ${r.status}): ${r.stderr || r.stdout}`);
+}
+
+const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const bankOf = (dir) => readJson(path.join(dir, "bank.json"));
+const itemFrom = (dir, md5) => bankOf(dir).find((q) => q.md5 === md5);
+
+test("ingest: normalizes options, keeps the answer, classifies to a node", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const q = itemFrom(dir, MD5.mcq);
+  assert.ok(q, "mcq item present");
+  assert.equal(q.type, "mcq");
+  assert.equal(q.gradeable, true);
+  assert.deepEqual(q.answer, ["B"]);
+  // "A. alpha" prefix stripped -> "alpha"
+  assert.deepEqual(q.options.map((o) => o.text), ["alpha", "beta", "gamma"]);
+  assert.equal(q.node, "n1");
+  assert.equal(q.explanation, "Because B.");
+});
+
+test("ingest: marks a duplicate stem with duplicate_of", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const q = itemFrom(dir, MD5.dup);
+  assert.equal(q.duplicate_of, MD5.mcq);
+  assert.ok((q.flags || []).includes("duplicate_stem"));
+});
+
+test("ingest: quarantines an item with no key as interactive", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const q = itemFrom(dir, MD5.interactive);
+  assert.equal(q.type, "interactive");
+  assert.equal(q.gradeable, false);
+});
+
+test("ingest: parses a multi-select answer", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const q = itemFrom(dir, MD5.multi);
+  assert.equal(q.type, "multi");
+  assert.deepEqual(q.answer, ["A", "C"]);
+  assert.equal(q.gradeable, true);
+});
+
+test("ingest: preserves the verification ledger on re-ingest", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const bank = bankOf(dir);
+  const q = bank.find((x) => x.md5 === MD5.mcq);
+  q.verification = { status: "confirmed", source_url: "https://example.com/doc", note: "checked", confidence: "high" };
+  fs.writeFileSync(path.join(dir, "bank.json"), JSON.stringify(bank, null, 2) + "\n");
+  ingest(root);
+  const after = itemFrom(dir, MD5.mcq);
+  assert.equal(after.verification.status, "confirmed");
+  assert.equal(after.verification.source_url, "https://example.com/doc");
+});
+
+test("ingest: applies overrides (node / exclude / distinct)", () => {
+  const { root, dir } = makeWorkspace({
+    overrides: {
+      [MD5.mcq]: "n2", // stop heuristic n1, force n2
+      [MD5.excluded]: { exclude: true },
+      [MD5.dup]: { distinct: true },
+    },
+  });
+  ingest(root);
+  const forced = itemFrom(dir, MD5.mcq);
+  assert.equal(forced.node, "n2");
+  assert.equal(forced.classification_overridden, true);
+  assert.equal(itemFrom(dir, MD5.excluded), undefined, "excluded item dropped");
+  assert.equal(itemFrom(dir, MD5.dup).duplicate_of, null, "distinct item not marked duplicate");
+});
+
+test("ingest: seeds progress without resetting existing attempts", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const progressPath = path.join(dir, "progress.json");
+  const progress = readJson(progressPath);
+  progress.items[`q_${MD5.mcq}`].attempts = 3;
+  fs.writeFileSync(progressPath, JSON.stringify(progress, null, 2) + "\n");
+  ingest(root);
+  const after = readJson(progressPath);
+  assert.equal(after.items[`q_${MD5.mcq}`].attempts, 3);
+});

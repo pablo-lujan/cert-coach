@@ -1,0 +1,95 @@
+{
+  "schema": 2,
+  "code": "PL-300",
+  "folder": "PL300",
+  "title": "Microsoft Certified: Power BI Data Analyst Associate",
+  "vendor": "Microsoft",
+  "study_guide_url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+  "exam_page_url": "https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/",
+  "verified_at": "2026-10-21",
+  "exam": {
+    "minutes": 100,
+    "seat_minutes": 120,
+    "question_count": "35-50",
+    "sim_size": 50,
+    "passing_score": 700,
+    "score_scale": 1000,
+    "cost_usd": null,
+    "formats": [
+      "multiple-choice",
+      "multiple-select",
+      "build-list",
+      "drag-and-drop",
+      "hot-area",
+      "active-screen",
+      "dropdown",
+      "case-study",
+      "problem-solution"
+    ],
+    "notes": "Official (exam page + 'What to expect on your Microsoft exam'): 35-50 questions that vary per delivery; 100 min to answer + ~20 min for instructions/comments/score (seat 120 min); no VM lab, interactive components only. Score is a SCALED 0-1000 with pass >= 700 (not a raw %; harder sets need fewer correct); no penalty for guessing; some items worth >1 point; unscored pilot items are included and unmarked. Types: multiple-choice, multiple-select, build-list (order), drag-and-drop (match), hot-area, active-screen (configure), dropdown, case-study (scenario tabs + several questions), problem-solution yes/no sets. Case-study and problem-solution sections lock once left; flag-for-review and a per-section review screen are available. This simulator draws multiple-choice, multiple-select, build-list, drag-and-drop, dropdown, hot-area and active-screen items, plus case-study and problem-solution sections; its hot-area/active-screen diagrams are simplified Power BI UI mockups (recognizable layout, not pixel-perfect screenshots)."
+  },
+  "domains": [
+    {
+      "id": "prepare_data",
+      "name": "Prepare the data",
+      "weight_min": 0.25,
+      "weight_max": 0.3,
+      "skills": [
+        "Get or connect to data; identify and connect to data sources or a shared semantic model; change data source settings, including credentials and privacy levels; choose between DirectLake, DirectQuery, and Import; create and modify parameters",
+        "Profile and clean the data; evaluate data, including data statistics and column properties; resolve inconsistencies, unexpected or null values, and data quality issues; resolve data import errors",
+        "Transform and load the data; select appropriate column data types; create and transform columns; group and aggregate rows; pivot, unpivot, and transpose data; convert semi-structured data to a table; create fact tables and dimension tables; identify when to use reference or duplicate queries and the resulting impact; merge and append queries; identify and create appropriate keys for relationships; configure data loading for queries"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+    },
+    {
+      "id": "model_data",
+      "name": "Model the data",
+      "weight_min": 0.25,
+      "weight_max": 0.3,
+      "skills": [
+        "Design and implement a data model: table and column properties; role-playing dimensions; cardinality and cross-filter direction; common date table; calculated columns and calculated tables",
+        "Create model calculations by using DAX: single aggregation measures; CALCULATE; time intelligence; basic statistical functions; semi-additive measures; quick measures; calculated tables or columns; calculation groups",
+        "Optimize model performance: remove unnecessary rows and columns; identify poorly performing measures, relationships, and visuals with Performance Analyzer and DAX query view; reduce granularity"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+    },
+    {
+      "id": "visualize_analyze",
+      "name": "Visualize and analyze the data",
+      "weight_min": 0.25,
+      "weight_max": 0.3,
+      "skills": [
+        "Create reports: select an appropriate visual; format and configure visuals; narrative visual with Copilot; themes; conditional formatting; slicing and filtering; Copilot report pages; configure the report page; paginated reports; visual calculations",
+        "Enhance reports for usability and storytelling: bookmarks; custom tooltips; interactions between visuals; navigation; sorting; sync slicers; Selection pane; drillthrough; export settings; mobile design; personalization; accessibility; automatic page refresh",
+        "Identify patterns and trends: Analyze feature; grouping, binning, clustering; AI visuals; reference lines, error bars, forecasting; outliers and anomalies; Copilot summarization"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+    },
+    {
+      "id": "manage_secure",
+      "name": "Manage and secure Power BI",
+      "weight_min": 0.15,
+      "weight_max": 0.2,
+      "skills": [
+        "Create and manage workspaces and assets: create and configure a workspace; configure and update an app; publish, import, or update items in a workspace; create dashboards; choose a distribution method; configure subscriptions and data alerts; promote or certify Power BI content; identify when a gateway is required; configure a semantic model scheduled refresh",
+        "Secure and govern Power BI items: assign workspace roles; configure item-level access; configure access to semantic models; implement row-level security roles; configure row-level security group membership; apply sensitivity labels"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300"
+    }
+  ],
+  "notes": "The official PL-300 blueprint has FOUR domains. The previous repo used three and claimed Visualize was 45-50%; that was the pre-2024 blueprint. This file supersedes it. Re-verified 2026-10-21 against the study guide (skills as of 2026-04-20): corrected 'Secure and govern Power BI items' (removed non-PL-300 'deployment pipelines' and misplaced 'endorsement'; added item-level access, semantic-model access, and RLS group membership) and completed the 'Get or connect to data' and 'Profile and clean the data' skill lists.",
+  "research": {
+    "official_checked": "2026-10-21",
+    "community_checked": "2026-10-21",
+    "official_sources": [
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
+      "https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/"
+    ],
+    "community_sources": [
+      "https://open-exam-prep.com/cheat-sheet/pl-300",
+      "https://www.sqlbi.com/articles/introducing-calculate-in-dax/",
+      "https://www.reddit.com/r/PowerBI/comments/15zv015/pl300_exam_any_tips_studytime/"
+    ],
+    "notes": "Four-domain blueprint confirmed. Community traps captured in theory.md. 375/375 gradeable verified at high confidence (370 confirmed, 5 corrected); 532 items total; 0 pending; 157 unverifiable study-only (113 doc-unsettled + 44 shells: 37 empty interactive + 7 no-key drag-drop). Gradeable domain share: prepare_data 37% (123/197), model_data 26.5% (93/141), visualize_analyze 20.1% (85/107), manage_secure 16.4% (74/87) vs 25-30/25-30/25-30/15-20. Extraction is the free half (47/95 pages)."
+  }
+}

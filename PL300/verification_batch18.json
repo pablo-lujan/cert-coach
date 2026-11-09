@@ -1,0 +1,23 @@
+[
+  {
+    "target": "q_cb5b89ca35dd838d96ba325afeaf840f",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/split-columns-delimiter",
+    "confidence": "medium",
+    "note": "The split-columns doc: Split Columns > By Delimiter splits one column into as many columns as needed, keyed on the delimiter you supply. Splitting \"2018-12-31 at 08:59\" on \"at\" isolates the date portion, which can then be typed as Date so the built-in date hierarchy applies. A direct type change fails because the value is text containing \"at\", and parsing the trailing characters would capture the time, not the date. Medium confidence: the doc documents the split mechanism, while the \"type change fails\" step is inference corroborated by the sibling item."
+  },
+  {
+    "target": "q_dcee25357d0ef39f7f47c3548516ac6d",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/split-columns-delimiter",
+    "confidence": "medium",
+    "note": "The same requirement with a different option set: a column by example that produces 2018-12-31 and then types it as Date reaches the same end state as splitting on \"at\". The two items agree on the principle - isolate the date text, then set the type - and differ only in which Power Query feature does the isolating. Medium confidence for the same reason as its sibling."
+  },
+  {
+    "target": "q_7125f0a6a1dba410a76a9673255c8965",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/split-columns-delimiter",
+    "confidence": "medium",
+    "note": "Marked study-only: none of the four options reduces the model. A DateTime column is already a single stored value; splitting it into a date column and a time column creates two columns and, per the split-columns doc, splitting produces additional columns rather than fewer, so the stored data grows. Rounding the hour, trimming, or converting to text do not shrink it either. The keyed answer (D) is not supported by documentation, and there is no alternative among the options that is, so the item cannot be graded."
+  }
+]

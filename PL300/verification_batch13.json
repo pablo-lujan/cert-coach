@@ -1,0 +1,23 @@
+[
+  {
+    "target": "q_c9e3788738363fca45eff2c69aa7f565",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers",
+    "confidence": "high",
+    "note": "The slicers doc: the Sync slicers pane has a Sync column where you pick the pages a slicer selection applies to, and a separate Visible column for where it appears. Ticking Sync for Page1 and Page3 only is exactly \"Page1 filters Page1 and Page3 but not Page2\". Hiding the slicer or editing interactions does not carry a selection across pages."
+  },
+  {
+    "target": "q_18d48f6d6bb24454eb8fa3d0c44bce47",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers",
+    "confidence": "high",
+    "note": "Same mechanism: sync the Country slicer across pages 1, 2 and 3 so the selection carries, and leave page 4 out of the Sync column so selections there are unaffected. The doc also notes a synced slicer still filters a page even when it is not made visible there, which is why page 4 must not be synced at all."
+  },
+  {
+    "target": "q_1e77a7327a7632e688d9a40e530dd50d",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "The RLS doc states a user can belong to multiple roles and that roles are additive. Role1 grants Kentucky and Role2 grants calendar year 2020, so a member of both sees the rows that satisfy either filter (the union), not the intersection and not an error."
+  }
+]

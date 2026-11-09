@@ -1,0 +1,383 @@
+{
+  "nodes": [
+    {
+      "id": "arch_cloud_design",
+      "domain": "arch_cloud",
+      "title": "Design architectures built for the cloud",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Event-driven messaging (idempotency, ordering), stateless apps with externalized state, serverless pipelines, Step Functions, container orchestration, service mesh, auto scaling, ingress, edge, and multi-tenant isolation.",
+      "anchor": "arch_cloud_design",
+      "keywords": [
+        "design",
+        "architectures",
+        "built",
+        "for",
+        "the",
+        "cloud"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md",
+      "lab": null
+    },
+    {
+      "id": "ai_ml_integration",
+      "domain": "arch_cloud",
+      "title": "Integrate AI and ML services into architectures",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Generative AI via Bedrock, AI agents (AgentCore, Knowledge Bases), SageMaker AI inference, and RAG with vector-store ingestion/retrieval.",
+      "anchor": "ai_ml_integration",
+      "keywords": [
+        "integrate",
+        "and",
+        "services",
+        "into",
+        "architectures"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md",
+      "lab": null
+    },
+    {
+      "id": "hybrid_integration",
+      "domain": "arch_cloud",
+      "title": "Design hybrid cloud integration patterns",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Direct Connect/VPN/TGW redundancy, DataSync/Storage Gateway/TF sync, legacy integration via API GW/Lambda/MQ, hybrid DNS (Route 53 Resolver), and EKS/ECS Anywhere, Outposts, Local Zones.",
+      "anchor": "hybrid_integration",
+      "keywords": [
+        "design",
+        "hybrid",
+        "cloud",
+        "integration",
+        "patterns"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md",
+      "lab": null
+    },
+    {
+      "id": "network_arch",
+      "domain": "arch_cloud",
+      "title": "Design network architectures",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Multi-VPC and PrivateLink connectivity, subnet/IPAM segmentation, Network Firewall/WAF/GWLB/SGs/NACLs, IPv6 dual-stack, and Route 53 + Global Accelerator routing.",
+      "anchor": "network_arch",
+      "keywords": [
+        "design",
+        "network",
+        "architectures"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md",
+      "lab": null
+    },
+    {
+      "id": "data_storage_db",
+      "domain": "arch_cloud",
+      "title": "Design data, storage, and database architectures",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Data lake/lakehouse (S3, Lake Formation, Redshift Spectrum, Iceberg), EMR/MSK/AppFlow analytics, RDS/Aurora/DynamoDB/Redshift selection, HA scaling, S3/EBS/EFS/FSx, and ElastiCache/DAX caching.",
+      "anchor": "data_storage_db",
+      "keywords": [
+        "design",
+        "data",
+        "storage",
+        "and",
+        "database",
+        "architectures"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md",
+      "lab": null
+    },
+    {
+      "id": "identity_security",
+      "domain": "security_gov",
+      "title": "Design identity security architectures",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Identity Center/SAML/OIDC/SCIM federation, Cognito, least-privilege cross-account IAM, data perimeters (Access Analyzer, Verified Access), and IAM Roles Anywhere.",
+      "anchor": "identity_security",
+      "keywords": [
+        "design",
+        "identity",
+        "security",
+        "architectures"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md",
+      "lab": null
+    },
+    {
+      "id": "encryption_kms",
+      "domain": "security_gov",
+      "title": "Design encryption and key management",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "KMS CMKs and rotation, TLS/ACM/Private CA, CloudHSM, and post-quantum cryptography (ML-DSA, ML-KEM).",
+      "anchor": "encryption_kms",
+      "keywords": [
+        "design",
+        "encryption",
+        "and",
+        "key",
+        "management"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md",
+      "lab": null
+    },
+    {
+      "id": "multiaccount_governance",
+      "domain": "security_gov",
+      "title": "Design multi-account governance and compliance",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Organizations/OU/Control Tower/Account Factory, CloudTrail/Config/GuardDuty/Security Lake, RAM sharing, SCPs/RCPs, Config rules, and Inspector/SSM Patch Manager.",
+      "anchor": "multiaccount_governance",
+      "keywords": [
+        "design",
+        "multi",
+        "account",
+        "governance",
+        "and",
+        "compliance"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md",
+      "lab": null
+    },
+    {
+      "id": "compliance",
+      "domain": "security_gov",
+      "title": "Design architectures to meet compliance requirements",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Data protection and sovereignty, audit trails (incl. AI), data residency controls, AWS Artifact evidence, and threat modeling/risk assessment.",
+      "anchor": "compliance",
+      "keywords": [
+        "design",
+        "architectures",
+        "meet",
+        "compliance",
+        "requirements"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md",
+      "lab": null
+    },
+    {
+      "id": "responsible_ai",
+      "domain": "security_gov",
+      "title": "Design security and responsible AI controls",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Bedrock Guardrails content filtering, AgentCore Identity access controls, and Step Functions human-approval oversight workflows.",
+      "anchor": "responsible_ai",
+      "keywords": [
+        "design",
+        "security",
+        "and",
+        "responsible",
+        "controls"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md",
+      "lab": null
+    },
+    {
+      "id": "pricing_models",
+      "domain": "cost_optimized",
+      "title": "Design architectures based on AWS pricing models",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Savings Plans/RI/Spot/On-Demand, Graviton, Step Functions/Lambda cost, Compute Optimizer rightsizing, and AI/ML cost tiers with batching/caching.",
+      "anchor": "pricing_models",
+      "keywords": [
+        "design",
+        "architectures",
+        "based",
+        "aws",
+        "pricing",
+        "models"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md",
+      "lab": null
+    },
+    {
+      "id": "network_cost",
+      "domain": "cost_optimized",
+      "title": "Optimize data transfer and network costs",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "CloudFront + Origin Shield, VPC endpoints/NAT/AZ-aware patterns, cross-Region replication, TGW/PrivateLink pricing, and cross-Region inference routing.",
+      "anchor": "network_cost",
+      "keywords": [
+        "optimize",
+        "data",
+        "transfer",
+        "and",
+        "network",
+        "costs"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md",
+      "lab": null
+    },
+    {
+      "id": "cost_allocation",
+      "domain": "cost_optimized",
+      "title": "Design cost allocation and visibility solutions",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Tagging strategy, Cost Explorer + CUR, SCP/Config tag policies, chargeback/showback (cost categories, Bedrock tokens), Budgets + Cost Anomaly Detection.",
+      "anchor": "cost_allocation",
+      "keywords": [
+        "design",
+        "cost",
+        "allocation",
+        "and",
+        "visibility",
+        "solutions"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md",
+      "lab": null
+    },
+    {
+      "id": "storage_db_cost",
+      "domain": "cost_optimized",
+      "title": "Optimize storage and database costs",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "S3 Intelligent-Tiering/Lifecycle/Glacier, EFS lifecycle, gp3/IOPS selection, DynamoDB capacity modes/Aurora serverless/RDS RI, Backup/DLM retention, and observability cost control.",
+      "anchor": "storage_db_cost",
+      "keywords": [
+        "optimize",
+        "storage",
+        "and",
+        "database",
+        "costs"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md",
+      "lab": null
+    },
+    {
+      "id": "migration_strategies",
+      "domain": "resilience_migration",
+      "title": "Design migration strategies using AWS frameworks",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Discovery/portfolio assessment, rehost (AWS Transform MGN), DMS/DataSync, replatform (RDS/Aurora/ECS/Lambda), refactor (strangler fig), and mainframe/database modernization.",
+      "anchor": "migration_strategies",
+      "keywords": [
+        "design",
+        "migration",
+        "strategies",
+        "using",
+        "aws",
+        "frameworks"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.md",
+      "lab": null
+    },
+    {
+      "id": "disaster_recovery",
+      "domain": "resilience_migration",
+      "title": "Design disaster recovery architectures",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "RTO/RPO design, Elastic DR replication, Resilience Hub + SSM runbooks, multi-Region (Route 53 health checks, ARC), DR testing, and multi-cluster EKS/ECS HA.",
+      "anchor": "disaster_recovery",
+      "keywords": [
+        "design",
+        "disaster",
+        "recovery",
+        "architectures"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.md",
+      "lab": null
+    },
+    {
+      "id": "business_continuity",
+      "domain": "resilience_migration",
+      "title": "Design business continuity and resiliency",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Backup governance/cross-account policies, FIS failover tests, redundancy/fault tolerance/self-healing, S3 Object Lock/EBS snapshot lock/Vault Lock, and chaos engineering.",
+      "anchor": "business_continuity",
+      "keywords": [
+        "design",
+        "business",
+        "continuity",
+        "and",
+        "resiliency"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.md",
+      "lab": null
+    },
+    {
+      "id": "iac",
+      "domain": "ops_automation",
+      "title": "Design infrastructure as code",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "CloudFormation + CDK, policy as code (Hooks, aspects, Config rules, SCPs), Secrets Manager/Parameter Store, and StackSets for multi-account/Region.",
+      "anchor": "iac",
+      "keywords": [
+        "design",
+        "infrastructure",
+        "code"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md",
+      "lab": null
+    },
+    {
+      "id": "cicd_devsecops",
+      "domain": "ops_automation",
+      "title": "Design CI/CD and DevSecOps pipelines",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "CodePipeline/CodeBuild/CodeDeploy/CodeCommit, Inspector + ECR scanning, cross-account artifact promotion, Bedrock Evaluations, and blue/green/canary/rolling.",
+      "anchor": "cicd_devsecops",
+      "keywords": [
+        "design",
+        "and",
+        "devsecops",
+        "pipelines"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md",
+      "lab": null
+    },
+    {
+      "id": "observability",
+      "domain": "ops_automation",
+      "title": "Design observability and monitoring solutions",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "CloudWatch/X-Ray/OpenTelemetry, Container Insights, cross-account log aggregation, alarms/SNS/SSM, AI/ML metrics (drift, latency), Synthetics/RUM, and SLOs (Application Signals).",
+      "anchor": "observability",
+      "keywords": [
+        "design",
+        "observability",
+        "and",
+        "monitoring",
+        "solutions"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md",
+      "lab": null
+    },
+    {
+      "id": "operational_automation",
+      "domain": "ops_automation",
+      "title": "Design operational automation and resilient systems",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Health/capacity/response, circuit breakers/bulkheads/retries, target-tracking + predictive scaling, auto-recovery (health checks, ECS replacement, Lambda retry), and automated runbooks.",
+      "anchor": "operational_automation",
+      "keywords": [
+        "design",
+        "operational",
+        "automation",
+        "and",
+        "resilient",
+        "systems"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md",
+      "lab": null
+    }
+  ]
+}

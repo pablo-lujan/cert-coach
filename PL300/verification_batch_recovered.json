@@ -1,0 +1,264 @@
+[
+  {
+    "target": "q_f5812b9452cd137e8ffab7c4583e4fd5",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "note": "Dimension tables (Customer, Date) use Dual (cached or on-demand, reduces limited relationships); near-real-time Sales uses DirectQuery (not cached); weekly SalesAggregate uses Import (cached). Matches the storage-mode guidance. [recovered Q167]"
+  },
+  {
+    "target": "q_72ffcfeed8d3c6076db67c69277a5cab",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/append-queries",
+    "note": "Append Queries as New combines rows from another query into a new query (Merge adds columns); 'Disable load' keeps the intermediate query out of the model while still using it as a transformation source. [recovered Q168]"
+  },
+  {
+    "target": "q_1a5ed3c698373126bf2c798e194cbb50",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/",
+    "note": "The distinct (69) and unique (4) counts are read from a screenshot exhibit; the numbers are not in the stem, so the answer cannot be doc-verified. [recovered Q174]"
+  },
+  {
+    "target": "q_75e742647c9a42f99e9205031aba9217",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-shape-and-combine-data",
+    "note": "Merge adds columns from one query to another (Append adds rows); the intermediate Categories query should not be loaded, so disable its load. [recovered Q175]"
+  },
+  {
+    "target": "q_1f7ebe021875c23f6ada3c5bb069ee53",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-scatter",
+    "note": "A scatter chart plots two numeric measures; 'Find clusters automatically' highlights groups of similar points. [recovered Q232]"
+  },
+  {
+    "target": "q_4fc5eabf8c346ca0c09648a80992642c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions",
+    "note": "Build permission enables Analyze in Excel / exporting underlying data / XMLA; the Corp group's read-reshare-rebuild access comes from its existing dataset permissions. [recovered Q237]"
+  },
+  {
+    "target": "q_7a4ffd0fc07f26806758cce4cd7b123c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-anomaly-detection",
+    "note": "Anomaly detection is only supported on line charts with time-series data, which needs a date field on the Axis. [recovered Q239]"
+  },
+  {
+    "target": "q_35e11dc8050bba3c34e33043cc4b309c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-column-chart-format-settings",
+    "note": "Series spacing on a clustered column/bar chart is set by Overlap; data labels are enabled per series to show values. [recovered Q243]"
+  },
+  {
+    "target": "q_6d7c5ce909874d299cb08ff209c73d85",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "note": "Viewer is read-only workspace access; Build permission lets users create new reports on a dataset without editing it. [recovered Q246]"
+  },
+  {
+    "target": "q_c09951065709aefb578103d761b6c07b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "note": "One customer to many invoices is one-to-many; Single (one-way) cross-filter direction avoids bidirectional cost/ambiguity. [recovered Q247]"
+  },
+  {
+    "target": "q_f12c602aaabd90a735e5b35646815386",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/min-function-dax",
+    "note": "MIN returns the earliest date in Table1; MAXX over a UNION of the two date columns returns the latest date; UNION stacks the single-column tables. [recovered Q249]"
+  },
+  {
+    "target": "q_3d8b5276611a14b3669b9820011b901c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/topn-function-dax",
+    "note": "TOPN returns the top N rows ordered by an expression; DESC orders descending so the highest Total Sales come first. [recovered Q250]"
+  },
+  {
+    "target": "q_346ec95ec7f3fb4f6a942995649edcc8",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/powerquery-m/table-removecolumns",
+    "note": "Table.RemoveColumns drops columns; List.Select over Table.ColumnNames picks the names; Text.EndsWith tests each name for the 'sourceid' suffix. [recovered Q251]"
+  },
+  {
+    "target": "q_6351c705d6758b8551055a83c75c4517",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/",
+    "note": "The Yes/No/No answers depend on reading the Sales fact table exhibit (which columns exist); cannot be settled from docs alone. [recovered Q252]"
+  },
+  {
+    "target": "q_b63f3af82d7254b24310b4ec10e237c7",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax",
+    "note": "TOTALYTD evaluates an expression from the first day of the year to the last date in the supplied date column 'Date'[Date]. [recovered Q253]"
+  },
+  {
+    "target": "q_dcca33e0f81a6e97ff77820fdb29223a",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-excel-featured-tables",
+    "note": "A featured table uses a column as Row label and a Key column as the unique identifier, and is marked as a featured table to appear in Excel's data-type gallery. [recovered Q260]"
+  },
+  {
+    "target": "q_82f4f1210d4efab70495a0d7fa5e7407",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/",
+    "note": "The factor values (0.10 vs 0.30) and the Explain By action depend on reading the key-influencers exhibit. [recovered Q261]"
+  },
+  {
+    "target": "q_6b78b57bccebe1b63a60f043b099bca2",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-anomaly-detection",
+    "note": "Anomaly detection works on line charts with time-series data. [recovered Q266]"
+  },
+  {
+    "target": "q_5c5881002427d4927da25d7c3c970b32",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/",
+    "note": "The Yes/No/Yes answers depend on the model-view exhibit (relationships/granularity); cannot be settled from docs alone. [recovered Q268]"
+  },
+  {
+    "target": "q_6049214413bd03e20fe67ba606eec119",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts",
+    "note": "Data alerts notify you when a dashboard tile's value crosses a threshold; subscriptions are schedule-based, not threshold-based. [recovered Q269]"
+  },
+  {
+    "target": "q_6b8a7c87b9e973630246b0c2ff57ff8c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers",
+    "note": "Key influencers: Analyze = the metric (Total Sales), Explain By = influence fields (Occupation), Expand By = level field (City). [recovered Q270]"
+  },
+  {
+    "target": "q_a5d585906805035771adf8a466b4cad2",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "note": "Small daily-refreshed tables (Customer 0.5M, Fact Marketing 10k) use Import; huge near-real-time FactSales (500M, every minute) uses DirectQuery to avoid a 500M-row cache. [recovered Q273]"
+  },
+  {
+    "target": "q_de2a21d0b18ca7aed508f88c95fbb863",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/data-profiling",
+    "note": "The stem states 75 non-null values and 51 unique; a table visual shows the distinct values (51), reduced from 75. [recovered Q274]"
+  },
+  {
+    "target": "q_680e271fcda163a0c13e359619652c61",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables",
+    "note": "Time intelligence requires a marked date table with a unique, non-null date column; marking it enables the time hierarchy; the date column must be unique. [recovered Q280]"
+  },
+  {
+    "target": "q_bba2a2b318c55bd56346a13a33663a8b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "note": "ProductCategory (one) to Products (many) is one-to-many; Single cross-filter direction avoids bidirectional performance issues. [recovered Q285]"
+  },
+  {
+    "target": "q_fb304526f86aef69cab81f8f53f0aabf",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/enterprise/row-level-security",
+    "note": "FALSE() denies all HR rows for the CFO; the manager filter uses [Email] = USERPRINCIPALNAME() (not USERNAME(), which differs in the service). [recovered Q286]"
+  },
+  {
+    "target": "q_a9d6aed3731f9fbb476724a6b398c177",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-auto-date-time",
+    "note": "Auto Date/Time creates hidden date hierarchies; marking a table as a date table disables Auto Date/Time and removes those generated hierarchies. [recovered Q288]"
+  },
+  {
+    "target": "q_35e41b8bafe885263a9cf8c27a0ddf32",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/lastdate-function-dax",
+    "note": "LASTDATE returns the last date in the current context, so CALCULATE(DISTINCTCOUNT(...), LASTDATE(...)) counts accounts on that single date only. [recovered Q294]"
+  },
+  {
+    "target": "q_5e8357f174286310c4b125c0ab182f22",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi",
+    "note": "A KPI visual takes Value = Sales[sales_amount], Trend axis = Date[month], Target = Targets[sales_target]. [recovered Q300]"
+  },
+  {
+    "target": "q_88a6c933fb8c138e0d253b3a66d68f96",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/merge-queries-inner",
+    "note": "Inner join keeps only matching rows (every Product has a SubCategory); left outer keeps all SubCategory rows even without a parent Category. [recovered Q307]"
+  },
+  {
+    "target": "q_fcfb3d722c666282c6faf85f1fcc8815",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "note": "Build permission lets a user build reports on a dataset without editing it; Contributor can publish to a workspace but cannot add members. [recovered Q308]"
+  },
+  {
+    "target": "q_7e2b0278b8aef4bc2bfbab9a6213c621",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer",
+    "note": "DAX query = time from the visual sending the query to the model returning results; Other = preparing queries / waiting for other visuals. [recovered Q309]"
+  },
+  {
+    "target": "q_0ca868fdd541c7fe89d46009a1a05b30",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+    "note": "CALCULATE evaluates an expression in a modified filter context; IsBlank tests whether TermDate is blank. [recovered Q312]"
+  },
+  {
+    "target": "q_a567c940029e5c6a375fae82cb0275c0",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures",
+    "note": "A column used in a relationship cannot be deleted, so hide it; an unused, unrelated column can be deleted to reduce model size. [recovered Q313]"
+  },
+  {
+    "target": "q_d791d1547ece28f26428b4e7014b6ec4",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "note": "Member can manage workspace content and apps; Contributor can create/edit content but cannot publish an app or manage permissions. [recovered Q315]"
+  },
+  {
+    "target": "q_8a816ceae364fb924e07374ea97f61d6",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/split-columns-delimiter",
+    "note": "Split Column > By Delimiter with 'Split into: Rows' puts each delimited value in its own row. [recovered Q316]"
+  },
+  {
+    "target": "q_f383aaef2a173b5455e6137047bd0638",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi",
+    "note": "KPI: Value = Sales[sales_amount], Trend axis = Date[month], Target = Targets[sales_target]. [recovered Q318]"
+  },
+  {
+    "target": "q_b1ff1d1c915c1287e433ba457a81baa6",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/dax/calendar-function-dax",
+    "note": "YEAR(TODAY()) returns the current year; TODAY() returns the current date; CALENDAR returns a contiguous date table between boundaries. [recovered Q254]"
+  }
+]

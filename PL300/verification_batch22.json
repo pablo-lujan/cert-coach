@@ -1,0 +1,150 @@
+[
+  {
+    "target": "q_8433b9bddf335b4b61fce559b313cad7",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/training/modules/manage-semantic-model-lifecycle/2-reusable-assets",
+    "confidence": "high",
+    "note": "Shared semantic models: \"When you connect a report to an existing semantic model, select Power BI semantic models from the data source list in Power BI Desktop.\" The published dataset holds the measures; create the new report by connecting to the Power BI dataset (A), not re-importing via SharePoint folder/Excel workbook/dataflows."
+  },
+  {
+    "target": "q_96275a8dff82bf4502db31b4278e4aae",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-excel-file-onedrive",
+    "confidence": "high",
+    "note": "A semantic model built from an Excel workbook in OneDrive/SharePoint Online supports Refresh Now + Schedule Refresh. Connect via the SharePoint folder connector (OneDrive for Business is SharePoint-backed) or the Web connector with the file URL; the Excel Workbook connector reads a local file (gateway), and Text/CSV and Folder are local-file connectors. So B,E."
+  },
+  {
+    "target": "q_8e8ff21cd0ded9d99fd5859522226717",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/connectors/odbc",
+    "confidence": "high",
+    "note": "No native Cassandra connector exists. The ODBC connector (\"Select the ODBC option in the Get Data selection\") is the generic database connector, used with a Cassandra ODBC driver (Simba/DataStax). OLE DB, OData and SQL Server connectors do not reach Cassandra."
+  },
+  {
+    "target": "q_e85cf7f702c1b03e7e9e8328764c82bf",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/connectors/sharepoint-folder",
+    "confidence": "high",
+    "note": "SharePoint folder (not list) connector: enter the site URL, then select Transform Data to filter (the doc notes Transform Data + filter Folder Path is the manual path to narrow to one library; Combine merges everything). Filter by folder path to the manufacturing-reports library, then combine the same-schema Excel files. Key A."
+  },
+  {
+    "target": "q_b12943050c2c7c02b86f0467732707e6",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/training/modules/power-bi-tableau-optimize-performance/4-improve-visual",
+    "confidence": "high",
+    "note": "Optimization guidance: \"Limit the number of visuals ... we recommend keeping it under nine visual items per page.\" A single page with 25 visuals loads slowly; split the visuals onto multiple pages (C). RLS, iterator measures, and swapping default for AppSource visuals don't address per-page visual load."
+  },
+  {
+    "target": "q_ddeac29eb96e3f5eb5f25bb65ddb6067",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/training/modules/power-bi-tableau-optimize-performance/4-improve-visual",
+    "confidence": "high",
+    "note": "Same 550 MB / 12M-row / 25-visual scenario. Limit visuals per page and split onto multiple pages (B). RLS, more frequent refresh, and custom visuals do not reduce the number of visuals rendered per page."
+  },
+  {
+    "target": "q_488b50dc72200d5919b582527692d816",
+    "status": "corrected",
+    "corrected_answer": ["C"],
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/guidance/directquery-model-guidance",
+    "confidence": "high",
+    "note": "DirectQuery model guidance: \"Don't use Power Query relative date filtering ... This type of filter translates to an inefficient native query\"; \"a better design approach is to include relative time columns in the date table\" (e.g. RelativeYear, 0 = current year). So add a Relative Year column to the Date table (C). The keyed answer D (Power Query relative date filtering) is the documented anti-pattern for DirectQuery."
+  },
+  {
+    "target": "q_c97c48f04d1ceff50f434f63d9e4e60a",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters",
+    "confidence": "high",
+    "note": "Parameters doc: \"Suggested Values > Query: Uses a list query (a query whose output is a list) to provide the list of suggested values.\" Pattern: a Customers query returning a single column of customer IDs (D), a CustomerID parameter whose suggested values come from that query (E), and an Orders query filtered on the parameter (A). B/C filter or list the wrong table; F uses manual values."
+  },
+  {
+    "target": "q_842bf34140f7f1bf976fe8fb914fba72",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-q-and-a-create-featured-questions",
+    "confidence": "high",
+    "note": "Featured (sample) questions are added under Settings > Datasets > [dataset] > Featured Q&A Questions. So modify the Datasets settings (C), not Subscriptions/Dashboards/Workbooks."
+  },
+  {
+    "target": "q_89a6e2a34dc5d813ca79c0fdec65acd9",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/intersect-function-dax",
+    "confidence": "high",
+    "note": "INTERSECT returns the rows of the left table that also appear in the right table = \"all the rows in ProductsGroupA that have a matching row in ProductsGroupB\" (C)."
+  },
+  {
+    "target": "q_54e50a6a5f53d7b501eebc58b748a6d0",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns",
+    "confidence": "high",
+    "note": "To combine information from separate columns into one field usable in a legend, create a calculated column (concatenation). A measure returns a scalar, a calculation group is for reusable measure logic, a dynamic format string formats a value — none produce a column to drag into the legend."
+  },
+  {
+    "target": "q_6ff3bed4107ffff825c6e3e0fc8c9795",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/dateadd-function-dax",
+    "confidence": "high",
+    "note": "DATEADD shifts dates by an interval; DATEADD('Date'[Date], -1, YEAR) returns the same period last year to compare against YTD. TOTALYTD/DATESYTD compute YTD, ENDOFYEAR is unrelated; SAMEPERIODLASTYEAR (the specialized form) isn't offered. Key A."
+  },
+  {
+    "target": "q_961b55785c73070737ecd5d0a24ec0eb",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-themes",
+    "confidence": "high",
+    "note": "Select a prebuilt Dark dashboard theme; when pinning tiles from reports that carry their own theme, choose \"Use destination theme\" so pinned visuals adopt the dashboard's dark theme while the reports keep their palettes. Snapshot/tile-flow/browser-dark-mode don't apply the dashboard theme."
+  },
+  {
+    "target": "q_aadfdc4fb8e1fe5360e4b3e170693940",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/natural-language/q-and-a-data-sources",
+    "confidence": "high",
+    "note": "Q&A supports \"Live connect mode with ... Azure Analysis Services.\" Enable it in the service: Settings > Datasets > [dataset] > \"Turn on Q&A for this dataset\" (Q&A and Cortana section). So from the Power BI service, turn on Q&A for the dataset (C); Desktop synonyms/Q&A-visual/gateway are not the enablement step."
+  },
+  {
+    "target": "q_92c920e5bc620f7c67cbc2c4924e290a",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/answers/questions/190097/system-argumentexception-in-power-bi",
+    "confidence": "high",
+    "note": "Report Server \"does not support: R visual object, ArcGIS map, Breadcrumb\"; custom visuals ARE supported. So the consumable set is bubble maps + custom visuals + funnel charts (A,B,E); exclude R visuals (C) and breadcrumbs (D)."
+  },
+  {
+    "target": "q_d31315509ac7d411d5751836084af3d0",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-directquery",
+    "confidence": "high",
+    "note": "DirectQuery to a dataflow needs the enhanced compute engine On + a refresh and suits large dataflows/low orchestration. The requirements here — minimize online processing + include data up to the previous day — favour Import mode (snapshot; calculations at refresh, not render) with a daily refresh (A). DirectQuery does online processing; hourly Power Automate is overkill."
+  },
+  {
+    "target": "q_72ec4d902811f83807880b86482caa2b",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/datesbetween-function-dax",
+    "confidence": "high",
+    "note": "DATESBETWEEN('Date'[Date], MAX('Date'[Date])-30, MAX('Date'[Date])) returns the last 30 days' dates; CALCULATE(SUM(...)) sums Sales over that trailing window (A). DATESMTD is month-to-date, DISTINCTCOUNT=31 is not a filter, DATEADD(-30, DAY) shifts the current context rather than producing a trailing 30-day window."
+  },
+  {
+    "target": "q_c63625eaec376a53b22eb609ac635866",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-comment",
+    "confidence": "high",
+    "note": "Comments: \"Add a personal comment or start a conversation about a dashboard or report with your colleagues.\" Comments is the discussion/collaboration feature. Alerts, subscriptions and chat in Teams are different features."
+  },
+  {
+    "target": "q_0a06cd4b6b20a1b13b2bd400e577887b",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/training/modules/use-hierarchies-dax-first-data-model/exercise-hierarchy-data-model",
+    "confidence": "high",
+    "note": "To drill Country -> ProvState -> City, put the fields in the visual's Axis in hierarchical order. The module: \"drag the State field below the Country field in the axis, then District below State — you just created a hierarchy.\" So C (Axis: Country at top, then ProvState, then City). Legend/Value wells do not create the drill hierarchy."
+  },
+  {
+    "target": "q_f6e01fcd977b7c79b23bf5181ad0f545",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-private-links-on-premises",
+    "confidence": "high",
+    "note": "ExpressRoute is a dedicated private connection to Microsoft cloud services that bypasses the public internet (vs site-to-site VPN, which tunnels over the internet). The \"Power BI and ExpressRoute\" doc: \"create a private network connection from your organization to Power BI ... bypassing the Internet.\" SQL column encryption and the on-premises gateway still transmit over the internet."
+  },
+  {
+    "target": "q_d1994564255596ef8b03518601b6c957",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces",
+    "confidence": "high",
+    "note": "Classic \"app workspaces\" were built on Office 365 groups; the new workspace experience no longer auto-creates one (\"Power BI doesn't create a Microsoft 365 group behind the scenes when you create a workspace\"). The \"app workspace\" terminology = the O365-group-backed classic workspace, whose membership is managed via Office 365 Admin center > Groups (C)."
+  }
+]

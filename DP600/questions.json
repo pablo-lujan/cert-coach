@@ -1,0 +1,2054 @@
+[
+  {
+    "id": 1,
+    "md5": "afefe2eb54e9c4d557efcab42336a1ee",
+    "question": "You have a Fabric tenant that contains JSON files in OneLake. The files have one billion items.You plan to perform time series analysis of the items.You need to transform the data, visualize the data to find insights, perform anomaly detection, and share the insights with other business users. The solution must meet the following requirements:# Use parallel processing.# Minimize the duplication of data.# Minimize how long it takes to load the data.What should you use to transform and visualize the data?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. a Microsoft Power B1 report that uses core visuals"
+      },
+      {
+        "value": "B",
+        "text": "B. the PySpark library in a Fabric notebook"
+      },
+      {
+        "value": "C",
+        "text": "C. the pandas library in a Fabric notebook"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Requirements:Parallel processing # PySpark runs distributed across Spark clusters.Minimize duplication of data # OneLake shortcut + Spark queries avoid unnecessary copies.Time series analysis, anomaly detection, visualization # can be done in PySpark within Fabric Notebooks.pandas (C) is single-threaded and not efficient for billions of items.Power BI visuals (A) are good for visualization but not for transformation or large-scale anomaly detection.Correct: B.Reference: Use PySpark in Fabric notebooks",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 2,
+    "md5": "a1faf58ca05fe9692341548685f5e943",
+    "question": "You have a Fabric warehouse that contains the following data.The data has the following characteristics:* Each customer is assigned a unique CustomerlD value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null.You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerlD value. The solution must minimize query processing time and resources.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:The goal is to denormalize the data into a customer dimension with one row per distinct CustomerID, minimizing query processing time and resources. Since each customer is associated with a single SalesRegion and a single CustomerAddress, and all foreign key values are non-null, a left outer join is appropriate to ensure all customers from the Customer table are included, even if there are any unexpected missing addresses (though the problem states each customer has a single address). However, given the non-null foreign key constraint, an inner join could also work, but left outer join is safer and aligns with denormalization to ensure completeness.The join condition should link the Customer table (C) with the CustomerAddress table (CA) using CustomerID, as this ensures each customer ' s address data is included.The join with SalesRegion (SR) on SalesRegionID is already included in the query, and since each customer has a single SalesRegion, it fits the denormalization requirement.The where CA.AddressType = ' Main Office ' filter ensures only the main office address is included, which is a valid constraint for a customer dimension.Thus, the completed T-SQL statement would effectively denormalize the data while minimizing resource use by leveraging the existing relationships and constraints.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 3,
+    "md5": "0f7bc6c9000bff7e0be9245c67728acc",
+    "question": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement.You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine.How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:You should complete the code as follows:TableNativeQueryEnableFoldingIn Power Query, using Table before the SQL statement ensures that the result of the SQL query is treated as a table. NativeQuery allows a native database query to be passed through from Power Query to the source database. The EnableFolding option ensures that any subsequent transformations that can be folded will be sent back and executed at the source database (Microsoft SQL Server engine in this case).",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 4,
+    "md5": "361135c3ba1aeb0b06c9a357dfc4fc43",
+    "question": "You have a Fabric tenant tha1 contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:REFRESH TABLE customerDoes this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                No, the REFRESH TABLE statement does not provide information on whether maintenance tasks were performed. It only updates the metadata of a table to reflect any changes on the data files. References = The use and effects of the REFRESH TABLE command are explained in the Spark SQL documentation.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 5,
+    "md5": "2c89508ef6ab7b29719f8a2efbe92c11",
+    "question": "You are analyzing the data in a Fabric notebook.You have a Spark DataFrame assigned to a variable named df.You need to use the Chart view in the notebook to explore the data manually.Which function should you run to make the data available in the Chart view?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. displayMTML"
+      },
+      {
+        "value": "B",
+        "text": "B. show"
+      },
+      {
+        "value": "C",
+        "text": "C. write"
+      },
+      {
+        "value": "D",
+        "text": "D. display"
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The display function is the correct choice to make the data available in the Chart view within a Fabric notebook. This function is used to visualize Spark DataFrames in various formats including charts and graphs directly within the notebook environment. References = Further explanation of the display function can be found in the official documentation on Azure Synapse Analytics notebooks.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 6,
+    "md5": "797ffd2d73ad80577ad2a7cdc9e1e187",
+    "question": "You have a Microsoft Entra tenant named contoso.com and an external user named userl@fabrikam.com.You have a Fabric workspace named Workspace1 that contains a semantic model named Model! and a report named Report 1. User1@fabrikam.com has access to Report1.You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio.You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio.How should you complete the URL? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 7,
+    "md5": "e11c07c3f83957b847d2e931b4060344",
+    "question": "You have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData that stores the following data.You need to create a column named FirstPickupDateTime that will contain the first value of each hour from tpep_pickup_datetime partitioned by payment_type.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationWe have a KQL table (TaxiData) with columns:VendorIDtpep_pickup_datetime (timestamp)payment_typetotal_amountThe requirement:Create a new column FirstPickupDateTimeIt should contain the first pickup timestamp per hourPartitioning should be done by payment_typeStep 1: Which windowing function?row_cumsum # running cumulative sum (not needed here).row_rank_dense # assigns ranks without gaps, but does not guarantee minimum value only.row_rank_min # gives the first/minimum value in each window partition. # Correct.row_window_session # sessionization of events, not required.So, the correct function is row_rank_min.Step 2: Which comparison operator?We need to select the row where the rank = 1 (the first per partition).So the correct operator is == (equals).Step 3: PartitioningThe KQL query should partition by:bin(tpep_pickup_datetime, 1h) # buckets data into 1-hour windowspayment_type # partitions further by payment typeCompleted KQL QueryTaxiData| sort by tpep_pickup_datetime asc, payment_type asc| extend FirstPickupDateTime = row_rank_min(tpep_pickup_datetime, 1h, 0m, payment_type)| where FirstPickupDateTime == 1This assigns a rank within each 1-hour, per-payment-type window, then keeps the first pickup timestamp.Why This Worksrow_rank_min # ensures we capture the first occurrence in each hour.== # filters only the first row per partition.bin(..., 1h) ensures grouping is by hour.ReferencesKusto row_rank_min() functionKQL window functions",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 8,
+    "md5": "6839e62e3e9385c410416c2039c068db",
+    "question": "You need to recommend a solution to group the Research division workspaces.What should you include in the recommendation? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationThe requirement is to logically group the Research division workspaces and support filtering in the OneLake data hub.Why Domain?Microsoft Fabric allows you to assign workspace domains (e.g., Finance, HR, Research).This provides a logical grouping of workspaces within the organization.Domains are the only supported way to enable filtering in OneLake data hub by department.Capacity or tenant grouping would not allow filtering by department in OneLake.Why OneLake data hub?The OneLake data hub is the centralized interface to browse and discover data assets across the organization.With workspace domains configured, users can filter directly in the OneLake data hub by domain (e.g.,\"Research\").The Fabric Admin portal and Entra admin center are used for administration, not for workspace filtering in data discovery.Correct Selection for the HotspotGrouping method: DomainTool: OneLake data hubReferencesWorkspace domains in Microsoft FabricDiscover and filter data in OneLake data hubFinal Answer:Grouping method = DomainTool = OneLake data hub",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 9,
+    "md5": "097c9048da8424a6d013ec9a4d4ecb4a",
+    "question": "You have a semantic model that contains the following tables:* Sales* Product* LocationYou are creating a DAX measure named Measure1 that will calculate the percentage of all the sales of a selected product. Heasure1 will use the following DAX formula.For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 10,
+    "md5": "15fd6d460eea167a86254df6f729aa56",
+    "question": "You have a Fabric workspace named Workspace1 that contains a lakehouse named LH1. LH1 contains a folder named /Files/RegionA/ that stores raw CSV files.You need to ensure that a group of analysts can access only the files in RegionA. The solution must follow the principle of least privilege.Which two access controls should you use? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. a workspace role on Workspace1"
+      },
+      {
+        "value": "B",
+        "text": "B. column-level security on the SQL analytics endpoint"
+      },
+      {
+        "value": "C",
+        "text": "C. item permissions on LH1"
+      },
+      {
+        "value": "D",
+        "text": "D. row-level security (RLS) on the SQL analytics endpoint"
+      },
+      {
+        "value": "E",
+        "text": "E. OneLake data access controls"
+      }
+    ],
+    "correct": "A,E",
+    "explanation": "Correct Answer: A,E\n                                    \n                                     Vote an answer",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 11,
+    "md5": "1d8c60283ce4dc3c76c0e6bec42c2b00",
+    "question": "You have a Fabric semantic model named Modell that contains a table named Sales Sales contains one million tows and uses Import storage mode Model1 includes 50 DAX formulas that reference the Sales table and two DAX measures named Sales Quantity and Sales Quantity LY and 15 other measures.For each of the following statements, select Yes if the statement is true. Otherwise, select No.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 12,
+    "md5": "1c359bd9007dab9dc32e76f391c6b0f9",
+    "question": "You have a Fabric tenant named Tenant! that contains a lakehouse named Lakehouse1.You need to add data to Lakehouse1 from a CSV file in an Azure Storage account outside of Fabric. The solution must minimize development effort.What should you use to add the data?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. a Dataflow Gen2"
+      },
+      {
+        "value": "B",
+        "text": "B. a shortcut"
+      },
+      {
+        "value": "C",
+        "text": "C. a copy job"
+      },
+      {
+        "value": "D",
+        "text": "D. a pipeline"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Comprehensive Detailed ExplanationRequirementTenant: Fabric tenant Tenant1Data target: Lakehouse1Data source: CSV file in an Azure Storage account (outside of Fabric)Requirement: Minimize development effortStep 1: Understand optionsA). Dataflow Gen2Used for ETL (transformations, cleansing, ingestion).More effort because you need to build Power Query transformations.Not minimal effort for simply exposing a file.B). ShortcutFabric supports creating shortcuts to external data sources (OneLake, ADLS Gen2, Azure Blob, Dataverse, etc.).Shortcut directly exposes external files/tables inside the lakehouse without copying or moving data.This is the lowest-effort solution to access external CSV.C). Copy jobPipelines have a copy activity to physically copy data into Fabric.Requires setup and execution. More development effort than a shortcut.D). PipelineUsed for orchestrating complex ETL workflows.Overhead for this scenario.Step 2: Correct AnswerSince the goal is simply to access a CSV in external storage with minimal development effort, the right solution is:B). a shortcutReferencesShortcuts in Microsoft Fabric OneLakeDataflow Gen2 overview",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 13,
+    "md5": "ab0f30e7abfcaf6fb1e39a502186a98a",
+    "question": "You have a Fabric notebook that has the Python code and output shown in the following exhibit.Which type of analytics are you performing?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. predictive"
+      },
+      {
+        "value": "B",
+        "text": "B. descriptive"
+      },
+      {
+        "value": "C",
+        "text": "C. prescriptive"
+      },
+      {
+        "value": "D",
+        "text": "D. diagnostic"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The Python code and output shown in the exhibit display a histogram, which is a representation of the distribution of data. This kind of analysis is descriptive analytics, which is used to describe or summarize the features of a dataset. Descriptive analytics answers the question of \" what has happened \" by providing insight into past data through tools such as mean, median, mode, standard deviation, and graphical representations like histograms.References: Descriptive analytics and the use of histograms as a way to visualize data distribution are basic concepts in data analysis, often covered in introductory analytics and Python programming resources.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 14,
+    "md5": "d3c20820622bc5e26df20650ced21b66",
+    "question": "You have a Fabric tenant that contains a warehouse named Warehouse1. Warehouse1 contains three schemas named schemaA, schemaB. and schemaC You need to ensure that a user named User1 can truncate tables in schemaA only.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:GRANT ALTER ON SCHEMA::schemaA TO User1;The ALTER permission allows a user to modify the schema of an object, and granting ALTER on a schema will allow the user to perform operations like TRUNCATE TABLE on any object within that schema. It is the correct permission to grant to User1 for truncating tables in schemaA.References =GRANT Schema PermissionsPermissions That Can Be Granted on a Schema",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 15,
+    "md5": "e1a39c1b3bd56d287fb4ac9d3f3695cd",
+    "question": "You have a Fabric workspace named Workspace1.You have three groups named Group1, Group2, and Group3.You need to assign a workspace role to each group. The solution must follow the principle of least privilege and meet the following requirements:Group1 must be able to write data to Workspace1, but be unable to add members to Workspace1.Group2 must be able to configure and maintain the settings of Workspace1.Group3 must be able to write data and add members to Workspace1, but be unable to delete Workspace1.Which workspace role should you assign to each group? To answer, drag the appropriate roles to the correct groups. Each role may",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationWorkspace Roles in Microsoft Fabric (same as Power BI workspaces):ViewerCan only read/view content.Cannot create or edit.ContributorCan create and write data (datasets, reports, semantic models).Cannot manage permissions or workspace settings.MemberCan create and edit content.Can also add/remove people to the workspace (except Admins).Cannot delete the workspace itself.AdminFull control: can configure settings, add/remove members, and delete the workspace.Step 1: Group1 RequirementsMust be able to write data.Must NOT be able to add members.# Contributor (can write but cannot manage membership).Step 2: Group2 RequirementsMust be able to configure and maintain workspace settings.# Only Admin role allows configuring workspace-level settings.# Admin.Step 3: Group3 RequirementsMust be able to write data.Must be able to add members.Must NOT be able to delete the workspace.# This matches the Member role.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 16,
+    "md5": "ad540d16ae6b708b1769b3b9f9ee09c5",
+    "question": "You have a Fabric workspace named Workspace1 that is assigned to a newly created Fabric capacity named Capacity1.You create a semantic model named Model1 and deploy Model1 to Workspace1.You need to publish changes to Model1 directly from Tabular Editor.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. For Workspace1, enable Git integration."
+      },
+      {
+        "value": "B",
+        "text": "B. For Workspace1, create a managed private endpoint."
+      },
+      {
+        "value": "C",
+        "text": "C. For Model1, enable external sharing."
+      },
+      {
+        "value": "D",
+        "text": "D. For Capacity1, set XMLA Endpoint to Read Write."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                In Microsoft Fabric, semantic models (formerly datasets) can be managed using external tools like Tabular Editor. To push or publish changes directly to a Fabric workspace from Tabular Editor, the workspace must support XMLA endpoint connectivity with read-write access.Explanation of Each OptionA). For Workspace1, enable Git integration.Git integration allows source control and versioning of items in a Fabric workspace. It is intended for lifecycle management of artifacts and does not provide the connectivity required for Tabular Editor to publish semantic model changes.B). For Workspace1, create a managed private endpoint.A managed private endpoint provides secure connectivity between Fabric and external data sources. It is not related to the ability to publish semantic models through XMLA.C). For Model1, enable external sharing.External sharing governs who can access the model outside the organization. This does not affect publishing workflows from developer tools.D). For Capacity1, set XMLA Endpoint to Read Write.This is the correct choice. The XMLA endpoint provides a programmatic connection point for external tools like Tabular Editor. By default, the XMLA endpoint is enabled only in read-only mode. Changing the setting to Read Write allows developers to push changes, update metadata, and deploy semantic models directly from Tabular Editor into the Fabric workspace.SummaryTo publish changes to a Fabric semantic model using Tabular Editor, the XMLA endpoint of the assigned capacity must be set to Read Write. Without this configuration, Tabular Editor can only connect in read-only mode and cannot deploy updates.ReferencesUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft FabricTabular Editor and XMLA endpoint",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 17,
+    "md5": "a22e44435a31582365e747fd3bf622a8",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a data pipeline named Pipeline1 and a lakehouse named Lakehouse1.You perform the following actions:Create a workspace named Workspace2.Create a deployment pipeline named DeployPipeline1 that will deploy items from Workspace1 to Workspace2.Add a folder named Folder1 to Workspace1.Move Lakehouse1 to Folder1.Run DeployPipeline1.Which structure will Workspace2 have when DeployPipeline1 is complete?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. \\Pipeline1\\Folder1\\Lakehouse1"
+      },
+      {
+        "value": "B",
+        "text": "B. \\Pipeline1\\Lakehouse1"
+      },
+      {
+        "value": "C",
+        "text": "C. \\Folder1\\Pipeline1\\Folder1\\Lakehouse1"
+      },
+      {
+        "value": "D",
+        "text": "D. \\Folder1Lakehouse1"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Scenario:Workspace1 contains: Pipeline1 and Lakehouse1.A folder named Folder1 is created in Workspace1.Lakehouse1 is moved into Folder1.A deployment pipeline DeployPipeline1 deploys from Workspace1 # Workspace2.Key Behavior:Deployment pipelines in Microsoft Fabric maintain the folder hierarchy of items when deploying between workspaces.If an item (Lakehouse1) is placed in a folder (Folder1), the same folder structure is replicated in the target workspace.Items not placed in the folder (Pipeline1) remain at the root level.Result in Workspace2 after deployment:Pipeline1 remains at the root.Lakehouse1 is placed inside Folder1.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 18,
+    "md5": "bb0e804a5fb168f9f36e7e007d2d4551",
+    "question": "You have an Azure Data Lake Storage Gen2 account named storage! that contains a Parquet file named sales.parquet.You have a Fabric tenant that contains a workspace named Workspace1.Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer.How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Step 1 - Read the Parquet file into a DataFramedf = spark.read.parquet( \" abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet \" ) This correctly loads the Parquet data into Spark.Step 2 - Write into the Lakehouse as a managed tableIf we want the result to be registered as a Lakehouse table and automatically appear in Lakehouse Explorer, we must:Write the data in delta format (because Fabric Lakehouse tables are Delta tables).Save the table under the tables folder, not files.So the correct code is:df.write.mode( \" overwrite \" ).format( \" delta \" ).saveAsTable( \" tables/sales \" ) Final Answer:Format: deltaSaveAsTable Path: tables/salesReferences:Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection:First dropdown # deltaSecond dropdown # tables/sales",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 19,
+    "md5": "73c5b2a91200bb9a830c39f2b05b11e7",
+    "question": "You have a Fabric eventhouse named Eventhousel that contains a table named Weatherdata. A sample of the data in Weatherdata is shown in the following table.You plan to use a KQL queryset to manipulate the data in Eventhouse1. The result set must have the following columns.You need to build the query.Which four KQL statements should you use in sequence? To answer, move the appropriate statements from the list of statements to the answer area and arrange them in the correct order.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationStep 1: Understanding the requirementWe need a KQL query that:Reads data from Weatherdata.Orders by Datetime.Calculates Delta_temperature as the difference between the current row and the preceding row.Returns the final columns: Datetime, Lat, Long, Temperature, Delta_temperature.Step 2: Evaluate the provided statementsWeatherdata # Starts the query with the source table.| sort by Datetime asc # Ensures chronological order, required for prev() to work correctly.| extend Delta_temperature = Temperature - prev(Temperature) # Computes difference between the current row and the previous row's temperature.| project Datetime, Lat, Long, Temperature, Delta_temperature # Selects the required output columns.Step 3: Incorrect choices (to avoid)next(Temperature,1) # Would calculate the difference with the next row, not the previous.prev(Temperature,2) # Would skip one row, giving the difference with two rows back, which is not needed.summarize ... by Datetime # Aggregates the data; not required here since we just need row-level differences.Step 4: Final Correct SequenceWeatherdata| sort by Datetime asc| extend Delta_temperature = Temperature - prev(Temperature)| project Datetime, Lat, Long, Temperature, Delta_temperatureReferencesprev() function in KQLextend operator in KQLproject operator in KQL",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 20,
+    "md5": "9f305a4011365577f129da38389b0b2a",
+    "question": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a Fabric tenant that contains a lakehouse named Lakehousel. Lakehousel contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:DESCRIBE DETAIL customerDoes this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The command:DESCRIBE DETAIL CustomerReturns metadata about the Delta table, such as format, schema, partitioning, size, number of files, and creation/modification timestamps.However, it does not provide information about whether maintenance tasks (such as OPTIMIZE, VACUUM, or Z-Ordering) were performed on the table.To check maintenance history, you would typically use:DESCRIBE HISTORY Customerwhich shows operations executed on the table (e.g., OPTIMIZE, VACUUM, MERGE).Since DESCRIBE DETAIL does not satisfy the requirement, the solution does not meet the goal.Reference:DESCRIBE DETAIL in Delta LakeDESCRIBE HISTORY in Delta Lake",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 21,
+    "md5": "2470362ca07541d000e3af591ab71aa2",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1 and a user named User1. Workspace1 contains a warehouse named DW1.You share DW1 with User1 and assign User1 the default permissions for DW1.What can User1 do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Build reports by using the default dataset."
+      },
+      {
+        "value": "B",
+        "text": "B. Read the underlying Parquet files from OneLake."
+      },
+      {
+        "value": "C",
+        "text": "C. Connect to DW1 via the TDS (Tabular Data Stream) endpoint."
+      },
+      {
+        "value": "D",
+        "text": "D. Read data from the tables in DW1."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Comprehensive Detailed ExplanationStep 1: Default permissions when sharing a warehouse in FabricWhen you share a Fabric warehouse (DW1) with a user and assign them default permissions, the user:Gets Build permission by default.Build permission allows the user to:Use the default dataset automatically created for the warehouse.Build reports and dashboards against that dataset.It does not grant direct query permissions to the underlying tables or files.Step 2: Analyze the optionsA). Build reports by using the default dataset. #Correct. Sharing a warehouse gives Build permission on the warehouse's default dataset.User1 can create Power BI reports but cannot directly query the warehouse via SQL.B). Read the underlying Parquet files from OneLake.Incorrect. Access to underlying OneLake files requires Direct Lake storage access or shortcut permissions, not provided by default sharing.C). Connect to DW1 via the TDS endpoint.Incorrect. The TDS endpoint is supported by semantic models, not warehouses.D). Read data from the tables in DW1.Incorrect. Default permissions do not allow table-level SQL access. They allow using the dataset for reporting.Step 3: Correct AnswerThe only capability User1 has by default is:A). Build reports by using the default dataset.ReferencesFabric warehouses - permissionsBuild permission in Power BI",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 22,
+    "md5": "e2ed42da033c55639bd92d59588a05e7",
+    "question": "You have a Fabric warehouse that contains a table named Sales.Orders. Sales.Orders contains the following columns.You need to write a T-SQL query that will return the following columns.How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:For the PeriodDate that returns the first day of the month for OrderDate, you should use DATEFROMPARTS as it allows you to construct a date from its individual components (year, month, day).For the DayName that returns the name of the day for OrderDate, you should use DATENAME with the weekday date part to get the full name of the weekday.The complete SQL query should look like this:SELECT OrderID, CustomerID,DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS PeriodDate,DATENAME(weekday, OrderDate) AS DayNameFROM Sales.OrdersSelect DATEFROMPARTS for the PeriodDate and weekday for the DayName in the answer area.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 23,
+    "md5": "d5a73496345dad8cca0f472d4c3809c7",
+    "question": "You have a Fabric tenant that contains a Microsoft Power Bl report named Report 1. Report1 includes a Python visual. Data displayed by the visual is grouped automatically and duplicate rows are NOT displayed.You need all rows to appear in the visual. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Reference the columns in the Python code by index."
+      },
+      {
+        "value": "B",
+        "text": "B. Modify the Sort Column By property for all columns."
+      },
+      {
+        "value": "C",
+        "text": "C. Add a unique field to each row."
+      },
+      {
+        "value": "D",
+        "text": "D. Modify the Summarize By property for all columns."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To ensure all rows appear in the Python visual within a Power BI report, option C, adding a unique field to each row, is the correct solution. This will prevent automatic grouping by unique values and allow for all instances of data to be represented in the visual. References = For more on Power BI Python visuals and how they handle data, please refer to the Power BI documentation.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 24,
+    "md5": "d1d95bdb00a8edb5c20f07748e50b170",
+    "question": "You need to refresh the Orders table of the Online Sales department. The solution must meet the semantic model requirements. What should you include in the solution?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. an Azure Data Factory pipeline that executes a dataflow to retrieve the minimum value of the OrderlD column in the destination lakehouse"
+      },
+      {
+        "value": "B",
+        "text": "B. an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the maximum value of the OrderlD column in the destination lakehouse"
+      },
+      {
+        "value": "C",
+        "text": "C. an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse"
+      },
+      {
+        "value": "D",
+        "text": "D. an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the minimum value of the OrderiD column m thedestination lakehouse"
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Requirement: \"The number of rows added to the Orders table during refreshes must be minimized.\" The Orders table has a sequential OrderID.To minimize refresh size, you must only import new rows, not the entire table.This requires retrieving the maximum OrderID currently loaded, then only loading rows with a greater OrderID.So, the correct solution is to use a pipeline (ADF) with a dataflow to retrieve the maximum OrderID.The  answer: C. an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderID column in the destination lakehouse",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 25,
+    "md5": "2a8cb8349917ba3b893b5a64ecca0e7e",
+    "question": "You have a Fabric tenant that uses a Microsoft tower Bl Premium capacity. You need to enable scale-out for a semantic model. What should you do first?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. At the semantic model level, set Large dataset storage format to Off."
+      },
+      {
+        "value": "B",
+        "text": "B. At the tenant level, set Create and use Metrics to Enabled."
+      },
+      {
+        "value": "C",
+        "text": "C. At the semantic model level, set Large dataset storage format to On."
+      },
+      {
+        "value": "D",
+        "text": "D. At the tenant level, set Data Activator to Enabled."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To enable scale-out for a semantic model, you should first set Large dataset storage format to On (C) at the semantic model level. This configuration is necessary to handle larger datasets effectively in a scaled-out environment. References = Guidance on configuring large dataset storage formats for scale-out is available in the Power BI documentation.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 26,
+    "md5": "4bcbcfbe08d2284e95e04ab0e9c8f05e",
+    "question": "You have a Fabric workspace named Workspace1 that contains a lakehouse named Lakehouse1.In Workspace1. you create a data pipeline named Pipeline1.You have CSV files stored in an Azure Storage account.You need to add an activity to Pipeline1 that will copy data from the CSV files to Lakehouse1. The activity must support Power Query M formula language expressions.Which type of activity should you add?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Dataflow"
+      },
+      {
+        "value": "B",
+        "text": "B. Notebook"
+      },
+      {
+        "value": "C",
+        "text": "C. Copy data"
+      },
+      {
+        "value": "D",
+        "text": "D. Script"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The requirement is to copy data from CSV files in Azure Storage into a Fabric Lakehouse, and it must support Power Query M formula language.Dataflow activity in Fabric pipelines allows you to use Power Query Online, which is based on the M formula language.Notebook uses Spark (Python, PySpark, Scala, SQL), not M.Copy data activity moves data but does not support Power Query M transformations.Script is for T-SQL or stored procedure execution, not M.Therefore, the correct activity is Dataflow.Reference: Dataflows in Microsoft Fabric",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 27,
+    "md5": "2251c61d6ce773a8d5ba5e992dbeead1",
+    "question": "You have Fabric tenant.You need to create a sematic model that delivers fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations.Which storage mode should you select?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Composite Mode"
+      },
+      {
+        "value": "B",
+        "text": "B. Direct Lake"
+      },
+      {
+        "value": "C",
+        "text": "C. Import"
+      },
+      {
+        "value": "D",
+        "text": "D. DirectQuery"
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 28,
+    "md5": "ffabc26c291c16b84d52654637f6ad98",
+    "question": "You have a Fabric deployment pipeline that includes three stages named Development, Test, and Production.Each stage is assigned to its own workspace on a Fabric capacity.A paginated report in the Development workspace connects to a semantic model in the same workspace.You deploy both the paginated report and the semantic model from the Development workspace to the Test workspace.After the deployment, users report that the paginated report in Test still returns data from the semantic model in Development.You need to ensure that the paginated report in the Test workspace queries the semantic model in the same workspace after deployments.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Configure selective deployment."
+      },
+      {
+        "value": "B",
+        "text": "B. Configure a data source rule on the semantic model."
+      },
+      {
+        "value": "C",
+        "text": "C. Configure a data source rule for the paginated report."
+      },
+      {
+        "value": "D",
+        "text": "D. Reassign the Test workspace."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 29,
+    "md5": "47928764c276319ab01f8286b205d974",
+    "question": "You have a Fabric tenant tha1 contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:EXPLAIN TABLE customerDoes this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                No, the EXPLAIN TABLE statement does not identify whether maintenance tasks were performed on a table.It shows the execution plan for a query. References = The usage and output of the EXPLAIN command can be found in the Spark SQL documentation.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 30,
+    "md5": "fa7930c910453c148152f293fdd77d19",
+    "question": "You have a Fabric warehouse that contains a table named SalesOrderDetail.SalesOrderDetail contains the following columns:SalesOrderIDProductIDOrderQtyEach row represents one product in a sales order.You have the following T-SQL statement:You need to calculate the percentage of the total order quantity represented by each product in the same sales order.Which clause should you use for < answer Choice > ?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. PARTITION BY SalesOrderID"
+      },
+      {
+        "value": "B",
+        "text": "B. ORDER BY ProductID"
+      },
+      {
+        "value": "C",
+        "text": "C. ORDER BY SalesOrderID"
+      },
+      {
+        "value": "D",
+        "text": "D. PARTITION BY ProductID"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 31,
+    "md5": "5c4f4fb03c7412c4bc12398796523cd8",
+    "question": "You have a Microsoft Power BI semantic model that contains a measure named TotalSalesAmount.TotalSalesAmount returns a sales revenue amount that is translated into a selected currency.You need to ensure that the value returned by TotalSalesAmount is formatted to use the correct currency symbol.What should you include in the solution?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. A dynamic format string"
+      },
+      {
+        "value": "B",
+        "text": "B. The WINDOW DAX function"
+      },
+      {
+        "value": "C",
+        "text": "C. A linguistic schema"
+      },
+      {
+        "value": "D",
+        "text": "D. A field parameter"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Scenario:Semantic model contains a measure: TotalSalesAmount.This measure returns sales revenue translated into a selected currency.Requirement: Format the result using the correct currency symbol dynamically.Analysis:Dynamic format string in DAX is specifically designed for applying formats (like currency symbols) dynamically based on slicers or calculation context.WINDOW function # used for windowing calculations, not formatting.Linguistic schema # used for Q & A natural language, not for formatting.Field parameter # used to swap fields/measures dynamically, not for formatting.A). A dynamic format string",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 32,
+    "md5": "353416a5d268b389c2caf20597dab928",
+    "question": "You need to recommend a solution to prepare the tenant for the PoC.Which two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution.NOTE: Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Enable the Users can try Microsoft Fabric paid features option for specific security groups."
+      },
+      {
+        "value": "B",
+        "text": "B. Enable the Allow Azure Active Directory guest users to access Microsoft Fabric option for specific security groups."
+      },
+      {
+        "value": "C",
+        "text": "C. Enable the Users can create Fabric items option and exclude specific security groups."
+      },
+      {
+        "value": "D",
+        "text": "D. Enable the Users can try Microsoft Fabric paid features option for the entire organization."
+      },
+      {
+        "value": "E",
+        "text": "E. Enable the Users can create Fabric items option for specific security groups."
+      }
+    ],
+    "correct": "A,E",
+    "explanation": "Correct Answer: A,E\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The PoC is planned to be completed using a Fabric trial capacity, which implies that users involved in the PoC should be able to try paid features. However, this should be limited to specific security groups involved in the PoC to prevent the entire organization from accessing these features before the trial is proven successful (A). The ability for users to create Fabric items should also be enabled for specific security groups to ensure that only the relevant team members participating in the PoC can create items in the Fabric environment (E).",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 33,
+    "md5": "7a1d5f4e6216c098fce4b1bcf758f783",
+    "question": "You have a Microsoft Power Bl project that contains a semantic model. You plan to use Azure DevOps for version control.You need to modify the .gitignore file to prevent the data values from the data sources from being pushed to the repository. Which file should you reference?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. unappliedChanges.json"
+      },
+      {
+        "value": "B",
+        "text": "B. model.bim"
+      },
+      {
+        "value": "C",
+        "text": "C. cache.abf"
+      },
+      {
+        "value": "D",
+        "text": "D. localSettings.json"
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                When using Power BI Project (.pbip) with Git integration:The .pbip project separates model metadata (schema, measures, relationships, etc.) from actual data values.The localSettings.json file stores machine-specific and environment-specific settings, including data source credentials and local configurations. These should not be checked into version control to avoid exposing sensitive information or environment-specific configs.Other options:unappliedChanges.json # tracks unsaved changes, not data values.model.bim # defines the semantic model schema (measures, relationships, metadata) and must be included in version control.cache.abf # stores Analysis Services cache data, not part of source control.Therefore, the correct file to exclude is localSettings.json.Reference:Power BI Projects and Git integrationlocalSettings.json in PBIP projects",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 34,
+    "md5": "9ad46684538a0b2cbd4bc55a064fc699",
+    "question": "You have a Fabric workspace that contains a DirectQuery semantic model. The model queries a data source that has 500 million rows.You have a Microsoft Power Bl report named Report1 that uses the model. Report! contains visuals on multiple pages.You need to reduce the query execution time for the visuals on all the pages.What are two features that you can use? Each correct answer presents a complete solution.NOTE: Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. user-defined aggregations"
+      },
+      {
+        "value": "B",
+        "text": "B. automatic aggregation"
+      },
+      {
+        "value": "C",
+        "text": "C. query caching"
+      },
+      {
+        "value": "D",
+        "text": "D. OneLake integration"
+      }
+    ],
+    "correct": "C,D",
+    "explanation": "Correct Answer: C,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                User-defined aggregations (A) and query caching (C) are two features that can help reduce query execution time. User-defined aggregations allow precalculation of large datasets, and query caching stores the results of queries temporarily to speed up future queries. References = Microsoft Power BI documentation on performance optimization offers in-depth knowledge on these features.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 35,
+    "md5": "79b30101faf0857faf4421d5ffc26734",
+    "question": "You have a data warehouse that contains the following tables:You have a T-SQL query named Query1 that contains the following statements.For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 36,
+    "md5": "0b6114a78d1076d99749e0b77a83e77b",
+    "question": "You have a Microsoft Power Bl report named Report1 that uses a Fabric semantic model.Users discover that Report1 renders slowly.You open Performance analyzer and identify that a visual named Orders By Date is the slowest to render. The duration breakdown for Orders By Date is shown in the following table.What will provide the greatest reduction in the rendering duration of Report1?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Change the visual type of Orders By Dale."
+      },
+      {
+        "value": "B",
+        "text": "B. Enable automatic page refresh."
+      },
+      {
+        "value": "C",
+        "text": "C. Optimize the DAX query of Orders By Date by using DAX Studio."
+      },
+      {
+        "value": "D",
+        "text": "D. Reduce the number of visuals in Report1."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Based on the duration breakdown provided, the major contributor to the rendering duration is categorized as \" Other, \" which is significantly higher than DAX Query and Visual display times. This suggests that the issue is less likely with the DAX calculation or visual rendering times and more likely related to model performance or the complexity of the visual. However, of the options provided, optimizing the DAX query can be a crucial step, even if \" Other \" factors are dominant. Using DAX Studio, you can analyze and optimize the DAX queries that power your visuals for performance improvements. Here's how you might proceed:Open DAX Studio and connect it to your Power BI report.Capture the DAX query generated by the Orders By Date visual.Use the Performance Analyzer feature within DAX Studio to analyze the query.Look for inefficiencies or long-running operations.Optimize the DAX query by simplifying measures, removing unnecessary calculations, or improving iterator functions.Test the optimized query to ensure it reduces the overall duration.References: The use of DAX Studio for query optimization is a common best practice for improving Power BI report performance as outlined in the Power BI documentation.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 37,
+    "md5": "b4106a7bcad7b43fc4d877fbcb17b364",
+    "question": "You have a Fabric tenant that contains a complex semantic model. The model is based on a star schema and contains many tables, including a fact table named Sales. You need to create a diagram of the model. The diagram must contain only the Sales table and related tables. What should you use from Microsoft Power Bl Desktop?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. data categories"
+      },
+      {
+        "value": "B",
+        "text": "B. Data view"
+      },
+      {
+        "value": "C",
+        "text": "C. Model view"
+      },
+      {
+        "value": "D",
+        "text": "D. DAX query view"
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To create a diagram that contains only the Sales table and related tables, you should use the Model view (C) in Microsoft Power BI Desktop. This view allows you to visualize and manage the relationships between tables within your semantic model. References = Microsoft Power BI Desktop documentation outlines the functionalities available in Model view for managing semantic models.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 38,
+    "md5": "378907aa07fead50db850cc7c2e08346",
+    "question": "You have a Fabric warehouse that contains a table named Sales.Products. Sales.Products contains the following columns.You need to write a T-SQL query that will return the following columns.How should you complete the code? To answer, select the appropriate options in the answer area.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:For the HighestSellingPrice, you should use the GREATEST function to find the highest value from the given price columns. However, T-SQL does not have a GREATEST function as found in some other SQL dialects, so you would typically use a CASE statement or an IIF statement with nested MAX functions. Since neither of those are provided in the options, you should select MAX as a placeholder to indicate the function that would be used to find the highest value if combining multiple MAX functions or a similar logic was available.For the TradePrice, you should use the COALESCE function, which returns the first non-null value in a list.The COALESCE function is the correct choice as it will return AgentPrice if it ' s not null; if AgentPrice is null, it will check WholesalePrice, and if that is also null, it will return ListPrice.The complete code with the correct SQL functions would look like this:SELECT ProductID,MAX(ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice, -- MAX is used as a placeholder COALESCE(AgentPrice, WholesalePrice, ListPrice) AS TradePrice FROM Sales.Products Select MAX for HighestSellingPrice and COALESCE for TradePrice in the answer area.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 39,
+    "md5": "1b350b2694bcf09a96f36d8d9fcafc26",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dho schema.You need to create a stored procedure in DW1 that deduplicates the data in the signindata table.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Scenario RecapFabric tenant # Workspace1Contains:Lakehouse LH1 (with table signindata in schema dho)Warehouse DW1Task: Create a stored procedure in DW1 that deduplicates rows in signindata.Step 1: Stored procedure structureIn T-SQL, stored procedures begin with:ASBEGIN-- logicENDSo the correct option for the first blank is BEGIN.BEGIN DISTRIBUTED TRANSACTION is not needed because we are not spanning multiple servers or needing distributed transactions.SET is not the right way to start the logic block.Step 2: Deduplication logicTo remove duplicates from signindata, the query should return unique rows.The simplest way is:SELECT DISTINCT PersonID, FirstName, LastNameFROM dho.signindata;Thus the correct choice for the second blank is DISTINCT.GROUP BY could also deduplicate but is less efficient here since no aggregation is requested.TOP 100 PERCENT WITH TIES is irrelevant.Step 3: Final T-SQL stored procedureCREATE PROCEDURE dbo.usp_GetPersonASBEGINSELECT DISTINCT PersonID, FirstName, LastNameFROM dho.signindata;END;Why this is correctBEGIN # correct stored procedure structure.DISTINCT # ensures deduplication of rows from signindata.ReferencesCREATE PROCEDURE (Transact-SQL)DISTINCT (Transact-SQL)",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 40,
+    "md5": "bb79b93278ac02887efd2deee585bc28",
+    "question": "You have a Fabric tenant that contains a Microsoft Power Bl report named Report 1.Report1 is slow to render. You suspect that an inefficient DAX query is being executed.You need to identify the slowest DAX query, and then review how long the query spends in the formula engine as compared to the storage engine.Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:To identify the slowest DAX query and analyze the time it spends in the formula engine compared to the storage engine, you should perform the following actions in sequence:From Performance analyzer, capture a recording.View the Server Timings tab.Enable Query Timings and Server Timings. Run the query.View the Query Timings tab.Sort the Duration (ms) column in descending order by DAX query time.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 41,
+    "md5": "da7738242ca2082e4de2bf9d193e5c66",
+    "question": "You are building a Microsoft Fabric solution that will use a Microsoft Power Bl semantic model named Model 1 as a data source Users will ask plain-English Questions about sales measures and dimensions in Modell, You need to ensure that the solution generates answers grounded in Modell. The solution must be reusable outside a single Power Bl report What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Copilot in Microsoft Power Bl"
+      },
+      {
+        "value": "B",
+        "text": "B. A Fabric data agent"
+      },
+      {
+        "value": "C",
+        "text": "C. A Dataflow Gen2"
+      },
+      {
+        "value": "D",
+        "text": "D. A Fabric pipeline"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 42,
+    "md5": "c44ebbe1f9f5052f718195a4473953d2",
+    "question": "You have a Fabric tenant that contains a warehouse.A user discovers that a report that usually takes two minutes to render has been running for 45 minutes and has still not rendered.You need to identify what is preventing the report query from completing.Which dynamic management view (DMV) should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. sys.dm-exec_requests"
+      },
+      {
+        "value": "B",
+        "text": "B. sys.dm._exec._connections"
+      },
+      {
+        "value": "C",
+        "text": "C. sys.dn_.exec._sessions"
+      },
+      {
+        "value": "D",
+        "text": "D. sys.dm_pdw_exec_requests"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 43,
+    "md5": "535adaac30a422b43d7f5228bd0cf479",
+    "question": "You are analyzing customer purchases in a Fabric notebook by using PySpanc You have the following DataFrames:You need to join the DataFrames on the customer_id column. The solution must minimize data shuffling. You write the following code.Which code should you run to populate the results DataFrame?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A."
+      },
+      {
+        "value": "B",
+        "text": "B."
+      },
+      {
+        "value": "C",
+        "text": "C."
+      },
+      {
+        "value": "D",
+        "text": "D."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The correct code to populate the results DataFrame with minimal data shuffling is Option A. Using the broadcast function in PySpark is a way to minimize data movement by broadcasting the smaller DataFrame (customers) to each node in the cluster. This is ideal when one DataFrame is much smaller than the other, as in this case with customers. References = You can refer to the official Apache Spark documentation for more details on joins and the broadcast hint.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 44,
+    "md5": "947d49a96a988022b4bc697655cd897c",
+    "question": "You have a Microsoft Power B1 report and a semantic model that uses Direct Lake mode. From Power Si Desktop, you open Performance analyzer as shown in the following exhibit.Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:The Direct Lake fallback behavior is set to: DirectQueryOnlyThe query for the table visual is executed by using: DirectQueryIn the context of Microsoft Power BI, when using DirectQuery in Direct Lake mode, there is no caching of data and all queries are sent directly to the underlying data source. The Performance Analyzer tool shows the time taken for different operations, and from the options provided, it indicates that DirectQuery mode is being used for the visuals, which is consistent with the Direct Lake setting. DirectQueryOnly as the fallback behavior ensures that only DirectQuery will be used without reverting to import mode.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 45,
+    "md5": "0aeab883fecc9d19873ddb4dd8ba1a69",
+    "question": "You have a Fabric tenant that contains a warehouse.You use a dataflow to load a new dataset from OneLake to the warehouse.You need to add a Power Query step to identify the maximum values for the numeric columns.Which function should you include in the step?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Table. MaxN"
+      },
+      {
+        "value": "B",
+        "text": "B. Table.Max"
+      },
+      {
+        "value": "C",
+        "text": "C. Table.Range"
+      },
+      {
+        "value": "D",
+        "text": "D. Table.Profile"
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The Table.Max function should be used in a Power Query step to identify the maximum values for the numeric columns. This function is designed to calculate the maximum value across each column in a table, which suits the requirement of finding maximum values for numeric columns. References = For detailed information on Power Query functions, including Table.Max, please refer to Power Query M function reference.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 46,
+    "md5": "668f88446dc27f8826b4985d283b23ba",
+    "question": "You need to provide Power Bl developers with access to the pipeline. The solution must meet the following requirements:* Ensure that the developers can deploy items to the workspaces for Development and Test.* Prevent the developers from deploying items to the workspace for Production.* Follow the principle of least privilege.Which three levels of access should you assign to the developers? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Build permission to the production semantic models"
+      },
+      {
+        "value": "B",
+        "text": "B. Admin access to the deployment pipeline"
+      },
+      {
+        "value": "C",
+        "text": "C. Viewer access to the Development and Test workspaces"
+      },
+      {
+        "value": "D",
+        "text": "D. Viewer access to the Production workspace"
+      },
+      {
+        "value": "E",
+        "text": "E. Contributor access to the Development and Test workspaces"
+      },
+      {
+        "value": "F",
+        "text": "F. Contributor access to the Production workspace"
+      }
+    ],
+    "correct": "A,D,E",
+    "explanation": "Correct Answer: A,D,E\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To meet the requirements, developers should have Admin access to the deployment pipeline (B), Contributor access to the Development and Test workspaces (E), and Viewer access to the Production workspace (D).This setup ensures they can perform necessary actions in development and test environments without having the ability to affect production. References = The Power BI documentation on workspace access levels and deployment pipelines provides guidelines on assigning appropriate permissions.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 47,
+    "md5": "83455bd9dc62431c9f2f6ba26717baba",
+    "question": "You have a Fabric tenant that contains a new semantic model in OneLake.You use a Fabric notebook to read the data into a Spark DataFrame.You need to evaluate the data to calculate the min, max, mean, and standard deviation values for all the string and numeric columns.Solution: You use the following PySpark expression:df.explain()Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The df.explain() method does not meet the goal of evaluating data to calculate statistical functions. It is used to display the physical plan that Spark will execute. References = The correct usage of the explain() function can be found in the PySpark documentation.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 48,
+    "md5": "6e0ee6079c0269ae70c219d327d12aea",
+    "question": "You have a Fabric tenant that contains 30 CSV files in OneLake. The files are updated daily.You create a Microsoft Power Bl semantic model named Modell that uses the CSV files as a data source. You configure incremental refresh for Model 1 and publish the model to a Premium capacity in the Fabric tenant.When you initiate a refresh of Model1, the refresh fails after running out of resources.What is a possible cause of the failure?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Query folding is occurring."
+      },
+      {
+        "value": "B",
+        "text": "B. Only refresh complete days is selected."
+      },
+      {
+        "value": "C",
+        "text": "C. XMLA Endpoint is set to Read Only."
+      },
+      {
+        "value": "D",
+        "text": "D. Query folding is NOT occurring."
+      },
+      {
+        "value": "E",
+        "text": "E. The data type of the column used to partition the data has changed."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                A possible cause for the failure is that query folding is NOT occurring (D). Query folding helps optimize refresh by pushing down the query logic to the source system, reducing the amount of data processed and transferred, hence conserving resources. References = The Power BI documentation on incremental refresh and query folding provides detailed information on this topic.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 49,
+    "md5": "bdeaf2af9a2f7f301bbb41b965d90b1e",
+    "question": "You have a Microsoft Power Bl semantic model that is used by your company ' s finance and sales departments for monthly reporting. The semantic model contains two explicit measures named sales Amount and Orders and a measure named KPI Title that returns text for dynamic visual titles.You need to implement a calculation group named Time Intelligence that contains a column named Time Calculation. The solution must meet the following requirements* Apply time-intelligence patterns to both explicit measures by using SELECTEDMEASURE().* Format only the yoy% calculation item as a percentage.What should you configure ' To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 50,
+    "md5": "537d8200bf3555dd87f7d57cf119eca7",
+    "question": "You have a Microsoft Fabric tenant that contains a dataflow.You are exploring a new semantic model.From Power Query, you need to view column information as shown in the following exhibit.Which three Data view options should you select? Each correct answer presents part of the solution. NOTE:Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Enable column profile"
+      },
+      {
+        "value": "B",
+        "text": "B. Show column quality details"
+      },
+      {
+        "value": "C",
+        "text": "C. Show column profile in details pane"
+      },
+      {
+        "value": "D",
+        "text": "D. Enable details pane"
+      },
+      {
+        "value": "E",
+        "text": "E. Show column value distribution"
+      }
+    ],
+    "correct": "A,B,D",
+    "explanation": "Correct Answer: A,B,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To view column information like the one shown in the exhibit in Power Query, you need to select the options that enable profiling and display quality and distribution details. These are: A. Enable column profile - This option turns on profiling for each column, showing statistics such as distinct and unique values. B. Show column quality details - It displays the column quality bar on top of each column showing the percentage of valid, error, and empty values. E. Show column value distribution - It enables the histogram display of value distribution for each column, which visualizes how often each value occurs.References: These features and their descriptions are typically found in the Power Query documentation, under the section for data profiling and quality features.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 51,
+    "md5": "f4bb163d3e929d040c77bb7efb331820",
+    "question": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage \" !. Workspace1 contains a lakehouse named Lakehouse1.You need to create a shortcut to storage! in Lakehouse1.Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:When creating a shortcut to an Azure Data Lake Storage Gen2 account in a lakehouse, you should use the abfss (Azure Blob File System Secure) connection string and the dfs (Data Lake File System) endpoint. The abfss is used for secure access to Azure Data Lake Storage, and the dfs endpoint indicates that the Data Lake Storage Gen2 capabilities are to be used.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 52,
+    "md5": "2f98604b8bb4fc1e0264c30ba763e936",
+    "question": "You have a Fabric tenant that contains a semantic model. The model contains 15 tables.You need to programmatically change each column that ends in the word Key to meet the following requirements:* Hide the column.* Set Nullable to False.* Set Summarize By to None* Set Available in MDX to False.* Mark the column as a key column.What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Microsoft Power Bl Desktop"
+      },
+      {
+        "value": "B",
+        "text": "B. Tabular Editor"
+      },
+      {
+        "value": "C",
+        "text": "C. ALM Toolkit"
+      },
+      {
+        "value": "D",
+        "text": "D. DAX Studio"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Tabular Editor is an advanced tool for editing Tabular models outside of Power BI Desktop that allows you to script out changes and apply them across multiple columns or tables. To accomplish the task programmatically, you would:Open the model in Tabular Editor.Create an Advanced Script using C# to iterate over all tables and their respective columns.Within the script, check if the column name ends with ' Key ' .For columns that meet the condition, set the properties accordingly: IsHidden = true, IsNullable = false, SummarizeBy = None, IsAvailableInMDX = false.Additionally, mark the column as a key column.Save the changes and deploy them back to the Fabric tenant.References: The ability to batch-edit properties using scripts in Tabular Editor is well-documented in the tool ' s official documentation and user community resources.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 53,
+    "md5": "7f783959eee2f5ee589cb1506c06b6ae",
+    "question": "You have a Microsoft Power B1 Premium Per User (PPU) workspace that contains a semantic model.You have an Azure App Service app named App1 that modifies row-level security (RLS) for the model by using the XMLA endpoint. App1 requires users to sign in by using their Microsoft Entra credentials to access the XMLA endpoint. You need to configure App1 to use a service account to access the model. What should you do first?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Add a managed identity to the workspace."
+      },
+      {
+        "value": "B",
+        "text": "B. Add a managed identity to App1."
+      },
+      {
+        "value": "C",
+        "text": "C. Upgrade the workspace to Premium capacity."
+      },
+      {
+        "value": "D",
+        "text": "D. Modify the XMLA Endpoint setting."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Power BI Premium Per User (PPU) already supports XMLA read/write. You don't need to upgrade to Premium capacity.The workspace itself does not get a managed identity; rather, App1 (Azure App Service) can be configured with a managed identity.Once App1 has a managed identity, you grant it access to the Power BI model in the workspace via XMLA endpoint.Modifying the XMLA endpoint setting is not sufficient; authentication must come from the service (App1).Correct answer: B.Reference: Service principals and managed identities for Power BI XMLA",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 54,
+    "md5": "e724f1e8e171ae7ede6d513667b870d4",
+    "question": "You have a Fabric tenant that contains a warehouse named DW1 and a lakehouse named LH1. DW1 contains a table named Sales.Product. LH1 contains a table named Sales.Orders.You plan to schedule an automated process that will create a new point-in-time (PIT) table named Sales.ProductOrder in DW1. Sales.ProductOrder will be built by using the results of a query that will join Sales.Product and Sales.Orders.You need to ensure that the types of columns in Sales. ProductOrder match the column types in the source tables. The solution must minimize the number of operations required to create the new table.Which operation should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. CREATE TABLE AS SELECT (CTAS)"
+      },
+      {
+        "value": "B",
+        "text": "B. INSERT INTO"
+      },
+      {
+        "value": "C",
+        "text": "C. CREATE MATERIALIZED VIEW AS SELECT"
+      },
+      {
+        "value": "D",
+        "text": "D. CREATE TABLE AS CLONE OF"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                CTAS creates a new table from the results of a query, automatically inheriting the column types of the source tables. It is the simplest and most efficient way to create a point-in-time (PIT) table.INSERT INTO requires a table to already exist.CREATE MATERIALIZED VIEW keeps results up to date but is heavier and not required for PIT.CLONE creates a shallow copy of an existing table, but we are joining two tables, so clone is not applicable.Correct: A.Reference: CTAS in Fabric data warehouse",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 55,
+    "md5": "ecb3cf1f4877631567be5d58b6d9dfbd",
+    "question": "Which syntax should you use in a notebook to access the Research division data for Productlinel?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A."
+      },
+      {
+        "value": "B",
+        "text": "B."
+      },
+      {
+        "value": "C",
+        "text": "C."
+      },
+      {
+        "value": "D",
+        "text": "D."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Comprehensive Detailed ExplanationThe question asks: Which syntax should you use in a Fabric notebook to access the Research division data for Productline1?Key Background from the CaseIn Productline1ws, a lakehouse named Lakehouse1 is created.In Lakehouse1, a shortcut is created to storage1, named ResearchProduct.Storage1 contains the Research division data for Productline1 in Delta format.Requirement: All data in lakehouses must be presented as managed tables in Lakehouse explorer.Analyzing the Syntax OptionsOption A:spark.sql( \" SELECT * FROM Lakehouse1.ResearchProduct \" )This syntax directly queries the ResearchProduct shortcut within Lakehouse1 using Spark SQL.Since the shortcut points to Delta data, Spark can directly query it.This is the correct way to retrieve Productline1 data from Lakehouse1.Option B:spark.sql( \" SELECT * FROM Lakehouse1.productline1.ResearchProduct \" )This introduces an extra schema-like path (productline1) that is not part of the shortcut name.Incorrect, because the shortcut was created as ResearchProduct inside Lakehouse1, not under another schema.Option C:external_table( ' Tables/ResearchProduct ' )external_table is not the correct way to access a Lakehouse shortcut.Shortcuts in Lakehouses appear as tables and can be queried using Spark SQL directly.Option D:spark.sql( \" SELECT * FROM Lakehouse1.productline1.ResearchProduct \" )Same issue as Option B, includes a schema path that does not exist.Correct ChoiceSince the shortcut to ResearchProduct was created inside Lakehouse1, and Spark SQL can query it directly, the correct syntax is:spark.sql( \" SELECT * FROM Lakehouse1.ResearchProduct \" )That matches Option A.ReferencesMicrosoft Fabric Lakehouse - ShortcutsQuery data in a lakehouse using Spark SQLDelta format support in Microsoft Fabric",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 56,
+    "md5": "bbceb1c325394ba59230a25761c1bdd4",
+    "question": "You have a Fabric tenant that contains two workspaces named Workspace1 and Workspace2 and a user named User1.You need to ensure that User1 can perform the following tasks:Create a new domain.Create two subdomains named subdomain1 and subdomain2.Assign Workspace1 to subdomain1.Assign Workspace2 to subdomain2.The solution must follow the principle of least privilege.Which role should you assign to User1?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Domain admin"
+      },
+      {
+        "value": "B",
+        "text": "B. Domain contributor"
+      },
+      {
+        "value": "C",
+        "text": "C. Workspace Admin"
+      },
+      {
+        "value": "D",
+        "text": "D. Fabric admin"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                User1 must be able to:Create a new domain.Create two subdomains.Assign Workspace1 to subdomain1.Assign Workspace2 to subdomain2.Key Role Definitions in Fabric:Domain admin: Can manage domain settings, add/remove workspaces, manage contributors.Domain contributor: Can contribute to an existing domain but cannot create a domain.Workspace admin: Only controls permissions/settings inside a workspace, not domains.Fabric admin: Tenant-wide admin, broader than required.Requirement: Follow least privilege.To create a new domain # Requires Domain admin.To assign workspaces to subdomains # Domain admin rights are sufficient.Fabric admin is excessive and breaks least privilege.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 57,
+    "md5": "72b3eea4c0170701bac9dd9666d3d7bd",
+    "question": "You have a Fabric tenant that contains lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains the same eight columns and two additional columns.You create a Spark DataFrame and assign the DataFrame to a variable named df. The DataFrame contains the new data. You need to add the new data to the Delta table to meet the following requirements:* Keep all the existing rows.* Ensure that all the new data is added to the table.How should you complete the code? To answer, select the appropriate options in the answer area.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:o add new data to the Delta table while meeting the specified requirements:You should use the append mode to ensure that all new data is added to the table without affecting the existing rows.You should set the mergeSchema option to true to allow the schema of the Delta table to be updated with the new columns found in the DataFrame.The completed code would look like this:df.write.format( \" delta \" ).mode( \" append \" )option( \" mergeSchema \" , \" true \" )saveAsTable( \" Lakehouse1.TableName \" )",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 58,
+    "md5": "88e3553df5d4a157f8bdfe2a98850211",
+    "question": "You have a Fabric tenant that contains a semantic model named Model1. Model1 uses Import mode. Model1 contains a table named Orders. Orders has 100 million rows and the following fields.You need to reduce the memory used by Model! and the time it takes to refresh the model. Which two actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Split OrderDateTime into separate date and time columns."
+      },
+      {
+        "value": "B",
+        "text": "B. Replace TotalQuantity with a calculated column."
+      },
+      {
+        "value": "C",
+        "text": "C. Convert Quantity into the Text data type."
+      },
+      {
+        "value": "D",
+        "text": "D. Replace TotalSalesAmount with a measure."
+      }
+    ],
+    "correct": "B,D",
+    "explanation": "Correct Answer: B,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To reduce memory usage and refresh time, splitting the OrderDateTime into separate date and time columns (A) can help optimize the model because date/time data types can be more memory-intensive than separate date and time columns. Moreover, replacing TotalSalesAmount with a measure (D) instead of a calculated column ensures that the calculation is performed at query time, which can reduce the size of the model as the value is not stored but calculated on the fly. References = The best practices for optimizing Power BI models are detailed in the Power BI documentation, which recommends using measures for calculations that don ' t need to be stored and adjusting data types to improve performance.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 59,
+    "md5": "3ddb8fbe848f26b5bd9c709d2994d1fd",
+    "question": "You have an Azure SQL database named DB1 and a Fabric workspace named Workspace1. Workspace 1 contains a lakehouse named LH1 and a Dataflow Gen2 named Dataflow1. Dataflow1 includes a query named Query1 that loads data from DB1. applies transformations to the data, and then filters the data.You discover that Query1 loads all the data before applying the transformations.You need to ensure that Query1 uses query folding.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Replace DB1 with a Microsoft SQL Server database."
+      },
+      {
+        "value": "B",
+        "text": "B. Move the filter steps before the transformation steps in Query1."
+      },
+      {
+        "value": "C",
+        "text": "C. Enable incremental refresh for Query1."
+      },
+      {
+        "value": "D",
+        "text": "D. Remove unused columns from Query1."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 60,
+    "md5": "f2c50cdf134a72ef3afe107782049fad",
+    "question": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns.You need to create a query that shows the top three taxi companies based on the total miles traveled.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 61,
+    "md5": "d21380a8f7fd19490f4f236ab07d000a",
+    "question": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1,2.You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns.You have the following code.For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:The Spark engine will read only the ' SalesOrderNumber ' , ' OrderDate ' , ' CustomerName ' , ' UnitPrice ' columns from Sales_raw.csv. - Yes Removing the partition will reduce the execution time of the query. - No Adding inferSchema= ' true ' to the options will increase the execution time of the query. - Yes The code specifies the selection of certain columns, which means only those columns will be read into the DataFrame. Partitions in Spark are a way to optimize the execution of queries by organizing the data into parts that can be processed in parallel. Removing the partition could potentially increase the execution time because Spark would no longer be able to process the data in parallel efficiently. The inferSchema option allows Spark to automatically detect the column data types, which can increase the execution time of the initial read operation because it requires Spark to read through the data to infer the schema.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 62,
+    "md5": "c21dc961daa4ef6376463bb488a58c33",
+    "question": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a Fabric tenant that contains a semantic model named Model1.You discover that the following query performs slowly against Model1.You need to reduce the execution time of the query.Solution: You replace line 4 by using the following code:Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The command:DESCRIBE DETAIL CustomerReturns metadata about the Delta table, such as format, schema, partitioning, size, number of files, and creation/modification timestamps.However, it does not provide information about whether maintenance tasks (such as OPTIMIZE, VACUUM, or Z-Ordering) were performed on the table.To check maintenance history, you would typically use:DESCRIBE HISTORY Customerwhich shows operations executed on the table (e.g., OPTIMIZE, VACUUM, MERGE).Since DESCRIBE DETAIL does not satisfy the requirement, the solution does not meet the goal.Reference:DESCRIBE DETAIL in Delta LakeDESCRIBE HISTORY in Delta Lake",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 63,
+    "md5": "78a05519cbac1856079f4f57da890643",
+    "question": "You have a Fabric tenant that contains two lakehouses.You are building a dataflow that will combine data from the lakehouses. The applied steps from one of the queries in the dataflow is shown in the following exhibit.Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Folding in Power Query refers to operations that can be translated into source queries. In this case, \" some \" of the steps can be folded, which means that some transformations will be executed at the data source level. The steps that cannot be folded will be executed within the Power Query engine. Custom steps, especially those that are not standard query operations, are usually executed within Power Query engine rather than being pushed down to the source system.References =Query folding in Power QueryPower Query M formula language",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 64,
+    "md5": "eaaff441d3707d6334628f07e03d604d",
+    "question": "You have a Fabric tenant that contains a semantic model named Model1.Modell contains a table named TemperatureUnit. TempetatuieUnit contains a column named Unit. Unit contains manually added options for Celsius and Fahrenheit.Model1 contains the following measures:You need to add a dynamic format string to the [TemperatureDisplay] measure to enable users to switch display values between metric (Celsius) and imperial (Fahrenheit).How should you complete the DAX expression? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 65,
+    "md5": "608342f5ec1f69530f6568da275306fc",
+    "question": "You are the administrator of a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables:* Table1: A Delta table created by using a shortcut* Table2: An external table created by using Spark* Table3: A managed tableYou plan to connect to Lakehouse1 by using its SQL endpoint. What will you be able to do after connecting to Lakehouse1?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. ReadTable3."
+      },
+      {
+        "value": "B",
+        "text": "B. Update the data Table3."
+      },
+      {
+        "value": "C",
+        "text": "C. ReadTable2."
+      },
+      {
+        "value": "D",
+        "text": "D. Update the data in Table1."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 66,
+    "md5": "9f6e31025fbf638862a272d4887ffbd7",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1 and a user named DBUser.Workspace1 contains a lakehouse named Lakehousel. DBUser does NOT have access to the tenant.You grant DBUser access to Lakehouse1 as shown in the following exhibit.Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:In Microsoft Fabric, the OneLake endpoint allows users with appropriate permissions to read data from a lakehouse, leveraging the unified data storage system. Since DBUser has been granted access to Lakehouse1, they can utilize the OneLake endpoint for reading data. For querying, the OneLake file explorer provides a user interface to interact with and query data within the lakehouse, aligning with DBUser ' s access rights without requiring broader tenant permissions.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 67,
+    "md5": "6ea98077b106b2ec4e77ffb0f94b8810",
+    "question": "You have a Microsoft Power B1 semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million lows and a datetime column named OrderDateTimp.You discover that refreshing Table! takes longer than expected.You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 68,
+    "md5": "0e2185cce390807eac4f0b4a2eb50610",
+    "question": "You have a Fabric workspace that contains a Dataflow Gen2 query. The query returns the following data.You need to filter the results to ensure that only the latest version of each customer ' s record is retained. The solution must ensure that no new columns are loaded to the semantic model.Which four actions should you perform in sequence in Power Query Editor? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationWe have a table with:CustomerID # unique IDCustomerName # customer's nameVersionDate # timestamp representing version historyThe requirement:Keep only the latest record per customer.Ensure no new technical columns (like max version date) remain in the semantic model.Step 1: Identify latest version per customerWe need to determine the latest VersionDate for each CustomerID.Use Group By CustomerID and calculate Max of VersionDate.This creates a mapping of CustomerID # latest VersionDate.Step 2: Filter to keep only latest recordsJoin or filter original data so that only rows with VersionDate = Max(VersionDate) are retained.This ensures that only the most recent record is kept per customer.Step 3: Remove the helper columnThe column holding Max VersionDate is only needed for filtering.It must be removed because the requirement is that no new columns are loaded to the semantic model.Step 4: Remove duplicatesAs a final safeguard, remove duplicates by CustomerID, ensuring that each customer appears only once.Final Ordered ActionsGroup by CustomerID and calculate the max version date per customer ID.Filter the query where the version date value equals the max version date value.Remove the max version date column.Remove duplicates based on CustomerID.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 69,
+    "md5": "7572ccaa13b24f5a146ed0e04bd90eaf",
+    "question": "You have an Amazon Web Services (AWS) subscription that contains an Amazon Simple Storage Service (Amazon S3) bucket named bucketl.You have a Fabric tenant that contains a lakehouse named LH1.In LH1, you plan to create a OneLake shortcut to bucketl.You need to configure authentication for the connection.Which two values should you provide? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. the shared access signature (SAS) token"
+      },
+      {
+        "value": "B",
+        "text": "B. the secret access key"
+      },
+      {
+        "value": "C",
+        "text": "C. the access ID"
+      },
+      {
+        "value": "D",
+        "text": "D. the access key ID"
+      },
+      {
+        "value": "E",
+        "text": "E. the certificate thumbprint"
+      }
+    ],
+    "correct": "B,D",
+    "explanation": "Correct Answer: B,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                When creating a OneLake shortcut to Amazon S3, authentication uses the standard AWS access key ID + secret access key pair.SAS token is for Azure Storage, not AWS.Certificate thumbprint is not used for S3.Access ID is incorrect naming; the correct term is access key ID.Correct answers: B and D.Reference: Create shortcuts to Amazon S3 in OneLake",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 70,
+    "md5": "d01e59366d1990a2df5eaf6e70452970",
+    "question": "You have a Fabric workspace that contains a large warehouse.You plan to create a lakehouse named Lakehousel for a sales dataset. Lakehousel will contain the following tables:* Sales: Contains sales transactions* Stores: Contains a unique list of store names and locations* Loyalty: Contains a list of customers and their preferred stores* Customers: Contains a unique list of customer names and addresses* Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehousel.Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 71,
+    "md5": "cc52c209ee84d4f8309105cac060371f",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1 and a warehouse named Warehouse1.You need to create a new table in Warehouse1 named POSCustomers by querying the customer table in Lakehouse1.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Step 1 - Creating the new table from a queryTo create a table in a SQL warehouse using a query, the correct syntax is:CREATE TABLE < table_name > AS SELECT ...So we must select:CREATE TABLE dbo.POSCustomers AS SELECTStep 2 - Selecting the source tableSince the data source is the Lakehouse1 table Customer, the fully qualified name is:lakehouse1.dbo.CustomerFinal Answer:CREATE TABLE dbo.POSCustomers AS SELECTpostalcode,categoryFROM lakehouse1.dbo.Customer;References:CREATE TABLE AS SELECT (CTAS) in Fabric WarehouseFabric Lakehouse and Warehouse interoperability",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 72,
+    "md5": "eb425dd303a025c35fd96884da4b2ed1",
+    "question": "You have a Microsoft Power Bl semantic model that contains a table named Date. Date contains a contiguous daily column named Date(Date) and a measure named (Sales).You create a measure named Sales yoy Growth X that calculates year-over-year growth by comparing current period sales to sales from the same period last year by using Calculate < (Sales], parauelperioo( ' Date '[Date], -12, MOrfTH)). The measure repeats the same sales calculation multiple times.You need to rewrite the measure to ensure that the sales calculation is evaluated only once per query, while keeping the numeric results the same.Which DAX measure should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A."
+      },
+      {
+        "value": "B",
+        "text": "B."
+      },
+      {
+        "value": "C",
+        "text": "C."
+      },
+      {
+        "value": "D",
+        "text": "D."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 73,
+    "md5": "15f534c51e7edf52d8bb1d26cd686bba",
+    "question": "You need to ensure the data loading activities in the AnalyticsPOC workspace are executed in the appropriate sequence. The solution must meet the technical requirements.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Create a pipeline that has dependencies between activities and schedule the pipeline."
+      },
+      {
+        "value": "B",
+        "text": "B. Create and schedule a Spark job definition."
+      },
+      {
+        "value": "C",
+        "text": "C. Create a dataflow that has multiple steps and schedule the dataflow."
+      },
+      {
+        "value": "D",
+        "text": "D. Create and schedule a Spark notebook."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To meet the technical requirement that data loading activities must ensure the raw and cleansed data is updated completely before populating the dimensional model, you would need a mechanism that allows for ordered execution. A pipeline in Microsoft Fabric with dependencies set between activities can ensure that activities are executed in a specific sequence. Once set up, the pipeline can be scheduled to run at the required intervals (hourly or daily depending on the data source).",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 74,
+    "md5": "0247c2baa99e4d54972129374489cb62",
+    "question": "You have a Fabric warehouse named Warehousel that contains a table named Table! Tablel contains customer data.You need to implement row-level security (RLS) for Tablel. The solution must ensure that users can see only their respective data.Which two objects should you create? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. SECURITY POLICY"
+      },
+      {
+        "value": "B",
+        "text": "B. STORED PROCEDURE"
+      },
+      {
+        "value": "C",
+        "text": "C. DATABASE ROLE"
+      },
+      {
+        "value": "D",
+        "text": "D. FUNCTION"
+      },
+      {
+        "value": "E",
+        "text": "E. CONSTRAINT"
+      }
+    ],
+    "correct": "A,D",
+    "explanation": "Correct Answer: A,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To implement row-level security (RLS) in a Fabric Warehouse (like in Azure Synapse or SQL Server):You must define a predicate function (usually an inline table-valued function) that filters rows for each user # Function.Then you bind that function to the table using a Security Policy # Security Policy.A Database Role is used for group-based access control but not specifically for implementing RLS.Stored procedures and constraints are not used for RLS.Correct answers: A and DReference: Row-Level Security (RLS) in Synapse/Fabric SQL",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 75,
+    "md5": "8ce013232753c47ab0d3e1a0fff76537",
+    "question": "You have a Microsoft Power Bl semantic model that contains a single table named Orders. Orders contains the following columns:* Product Name* Order Date* QuantityYou have a Power Bl report that contains a page named Inventory. Inventory contains a slicer for the Product Name column and a clustered column chart that shows Quantity by Order Date.You need to ensure that users can select whether to display Quantity by Product Name or Quantity by Order Date in the chart. The solution must minimize development effort.What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. a dynamic format string"
+      },
+      {
+        "value": "B",
+        "text": "B. a calculation group"
+      },
+      {
+        "value": "C",
+        "text": "C. a field parameter"
+      },
+      {
+        "value": "D",
+        "text": "D. a measure"
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 76,
+    "md5": "ae9f57a956f91f12e6603f7bbcd69fbe",
+    "question": "You have a Fabric tenant that contains a lakehouse named Lakehouse1.You need to prevent new tables added to Lakehouse1 from being added automatically to the default semantic model of the lakehouse.What should you configure? (5)",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. the semantic model settings"
+      },
+      {
+        "value": "B",
+        "text": "B. the Lakehouse1 settings"
+      },
+      {
+        "value": "C",
+        "text": "C. the workspace settings"
+      },
+      {
+        "value": "D",
+        "text": "D. the SQL analytics endpoint settings"
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To prevent new tables added to Lakehouse1 from being automatically added to the default semantic model, you should configure the semantic model settings. There should be an option within the settings of the semantic model to include or exclude new tables by default. By adjusting these settings, you can control the automatic inclusion of new tables.References: The management of semantic models and their settings would be covered under the documentation for the semantic layer or modeling features of the Fabric tenant ' s lakehouse solution.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 77,
+    "md5": "49c3c80ef2311aa0bfaedf209fd7b223",
+    "question": "You need to recommend which type of fabric capacity SKU meets the data analytics requirements for the Research division. What should you recommend?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. EM"
+      },
+      {
+        "value": "B",
+        "text": "B. F"
+      },
+      {
+        "value": "C",
+        "text": "C. P"
+      },
+      {
+        "value": "D",
+        "text": "D. A"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                You need to recommend which type of Fabric capacity SKU meets the data analytics requirements for the Research division.Requirement: \"The Research division workspaces must use a dedicated, on-demand capacity that has per- minute billing.\" Fabric capacity SKUs:F (Fabric) = dedicated Fabric capacity, available on pay-as-you-go with per-minute billing.P (Premium) and EM are Power BI capacities (not Fabric-native).A refers to Azure Analysis Services capacity.The only correct option is F SKU.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 78,
+    "md5": "065fb8c27ae5f9d25355dff9f139f7d8",
+    "question": "You have a Fabric tenant that contains a semantic model named Modell. Model! contains a fact table with millions of rows of shipment data.You need to enable partitioning to improve the query performance and manageability of Modell. Which two tools can you use to achieve the goal? Each correct answer presents a complete solution. NOTE: Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. DAX Studio"
+      },
+      {
+        "value": "B",
+        "text": "B. Tabular Editor"
+      },
+      {
+        "value": "C",
+        "text": "C. the Microsoft Power Bl service"
+      },
+      {
+        "value": "D",
+        "text": "D. Microsoft Power Bl Desktop"
+      },
+      {
+        "value": "E",
+        "text": "E. Microsoft SQL Server Management Studio (SSMS)"
+      }
+    ],
+    "correct": "B,E",
+    "explanation": "Correct Answer: B,E\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 79,
+    "md5": "9b9961ad040c48a060149afdb99cf1d0",
+    "question": "Note: This section contains one or more sets of questions with the same scenario and problem. Each question presents a unique solution to the problem. You must determine whether the solution meets the stated goals.More than one solution in the set might solve the problem. It is also possible that none of the solutions in the set solve the problem.After you answer a question in this section, you will NOT be able to return. As a result, these questions do not appear on the Review Screen.Your network contains an on-premises Active Directory Domain Services (AD DS) domain named contoso.com that syncs with a Microsoft Entra tenant by using Microsoft Entra Connect.You have a Fabric tenant that contains a semantic model.You enable dynamic row-level security (RLS) for the model and deploy the model to the Fabric service.You query a measure that includes the username () function, and the query returns a blank result.You need to ensure that the measure returns the user principal name (UPN) of a user.Solution: You create a role in the model.Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The issue is that USERNAME() is returning blank in Fabric because it needs the user principal name (UPN) from Microsoft Entra ID.Simply creating a role in the model does not fix the problem of the identity not being surfaced.To solve this, you need to ensure that the Entra UPN is synced correctly (via Entra Connect attribute mappings) and use the right function (USERPRINCIPALNAME() in modern models).Therefore, just creating a role does not meet the goal.",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 80,
+    "md5": "0677022962112073688d236026868d11",
+    "question": "You have a Fabric tenant that contains a new semantic model in OneLake.You use a Fabric notebook to read the data into a Spark DataFrame.You need to evaluate the data to calculate the min, max, mean, and standard deviation values for all the string and numeric columns.Solution: You use the following PySpark expression:df .sumary ()Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Yes, the df.summary() method does meet the goal. This method is used to compute specified statistics for numeric and string columns. By default, it provides statistics such as count, mean, stddev, min, and max.References = The PySpark API documentation details the summary() function and the statistics it provides.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 81,
+    "md5": "23d8020d604fa0a1ed4ef3dd690fa81d",
+    "question": "You have a Fabric workspace named Workspace1.You need to create a semantic model named Model1 and publish Model1 to Workspace1. The solution must meet the following requirements:Can revert to previous versions of Model1 as required.Identifies differences between saved versions of Model1.Uses Microsoft Power BI Desktop to publish to Workspace1.Can edit item definition files by using Microsoft Visual Studio Code.Which two actions should you perform? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Enable Git integration for Workspace1."
+      },
+      {
+        "value": "B",
+        "text": "B. Save Model1 in Power BI Desktop as a PBIX file."
+      },
+      {
+        "value": "C",
+        "text": "C. Save Model1 in Power BI Desktop as a PBIP file."
+      },
+      {
+        "value": "D",
+        "text": "D. Enable users to edit data models in the Power BI service."
+      }
+    ],
+    "correct": "A,C",
+    "explanation": "Correct Answer: A,C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Requirements:Revert to previous versions of Model1.Identify differences between saved versions.Publish from Power BI Desktop.Edit item definition files with Visual Studio Code.Analysis:To meet version control and difference tracking requirements, you must use Git integration in the Fabric workspace.To enable editing with VS Code, you must use PBIP format (Power BI Project), which saves report/model as a folder with definition JSON files (not PBIX).PBIX is a single binary file, not suitable for Git versioning or editing definition files.\" Enable users to edit in service \" is irrelevant.Correct Answers:A). Enable Git integration for Workspace1.C). Save Model1 in Power BI Desktop as a PBIP file.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 82,
+    "md5": "a9ed3851e8f1afcf702915553a7e3dd9",
+    "question": "You have a Microsoft Power Bl semantic model.You need to identify any surrogate key columns in the model that have the Summarize By property set to a value other than to None. The solution must minimize effort.What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. DAX Formatter in DAX Studio"
+      },
+      {
+        "value": "B",
+        "text": "B. Model view in Microsoft Power Bl Desktop"
+      },
+      {
+        "value": "C",
+        "text": "C. Model explorer in Microsoft Power Bl Desktop"
+      },
+      {
+        "value": "D",
+        "text": "D. Best Practice Analyzer in Tabular Editor"
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To identify surrogate key columns with the \" Summarize By \" property set to a value other than \" None, \" the Best Practice Analyzer in Tabular Editor is the most efficient tool. The Best Practice Analyzer can analyze the entire model and provide a report on all columns that do not meet a specified best practice, such as having the\" Summarize By \" property set correctly for surrogate key columns. Here ' s how you would proceed:Open your Power BI model in Tabular Editor.Go to the Advanced Scripting window.Write or use an existing script that checks the \" Summarize By \" property of each column.Execute the script to get a report on the surrogate key columns that do not have their \" Summarize By \" property set to \" None \" .You can then review and adjust the properties of the columns directly within the Tabular Editor.References: The functionality of the Best Practice Analyzer in Tabular Editor is documented in the community and learning resources for Power BI.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 83,
+    "md5": "ded5c9a81bc0d425e6e159d6aa7fbe2f",
+    "question": "You have a Fabric tenant that contains a data pipeline.You need to ensure that the pipeline runs every four hours on Mondays and Fridays.To what should you set Repeat for the schedule?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Daily"
+      },
+      {
+        "value": "B",
+        "text": "B. By the minute"
+      },
+      {
+        "value": "C",
+        "text": "C. Weekly"
+      },
+      {
+        "value": "D",
+        "text": "D. Hourly"
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                You should set Repeat for the schedule to Weekly (C). This allows you to specify the pipeline to run on specific days of the week, in this case, every four hours on Mondays and Fridays. References = Scheduling options for data pipelines are available in the Azure Data Factory documentation, which includes details on configuring recurring triggers.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 84,
+    "md5": "cb305f34f30d80995b18c3f6f02faadd",
+    "question": "You have a Fabric tenant.You are creating a Fabric Data Factory pipeline.You have a stored procedure that returns the number of active customers and their average sales for the current month.You need to add an activity that will execute the stored procedure in a warehouse. The returned values must be available to the downstream activities of the pipeline.Which type of activity should you add?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Script"
+      },
+      {
+        "value": "B",
+        "text": "B. Copy data"
+      },
+      {
+        "value": "C",
+        "text": "C. Switch"
+      },
+      {
+        "value": "D",
+        "text": "D. Append variable"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                In a Fabric Data Factory pipeline, to execute a stored procedure and make the returned values available for downstream activities, the Lookup activity is used. This activity can retrieve a dataset from a data store and pass it on for further processing. Here's how you would use the Lookup activity in this context:Add a Lookup activity to your pipeline.Configure the Lookup activity to use the stored procedure by providing the necessary SQL statement or stored procedure name.In the settings, specify that the activity should use the stored procedure mode.Once the stored procedure executes, the Lookup activity will capture the results and make them available in the pipeline's memory.Downstream activities can then reference the output of the Lookup activity.References: The functionality and use of Lookup activity within Azure Data Factory is documented in Microsoft's official documentation for Azure Data Factory, under the section for pipeline activities.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 85,
+    "md5": "37abe0dc7bb5e978412bae0fdf5e6e85",
+    "question": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1.For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:We are analyzing the query:SELECT e.[WWI Employee ID],e.Employee,e.[Preferred Name],gdr.[WWI Employee ID] AS [Direct Report ID] ,gdr.Employee AS [Direct Report]FROM Dimension.Employee AS eOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;Key concepts:APPLY operator: Used to join a table with a table-valued function.OUTER APPLY ensures all rows from the left (Employee) are returned, even if the function returns no rows (similar to LEFT JOIN).Table-valued function (TVF): Returns a set of rows (unlike scalar functions, which return a single value).The function executes once per row from the left table, not once for the whole query.Evaluating each statement:\" Dimension.GetDirectReports is a scalar T-SQL function. \"No # It must be a table-valued function, because OUTER APPLY requires a table expression.\" The Dimension.GetDirectReports function will run only once when the query runs. \" No # With APPLY, the function runs for each row of Dimension.Employee.\" The output rows will include at least one row for each row in the Dimension.Employee table. \" Yes # Because of OUTER APPLY, every employee row is included, even if there are no direct reports (in that case, the columns from gdr will be NULL).Final Answer:Scalar function # NoRuns once per query # NoAt least one row per Employee # YesReferences:APPLY operator in T-SQLTable-valued functions",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 86,
+    "md5": "912a541a40e217211bc33357c4633640",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a warehouse named DW1. DW1 contains two tables named Employees and Sales. All users have read access to DW1.You need to implement access controls to meet the following requirements:For the Sales table, ensure that the users can see only the sales data from their respective region.For the Employees table, restrict access to all Personally Identifiable Information (PII).Maintain access to unrestricted data for all the users.What should you use for each table? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Requirement AnalysisSales table # Users should only see sales data for their own region.This requires filtering rows based on a condition (e.g., Region = User's Region).The correct feature: Row-level security (RLS).Employees table # Restrict access to Personally Identifiable Information (PII) while allowing access to non- sensitive columns.This requires restricting access to specific columns (such as SSN, phone, address, etc.), but leaving others visible.The correct feature: Column-level security.Maintain access to unrestricted data for all users # Both RLS and column-level security allow users to continue accessing non-restricted data.Why Other Options Are Not CorrectItem permissions: Control access at the object level (e.g., table or report), not at the row or column level. Too coarse for this requirement.Workspace permissions: Apply at the workspace level, not suitable for table-level data filtering.Completed AnswerEmployees # Column-level securitySales # Row-level security (RLS)ReferencesRow-level security in Microsoft FabricColumn-level security in Microsoft Fabric",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 87,
+    "md5": "6bf91674a8e82ad5ca538a24d6f9b7ac",
+    "question": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns.You create a Fabric notebook and attach it to lakehouse1.You need to use PySpark code to transform the data. The solution must meet the following requirements:* Add a column named pickupDate that will contain only the date portion of pickupDateTime.* Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100.How should you complete the code? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Add the pickupDate column: .withColumn( \" pickupDate \" , df[ \" pickupDateTime \" ].cast( \" date \" )) Filter the DataFrame: .filter( \" fareAmount > 0 AND fareAmount < 100 \" ) In PySpark, you can add a new column to a DataFrame using the .withColumn method, where the first argument is the new column name and the second argument is the expression to generate the content of the new column. Here, we use the .cast( \" date \" ) function to extract only the date part from a timestamp. To filter the DataFrame, you use the .filter method with a condition that selects rows where fareAmount is greater than0 and less than 100, thus ensuring only positive values less than 100 are included.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 88,
+    "md5": "91b508cca82c755e5285432e21ff2204",
+    "question": "You need to design a semantic model for the customer satisfaction report.Which data source authentication method and mode should you use? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:For the semantic model design required for the customer satisfaction report, the choices for data source authentication method and mode should be made based on security and performance considerations as per the case study provided.Authentication method: The data should be accessed securely, and given that row-level security (RLS) is required for users executing T-SQL queries, you should use an authentication method that supports RLS.Service principal authentication is suitable for automated and secure access to the data, especially when the access needs to be controlled programmatically and is not tied to a specific user ' s credentials.Mode: The report needs to show data as soon as it is updated in the data store, and it should only contain data from the current and previous year. DirectQuery mode allows for real-time reporting without importing data into the model, thus meeting the need for up-to-date data. It also allows for RLS to be implemented and enforced at the data source level, providing the necessary security measures.Based on these considerations, the selections should be:Authentication method: Service principal authenticationMode: DirectQuery",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 89,
+    "md5": "86ab0902d9dc93d8a3634e1213d2d146",
+    "question": "You have a Fabric tenant that contains a new semantic model in OneLake.You use a Fabric notebook to read the data into a Spark DataFrame.You need to evaluate the data to calculate the min, max, mean, and standard deviation values for all the string and numeric columns.Solution: You use the following PySpark expression:df.show()Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The df.show() method also does not meet the goal. It is used to show the contents of the DataFrame, not to compute statistical functions. References = The usage of the show() function is documented in the PySpark API documentation.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 90,
+    "md5": "838717eee5bef92a223abf6f5dbff572",
+    "question": "You have a Fabric tenant that contains a machine learning model registered in a Fabric workspace. You need to use the model to generate predictions by using the predict function in a fabric notebook. Which two languages can you use to perform model scoring? Each correct answer presents a complete solution. NOTE:Each correct answer is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. T-SQL"
+      },
+      {
+        "value": "B",
+        "text": "B. DAX EC."
+      },
+      {
+        "value": "C",
+        "text": "C. Spark SQL"
+      },
+      {
+        "value": "D",
+        "text": "D. PySpark"
+      }
+    ],
+    "correct": "C,D",
+    "explanation": "Correct Answer: C,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                The two languages you can use to perform model scoring in a Fabric notebook using the predict function are Spark SQL (option C) and PySpark (option D). These are both part of the Apache Spark ecosystem and are supported for machine learning tasks in a Fabric environment. References = You can find more information about model scoring and supported languages in the context of Fabric notebooks in the official documentation on Azure Synapse Analytics.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 91,
+    "md5": "286d8310e8cf7e12c745d7e8e4022535",
+    "question": "You have a Fabric tenant that contains a lakehouse. You plan to use a visual query to merge two tables.You need to ensure that the query returns all the rows that are present in both tables. Which type of join should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. left outer"
+      },
+      {
+        "value": "B",
+        "text": "B. full outer"
+      },
+      {
+        "value": "C",
+        "text": "C. right outer"
+      },
+      {
+        "value": "D",
+        "text": "D. left anti"
+      },
+      {
+        "value": "E",
+        "text": "E. right anti"
+      },
+      {
+        "value": "F",
+        "text": "F. inner"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 92,
+    "md5": "6fea0d4c473684c1c03b9bc22dc31570",
+    "question": "You have a Fabric tenant that contains a semantic model named Model1.Model1 contains the following tables.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 93,
+    "md5": "3c197e8a09fe23b698dae7e70ca2e9f8",
+    "question": "You have a semantic model named Model 1. Model 1 contains five tables that all use Import mode. Model1 contains a dynamic row-level security (RLS) role named HR. The HR role filters employee data so that HR managers only see the data of the department to which they are assigned.You publish Model1 to a Fabric tenant and configure RLS role membership. You share the model and related reports to users.An HR manager reports that the data they see in a report is incomplete.What should you do to validate the data seen by the HR Manager?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Ask the HR manager to open the report in Microsoft Power Bl Desktop."
+      },
+      {
+        "value": "B",
+        "text": "B. Select Test as role to view the data as the HR role."
+      },
+      {
+        "value": "C",
+        "text": "C. Select Test as role to view the report as the HR manager,"
+      },
+      {
+        "value": "D",
+        "text": "D. Filter the data in the report to match the intended logic of the filter for the HR department."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                To validate the data seen by the HR manager, you should use the ' Test as role ' feature in Power BI service.This allows you to see the data exactly as it would appear for the HR role, considering the dynamic RLS setup. Here is how you would proceed:Navigate to the Power BI service and locate Model1.Access the dataset settings for Model1.Find the security/RLS settings where you configured the roles.Use the ' Test as role ' feature to simulate the report viewing experience as the HR role.Review the data and the filters applied to ensure that the RLS is functioning correctly.If discrepancies are found, adjust the RLS expressions or the role membership as needed.References: The ' Test as role ' feature and its use for validating RLS in Power BI is covered in the Power BI documentation available on Microsoft ' s official documentation.",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 94,
+    "md5": "f4ce0284581e27a7a30c878a51198865",
+    "question": "You have a Fabric tenant that contains a semantic model named Modell.Model1 contains a table named TemperatureUnit. TemperatureUnit contains a column named Unit. Unit contains manually added options foe Celsius and Fahrenheit.Modell contains the following, measures:A measure that contains the following expression.A measure that contains the following expression:[TemperatureMetric] = AVERAGE(Weather[TempC] )A dynamic measure that contains the following expression:[TemperatureDisplay] = VAR Unit = SELECTEDVALUE(TemperatureUnit[Unit] , \" Celsius \" ) VAR CelsiusValue = [TemperatureMetric] RETURN SWITCH( Unit, \" Fahrenheit \" , (CelsiusValue * 9/5) + 32, CelsiusValue ) You need to add a dynamic format string to the [TemperatureDisplay] measure to enable users to switch display values between metric (Celsius) and imperial (Fahrenheit).How should you complete the DAX expression? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 95,
+    "md5": "6f06ea4ef6b03f8c92524cdbe881b985",
+    "question": "You have a Fabric warehouse that contains two tables named DimDate and Trips.DimDate contains the following fields.Trips contains the following fields.You need to compare the average miles per trip for statutory holidays versus non-statutory holidays.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationStep 1: RequirementWe need to compare the average miles per trip for:Statutory holidays (when IsHoliday = 1)Non-statutory holidays (when IsHoliday = 0)Step 2: Formula for average miles per tripAverage miles per trip = total miles ÷ number of tripsTotal miles # SUM(t.tripDistance)Number of trips # COUNT(t.tripID)So the calculation is:(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTripStep 3: GroupingWe need a comparison by holiday status.So we must group the results by:GROUP BY d.IsHolidayThis ensures we get two rows: one for IsHoliday = 1 and one for IsHoliday = 0.Step 4: Final QuerySELECTd.IsHoliday,(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTripFROM DimDate dINNER JOIN Trips t ON d.DateID = t.DateIDGROUP BY d.IsHoliday;Why This is CorrectThe formula ensures average miles per trip.Grouping ensures comparison between holidays vs non-holidays.Efficient aggregation, minimal computation.ReferencesAggregate functions in T-SQLGROUP BY clause",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 96,
+    "md5": "54e403d735ab5bc080e5b0c023da922b",
+    "question": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 uses Pro license mode and contains a semantic model named Model1. You need to ensure that Modell supports XMLA connections.Which setting should you modify?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Enable Cache for Shortcuts"
+      },
+      {
+        "value": "B",
+        "text": "B. License mode"
+      },
+      {
+        "value": "C",
+        "text": "C. Enforce strict access control for all data connection types"
+      },
+      {
+        "value": "D",
+        "text": "D. Users can edit data models in the Power B1 service"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                XMLA endpoint connectivity (read/write) requires the workspace to be in Fabric (Premium) capacity.A Pro workspace does not support XMLA connections.Therefore, to enable XMLA for Model1, you must change the License mode from Pro to Premium/Fabric.Correct answer: BReference: XMLA endpoints in Power BI/Fabric",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 97,
+    "md5": "9a5c4730fedd17d5f8e3cca80e606cac",
+    "question": "You have a Fabric workspace named Workspace1.Workspace1 contains multiple semantic models, including a model named Model1. Model1 is updated by using an XMLA endpoint.You need to increase the speed of the write operations of the XMLA endpoint.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Select Large semantic model storage format for Workspace1."
+      },
+      {
+        "value": "B",
+        "text": "B. Configure Model1 to use the Direct Lake storage format."
+      },
+      {
+        "value": "C",
+        "text": "C. Delete any unused semantic models from Workspace1."
+      },
+      {
+        "value": "D",
+        "text": "D. Delete any unused columns from Model1."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                When using XMLA endpoints to manage and update semantic models in Microsoft Fabric, the performance of write operations (such as processing, structural changes, or metadata deployments from Tabular Editor) is directly influenced by the storage format and how the model is persisted.Why Option A is CorrectBy default, Fabric semantic models use the Small semantic model storage format.To improve write operations performance through XMLA, you must change the workspace setting to use the Large semantic model storage format.The large format uses more efficient storage techniques, supports partitioning, and handles larger models with optimized write capabilities.This setting is applied at the workspace level and impacts all semantic models within that workspace, including Model1.This is explicitly documented in Microsoft's guidance: Large semantic model storage format is required when using XMLA write operations for large or frequently updated models.Why the Other Options Are IncorrectB). Configure Model1 to use the Direct Lake storage format.Direct Lake mode is designed for query performance (reading data directly from OneLake in delta format without import/duplication).It improves query latency and freshness but does not improve XMLA write operations, which deal with model metadata and structural updates.C). Delete any unused semantic models from Workspace1.Deleting unused semantic models helps manage capacity and storage but does not increase the speed of XMLA endpoint write operations.Workspace storage overhead does not directly impact the write throughput of XMLA operations.D). Delete any unused columns from Model1.Removing unused columns reduces the memory footprint and can improve query performance.However, it does not directly improve the speed of XMLA write operations. The bottleneck in XMLA writes is tied to the storage format, not the model size alone.SummaryTo increase the speed of XMLA write operations on semantic models, you must enable the Large semantic model storage format at the workspace level. This setting ensures better handling of writes and metadata operations via the XMLA endpoint.ReferencesLarge models in Power BI and Microsoft FabricUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft Fabric",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 98,
+    "md5": "a22351052753bcc0b7fc49bdfae0fc3b",
+    "question": "You are implementing a medallion architecture in a single Fabric workspace.You have a lakehouse that contains the Bronze and Silver layers and a warehouse that contains the Gold layer.You create the items required to populate the layers as shown in the following table.You need to ensure that the layers are populated daily in sequential order such that Silver is populated only after Bronze is complete, and Gold is populated only after Silver is complete. The solution must minimize development effort and complexity.What should you use to execute each set of items? To answer, drag the appropriate options to the correct items. Each option may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:To execute each set of items in sequential order with minimized development effort and complexity, you should use the following options:Orchestration pipeline: Use a pipeline with an Invoke pipeline activity. This allows for orchestrating and scheduling the execution of other pipelines, ensuring they run in the correct sequence.Bronze layer: Implement a pipeline Copy activity. This aligns with the table indicating that the Bronze layer uses pipelines with Copy activities for data integration.Silver layer: Implement a pipeline Dataflow activity. The table specifies that Dataflows are used for the Silver layer.Gold layer: Implement a pipeline Stored procedure activity. Stored procedures are specified for the Gold layer according to the table.",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 99,
+    "md5": "54952c00b4c7e3b7424eea00a60439a6",
+    "question": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns.You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "correct": "",
+    "explanation": "Correct Answer: \n                                    \n                                \n                                Explanation:Comprehensive Detailed ExplanationWe need to write a query that summarizes order quantities by year and product, and also include the yearly total for all products in each row.Step 1: What the query needsExtract the year from SalesOrderDetail.ModifiedDate.Join with the Product table to get the product name.Aggregate with SUM(OrderQty).Return grouped data by year and product, with an additional subtotal row per year (all products combined).Step 2: Evaluate the SELECT ClauseWe must extract the year using:YEAR(so.ModifiedDate) AS OrderDateThis converts the ModifiedDate column into a year value for grouping.Step 3: Evaluate the GROUP BY optionsCUBE(YEAR, P.Name) # Produces all combinations of year totals, product totals, and grand totals. Too many combinations, not required.GROUPING SETS # Could achieve the result but requires explicitly listing the sets. Less direct.ROLLUP(YEAR, P.Name) # Produces grouping by (Year, Product) and then a subtotal per Year. Exactly what is required.YEAR only # Would group only by year, losing per-product breakdown.Correct: ROLLUP(YEAR(so.ModifiedDate), P.Name)Step 4: Completed QuerySELECTYEAR(so.ModifiedDate) AS OrderDate,p.Name,SUM(so.OrderQty) AS OrderQtyFROM dbo.SalesOrderDetail soINNER JOIN dbo.Product pON p.ProductID = so.ProductIDGROUP BY ROLLUP(YEAR(so.ModifiedDate), p.Name);Why This WorksYEAR(so.ModifiedDate) extracts year for grouping.ROLLUP(YEAR, P.Name) provides both product-level totals and yearly subtotals.Ensures the requirement: \"include the yearly sum of order quantities for all the products in each row.\" References GROUP BY ROLLUP in T-SQL Aggregate functions in Microsoft Fabric warehouses",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 100,
+    "md5": "72be8ba00e9fbe5b920f1fd65f99ed0e",
+    "question": "You are designing a Fabric semantic model named Model! for a financial analytics workspace. Modell includes a DAX measure named Measure1 that returns total sales.You have a table named Currency that contains a column named Format. The Format column defines currency formatting strings for each record as follows: $8,880.00, ta,880.00, or yv.sve.ee.You have a report that uses the Currency column to identify which symbol and format string to display. In the report Measure1 must appear with two decimal places and the appropriate currency symbol based on the selected value in the Currency column.You create the following DAX formula.FORMAT = SELECTEDVALUE( ' Currency ' [Format])You need to ensure that Measure1 appears correctly in visuals. The solution must minimize logic duplication.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. For Modell, set the format type of Measure1 to Currency."
+      },
+      {
+        "value": "B",
+        "text": "B. Create a dynamic format string for Measure1 that references the FORMAT measure."
+      },
+      {
+        "value": "C",
+        "text": "C. Copy the DAX expression from the Format column and profile the expression into the format string expression of Measure."
+      },
+      {
+        "value": "D",
+        "text": "D. For Modell, set the data category of Measure to Country/Region."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 101,
+    "md5": "e6c1bc7b51baa3eb49395ec5e03b70a7",
+    "question": "Note: This section contains one or more sets of questions with the same scenario and problem. Each question presents a unique solution to the problem. You must determine whether the solution meets the stated goals.More than one solution in the set might solve the problem. It is also possible that none of the solutions in the set solve the problem.After you answer a question in this section, you will NOT be able to return. As a result, these questions do not appear on the Review Screen.Your network contains an on-premises Active Directory Domain Services (AD DS) domain named contoso.com that syncs with a Microsoft Entra tenant by using Microsoft Entra Connect.You have a Fabric tenant that contains a semantic model.You enable dynamic row-level security (RLS) for the model and deploy the model to the Fabric service.You query a measure that includes the username () function, and the query returns a blank result.You need to ensure that the measure returns the user principal name (UPN) of a user.Solution: You update the measure to use the USEROBJECT () function.Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Yes"
+      },
+      {
+        "value": "B",
+        "text": "B. No"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Correct Answer: B\n                                    \n                                     Vote an answer\n                                    \n                                \n                                There is no USEROBJECT() function in DAX. The correct functions available are USERNAME() and USERPRINCIPALNAME().USERPRINCIPALNAME() is the one that returns the UPN directly.Since the solution refers to a non-existent function (USEROBJECT()), it cannot solve the problem.Correct approach: Update the measure to use USERPRINCIPALNAME(), not USEROBJECT().",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 102,
+    "md5": "c332becf60a5f4679a57df4a906adb82",
+    "question": "You have a Fabric semantic model named Model1 that contains a table named Sales. You need to enable incremental refresh for the Sales table. What should you do first?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Automate the data preparation by using Dataflow Gen2."
+      },
+      {
+        "value": "B",
+        "text": "B. From Settings, set Large semantic model storage format to On."
+      },
+      {
+        "value": "C",
+        "text": "C. Move Modell to a Premium Per User (PPU) workspace."
+      },
+      {
+        "value": "D",
+        "text": "D. Create parameters in Power Query."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Correct Answer: D\n                                    \n                                     Vote an answer",
+    "domain": "semantic_models"
+  },
+  {
+    "id": 103,
+    "md5": "1b30eabe71cd3561bf9524f6e6ca5de8",
+    "question": "Your company has a finance department.You have a Fabric tenant, an Azure Storage account named storagel, and a Microsoft Entra group named Groupl. Groupl contains the users in the finance department.You need to create a new workspace named Workspacel in the tenant. The solution must meet the following requirements:* Ensure that the finance department users can create and edit items in Workspace \" !.* Ensure that Workspacel can securely access storagel to read and write data.* Ensure that you are the only admin of Workspacel.* Minimize administrative effort.You create Workspacel.Which two actions should you perform next? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Assign the Contributor role to Groupl."
+      },
+      {
+        "value": "B",
+        "text": "B. Assign the Contributor role to each finance department user."
+      },
+      {
+        "value": "C",
+        "text": "C. Assign the Admin role to yourself."
+      },
+      {
+        "value": "D",
+        "text": "D. Create a workspace identity."
+      }
+    ],
+    "correct": "A,D",
+    "explanation": "Correct Answer: A,D\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Finance department users can create and edit items in Workspace1 #The correct role is Contributor.To minimize effort, assign this role to the Microsoft Entra group (Group1) instead of assigning it to each user individually.So answer A is correct, not B.Workspace1 can securely access storagel (Azure Storage) to read and write data # To connect a Fabric workspace to external resources securely, you use a Workspace identity (a managed identity for the workspace).This allows Fabric items to authenticate to Azure Storage without embedding credentials.So answer D is correct.You are the only admin of Workspace1 #By default, the workspace creator (you) is the admin. You do not need to explicitly reassign the admin role to yourself (so C is unnecessary).Minimize administrative effort #Assigning Contributor role to the group (A) is minimal effort compared to assigning it individually to each user (B).Final Answer:A). Assign the Contributor role to Group1D). Create a workspace identityReferences:Workspace roles in Microsoft FabricWorkspace identity for secure data access",
+    "domain": "maintain_solutions"
+  },
+  {
+    "id": 104,
+    "md5": "d4a2ec35cfc1140611383d92b9a53a2d",
+    "question": "You have a Fabric tenantYou plan to create a data pipeline named Pipeline1. Pipeline1 will include two activities that will execute in sequence. You need to ensure that a failure of the first activity will NOT block the second activity. Which conditional path should you configure between the first activity and the second activity?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A. Upon Completion"
+      },
+      {
+        "value": "B",
+        "text": "B. Upon Success"
+      },
+      {
+        "value": "C",
+        "text": "C. Upon Skip"
+      },
+      {
+        "value": "D",
+        "text": "D. Upon Failure"
+      }
+    ],
+    "correct": "A",
+    "explanation": "Correct Answer: A\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Upon Success: downstream runs only if the first activity succeeds.Upon Failure: downstream runs only if the first activity fails.Upon Skip: downstream runs if the activity was skipped.Upon Completion: downstream runs regardless of whether the first activity succeeded or failed.Since we want the second activity to run even if the first fails, the correct answer is Upon Completion.Reference: Pipeline activity dependencies in Fabric Data Factory",
+    "domain": "prepare_data"
+  },
+  {
+    "id": 105,
+    "md5": "ab5aa6d276d70a866983b576d912a587",
+    "question": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains three columns named OrderQty, ProductID and SalesOrderlD. SalesOrderDetail contains one row per combination of SalesOrderlD and ProductID.You need to calculate the proportion of the total quantity of each sales order represented by each product within the sales order.Which T-SQL statement should you run?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A."
+      },
+      {
+        "value": "B",
+        "text": "B."
+      },
+      {
+        "value": "C",
+        "text": "C."
+      },
+      {
+        "value": "D",
+        "text": "D."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Correct Answer: C\n                                    \n                                     Vote an answer\n                                    \n                                \n                                Comprehensive Detailed ExplanationWe need to calculate the proportion of the total quantity of each sales order represented by each product within the sales order.Step 1: Analyze the requirementTable: SalesOrderDetailColumns: OrderQty, ProductID, SalesOrderIDEach row = one product in a sales order.Requirement: For each SalesOrderID, calculate what percentage each product contributes to the total order quantity.This means we must:Calculate the total order quantity per SalesOrderID.Divide each product's OrderQty by that total.Express it as a percentage.Step 2: Evaluate the optionsA). Uses OVER(ORDER BY ProductID)Wrong: ORDER BY does not segment data, it only defines sequence. We need grouping by sales order.B). Uses OVER(PARTITION BY ProductID)Wrong: This would calculate percentages per product across all sales orders, not per sales order.C). Uses OVER(PARTITION BY SalesOrderID)Correct: This computes the total OrderQty per SalesOrderID and divides each product's quantity by that total.Exactly what the requirement asks.D). Uses OVER(ORDER BY SalesOrderID)Wrong: Again, ORDER BY just sequences rows, does not group them.Step 3: Correct QuerySELECTSalesOrderID,ProductID,OrderQty,CAST(1. * OrderQty / SUM(OrderQty)OVER(PARTITION BY SalesOrderID) * 100 AS DECIMAL(5,2))AS PercentByProductIDFROM Sales.SalesOrderDetail;Why Option C is CorrectPARTITION BY SalesOrderID ensures the denominator is the total quantity for the current order.This produces the correct percentage breakdown of each product inside its sales order.ReferencesT-SQL Window FunctionsAggregate Functions with PARTITION BYMicrosoft Fabric Warehouse T-SQL Support",
+    "domain": "prepare_data"
+  }
+]

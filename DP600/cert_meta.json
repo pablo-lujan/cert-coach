@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "code": "DP-600",
+  "folder": "DP600",
+  "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
+  "vendor": "Microsoft",
+  "study_guide_url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+  "exam_page_url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/",
+  "verified_at": "2026-10-21",
+  "exam": {
+    "minutes": 100,
+    "question_count": "40-60 (unofficial)",
+    "passing_score": 700,
+    "score_scale": 1000,
+    "cost_usd": null,
+    "formats": [
+      "multiple-choice",
+      "multiple-select",
+      "case-study",
+      "drag-and-drop",
+      "hot-area",
+      "dropdown"
+    ]
+  },
+  "domains": [
+    {
+      "id": "prepare_data",
+      "name": "Prepare data",
+      "weight_min": 0.45,
+      "weight_max": 0.5,
+      "skills": [
+        "Get data: create a data connection; discover data by using OneLake catalog and Real-Time hub; ingest or access data; choose between data stores; implement OneLake integration for Eventhouse and semantic models",
+        "Transform data: create views, functions, and stored procedures; enrich data; implement a star schema for a lakehouse or warehouse; denormalize; aggregate; merge or join; resolve duplicates, missing data, nulls; convert data types; filter",
+        "Query and analyze data: select, filter, and aggregate by using the visual query editor, SQL, KQL, and DAX"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600"
+    },
+    {
+      "id": "semantic_models",
+      "name": "Implement and manage semantic models",
+      "weight_min": 0.25,
+      "weight_max": 0.3,
+      "skills": [
+        "Design and build semantic models: choose a storage mode; implement a star schema; implement relationships including bridge tables and many-to-many; write DAX with variables, iterators, table filtering, windowing, information functions; implement calculation groups, dynamic format strings, field parameters; large semantic model storage format; composite models",
+        "Optimize enterprise-scale semantic models: improve query and visual performance; improve DAX performance; configure Direct Lake including default fallback and refresh behavior; choose Direct Lake on OneLake vs Direct Lake on SQL analytics endpoint; incremental refresh"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600"
+    },
+    {
+      "id": "maintain_solutions",
+      "name": "Maintain a data analytics solution",
+      "weight_min": 0.25,
+      "weight_max": 0.3,
+      "skills": [
+        "Implement security and governance: workspace-level access controls; item-level access controls; row-level, column-level, object-level, and file-level access control; sensitivity labels; endorse items",
+        "Maintain the analytics development lifecycle: version control for a workspace; Power BI Desktop project (.pbip); deployment pipelines; impact analysis of downstream dependencies; deploy and manage semantic models by using the XMLA endpoint; reusable assets (.pbit, .pbids, shared semantic models)"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600"
+    }
+  ],
+  "notes": "Weights and skills extracted from the official study guide on 2026-10-21. Question count is not published by Microsoft; treat the timed mock length as configurable.",
+  "research": {
+    "official_checked": "2026-10-21",
+    "skills_measured_as_of": "2026-10-19",
+    "last_updated": "2026-09-18",
+    "community_checked": "2026-10-21",
+    "blueprint_change": "No domain changes; Query and analyze data has minor updates.",
+    "community_sources": [
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600",
+      "https://community.fabric.microsoft.com/",
+      "https://www.reddit.com/r/MicrosoftFabric/",
+      "https://www.sqlbi.com/articles/introducing-calculate-in-dax/"
+    ],
+    "notes": "Three domains, weights unchanged. Deep theory pass includes the Direct Lake on OneLake vs SQL analytics endpoint fallback distinction. Bank is the free half (21/43 pages)."
+  },
+  "skills_measured": "2026-10-19",
+  "blueprint_checked": "2026-10-27",
+  "blueprint_changelog": "Skills measured as of 2026-10-19 (study guide page updated 2026-09-18). Official change log: Prepare data - no change; Query and analyze data - minor. Weights unchanged: Maintain 25-30%, Prepare data 45-50%, Semantic models 25-30%."
+}

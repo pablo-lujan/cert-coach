@@ -1,0 +1,816 @@
+{
+  "schema": 2,
+  "cert": "DATABRICKS-DA",
+  "nodes": [
+    {
+      "id": "dbx_platform",
+      "domain": "platform",
+      "title": "Databricks Data + AI Platform and the lakehouse",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Databricks is a lakehouse: a data lake (Delta tables in cloud object storage) with warehouse-style catalog and SQL on top. A workspace hosts notebooks, SQL, dashboards, and compute; Unity Catalog governs the data and Delta Lake stores it.",
+      "anchor": "dbx_platform",
+      "keywords": [
+        "lakehouse",
+        "workspace",
+        "all purpose cluster",
+        "all-purpose cluster",
+        "databricks platform",
+        "data + ai"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/introduction/",
+      "lab": "Free Edition: open the workspace, browse the left nav for SQL, Notebooks, Catalog, and Compute; note what each is for."
+    },
+    {
+      "id": "unity_catalog_basics",
+      "domain": "platform",
+      "title": "Unity Catalog and the three-level namespace",
+      "type": "derived_concept",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "Unity Catalog is the governance layer: one metastore with a three-level namespace catalog.schema.object (table/view/volume/function). Permissions are granted on catalogs, schemas, and objects.",
+      "anchor": "unity_catalog_basics",
+      "keywords": [
+        "unity catalog",
+        "three level",
+        "three-level",
+        "namespace",
+        "catalog.schema",
+        "metastore",
+        "schema"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "Catalog Explorer: expand a catalog -> schema -> table and read the fully-qualified three-part name."
+    },
+    {
+      "id": "delta_lake_basics",
+      "domain": "platform",
+      "title": "Delta Lake as the storage layer",
+      "type": "derived_concept",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "Databricks tables are Delta tables: Parquet data files plus a _delta_log transaction log that provides ACID transactions, schema enforcement, time travel, and efficient metadata.",
+      "anchor": "delta_lake_basics",
+      "keywords": [
+        "delta lake",
+        "delta table",
+        "parquet",
+        "delta log",
+        "_delta_log",
+        "acid",
+        "transaction log"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/delta/",
+      "lab": "Describe a table's location (DESCRIBE DETAIL) and confirm it points at object storage with a _delta_log folder."
+    },
+    {
+      "id": "marketplace",
+      "domain": "platform",
+      "title": "Databricks Marketplace",
+      "type": "derived_concept",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "Marketplace is a discovery and sharing surface for datasets, notebooks, and models from providers, delivered via Delta Sharing. It is both a data source and a consumer-facing catalog.",
+      "anchor": "marketplace",
+      "keywords": [
+        "marketplace",
+        "provider",
+        "listing",
+        "delta sharing listing"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/marketplace/",
+      "lab": "Open Marketplace, pick a free listing, and note how it installs as a shared catalog/schema."
+    },
+    {
+      "id": "catalog_explorer",
+      "domain": "managing_data",
+      "title": "Catalog Explorer: discover, query, and manage data",
+      "type": "derived_concept",
+      "deps": [
+        "unity_catalog_basics"
+      ],
+      "summary": "Catalog Explorer is the UI to browse catalogs/schemas/tables, see columns and sample data, preview and query tables, and inspect owner, tags, and lineage.",
+      "anchor": "catalog_explorer",
+      "keywords": [
+        "catalog explorer",
+        "discover",
+        "browse",
+        "sample data",
+        "preview data",
+        "manage data"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "In Catalog Explorer: open a table, view the Data tab, then query it with the SQL editor."
+    },
+    {
+      "id": "certified_datasets",
+      "domain": "managing_data",
+      "title": "Certified data, tags, and lineage",
+      "type": "derived_concept",
+      "deps": [
+        "unity_catalog_basics",
+        "catalog_explorer"
+      ],
+      "summary": "A table or schema can be marked certified to signal trusted, reviewed data. Tags add business metadata and lineage shows upstream/downstream dependencies. Certified data is preferred over an uncertified copy.",
+      "anchor": "certified_datasets",
+      "keywords": [
+        "certified",
+        "certify",
+        "certification",
+        "tag",
+        "tags",
+        "lineage",
+        "trusted data"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "Set a tag on a table, then open the Lineage tab to see its upstream source and downstream consumers."
+    },
+    {
+      "id": "data_cleaning_sql",
+      "domain": "managing_data",
+      "title": "Cleaning data with SQL",
+      "type": "derived_concept",
+      "deps": [
+        "sql_query_basics"
+      ],
+      "summary": "Cleaning in Databricks SQL means handling nulls/empties, deduplicating, trimming, fixing types (CAST), and standardising values before analysis. Delta's MERGE and CTAS help persist the cleaned result.",
+      "anchor": "data_cleaning_sql",
+      "keywords": [
+        "clean",
+        "cleaning",
+        "null",
+        "nulls",
+        "duplicate",
+        "deduplicate",
+        "trim",
+        "cast",
+        "missing data"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "On a sample table: WHERE col IS NULL count, then dedupe with ROW_NUMBER() and a QUALIFY/WHERE filter."
+    },
+    {
+      "id": "ingest_methods",
+      "domain": "importing_data",
+      "title": "Importing data: UI, S3, API, Marketplace",
+      "type": "derived_concept",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "Data arrives by UI upload (small files), cloud storage (S3/ADLS/GCS), API-driven intake, Delta Sharing (external systems), Auto Loader (streaming files), and Marketplace listings. Pick by size, frequency, and governance.",
+      "anchor": "ingest_methods",
+      "keywords": [
+        "import",
+        "ingest",
+        "upload",
+        "s3",
+        "api",
+        "ingestion",
+        "create table",
+        "external system"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/ingestion/",
+      "lab": "Free Edition: use Create table > upload a CSV, or run the sample Auto Loader notebook."
+    },
+    {
+      "id": "auto_loader",
+      "domain": "importing_data",
+      "title": "Auto Loader",
+      "type": "derived_concept",
+      "deps": [
+        "ingest_methods",
+        "delta_lake_basics"
+      ],
+      "summary": "Auto Loader (cloudFiles) incrementally and idempotently ingests new files from cloud storage as a stream, tracking processed files so it never double-loads and scales to millions of files.",
+      "anchor": "auto_loader",
+      "keywords": [
+        "auto loader",
+        "autoloader",
+        "cloudfiles",
+        "new files",
+        "incremental",
+        "streaming files",
+        "checkpoint"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/ingestion/auto-loader/",
+      "lab": "Create a streaming table from a cloud path with cloudFiles.readStream and confirm re-runs add only new files."
+    },
+    {
+      "id": "delta_sharing",
+      "domain": "importing_data",
+      "title": "Delta Sharing",
+      "type": "derived_concept",
+      "deps": [
+        "ingest_methods",
+        "delta_lake_basics"
+      ],
+      "summary": "Delta Sharing is an open protocol to share live Delta data with other organisations or Databricks workspaces without copying it. Recipients query the shared data in place.",
+      "anchor": "delta_sharing",
+      "keywords": [
+        "delta sharing",
+        "share data",
+        "recipient",
+        "provider",
+        "open sharing",
+        "external system"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/delta-sharing/",
+      "lab": "In Catalog Explorer, open a shared catalog (from a provider) and query it in place."
+    },
+    {
+      "id": "sql_warehouses",
+      "domain": "executing_queries",
+      "title": "Databricks SQL warehouses",
+      "type": "derived_concept",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "A SQL warehouse is the compute for Databricks SQL: serverless (seconds startup, managed), pro (Photon, moderate startup), or classic (minutes, limited). Tune size (2X-Small to 4X-Large), auto-stop, and scaling.",
+      "anchor": "sql_warehouses",
+      "keywords": [
+        "sql warehouse",
+        "warehouse",
+        "serverless",
+        "auto stop",
+        "auto-stop",
+        "scaling",
+        "cluster size",
+        "compute"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Create a serverless SQL warehouse, query it, and note the auto-stop and size settings."
+    },
+    {
+      "id": "sql_query_basics",
+      "domain": "executing_queries",
+      "title": "ANSI SQL: select, filter, sort",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses"
+      ],
+      "summary": "The exam uses ANSI SQL. Core clauses: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT. Databricks SQL also supports Delta extensions such as time travel via a table-version clause.",
+      "anchor": "sql_query_basics",
+      "keywords": [
+        "select",
+        "where",
+        "order by",
+        "group by",
+        "having",
+        "limit",
+        "ansi sql",
+        "filter",
+        "sort"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Write a SELECT ... WHERE ... ORDER BY ... LIMIT query against a sample table."
+    },
+    {
+      "id": "sql_joins_sets",
+      "domain": "executing_queries",
+      "title": "Joins and set operations",
+      "type": "derived_concept",
+      "deps": [
+        "sql_query_basics"
+      ],
+      "summary": "Join types (inner, left, right, full outer, semi, anti, cross) combine tables; set operations (UNION vs UNION ALL, INTERSECT, EXCEPT/MINUS) combine row sets. Watch row grain/duplication after joins.",
+      "anchor": "sql_joins_sets",
+      "keywords": [
+        "join",
+        "inner join",
+        "left join",
+        "outer join",
+        "cross join",
+        "union",
+        "union all",
+        "intersect",
+        "except"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Join two sample tables and compare UNION vs UNION ALL row counts."
+    },
+    {
+      "id": "sql_aggregations",
+      "domain": "executing_queries",
+      "title": "Aggregations and window functions",
+      "type": "derived_concept",
+      "deps": [
+        "sql_query_basics"
+      ],
+      "summary": "Aggregates (COUNT, SUM, AVG, MIN, MAX) collapse rows via GROUP BY. Window functions (ROW_NUMBER, RANK, SUM OVER, LAG/LEAD) compute across rows while keeping detail; PARTITION BY defines the window.",
+      "anchor": "sql_aggregations",
+      "keywords": [
+        "aggregate",
+        "sum",
+        "count",
+        "avg",
+        "group by",
+        "window function",
+        "over",
+        "partition by",
+        "row_number",
+        "rank"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Compute a running total with SUM(x) OVER (PARTITION BY ... ORDER BY ...)."
+    },
+    {
+      "id": "sql_views_tables",
+      "domain": "executing_queries",
+      "title": "Views, materialized views, and streaming tables",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses",
+        "delta_lake_basics"
+      ],
+      "summary": "A view is a saved query (no data). A materialized view stores precomputed results for frequent complex queries. A streaming table is for continuously arriving data. CREATE OR REPLACE TABLE recreates a table but keeps privileges/history, unlike DROP + CREATE.",
+      "anchor": "sql_views_tables",
+      "keywords": [
+        "view",
+        "create view",
+        "materialized view",
+        "streaming table",
+        "create or replace table",
+        "ctas",
+        "table"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Create a view over a query, then compare with a materialized view."
+    },
+    {
+      "id": "delta_time_travel",
+      "domain": "executing_queries",
+      "title": "Delta time travel and VACUUM",
+      "type": "derived_concept",
+      "deps": [
+        "delta_lake_basics",
+        "sql_query_basics"
+      ],
+      "summary": "Time travel queries a table 'as of' a version or timestamp using the Delta log. VACUUM removes old unreferenced data files past the retention threshold, so it is the common reason an older time-travel query fails.",
+      "anchor": "delta_time_travel",
+      "keywords": [
+        "time travel",
+        "version",
+        "vacuum",
+        "as of",
+        "timestamp",
+        "retention",
+        "history"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/delta/history",
+      "lab": "Update a table, then SELECT ... VERSION AS OF / TIMESTAMP AS OF the previous version."
+    },
+    {
+      "id": "query_history",
+      "domain": "analyzing_queries",
+      "title": "Query history",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses"
+      ],
+      "summary": "Query history lists past query runs across warehouses with duration, status, user, and resources. It is where you find a slow or failed query and then open its query profile.",
+      "anchor": "query_history",
+      "keywords": [
+        "query history",
+        "history",
+        "slow query",
+        "failed query",
+        "query run",
+        "monitor"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Run a query, then open Query History and find its duration and warehouse."
+    },
+    {
+      "id": "query_profile",
+      "domain": "analyzing_queries",
+      "title": "Query profile and performance insights",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses",
+        "query_history"
+      ],
+      "summary": "Query profile shows the execution plan: operators, time, rows processed, and where the bottleneck is. Query performance insights adds automatic recommendations for inefficient queries.",
+      "anchor": "query_profile",
+      "keywords": [
+        "query profile",
+        "execution plan",
+        "profile",
+        "bottleneck",
+        "insights",
+        "operator",
+        "spill"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "From Query History, open a slow query's Query Profile and identify the most expensive operator."
+    },
+    {
+      "id": "photon",
+      "domain": "analyzing_queries",
+      "title": "Photon",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses"
+      ],
+      "summary": "Photon is Databricks' vectorised query engine (C++, native) that accelerates SQL and DataFrame work on supported compute. It speeds up large scans/joins/aggregations; it is not a storage mode.",
+      "anchor": "photon",
+      "keywords": [
+        "photon",
+        "vectorized",
+        "vectorised",
+        "engine",
+        "acceleration",
+        "performance"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/compute/photon",
+      "lab": "In a warehouse/cluster, note the Photon toggle and which workloads it accelerates."
+    },
+    {
+      "id": "liquid_clustering",
+      "domain": "analyzing_queries",
+      "title": "Liquid Clustering",
+      "type": "derived_concept",
+      "deps": [
+        "delta_lake_basics",
+        "photon"
+      ],
+      "summary": "Liquid Clustering is a Delta layout technique that clusters data by chosen columns incrementally and adapts as data grows, improving filtering without a fixed partition scheme. It replaces manual partitioning/Z-order for many tables.",
+      "anchor": "liquid_clustering",
+      "keywords": [
+        "liquid clustering",
+        "clustering",
+        "cluster by",
+        "partition",
+        "z-order",
+        "layout",
+        "file skipping"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/delta/clustering",
+      "lab": "Create a table CLUSTER BY (col) and read the docs on how it adapts over time."
+    },
+    {
+      "id": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "title": "AI/BI dashboards",
+      "type": "derived_concept",
+      "deps": [
+        "sql_warehouses",
+        "sql_aggregations"
+      ],
+      "summary": "An AI/BI dashboard is built from datasets (SQL definitions) and visualizations laid out on a canvas, with AI-assisted authoring. Multiple pages/tabs are supported; datasets are reused across visuals.",
+      "anchor": "ai_bi_dashboards",
+      "keywords": [
+        "dashboard",
+        "ai/bi dashboard",
+        "visualization",
+        "canvas",
+        "dataset",
+        "page",
+        "visual"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/dashboards/",
+      "lab": "Build a dashboard: add a dataset (SQL), one chart, and a second page."
+    },
+    {
+      "id": "dashboard_parameters",
+      "domain": "dashboards",
+      "title": "Dashboard parameters and filters",
+      "type": "derived_concept",
+      "deps": [
+        "ai_bi_dashboards"
+      ],
+      "summary": "Parameters and filter widgets let viewers change what the dashboard shows. A date-range parameter typically feeds a WHERE clause in the dataset, not just a chart label.",
+      "anchor": "dashboard_parameters",
+      "keywords": [
+        "parameter",
+        "filter",
+        "widget",
+        "date range",
+        "where clause",
+        "slicer"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/dashboards/",
+      "lab": "Add a date-range parameter and wire it into a dataset's WHERE clause."
+    },
+    {
+      "id": "dashboard_sharing",
+      "domain": "dashboards",
+      "title": "Sharing and permissions for dashboards",
+      "type": "derived_concept",
+      "deps": [
+        "ai_bi_dashboards",
+        "unity_catalog_basics"
+      ],
+      "summary": "Dashboards can be shared with workspace users/groups or external links and embedded in external apps. 'Can Run' lets viewers use filters without seeing SQL; 'Can Edit' allows changes. Viewers still need SELECT on underlying tables.",
+      "anchor": "dashboard_sharing",
+      "keywords": [
+        "share dashboard",
+        "can run",
+        "can edit",
+        "embed",
+        "external link",
+        "permission",
+        "credentials"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/dashboards/",
+      "lab": "Share a dashboard 'Can Run' with a group and check whether viewers have SELECT on the tables."
+    },
+    {
+      "id": "dashboard_refresh_alerts",
+      "domain": "dashboards",
+      "title": "Scheduled refresh and alerts",
+      "type": "derived_concept",
+      "deps": [
+        "ai_bi_dashboards",
+        "query_history"
+      ],
+      "summary": "Dashboards can refresh on a schedule to keep data fresh. Alerts monitor a query result against a condition/threshold and notify a destination when it fires.",
+      "anchor": "dashboard_refresh_alerts",
+      "keywords": [
+        "refresh",
+        "schedule",
+        "alert",
+        "threshold",
+        "notification",
+        "automatic refresh"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/dashboards/",
+      "lab": "Schedule a dashboard refresh and create an alert with a threshold."
+    },
+    {
+      "id": "genie_agents",
+      "domain": "genie",
+      "title": "Genie Agents (spaces)",
+      "type": "derived_concept",
+      "deps": [
+        "unity_catalog_basics",
+        "sql_warehouses"
+      ],
+      "summary": "A Genie Agent (formerly 'Genie space') is a configured natural-language environment: chosen datasets, instructions, and sample questions, backed by a SQL warehouse. Genie One is the business-user chat on top.",
+      "anchor": "genie_agents",
+      "keywords": [
+        "genie",
+        "genie space",
+        "genie agent",
+        "natural language",
+        "sample questions",
+        "instructions",
+        "genie one"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/genie/",
+      "lab": "Create a Genie Agent over one or two tables and ask a question in plain English."
+    },
+    {
+      "id": "genie_trusted_assets",
+      "domain": "genie",
+      "title": "Trusted assets and verified answers",
+      "type": "derived_concept",
+      "deps": [
+        "genie_agents"
+      ],
+      "summary": "Trusted assets (curated tables/metrics), verified/curated answers, business rules, and sample questions raise Genie's accuracy for frequent questions. Tuning quality is an ongoing curation task.",
+      "anchor": "genie_trusted_assets",
+      "keywords": [
+        "trusted asset",
+        "trusted assets",
+        "verified answer",
+        "certified answer",
+        "business rules",
+        "metrics",
+        "curate"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/genie/",
+      "lab": "Add a verified answer for a common question in a Genie Agent and re-ask it."
+    },
+    {
+      "id": "genie_governance",
+      "domain": "genie",
+      "title": "Genie permissions and governance",
+      "type": "derived_concept",
+      "deps": [
+        "genie_agents",
+        "uc_privileges"
+      ],
+      "summary": "Genie answers are grounded in Unity Catalog, so users only get data they are permitted to see: Genie cannot return rows from tables the user lacks SELECT on. Administrators control which assets are exposed.",
+      "anchor": "genie_governance",
+      "keywords": [
+        "genie permission",
+        "genie access",
+        "governance",
+        "select permission",
+        "unity catalog",
+        "exposed"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/genie/",
+      "lab": "Confirm a user without SELECT on a table gets no data from Genie for that table."
+    },
+    {
+      "id": "star_schema",
+      "domain": "data_modeling",
+      "title": "Star and snowflake schemas",
+      "type": "derived_concept",
+      "deps": [
+        "delta_lake_basics"
+      ],
+      "summary": "A star schema centres on a fact table joined to denormalised dimension tables. A snowflake normalises dimensions further. Data Vault (hubs/links/satellites) suits audit-heavy integration. Star is the default for analytic performance.",
+      "anchor": "star_schema",
+      "keywords": [
+        "star schema",
+        "snowflake",
+        "fact table",
+        "dimension",
+        "data vault",
+        "denormalize",
+        "modeling"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Diagram a small star schema (one fact, two dims) for a sample dataset."
+    },
+    {
+      "id": "medallion",
+      "domain": "data_modeling",
+      "title": "Medallion architecture",
+      "type": "derived_concept",
+      "deps": [
+        "delta_lake_basics",
+        "star_schema"
+      ],
+      "summary": "Medallion layers data: bronze (raw ingest), silver (cleansed, conformed detail), gold (business-level aggregates served to BI). Each layer refines quality and exposes progressively curated tables.",
+      "anchor": "medallion",
+      "keywords": [
+        "medallion",
+        "bronze",
+        "silver",
+        "gold",
+        "layers",
+        "raw layer",
+        "curated layer"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/sql/",
+      "lab": "Sketch bronze/silver/gold tables for one source and what each layer would contain."
+    },
+    {
+      "id": "uc_privileges",
+      "domain": "securing_data",
+      "title": "Unity Catalog privileges (GRANT/REVOKE)",
+      "type": "derived_concept",
+      "deps": [
+        "unity_catalog_basics"
+      ],
+      "summary": "Access is granted with GRANT/REVOKE on the three-level namespace: SELECT, USE CATALOG, USE SCHEMA, MODIFY, CREATE, etc. Privileges inherit down catalogs and schemas; ownership carries rights on the object.",
+      "anchor": "uc_privileges",
+      "keywords": [
+        "grant",
+        "revoke",
+        "privilege",
+        "select",
+        "use catalog",
+        "use schema",
+        "ownership",
+        "access control"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "GRANT USE CATALOG + USE SCHEMA + SELECT on a table to a group, then test as that group."
+    },
+    {
+      "id": "managed_vs_external",
+      "domain": "securing_data",
+      "title": "Managed vs external tables and ownership",
+      "type": "derived_concept",
+      "deps": [
+        "unity_catalog_basics",
+        "delta_lake_basics"
+      ],
+      "summary": "A managed table's data is managed by the catalog: dropping it deletes the data files. An external table points at a location you own: dropping it removes only metadata, not the data. Ownership controls both.",
+      "anchor": "managed_vs_external",
+      "keywords": [
+        "managed table",
+        "external table",
+        "drop table",
+        "location",
+        "ownership",
+        "data files"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "Create one managed and one external table, then reason about what DROP removes for each."
+    },
+    {
+      "id": "row_column_security",
+      "domain": "securing_data",
+      "title": "Row filters, column masks, and dynamic views",
+      "type": "derived_concept",
+      "deps": [
+        "uc_privileges"
+      ],
+      "summary": "Row-level security filters rows per user (row filter / dynamic view with CURRENT_USER); column masks hide or transform column values. These protect PII while letting users query the table.",
+      "anchor": "row_column_security",
+      "keywords": [
+        "row filter",
+        "column mask",
+        "row level security",
+        "rls",
+        "dynamic view",
+        "pii",
+        "current_user",
+        "mask"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/tables/row-and-column-filters",
+      "lab": "Add a row filter using CURRENT_USER() or a mapping table and verify rows are hidden."
+    },
+    {
+      "id": "data_sharing_security",
+      "domain": "securing_data",
+      "title": "Sharing settings and roles",
+      "type": "derived_concept",
+      "deps": [
+        "uc_privileges"
+      ],
+      "summary": "Sharing and roles decide who can consume data: workspace roles, object grants, and Delta Sharing recipients. Share the minimum scope; prefer groups over individuals and certified data over copies.",
+      "anchor": "data_sharing_security",
+      "keywords": [
+        "sharing setting",
+        "role",
+        "recipient",
+        "workspace role",
+        "minimum scope",
+        "share"
+      ],
+      "doc_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+      "lab": "Review a share/recipient setup and note the minimum grant a consumer needs."
+    },
+    {
+      "type": "derived_concept",
+      "keywords": [
+        "job",
+        "workflow",
+        "task",
+        "depends on",
+        "orchestration",
+        "schedule",
+        "trigger",
+        "dag of tasks"
+      ],
+      "id": "jobs_workflows",
+      "domain": "platform",
+      "title": "Databricks Jobs and workflow orchestration",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "A Databricks Job runs tasks on a schedule or trigger. Tasks form a DAG: a task that must wait for another lists it in Depends On, so orchestration order (and failure propagation) is declared, not hard-coded.",
+      "anchor": "jobs_workflows",
+      "doc_url": "https://docs.databricks.com/aws/en/jobs/",
+      "lab": "Create a Job with two tasks and set Depends On on the second; run it and inspect task order in the run graph."
+    },
+    {
+      "type": "derived_concept",
+      "keywords": [
+        "repo",
+        "repos",
+        "git folder",
+        "git",
+        "commit",
+        "pull",
+        "push",
+        "branch",
+        "clone",
+        "version control"
+      ],
+      "id": "git_repos",
+      "domain": "platform",
+      "title": "Git folders (Repos) and version control",
+      "deps": [
+        "dbx_platform"
+      ],
+      "summary": "Git folders clone a remote repository into the workspace. You edit in a branch, commit, then pull to bring remote changes down and push to send yours up; Git credentials are managed per user or per folder.",
+      "anchor": "git_repos",
+      "doc_url": "https://docs.databricks.com/aws/en/repos/",
+      "lab": "Clone a Git folder, change a notebook, commit, then pull to sync a remote change."
+    },
+    {
+      "type": "derived_concept",
+      "keywords": [
+        "descriptive statistics",
+        "mean",
+        "median",
+        "average",
+        "skew",
+        "outlier",
+        "percentile",
+        "distribution",
+        "standard deviation"
+      ],
+      "id": "descriptive_statistics",
+      "domain": "analyzing_queries",
+      "title": "Descriptive statistics: mean, median, and distribution",
+      "deps": [
+        "sql_aggregations"
+      ],
+      "summary": "Descriptive statistics summarize a column: mean and median (center), min/max/percentiles (spread), counts, and null counts. Mean and median diverge exactly when the distribution is skewed, because the mean is pulled by outliers and the median is not.",
+      "anchor": "descriptive_statistics",
+      "doc_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+      "lab": "Compare AVG vs MEDIAN on a skewed column and explain the gap."
+    }
+  ]
+}

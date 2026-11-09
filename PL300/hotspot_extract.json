@@ -1,0 +1,784 @@
+[
+  {
+    "sim_id": "Q167",
+    "lang": "en",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "HOTSPOT -\nYou plan to create the Power BI model shown in the exhibit. (Click the Exhibit tab.)\nThe data has the following refresh requirements:\n✑ Customer must be refreshed daily.\n✑ Date must be refreshed once every three years.\n✑ Sales must be refreshed in near real time.\n✑ SalesAggregate must be refreshed once per week.\nYou need to select the storage modes for the tables. The solution must meet the following requirements:\n✑ Minimize the load times of visuals.\n✑ Ensure that the data is loaded to the model based on the refresh requirements.\nWhich storage mode should you select for each table? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.\nHot Area:",
+    "key": "Box 1: Dual -\nCustomer should use the dual storage mode.\nDual: Tables with this setting can act as either cached or not cached, depending on the context of the query that's submitted to the Power BI dataset. In some cases, you fulfill queries from cached data. In other cases, you fulfill queries by executing an on-demand query to the data source.\nNote: You set the Storage mode property to one of these three values: Import, DirectQuery, and Dual.\nBox 2: Dual -\nYou can set the dimension tables (Customer, Geography, and Date) to Dual to reduce the number of limited relationships in the dataset, and improve performance.\nBox 3: DirectQuery -\nSales should use the DirectQuery storage mode.\nDirectQuery: Tables with this setting aren't cached. Queries that you submit to the Power BI datasetג€\"for example, DAX queriesג€\"and that return data from\nDirectQuery tables can be fulfilled only by executing on-demand queries to the data source. Queries that you submit to the data source use the query language for that data source, for example, SQL.\nBox 4: Import -\nImport: Imported tables with this setting are cached. Queries submitted to the Power BI dataset that return data from Import tables can be fulfilled only from cached data.\nReference:\nhttps://docs.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Dual"
+      },
+      {
+        "box": 2,
+        "value": "Dual"
+      },
+      {
+        "box": 3,
+        "value": "DirectQuery"
+      },
+      {
+        "box": 4,
+        "value": "Import"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q168",
+    "lang": "en",
+    "domain": "deploy",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "HOTSPOT -\nYou have two Azure SQL databases that contain the same tables and columns.\nFor each database, you create a query that retrieves data from a table named Customer.\nYou need to combine the Customer tables into a single table. The solution must minimize the size of the data model and support scheduled refresh in powerbi.com.\nWhat should you do? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.\nHot Area:",
+    "key": "Box 1: Append Queries as New -\nWhen you have additional rows of data that you'd like to add to an existing query, you append the query.\nThere are two append options:\n* Append queries as new displays the Append dialog box to create a new query by appending multiple tables.\n* Append queries displays the Append dialog box to add additional tables to the current query.\nIncorrect: When you have one or more columns that you'd like to add to another query, you merge the queries.\nBox 2: Disable loading the query to the data model\nBy default, all queries from Query Editor will be loaded into the memory of Power BI Model. You can disable the load for some queries, especially queries that used as intermediate transformation to produce the final query for the model.\nDisabling Load doesn't mean the query won't be refreshed, it only means the query won't be loaded into the memory. When you click on Refresh model in Power\nBI, or when a scheduled refresh happens even queries marked as Disable Load will be refreshed, but their data will be used as intermediate source for other queries instead of loading directly into the model. This is a very basic performance tuning tip, but very important when your Power BI model grows bigger and bigger.\nReference:\nhttps://docs.microsoft.com/en-us/power-query/append-queries\nhttps://radacad.com/performance-tip-for-power-bi-enable-load-sucks-memory-up",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Append Queries as New"
+      },
+      {
+        "box": 2,
+        "value": "Disable loading the query to the data model"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q174",
+    "lang": "en",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "HOTSPOT -\nYou are profiling data by using Power Query Editor.\nYou have a table named Reports that contains a column named State. The distribution and quality data metrics for the data in State is shown in the following exhibit.\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.\nHot Area:",
+    "key": "Box 1: 69 -\n69 distinct/different values.\nNote: Column Distribution allows you to get a sense for the overall distribution of values within a column in your data previews, including the count of distinct values (total number of different values found in a given column) and unique values (total number of values that only appear once in a given column).\nBox 2: 4 -\nReference:\nhttps://systemmanagement.ro/2018/10/16/power-bi-data-profiling-distinct-vs-unique/",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "69"
+      },
+      {
+        "box": 2,
+        "value": "4"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q175",
+    "lang": "en",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "HOTSPOT -\nYou have two CSV files named Products and Categories.\nThe Products file contains the following columns:\n✑ ProductID\n✑ ProductName\n✑ SupplierID\n✑ CategoryID\nThe Categories file contains the following columns:\n✑ CategoryID\n✑ CategoryName\n✑ CategoryDescription\nFrom Power BI Desktop, you import the files into Power Query Editor.\nYou need to create a Power BI dataset that will contain a single table named Product. The Product will table includes the following columns:\n✑ ProductID\n✑ ProductName\n✑ SupplierID\n✑ CategoryID\n✑ CategoryName\n✑ CategoryDescription\nHow should you combine the queries, and what should you do on the Categories query? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.\nHot Area:",
+    "key": "Box 1: Merge -\nThere are two primary ways of combining queries: merging and appending.\n* When you have one or more columns that you'd like to add to another query, you merge the queries.\n* When you have additional rows of data that you'd like to add to an existing query, you append the query.\nBox 2: Disable the query load -\nManaging loading of queries -\nIn many situations, it makes sense to break down your data transformations in multiple queries. One popular example is merging where you merge two queries into one to essentially do a join. In this type of situations, some queries are not relevant to load into Desktop as they are intermediate steps, while they are still required for your data transformations to work correctly. For these queries, you can make sure they are not loaded in Desktop by un-checking 'Enable load' in the context menu of the query in Desktop or in the Properties screen:\nReference:\nhttps://docs.microsoft.com/en-us/power-bi/connect-data/desktop-shape-and-combine-data https://docs.microsoft.com/en-us/power-bi/connect-data/refresh-include-in-report-refresh",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Merge"
+      },
+      {
+        "box": 2,
+        "value": "Disable the query load"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q232",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes un conjunto de datos llamado Pens que contiene las siguientes columnas:\n- Item\n- Unit Price\n- Quantity Ordered\nNecesitas crear una visualización que muestre la relación entre Unit Price y Quantity Ordered. La solución debe resaltar los pedidos que tengan un precio unitario y una cantidad pedida similares.\n¿Qué tipo de visualización y qué característica debes usar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Un gráfico de dispersión (scatter plot)...\nUn gráfico de dispersión siempre tiene dos ejes de valores: un conjunto de datos numéricos en el eje horizontal y otro conjunto de valores numéricos en el eje vertical. El gráfico muestra puntos en la intersección de un valor numérico x e y, combinando estos valores en puntos de datos individuales. Power BI puede distribuir estos puntos de datos de forma uniforme o no uniforme a lo largo del eje horizontal, dependiendo de los datos que representa el gráfico.\nRecuadro 2: Buscar clústeres automáticamente\nLos gráficos de dispersión son una excelente opción para mostrar patrones en grandes conjuntos de datos, por ejemplo, mostrando tendencias lineales o no lineales, clústeres y valores atípicos.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-scatter",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Un gráfico de dispersión (scatter plot)..."
+      },
+      {
+        "box": 2,
+        "value": "Buscar clústeres automáticamente"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q237",
+    "lang": "es",
+    "domain": "deploy",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes un conjunto de datos que tiene los permisos que se muestran en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: usar Analizar en Excel\nEl permiso Build se aplica a los conjuntos de datos. Cuando otorgas a los usuarios el permiso Build, pueden crear contenido nuevo sobre tu conjunto de datos, como informes, paneles, mosaicos anclados desde Q&A, informes paginados e Insights Discovery.\nLos usuarios también necesitan el permiso Build para trabajar con los datos fuera de Power BI:\nPara exportar los datos subyacentes.\nPara crear contenido nuevo sobre el conjunto de datos, como con Analizar en Excel.\nPara acceder a los datos a través del endpoint XMLA.\nRecuadro 2: otorgar el permiso Read para\nEl grupo Corp tiene permisos de lectura, uso compartido y reconstrucción.\nComo propiedad de la aplicación de Power BI, puedes permitir que los usuarios compartan la aplicación y el conjunto de datos subyacente con permisos de uso compartido.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions\nhttps://data-marc.com/2021/07/30/transform-a-local-into-a-global-power-bi-solution-request- access-to-content/",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "usar Analizar en Excel"
+      },
+      {
+        "box": 2,
+        "value": "otorgar el permiso Read para"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q239",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes un conjunto de datos que contiene datos de ingresos del año pasado.\nNecesitas usar la detección de anomalías en Power BI para mostrar anomalías en el conjunto de datos.\n¿Qué debes configurar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Línea\nLa detección de anomalías solo es compatible con visuales de gráfico de líneas que contienen datos de series temporales en el campo Eje.\nRecuadro 2: Rellenar el eje con un campo de fecha\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-anomaly-detection",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Línea"
+      },
+      {
+        "box": 2,
+        "value": "Rellenar el eje con un campo de fecha"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q243",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 3,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI que contiene el visual que se muestra en el siguiente ejemplo.\nPlaneas modificar el visual cambiando el espaciado de columnas y agregando etiquetas de cambio porcentual como se muestra en el siguiente ejemplo.\n¿Qué debes hacer? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Aumentar el solapamiento (overlap) para cada serie.\nLa configuración de formato de las Columnas incluye\n*-> Overlap (Solapamiento)\nEsta opción solo es visible al usar gráficos de barras o columnas agrupadas. Al activarla se ajusta la configuración de espacio entre series, aumentando el solapamiento de series del 0% al 100%, según el área de trazado de la categoría. Esta funcionalidad es exclusiva de columnas o barras agrupadas.\nRecuadro 2: Habilitar etiquetas de datos para la serie Plan\nEtiquetas de datos\nLa visibilidad de las etiquetas de datos se puede activar o desactivar para mostrarlas u ocultarlas. Al activarlas, puedes acceder y ajustar toda la configuración de etiquetas de datos que se muestra aquí.\nFormato de la etiqueta\nLa configuración de formato ofrece cuatro opciones:\nAbsoluto: Muestra la desviación numérica real respecto al valor reportado, ofreciendo información sobre cuánto puede diferir cada punto de datos de su valor real.\nRelativo (numérico): Muestra una desviación numérica como proporción o ratio relativo a un punto de referencia, ayudando a comprender la magnitud de las variaciones.\n*-> Relativo (porcentaje): Muestra un error relativo porcentual que se centra en la desviación porcentual respecto a un punto de referencia.\nRango: Indica el intervalo entre los límites superior e inferior de un punto de datos, representando la variabilidad potencial.\nReferencia:\nhttps://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-column-chart-format- settings",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Aumentar el solapamiento (overlap) para cada serie."
+      },
+      {
+        "box": 2,
+        "value": "Habilitar etiquetas de datos para la serie Plan"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q246",
+    "lang": "es",
+    "domain": "deploy",
+    "kind": "case",
+    "img_count": 4,
+    "question": "Caso práctico 2 - Contoso Ltd\nIntroducción\nEntorno existente\nContoso, Ltd. es una empresa de fabricación que produce equipamiento para exteriores. Contoso celebra reuniones trimestrales de junta directiva para las que los analistas financieros preparan manualmente informes en Microsoft Excel, incluyendo estados de pérdidas y ganancias de cada una de las cuatro unidades de negocio de la empresa, un balance general de la compañía y proyecciones de ingresos netos para el próximo trimestre.\nDatos y orígenes\nLos datos de los informes provienen de tres fuentes. Los datos detallados de ingresos, costos y gastos provienen de una base de datos de Azure SQL. Los datos resumidos del balance general provienen de Microsoft Dynamics 365 Business Central. Los datos del balance general no están relacionados con los resultados de pérdidas y ganancias, salvo que ambos se relacionan con fechas.\nLas proyecciones mensuales de ingresos y gastos para el próximo trimestre provienen de una lista de Microsoft SharePoint Online. Las proyecciones trimestrales se relacionan con los resultados de pérdidas y ganancias mediante las siguientes dimensiones compartidas: fecha, unidad de negocio, departamento y categoría de producto.\nDatos de proyección de ingresos netos\nLos datos de proyección de ingresos netos se almacenan en una lista de SharePoint Online llamada Projections en el formato que se muestra en la siguiente tabla.\nLas proyecciones de ingresos se establecen a nivel mensual y se suman para mostrar las proyecciones del trimestre.\nDatos del balance general\nLos datos del balance general se importan con los saldos finales de cada cuenta por mes en el formato que se muestra en la siguiente tabla.\nSiempre existe una fila para cada cuenta en cada mes en los datos del balance general.\nDatos de Dynamics 365 Business Central\nBusiness Central contiene un catálogo de productos que muestra cómo los productos se agrupan en categorías de producto, las cuales a su vez se agrupan en unidades de negocio. Los datos de ingresos se proporcionan a nivel de fecha y producto. Los datos de gastos se proporcionan a nivel de fecha y departamento.\nProblemas de negocio\nHistóricamente, ha tomado a dos analistas una semana preparar los informes para las reuniones trimestrales de la junta. Además, suele haber al menos un problema cada trimestre en el que un valor de un informe es incorrecto debido a una referencia de celda errónea en una fórmula de Excel. En ocasiones, hay resultados contradictorios en los informes porque los productos y departamentos que se agrupan en cada unidad de negocio no están definidos de forma coherente.\nCambios planeados\nContoso planea automatizar y estandarizar el proceso de generación de informes trimestrales mediante Microsoft Power BI. La empresa quiere reducir el tiempo que se tarda en generar los informes a menos de dos días. La empresa quiere crear una lógica común para las unidades de negocio, productos y departamentos que se utilice en todos los informes, incluyendo, entre otros, los informes trimestrales para la junta.\nRequisitos técnicos\nContoso quiere que los informes y conjuntos de datos se actualicen con el mínimo esfuerzo manual. La empresa quiere proporcionar a la junta un único paquete de informes que contenga navegación personalizada y enlaces a información complementaria.\nEl mantenimiento, incluida la actualización manual de datos y accesos, debe minimizarse lo máximo posible.\nRequisitos de seguridad\nLos informes deben estar disponibles para la junta desde powerbi.com. Se usará un grupo de seguridad habilitado para correo para compartir información con la junta.\nLos analistas responsables de cada unidad de negocio deben ver todos los datos que ve la junta, excepto los datos de pérdidas y ganancias, que deben estar restringidos únicamente a los datos de su propia unidad de negocio. Los analistas deben poder crear nuevos informes a partir del conjunto de datos que contiene los datos de pérdidas y ganancias, pero cualquier informe que creen los analistas no debe incluirse en los informes trimestrales para la junta. Los analistas no deben poder compartir los informes trimestrales con nadie.\nRequisitos de los informes\nPlaneas relacionar el balance general con una tabla de fechas estándar en Power BI mediante una relación de varios a uno basada en el último día del mes. Al menos uno de los informes del balance general en el paquete de informes trimestrales debe mostrar los saldos finales del trimestre, así como los del trimestre anterior.\nProjections debe contener una columna llamada RevenueProjection que contenga los montos de proyección de ingresos. Se debe crear una relación desde Projections hacia una tabla llamada Date que contenga las columnas que se muestran en la siguiente tabla.\nLas relaciones entre productos y departamentos con las unidades de negocio deben ser coherentes en todos los informes.\nLa junta debe poder obtener la siguiente información de los informes trimestrales:\n- Tendencias de ingresos a lo largo del tiempo\n- Saldos finales de cada cuenta\n- Una comparación de gastos frente a proyecciones por trimestre\n- Cambios en los pasivos a largo plazo respecto al trimestre anterior\n- Una comparación de los ingresos trimestrales frente al mismo trimestre\ndel año anterior\nPregunta Hotspot\nNecesitas otorgar acceso a los analistas de unidad de negocio.\n¿Qué debes configurar? Para responder, selecciona las opciones adecuadas en el área de respuesta. NOTA:\nCada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: El rol Viewer al área de trabajo\nEl rol Viewer ofrece a sus usuarios una experiencia de solo lectura. Pueden ver paneles, informes o libros en el área de trabajo, pero no pueden explorar los conjuntos de datos ni los flujos de datos. Usa el rol Viewer en cualquier lugar donde antes usarías un área de trabajo clásica configurada como \"Los miembros solo pueden ver el contenido de Power BI\".\nRecuadro 2: Build\nLos analistas deben poder crear nuevos informes a partir del conjunto de datos que contiene los datos de pérdidas y ganancias.\nEscenario: Los informes deben estar disponibles para la junta desde powerbi.com.\nLos analistas responsables de cada unidad de negocio deben ver todos los datos que ve la junta, excepto los datos de pérdidas y ganancias, que deben estar restringidos únicamente a los datos de su propia unidad de negocio. Los analistas deben poder crear nuevos informes a partir del conjunto de datos que contiene los datos de pérdidas y ganancias, pero cualquier informe que creen los analistas no debe incluirse en los informes trimestrales para la junta. Los analistas no deben poder compartir los informes trimestrales con nadie.\nReferencia:\nhttps://www.nickyvv.com/2019/08/the-new-power-bi-workspace-viewer-role-explained.html",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "El rol Viewer al área de trabajo"
+      },
+      {
+        "box": 2,
+        "value": "Build"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q247",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes dos tablas llamadas Customers e Invoice en un modelo de Power BI. La tabla Customers contiene los siguientes campos:\nCustomerID\nCustomer City\nCustomer State\nCustomer Name\nCustomer Address 1\nCustomer Address 2\nCustomer Postal Code\nLa tabla Invoice contiene los siguientes campos:\nOrder ID\nInvoice ID\nInvoice Date\nCustomer ID\nTotal Amount\nTotal Item Count\nLa tabla Customers está relacionada con la tabla Invoice a través de las columnas Customer ID. Un cliente puede tener muchas facturas dentro de un mismo mes.\nEl modelo de Power BI debe proporcionar la siguiente información:\nEl número de clientes facturados en cada estado el mes pasado\nEl importe promedio de factura por cliente en cada código postal\nNecesitas definir la relación de la tabla Customers a la tabla Invoice. La solución debe optimizar el rendimiento de las consultas.\n¿Qué debes configurar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Uno a varios\nUn cliente puede tener muchas facturas dentro de un mismo mes.\nRecuadro 2: Único (Single)\nPara las relaciones de uno a varios, la dirección de filtro cruzado siempre es desde el lado \"uno\", y opcionalmente desde el lado \"varios\" (bidireccional). Para Single, la dirección de filtro cruzado significa \"dirección única\", y Both significa \"ambas direcciones\". Una relación que filtra en ambas direcciones se conoce comúnmente como bidireccional.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Uno a varios"
+      },
+      {
+        "box": 2,
+        "value": "Único (Single)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q249",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico que contiene dos tablas llamadas Table1 y Table2.\nNecesitas crear una nueva tabla de fechas agregada. La solución debe cumplir los siguientes requisitos:\n- La fecha de inicio debe ser el valor más antiguo en Table1.\n- La fecha de fin debe ser el valor más reciente entre Table1 y Table2.\n¿Cómo debes completar la sentencia DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: MIN\nLa fecha de inicio debe ser el valor más antiguo en Table1.\nPara obtener el valor mínimo de una columna de fecha en un modelo semántico de Power BI, debes usar la función MIN.\nMIN devuelve el valor más pequeño de una columna o entre dos expresiones escalares. Funciona directamente sobre columnas de fecha para devolver la fecha más antigua.\nEjemplo:\ndax\nEarliest Date = MIN(Sales[OrderDate])\nDebes usar la función MIN para obtener el valor mínimo de una columna de fecha en una tabla de Power BI.\nRecuadro 2: MAXX\nLa fecha de fin debe ser el valor más reciente entre Table1 y Table2.\nPuedes usar una combinación de las funciones DAX MAXX, UNION y SELECTCOLUMNS para encontrar el único valor de fecha más reciente entre columnas de fecha de dos tablas distintas.\nRecuadro 3: UNION\nUsando UNION y MAXX\nEste método es válido, sobre todo si quieres crear una tabla virtual para operaciones posteriores. Esto crea una tabla virtual de una sola columna que contiene todas las fechas de ambas tablas, y luego encuentra el valor máximo dentro de esa tabla virtual.\nDAX\nLatest Global Date (Union) =\nMAXX(\nUNION(\nSELECTCOLUMNS(Table1, \"CombinedDate\", Table1[DateColumn]),\nSELECTCOLUMNS(Table2, \"CombinedDate\", Table2[DateColumn])\n),\n[CombinedDate]\n)\nLa función SELECTCOLUMNS garantiza que ambas tablas presentadas a la función UNION tengan una estructura de columnas idéntica (concretamente, el mismo nombre de columna \"CombinedDate\"), lo cual es un requisito para que UNION funcione correctamente. Luego, MAXX itera sobre la tabla virtual combinada para encontrar el valor de fecha máximo.\nReferencia:\nhttps://learn.microsoft.com/en-us/dax/min-function-dax\nhttps://community.fabric.microsoft.com/t5/Desktop/How-to-get-the-max-date-from-two-date- tables/td-p/3685084",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "MIN"
+      },
+      {
+        "box": 2,
+        "value": "MAXX"
+      },
+      {
+        "box": 3,
+        "value": "UNION"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q250",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta de Arrastrar y Soltar\nEstás creando un modelo e informe de Power BI.\nTienes una única tabla en un modelo de datos llamada Product. Product contiene los siguientes campos:\n- ID\n- Name\n- Color\n- Category\n- Total Sales\nNecesitas crear una tabla calculada que muestre únicamente los ocho productos principales según el valor más alto en Total Sales.\n¿Cómo debes completar la expresión DAX? Para responder, arrastra los valores adecuados a los destinos correctos. Cada valor puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.",
+    "key": "Explicación:\nRecuadro 1: TOPN\nTOPN devuelve las N filas superiores de la tabla especificada.\nSintaxis: TOPN(<n_value>, <table>, <orderBy_expression>, [<order>[, <orderBy_expression>,\n[<order>])\nRecuadro 2: DESC\nOrden descendente para obtener primero los valores más altos.\nReferencia:\nhttps://docs.microsoft.com/en-us/dax/topn-function-dax",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "TOPN"
+      },
+      {
+        "box": 2,
+        "value": "DESC"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q251",
+    "lang": "es",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes una API que devuelve más de 100 columnas. A continuación se muestra una muestra de los nombres de columna.\nclient_notified_timestamp\nclient_notified_source\nclient_notified_sourceid\nclient_notified_value\nclient_responded_timestamp\nclient_responded_source\nclient_responded_sourceid\nclient_responded_value\nPlaneas incluir solo un subconjunto de las columnas devueltas.\nNecesitas eliminar cualquier columna que tenga el sufijo sourceid.\n¿Cómo debes completar el código M de Power Query? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Table.RemoveColumns\nCuando realizas \"Quitar columnas\", Power Query usa la función Table.RemoveColumns.\nRecuadro 2: List.Select. Obtiene una lista de columnas.\nRecuadro 3: Text.EndsWith",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Table.RemoveColumns"
+      },
+      {
+        "box": 2,
+        "value": "List.Select. Obtiene una lista de columnas."
+      },
+      {
+        "box": 3,
+        "value": "Text.EndsWith"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q252",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 3,
+    "question": "Pregunta Hotspot\nEstás creando un modelo de datos importado de Microsoft Power BI para realizar un análisis de cesta de la compra (basket analysis). El objetivo del análisis es identificar qué productos suelen comprarse juntos en la misma transacción, tanto entre territorios de venta como dentro de ellos.\nImportas una tabla de hechos llamada Sales como se muestra en el ejemplo.\nLas tablas de dimensión relacionadas se importan en el modelo.\nSales contiene los datos que se muestran en la siguiente tabla.\nEstás evaluando cómo optimizar el modelo.\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Sí\nEsas dos columnas no son necesarias para el análisis.\nRecuadro 2: No\nSe puede eliminar la clave subrogada OrderDateKey del análisis.\nRecuadro 3: No\nEl impuesto cobrado no es relevante para el análisis.",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Sí"
+      },
+      {
+        "box": 2,
+        "value": "No"
+      },
+      {
+        "box": 3,
+        "value": "No"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q253",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI que contiene una medida llamada Total Sales.\nNecesitas crear una nueva medida que devuelva la suma de Total Sales de un año hasta una fecha seleccionada.\n¿Cómo debes completar la expresión DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: TOTALYTD\nTOTALYTD evalúa la expresión especificada en el intervalo que comienza el primer día del año y termina en la última fecha de la columna de fecha especificada, tras aplicar los filtros indicados.\nSintaxis: TOTALYTD (\n<Expression>,\n<Dates>\n[, <Filter>]\n[, <YearEndDate>]\nExpression: la expresión que se va a evaluar.\nDates: el nombre de una columna que contiene fechas o una tabla de una sola columna que contiene fechas.\nEjemplo:\nTOTALYTD ( -- 2007-01-01 : 2007-05-12\n[Sales Amount],\n'Date'[Date]\nRecuadro 2: 'Date'[Date]\nReferencia:\nhttps://dax.guide/totalytd/",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "TOTALYTD"
+      },
+      {
+        "box": 2,
+        "value": "'Date'[Date]"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q254",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta de Arrastrar y Soltar\nNecesitas crear una tabla de fechas en Power BI que debe contener 10 años calendario completos, incluyendo el año en curso.\n¿Cómo debes completar la expresión DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: YEAR\nObtiene el año actual.\nRecuadro 2: TODAY\nTODAY devuelve la fecha actual.\nRecuadro 3: CALENDAR\nCALENDAR devuelve una tabla con una única columna llamada Date que contiene un conjunto contiguo de fechas. El rango de fechas va desde la fecha de inicio especificada hasta la fecha de fin especificada, incluyendo ambas fechas.\nLa siguiente fórmula devuelve una tabla con fechas entre el 1 de enero de 2005 y el 31 de diciembre de 2015.\nCALENDAR (\nDATE ( 2005, 1, 1 ),\nDATE ( 2015, 12, 31 )\nReferencia:\nhttps://dax.guide/calendar/",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "YEAR"
+      },
+      {
+        "box": 2,
+        "value": "TODAY"
+      },
+      {
+        "box": 3,
+        "value": "CALENDAR"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q260",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nCreas un conjunto de datos de Power BI que contiene la tabla que se muestra en el siguiente ejemplo.\nNecesitas hacer que la tabla esté disponible como un tipo de datos organizacional en Microsoft Excel.\n¿Cómo debes configurar las propiedades de la tabla? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Name\nEl nombre de la unidad de negocio (Business Unit) debe ser una etiqueta de fila (Row Label).\nRecuadro 2: ID\nEl valor del campo de columna Key proporciona el identificador único de la fila. Este valor permite a Excel vincular una celda a una fila específica de la tabla.\nRecuadro 3: Sí\nEn la Galería de tipos de datos de Excel, tus usuarios pueden encontrar datos de las tablas destacadas en tus conjuntos de datos de Power BI.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/collaborate-share/service-create-excel-featured-tables",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Name"
+      },
+      {
+        "box": 2,
+        "value": "ID"
+      },
+      {
+        "box": 3,
+        "value": "Sí"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q261",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes un informe en Power BI Desktop.\nAgregas un visual de key influencers (factores clave) como se muestra en el ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: agregar más campos a Explain By (Explicar por)\nRecuadro 2: 3\n0.30 en lugar de 0.10. Un factor 3 veces mayor.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "agregar más campos a Explain By (Explicar por)"
+      },
+      {
+        "box": 2,
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q266",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes un visual de Power BI que usa indicadores para mostrar valores fuera de rango como se muestra en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: una línea\nIncorrecto:\n* no es un gráfico de líneas y columnas agrupadas\nEl gráfico de líneas y columnas agrupadas es un gráfico combinado que une el gráfico de líneas y el gráfico de columnas en un solo visual. Al combinar estos dos visuales, puedes hacer una comparación muy rápida entre dos conjuntos de medidas.\nRecuadro 2: detección de anomalías\nLa detección de anomalías te permite mejorar tus gráficos de líneas detectando automáticamente anomalías en tus datos de series temporales. También proporciona explicaciones sobre las anomalías para ayudar con el análisis de causa raíz. Con solo un par de clics, puedes encontrar información sin necesidad de segmentar y filtrar los datos.\nEjemplo:\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-anomaly-detection",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "una línea"
+      },
+      {
+        "box": 2,
+        "value": "detección de anomalías"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q268",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 3,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI llamado Orders que admite el siguiente análisis:\n- Ventas totales a lo largo del tiempo\n- El recuento de pedidos a lo largo del tiempo\n- Recuento de clientes nuevos y recurrentes\nEl tamaño del modelo de datos se está acercando al límite de un conjunto de datos en capacidad compartida.\nLa vista de modelo del conjunto de datos se muestra en el siguiente ejemplo.\nLa vista de datos de la tabla Orders se muestra en el siguiente ejemplo.\nLa tabla Orders se relaciona con la tabla Customers mediante la columna CustomerID.\nLa tabla Orders se relaciona con la tabla Date mediante la columna OrderDate.\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: No\nNo admitiría las ventas totales a lo largo del tiempo.\nRecuadro 2: No\nNo admitiría el recuento de clientes nuevos y recurrentes.\nRecuadro 3: Sí",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "No"
+      },
+      {
+        "box": 2,
+        "value": "No"
+      },
+      {
+        "box": 3,
+        "value": "Sí"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q269",
+    "lang": "es",
+    "domain": "deploy",
+    "kind": "case",
+    "img_count": 9,
+    "question": "Caso práctico 3 - Northwind Traders\nIntroducción. Visión general\nNorthwind Traders es una empresa especializada en la importación de alimentos.\nLa empresa implementó recientemente Power BI para comprender mejor a sus principales clientes, productos y proveedores.\nIntroducción. Problemas de negocio\nEl departamento de ventas depende del departamento de TI para generar informes en Microsoft SQL Server Reporting Services (SSRS). El departamento de TI tarda demasiado en generar los informes y a menudo malinterpreta los requisitos de los informes.\nEntorno existente. Orígenes de datos\nNorthwind Traders usa los orígenes de datos que se muestran en la siguiente tabla.\nSource2 se exporta diariamente desde un sistema de terceros y se almacena en Microsoft SharePoint Online.\nEntorno existente. Hoja de cálculo de clientes\nSource2 contiene una única hoja de cálculo llamada Customer Details. Las primeras 11 filas de la hoja se muestran en la siguiente tabla.\nTodos los campos de Source2 son obligatorios.\nLa columna Address de Customer Details es la dirección de facturación, que puede diferir de la dirección de envío.\nEntorno existente. Base de datos Azure SQL\nSource1 contiene la siguiente tabla:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nLa tabla Orders contiene las siguientes columnas.\nLa tabla Order Details contiene las siguientes columnas.\nLa dirección de la tabla Orders es la dirección de envío, que puede diferir de la dirección de facturación.\nLa tabla Products contiene las siguientes columnas.\nLa tabla Categories contiene las siguientes columnas.\nLa tabla Suppliers contiene las siguientes columnas.\nLa tabla Sales Employees contiene las siguientes columnas.\nCada empleado de la tabla Sales Employees está asignado a una región de ventas. Pueden asignarse varios empleados a cada región.\nRequisitos. Requisitos de los informes\nNorthwind Traders requiere los siguientes informes:\nTop Products\nTop Customers\nOn-Time Shipping\nEl informe Top Customers mostrará los 20 principales clientes según los montos de venta más altos en un mes o trimestre de pedido, categoría de producto y región de ventas seleccionados.\nEl informe Top Products mostrará los 20 principales productos según los montos de venta más altos vendidos en un mes o trimestre de pedido, región de ventas y categoría de producto seleccionados. El informe también debe mostrar qué proveedores suministran los productos principales.\nEl informe On-Time Shipping mostrará las siguientes métricas para un mes o trimestre de envío seleccionado:\nEl porcentaje de pedidos que se enviaron con retraso, por país y región de envío\nClientes que tuvieron múltiples envíos tardíos durante el último trimestre\nNorthwind Traders define los pedidos tardíos como aquellos enviados después de la fecha de envío requerida.\nEl departamento de envíos del almacén debe recibir una notificación si el porcentaje de pedidos tardíos dentro del mes en curso supera el 5%.\nLos informes deben mostrar datos históricos del año calendario en curso y de los últimos tres años calendario.\nRequisitos. Requisitos técnicos\nNorthwind Traders identifica los siguientes requisitos técnicos:\nUn único conjunto de datos debe admitir los tres informes.\nLos informes deben almacenarse en un único área de trabajo de Power BI.\nLos datos del informe deben estar actualizados a las 7 AM hora del Pacífico cada día.\nLos informes deben proporcionar tiempos de respuesta rápidos cuando los usuarios interactúan con una visualización.\nEl modelo de datos debe minimizar el tamaño del conjunto de datos lo máximo posible, cumpliendo a la vez con\nlos requisitos de los informes y los requisitos técnicos.\nRequisitos. Requisitos de seguridad\nEl acceso a los informes debe otorgarse únicamente a grupos de seguridad de Azure Active Directory (Azure AD).\nExiste un grupo de seguridad de Azure AD para cada departamento.\nEl departamento de ventas debe poder realizar las siguientes tareas en Power BI:\nCrear, editar y eliminar contenido en los informes.\nAdministrar permisos de áreas de trabajo, conjuntos de datos e informes.\nPublicar, anular la publicación, actualizar y cambiar los permisos de una aplicación.\nAsignar a los grupos de Azure AD acceso basado en roles al área de trabajo de los informes.\nLos usuarios del departamento de ventas deben poder acceder únicamente a los datos de la región de ventas a la que están asignados en la tabla Sales Employees.\nPower BI tiene la siguiente expresión DAX de filtro de tabla de seguridad de nivel de fila (RLS) para la tabla Sales Employees.\n[EmailAddress] = USERNAME()\nLa RLS se aplicará únicamente a los usuarios del departamento de ventas. Los usuarios de todos los demás departamentos deben poder ver todos los datos.\nPregunta Hotspot\nNecesitas crear una solución que cumpla los requisitos de notificación del departamento de envíos del almacén.\n¿Qué debes hacer? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto:",
+    "key": "Explicación:\nRecuadro 1: panel (dashboard)\nEl departamento de envíos del almacén debe recibir una notificación si el porcentaje de pedidos tardíos dentro del mes en curso supera el 5%.\nPuedes configurar alertas para que te notifiquen cuando los datos de tus paneles cambien más allá de los límites que establezcas.\nRecuadro 2: alerta de datos\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/create-reports/service-set-data-alerts",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "panel (dashboard)"
+      },
+      {
+        "box": 2,
+        "value": "alerta de datos"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q270",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes una tabla que contiene las siguientes tres columnas:\nCity\nTotal Sales\nOccupation\nNecesitas crear una visualización de key influencers (factores clave) como se muestra en el ejemplo. (Haz clic en la pestaña Exhibit.)\n¿Cómo debes configurar la visualización? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Total Sales\nRecuadro 2: Occupation\nRecuadro 3: City\nPuedes usar Expand By (Expandir por) para agregar campos que quieras usar para establecer el nivel del análisis sin buscar nuevos factores influyentes.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Total Sales"
+      },
+      {
+        "box": 2,
+        "value": "Occupation"
+      },
+      {
+        "box": 3,
+        "value": "City"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q273",
+    "lang": "es",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nPlaneas crear un modelo semántico de Power BI llamado Model1 que contendrá datos de una base de datos de Azure SQL.\nModel1 tendrá las siguientes tablas.\nCreas DimDate y DimProduct usando el modo de almacenamiento de importación.\nNecesitas configurar el modo de almacenamiento para cada tabla restante. La solución debe cumplir los siguientes requisitos:\n- Los datos de FactSales deben estar disponibles dentro de los cinco\nminutos siguientes a estar disponibles en los datos de origen.\n- El tiempo de respuesta de las consultas para los informes conectados\nal modelo debe minimizarse.\n¿Qué modo de almacenamiento debes configurar para cada tabla? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Import (Importación)\nImport es el mejor modo de almacenamiento para la tabla Customer en este escenario.\nPara una tabla con 0.5 millones de filas que se actualiza solo una vez al día, el modo Import ofrece el mejor equilibrio entre rendimiento y funcionalidad.\nPor qué Import es la mejor opción\nRendimiento: los datos se almacenan en memoria mediante el motor VertiPaq, lo que ofrece los tiempos de respuesta de consulta más rápidos en comparación con DirectQuery.\nTamaño manejable: una tabla de 0.5 millones de filas es relativamente pequeña para el motor de compresión de Power BI y cabrá fácilmente dentro de los límites de memoria incluso de una licencia Pro (1 GB).\nFrecuencia de actualización: dado que la tabla se actualiza solo diariamente, las capacidades casi en tiempo real de DirectQuery no son necesarias. Una única actualización programada al día es suficiente para mantener los datos actualizados.\nCompatibilidad total con DAX: el modo Import admite todo el rango de expresiones DAX y transformaciones de Power Query, que a menudo están restringidas en DirectQuery.\nRecuadro 2: DirectQuery\nPara una tabla FactSales con 500 millones de filas que se actualiza una vez por minuto, el mejor modo de almacenamiento es DirectQuery.\nPor qué DirectQuery es la opción óptima:\nActualización de datos en tiempo real: dado que la tabla se actualiza cada minuto, el modo Import es poco práctico; requeriría actualizaciones constantes y con un alto consumo de recursos que probablemente no podrían seguir el ritmo de un intervalo de un minuto.\nGran volumen de datos: manejar 500 millones de filas en modo Import puede generar un consumo de memoria significativo y potencialmente superar el límite de 1 GB del conjunto de datos para Power BI Pro. DirectQuery deja los datos en la base de datos Azure SQL de origen, evitando estas limitaciones de almacenamiento local.\nRendimiento optimizado (modelo compuesto): al configurar la tabla FactSales en DirectQuery y las tablas de dimensión pequeñas y estáticas (Date y Product) en Import, creas un modelo compuesto.\nEsto permite a Power BI almacenar en caché los datos de dimensión para una segmentación rápida mientras consulta la tabla FactSales en tiempo real solo cuando es necesario.\nRecuadro 3: Import (Importación)\nEl mejor modo de almacenamiento para la tabla Fact Marketing es Import.\nA continuación se explica por qué el modo Import es mejor que DirectQuery o Dual:\nTamaño y rendimiento: la tabla tiene solo 10 mil filas, un conjunto de datos muy pequeño para el motor en memoria de alto rendimiento de Power BI (VertiPaq). Los datos en modo Import se almacenan en caché en memoria, lo que ofrece un rendimiento de consulta ultrarrápido cuando los usuarios interactúan con los informes.\nFrecuencia de actualización: la tabla se actualiza diariamente, lo cual funciona bien con las actualizaciones programadas en modo Import. No se requieren datos en tiempo real, como sí ocurre con la tabla principal Fact Sales, que se actualiza cada minuto y usa DirectQuery.\nInteracción del modelo compuesto: el modelo general es un modelo compuesto con la gran tabla Fact Sales en modo DirectQuery. Cuando las tablas pequeñas y relativamente estáticas (como tus tablas de dimensión y esta pequeña tabla de hechos) se configuran en Import, Power BI puede generar consultas SQL nativas eficientes y optimizar el rendimiento aprovechando los datos en caché para esas partes de la consulta.\nReferencia:\nhttps://www.excelgoodies.com/blog/import-vs-directquery-vs-live-connection-power-bi-guide\nhttps://www.thedataschool.co.uk/zainul-abedin-natha/power-bi-storage-modes-explained-import- directquery-and-dual",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Import (Importación)"
+      },
+      {
+        "box": 2,
+        "value": "DirectQuery"
+      },
+      {
+        "box": 3,
+        "value": "Import (Importación)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q274",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes una columna llamada UnitsInStock como se muestra en el siguiente ejemplo.\nUnitsInStock tiene 75 valores no nulos, de los cuales 51 son únicos.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: 51\nUn visual de tabla mostrará los valores distintos agregados a la tabla.\nRecuadro 2: reducir\nSe reducen desde el número de valores (75) hasta el número de valores únicos (51).\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/create-reports/desktop-show-items-no-data",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "51"
+      },
+      {
+        "box": 2,
+        "value": "reducir"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q280",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 3,
+    "question": "Pregunta Hotspot\nTienes una tabla llamada Dim_Date que contiene las siguientes columnas.\nLa columna Date es del tipo de datos Fecha.\nTienes dos tablas llamadas Fact_Sales y Date que tienen las siguientes relaciones.\nLa tabla Fact_Sales contiene una columna DateKey del tipo de datos Número entero.\nCreas una medida llamada Sales que calcula la suma de una columna llamada Sales Amount en la tabla Fact_Sales.\nCreas un visual llamado Sales by Date que contiene el campo Date de la tabla Dim_Date y la medida Sales.\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Sí\nPara usar las funciones de inteligencia de tiempo de DAX, la tabla Dim_Date debe marcarse como tabla de fechas en Power BI. Esto requiere que la tabla tenga una columna con tipo de datos Fecha o Fecha/Hora, con valores únicos y no nulos, y que abarque años completos. Una vez marcada, la tabla Dim_Date debe relacionarse con la tabla Fact_Sales, a menudo usando USERELATIONSHIP para gestionar varias columnas de fecha como Order, Delivery y Ship Dates.\nPasos para garantizar que Dim_Date funcione para la inteligencia de tiempo:\nMarcar como tabla de fechas: en Power BI Desktop, haz clic derecho en Dim_Date en el panel de campos y selecciona Marcar como tabla de fechas.\nSeleccionar la columna de fecha: elige la columna específica de Dim_Date que contiene solo valores de fecha únicos.\nVerificar los requisitos: asegúrate de que la columna no tenga valores nulos y contenga fechas contiguas.\nGestionar relaciones múltiples: para OrderDateKey, DeliveryDateKey y ShipDateKey, crea relaciones activas/inactivas, usando USERELATIONSHIP en las medidas para calcular las ventas según el contexto de fecha deseado.\nRecuadro 2: Sí\nPara habilitar el uso del campo DateKey en una jerarquía de tiempo, debes marcar la tabla como tabla de fechas en Power BI. Esto garantiza que la tabla, probablemente Dim_Date, sea reconocida para la inteligencia de tiempo. La tabla debe contener una columna de fecha única y no nula, con fechas continuas, y debe marcarse para permitir el manejo adecuado de jerarquías como Año, Trimestre, Mes y Día.\nRecuadro 3: No\nReferencia:\nhttps://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables\nhttps://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Sí"
+      },
+      {
+        "box": 2,
+        "value": "Sí"
+      },
+      {
+        "box": 3,
+        "value": "No"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q285",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nEstás creando un modelo de datos de Microsoft Power BI que tiene las tablas que se muestran en la siguiente tabla.\nLa tabla Products está relacionada con la tabla ProductCategory a través de la columna ProductCategoryID.\nNecesitas garantizar que puedas analizar las ventas por categoría de producto.\n¿Cómo debes configurar las relaciones de Products a ProductCategory? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Uno a varios\nLas opciones de cardinalidad uno a varios y varios a uno son esencialmente iguales, y también son los tipos de cardinalidad más comunes.\nIncorrecto: una relación de varios a varios significa que ambas columnas pueden contener valores duplicados. Este tipo de cardinalidad se usa con poca frecuencia. Suele ser útil al diseñar requisitos de modelo complejos. Puedes usarla para relacionar hechos de varios a varios o para relacionar hechos de mayor granularidad. Por ejemplo, cuando los hechos de objetivos de venta se almacenan a nivel de categoría de producto y la tabla de dimensión de producto se almacena a nivel de producto.\nRecuadro 2: Único (Single)\nIncorrecto:\nTen en cuenta que las relaciones bidireccionales pueden afectar negativamente al rendimiento. Además, intentar configurar una relación bidireccional podría dar lugar a rutas de propagación de filtros ambiguas. En ese caso, Power BI Desktop podría no poder confirmar el cambio de relación y te alertará con un mensaje de error.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Uno a varios"
+      },
+      {
+        "box": 2,
+        "value": "Único (Single)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q286",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 3,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes el modelo de datos de Power BI que se muestra en el siguiente ejemplo.\nLa tabla Country contiene los siguientes datos.\nCreas dos roles de seguridad de nivel de fila (RLS) llamados Manager y CFO.\nPlaneas publicar el conjunto de datos en el servicio de Power BI.\nNecesitas crear expresiones DAX para los filtros de RLS. La solución debe cumplir los siguientes requisitos:\n- Cada manager debe ver únicamente los datos de las tablas Sales y\nHuman Resources correspondientes a su propio país.\n- Se debe impedir que el CFO vea los datos de la tabla Human Resources.\n- El CFO debe ver los datos de ventas de todos los países.\n¿Cómo debes completar las expresiones DAX para cumplir los requisitos? Para responder, arrastra las expresiones adecuadas a los destinos correctos. Cada expresión puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: False ()\nAgregar usuario CFO\n* Se debe impedir que el CFO vea los datos de la tabla Human Resources.\n* El CFO debe ver los datos de ventas de todos los países.\nRecuadro 2: [Email] = USERPRINCIPALNAME ()\nAgregar usuarios manager:\n* Cada manager debe ver únicamente los datos de las tablas Sales y Human Resources correspondientes a su propio país.",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "False ()"
+      },
+      {
+        "box": 2,
+        "value": "[Email] = USERPRINCIPALNAME ()"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q288",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nUsas Microsoft Power BI Desktop para revisar los datos que se muestran en el siguiente ejemplo.\nUsa los menús desplegables para seleccionar la opción de respuesta que completa cada afirmación según la información presentada en el gráfico.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Auto Date/Time (Fecha y hora automáticas)\nAuto Date/Time es una característica de Power BI que crea automáticamente una jerarquía de fecha (Año, Trimestre, Mes, Día) cuando hay presente una columna de fecha.\nEn la captura proporcionada, la tabla Date tiene una jerarquía generada automáticamente, lo que indica que Auto Date/Time estaba habilitada.\nMarcar una tabla como tabla de fechas desactiva Auto Date/Time, eliminando cualquier jerarquía de fecha generada automáticamente.\nRecuadro 2: La jerarquía de fecha MonthEndDate de la tabla Data\nSe usó Auto Date/Time; al eliminarla se eliminarán las jerarquías creadas automáticamente (por ejemplo, la jerarquía de fecha MonthEndDate).",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Auto Date/Time (Fecha y hora automáticas)"
+      },
+      {
+        "box": 2,
+        "value": "La jerarquía de fecha MonthEndDate de la tabla Data"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q294",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes un informe de Power BI.\nTienes las siguientes tablas.\nTienes la siguiente medida DAX.\nAccounts :=\nCALCULATE (\nDISTINCTCOUNT (Balances[AccountID]),\nLASTDATE ('Date'[Date])\nPara cada una de las siguientes afirmaciones, selecciona Sí si la afirmación es verdadera. En caso contrario, selecciona No.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: No\nMostrará el número total de cuentas que estaban activas únicamente en el último día del año.\nNota:\nDISTINCTCOUNT cuenta el número de valores distintos de una columna.\nLASTDATE devuelve la última fecha en el contexto actual para la columna de fechas especificada.\nRecuadro 2: No\nMostrará el número total de cuentas que estaban activas únicamente en el último día del mes.\nRecuadro 3: Sí\nReferencia:\nhttps://docs.microsoft.com/en-us/dax/distinctcount-function-dax https://docs.microsoft.com/en- us/dax/lastdate-function-dax",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "No"
+      },
+      {
+        "box": 2,
+        "value": "No"
+      },
+      {
+        "box": 3,
+        "value": "Sí"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q300",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "case",
+    "img_count": 2,
+    "question": "Caso práctico 1 - Litware, Inc.\nIntroducción\nLitware, Inc. es un minorista en línea que usa paneles e informes de Microsoft Power BI. La empresa planea aprovechar datos de bases de datos de Microsoft SQL Server, archivos de Microsoft Excel, archivos de texto y otros orígenes de datos.\nLitware usa Azure Active Directory (Azure AD) para autenticar a los usuarios.\nEntorno existente\nDatos de ventas\nLitware tiene datos de ventas en línea con el esquema SQL que se muestra en la siguiente tabla.\nEn la tabla Date, la columna dateid tiene el formato yyyymmdd y la columna month tiene el formato yyyymm. La columna week de la tabla Date y la columna weekid de la tabla Weekly_Returns tienen el formato yyyyww. La columna regionid solo puede ser gestionada por un único gerente de ventas.\nInquietudes sobre los datos\nTe preocupa la calidad y la integridad de los datos de ventas. Planeas verificar los datos de ventas en busca de montos de venta negativos.\nRequisitos de los informes\nLitware identifica los siguientes requisitos técnicos:\n- Los ejecutivos requieren un visual que muestre las ventas por región.\n- Los gerentes regionales requieren un visual para analizar las ventas y\ndevoluciones semanales.\n- Los gerentes de ventas deben poder ver únicamente los datos de venta de su propia región.\n- Los gerentes de ventas requieren un visual para analizar el\nrendimiento de ventas frente a los objetivos de venta.\n- El departamento de ventas requiere informes que contengan el número de transacciones de venta.\n- Los usuarios deben poder ver el mes en los informes como se muestra en\nel siguiente ejemplo: Feb 2020.\n- El departamento de atención al cliente requiere un visual que se pueda\nfiltrar tanto por mes de venta como por mes de envío de forma independiente.\n- La latencia máxima permitida para incluir transacciones en los informes es\nde cinco minutos.\nPregunta Hotspot\nNecesitas crear una visualización que cumpla los requisitos de informes de los gerentes de ventas.\n¿Cómo debes crear la visualización? Para responder, selecciona las opciones adecuadas en el área de respuesta. NOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nEscenario: Los gerentes de ventas requieren un visual para analizar el rendimiento de ventas frente a los objetivos de venta.\nRecuadro 1: KPI\nUn Indicador Clave de Rendimiento (KPI) es una señal visual que comunica el grado de avance hacia una meta medible.\nRecuadro 2: Sales[sales_amount]\nRecuadro 3: Date[month]\nTime > FiscalMonth. Este valor representará la tendencia.\nRecuadro 4: Targets[sales_target]\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "KPI"
+      },
+      {
+        "box": 2,
+        "value": "Sales[sales_amount]"
+      },
+      {
+        "box": 3,
+        "value": "Date[month]"
+      },
+      {
+        "box": 4,
+        "value": "Targets[sales_target]"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q307",
+    "lang": "es",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta de Arrastrar y Soltar\nEn el Editor de Power Query, tienes tres consultas llamadas ProductCategory, ProductSubCategory y Product.\nTodo Product tiene un ProductSubCategory.\nNo todo ProductSubCategory tiene un ProductCategory padre.\nNecesitas combinar las tres consultas en una sola consulta. La solución debe garantizar el mejor rendimiento en Power Query.\n¿Cómo debes combinar las tablas? Para responder, arrastra los tipos de combinación adecuados a las consultas correctas. Cada tipo de combinación puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Inner (interna)\nTodo Product tiene un ProductSubCategory.\nSe necesita una combinación estándar.\nUno de los tipos de combinación disponibles en el cuadro de diálogo Merge de Power Query es la combinación interna (inner join), que trae únicamente las filas coincidentes de ambas tablas, izquierda y derecha.\nRecuadro 2: Left outer (externa izquierda)\nNo todo ProductSubCategory tiene un ProductCategory padre.\nUno de los tipos de combinación disponibles en el cuadro de diálogo Merge de Power Query es la combinación externa izquierda (left outer join), que conserva todas las filas de la tabla izquierda y trae las filas coincidentes de la tabla derecha.\nReferencia:\nhttps://docs.microsoft.com/en-us/power-query/merge-queries-inner\nhttps://docs.microsoft.com/en-us/power-query/merge-queries-left-outer",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Inner (interna)"
+      },
+      {
+        "box": 2,
+        "value": "Left outer (externa izquierda)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q308",
+    "lang": "es",
+    "domain": "deploy",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nTienes dos áreas de trabajo de Power BI llamadas WorkspaceA y WorkspaceB. WorkspaceA contiene dos conjuntos de datos llamados Sales y HR.\nNecesitas proporcionar a un usuario llamado User1 acceso a WorkspaceB. La solución debe cumplir los siguientes requisitos:\n- Crear informes que usen el conjunto de datos HR.\n- Publicar los informes en WorkspaceB.\n- Impedir la posibilidad de modificar el conjunto de datos HR.\n- Impedir la posibilidad de agregar usuarios a las áreas de trabajo.\n¿Qué debes hacer? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Asignar a User1 permisos Build para el conjunto de datos HR.\nPermisos más granulares\nPower BI ofrece el permiso Build como complemento a los permisos existentes, Read y Reshare. Todos los usuarios que ya tenían permiso Read para conjuntos de datos mediante permisos de aplicación, uso compartido o acceso al área de trabajo en ese momento, también obtuvieron el permiso Build para esos mismos conjuntos de datos. Obtuvieron el permiso Build automáticamente porque el permiso Read ya les otorgaba el derecho de crear contenido nuevo sobre el conjunto de datos, mediante Analizar en Excel o Exportar.\nRecuadro 2: Asignar a los usuarios el rol Contributor para WorkspaceB\nContributor puede publicar informes en el área de trabajo y eliminar contenido.\nContributor no puede agregar miembros a un área de trabajo.\nReferencia:\nhttps://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Asignar a User1 permisos Build para el conjunto de datos HR."
+      },
+      {
+        "box": 2,
+        "value": "Asignar a los usuarios el rol Contributor para WorkspaceB"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q309",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "hotspot",
+    "img_count": 1,
+    "question": "Pregunta Hotspot\nEstás usando el Analizador de rendimiento (Performance analyzer) para analizar el rendimiento de un visual en un informe de Power BI.\nNecesitas identificar la siguiente información de registro:\n- El tiempo empleado en recuperar datos de un origen\n- El tiempo necesario para esperar a que otros visuales terminen\n¿Qué categorías de tareas debes revisar? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: DAX Query\nPara determinar el tiempo empleado en recuperar datos de un origen en un informe de Power BI usando el Analizador de rendimiento, debes revisar la categoría de tarea DAX Query. Esta categoría mide la duración entre el momento en que el visual envía una consulta al modelo de datos y el momento en que el modelo devuelve los resultados.\nDAX Query: tiempo empleado en ejecutar cálculos u obtener datos.\nRecuadro 2: Other (Otro)\nPara analizar el tiempo que un visual necesita esperar a que otros visuales terminen, debes revisar la categoría de tarea Other en el Analizador de rendimiento de Power BI.\nReferencia:\nhttps://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "DAX Query"
+      },
+      {
+        "box": 2,
+        "value": "Other (Otro)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q312",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nTienes un modelo semántico de Power BI que contiene la siguiente tabla llamada Employees.\nUn empleado se considera activo si la columna TermDate de ese empleado no contiene ningún valor.\nNecesitas crear una medida DAX que cuente el número de empleados activos.\n¿Cómo debes completar la expresión DAX? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: CALCULATE\nCALCULATE evalúa una expresión en un contexto de filtro modificado.\nNota: también existe la función CALCULATETABLE. Realiza exactamente la misma función, salvo que modifica el contexto de filtro aplicado a una expresión que devuelve un objeto de tipo tabla.\nRecuadro 2: IsBlank\nBlank es un marcador de posición para \"sin valor\" o \"valor desconocido\".\nPara simplificar la creación de aplicaciones, las funciones IsBlank y Coalesce comprueban tanto valores en blanco como cadenas vacías.\nLa función IsBlank comprueba si hay un valor en blanco o una cadena vacía. La comprobación incluye cadenas vacías para facilitar la creación de aplicaciones, ya que algunos orígenes de datos y controles usan una cadena vacía cuando no hay ningún valor presente.\nReferencia:\nhttps://learn.microsoft.com/en-us/dax/calculate-function-dax\nhttps://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-isblank-isempty",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "CALCULATE"
+      },
+      {
+        "box": 2,
+        "value": "IsBlank"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q313",
+    "lang": "es",
+    "domain": "model",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nEstás creando un informe analítico que consumirá datos de las tablas que se muestran en la siguiente tabla.\nExiste una relación entre las tablas.\nNo hay requisitos de informes sobre employee_id ni employee_photo.\nNecesitas optimizar el modelo de datos.\n¿Qué debes configurar para employee_id y employee_photo? Para responder, selecciona las opciones adecuadas en el área de respuesta.",
+    "key": "Explicación:\nRecuadro 1: Hide (Ocultar)\nSe necesita en la relación, por lo que no se puede eliminar.\nRecuadro 2: Delete (Eliminar)\nReferencia:\nhttps://community.powerbi.com/t5/Desktop/How-to-Hide-a-Column-in-power-Bi/m-p/414470",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Hide (Ocultar)"
+      },
+      {
+        "box": 2,
+        "value": "Delete (Eliminar)"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q315",
+    "lang": "es",
+    "domain": "deploy",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta de Arrastrar y Soltar\nTienes un área de trabajo de Microsoft Power BI.\nNecesitas otorgar a los usuarios las capacidades que se muestran en la siguiente tabla.\nLa solución debe usar el principio de mínimo privilegio.\n¿Qué rol de usuario debes asignar a cada usuario? Para responder, arrastra los roles adecuados a los usuarios correctos. Cada rol puede usarse una vez, más de una vez o ninguna. Es posible que debas arrastrar la barra divisoria entre paneles o desplazarte para ver el contenido.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Member\nRespuestas incorrectas:\nLos Contributors pueden actualizar los metadatos de la aplicación, pero no pueden publicar una nueva aplicación ni cambiar quién tiene permiso sobre ella.\nRecuadro 2: Contributor\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Member"
+      },
+      {
+        "box": 2,
+        "value": "Contributor"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q316",
+    "lang": "es",
+    "domain": "prepare",
+    "kind": "hotspot",
+    "img_count": 2,
+    "question": "Pregunta Hotspot\nUsas el Editor de Power Query para crear una consulta llamada Products.\nProducts devuelve los resultados que se muestran en la siguiente tabla.\nNecesitas dar forma a los datos para mostrar una única combinación de ProductCategory y ProductID en cada fila.\n¿Cómo debes configurar la columna ProductIDList? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nRecuadro 1: Por delimitador (By delimiter)\nEn el Editor de Power Query, puedes usar la función Dividir columna por delimitador y sus opciones avanzadas para dividir una columna de valores delimitados en varias filas.\nRecuadro 2: Establecer Dividir en como Filas\nEl siguiente proceso da como resultado una tabla donde cada fila contiene una combinación única de Product Category y ProductID.\nPasos para dividir una columna en filas usando Power Query\n1. Selecciona la columna: en el Editor de Power Query, haz clic en el encabezado de la columna \"ProductIDList\" para seleccionarla.\n2. Accede a Dividir columna: ve a la pestaña Inicio, haz clic en la flecha desplegable junto a Dividir columna y selecciona Por delimitador. (Alternativamente, puedes hacer clic derecho en el encabezado de la columna y elegir Dividir columna > Por delimitador).\n*-> 3. Configura el delimitador: los valores de ProductIDValues en tu ejemplo están dentro de llaves y separados por una coma y un espacio (por ejemplo, {1, 4, ...}).\n3a. En el cuadro de diálogo Dividir una columna por delimitador, selecciona o escribe el delimitador usado para separar los ID. En este caso, deberás usar un delimitador personalizado de una coma seguida de un espacio (, ).\n3b. También debes especificar que se divida en Cada aparición del delimitador.\n*-> 4. Establece Dividir en como Filas: es fundamental que, en las opciones avanzadas, selecciones la opción Filas en el menú desplegable Dividir en. El valor predeterminado suele ser Columnas, así que cambiarlo a Filas es el paso clave para lograr el resultado deseado.\n5. Confirma: haz clic en Aceptar para aplicar la transformación. Power Query expandirá cada valor de ProductID en su propia fila, repitiendo automáticamente el valor correspondiente de Product Category en cada nueva fila.\nReferencia:\nhttps://learn.microsoft.com/en-us/power-query/split-columns-delimiter",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Por delimitador (By delimiter)"
+      },
+      {
+        "box": 2,
+        "value": "Establecer Dividir en como Filas"
+      }
+    ]
+  },
+  {
+    "sim_id": "Q318",
+    "lang": "es",
+    "domain": "visualize",
+    "kind": "case",
+    "img_count": 2,
+    "question": "Caso práctico 1 - Litware, Inc.\nIntroducción\nLitware, Inc. es un minorista en línea que usa paneles e informes de Microsoft Power BI. La empresa planea aprovechar datos de bases de datos de Microsoft SQL Server, archivos de Microsoft Excel, archivos de texto y otros orígenes de datos.\nLitware usa Azure Active Directory (Azure AD) para autenticar a los usuarios.\nEntorno existente\nDatos de ventas\nLitware tiene datos de ventas en línea con el esquema SQL que se muestra en la siguiente tabla.\nEn la tabla Date, la columna dateid tiene el formato yyyymmdd y la columna month tiene el formato yyyymm. La columna week de la tabla Date y la columna weekid de la tabla Weekly_Returns tienen el formato yyyyww. La columna regionid solo puede ser gestionada por un único gerente de ventas.\nInquietudes sobre los datos\nTe preocupa la calidad y la integridad de los datos de ventas. Planeas verificar los datos de ventas en busca de montos de venta negativos.\nRequisitos de los informes\nLitware identifica los siguientes requisitos técnicos:\n- Los ejecutivos requieren un visual que muestre las ventas por región.\n- Los gerentes regionales requieren un visual para analizar las ventas y\ndevoluciones semanales.\n- Los gerentes de ventas deben poder ver únicamente los datos de venta de su propia región.\n- Los gerentes de ventas requieren un visual para analizar el\nrendimiento de ventas frente a los objetivos de venta.\n- El departamento de ventas requiere informes que contengan el número de transacciones de venta.\n- Los usuarios deben poder ver el mes en los informes como se muestra en\nel siguiente ejemplo: Feb 2020.\n- El departamento de atención al cliente requiere un visual que se pueda\nfiltrar tanto por mes de venta como por mes de envío de forma independiente.\n- La latencia máxima permitida para incluir transacciones en los informes es\nde cinco minutos.\nPregunta Hotspot\nNecesitas crear una visualización de KPI que cumpla los requisitos de informes de los gerentes de ventas.\n¿Cómo debes crear la visualización? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
+    "key": "Explicación:\nEscenario: Los gerentes de ventas requieren un visual para analizar el rendimiento de ventas frente a los objetivos de venta.\nRecuadro 1: Sales[sales_amount]\nRecuadro 2: Date[month]\nTime > FiscalMonth. Este valor representará la tendencia.\nRecuadro 3: Targets[sales_target]\nReferencia:\nhttps://docs.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-kpi",
+    "boxes": [
+      {
+        "box": 1,
+        "value": "Sales[sales_amount]"
+      },
+      {
+        "box": 2,
+        "value": "Date[month]"
+      },
+      {
+        "box": 3,
+        "value": "Targets[sales_target]"
+      }
+    ]
+  }
+]

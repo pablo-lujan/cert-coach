@@ -1,0 +1,35 @@
+[
+  {
+    "target": "q_15fd6d460eea167a86254df6f729aa56",
+    "status": "corrected",
+    "corrected_answer": ["C", "E"],
+    "confidence": "high",
+    "pass": "medium-pass",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-onelake-security",
+    "note": "Least privilege for folder-only access: share the lakehouse item (Read) and grant a OneLake data access role scoped to /Files/RegionA. A workspace Viewer role grants ReadAll/DefaultReader, which is broader than the requirement."
+  },
+  {
+    "target": "q_c44ebbe1f9f5052f718195a4473953d2",
+    "status": "confirmed",
+    "confidence": "high",
+    "pass": "medium-pass",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/monitor-using-dmv",
+    "note": "Fabric Warehouse exposes sys.dm_exec_requests; the PDW DMVs belong to Synapse dedicated SQL pools."
+  },
+  {
+    "target": "q_e724f1e8e171ae7ede6d513667b870d4",
+    "status": "confirmed",
+    "confidence": "high",
+    "pass": "medium-pass",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql",
+    "note": "CTAS creates the table from the query and inherits column types in one operation."
+  },
+  {
+    "target": "q_1b30eabe71cd3561bf9524f6e6ca5de8",
+    "status": "confirmed",
+    "confidence": "high",
+    "pass": "medium-pass",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/workspace-identity",
+    "note": "Contributor on the Entra group is least-privilege for item authoring; a workspace identity gives the workspace a managed identity for the storage account."
+  }
+]

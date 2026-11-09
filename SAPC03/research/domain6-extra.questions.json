@@ -1,0 +1,182 @@
+[
+  {
+    "node": "data_storage_db",
+    "stem": "A retail company has sales data in an S3 data lake. Business analysts must build and share interactive dashboards with drill-down, and those dashboards must be embeddable in an internal web portal. The team has no dashboard tooling today. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Amazon QuickSight datasets and dashboards, embedded in the portal" },
+      { "value": "B", "text": "Amazon Athena queries with results exported to Excel for distribution" },
+      { "value": "C", "text": "Amazon Redshift with queries run manually by each analyst" },
+      { "value": "D", "text": "Amazon OpenSearch Service with OpenSearch Dashboards over the sales data" }
+    ],
+    "answer": ["A"],
+    "explanation": "QuickSight is the BI/dashboard layer: it connects to sources, builds interactive dashboards, and embeds them. Key A is correct because dashboarding and embedding are exactly QuickSight's job. B is the 'Athena + Excel' rival: Athena is a query engine that returns result sets, not a managed dashboard, so an export-to-Excel workflow has no interactive drill-down, no sharing model, and no embedding. C confuses a warehouse (Redshift stores and queries data, but has no dashboard layer). D confuses search analytics (OpenSearch Dashboards) with business BI over a data lake.",
+    "source_url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "Amazon Quick Sight – Interactive data visualization and business intelligence. Connect to data sources, build dashboards, and embed analytics in applications."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "An analytics team's dashboard queries a Redshift warehouse directly on every page load, which is slow and runs up per-query charges. The team wants fast dashboard response without re-querying the source for data that has not changed. Which QuickSight feature meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Import the dataset into SPICE so the in-memory engine serves the dashboard" },
+      { "value": "B", "text": "Keep the dashboard on a direct query to the Redshift cluster" },
+      { "value": "C", "text": "Schedule an Athena query to cache results into an S3 bucket" },
+      { "value": "D", "text": "Replicate the warehouse into a second Redshift cluster for reads" }
+    ],
+    "answer": ["A"],
+    "explanation": "SPICE is QuickSight's in-memory calculation engine that serves data fast and reuses it without re-querying a per-query source. Key A is correct because importing into SPICE removes the per-render source query. B is the direct-query rival — it is exactly the slow, charge-accruing path the team is trying to escape. C confuses Athena/S3 caching for QuickSight's own SPICE mechanism. D confuses horizontal read scaling (a second cluster) for an in-memory serving cache; it also still queries a warehouse on every render.",
+    "source_url": "https://docs.aws.amazon.com/quick/latest/userguide/spice.html",
+    "confidence": "high",
+    "doc_quote": "SPICE (Super-fast, Parallel, In-memory Calculation Engine) is the robust in-memory engine that Amazon Quick Sight uses. It's engineered to rapidly perform advanced calculations and serve data."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "A company's content-management application is written against MongoDB, using its drivers and document queries. The team must move it onto a managed AWS database without rewriting the application code. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "Amazon DocumentDB with MongoDB compatibility" },
+      { "value": "B", "text": "Amazon DynamoDB with a document data model" },
+      { "value": "C", "text": "Amazon RDS for PostgreSQL with a JSON column type" },
+      { "value": "D", "text": "Self-managed MongoDB on Amazon EC2 instances" }
+    ],
+    "answer": ["A"],
+    "explanation": "DocumentDB runs the same drivers and tools as MongoDB, so a MongoDB application moves without a rewrite. Key A is correct because the hard constraint is 'no code changes', and only DocumentDB speaks the MongoDB protocol as a managed service. B is the DynamoDB rival: it is NoSQL but uses its own API, so 'a document data model' is not MongoDB compatibility — the move is a rewrite. C confuses a relational JSON column for a document database with the MongoDB API. D is MongoDB but self-managed, so it is not 'managed'.",
+    "source_url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "With Amazon DocumentDB, you can run the same application code and use the same drivers and tools that you use with MongoDB."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "A regulated workload stores documents and needs its database storage replicated across multiple Availability Zones so that losing one AZ loses no data, while remaining MongoDB-compatible. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "Amazon DocumentDB, which replicates six copies of data across three Availability Zones" },
+      { "value": "B", "text": "Amazon DynamoDB with multi-Region global tables" },
+      { "value": "C", "text": "Amazon RDS for MySQL in a Multi-AZ deployment" },
+      { "value": "D", "text": "MongoDB Community on a single EC2 instance in one Availability Zone" }
+    ],
+    "answer": ["A"],
+    "explanation": "DocumentDB's storage layer replicates six copies of data across three Availability Zones, so a single-AZ loss loses no data, and it stays MongoDB-compatible. Key A is correct because it satisfies both durability and compatibility. B is the DynamoDB rival: global tables give multi-Region HA but are not MongoDB-compatible, so it fails the compatibility constraint. C confuses relational Multi-AZ HA for a MongoDB-compatible document store. D is a single node in one AZ — neither durable nor managed.",
+    "source_url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "The Amazon DocumentDB architecture separates storage and compute. For the storage layer, Amazon DocumentDB replicates six copies of your data across three AWS Availability Zones."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "An IoT platform ingests millions of sensor readings per day. The team wants to keep recent data fast in memory while automatically moving older data to a cheaper tier, and query both tiers through one SQL interface. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Amazon Timestream with a memory store and a magnetic store" },
+      { "value": "B", "text": "Amazon DynamoDB with TTL to expire old records" },
+      { "value": "C", "text": "Amazon RDS for PostgreSQL with table partitioning" },
+      { "value": "D", "text": "Amazon ElastiCache for Redis holding only the recent data" }
+    ],
+    "answer": ["A"],
+    "explanation": "Timestream's defining trait is automatic lifecycle tiering — a memory store for recent data and a magnetic store for historical data — with one SQL engine querying both tiers. Key A is correct because that is exactly the stated requirement. B is the DynamoDB rival: TTL deletes old items rather than tiering them, and DynamoDB has no time-series SQL analytics across a hot/cold split. C confuses manual relational partitioning for purpose-built automatic tiering. D is a cache, not a database — it holds recent data only and drops history instead of tiering it.",
+    "source_url": "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+    "confidence": "high",
+    "doc_quote": "It offers storage tiering, with a memory store for recent data and a magnetic store for historical data."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "A monitoring team stores per-second CPU and memory metrics and must compute trends, smoothing, and interpolation across time windows with SQL, without managing any servers. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "Amazon Timestream with built-in time-series analytics functions" },
+      { "value": "B", "text": "Amazon DynamoDB with hand-built aggregation jobs" },
+      { "value": "C", "text": "Amazon CloudWatch Logs with Logs Insights queries" },
+      { "value": "D", "text": "Amazon RDS for PostgreSQL with recursive CTEs" }
+    ],
+    "answer": ["A"],
+    "explanation": "Timestream is serverless and has built-in time-series functions (smoothing, approximation, interpolation) reachable from SQL. Key A is correct because the requirement is serverless time-series analytics. B is the DynamoDB rival: key-value storage has no time-series analytics functions, so the team would hand-roll aggregation. C confuses log-text querying (Logs Insights) for numeric time-series analytics. D confuses generic relational SQL (CTEs) for purpose-built time-series functions; it also requires managing a server.",
+    "source_url": "https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html",
+    "confidence": "high",
+    "doc_quote": "You can quickly analyze time series data using SQL, with built-in time series functions for smoothing, approximation, and interpolation."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "An operations team needs to search continuously generated application logs with full-text queries, fuzzy matching, and relevance ranking, and to visualise them in dashboards. Which solution meets these requirements MOST cost-effectively?",
+    "options": [
+      { "value": "A", "text": "Amazon OpenSearch Service with OpenSearch Dashboards" },
+      { "value": "B", "text": "Amazon CloudWatch Logs with Logs Insights queries" },
+      { "value": "C", "text": "Amazon Athena over logs exported to S3" },
+      { "value": "D", "text": "Amazon Kinesis Data Streams for log ingestion and replay" }
+    ],
+    "answer": ["A"],
+    "explanation": "OpenSearch is a search-and-analytics engine for log analytics with full-text search, relevance, fuzzy matching, and Dashboards. Key A is correct because those are exactly its use cases. B is the CloudWatch Logs rival: it collects and stores logs and runs Insights queries, but it is not a full-text search engine, so it lacks relevance ranking and fuzzy matching. C is the Athena rival: SQL over S3 logs does not index for search relevance. D confuses transport (Kinesis ingests and replays streams) with search and visualisation.",
+    "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "OpenSearch is a fully open-source search and analytics engine for use cases such as log analytics, real-time application monitoring, and clickstream analysis."
+  },
+  {
+    "node": "data_storage_db",
+    "stem": "An e-commerce site needs product search with relevance ranking, typo tolerance, and faceted filtering over millions of catalogue items, delivered by a managed service. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "Amazon OpenSearch Service domain for the product catalogue" },
+      { "value": "B", "text": "Amazon CloudWatch Logs storing the catalogue and querying with Insights" },
+      { "value": "C", "text": "Amazon DynamoDB with a search index on the item table" },
+      { "value": "D", "text": "Self-managed Elasticsearch on EC2 instances" }
+    ],
+    "answer": ["A"],
+    "explanation": "OpenSearch Service is a managed service for search with relevance, typo tolerance (fuzzy matching), and faceting (aggregations), which product search needs. Key A is correct because it provides full-text search as a managed service. B is the CloudWatch Logs rival: it stores operational logs, not a searchable product catalogue with relevance ranking. C is the DynamoDB rival: key-value storage has no relevance-ranked or fuzzy full-text search. D provides the search engine but is self-managed, so it is not 'managed'.",
+    "source_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+    "confidence": "high",
+    "doc_quote": "Amazon OpenSearch Service is a managed service that makes it easy to deploy, operate, and scale OpenSearch clusters in the AWS Cloud."
+  },
+  {
+    "node": "arch_cloud_design",
+    "stem": "A startup's developers want to deploy a Python web application by uploading code, and have AWS automatically provision servers, load balancing, and auto scaling while they focus on application code. They want the least infrastructure management. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "AWS Elastic Beanstalk, which provisions and manages the environment" },
+      { "value": "B", "text": "AWS CloudFormation with an EC2, ELB, and Auto Scaling template" },
+      { "value": "C", "text": "Amazon ECS on Fargate with a task definition" },
+      { "value": "D", "text": "Amazon EC2 instances configured by a bootstrap script" }
+    ],
+    "answer": ["A"],
+    "explanation": "Elastic Beanstalk takes application code and provisions the environment — EC2, load balancing, health monitoring, and scaling — so the team manages code, not infrastructure. Key A is correct because that abstraction is Beanstalk's whole purpose. B is the CloudFormation rival: infrastructure-as-code gives full control but requires the team to author and manage every resource, not 'upload code and go'. C confuses container orchestration (ECS/Fargate still needs container packaging and task definitions you operate) with a managed application platform. D is fully manual — no managed capacity, health, or scaling.",
+    "source_url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+    "confidence": "high",
+    "doc_quote": "With Elastic Beanstalk you can deploy web applications into the AWS Cloud on a variety of supported platforms. You build and deploy your applications. Elastic Beanstalk provisions Amazon EC2 instances or EKS clusters, configures load balancing, sets up health monitoring, and dynamically scales your environment."
+  },
+  {
+    "node": "arch_cloud_design",
+    "stem": "A company runs a long-running Java web application and wants a managed platform to handle capacity, health, and patching, while the team still needs to access the underlying EC2 instances to install a monitoring agent. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "AWS Elastic Beanstalk, which provisions and manages EC2 instances you can configure" },
+      { "value": "B", "text": "AWS Lambda with a custom Java runtime" },
+      { "value": "C", "text": "AWS Fargate with a task definition" },
+      { "value": "D", "text": "AWS CloudFormation deploying EC2 with a manual agent-install script" }
+    ],
+    "answer": ["A"],
+    "explanation": "Elastic Beanstalk provisions real EC2 instances and manages capacity, health, and scaling while you retain access to the hosts to install agents. Key A is correct because it combines a managed platform with host-level customisation. B is the serverless rival: Lambda has no host to configure and is wrong for a long-running, stateful app needing an installed agent. C is the container rival: Fargate abstracts the host away, so there is no instance to install an agent on. D is the CloudFormation rival: it provisions resources but does not manage health or patching — the team builds the platform itself.",
+    "source_url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+    "confidence": "high",
+    "doc_quote": "Elastic Beanstalk provisions Amazon EC2 instances or EKS clusters, configures load balancing, sets up health monitoring, and dynamically scales your environment."
+  },
+  {
+    "node": "identity_security",
+    "stem": "A company is moving Windows workloads to AWS. The applications need Active Directory features — domain-joining EC2 instances, Group Policy, Kerberos authentication, and SQL Server Always On — and there is no existing on-premises AD to reuse. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "AWS Managed Microsoft AD in AWS Directory Service" },
+      { "value": "B", "text": "AWS IAM Identity Center with users imported from a CSV" },
+      { "value": "C", "text": "AWS Directory Service AD Connector" },
+      { "value": "D", "text": "Amazon Cognito user pool for the Windows applications" }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS Managed Microsoft AD is an actual Windows Server Active Directory managed by AWS, providing domain join, Group Policy, Kerberos/LDAP, and AD-aware apps such as SQL Server Always On. Key A is correct because the requirement is a real AD, with no on-prem directory to extend. B is the IAM Identity Center rival: it is SSO/federation, not a directory, so it cannot domain-join an instance or provide Group Policy. C is the AD Connector rival: it proxies an existing on-prem AD, which the scenario explicitly lacks. D confuses consumer identity (Cognito) for Windows domain workloads.",
+    "source_url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+    "confidence": "high",
+    "doc_quote": "AWS Directory Service for Microsoft Active Directory is powered by an actual Microsoft Windows Server Active Directory (AD), managed by AWS in the AWS Cloud."
+  },
+  {
+    "node": "identity_security",
+    "stem": "A company has an on-premises Microsoft AD and wants its AWS applications — WorkSpaces and EC2 domain join — to authenticate users with the existing on-premises credentials, without hosting a second directory in AWS. Which solution meets these requirements MOST operationally efficiently?",
+    "options": [
+      { "value": "A", "text": "AWS Directory Service AD Connector" },
+      { "value": "B", "text": "AWS IAM Identity Center connected to the on-premises AD" },
+      { "value": "C", "text": "AWS Managed Microsoft AD with a forest trust to on-premises" },
+      { "value": "D", "text": "AWS Directory Service Simple AD" }
+    ],
+    "answer": ["A"],
+    "explanation": "AD Connector is a proxy that forwards sign-in requests to the existing on-premises AD, so AWS apps authenticate with on-prem credentials without directory sync or hosting a new directory. Key A is correct because the requirement is to reuse an existing on-prem directory with minimal infrastructure. B is the IAM Identity Center rival: it federates access to AWS accounts and SaaS apps, not authentication of AD-aware apps against on-prem AD. C is the Managed AD rival: it builds a whole new cloud directory plus a trust, which is more than the requirement asks. D is a standalone Samba directory that cannot use on-prem users.",
+    "source_url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
+    "confidence": "high",
+    "doc_quote": "AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, Amazon Quick, and Amazon EC2 for Windows Server instances, to your existing on-premises Microsoft Active Directory."
+  }
+]

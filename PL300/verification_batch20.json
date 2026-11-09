@@ -1,0 +1,10 @@
+[
+  {
+    "target": "q_078b3ab4492a332c34a6280d56d429e7",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "source_url": "https://learn.microsoft.com/en-us/dax/distinctcount-function-dax",
+    "confidence": "high",
+    "note": "Corrected from a COUNTA measure to a DISTINCTCOUNT measure. The item states that Orders are uniquely identified by Order ID and that each order can have multiple order lines, so counting rows (COUNTA over the line-level Order ID) counts lines, not orders. The DISTINCTCOUNT doc is explicit: it counts distinct values in a column, and its worked example is exactly counting the number of distinct sales orders."
+  }
+]

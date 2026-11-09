@@ -1,0 +1,3651 @@
+{
+ "persona": "b",
+ "cert": "DATABRICKSDA",
+ "seeds": 20,
+ "sessions": 3,
+ "questionsPerSession": 80,
+ "learn": 0.7,
+ "llmCalls": 0,
+ "final": {
+  "coachMean": 0.808,
+  "truthMean": 0.8723,
+  "biasMean": -0.0643,
+  "biasSd": 0.024,
+  "mae": 0.0643,
+  "coverageMean": 0.882
+ },
+ "readinessAnnounced": {
+  "runs": 1,
+  "share": 0.05,
+  "truthWhenAnnouncedMean": 0.8334,
+  "worstTruthWhenAnnounced": 0.8334
+ },
+ "calibrationByCoverage": [
+  {
+   "coverage": "0-40%",
+   "n": 83,
+   "bias": 0.0434,
+   "biasSeen": -0.0407
+  },
+  {
+   "coverage": "40-60%",
+   "n": 82,
+   "bias": -0.0384,
+   "biasSeen": -0.0802
+  },
+  {
+   "coverage": "60-80%",
+   "n": 164,
+   "bias": -0.0531,
+   "biasSeen": -0.072
+  },
+  {
+   "coverage": "80-101%",
+   "n": 151,
+   "bias": -0.0532,
+   "biasSeen": -0.0614
+  }
+ ],
+ "runs": [
+  {
+   "seed": 1,
+   "asked": 240,
+   "finalCoach": 0.7952,
+   "finalTruth": 0.8624,
+   "coverage": 0.879,
+   "bias": -0.0672,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.0989,
+     "coach": 0.6026,
+     "truth": 0.6208402838034189,
+     "truthSeen": 0.7520765820895522
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1868,
+     "coach": 0.6562,
+     "truth": 0.6570464956957266,
+     "truthSeen": 0.7728682164444444
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.745,
+     "truth": 0.6865915404012344,
+     "truthSeen": 0.7827343310622221
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3626,
+     "coach": 0.8184,
+     "truth": 0.7305132206744088,
+     "truthSeen": 0.8053688491105669
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4286,
+     "coach": 0.7093,
+     "truth": 0.751902756383094,
+     "truthSeen": 0.8218232471315707
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4945,
+     "coach": 0.675,
+     "truth": 0.7737361369116832,
+     "truthSeen": 0.8304011743066365
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5604,
+     "coach": 0.6922,
+     "truth": 0.7957077218324012,
+     "truthSeen": 0.8371058341164481
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5934,
+     "coach": 0.7424,
+     "truth": 0.807934103425019,
+     "truthSeen": 0.8477739363530797
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6154,
+     "coach": 0.7274,
+     "truth": 0.7884960769956519,
+     "truthSeen": 0.8176217021005961
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6484,
+     "coach": 0.738,
+     "truth": 0.8001310659332642,
+     "truthSeen": 0.8300081844228845
+    },
+    {
+     "asked": 110,
+     "coverage": 0.7033,
+     "coach": 0.7511,
+     "truth": 0.8214103723615881,
+     "truthSeen": 0.8435187863258128
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7473,
+     "coach": 0.759,
+     "truth": 0.8344698668827688,
+     "truthSeen": 0.8503672465410499
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7692,
+     "coach": 0.7627,
+     "truth": 0.8400004346711812,
+     "truthSeen": 0.8572394642469371
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7802,
+     "coach": 0.7687,
+     "truth": 0.8437075537317839,
+     "truthSeen": 0.8622451505810067
+    },
+    {
+     "asked": 150,
+     "coverage": 0.8022,
+     "coach": 0.761,
+     "truth": 0.848325659115796,
+     "truthSeen": 0.8694955624428167
+    },
+    {
+     "asked": 160,
+     "coverage": 0.8132,
+     "coach": 0.7673,
+     "truth": 0.854052898448404,
+     "truthSeen": 0.869954751732004
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8242,
+     "coach": 0.7622,
+     "truth": 0.825131705737868,
+     "truthSeen": 0.8378704211505545
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8352,
+     "coach": 0.7642,
+     "truth": 0.8335897101543547,
+     "truthSeen": 0.8474414843650249
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8462,
+     "coach": 0.7898,
+     "truth": 0.8411493400073148,
+     "truthSeen": 0.8543400207809904
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8571,
+     "coach": 0.7792,
+     "truth": 0.8473250666234381,
+     "truthSeen": 0.8592022989129825
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8681,
+     "coach": 0.7904,
+     "truth": 0.8536396697594631,
+     "truthSeen": 0.8638190329281988
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8791,
+     "coach": 0.8073,
+     "truth": 0.8578743102129475,
+     "truthSeen": 0.8674655503681723
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8791,
+     "coach": 0.8041,
+     "truth": 0.8605811286639953,
+     "truthSeen": 0.8700474209591776
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8791,
+     "coach": 0.7952,
+     "truth": 0.8624133248573297,
+     "truthSeen": 0.872081504247632
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "asked": 240,
+   "finalCoach": 0.7654,
+   "finalTruth": 0.872,
+   "coverage": 0.846,
+   "bias": -0.1066,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.6444,
+     "truth": 0.6288960354700855,
+     "truthSeen": 0.7045192592592594
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2198,
+     "coach": 0.6746,
+     "truth": 0.6766373122356241,
+     "truthSeen": 0.7584926825992983
+    },
+    {
+     "asked": 30,
+     "coverage": 0.3077,
+     "coach": 0.6468,
+     "truth": 0.7041795827669061,
+     "truthSeen": 0.7611097363761403
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3846,
+     "coach": 0.6648,
+     "truth": 0.7386605802176875,
+     "truthSeen": 0.7831569870517896
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4505,
+     "coach": 0.6652,
+     "truth": 0.7592514185024795,
+     "truthSeen": 0.7984329930813888
+    },
+    {
+     "asked": 60,
+     "coverage": 0.5055,
+     "coach": 0.6871,
+     "truth": 0.7713872594566001,
+     "truthSeen": 0.8091347174457817
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5604,
+     "coach": 0.7011,
+     "truth": 0.7838478827313899,
+     "truthSeen": 0.814759503478864
+    },
+    {
+     "asked": 80,
+     "coverage": 0.6044,
+     "coach": 0.699,
+     "truth": 0.7945583934776735,
+     "truthSeen": 0.8233787401571285
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6264,
+     "coach": 0.7144,
+     "truth": 0.7906025158361023,
+     "truthSeen": 0.8170265307701778
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6703,
+     "coach": 0.7405,
+     "truth": 0.8053139936994053,
+     "truthSeen": 0.8306497667499398
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6923,
+     "coach": 0.7372,
+     "truth": 0.8151757482847058,
+     "truthSeen": 0.8412832883230439
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7033,
+     "coach": 0.7384,
+     "truth": 0.82231725071665,
+     "truthSeen": 0.8494605961005803
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7143,
+     "coach": 0.7417,
+     "truth": 0.8375043093954746,
+     "truthSeen": 0.8599027217886844
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7473,
+     "coach": 0.7532,
+     "truth": 0.8420326899218483,
+     "truthSeen": 0.8657767387450636
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7473,
+     "coach": 0.7583,
+     "truth": 0.8470529134637168,
+     "truthSeen": 0.8708607775540468
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7473,
+     "coach": 0.7597,
+     "truth": 0.8506965920000094,
+     "truthSeen": 0.8739817645960246
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7582,
+     "coach": 0.7542,
+     "truth": 0.8244773370050003,
+     "truthSeen": 0.8369813075656272
+    },
+    {
+     "asked": 180,
+     "coverage": 0.7802,
+     "coach": 0.7349,
+     "truth": 0.8371155159807903,
+     "truthSeen": 0.8470263290436612
+    },
+    {
+     "asked": 190,
+     "coverage": 0.7912,
+     "coach": 0.7438,
+     "truth": 0.8445726280352583,
+     "truthSeen": 0.8535156401617229
+    },
+    {
+     "asked": 200,
+     "coverage": 0.7912,
+     "coach": 0.7449,
+     "truth": 0.8481606557971091,
+     "truthSeen": 0.8574221625873214
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8132,
+     "coach": 0.7414,
+     "truth": 0.8592613528401281,
+     "truthSeen": 0.8623168415496612
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8242,
+     "coach": 0.7439,
+     "truth": 0.8642072392792826,
+     "truthSeen": 0.8669909451436907
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8352,
+     "coach": 0.7527,
+     "truth": 0.8691012736115242,
+     "truthSeen": 0.8716791011167273
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8462,
+     "coach": 0.7654,
+     "truth": 0.8720164587226296,
+     "truthSeen": 0.8747317433179629
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "asked": 240,
+   "finalCoach": 0.8104,
+   "finalTruth": 0.8753,
+   "coverage": 0.868,
+   "bias": -0.0649,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7203,
+     "truth": 0.6304522566239317,
+     "truthSeen": 0.7099078481012657
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.784,
+     "truth": 0.6772088987705984,
+     "truthSeen": 0.7695568323259259
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.7966,
+     "truth": 0.6952307632293524,
+     "truthSeen": 0.7841364786023347
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3516,
+     "coach": 0.7798,
+     "truth": 0.7243096618115292,
+     "truthSeen": 0.786459685287087
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4066,
+     "coach": 0.7399,
+     "truth": 0.755084212972321,
+     "truthSeen": 0.8079930227250329
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4725,
+     "coach": 0.7753,
+     "truth": 0.7728549085976418,
+     "truthSeen": 0.8328523864174537
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5604,
+     "coach": 0.7515,
+     "truth": 0.7971839440681945,
+     "truthSeen": 0.8308129237910726
+    },
+    {
+     "asked": 80,
+     "coverage": 0.6044,
+     "coach": 0.7289,
+     "truth": 0.8099823146000888,
+     "truthSeen": 0.8369511325615976
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6484,
+     "coach": 0.7394,
+     "truth": 0.7908384211616122,
+     "truthSeen": 0.8100850048212377
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6813,
+     "coach": 0.7484,
+     "truth": 0.8044888906049548,
+     "truthSeen": 0.8272053967928105
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6923,
+     "coach": 0.7458,
+     "truth": 0.823371485683978,
+     "truthSeen": 0.8412029359793829
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7143,
+     "coach": 0.7584,
+     "truth": 0.8333678736629322,
+     "truthSeen": 0.8518116973080283
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7363,
+     "coach": 0.7622,
+     "truth": 0.8395373350377335,
+     "truthSeen": 0.8592335876939987
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7363,
+     "coach": 0.7536,
+     "truth": 0.8459908151984612,
+     "truthSeen": 0.86430283514164
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7582,
+     "coach": 0.7537,
+     "truth": 0.8535197205071982,
+     "truthSeen": 0.8669819737629538
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7582,
+     "coach": 0.757,
+     "truth": 0.858982363939857,
+     "truthSeen": 0.8720926672800375
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7802,
+     "coach": 0.7735,
+     "truth": 0.8259128921171585,
+     "truthSeen": 0.8364782598353803
+    },
+    {
+     "asked": 180,
+     "coverage": 0.7912,
+     "coach": 0.7785,
+     "truth": 0.8368551727461296,
+     "truthSeen": 0.8515818443338726
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8022,
+     "coach": 0.7825,
+     "truth": 0.8425415104351047,
+     "truthSeen": 0.8579148438876382
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8132,
+     "coach": 0.7876,
+     "truth": 0.8547649737411245,
+     "truthSeen": 0.8652973734404242
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8242,
+     "coach": 0.8097,
+     "truth": 0.8599317259766033,
+     "truthSeen": 0.8710436882883397
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8571,
+     "coach": 0.8176,
+     "truth": 0.8675836215756318,
+     "truthSeen": 0.8777475777807371
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8571,
+     "coach": 0.8086,
+     "truth": 0.8712569830326821,
+     "truthSeen": 0.8817973306588036
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8681,
+     "coach": 0.8104,
+     "truth": 0.8752685769986236,
+     "truthSeen": 0.8856249984392968
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "asked": 240,
+   "finalCoach": 0.7543,
+   "finalTruth": 0.8708,
+   "coverage": 0.89,
+   "bias": -0.1165,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.6046,
+     "truth": 0.6342574449500855,
+     "truthSeen": 0.7233185482926828
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.6989,
+     "truth": 0.6725121804823317,
+     "truthSeen": 0.7751681140378949
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2967,
+     "coach": 0.7415,
+     "truth": 0.7150359834550036,
+     "truthSeen": 0.8125760688333474
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3297,
+     "coach": 0.747,
+     "truth": 0.7301304690586857,
+     "truthSeen": 0.8221469352141376
+    },
+    {
+     "asked": 50,
+     "coverage": 0.3846,
+     "coach": 0.7182,
+     "truth": 0.7622579277415867,
+     "truthSeen": 0.8403539271547372
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4505,
+     "coach": 0.7185,
+     "truth": 0.7835646609000521,
+     "truthSeen": 0.8380314340157232
+    },
+    {
+     "asked": 70,
+     "coverage": 0.4835,
+     "coach": 0.7386,
+     "truth": 0.7904406108044181,
+     "truthSeen": 0.838899742210491
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5604,
+     "coach": 0.7639,
+     "truth": 0.8064312957628992,
+     "truthSeen": 0.8401426998876459
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5934,
+     "coach": 0.7268,
+     "truth": 0.7822369365142541,
+     "truthSeen": 0.8087922386641555
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6484,
+     "coach": 0.7481,
+     "truth": 0.8012535570578975,
+     "truthSeen": 0.8239623902689122
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6813,
+     "coach": 0.7609,
+     "truth": 0.8126661146713368,
+     "truthSeen": 0.8334321529525668
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7033,
+     "coach": 0.7705,
+     "truth": 0.8187564177849396,
+     "truthSeen": 0.840697947114643
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7033,
+     "coach": 0.7778,
+     "truth": 0.8276025130143563,
+     "truthSeen": 0.8494886244797772
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7033,
+     "coach": 0.7845,
+     "truth": 0.8342109656504872,
+     "truthSeen": 0.8554585065221052
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7363,
+     "coach": 0.7929,
+     "truth": 0.8422732022491533,
+     "truthSeen": 0.8581797542742016
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7582,
+     "coach": 0.7877,
+     "truth": 0.8488786368859066,
+     "truthSeen": 0.8654633338061546
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8022,
+     "coach": 0.7851,
+     "truth": 0.8208569880795009,
+     "truthSeen": 0.8357242167358336
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8132,
+     "coach": 0.7873,
+     "truth": 0.8276366195956337,
+     "truthSeen": 0.842649782231409
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8352,
+     "coach": 0.7655,
+     "truth": 0.8355114041970811,
+     "truthSeen": 0.8495939034282187
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8352,
+     "coach": 0.7817,
+     "truth": 0.8408917257649295,
+     "truthSeen": 0.8551768201382016
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.7746,
+     "truth": 0.8433283361903825,
+     "truthSeen": 0.8589130233431159
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8571,
+     "coach": 0.7692,
+     "truth": 0.8510581574733229,
+     "truthSeen": 0.8670311061016859
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8791,
+     "coach": 0.7578,
+     "truth": 0.8619909175570902,
+     "truthSeen": 0.8655575699725925
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8901,
+     "coach": 0.7543,
+     "truth": 0.8707656690100848,
+     "truthSeen": 0.8731815912706512
+    }
+   ]
+  },
+  {
+   "seed": 5,
+   "asked": 240,
+   "finalCoach": 0.8056,
+   "finalTruth": 0.8756,
+   "coverage": 0.868,
+   "bias": -0.07,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.6418,
+     "truth": 0.6254794691880343,
+     "truthSeen": 0.7642818308457711
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.6662,
+     "truth": 0.673326248911111,
+     "truthSeen": 0.7705001950843373
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.6553,
+     "truth": 0.6997440822916978,
+     "truthSeen": 0.8026739384250602
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3407,
+     "coach": 0.6098,
+     "truth": 0.7341315325196704,
+     "truthSeen": 0.7868612286130618
+    },
+    {
+     "asked": 50,
+     "coverage": 0.3846,
+     "coach": 0.6165,
+     "truth": 0.7557891735248712,
+     "truthSeen": 0.7965668213188357
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4286,
+     "coach": 0.6087,
+     "truth": 0.7788230633134571,
+     "truthSeen": 0.8058469382822585
+    },
+    {
+     "asked": 70,
+     "coverage": 0.4835,
+     "coach": 0.6254,
+     "truth": 0.793733653994082,
+     "truthSeen": 0.8114930833125422
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5165,
+     "coach": 0.6491,
+     "truth": 0.8064502624840854,
+     "truthSeen": 0.8277306793274639
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5495,
+     "coach": 0.6859,
+     "truth": 0.7840801327187907,
+     "truthSeen": 0.7974648497053616
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6044,
+     "coach": 0.7124,
+     "truth": 0.7966133772622502,
+     "truthSeen": 0.8127083796384568
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6264,
+     "coach": 0.7443,
+     "truth": 0.8121212061051774,
+     "truthSeen": 0.8269354186842142
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6703,
+     "coach": 0.749,
+     "truth": 0.8219816848873138,
+     "truthSeen": 0.8373427711762351
+    },
+    {
+     "asked": 130,
+     "coverage": 0.6813,
+     "coach": 0.7545,
+     "truth": 0.8316863422265408,
+     "truthSeen": 0.8500684295323071
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7143,
+     "coach": 0.7482,
+     "truth": 0.8407024866135151,
+     "truthSeen": 0.8550420798785288
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7143,
+     "coach": 0.7616,
+     "truth": 0.8433331610586966,
+     "truthSeen": 0.8585142077803691
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7473,
+     "coach": 0.7841,
+     "truth": 0.848529753474459,
+     "truthSeen": 0.863293983766481
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7582,
+     "coach": 0.7835,
+     "truth": 0.8229665734819948,
+     "truthSeen": 0.8282630637679534
+    },
+    {
+     "asked": 180,
+     "coverage": 0.7912,
+     "coach": 0.8036,
+     "truth": 0.8340098661350343,
+     "truthSeen": 0.8417430930620158
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8132,
+     "coach": 0.8014,
+     "truth": 0.8466244659221767,
+     "truthSeen": 0.8533125923585444
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8132,
+     "coach": 0.8066,
+     "truth": 0.8542221134621097,
+     "truthSeen": 0.861111532947595
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8132,
+     "coach": 0.8077,
+     "truth": 0.8591811813755459,
+     "truthSeen": 0.8664225554714685
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8132,
+     "coach": 0.8158,
+     "truth": 0.8641301110419722,
+     "truthSeen": 0.8719023777472815
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8352,
+     "coach": 0.8078,
+     "truth": 0.8690656918579059,
+     "truthSeen": 0.8753565817823512
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8681,
+     "coach": 0.8056,
+     "truth": 0.8756453076238365,
+     "truthSeen": 0.8786882801869215
+    }
+   ]
+  },
+  {
+   "seed": 6,
+   "asked": 240,
+   "finalCoach": 0.829,
+   "finalTruth": 0.8787,
+   "coverage": 0.89,
+   "bias": -0.0497,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.0989,
+     "coach": 0.724,
+     "truth": 0.6018406786173626,
+     "truthSeen": 0.7687087425548642
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1758,
+     "coach": 0.7367,
+     "truth": 0.6704279046432909,
+     "truthSeen": 0.7395241383791217
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2857,
+     "coach": 0.6897,
+     "truth": 0.7128000164828523,
+     "truthSeen": 0.7566693961164576
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3516,
+     "coach": 0.6994,
+     "truth": 0.7366154187443907,
+     "truthSeen": 0.7728444090497909
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.7273,
+     "truth": 0.7547766784399537,
+     "truthSeen": 0.78434753790431
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4615,
+     "coach": 0.7274,
+     "truth": 0.7774060541669608,
+     "truthSeen": 0.8107389724356228
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5385,
+     "coach": 0.7332,
+     "truth": 0.7941735291479347,
+     "truthSeen": 0.828195854304602
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5824,
+     "coach": 0.7407,
+     "truth": 0.8151600857781103,
+     "truthSeen": 0.8388478381856203
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6044,
+     "coach": 0.7533,
+     "truth": 0.7952037195024175,
+     "truthSeen": 0.8196203570905833
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6593,
+     "coach": 0.766,
+     "truth": 0.8106138655316486,
+     "truthSeen": 0.8315327181819523
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6923,
+     "coach": 0.762,
+     "truth": 0.8271166222667713,
+     "truthSeen": 0.8413003069216675
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6923,
+     "coach": 0.7697,
+     "truth": 0.8383771163417525,
+     "truthSeen": 0.8536873695362001
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7143,
+     "coach": 0.7781,
+     "truth": 0.8515768791619133,
+     "truthSeen": 0.8611194601279012
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7253,
+     "coach": 0.7781,
+     "truth": 0.8572782727807284,
+     "truthSeen": 0.8686685085911326
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7363,
+     "coach": 0.8068,
+     "truth": 0.8658367327881212,
+     "truthSeen": 0.8766062304286356
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7473,
+     "coach": 0.8082,
+     "truth": 0.8684812671763961,
+     "truthSeen": 0.8797643702451108
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7802,
+     "coach": 0.8057,
+     "truth": 0.8319322639767212,
+     "truthSeen": 0.840527690438026
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8022,
+     "coach": 0.8054,
+     "truth": 0.8405001314059272,
+     "truthSeen": 0.8496131155465902
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8022,
+     "coach": 0.8059,
+     "truth": 0.845137839599498,
+     "truthSeen": 0.8538748871920805
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8242,
+     "coach": 0.8076,
+     "truth": 0.854942017888529,
+     "truthSeen": 0.8637873709778833
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8352,
+     "coach": 0.8177,
+     "truth": 0.8608710857816689,
+     "truthSeen": 0.8692401442982091
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8462,
+     "coach": 0.8214,
+     "truth": 0.8680819836326203,
+     "truthSeen": 0.8721579656724402
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8462,
+     "coach": 0.831,
+     "truth": 0.8725783633361123,
+     "truthSeen": 0.8769926689770611
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8901,
+     "coach": 0.829,
+     "truth": 0.8787374908523657,
+     "truthSeen": 0.8811306154904063
+    }
+   ]
+  },
+  {
+   "seed": 7,
+   "asked": 240,
+   "finalCoach": 0.7907,
+   "finalTruth": 0.8705,
+   "coverage": 0.901,
+   "bias": -0.0798,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7313,
+     "truth": 0.6326422138034188,
+     "truthSeen": 0.7354053333333332
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1978,
+     "coach": 0.7193,
+     "truth": 0.684592812880342,
+     "truthSeen": 0.7559503333333333
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2967,
+     "coach": 0.6744,
+     "truth": 0.7113789776936753,
+     "truthSeen": 0.7646067317600002
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3626,
+     "coach": 0.6688,
+     "truth": 0.7317673845717472,
+     "truthSeen": 0.7927813373482667
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4505,
+     "coach": 0.691,
+     "truth": 0.760244256400569,
+     "truthSeen": 0.8160181836773548
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4945,
+     "coach": 0.6976,
+     "truth": 0.7744536842004379,
+     "truthSeen": 0.8303915103003431
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5604,
+     "coach": 0.7183,
+     "truth": 0.7877984632317703,
+     "truthSeen": 0.8400446115695268
+    },
+    {
+     "asked": 80,
+     "coverage": 0.6154,
+     "coach": 0.736,
+     "truth": 0.8075428081117637,
+     "truthSeen": 0.8383976349494808
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6154,
+     "coach": 0.7299,
+     "truth": 0.7871388760449108,
+     "truthSeen": 0.8159483725996213
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6264,
+     "coach": 0.7289,
+     "truth": 0.7933040121980598,
+     "truthSeen": 0.8260153926930863
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6593,
+     "coach": 0.7328,
+     "truth": 0.8077874487218298,
+     "truthSeen": 0.8372477973163875
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6923,
+     "coach": 0.7516,
+     "truth": 0.8199123981097157,
+     "truthSeen": 0.8461875788293465
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7143,
+     "coach": 0.7545,
+     "truth": 0.826190788190049,
+     "truthSeen": 0.8527718207901503
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7473,
+     "coach": 0.7603,
+     "truth": 0.8318342283986448,
+     "truthSeen": 0.8568482749876097
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7912,
+     "coach": 0.7522,
+     "truth": 0.8475478342086136,
+     "truthSeen": 0.8644202901716916
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7912,
+     "coach": 0.7647,
+     "truth": 0.8526310158361858,
+     "truthSeen": 0.8696801581431856
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8132,
+     "coach": 0.7588,
+     "truth": 0.8222820336312545,
+     "truthSeen": 0.8378377516349693
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8352,
+     "coach": 0.7622,
+     "truth": 0.8317157886528594,
+     "truthSeen": 0.8427349217793648
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8571,
+     "coach": 0.7753,
+     "truth": 0.8451732835117474,
+     "truthSeen": 0.8535745585910879
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8681,
+     "coach": 0.7642,
+     "truth": 0.8526857982850002,
+     "truthSeen": 0.8618298702484242
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8681,
+     "coach": 0.7678,
+     "truth": 0.8574044602340687,
+     "truthSeen": 0.8666338826358445
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8901,
+     "coach": 0.7817,
+     "truth": 0.8628886253867476,
+     "truthSeen": 0.8714278486152484
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8901,
+     "coach": 0.7913,
+     "truth": 0.8678802035317035,
+     "truthSeen": 0.8773303090996046
+    },
+    {
+     "asked": 240,
+     "coverage": 0.9011,
+     "coach": 0.7907,
+     "truth": 0.8705206647013705,
+     "truthSeen": 0.8801509577602444
+    }
+   ]
+  },
+  {
+   "seed": 8,
+   "asked": 240,
+   "finalCoach": 0.8299,
+   "finalTruth": 0.8751,
+   "coverage": 0.857,
+   "bias": -0.0452,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.0989,
+     "coach": 0.7936,
+     "truth": 0.615333758931624,
+     "truthSeen": 0.7475048648648649
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1978,
+     "coach": 0.7792,
+     "truth": 0.6773934086547009,
+     "truthSeen": 0.7467674214035088
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.7771,
+     "truth": 0.7213207680940855,
+     "truthSeen": 0.7874252017280001
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3297,
+     "coach": 0.762,
+     "truth": 0.741243343618241,
+     "truthSeen": 0.808314876626596
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4066,
+     "coach": 0.7439,
+     "truth": 0.7627100547100665,
+     "truthSeen": 0.8067385320856337
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4505,
+     "coach": 0.7567,
+     "truth": 0.7749391963790726,
+     "truthSeen": 0.8207912883440924
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5055,
+     "coach": 0.7699,
+     "truth": 0.7910314276858698,
+     "truthSeen": 0.8343508704312392
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5495,
+     "coach": 0.7765,
+     "truth": 0.79797132781886,
+     "truthSeen": 0.8405132059874376
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5934,
+     "coach": 0.7542,
+     "truth": 0.7852864378136142,
+     "truthSeen": 0.8136308219134843
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6374,
+     "coach": 0.7729,
+     "truth": 0.7981648454560464,
+     "truthSeen": 0.8291806527387353
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6813,
+     "coach": 0.7792,
+     "truth": 0.8083824701282339,
+     "truthSeen": 0.8408258320484578
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7033,
+     "coach": 0.7963,
+     "truth": 0.8161017021181055,
+     "truthSeen": 0.8463159011565933
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7473,
+     "coach": 0.8042,
+     "truth": 0.8269659369929343,
+     "truthSeen": 0.8536573603748588
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7582,
+     "coach": 0.7968,
+     "truth": 0.8361864406283968,
+     "truthSeen": 0.8660483742931517
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7692,
+     "coach": 0.8003,
+     "truth": 0.8422703986092364,
+     "truthSeen": 0.871771822837055
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7912,
+     "coach": 0.8021,
+     "truth": 0.8544452876109065,
+     "truthSeen": 0.8767189571681273
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8022,
+     "coach": 0.8073,
+     "truth": 0.8211749709168089,
+     "truthSeen": 0.8387825146840209
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8352,
+     "coach": 0.8013,
+     "truth": 0.8349130918874916,
+     "truthSeen": 0.8455773305285988
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8462,
+     "coach": 0.8032,
+     "truth": 0.8455577063563098,
+     "truthSeen": 0.8509810928986554
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.8107,
+     "truth": 0.8518170012266687,
+     "truthSeen": 0.8566125381069285
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.8153,
+     "truth": 0.8622267804714756,
+     "truthSeen": 0.866232422091935
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8571,
+     "coach": 0.8251,
+     "truth": 0.8688074740914834,
+     "truthSeen": 0.8721317449687137
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8571,
+     "coach": 0.8324,
+     "truth": 0.8723016356049981,
+     "truthSeen": 0.8758606814830144
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8571,
+     "coach": 0.8299,
+     "truth": 0.8750631855683081,
+     "truthSeen": 0.8794045342882495
+    }
+   ]
+  },
+  {
+   "seed": 9,
+   "asked": 240,
+   "finalCoach": 0.7906,
+   "finalTruth": 0.8632,
+   "coverage": 0.879,
+   "bias": -0.0726,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7137,
+     "truth": 0.6307714691880343,
+     "truthSeen": 0.7380124444444444
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2198,
+     "coach": 0.7028,
+     "truth": 0.6696447491418804,
+     "truthSeen": 0.7522169066666665
+    },
+    {
+     "asked": 30,
+     "coverage": 0.3187,
+     "coach": 0.7204,
+     "truth": 0.7097575617957266,
+     "truthSeen": 0.7520130533333335
+    },
+    {
+     "asked": 40,
+     "coverage": 0.4176,
+     "coach": 0.6933,
+     "truth": 0.7400597235582905,
+     "truthSeen": 0.7714477902577777
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4725,
+     "coach": 0.6727,
+     "truth": 0.7599821499727887,
+     "truthSeen": 0.7870208357600974
+    },
+    {
+     "asked": 60,
+     "coverage": 0.5055,
+     "coach": 0.6686,
+     "truth": 0.77089945914343,
+     "truthSeen": 0.8059434709006839
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5604,
+     "coach": 0.6997,
+     "truth": 0.7782636850003783,
+     "truthSeen": 0.8121103946372092
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5934,
+     "coach": 0.7042,
+     "truth": 0.7839170037160053,
+     "truthSeen": 0.8231054601768956
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6593,
+     "coach": 0.721,
+     "truth": 0.7651143163352266,
+     "truthSeen": 0.797294425375529
+    },
+    {
+     "asked": 100,
+     "coverage": 0.7033,
+     "coach": 0.7013,
+     "truth": 0.7861885651328521,
+     "truthSeen": 0.8145583023194595
+    },
+    {
+     "asked": 110,
+     "coverage": 0.7363,
+     "coach": 0.6903,
+     "truth": 0.8009589325416658,
+     "truthSeen": 0.8278367404537219
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7802,
+     "coach": 0.7273,
+     "truth": 0.8123792848767046,
+     "truthSeen": 0.830675174087053
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7912,
+     "coach": 0.7372,
+     "truth": 0.8188874635517354,
+     "truthSeen": 0.8375779438938991
+    },
+    {
+     "asked": 140,
+     "coverage": 0.8132,
+     "coach": 0.7416,
+     "truth": 0.8220584651305977,
+     "truthSeen": 0.8412224210680144
+    },
+    {
+     "asked": 150,
+     "coverage": 0.8242,
+     "coach": 0.7581,
+     "truth": 0.830197543441977,
+     "truthSeen": 0.8413640513060116
+    },
+    {
+     "asked": 160,
+     "coverage": 0.8352,
+     "coach": 0.7668,
+     "truth": 0.836458789208183,
+     "truthSeen": 0.8446561515416545
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8462,
+     "coach": 0.773,
+     "truth": 0.8080013764445114,
+     "truthSeen": 0.8151061162229271
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8462,
+     "coach": 0.7628,
+     "truth": 0.8234237723885296,
+     "truthSeen": 0.8278743836077718
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8571,
+     "coach": 0.7698,
+     "truth": 0.8351607690973263,
+     "truthSeen": 0.8425053527463767
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8571,
+     "coach": 0.7789,
+     "truth": 0.8404453981826953,
+     "truthSeen": 0.8477785026176081
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.7811,
+     "truth": 0.8444897704554548,
+     "truthSeen": 0.8519123949968352
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8681,
+     "coach": 0.7749,
+     "truth": 0.8528136623255578,
+     "truthSeen": 0.8577775283530665
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8791,
+     "coach": 0.7772,
+     "truth": 0.8572566269992903,
+     "truthSeen": 0.8607147144032242
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8791,
+     "coach": 0.7906,
+     "truth": 0.8631695090184135,
+     "truthSeen": 0.8665419870444696
+    }
+   ]
+  },
+  {
+   "seed": 10,
+   "asked": 240,
+   "finalCoach": 0.8108,
+   "finalTruth": 0.8767,
+   "coverage": 0.89,
+   "bias": -0.0659,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.0989,
+     "coach": 0.7256,
+     "truth": 0.6233605070782906,
+     "truthSeen": 0.7576600387878788
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1868,
+     "coach": 0.6703,
+     "truth": 0.6770029366004394,
+     "truthSeen": 0.7438510425808592
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2637,
+     "coach": 0.7036,
+     "truth": 0.6995559062856902,
+     "truthSeen": 0.7542463107569515
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3407,
+     "coach": 0.7548,
+     "truth": 0.7273421774458851,
+     "truthSeen": 0.7732380087175873
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4066,
+     "coach": 0.7688,
+     "truth": 0.7669492702455389,
+     "truthSeen": 0.8038745978091366
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4396,
+     "coach": 0.7597,
+     "truth": 0.7828987683481867,
+     "truthSeen": 0.8245924439530501
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5275,
+     "coach": 0.7785,
+     "truth": 0.7950579674865913,
+     "truthSeen": 0.8390390252683878
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5604,
+     "coach": 0.7808,
+     "truth": 0.804320723392249,
+     "truthSeen": 0.8475210211800508
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5934,
+     "coach": 0.7583,
+     "truth": 0.7821826969189936,
+     "truthSeen": 0.816612902506283
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6484,
+     "coach": 0.7899,
+     "truth": 0.7987230883636236,
+     "truthSeen": 0.8315668382361081
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6923,
+     "coach": 0.7941,
+     "truth": 0.814061706886077,
+     "truthSeen": 0.8427569908507876
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7143,
+     "coach": 0.8034,
+     "truth": 0.8295574124953855,
+     "truthSeen": 0.8571931207074209
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7363,
+     "coach": 0.7969,
+     "truth": 0.8378797760893393,
+     "truthSeen": 0.8630315815249701
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7582,
+     "coach": 0.8072,
+     "truth": 0.8471457142781311,
+     "truthSeen": 0.869319709184804
+    },
+    {
+     "asked": 150,
+     "coverage": 0.8022,
+     "coach": 0.8159,
+     "truth": 0.8572540269666533,
+     "truthSeen": 0.870787002008832
+    },
+    {
+     "asked": 160,
+     "coverage": 0.8132,
+     "coach": 0.8192,
+     "truth": 0.8622475495405804,
+     "truthSeen": 0.8771510163722439
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8132,
+     "coach": 0.8207,
+     "truth": 0.8281623880577708,
+     "truthSeen": 0.8421337910978917
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8352,
+     "coach": 0.8267,
+     "truth": 0.8406490616657608,
+     "truthSeen": 0.8503797930144085
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8462,
+     "coach": 0.8227,
+     "truth": 0.8531220935199926,
+     "truthSeen": 0.8612989116970128
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8571,
+     "coach": 0.8272,
+     "truth": 0.8602712177600014,
+     "truthSeen": 0.8671818806011757
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8681,
+     "coach": 0.8302,
+     "truth": 0.8651840393542976,
+     "truthSeen": 0.8719683011958808
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8791,
+     "coach": 0.8154,
+     "truth": 0.8697105227590405,
+     "truthSeen": 0.8767369847123987
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8901,
+     "coach": 0.8052,
+     "truth": 0.8747398957499084,
+     "truthSeen": 0.8809279965867103
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8901,
+     "coach": 0.8108,
+     "truth": 0.8767278357676461,
+     "truthSeen": 0.8829961697401068
+    }
+   ]
+  },
+  {
+   "seed": 11,
+   "asked": 240,
+   "finalCoach": 0.8363,
+   "finalTruth": 0.8671,
+   "coverage": 0.89,
+   "bias": -0.0308,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.6096,
+     "truth": 0.6360075574957266,
+     "truthSeen": 0.7264865365853658
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2198,
+     "coach": 0.6916,
+     "truth": 0.6797436046936752,
+     "truthSeen": 0.7409353781333333
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.677,
+     "truth": 0.7177962027234189,
+     "truthSeen": 0.7873600443733334
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3626,
+     "coach": 0.712,
+     "truth": 0.7326752610346031,
+     "truthSeen": 0.8063078674240997
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.72,
+     "truth": 0.7417952122696926,
+     "truthSeen": 0.8146732980879069
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4725,
+     "coach": 0.7303,
+     "truth": 0.7614610344418068,
+     "truthSeen": 0.8334584929102737
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5165,
+     "coach": 0.7535,
+     "truth": 0.7708545018131623,
+     "truthSeen": 0.8493702430230838
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5714,
+     "coach": 0.7703,
+     "truth": 0.7860112043596001,
+     "truthSeen": 0.8380575704763809
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6154,
+     "coach": 0.7918,
+     "truth": 0.7702905122412401,
+     "truthSeen": 0.8155333171858813
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6374,
+     "coach": 0.788,
+     "truth": 0.7770607088376659,
+     "truthSeen": 0.8230767423707597
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6703,
+     "coach": 0.7915,
+     "truth": 0.7947466941197173,
+     "truthSeen": 0.8282356206657877
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6813,
+     "coach": 0.7755,
+     "truth": 0.8064736116728294,
+     "truthSeen": 0.8310004373528622
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7033,
+     "coach": 0.7803,
+     "truth": 0.8185584185285789,
+     "truthSeen": 0.8435719670319988
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7033,
+     "coach": 0.8016,
+     "truth": 0.8283453709687649,
+     "truthSeen": 0.8511614330461842
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7363,
+     "coach": 0.8169,
+     "truth": 0.8384318632847317,
+     "truthSeen": 0.8523592188373947
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7802,
+     "coach": 0.8249,
+     "truth": 0.8432570493953463,
+     "truthSeen": 0.8542515025116607
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8022,
+     "coach": 0.8285,
+     "truth": 0.8134587376424012,
+     "truthSeen": 0.8229530815536463
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8352,
+     "coach": 0.8296,
+     "truth": 0.826806540102494,
+     "truthSeen": 0.8353606620105353
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8352,
+     "coach": 0.824,
+     "truth": 0.8349403077774777,
+     "truthSeen": 0.8432470928117473
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.8263,
+     "truth": 0.8435524026803759,
+     "truthSeen": 0.8496667714350226
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.8289,
+     "truth": 0.8523491463784982,
+     "truthSeen": 0.8572828496245127
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8571,
+     "coach": 0.8311,
+     "truth": 0.8580911661499768,
+     "truthSeen": 0.8639072986308769
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8791,
+     "coach": 0.835,
+     "truth": 0.8642466928697207,
+     "truthSeen": 0.8688803209094358
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8901,
+     "coach": 0.8363,
+     "truth": 0.8670866467770636,
+     "truthSeen": 0.8713170029691196
+    }
+   ]
+  },
+  {
+   "seed": 12,
+   "asked": 240,
+   "finalCoach": 0.8596,
+   "finalTruth": 0.8804,
+   "coverage": 0.879,
+   "bias": -0.0208,
+   "readyAnnounced": true,
+   "truthWhenAnnounced": 0.8334,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7207,
+     "truth": 0.6106833232905983,
+     "truthSeen": 0.7053379423868312
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.7426,
+     "truth": 0.6595921443197675,
+     "truthSeen": 0.7391312059246377
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2967,
+     "coach": 0.7759,
+     "truth": 0.7048655077263316,
+     "truthSeen": 0.7808568797390221
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3736,
+     "coach": 0.7942,
+     "truth": 0.7418073845008497,
+     "truthSeen": 0.7997712847828364
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4396,
+     "coach": 0.8369,
+     "truth": 0.7608363303607185,
+     "truthSeen": 0.8221288308953602
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4835,
+     "coach": 0.8305,
+     "truth": 0.7732129658232297,
+     "truthSeen": 0.8162088049043453
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5385,
+     "coach": 0.807,
+     "truth": 0.7898209005647419,
+     "truthSeen": 0.8223829047921902
+    },
+    {
+     "asked": 80,
+     "coverage": 0.6044,
+     "coach": 0.7908,
+     "truth": 0.8055771764108459,
+     "truthSeen": 0.8339912716146934
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6374,
+     "coach": 0.7939,
+     "truth": 0.7874174555955239,
+     "truthSeen": 0.8047296447245884
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6813,
+     "coach": 0.8017,
+     "truth": 0.7997013385421229,
+     "truthSeen": 0.8111718315395217
+    },
+    {
+     "asked": 110,
+     "coverage": 0.7143,
+     "coach": 0.8236,
+     "truth": 0.8196461505528293,
+     "truthSeen": 0.833355085169354
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7253,
+     "coach": 0.8353,
+     "truth": 0.8272936384198639,
+     "truthSeen": 0.839965693935352
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7363,
+     "coach": 0.8522,
+     "truth": 0.8400105569912855,
+     "truthSeen": 0.8441699570200556
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7582,
+     "coach": 0.8576,
+     "truth": 0.8510272721528889,
+     "truthSeen": 0.8527848432657262
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7692,
+     "coach": 0.8589,
+     "truth": 0.8564464586644573,
+     "truthSeen": 0.8579804347909112
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7912,
+     "coach": 0.8579,
+     "truth": 0.865584768233447,
+     "truthSeen": 0.8668603348080745
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8022,
+     "coach": 0.862,
+     "truth": 0.8334461623351194,
+     "truthSeen": 0.8350443802748878
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8132,
+     "coach": 0.8654,
+     "truth": 0.8484314638545397,
+     "truthSeen": 0.8503410381229646
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8352,
+     "coach": 0.8464,
+     "truth": 0.8552100083386873,
+     "truthSeen": 0.8566830235492159
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.8563,
+     "truth": 0.8624721411821565,
+     "truthSeen": 0.8647380344507357
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.8663,
+     "truth": 0.8681217625259435,
+     "truthSeen": 0.8682338274622357
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8681,
+     "coach": 0.8769,
+     "truth": 0.8739360238119132,
+     "truthSeen": 0.8749942128532173
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8681,
+     "coach": 0.8701,
+     "truth": 0.8772694409935319,
+     "truthSeen": 0.8775212544950153
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8791,
+     "coach": 0.8596,
+     "truth": 0.88042496788063,
+     "truthSeen": 0.8812437126868852
+    }
+   ]
+  },
+  {
+   "seed": 13,
+   "asked": 240,
+   "finalCoach": 0.8261,
+   "finalTruth": 0.87,
+   "coverage": 0.89,
+   "bias": -0.0439,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.776,
+     "truth": 0.6222136873034189,
+     "truthSeen": 0.7109441275362319
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1648,
+     "coach": 0.9117,
+     "truth": 0.6584358118079522,
+     "truthSeen": 0.7675168938643478
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2418,
+     "coach": 0.9049,
+     "truth": 0.6878757497159975,
+     "truthSeen": 0.7786718224186319
+    },
+    {
+     "asked": 40,
+     "coverage": 0.2857,
+     "coach": 0.9199,
+     "truth": 0.7105418573296387,
+     "truthSeen": 0.8127107779136125
+    },
+    {
+     "asked": 50,
+     "coverage": 0.3187,
+     "coach": 0.8821,
+     "truth": 0.7301037072085457,
+     "truthSeen": 0.8244824262868576
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4066,
+     "coach": 0.8211,
+     "truth": 0.7571249665380536,
+     "truthSeen": 0.8182938242411244
+    },
+    {
+     "asked": 70,
+     "coverage": 0.4615,
+     "coach": 0.8378,
+     "truth": 0.775931696361122,
+     "truthSeen": 0.8433567377592533
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5275,
+     "coach": 0.8077,
+     "truth": 0.7924305081683264,
+     "truthSeen": 0.8441752415081292
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5714,
+     "coach": 0.8131,
+     "truth": 0.7799009880888876,
+     "truthSeen": 0.8086321819488101
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6044,
+     "coach": 0.808,
+     "truth": 0.7914422146224522,
+     "truthSeen": 0.8187165897456954
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6484,
+     "coach": 0.8144,
+     "truth": 0.8021334892974995,
+     "truthSeen": 0.8281717453402424
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6703,
+     "coach": 0.824,
+     "truth": 0.8168174885114461,
+     "truthSeen": 0.8428024575209033
+    },
+    {
+     "asked": 130,
+     "coverage": 0.6923,
+     "coach": 0.8187,
+     "truth": 0.8239211561025406,
+     "truthSeen": 0.8482277117215669
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7143,
+     "coach": 0.8223,
+     "truth": 0.8391670854975926,
+     "truthSeen": 0.8570730014036649
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7582,
+     "coach": 0.7968,
+     "truth": 0.8493967756454548,
+     "truthSeen": 0.8607784354789665
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7802,
+     "coach": 0.8002,
+     "truth": 0.8578760294815324,
+     "truthSeen": 0.8669957806689523
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7912,
+     "coach": 0.8066,
+     "truth": 0.8245574018438766,
+     "truthSeen": 0.8349611527736545
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8022,
+     "coach": 0.8066,
+     "truth": 0.8372110003102736,
+     "truthSeen": 0.8474610937449611
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8242,
+     "coach": 0.8166,
+     "truth": 0.8432431383727603,
+     "truthSeen": 0.8554020021278933
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8352,
+     "coach": 0.823,
+     "truth": 0.8470913697291398,
+     "truthSeen": 0.8604664676589902
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8462,
+     "coach": 0.8181,
+     "truth": 0.8569843717918999,
+     "truthSeen": 0.8689559261145664
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8462,
+     "coach": 0.8268,
+     "truth": 0.8594897489140749,
+     "truthSeen": 0.8717293739056823
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8571,
+     "coach": 0.8244,
+     "truth": 0.8644377421808631,
+     "truthSeen": 0.8769397496471073
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8901,
+     "coach": 0.8261,
+     "truth": 0.8699734926067978,
+     "truthSeen": 0.8781530275090905
+    }
+   ]
+  },
+  {
+   "seed": 14,
+   "asked": 240,
+   "finalCoach": 0.8278,
+   "finalTruth": 0.8744,
+   "coverage": 0.912,
+   "bias": -0.0466,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7304,
+     "truth": 0.6202832177905984,
+     "truthSeen": 0.7150016252631579
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.7462,
+     "truth": 0.6710200020813676,
+     "truthSeen": 0.7441776378346667
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2967,
+     "coach": 0.7811,
+     "truth": 0.7093905998453061,
+     "truthSeen": 0.7698873581546668
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3626,
+     "coach": 0.8054,
+     "truth": 0.7353141103582858,
+     "truthSeen": 0.7735806764864427
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.8297,
+     "truth": 0.7630638278496796,
+     "truthSeen": 0.7897188711719104
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4396,
+     "coach": 0.816,
+     "truth": 0.7773068598191863,
+     "truthSeen": 0.7996164101237442
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5165,
+     "coach": 0.8194,
+     "truth": 0.7903051169358134,
+     "truthSeen": 0.8143800584931756
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5495,
+     "coach": 0.8289,
+     "truth": 0.7968635350957006,
+     "truthSeen": 0.8265079545896962
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5934,
+     "coach": 0.8326,
+     "truth": 0.7749340279390757,
+     "truthSeen": 0.7972654076919533
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6374,
+     "coach": 0.8249,
+     "truth": 0.7880740273729927,
+     "truthSeen": 0.8007842138391342
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6813,
+     "coach": 0.8139,
+     "truth": 0.801965109145982,
+     "truthSeen": 0.8100406764539203
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6923,
+     "coach": 0.8062,
+     "truth": 0.80915285982217,
+     "truthSeen": 0.8164851687023864
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7143,
+     "coach": 0.8176,
+     "truth": 0.8195948236797609,
+     "truthSeen": 0.8293419147875719
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7143,
+     "coach": 0.8247,
+     "truth": 0.824361188820049,
+     "truthSeen": 0.8348664121252338
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7363,
+     "coach": 0.8101,
+     "truth": 0.8309305135254563,
+     "truthSeen": 0.8415713990103519
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7582,
+     "coach": 0.8069,
+     "truth": 0.839197722338018,
+     "truthSeen": 0.8467416132320355
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7802,
+     "coach": 0.7829,
+     "truth": 0.8140679146174312,
+     "truthSeen": 0.8172955963357318
+    },
+    {
+     "asked": 180,
+     "coverage": 0.7912,
+     "coach": 0.8011,
+     "truth": 0.8238886652259683,
+     "truthSeen": 0.8282508033300728
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8242,
+     "coach": 0.8202,
+     "truth": 0.8374168444233933,
+     "truthSeen": 0.8440803020262103
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8352,
+     "coach": 0.823,
+     "truth": 0.8438719770496348,
+     "truthSeen": 0.8507785701826182
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8571,
+     "coach": 0.8137,
+     "truth": 0.854021280160421,
+     "truthSeen": 0.8598143272514955
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8681,
+     "coach": 0.8221,
+     "truth": 0.8601570137781475,
+     "truthSeen": 0.8662177911866974
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8901,
+     "coach": 0.8294,
+     "truth": 0.867753753722698,
+     "truthSeen": 0.87427988144942
+    },
+    {
+     "asked": 240,
+     "coverage": 0.9121,
+     "coach": 0.8278,
+     "truth": 0.8744014845913279,
+     "truthSeen": 0.8792891333269901
+    }
+   ]
+  },
+  {
+   "seed": 15,
+   "asked": 240,
+   "finalCoach": 0.8096,
+   "finalTruth": 0.8727,
+   "coverage": 0.923,
+   "bias": -0.0631,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7856,
+     "truth": 0.6144090104700854,
+     "truthSeen": 0.7290176
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1868,
+     "coach": 0.758,
+     "truth": 0.6644304139623932,
+     "truthSeen": 0.7654020133333334
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.7503,
+     "truth": 0.6940986715069061,
+     "truthSeen": 0.7740405447111111
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3736,
+     "coach": 0.7638,
+     "truth": 0.7324248293434926,
+     "truthSeen": 0.7811095901640579
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4396,
+     "coach": 0.7087,
+     "truth": 0.7545901814845078,
+     "truthSeen": 0.8007068810762838
+    },
+    {
+     "asked": 60,
+     "coverage": 0.5165,
+     "coach": 0.7112,
+     "truth": 0.7753816617077515,
+     "truthSeen": 0.8153218776312449
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5385,
+     "coach": 0.7354,
+     "truth": 0.7839062848643782,
+     "truthSeen": 0.8251747080742461
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5714,
+     "coach": 0.7449,
+     "truth": 0.7974949498093528,
+     "truthSeen": 0.8288335868543822
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6374,
+     "coach": 0.7542,
+     "truth": 0.7882029965709665,
+     "truthSeen": 0.8012884356517568
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6923,
+     "coach": 0.7606,
+     "truth": 0.8039164213648032,
+     "truthSeen": 0.8191160917443503
+    },
+    {
+     "asked": 110,
+     "coverage": 0.7143,
+     "coach": 0.7649,
+     "truth": 0.813076975836369,
+     "truthSeen": 0.8256668371615037
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7582,
+     "coach": 0.7655,
+     "truth": 0.8207079542295734,
+     "truthSeen": 0.8326200817922701
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7692,
+     "coach": 0.779,
+     "truth": 0.8299092738857041,
+     "truthSeen": 0.8403490652851205
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7912,
+     "coach": 0.7928,
+     "truth": 0.8378568401993953,
+     "truthSeen": 0.8507088755835827
+    },
+    {
+     "asked": 150,
+     "coverage": 0.8242,
+     "coach": 0.7957,
+     "truth": 0.8438232247956708,
+     "truthSeen": 0.8585368921583166
+    },
+    {
+     "asked": 160,
+     "coverage": 0.8462,
+     "coach": 0.7969,
+     "truth": 0.8524005928001801,
+     "truthSeen": 0.8627105687310361
+    },
+    {
+     "asked": 170,
+     "coverage": 0.8571,
+     "coach": 0.7997,
+     "truth": 0.8231460491696866,
+     "truthSeen": 0.8289459786476158
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8681,
+     "coach": 0.8086,
+     "truth": 0.8359481860434758,
+     "truthSeen": 0.8397721156394318
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8681,
+     "coach": 0.8073,
+     "truth": 0.8424808348896136,
+     "truthSeen": 0.84542715304998
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8791,
+     "coach": 0.8012,
+     "truth": 0.8492083914530097,
+     "truthSeen": 0.8510288782675435
+    },
+    {
+     "asked": 210,
+     "coverage": 0.9011,
+     "coach": 0.7992,
+     "truth": 0.8569363255738156,
+     "truthSeen": 0.8597724728357364
+    },
+    {
+     "asked": 220,
+     "coverage": 0.9011,
+     "coach": 0.792,
+     "truth": 0.8612527625944156,
+     "truthSeen": 0.864582834705699
+    },
+    {
+     "asked": 230,
+     "coverage": 0.9231,
+     "coach": 0.8028,
+     "truth": 0.8702818932101047,
+     "truthSeen": 0.871269216107586
+    },
+    {
+     "asked": 240,
+     "coverage": 0.9231,
+     "coach": 0.8096,
+     "truth": 0.8726956899431967,
+     "truthSeen": 0.8736972552873654
+    }
+   ]
+  },
+  {
+   "seed": 16,
+   "asked": 240,
+   "finalCoach": 0.8064,
+   "finalTruth": 0.8668,
+   "coverage": 0.868,
+   "bias": -0.0604,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.6907,
+     "truth": 0.601011373931624,
+     "truthSeen": 0.752893631840796
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1978,
+     "coach": 0.5763,
+     "truth": 0.6459385204239317,
+     "truthSeen": 0.7255081644912281
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2857,
+     "coach": 0.7042,
+     "truth": 0.7103733140962395,
+     "truthSeen": 0.7666453950877193
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3407,
+     "coach": 0.687,
+     "truth": 0.7335403207795728,
+     "truthSeen": 0.788212508877193
+    },
+    {
+     "asked": 50,
+     "coverage": 0.3846,
+     "coach": 0.7037,
+     "truth": 0.7465228504073327,
+     "truthSeen": 0.8055813696180548
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4176,
+     "coach": 0.7254,
+     "truth": 0.7642942816021627,
+     "truthSeen": 0.8282077414757067
+    },
+    {
+     "asked": 70,
+     "coverage": 0.4615,
+     "coach": 0.703,
+     "truth": 0.7760824276630672,
+     "truthSeen": 0.8375200193657077
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5055,
+     "coach": 0.6633,
+     "truth": 0.7994328093528172,
+     "truthSeen": 0.8403254594543329
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5604,
+     "coach": 0.6945,
+     "truth": 0.7881926319390679,
+     "truthSeen": 0.8143399996580651
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6264,
+     "coach": 0.7268,
+     "truth": 0.8038737466907376,
+     "truthSeen": 0.8349134702079263
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6703,
+     "coach": 0.7252,
+     "truth": 0.8206926121484803,
+     "truthSeen": 0.8460812113308313
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6813,
+     "coach": 0.7324,
+     "truth": 0.8299152285218161,
+     "truthSeen": 0.8552371985998275
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7033,
+     "coach": 0.7425,
+     "truth": 0.8353697288275798,
+     "truthSeen": 0.8606625892469033
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7363,
+     "coach": 0.7604,
+     "truth": 0.8468488663188662,
+     "truthSeen": 0.8697949233757409
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7473,
+     "coach": 0.7664,
+     "truth": 0.8517781329704267,
+     "truthSeen": 0.8751602534965192
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7692,
+     "coach": 0.7727,
+     "truth": 0.8562838108977314,
+     "truthSeen": 0.8811983759896438
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7912,
+     "coach": 0.7828,
+     "truth": 0.8236543926873199,
+     "truthSeen": 0.8447501079805492
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8242,
+     "coach": 0.7821,
+     "truth": 0.8351205530225128,
+     "truthSeen": 0.8515423238671345
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8352,
+     "coach": 0.8002,
+     "truth": 0.8433242581976023,
+     "truthSeen": 0.8619863071002074
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.8068,
+     "truth": 0.850382394984864,
+     "truthSeen": 0.8699021890285592
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8462,
+     "coach": 0.8018,
+     "truth": 0.8525813649480383,
+     "truthSeen": 0.8725165683009193
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8462,
+     "coach": 0.7913,
+     "truth": 0.8565218281046038,
+     "truthSeen": 0.8763709579865884
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8462,
+     "coach": 0.798,
+     "truth": 0.8608084477346046,
+     "truthSeen": 0.8802101119979358
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8681,
+     "coach": 0.8064,
+     "truth": 0.8667819405557862,
+     "truthSeen": 0.8844633182333692
+    }
+   ]
+  },
+  {
+   "seed": 17,
+   "asked": 240,
+   "finalCoach": 0.8136,
+   "finalTruth": 0.8727,
+   "coverage": 0.846,
+   "bias": -0.0591,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7081,
+     "truth": 0.6263296651367523,
+     "truthSeen": 0.7479700408888887
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1978,
+     "coach": 0.7535,
+     "truth": 0.6659628224941266,
+     "truthSeen": 0.7520396217043479
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2527,
+     "coach": 0.688,
+     "truth": 0.6880245589416603,
+     "truthSeen": 0.7827982821210492
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3516,
+     "coach": 0.7044,
+     "truth": 0.731183153280214,
+     "truthSeen": 0.8034986419643042
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.6997,
+     "truth": 0.7634021792590883,
+     "truthSeen": 0.8089890705937313
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4945,
+     "coach": 0.7189,
+     "truth": 0.7839739936288205,
+     "truthSeen": 0.8206712622993314
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5495,
+     "coach": 0.7198,
+     "truth": 0.8035317424632293,
+     "truthSeen": 0.8267469320401352
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5714,
+     "coach": 0.7371,
+     "truth": 0.8140673505241747,
+     "truthSeen": 0.835718891108939
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6264,
+     "coach": 0.7287,
+     "truth": 0.793881473287184,
+     "truthSeen": 0.8091199990588309
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6374,
+     "coach": 0.7602,
+     "truth": 0.8037543180404241,
+     "truthSeen": 0.8214511937707927
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6484,
+     "coach": 0.7606,
+     "truth": 0.8129005405089699,
+     "truthSeen": 0.8273921653361365
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6703,
+     "coach": 0.7622,
+     "truth": 0.8170587471529179,
+     "truthSeen": 0.8305278786174473
+    },
+    {
+     "asked": 130,
+     "coverage": 0.6703,
+     "coach": 0.7748,
+     "truth": 0.8256789252649063,
+     "truthSeen": 0.8399107044450048
+    },
+    {
+     "asked": 140,
+     "coverage": 0.6923,
+     "coach": 0.7784,
+     "truth": 0.8327599911362353,
+     "truthSeen": 0.8481121077118575
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7253,
+     "coach": 0.7955,
+     "truth": 0.8438094941307266,
+     "truthSeen": 0.8548606672909884
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7363,
+     "coach": 0.7977,
+     "truth": 0.8489568547491296,
+     "truthSeen": 0.8554637429955138
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7473,
+     "coach": 0.7878,
+     "truth": 0.8172854777200242,
+     "truthSeen": 0.8233597797907799
+    },
+    {
+     "asked": 180,
+     "coverage": 0.7802,
+     "coach": 0.789,
+     "truth": 0.8315372675476225,
+     "truthSeen": 0.8345947378016522
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8132,
+     "coach": 0.7985,
+     "truth": 0.8420380886598189,
+     "truthSeen": 0.8447714350085603
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8132,
+     "coach": 0.8011,
+     "truth": 0.8512322818537288,
+     "truthSeen": 0.8544473786547694
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8242,
+     "coach": 0.8077,
+     "truth": 0.8551355006021087,
+     "truthSeen": 0.8593824951173576
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8242,
+     "coach": 0.8141,
+     "truth": 0.8620683833071608,
+     "truthSeen": 0.8663163605730874
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8242,
+     "coach": 0.8151,
+     "truth": 0.8662178371164162,
+     "truthSeen": 0.8707452666940989
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8462,
+     "coach": 0.8136,
+     "truth": 0.8727443501593237,
+     "truthSeen": 0.8768890876578292
+    }
+   ]
+  },
+  {
+   "seed": 18,
+   "asked": 240,
+   "finalCoach": 0.8288,
+   "finalTruth": 0.8724,
+   "coverage": 0.868,
+   "bias": -0.0436,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7771,
+     "truth": 0.6166352529572651,
+     "truthSeen": 0.7319011902439025
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1868,
+     "coach": 0.7423,
+     "truth": 0.6628879132207932,
+     "truthSeen": 0.7567424599466667
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2857,
+     "coach": 0.6942,
+     "truth": 0.7056947900239927,
+     "truthSeen": 0.7729626841012549
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3736,
+     "coach": 0.7361,
+     "truth": 0.7377425731618813,
+     "truthSeen": 0.7969049606092429
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.7611,
+     "truth": 0.7682704162967418,
+     "truthSeen": 0.813655628211404
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4615,
+     "coach": 0.7671,
+     "truth": 0.7876584834810798,
+     "truthSeen": 0.8286903124260946
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5165,
+     "coach": 0.7741,
+     "truth": 0.7939738857741591,
+     "truthSeen": 0.838199418076981
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5604,
+     "coach": 0.7761,
+     "truth": 0.7996922167186707,
+     "truthSeen": 0.8457460525218645
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5934,
+     "coach": 0.7826,
+     "truth": 0.7865502027064321,
+     "truthSeen": 0.8075483133228476
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6264,
+     "coach": 0.777,
+     "truth": 0.7995216039309098,
+     "truthSeen": 0.8247409291931553
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6593,
+     "coach": 0.789,
+     "truth": 0.8146566110044285,
+     "truthSeen": 0.8312081345759332
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6923,
+     "coach": 0.7911,
+     "truth": 0.8235865059201765,
+     "truthSeen": 0.8329975111463299
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7143,
+     "coach": 0.7806,
+     "truth": 0.8334747297559749,
+     "truthSeen": 0.842161974003522
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7253,
+     "coach": 0.7718,
+     "truth": 0.8411517915982226,
+     "truthSeen": 0.8504832522743297
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7473,
+     "coach": 0.7577,
+     "truth": 0.8484178652071572,
+     "truthSeen": 0.8536906375741775
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7582,
+     "coach": 0.7633,
+     "truth": 0.8548379466875584,
+     "truthSeen": 0.8594297065079095
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7912,
+     "coach": 0.7717,
+     "truth": 0.8303521129461944,
+     "truthSeen": 0.8310165696765665
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8132,
+     "coach": 0.7761,
+     "truth": 0.843187976129409,
+     "truthSeen": 0.8441741587176943
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8132,
+     "coach": 0.7794,
+     "truth": 0.8532747142388798,
+     "truthSeen": 0.8535544423242969
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.8049,
+     "truth": 0.8583295689751597,
+     "truthSeen": 0.8604626777357517
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8681,
+     "coach": 0.8089,
+     "truth": 0.8630586633163219,
+     "truthSeen": 0.8655365676705649
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8681,
+     "coach": 0.8122,
+     "truth": 0.8659755175711424,
+     "truthSeen": 0.8680495897760107
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8681,
+     "coach": 0.8202,
+     "truth": 0.8689356006240158,
+     "truthSeen": 0.8710397752437652
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8681,
+     "coach": 0.8288,
+     "truth": 0.8723905040882377,
+     "truthSeen": 0.8749110690884273
+    }
+   ]
+  },
+  {
+   "seed": 19,
+   "asked": 240,
+   "finalCoach": 0.7882,
+   "finalTruth": 0.8775,
+   "coverage": 0.923,
+   "bias": -0.0893,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7726,
+     "truth": 0.6179636737572651,
+     "truthSeen": 0.7999309739303482
+    },
+    {
+     "asked": 20,
+     "coverage": 0.2088,
+     "coach": 0.7095,
+     "truth": 0.6713048998730721,
+     "truthSeen": 0.7585170962722133
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2857,
+     "coach": 0.6789,
+     "truth": 0.7091169109607407,
+     "truthSeen": 0.7736375944377003
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3736,
+     "coach": 0.7094,
+     "truth": 0.7349586034792632,
+     "truthSeen": 0.7935334723141249
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4286,
+     "coach": 0.7203,
+     "truth": 0.7517555305085882,
+     "truthSeen": 0.8165828784945623
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4945,
+     "coach": 0.7532,
+     "truth": 0.7727837790615959,
+     "truthSeen": 0.8257808210638968
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5495,
+     "coach": 0.7577,
+     "truth": 0.7853049483613852,
+     "truthSeen": 0.8337550515563351
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5934,
+     "coach": 0.7594,
+     "truth": 0.8000870431230065,
+     "truthSeen": 0.8461010454445086
+    },
+    {
+     "asked": 90,
+     "coverage": 0.6374,
+     "coach": 0.7403,
+     "truth": 0.7916891638973125,
+     "truthSeen": 0.8210924657764419
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6813,
+     "coach": 0.7363,
+     "truth": 0.814078041260698,
+     "truthSeen": 0.8397384842374584
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6923,
+     "coach": 0.7438,
+     "truth": 0.8195514720597528,
+     "truthSeen": 0.8449367673481323
+    },
+    {
+     "asked": 120,
+     "coverage": 0.7033,
+     "coach": 0.7358,
+     "truth": 0.8276194939519459,
+     "truthSeen": 0.85053317640292
+    },
+    {
+     "asked": 130,
+     "coverage": 0.7253,
+     "coach": 0.7332,
+     "truth": 0.8349229477741104,
+     "truthSeen": 0.8573133048650714
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7582,
+     "coach": 0.7358,
+     "truth": 0.8422214419918889,
+     "truthSeen": 0.8650788246598025
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7802,
+     "coach": 0.7376,
+     "truth": 0.8483379796146296,
+     "truthSeen": 0.8687963437970613
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7912,
+     "coach": 0.7269,
+     "truth": 0.8554552775034626,
+     "truthSeen": 0.8752509560991478
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7912,
+     "coach": 0.7398,
+     "truth": 0.8249516838472172,
+     "truthSeen": 0.8425433552938334
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8022,
+     "coach": 0.7576,
+     "truth": 0.8359552625874586,
+     "truthSeen": 0.8557450142540528
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8352,
+     "coach": 0.751,
+     "truth": 0.84546923144791,
+     "truthSeen": 0.8604611217533918
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.7578,
+     "truth": 0.8533957140522923,
+     "truthSeen": 0.8662611308018823
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8462,
+     "coach": 0.7758,
+     "truth": 0.8571664948613966,
+     "truthSeen": 0.8703614726903531
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8681,
+     "coach": 0.7774,
+     "truth": 0.8615940318550036,
+     "truthSeen": 0.8750757281631864
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8901,
+     "coach": 0.7792,
+     "truth": 0.8684185647308706,
+     "truthSeen": 0.8800292952678197
+    },
+    {
+     "asked": 240,
+     "coverage": 0.9231,
+     "coach": 0.7882,
+     "truth": 0.8774784745117598,
+     "truthSeen": 0.882242050829161
+    }
+   ]
+  },
+  {
+   "seed": 20,
+   "asked": 240,
+   "finalCoach": 0.7826,
+   "finalTruth": 0.8723,
+   "coverage": 0.879,
+   "bias": -0.0897,
+   "readyAnnounced": false,
+   "truthWhenAnnounced": null,
+   "checkpoints": [
+    {
+     "asked": 10,
+     "coverage": 0.1099,
+     "coach": 0.7875,
+     "truth": 0.6306853686495728,
+     "truthSeen": 0.7788719761194028
+    },
+    {
+     "asked": 20,
+     "coverage": 0.1978,
+     "coach": 0.7784,
+     "truth": 0.6712880307438291,
+     "truthSeen": 0.7696168583111112
+    },
+    {
+     "asked": 30,
+     "coverage": 0.2747,
+     "coach": 0.8001,
+     "truth": 0.693724759012464,
+     "truthSeen": 0.7893652308821336
+    },
+    {
+     "asked": 40,
+     "coverage": 0.3516,
+     "coach": 0.7835,
+     "truth": 0.7193507588768759,
+     "truthSeen": 0.7899826136293406
+    },
+    {
+     "asked": 50,
+     "coverage": 0.4176,
+     "coach": 0.7633,
+     "truth": 0.7536620556726498,
+     "truthSeen": 0.8104583206607598
+    },
+    {
+     "asked": 60,
+     "coverage": 0.4615,
+     "coach": 0.7637,
+     "truth": 0.7751077734911351,
+     "truthSeen": 0.8279728683875899
+    },
+    {
+     "asked": 70,
+     "coverage": 0.5165,
+     "coach": 0.7686,
+     "truth": 0.7856845009111044,
+     "truthSeen": 0.8357916700105275
+    },
+    {
+     "asked": 80,
+     "coverage": 0.5495,
+     "coach": 0.7364,
+     "truth": 0.7986825420336826,
+     "truthSeen": 0.8465732848864503
+    },
+    {
+     "asked": 90,
+     "coverage": 0.5714,
+     "coach": 0.7507,
+     "truth": 0.7832713115275977,
+     "truthSeen": 0.8155015459268776
+    },
+    {
+     "asked": 100,
+     "coverage": 0.6044,
+     "coach": 0.7739,
+     "truth": 0.7958715167973546,
+     "truthSeen": 0.8332190261440748
+    },
+    {
+     "asked": 110,
+     "coverage": 0.6484,
+     "coach": 0.7953,
+     "truth": 0.8030266754323234,
+     "truthSeen": 0.8345590861507058
+    },
+    {
+     "asked": 120,
+     "coverage": 0.6593,
+     "coach": 0.7723,
+     "truth": 0.8166100486658434,
+     "truthSeen": 0.8462428090797661
+    },
+    {
+     "asked": 130,
+     "coverage": 0.6923,
+     "coach": 0.7711,
+     "truth": 0.827603746448625,
+     "truthSeen": 0.8497266702887147
+    },
+    {
+     "asked": 140,
+     "coverage": 0.7253,
+     "coach": 0.7599,
+     "truth": 0.8363485984361391,
+     "truthSeen": 0.8589220229434037
+    },
+    {
+     "asked": 150,
+     "coverage": 0.7473,
+     "coach": 0.7613,
+     "truth": 0.8433070771841641,
+     "truthSeen": 0.8655251326480115
+    },
+    {
+     "asked": 160,
+     "coverage": 0.7692,
+     "coach": 0.7711,
+     "truth": 0.8493659246081164,
+     "truthSeen": 0.8693312604401437
+    },
+    {
+     "asked": 170,
+     "coverage": 0.7802,
+     "coach": 0.7629,
+     "truth": 0.8201830930625282,
+     "truthSeen": 0.8384496594505592
+    },
+    {
+     "asked": 180,
+     "coverage": 0.8022,
+     "coach": 0.7713,
+     "truth": 0.8297261974295347,
+     "truthSeen": 0.8470232957387894
+    },
+    {
+     "asked": 190,
+     "coverage": 0.8132,
+     "coach": 0.7731,
+     "truth": 0.8391869514411541,
+     "truthSeen": 0.8553405212388087
+    },
+    {
+     "asked": 200,
+     "coverage": 0.8462,
+     "coach": 0.7715,
+     "truth": 0.8497247469744231,
+     "truthSeen": 0.8576126025902573
+    },
+    {
+     "asked": 210,
+     "coverage": 0.8681,
+     "coach": 0.782,
+     "truth": 0.8577315899587407,
+     "truthSeen": 0.8636110725296178
+    },
+    {
+     "asked": 220,
+     "coverage": 0.8791,
+     "coach": 0.7732,
+     "truth": 0.8636157686649546,
+     "truthSeen": 0.8677490798601118
+    },
+    {
+     "asked": 230,
+     "coverage": 0.8791,
+     "coach": 0.7721,
+     "truth": 0.8683744396914282,
+     "truthSeen": 0.8721109866326319
+    },
+    {
+     "asked": 240,
+     "coverage": 0.8791,
+     "coach": 0.7826,
+     "truth": 0.8723158518892105,
+     "truthSeen": 0.8762632812309182
+    }
+   ]
+  }
+ ]
+}

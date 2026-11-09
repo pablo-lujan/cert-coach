@@ -1,0 +1,72 @@
+[
+  {
+    "target": "q_e694e0206cf0d5c98177c54cc2e88f1f",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "The roles doc: Members can add users to a workspace with lower permissions but cannot change existing users roles. Contributor and Viewer cannot add members, Admin is broader than needed, so Member is the least-privileged role that can add members."
+  },
+  {
+    "target": "q_3c32bac1d25c26ea35819f97fb23606a",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "Same doc: the Member role can add members or others with lower permissions (and cannot change roles), which satisfies \"Sales can invite other users\" with least privilege. Admin would allow more than invited."
+  },
+  {
+    "target": "q_9a57fbcd80c4ca109a459b9e7f266d6e",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "Editing and publishing content in a workspace is granted through workspace roles, not by sharing an individual dashboard or configuring dataset security; the role is changed by modifying the workspace members."
+  },
+  {
+    "target": "q_59238ae7292a8f112c583584826a62fb",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "The doc describes distributing content by publishing an app to an audience, which grants read access to the app content without giving the workspace role that allows resharing. Sharing each item individually does not scale and is not the least-effort path."
+  },
+  {
+    "target": "q_b8de4d8bee888aa68bdb8b5d9720aa58",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "The doc recommends publishing an app to distribute content to many users, and notes that RLS can be enforced without giving access to the workspace. Assigning every organizational user the Viewer role of a workspace is neither the documented distribution path nor least effort: No."
+  },
+  {
+    "target": "q_6392847e12c2a6b615c379eeba886bdd",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions",
+    "confidence": "high",
+    "note": "Build permission is what allows a user to create new content on someone elses semantic model (reports, dashboards, Analyze in Excel). Since the new report goes to another workspace, Build on the model plus contributor rights there is the minimum; sharing the report or adding the user to the model workspace grants more than needed."
+  },
+  {
+    "target": "q_3edff4638216406ab0fdcb02468ecf64",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "The RLS doc workflow: define roles in Desktop, publish, then add members to roles in the Power BI service. Members are only restricted once they are assigned to the role, so adding the HR users to the HR role in the service is the step."
+  },
+  {
+    "target": "q_c11b59daa0855dd98aa41916fc091742",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "The Power BI web part renders a report for a user who already has SharePoint access; the report is only visible if that user has access to the workspace item, which comes from workspace membership rather than from publishing the app or sharing dashboards."
+  },
+  {
+    "target": "q_e5ed9bda0899c15d284651aca77d08ab",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "Roles and access can be assigned to user groups such as security groups, Microsoft 365 groups and distribution lists, and everyone in the group gets the role. Sharing the selected reports and the dashboard to a group therefore grants the intended access: Yes."
+  },
+  {
+    "target": "q_fcbbe41619b74c64bb714f7255dbe5b6",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "Same doc: access can be granted to a group rather than to individuals, and users in nested groups inherit the access. Sharing the items with an Entra group is a supported way to grant read access to all those users: Yes."
+  }
+]

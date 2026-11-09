@@ -1,0 +1,30 @@
+[
+  {
+    "target": "q_47088832b48cec8e1a846f1179c7eb3c",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "high",
+    "note": "The gateway doc: the service needs a gateway whenever it cannot reach the data over the internet, and standard mode is the one that supports DirectQuery. Desktop queries the database directly so it works locally; after publishing, the gateway plus a configured data source is what the service queries through."
+  },
+  {
+    "target": "q_9e6e0cf5b6a902fe91f3ad82341dc04d",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions",
+    "confidence": "high",
+    "note": "Build permission lets a user create new content on the semantic model, including reports and Analyze in Excel. Both accepted answers create a report on that model (in the service, or from Desktop against the shared semantic model); a Dataverse source or a dataflow does not reach it."
+  },
+  {
+    "target": "q_6aef090f15a49a679f39dd6ef1ebf523",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "The relationships doc: only one active filter path can exist between two tables, and \"using only active relationships means that role-playing dimension tables should be duplicated in your model\". Creating separate date tables with active relationships to each therefore meets the goal of analysing by every date key: Yes."
+  },
+  {
+    "target": "q_1f0e0e68eacef72f7665a3c8dd21e808",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/connectors/dataverse",
+    "confidence": "high",
+    "note": "The Dataverse connector page states the connector connects to a Dataverse instance for Dynamics 365 and PowerApps. A Power Apps app stores its data in Dataverse, so that is the connector to select; Teams Personal Analytics, SQL Server and dataflows do not expose the app data."
+  }
+]

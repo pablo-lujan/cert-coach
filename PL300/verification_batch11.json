@@ -1,0 +1,44 @@
+[
+  {
+    "target": "q_6a54997f678c421eaedd787b347057c7",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-analytics-pane",
+    "confidence": "high",
+    "note": "The Analytics pane reference lists Median line as \"a line at the median value of a measure\", supported on line and column charts, and the line takes its base from the Measure dropdown. Creating a median line from the Salary measure therefore meets the goal: Yes."
+  },
+  {
+    "target": "q_e48177d22592baff9813aa6884754d25",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-analytics-pane",
+    "confidence": "high",
+    "note": "The Analytics pane lists Forecast as \"predicts future values based on historical trends\", supported on the line chart. Adding a forecast is what turns the original visual into one with projected values and a confidence band; a trendline only summarises history and an average line is a flat reference."
+  },
+  {
+    "target": "q_b277568a4949eb7d5c3aad5b6f2b2c14",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-analytics-pane",
+    "confidence": "high",
+    "note": "Anomaly detection in the Analytics pane compares points against an expected range with an adjustable sensitivity. Raising the sensitivity widens what counts as an anomaly, so more points are flagged; the other options change how the band is drawn or add unrelated fields."
+  },
+  {
+    "target": "q_195e4920c46fdaf77ddf873a60303249",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports",
+    "confidence": "high",
+    "note": "The accessibility article: \"You can use DAX measures and conditional formatting to create dynamic alt text\", so screen readers call out values specific to the data being viewed. A static alt text would go stale on refresh, and moving the value into the title or a text box does not give the card an accessible name that updates."
+  },
+  {
+    "target": "q_e330272a42b49976bb7575bbd261eb24",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports",
+    "confidence": "high",
+    "note": "The report accessibility checklist requires alt text on all non-decorative visuals, and the tab order article states that setting tab order lets keyboard users navigate the report in visual order. Consistent fonts and colours help low-vision users but are not the screen-reader requirements the question asks for."
+  },
+  {
+    "target": "q_be880cde803735f87480a19118ac69b8",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports",
+    "confidence": "high",
+    "note": "The checklist: \"Avoid using color as the only means of conveying information. Use text or icons to supplement or replace the color.\" A unique marker shape per series makes the two lines distinguishable without relying on colour, which a distinct colour alone does; abbreviations and tooltips address different problems."
+  }
+]

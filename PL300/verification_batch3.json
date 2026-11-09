@@ -1,0 +1,86 @@
+[
+  {
+    "target": "q_a7f216640f4f8ef3c65a3fa3f59f791e",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "Sampling 100M rows has to happen where the data is shaped: Power Query connects and transforms the data into the shape you want before it is loaded. FILTER is a DAX function evaluated against the already-imported model, so it cannot limit what is imported: No."
+  },
+  {
+    "target": "q_79d4d5efa0537cb593ef18756ca77f8c",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "Both accepted answers are query-level row reductions (a SELECT with a WHERE clause at the source, and filtering rows in the editor), which is how Power Query reduces the rows it loads. Column From Examples, a custom column and a model calculated table add columns or act after load, so they do not sample."
+  },
+  {
+    "target": "q_1c4797a43eb93da8962133e4dc9d5209",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "A report-level filter is applied at query time on the imported model; it does not change what Power Query loads. To limit the import, the filter must be in the query: No."
+  },
+  {
+    "target": "q_7bed98d63fa3c820054b075205f39152",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "The doc demonstrates exactly this pattern: referencing a query creates a new query that points to the output of the existing one, and the source query is then excluded from the model by clearing Enable load. Reference plus disable load minimises both maintenance and model size."
+  },
+  {
+    "target": "q_4f9e8557eb9f420148b35bdfb17c70fd",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
+    "confidence": "high",
+    "note": "The merge doc: a merge joins two tables on matching values from one or more columns, and a left outer join keeps all rows from the left table with matching rows from the right. That produces one row per customer carrying the address columns."
+  },
+  {
+    "target": "q_67bbe14f567be0276fe1cc07d090e024",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/merge-queries-overview",
+    "confidence": "high",
+    "note": "Combining two related tables into one query that contains the columns of both is a merge on the shared Order ID column; append stacks rows of the same shape and is not applicable."
+  },
+  {
+    "target": "q_3a2477592fc16b17fc32f104d90323a1",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/dealing-with-errors",
+    "confidence": "high",
+    "note": "The errors doc: Remove errors removes the ROWS that contain errors. Setting nonnumeric values to 0 requires Replace errors, so Remove errors does not meet the goal: No."
+  },
+  {
+    "target": "q_62fcbe2ddab51ccef0b1f5b620986720",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/dealing-with-errors",
+    "confidence": "high",
+    "note": "The doc: Replace errors substitutes a fixed value for the error cells while every row is kept, which satisfies \"all rows maintained\" and \"a discount of 0.05 must be used\". Remove errors would drop those rows."
+  },
+  {
+    "target": "q_7294734f5c40956ed1827e857e473d2d",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/dealing-with-errors",
+    "confidence": "high",
+    "note": "The doc names the causes of DataSource.NotFound: the data source is inaccessible by the user, the user lacks the correct credentials, or the source was moved to a different place. That matches \"no permissions to the file\" and \"the file was moved\"; a privacy level produces a Formula.Firewall error instead."
+  },
+  {
+    "target": "q_00115c5ed133bbb5caf052e897139e20",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "Referencing a query creates a new query that points to the output of the existing one, so renaming the base date query and referencing it twice gives the three role-playing date queries from one shared definition: Yes."
+  },
+  {
+    "target": "q_319cfc693b32cc285b4f2b6008619a78",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "The RLS doc: roles and rules are defined in Power BI Desktop with DAX filter expressions (Modeling > Manage Roles), and RLS restricts rows for Viewer-role users. Filtering in Power Query or a report filter does not enforce per-user data access."
+  },
+  {
+    "target": "q_07d9f16f555dbb488055d68e9e0dbbfc",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+    "confidence": "high",
+    "note": "The three documented routes to change where a query points: the query formula bar, the Advanced Editor (which shows and edits the M code), and Data source settings > Change Source. Data Load settings and the service dataset settings do not change the file path."
+  }
+]

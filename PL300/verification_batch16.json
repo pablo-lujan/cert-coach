@@ -1,0 +1,37 @@
+[
+  {
+    "target": "q_ff3fb0bb3a85a85408a59fa992c391be",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools",
+    "confidence": "high",
+    "note": "The profiling doc: Column profile has a value distribution chart whose ellipsis menu offers Group by, \"for example, a column of product names that are grouped by text length\". Grouping by length in the profile analyses the distribution without adding a column to the model, which is the size constraint; DAX or a new query column would both add to the model."
+  },
+  {
+    "target": "q_8743f72a855f6d4e50e7ec78bb2d2df5",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools",
+    "confidence": "high",
+    "note": "The doc: hovering the Column distribution visuals gives \"distinct count and unique values\" for the column, and Column profile adds a column statistics chart with the same distinct/unique figures. Column quality reports valid/error/empty percentages and says nothing about uniqueness."
+  },
+  {
+    "target": "q_44d5d48ae4c7db26092f9b5aedf1be98",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+    "confidence": "medium",
+    "note": "Separate development and production workspaces, with an app published from production, is the documented lifecycle split: content is developed and tested in one stage and distributed to users from another. Sharing a dataset across workspaces or appending DEV to names leaks development assets to end users. Confidence medium because the answer rests on the workspaces/apps docs rather than on one quoted sentence."
+  },
+  {
+    "target": "q_68563ece48698e82082db0063e3b7239",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "medium",
+    "note": "The roles doc: content is distributed by publishing an app, and access is granted per workspace/role rather than per item. Separate dev and production workspaces plus app access to production is the design that keeps end users out of development and minimises per-item access maintenance. Medium confidence for the same reason as the sibling item."
+  },
+  {
+    "target": "q_74e0b255ea95ebf47e5cd0a654cfb0d5",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+    "confidence": "high",
+    "note": "The export doc: the report designer controls export through Report settings > Export data, choosing summarized only, summarized plus underlying, or none. Allowing the export type is what lets customer service managers take the data into Excel to build task lists; comments, filter pane and interaction settings do not enable export."
+  }
+]

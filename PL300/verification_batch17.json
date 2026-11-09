@@ -1,0 +1,19 @@
+[
+  {
+    "target": "q_4b87460ad94d3f51b7feb67e96f42b7b",
+    "status": "corrected",
+    "corrected_answer": [
+      "D"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/power-query/merge-queries-fuzzy-match",
+    "confidence": "medium",
+    "note": "Corrected from disable to enable fuzzy matching. The fuzzy merge doc: fuzzy matching \"is only supported on merge operations over text columns\" and its stated common use case is freeform text where values contain typos, plurals and case differences. The scenario joins on Customer Name and says the web form data \"is not sanitized\", so an exact match would drop the very rows the merge exists to reconcile. Disabling it leaves unmatched nulls; the doc shows exactly that failure mode (8 of 9 rows matched at the default 0.8 threshold). Confidence medium: the phrase \"not sanitized\" is the decisive cue, but the original exhibit is not in the bank — re-check if the exhibit ever surfaces."
+  },
+  {
+    "target": "q_ada8ebd9dd9feab5003c050804871634",
+    "status": "unverifiable",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "confidence": "medium",
+    "note": "Marked study-only: the docs support two different readings and the stem presupposes three answers. A thin report over a live connection can only add report-level measures — the AS-tabular doc states \"you can create report level measures... but all other query and modeling features are disabled when exploring live data\". But the storage-mode doc describes connecting to a Power BI semantic model and choosing \"Make changes to this model\", which stores a DirectQuery model where calculated columns and tables are possible. Without the missing context saying which of those RPT1 is, whether the key (A,B,C) or measures-only is right cannot be settled from documentation. Kept in the bank, excluded from grading."
+  }
+]

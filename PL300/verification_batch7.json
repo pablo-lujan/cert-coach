@@ -1,0 +1,37 @@
+[
+  {
+    "target": "q_5b201ce532d3dc39626675b480efa3dc",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "RLS restricts data access per user by defining filters inside roles, and role membership is assigned in the service. A role per department with a DepartmentID filter on the department table gives each group only its own rows; a slicer or parameter only changes what a user chooses to view, not what they are allowed to read."
+  },
+  {
+    "target": "q_92309fb513dfec8c0687a24a8b967120",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "The RLS doc: USERNAME() returns DOMAIN\\User in Power BI Desktop but the UPN in the service, whereas USERPRINCIPALNAME() returns the UPN in both. Comparing an Email Address column to USERPRINCIPALNAME() is therefore the only expression that works identically in Desktop and the service."
+  },
+  {
+    "target": "q_b8d203cda818b62591e912125bdebab2",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions",
+    "confidence": "high",
+    "note": "The Build permission doc lists Analyze in Excel among the actions that require Build permission on the semantic model. Workspace roles are not needed, and a workbook with a static connection or RLS does not enable Excel analysis."
+  },
+  {
+    "target": "q_f65f4271c3e869bb671d7aa7ef3843f3",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+    "confidence": "high",
+    "note": "The roles doc: content is distributed to consumers by publishing an app; app consumers get read access to that content and cannot change the report layout, and RLS still applies because they are not workspace members with edit rights. Adding them to the existing workspace would give them edit access."
+  },
+  {
+    "target": "q_eca4cb5440850b92a972a29439d4c3cf",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "confidence": "high",
+    "note": "The RLS doc: a single dynamic role using USERPRINCIPALNAME() against a Manager_Email column covers every manager and keeps the number of roles at one; and the security filter only propagates when the relationship allows it, which is the documented \"Apply security filter in both directions\" or an appropriate cross-filter direction on that relationship."
+  }
+]

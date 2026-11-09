@@ -1,0 +1,639 @@
+{
+  "schema": 2,
+  "cert": "PL-300",
+  "generated_at": "2026-10-21",
+  "note": "Rebuilt against the four-domain official blueprint. The old three-domain taxonomy is obsolete.",
+  "nodes": [
+    {
+      "id": "power_query_engine",
+      "domain": "prepare_data",
+      "title": "Power Query and the M engine",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Power Query is the data-preparation engine in Power BI. Every transformation is an M expression recorded as an applied step; the query is evaluated when data is loaded or refreshed.",
+      "anchor": "power-query",
+      "keywords": [
+        "power query",
+        "m language",
+        "m code",
+        "applied steps",
+        "query editor",
+        "transform"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query",
+      "verified": true
+    },
+    {
+      "id": "connectors_parameters",
+      "domain": "prepare_data",
+      "title": "Connectors, credentials, privacy levels, parameters",
+      "type": "derived_concept",
+      "deps": [
+        "power_query_engine"
+      ],
+      "summary": "Each source has a connector and its own credential and privacy-level settings. Parameters are typed values reused across queries and are required for incremental refresh and deployment rules.",
+      "anchor": "connectors",
+      "keywords": [
+        "connector",
+        "data source",
+        "credential",
+        "privacy level",
+        "parameter",
+        "gateway",
+        "authentication"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-query/connectors/",
+      "verified": true
+    },
+    {
+      "id": "query_folding",
+      "domain": "prepare_data",
+      "title": "Query folding",
+      "type": "derived_concept",
+      "deps": [
+        "connectors_parameters"
+      ],
+      "summary": "Query folding means Power Query translates transformation steps into a single query executed by the source. Once a step breaks folding, later steps run locally in the Power Query engine.",
+      "anchor": "query-folding",
+      "keywords": [
+        "query folding",
+        "fold",
+        "native query",
+        "source query",
+        "enablefolding",
+        "table.nativequery"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-query/query-folding-basics",
+      "verified": true
+    },
+    {
+      "id": "data_profiling_cleaning",
+      "domain": "prepare_data",
+      "title": "Profiling and cleaning data",
+      "type": "derived_concept",
+      "deps": [
+        "power_query_engine"
+      ],
+      "summary": "Column quality, distribution, and profile expose errors, nulls, and value spread. Cleaning resolves inconsistent values, wrong types, and import errors before the model is loaded.",
+      "anchor": "profiling",
+      "keywords": [
+        "profile",
+        "profiling",
+        "column quality",
+        "column distribution",
+        "null",
+        "error",
+        "clean",
+        "replace values",
+        "data quality"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools",
+      "verified": true
+    },
+    {
+      "id": "transformations",
+      "domain": "prepare_data",
+      "title": "Transformations: types, columns, pivots, semi-structured data",
+      "type": "derived_concept",
+      "deps": [
+        "power_query_engine"
+      ],
+      "summary": "Core transforms include changing data types, adding/transforming columns, grouping and aggregating, pivot/unpivot/transpose, and expanding JSON/XML/records into tables.",
+      "anchor": "transformations",
+      "keywords": [
+        "data type",
+        "transform column",
+        "group by",
+        "aggregate",
+        "pivot",
+        "unpivot",
+        "transpose",
+        "json",
+        "xml",
+        "split column",
+        "semi-structured"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-query/power-query-ui",
+      "verified": true
+    },
+    {
+      "id": "table_design_load",
+      "domain": "prepare_data",
+      "title": "Fact/dimension tables and load strategy",
+      "type": "derived_concept",
+      "deps": [
+        "transformations"
+      ],
+      "summary": "Fact tables hold measurable events; dimension tables hold descriptive attributes and keys. Reference queries reuse one query; duplicate queries copy it. Merge combines columns by key; append stacks rows. Load settings control whether a query is staged or loaded to the model.",
+      "anchor": "table-design",
+      "keywords": [
+        "fact table",
+        "dimension table",
+        "reference query",
+        "duplicate query",
+        "merge",
+        "append",
+        "key",
+        "load",
+        "enable load"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+      "verified": true
+    },
+    {
+      "id": "storage_mode_selection",
+      "domain": "prepare_data",
+      "title": "Choose DirectLake, DirectQuery, or Import",
+      "type": "derived_concept",
+      "deps": [
+        "connectors_parameters",
+        "table_design_load"
+      ],
+      "summary": "Import copies data into the model for fastest queries. DirectQuery queries the source at report time and requires the source to be available. Direct Lake reads Delta tables in OneLake without copying or translating to SQL.",
+      "anchor": "storage-mode",
+      "keywords": [
+        "directlake",
+        "direct lake",
+        "directquery",
+        "import",
+        "storage mode",
+        "composite",
+        "dual"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+      "verified": true
+    },
+    {
+      "id": "star_schema_model",
+      "domain": "model_data",
+      "title": "Star schema and role-playing dimensions",
+      "type": "unconditional_truth",
+      "deps": [
+        "table_design_load"
+      ],
+      "summary": "A star schema has fact tables surrounded by dimensions, with filters flowing dimension to fact. A role-playing dimension is one dimension table reused for several roles (for example Order Date and Ship Date) via separate relationships.",
+      "anchor": "star-schema",
+      "keywords": [
+        "star schema",
+        "fact",
+        "dimension",
+        "role-playing",
+        "role playing",
+        "date dimension"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+      "verified": true
+    },
+    {
+      "id": "relationships",
+      "domain": "model_data",
+      "title": "Relationships, cardinality, cross-filter direction",
+      "type": "derived_concept",
+      "deps": [
+        "star_schema_model"
+      ],
+      "summary": "A relationship has a cardinality (one-to-many, one-to-one, many-to-many) and a cross-filter direction (single or both). Only one relationship between two tables can be active; USERELATIONSHIP activates an inactive one inside CALCULATE.",
+      "anchor": "relationships",
+      "keywords": [
+        "relationship",
+        "cardinality",
+        "cross-filter",
+        "bidirectional",
+        "many-to-many",
+        "inactive",
+        "userelationship",
+        "active relationship"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+      "verified": true
+    },
+    {
+      "id": "date_table",
+      "domain": "model_data",
+      "title": "Date table and time intelligence requirements",
+      "type": "derived_concept",
+      "deps": [
+        "star_schema_model"
+      ],
+      "summary": "Time intelligence requires a contiguous date table marked as a date table, covering every date used by the fact table, with a Date-typed key. Missing dates break TOTALYTD, SAMEPERIODLASTYEAR, and DATEADD.",
+      "anchor": "date-table",
+      "keywords": [
+        "date table",
+        "calendar",
+        "mark as date table",
+        "contiguous",
+        "time intelligence",
+        "fiscal"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables",
+      "verified": true
+    },
+    {
+      "id": "calculated_columns_tables",
+      "domain": "model_data",
+      "title": "Calculated columns and calculated tables",
+      "type": "derived_concept",
+      "deps": [
+        "star_schema_model"
+      ],
+      "summary": "Calculated columns are computed row-by-row at refresh and stored in the model; they evaluate in row context. Calculated tables create a new table from a DAX expression at refresh. Measures are computed at query time and are not stored.",
+      "anchor": "calculated-columns",
+      "keywords": [
+        "calculated column",
+        "calculated table",
+        "row context",
+        "stored",
+        "refresh",
+        "measure"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns",
+      "verified": true
+    },
+    {
+      "id": "dax_measures_calculate",
+      "domain": "model_data",
+      "title": "Measures, filter context, CALCULATE",
+      "type": "unconditional_truth",
+      "deps": [
+        "calculated_columns_tables"
+      ],
+      "summary": "A measure evaluates in the filter context of the visual. CALCULATE and CALCULATETABLE replace or add filters in that context. Aggregations such as SUM and COUNT are evaluated after filters are applied.",
+      "anchor": "dax",
+      "keywords": [
+        "measure",
+        "calculate",
+        "calculatetable",
+        "filter context",
+        "context transition",
+        "sum",
+        "count",
+        "aggregation"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/dax/dax-overview",
+      "verified": true
+    },
+    {
+      "id": "time_intelligence",
+      "domain": "model_data",
+      "title": "Time intelligence measures",
+      "type": "derived_concept",
+      "deps": [
+        "date_table",
+        "dax_measures_calculate"
+      ],
+      "summary": "Time intelligence functions compare a measure across shifted periods: TOTALYTD, SAMEPERIODLASTYEAR, DATEADD, PARALLELPERIOD. They rely on the marked date table and a contiguous date range.",
+      "anchor": "time-intelligence",
+      "keywords": [
+        "totalytd",
+        "samperiodlastyear",
+        "sameperiodlastyear",
+        "dateadd",
+        "parallelperiod",
+        "ytd",
+        "time intelligence",
+        "datesytd"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence",
+      "verified": true
+    },
+    {
+      "id": "calculation_groups",
+      "domain": "model_data",
+      "title": "Calculation groups",
+      "type": "derived_concept",
+      "deps": [
+        "dax_measures_calculate"
+      ],
+      "summary": "A calculation group contains calculation items that apply a DAX expression to any measure in the model (for example, YTD, MTD, YoY). It removes duplicate measure definitions and supports dynamic format strings.",
+      "anchor": "calculation-groups",
+      "keywords": [
+        "calculation group",
+        "calculation item",
+        "dynamic format string",
+        "selectedmeasure",
+        "yoy",
+        "mtd",
+        "ytd",
+        "field parameter"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
+      "verified": true
+    },
+    {
+      "id": "model_performance",
+      "domain": "model_data",
+      "title": "Model performance",
+      "type": "derived_concept",
+      "deps": [
+        "relationships",
+        "dax_measures_calculate"
+      ],
+      "summary": "Model performance improves by removing unnecessary rows and columns, reducing cardinality and granularity, simplifying relationships, and finding slow measures/visuals with Performance Analyzer and DAX query view.",
+      "anchor": "model-performance",
+      "keywords": [
+        "performance",
+        "cardinality",
+        "granularity",
+        "performance analyzer",
+        "dax query view",
+        "unnecessary rows",
+        "unnecessary columns"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer",
+      "verified": true
+    },
+    {
+      "id": "visual_selection",
+      "domain": "visualize_analyze",
+      "title": "Choosing the right visual",
+      "type": "unconditional_truth",
+      "deps": [
+        "star_schema_model"
+      ],
+      "summary": "The visual is chosen from the question being answered: comparison (bar/column), trend over time (line), part-to-whole (stacked bar, treemap), distribution (histogram), correlation (scatter), single value (card/KPI).",
+      "anchor": "visual-selection",
+      "keywords": [
+        "visual",
+        "chart",
+        "bar chart",
+        "line chart",
+        "scatter",
+        "treemap",
+        "card",
+        "kpi",
+        "gauge",
+        "choose a visual",
+        "paginated report"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview",
+      "verified": true
+    },
+    {
+      "id": "report_interactions",
+      "domain": "visualize_analyze",
+      "title": "Slicers, filters, and visual interactions",
+      "type": "derived_concept",
+      "deps": [
+        "visual_selection",
+        "relationships"
+      ],
+      "summary": "Slicers and filters restrict the data a visual sees. Edit interactions controls whether one visual filters, highlights, or does nothing to another. Sync slicers share a slicer selection across pages.",
+      "anchor": "interactions",
+      "keywords": [
+        "slicer",
+        "filter",
+        "cross-filter",
+        "highlight",
+        "edit interactions",
+        "sync slicer",
+        "page filter",
+        "report filter"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers",
+      "verified": true
+    },
+    {
+      "id": "bookmarks_navigation",
+      "domain": "visualize_analyze",
+      "title": "Bookmarks, buttons, and navigation",
+      "type": "derived_concept",
+      "deps": [
+        "report_interactions"
+      ],
+      "summary": "A bookmark captures the state of a report page (filters, slicers, visibility, selections). Bookmarks power buttons and navigation; the Selection pane controls layer order and visibility.",
+      "anchor": "bookmarks",
+      "keywords": [
+        "bookmark",
+        "button",
+        "navigation",
+        "selection pane",
+        "visibility",
+        "layer",
+        "navigator"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks",
+      "verified": true
+    },
+    {
+      "id": "tooltips_drillthrough",
+      "domain": "visualize_analyze",
+      "title": "Tooltips, drillthrough, and drill down",
+      "type": "derived_concept",
+      "deps": [
+        "report_interactions"
+      ],
+      "summary": "Tooltips show extra detail on hover; custom tooltips are report pages. Drillthrough navigates to a page filtered to the selected value. Drill down moves through a hierarchy within a visual.",
+      "anchor": "drillthrough",
+      "keywords": [
+        "tooltip",
+        "drillthrough",
+        "drill through",
+        "drill down",
+        "hierarchy",
+        "custom tooltip"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough",
+      "verified": true
+    },
+    {
+      "id": "report_design",
+      "domain": "visualize_analyze",
+      "title": "Report design, accessibility, mobile, and refresh",
+      "type": "derived_concept",
+      "deps": [
+        "visual_selection"
+      ],
+      "summary": "Report design covers themes, conditional formatting, accessibility (alt text, tab order, contrast), mobile layouts, and automatic page refresh. Export settings control what users can export.",
+      "anchor": "report-design",
+      "keywords": [
+        "theme",
+        "conditional formatting",
+        "accessibility",
+        "alt text",
+        "mobile",
+        "page refresh",
+        "export",
+        "layout",
+        "format",
+        "paginated report",
+        "report theme"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-overview",
+      "verified": true
+    },
+    {
+      "id": "analytics_features",
+      "domain": "visualize_analyze",
+      "title": "Analyze, grouping, forecasting, AI visuals",
+      "type": "derived_concept",
+      "deps": [
+        "visual_selection"
+      ],
+      "summary": "The Analyze feature explains increases/decreases. Grouping, binning, and clustering segment data. Forecasting, reference lines, error bars, anomaly detection, and AI visuals (key influencers, decomposition tree, Q&A) surface patterns.",
+      "anchor": "analytics",
+      "keywords": [
+        "analyze",
+        "grouping",
+        "binning",
+        "clustering",
+        "forecast",
+        "anomaly",
+        "key influencers",
+        "decomposition tree",
+        "q&a",
+        "ai visual",
+        "reference line",
+        "anomaly detection"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-analytics-pane",
+      "verified": true
+    },
+    {
+      "id": "visual_calculations",
+      "domain": "visualize_analyze",
+      "title": "Visual calculations and Copilot narratives",
+      "type": "derived_concept",
+      "deps": [
+        "dax_measures_calculate",
+        "visual_selection"
+      ],
+      "summary": "Visual calculations are DAX calculations evaluated on the visual's data, without adding a model measure. Copilot can generate a narrative visual that summarizes the underlying semantic model.",
+      "anchor": "visual-calculations",
+      "keywords": [
+        "visual calculation",
+        "runsum",
+        "moving average",
+        "copilot",
+        "narrative",
+        "summarize",
+        "narrative visual"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview",
+      "verified": true
+    },
+    {
+      "id": "workspaces_apps",
+      "domain": "manage_secure",
+      "title": "Workspaces and apps",
+      "type": "unconditional_truth",
+      "deps": [
+        "storage_mode_selection"
+      ],
+      "summary": "A workspace is the container for items and their permissions. An app is the packaged, read-only distribution of workspace content to an audience. Workspace roles are Admin, Member, Contributor, and Viewer.",
+      "anchor": "workspaces",
+      "keywords": [
+        "workspace",
+        "app",
+        "publish",
+        "update app",
+        "role",
+        "admin",
+        "member",
+        "contributor",
+        "viewer"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces",
+      "verified": true
+    },
+    {
+      "id": "distribution",
+      "domain": "manage_secure",
+      "title": "Dashboards, subscriptions, alerts, endorsement",
+      "type": "derived_concept",
+      "deps": [
+        "workspaces_apps",
+        "visual_selection"
+      ],
+      "summary": "Dashboards pin visuals from reports and can be shared or distributed in apps. Subscriptions deliver scheduled snapshots; data alerts notify when a threshold is crossed. Promoted and Certified endorsement signal content trust.",
+      "anchor": "distribution",
+      "keywords": [
+        "dashboard",
+        "pin",
+        "subscription",
+        "data alert",
+        "alert",
+        "promote",
+        "certified",
+        "endorse",
+        "distribution"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards",
+      "verified": true
+    },
+    {
+      "id": "gateway_refresh",
+      "domain": "manage_secure",
+      "title": "Gateways and scheduled refresh",
+      "type": "derived_concept",
+      "deps": [
+        "connectors_parameters",
+        "workspaces_apps"
+      ],
+      "summary": "A gateway is required when the Power BI service must reach an on-premises or private-network data source. Scheduled refresh controls how often an Import model reloads; DirectQuery does not need a dataset refresh.",
+      "anchor": "gateway",
+      "keywords": [
+        "gateway",
+        "on-premises",
+        "refresh",
+        "schedule refresh",
+        "incremental refresh",
+        "data source credentials",
+        "private network",
+        "scheduled refresh"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+      "verified": true
+    },
+    {
+      "id": "rls_security",
+      "domain": "manage_secure",
+      "title": "Row-level security and sensitivity labels",
+      "type": "derived_concept",
+      "deps": [
+        "dax_measures_calculate",
+        "workspaces_apps"
+      ],
+      "summary": "RLS defines roles with DAX filters on tables; USERPRINCIPALNAME() enables dynamic RLS. Sensitivity labels from Microsoft Purview classify and can protect content. Workspace roles and item permissions govern who can see or edit.",
+      "anchor": "rls",
+      "keywords": [
+        "rls",
+        "row-level security",
+        "userprincipalname",
+        "role",
+        "sensitivity label",
+        "purview",
+        "permission",
+        "security"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+      "verified": true
+    },
+    {
+      "id": "deployment_lifecycle",
+      "domain": "manage_secure",
+      "title": "Deployment pipelines and lifecycle",
+      "type": "derived_concept",
+      "deps": [
+        "workspaces_apps"
+      ],
+      "summary": "Deployment pipelines promote content across Development, Test, and Production workspaces. Deployment rules substitute environment-specific values; selective deployment chooses which items move.",
+      "anchor": "deployment",
+      "keywords": [
+        "deployment pipeline",
+        "stage",
+        "development",
+        "test",
+        "production",
+        "deployment rule",
+        "selective deploy",
+        "lifecycle"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "verified": true,
+      "stale": true,
+      "stale_reason": "Not listed in the current PL-300 study guide (skills as of 2026-04-20). Deployment pipelines is a DP-600 / Fabric admin lifecycle topic that was incorrectly carried into PL-300's 'Secure and govern Power BI' skills."
+    }
+  ],
+  "research_checked": "2026-10-21",
+  "doc_urls_checked": "2026-10-21"
+}

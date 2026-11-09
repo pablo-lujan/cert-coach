@@ -1,0 +1,403 @@
+[
+ {
+  "target": "q_38a7cad029fec80a0a3073af84e53900",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/search/",
+  "note": "Search doc: 'If you want to search by tag key alone, use the syntax: tag:<tag_key>.' So tag:confidential is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_6ee96711490c4d8408f1c93f820326ae",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/",
+  "note": "Doc states 'Databricks SQL runs on SQL warehouses'; SQL warehouses are the compute resource for DBSQL.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_3f3cae0a7f043abd997a13fc3c62d35b",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/",
+  "note": "Lakehouse doc: warehouses 'rely on proprietary formats'; lakehouse gives 'open, direct access to data stored in standard data formats.'",
+  "confidence": "high"
+ },
+ {
+  "target": "q_0740ee48d9b9424f3209023ec6914416",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges",
+  "note": "Manage privileges doc: view owner via Catalog Explorer; 'the owner is displayed on the Overview tab on the object details page.'",
+  "confidence": "high"
+ },
+ {
+  "target": "q_7714d198de313bb508cb65e6c4536bc1",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/partner-connect",
+  "note": "Doc: Partner Connect connects the workspace to partner solutions and passes resource details to the partner (bidirectional). B is the best match.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_b328fe19e9dc6faca82ed1a35abbb4f6",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/compute/serverless",
+  "note": "Serverless 'speeds up start-up and scaling times, minimizes idle time'; SQL warehouses can be serverless (recommended type).",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_8b8f1cc12c380bde7f0b1ca6f00ac292",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "note": "Medallion doc: gold layer does dimensional modeling/aggregation and drives downstream analytics, dashboards, and BI.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_5940d7e66ab5cff8c28c34b7d5fa933d",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/delta/",
+  "note": "Doc: 'Delta Lake is open source software' extending Parquet with ACID transactions and scalable metadata handling.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_8341dd64776e8498729deb3cc6bc7542",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges",
+  "note": "Catalog Explorer (formerly Data Explorer) is the UI to browse data/metadata and manage privileges via the Permissions tab.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_fde72676c7d379c16a30135d1673a019",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/ldp/expectations",
+  "note": "Expectations doc: 'apply quality constraints that validate data as it flows through ETL pipelines' and can fail/drop invalid records.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_fa1631463ad5e6585bf95c39e412691c",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/getting-started/dataframes",
+  "note": "Tutorial: 'Run an arbitrary SQL query using spark.sql() function' - runs SQL and returns a DataFrame.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_b63f17343acecc6382a9627d36beeccf",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+  "note": "UC doc: managed tables - UC 'handles both governance and the underlying file storage lifecycle'; external - governance only.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_b367b419c8567f7fbfc28e0de3628ab8",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/delta/",
+  "note": "Delta doc: 'file-based transaction log for ACID transactions' - improves reliability/data quality vs traditional data lake.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_df3f913a692c0a1720b1426e96b65986",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/",
+  "note": "DBSQL doc: 'cloud data warehouse built on lakehouse... runs directly on your data lake... without moving your data' (compute+data+tools together).",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_517d99b508918389eafc17b5000cd48b",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/tables/history",
+  "note": "History doc: time travel queries previous versions via VERSION AS OF, using a version from DESCRIBE HISTORY.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_4cb76307a0361391ad8cf930eac0c700",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/partner-connect",
+  "note": "Doc says some partners use a SQL warehouse OR a cluster (not both) and defers to the partner guide; Fivetran guide 404s. Can't confirm cluster vs SQL warehouse.",
+  "confidence": "low"
+ },
+ {
+  "target": "q_dbf58ceb64c22472477caeec34829757",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges",
+  "note": "Manage privileges doc: review/inspect and change permissions in Catalog Explorer's Permissions tab (formerly Data Explorer).",
+  "confidence": "high"
+ },
+ {
+  "target": "q_21a500eea3d008f3021f4178e97b4c3f",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/delta/",
+  "note": "Delta doc: transaction log provides 'scalable metadata handling'; 'all data and metadata' stored in object storage alongside data files.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_e06f7037e862a912231bef5a515b8b22",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations",
+  "note": "Docs use spark.table(name) to load a table as a DataFrame (e.g. spark.table('samples.nyctaxi.trips')).",
+  "confidence": "high"
+ },
+ {
+  "target": "q_27e53f267a0f5e374f528274cb8af338",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/compute/sql-warehouse/create",
+  "note": "Create warehouse doc: 'Auto Stop determines whether the warehouse stops if idle... Idle SQL warehouses continue to accumulate DBU... charges until stopped.'",
+  "confidence": "high"
+ },
+ {
+  "target": "q_68809484f9e7e97c347617bda184e898",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/",
+  "note": "DBSQL doc lists 'SQL editor: Write and run SQL queries' as the query authoring interface.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_0d96fc837f88beeec656ae36b5994cb9",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/",
+  "note": "Lakehouse doc: open access to data in standard formats (vs proprietary warehouse formats) - the open-source benefit, i.e. avoiding vendor lock-in.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_d5c6336980e2f96b3791a0af721111e5",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-schema",
+  "note": "CREATE SCHEMA doc: LOCATION is 'the path of the file system in which the specified schema is to be created.'",
+  "confidence": "high"
+ },
+ {
+  "target": "q_fbc7a344a5dd364da50b418fdf3008b4",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/",
+  "note": "DBSQL doc: 'Dashboards: Create interactive... dashboards... to share insights across your organization.'",
+  "confidence": "high"
+ },
+ {
+  "target": "q_d284ab0cd9830ed7608b8c53a6b6f8d2",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/query-history",
+  "note": "Query history doc lists the summary-panel fields but no cache-status indicator; caching doc doesn't describe the slideout. UI detail not documented.",
+  "confidence": "low"
+ },
+ {
+  "target": "q_a347b496da16d53ebb88833ae7871a39",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations",
+  "note": "Visualizations doc: visualizations are created from a query result set, then 'Add to dashboard.' So queries come first.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_3a3914c916aaca0b7fd03e9dfb936fd3",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations/charts",
+  "note": "Chart options list General/X-Y axis/Series/Colors/Data labels only. Scale, labels, colors and tooltips are all configurable; there is no 'borders' option. D is the incorrect statement.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_06a2d122a70cb6148722fb3073efddf1",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations/visualization-types",
+  "note": "Viz types page: line=change over time, histogram=frequency dist., pie/bar=proportionality, scatter=relationship. Distinct types serve distinct insights; B and D are false, C true.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_17f751072fad3ca1e577b9e160c52041",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations/charts",
+  "note": "Chart options: click X axis or Y axis tab to set 'Scale Type' (categorical/linear/log) and 'Custom Y axis range' in the visualization editor. C is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_a9569d87e23d30dcc7a677523c83290c",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/user/sql-editor",
+  "note": "SQL editor authors/saves queries; saved queries can be visualized (counter/table/charts) and added to dashboards. Query History only records past runs. C is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_e12ec51af33138b29eed10c415334ee3",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/user/alerts/",
+  "note": "Alerts run queries on a schedule and notify when a condition is met; a 'SQL alert webhook payload' is sent to a webhook notification destination. D (webhook destination) is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_bf252b71b604417cb00702adbdc093d0",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations",
+  "note": "Visualizations page: create multiple visualizations from one result (click + then Visualization) and 'Add to dashboard' each. No need to copy the query. B is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_081689720dabf34616b9c346b0c9d2a9",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/visualizations",
+  "note": "Visualizations page: multiple visualizations can be built from one query result and each added to the same dashboard via 'Add to dashboard'. B is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_e18157a2c872a84a06aa1cc1407a692c",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/archive/legacy/legacy-dashboards",
+  "note": "Legacy dashboards 'combine visualizations and text boxes that provide context with your data'; add via 'Add Textbox'. Markdown text boxes label sections. C is correct.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_b80597f2e215b8c8373fc7a2f53d6b4b",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/genie/",
+  "note": "Genie page credits natural-language Q&A to Genie (Genie Agents) and doesn't name a 'Data Intelligence Engine'; options mix outdated 'Genie Spaces'. Composite stem isn't settled by the docs.",
+  "confidence": "low"
+ },
+ {
+  "target": "q_52b294134f8ebe526da999df99fd1b9b",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/user/sql-editor",
+  "note": "Legacy 'Schedule a query' doc is retired (404); current SQL editor/Jobs pages do not state a standalone query refresh schedule lives in the Query Editor. Can't confirm C against live docs.",
+  "confidence": "low"
+ },
+ {
+  "target": "q_e8539b90df8036fe31095b3f4b601844",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/",
+  "note": "Image-based code-output; options are just 'Option A/B/C/D' with the actual SQL in stem images, so the correct query cannot be determined.",
+  "confidence": "low"
+ },
+ {
+  "target": "q_3724ee3e624f942b4dc51fd32659f6af",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/query-profile",
+  "note": "Query profile graph shows per-operator metrics incl. 'Memory peak' (and memory consumption). Memory peak is the direct metric for resource/memory overuse.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_aed0c455abeed4b1f26a4d52b41a28dc",
+  "status": "corrected",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into",
+  "note": "Docs show 'INSERT INTO students TABLE visiting_students' is valid; INTO adds rows (incl. duplicates). Command succeeds, so B is wrong; C is correct.",
+  "corrected_answer": [
+   "C"
+  ],
+  "confidence": "high"
+ },
+ {
+  "target": "q_e4c3a81a7084603739cac361caa5acf4",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/getting-started/dataframes",
+  "note": "PySpark question; the SQL doc and DataFrame tutorial do not cover withColumn/drop semantics. B (*0.1, drop) looks right but lacks a doc basis.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_9625933dafc27696afcaa1cf67d1ccb6",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/count",
+  "note": "count(expr) returns the number of rows in a group. A correctly JOINs on customer_id, counts order_id, and GROUP BY customer_name.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_b935c6d14614c7288af59e78d597ab57",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-ansi-compliance",
+  "note": "ANSI compliance doc describes ANSI mode/casting behavior, not migration as a stated benefit. 'Easy migration' is a marketing claim, not settled by the doc.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_b723400918bc0213873de9aa853b9183",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+  "note": "Built-in functions reference does not define 'descriptive statistics'; it is a general statistics definition not addressed by Databricks docs.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_014943eb6af46d50ea528ee9f3827b5d",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/explode",
+  "note": "explode() un-nests an ARRAY into a set of rows (one row per element), duplicating other selected columns. Matches the task; B is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_3fd369d77b3bf3eea3951239c5d4fbf1",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-sql-function",
+  "note": "Scalar SQL UDF is invoked as price(customer_spend, customer_units); docs example: SELECT area(c1, c2) AS area FROM t. E is correct.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_45562c621187c8666c67fd57a356d5cb",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+  "note": "Built-in functions reference does not define 'descriptive statistics'; it is a general statistics definition not addressed by Databricks docs.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_2691325f0bc0b9331059ccdee2884b92",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+  "note": "Mean vs median divergence under outliers is general statistics; not covered by Databricks built-in function documentation.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_a02c86e8abc91946bef13ed324007ca9",
+  "status": "confirmed",
+  "source_url": "https://www.databricks.com/blog/what-is-data-vault",
+  "note": "Databricks: hubs=core concepts, links='relationships between hubs', satellites=attributes. Many-to-many hub relationships are captured by Link tables.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_48af599bf94897df761e06188a733af4",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "note": "Gold is 'often highly aggregated... tailored for analytics'; Silver keeps a non-aggregated record per row and aggregates are 'typically... in the gold layer'.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_a2cd3c6f960d70355108fefb175a16a0",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/jobs/control-flow",
+  "note": "Docs: 'control the execution order of tasks by specifying dependencies'; default 'All succeeded' dependency means upstream must complete successfully first.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_4cdf05557bbf5e8d28ab852d08ee4e61",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/",
+  "note": "'Transfer ownership': click edit icon next to Owner, search and select a user/group/principal, Save. Other options are not ownership transfer.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_fe13c550444bcf9d37f96f8716e76fe5",
+  "status": "corrected",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/collaboration",
+  "note": "Docs name analysts' extra work on curated data 'last mile ETL'; 'data enhancement' is not a documented Databricks term. Correct answer is D (Last-mile ETL).",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "target": "q_dc960ea35bf3955fb5de343ecb7c88b3",
+  "status": "unverifiable",
+  "source_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+  "note": "UC docs cover classification and least-privilege but do not prescribe a 'notify supervisor' step when encountering PII; that action is org policy, not doc-settled.",
+  "confidence": "medium"
+ },
+ {
+  "target": "q_d4c3e3c7ed71f9739cc0f86fadd67c25",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/collaboration",
+  "note": "Docs: 'queries written by SQL analysts for last mile ETL' — analysts' additional processing of gold tables is last-mile ETL.",
+  "confidence": "high"
+ },
+ {
+  "target": "q_5a063720d6ecbcb533767476669da975",
+  "status": "corrected",
+  "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+  "note": "Medallion 'intended user' table lists 'Data analysts' under Silver (in-depth analysis); Gold lists 'Business analysts and BI developers'. So Silver, not Gold.",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "target": "q_003d1d968ebeda26be015e819774106e",
+  "status": "confirmed",
+  "source_url": "https://docs.databricks.com/aws/en/repos/git-operations-with-repos",
+  "note": "Docs 'Pull changes': 'To pull changes from the remote Git repository, click Pull' — updates files to latest remote version.",
+  "confidence": "high"
+ }
+]

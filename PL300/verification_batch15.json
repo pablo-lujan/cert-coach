@@ -1,0 +1,19 @@
+[
+  {
+    "target": "q_9eb0a9d6399997cf4640774692516822",
+    "status": "corrected",
+    "corrected_answer": [
+      "B"
+    ],
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-conditional-table-formatting",
+    "confidence": "high",
+    "note": "Corrected from data bars to icons. The conditional-formatting doc is explicit that in the Icons dialog \"Under Icon layout, choose whether to display the icon to the left or right of the value, or show only the icon\", and that rule-based icon sets map value ranges to different icons. \"Show a different format for each distinct value\" plus \"hide the numeric value\" is that option; data bars draw a bar in the cell and leave the number visible, so they cannot satisfy hiding the value."
+  },
+  {
+    "target": "q_49ee6834b90dd41fbe7c521bdbc5e3c9",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/training/modules/dax-power-bi-create-calculations/4-implicit-measures",
+    "confidence": "high",
+    "note": "The implicit-measures module: a numeric column carries a default summarization, Sum by default, and that is what Power BI applies when the field is added to a visual; setting Don't summarize makes each row appear separately. Grouping Region with a summed Sales column therefore collapses six rows to one per region (four), so the cause is the default summarization on Sales, not a data category."
+  }
+]

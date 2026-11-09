@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "code": "DATABRICKS-DA",
+  "folder": "DATABRICKSDA",
+  "title": "Databricks Certified Data Analyst Associate",
+  "vendor": "Databricks",
+  "study_guide_url": "https://www.databricks.com/learn/certification/data-analyst-associate",
+  "exam_page_url": "https://www.databricks.com/learn/certification/data-analyst-associate",
+  "verified_at": "2026-10-26",
+  "exam": {
+    "minutes": 90,
+    "question_count": 45,
+    "passing_score": null,
+    "score_scale": null,
+    "cost_usd": 200,
+    "validity_years": 2,
+    "formats": ["multiple-choice"],
+    "notes": "45 scored multiple-choice items (unscored pretest items may be added). ANSI SQL. Passing score is not published by Databricks."
+  },
+  "readiness": {
+    "minAccuracy": 0.85,
+    "minCoverage": 0.5
+  },
+  "domains": [
+    {
+      "id": "platform",
+      "name": "Understanding the Databricks Data + AI Platform",
+      "weight_min": 0.11,
+      "weight_max": 0.11,
+      "skills": [
+        "Describe the lakehouse architecture and the Databricks Data + AI Platform (workspaces, compute, Unity Catalog, Delta Lake)",
+        "Distinguish all-purpose clusters from SQL warehouses and when each is used",
+        "Understand Delta Lake as the storage layer and Unity Catalog as the governance layer"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "managing_data",
+      "name": "Managing Data",
+      "weight_min": 0.08,
+      "weight_max": 0.08,
+      "skills": [
+        "Discover and manage certified datasets in Unity Catalog",
+        "Use tags and lineage to understand data",
+        "Clean data with SQL (nulls, duplicates, type issues)"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "importing_data",
+      "name": "Importing Data",
+      "weight_min": 0.05,
+      "weight_max": 0.05,
+      "skills": [
+        "Import data via the UI, S3 ingestion, Delta Sharing, API-driven intake, Auto Loader, and Marketplace"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "executing_queries",
+      "name": "Executing Queries using Databricks SQL and Databricks SQL Warehouses",
+      "weight_min": 0.2,
+      "weight_max": 0.2,
+      "skills": [
+        "Explain the role of SQL warehouses and choose warehouse type/size/auto-stop",
+        "Write ANSI SQL: select, filter, sort, joins, set operations, aggregations",
+        "Create views, materialized views, and streaming tables",
+        "Use Delta time travel"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "analyzing_queries",
+      "name": "Analyzing Queries",
+      "weight_min": 0.15,
+      "weight_max": 0.15,
+      "skills": [
+        "Use query history, query profile, and query performance insights",
+        "Understand Photon and when it accelerates a query",
+        "Use Liquid Clustering to improve filtering",
+        "Use Delta history and audit logs"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "dashboards",
+      "name": "Creating Dashboards and Visualizations in Databricks",
+      "weight_min": 0.16,
+      "weight_max": 0.16,
+      "skills": [
+        "Create AI/BI dashboards with datasets and visualizations",
+        "Configure parameters and filters",
+        "Configure scheduled refresh and alerts",
+        "Share dashboards with permissions and embedding"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "genie",
+      "name": "Developing, Sharing, and Maintaining AI/BI Genie spaces",
+      "weight_min": 0.12,
+      "weight_max": 0.12,
+      "skills": [
+        "Create and configure Genie Agents (spaces): datasets, instructions, sample questions",
+        "Use trusted assets / verified answers to improve accuracy",
+        "Understand Genie permissions via Unity Catalog",
+        "Tune Genie quality with metrics, business rules, and feedback"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "data_modeling",
+      "name": "Data Modeling with Databricks SQL",
+      "weight_min": 0.05,
+      "weight_max": 0.05,
+      "skills": [
+        "Choose star, snowflake, or Data Vault schemas",
+        "Apply the medallion architecture (bronze/silver/gold)"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    },
+    {
+      "id": "securing_data",
+      "name": "Securing Data",
+      "weight_min": 0.08,
+      "weight_max": 0.08,
+      "skills": [
+        "Manage Unity Catalog privileges (GRANT/REVOKE) and the three-level namespace",
+        "Understand table ownership and managed vs external tables",
+        "Apply row filters, column masks, and dynamic views for PII protection",
+        "Apply sharing settings and roles"
+      ],
+      "source": "https://www.databricks.com/learn/certification/data-analyst-associate"
+    }
+  ],
+  "notes": "Weights and format taken from the official Databricks certification page on 2026-10-26. Passing score is not published. Banks are thin until a dump is ingested; readiness gate lowers minCoverage to 0.5.",
+  "research": {
+    "official_checked": "2026-10-26",
+    "exam_page_checked": "2026-10-26",
+    "blueprint_change": "Nine domains: 11/8/5/20/15/16/12/5/8.",
+    "sources": [
+      "https://www.databricks.com/learn/certification/data-analyst-associate",
+      "https://docs.databricks.com/aws/en/sql/",
+      "https://docs.databricks.com/aws/en/genie/",
+      "https://docs.databricks.com/aws/en/getting-started/free-edition"
+    ],
+    "notes": "Per-node doc_url points at the official docs area; Databricks restructured its docs (docs.databricks.com/aws/en/...). Spot-check URLs if a lesson link 404s."
+  }
+}

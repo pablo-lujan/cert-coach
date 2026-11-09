@@ -1,0 +1,77 @@
+{
+  "name": "cert-coach-web",
+  "version": "0.1.2",
+  "description": "Local web study console for a pi certification coach: server-owned quiz loop, images, and teaching chat.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "cert-coach-web": "web/bin/cert-coach-web.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node web/server/main.mjs",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs tests/web.test.mjs tests/chat.test.mjs tests/provider-key.test.mjs tests/mock.test.mjs tests/exam.test.mjs tests/pool-exhaustion.test.mjs tests/sim.test.mjs tests/spa.test.mjs tests/spa-store.test.mjs tests/spa-interactive.test.mjs tests/spa-render.test.mjs tests/ingest.test.mjs tests/validate.test.mjs tests/extractor.test.mjs && node engine/scripts/steward.mjs --fast",
+    "pack:check": "npm pack --dry-run",
+    "test:e2e:chrome": "node tests/e2e-chrome.mjs",
+    "test:package": "node tests/package-smoke.mjs",
+    "test:e2e:playwright": "playwright test --config web/playwright.config.mjs",
+    "test:e2e:real": "playwright test --config web/playwright.config.mjs web/e2e/real-chat.spec.mjs",
+    "test:colleague": "node tests/fresh-install-smoke.mjs",
+    "steward": "node engine/scripts/steward.mjs",
+    "steward:seed": "node engine/scripts/steward.mjs --seed",
+    "steward:selftest": "node engine/scripts/steward.mjs --selftest",
+    "reset": "node engine/scripts/reset_progress.mjs",
+    "index": "node engine/scripts/scripts_index.mjs",
+    "sim:b": "node sim/run.mjs --persona b --cert DATABRICKSDA --seeds 60 --questions 50 --sessions 2"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "^1.0.3",
+    "@earendil-works/pi-coding-agent": "^1.0.3",
+    "@earendil-works/pi-tui": "^1.0.3",
+    "typebox": "^1.3.27"
+  },
+  "files": [
+    "web/bin/",
+    "engine/",
+    "web/server/",
+    "web/public/",
+    "web/prompts/",
+    ".pi/extensions/cert-coach.ts",
+    ".pi/skills/",
+    ".pi/prompts/",
+    "README.md",
+    "AGENTS.md",
+    "EERO_PORT.md",
+    ".pi/extensions/quiz.ts",
+    ".pi/extensions/ask-user-question.ts",
+    ".pi/extensions/md-log.ts",
+    ".pi/extensions/visual-tools/package.json",
+    ".pi/extensions/visual-tools/index.ts",
+    ".pi/extensions/visual-tools/tools/_common.ts",
+    ".pi/extensions/visual-tools/tools/mermaid_tools.ts",
+    ".pi/extensions/visual-tools/tools/svg_tools.ts",
+    "BROWSER_CERT_CREATION.md"
+  ],
+  "license": "MIT",
+  "author": "The cert-coach-web authors",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "certification",
+    "exam",
+    "study",
+    "spaced-repetition",
+    "power-bi",
+    "microsoft-fabric",
+    "quiz"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "jsdom": "^30.1.3"
+  }
+}

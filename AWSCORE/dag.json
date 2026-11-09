@@ -1,0 +1,348 @@
+{
+  "schema": 2,
+  "cert": "AWS-CORE",
+  "generated_at": "2026-11-09T13:07:08.468Z",
+  "nodes": [
+    {
+      "id": "p0_1",
+      "domain": "fundamentals",
+      "title": "Cloud computing and the AWS global infrastructure",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Cloud computing means renting someone else's data centers and paying only for what you use, instead of buying servers up front.",
+      "anchor": "p0_1",
+      "keywords": [
+        "cloud",
+        "concepts"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+    },
+    {
+      "id": "p0_2",
+      "domain": "fundamentals",
+      "title": "The six Well-Architected pillars and the design-review mindset",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_1"
+      ],
+      "summary": "The Well-Architected Framework is a lens for reviewing designs, not a list of \"right answers.\" It names six pillars — operational excellence, security, reliability, performance efficiency, cost optimization, and sustaina",
+      "anchor": "p0_2",
+      "keywords": [
+        "well",
+        "architected"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/architecture.html"
+    },
+    {
+      "id": "p0_3",
+      "domain": "fundamentals",
+      "title": "The shared responsibility model",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_2"
+      ],
+      "summary": "Security and compliance are split between AWS and the customer.",
+      "anchor": "p0_3",
+      "keywords": [
+        "shared",
+        "responsibility"
+      ],
+      "doc_url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+    },
+    {
+      "id": "p0_4",
+      "domain": "fundamentals",
+      "title": "The core AWS service map",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_3"
+      ],
+      "summary": "AWS has over 200 services, but they fall into a few families, and SAP-C03 mostly tests that you can pick the right family.",
+      "anchor": "p0_4",
+      "keywords": [
+        "service",
+        "taxonomy"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+    },
+    {
+      "id": "p0_5",
+      "domain": "fundamentals",
+      "title": "AWS pricing models and support",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_4"
+      ],
+      "summary": "AWS is pay-as-you-go: no upfront cost, and you pay for what you consume.",
+      "anchor": "p0_5",
+      "keywords": [
+        "pricing",
+        "support"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+    },
+    {
+      "id": "p0_6",
+      "domain": "fundamentals",
+      "title": "IAM and AWS account fundamentals",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_5"
+      ],
+      "summary": "An AWS account is an isolation boundary: its permissions, costs, and resources are separate from every other account.",
+      "anchor": "p0_6",
+      "keywords": [
+        "iam",
+        "and",
+        "accounts",
+        "basics"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    },
+    {
+      "id": "p0_7",
+      "domain": "fundamentals",
+      "title": "Edge and global services",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_6"
+      ],
+      "summary": "When a user is far from your Region, AWS offers four ways to close the distance, each at a different layer.",
+      "anchor": "p0_7",
+      "keywords": [
+        "edge",
+        "and",
+        "global"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+    },
+    {
+      "id": "p1_1",
+      "domain": "building_blocks",
+      "title": "VPC, subnets, routing, gateways and endpoints",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_1"
+      ],
+      "summary": "A VPC is a private, isolated IP network you define as a CIDR block (between /16 and /28).",
+      "anchor": "p1_1",
+      "keywords": [
+        "vpc",
+        "anatomy"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+    },
+    {
+      "id": "p1_2",
+      "domain": "building_blocks",
+      "title": "EC2, load balancers, Lambda, containers, serverless",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_1"
+      ],
+      "summary": "EC2 rents you a slice of a physical host; the **instance type** sets the CPU:memory:storage:network ratio, grouped into families — general purpose (M), compute (C), memory (R), storage (I/D), accelerated (P/G), HPC.",
+      "anchor": "p1_2",
+      "keywords": [
+        "compute",
+        "selection"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+    },
+    {
+      "id": "p1_3",
+      "domain": "building_blocks",
+      "title": "S3, EBS, EFS/FSx, instance store",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_2"
+      ],
+      "summary": "There are three storage models.",
+      "anchor": "p1_3",
+      "keywords": [
+        "storage",
+        "selection"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+    },
+    {
+      "id": "p1_4",
+      "domain": "building_blocks",
+      "title": "RDS/Aurora, DynamoDB, ElastiCache, Redshift",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_3"
+      ],
+      "summary": "Pick the engine by the data's shape and access pattern.",
+      "anchor": "p1_4",
+      "keywords": [
+        "database",
+        "selection"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "id": "p1_5",
+      "domain": "building_blocks",
+      "title": "IAM identities, policies, STS, Identity Center, Cognito",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_4"
+      ],
+      "summary": "Everything in AWS is denied unless a policy allows it.",
+      "anchor": "p1_5",
+      "keywords": [
+        "identity",
+        "access"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    },
+    {
+      "id": "p1_6",
+      "domain": "building_blocks",
+      "title": "Analytics and machine learning",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_5"
+      ],
+      "summary": "Analytics services differ by what they do with data and whether you manage a cluster.",
+      "anchor": "p1_6",
+      "keywords": [
+        "analytics",
+        "and",
+        "ml"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+    },
+    {
+      "id": "p1_7",
+      "domain": "building_blocks",
+      "title": "Migration tooling",
+      "type": "unconditional_truth",
+      "deps": [
+        "p1_6"
+      ],
+      "summary": "Migration tools divide by what they move and how.",
+      "anchor": "p1_7",
+      "keywords": [
+        "migration",
+        "tooling"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/storagegateway/"
+    },
+    {
+      "id": "p2_1",
+      "domain": "design_patterns",
+      "title": "Multi-AZ, multi-Region, HA vs fault tolerance vs DR",
+      "type": "unconditional_truth",
+      "deps": [
+        "p0_1"
+      ],
+      "summary": "Availability is layered by how big a failure you must survive.",
+      "anchor": "p2_1",
+      "keywords": [
+        "availability",
+        "patterns"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    },
+    {
+      "id": "p2_2",
+      "domain": "design_patterns",
+      "title": "Loose coupling: queues, topics, event buses",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_1"
+      ],
+      "summary": "Decoupling means components talk through messages instead of direct calls, so a slow or failed consumer cannot take down its producer.",
+      "anchor": "p2_2",
+      "keywords": [
+        "decoupling",
+        "integration"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+    },
+    {
+      "id": "p2_3",
+      "domain": "design_patterns",
+      "title": "Encryption, KMS, certificates, network and detective vs preventive controls",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_2"
+      ],
+      "summary": "Security controls split into two jobs.",
+      "anchor": "p2_3",
+      "keywords": [
+        "security",
+        "controls"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+    },
+    {
+      "id": "p2_4",
+      "domain": "design_patterns",
+      "title": "The 7 Rs, discovery, and the right tool per asset",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_3"
+      ],
+      "summary": "Migration picks, per application, one of the **7 Rs**.",
+      "anchor": "p2_4",
+      "keywords": [
+        "migration",
+        "basics"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+    },
+    {
+      "id": "p2_5",
+      "domain": "design_patterns",
+      "title": "IaC, CI/CD, observability signals, and the cost-tooling map",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_4"
+      ],
+      "summary": "Three disciplines run a cloud estate at scale.",
+      "anchor": "p2_5",
+      "keywords": [
+        "ops",
+        "and",
+        "cost",
+        "tooling"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+    },
+    {
+      "id": "p2_6",
+      "domain": "design_patterns",
+      "title": "Governance and support",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_5"
+      ],
+      "summary": "Governance services keep the estate within guardrails, but each acts at a different level.",
+      "anchor": "p2_6",
+      "keywords": [
+        "governance",
+        "and",
+        "support"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+    },
+    {
+      "id": "p2_7",
+      "domain": "design_patterns",
+      "title": "Advanced identity",
+      "type": "unconditional_truth",
+      "deps": [
+        "p2_6"
+      ],
+      "summary": "Beyond IAM users and roles, AWS separates identity by whose users they are.",
+      "anchor": "p2_7",
+      "keywords": [
+        "advanced",
+        "identity"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+    }
+  ]
+}

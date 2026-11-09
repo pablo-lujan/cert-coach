@@ -1,0 +1,79 @@
+[
+  {
+    "target": "q_72c814d0164129070ffc43d09a54c634",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+    "confidence": "high",
+    "note": "CALCULATE modifies the filter context and, when the column is already filtered, the new filter overwrites the existing one. The measure forces Year = 2023 for every row, so each year row shows the same 2023 value rather than its own."
+  },
+  {
+    "target": "q_827caef4a79a78ef85b73f6f147c6224",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "confidence": "high",
+    "note": "The relationships doc requires both relationship columns to be the same data type with matching values. Date[Date_ID] is in ddmmyyyy while Monthly_returns[Month_ID] is in mmyyyy, so a calculated column must be created in Monthly_returns that produces a matching key before the relationship can be created."
+  },
+  {
+    "target": "q_37d5e9caa7a1583e5ae961f6bb4ecf71",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "confidence": "high",
+    "note": "The storage-mode doc defines a composite semantic model as one with tables in more than one storage mode. Combining historical imported data with a live/DirectQuery Eventhouse table is exactly that case, and it is the only listed option that mixes modes."
+  },
+  {
+    "target": "q_bbf4047b27eebf56ddb66c957a389ef5",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "confidence": "high",
+    "note": "The doc: with DirectQuery the data is queried from the source when visuals load and is not stored in the model, so results are closer to real-time. Import requires a refresh, which cannot guarantee two-minute freshness."
+  },
+  {
+    "target": "q_4b0875f2ecce73f7970105e90b65128e",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "confidence": "high",
+    "note": "Import stores a snapshot in memory, so removing columns that are not needed reduces the snapshot without adding work to report queries. Unpivoting changes shape and does not remove data; DirectQuery changes the mode and slows queries; renaming changes nothing."
+  },
+  {
+    "target": "q_3deba996078f6bc411560ee717b0c81b",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+    "confidence": "high",
+    "note": "The two actions that shrink an Import snapshot are reducing the rows kept (summarising detail) and reducing per-row storage (optimising data types). Premium, RLS and inactive relationships do not shrink the compressed column store."
+  },
+  {
+    "target": "q_4521dae498b431b340c042f2edfea924",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "high",
+    "note": "The gateway doc: the gateway is what the service uses to query or refresh data it cannot reach over the internet. Dashboard cache frequency is a service-side rendering/caching setting and does not change the volume of data a refresh pulls through the gateway, so the goal is not met: No."
+  },
+  {
+    "target": "q_56494ec73c1afc7442b33a6d9b27cf18",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "high",
+    "note": "An on-premises SSAS cube is not reachable from the service over the internet, so an on-premises data gateway is required for the service to query it. A subscription or a scheduled refresh does not establish connectivity."
+  },
+  {
+    "target": "q_9d3c39bcb3df6af02b281c24d5af34a5",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "high",
+    "note": "Same requirement for an on-premises SSAS tabular model: the gateway is the connectivity component, and a live connection then always reads the model so consumers see current data."
+  },
+  {
+    "target": "q_772f7396c5e9d5a61b15d0b767f6fc25",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "high",
+    "note": "The doc distinguishes standard mode (shared, centrally managed, supports multiple data sources and DirectQuery/live connections) from personal mode (one user, cannot be shared). An on-premises Oracle source therefore needs the existing standard-mode gateway; the refresh frequency is then a schedule setting on the dataset."
+  },
+  {
+    "target": "q_4807985660794093eb61c71c95e8ef77",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+    "confidence": "medium",
+    "note": "The gateway is used for refreshes of Import models, so the way to send less data through it is to refresh less data: incremental refresh only refreshes new partitions, which reduces the refreshed volume. Yes. Confidence medium because the gateway page covers the mechanism while the partitioning detail lives in the incremental refresh doc."
+  }
+]

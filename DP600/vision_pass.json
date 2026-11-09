@@ -1,0 +1,337 @@
+[
+  {
+    "id": "q_a1faf58ca05fe9692341548685f5e943",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "left outer join; join predicate C.CustomerID = A.CustomerID",
+    "summary": "Table shows Customer/CustomerAddress/Address/SalesRegion keys. Answer area selects 'left outer join' and 'C.CustomerID = A.CustomerID'."
+  },
+  {
+    "id": "q_0f7bc6c9000bff7e0be9245c67728acc",
+    "status": "confirmed",
+    "answer_text": "Table.NativeQuery(..., [EnableFolding = true])",
+    "summary": "Answer area drags Table and NativeQuery into the query and sets EnableFolding = true."
+  },
+  {
+    "id": "q_797ffd2d73ad80577ad2a7cdc9e1e187",
+    "status": "confirmed",
+    "answer_text": "powerbi://api.powerbi.com/v1.0/contoso.com/Workspace1",
+    "summary": "Answer area selects contoso.com as the tenant and Workspace1 as the workspace in the XMLA URL."
+  },
+  {
+    "id": "q_e11c07c3f83957b847d2e931b4060344",
+    "status": "confirmed",
+    "node": "eventhouse_kql",
+    "answer_text": "Row_rank_min; ==; bin(tpep_pickup_datetime, 1h, 0m), payment_type; prev(payment_type)",
+    "summary": "KQL answer area selects Row_rank_min, the equality operator, hour bin + payment_type partitioning, and prev(payment_type)."
+  },
+  {
+    "id": "q_6839e62e3e9385c410416c2039c068db",
+    "status": "confirmed",
+    "answer_text": "Grouping method: Domain; Tool: OneLake data hub",
+    "summary": "Answer area selects Domain as the grouping method and OneLake data hub as the tool."
+  },
+  {
+    "id": "q_097c9048da8424a6d013ec9a4d4ecb4a",
+    "status": "confirmed",
+    "answer_text": "No; Yes; Yes",
+    "summary": "DIVIDE is safe on a zero denominator (No error), returns the product share of all sales (Yes), and REMOVEFILTERS changes the denominator's filter context (Yes)."
+  },
+  {
+    "id": "q_1d8c60283ce4dc3c76c0e6bec42c2b00",
+    "status": "confirmed",
+    "node": "semantic_model_performance",
+    "answer_text": "No; No; No",
+    "summary": "Answer area marks all three statements No: Dual does not speed an Import table, a variable does not improve the model, and DIVIDE alone is not the performance fix."
+  },
+  {
+    "id": "q_ab0f30e7abfcaf6fb1e39a502186a98a",
+    "status": "confirmed",
+    "answer_text": "B — descriptive",
+    "summary": "The exhibit is a matplotlib histogram of tip amounts, which describes past data; that is descriptive analytics."
+  },
+  {
+    "id": "q_d3c20820622bc5e26df20650ced21b66",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "GRANT ALTER ON SCHEMA::schemaA TO User1",
+    "summary": "Answer area selects ALTER and SCHEMA::schemaA."
+  },
+  {
+    "id": "q_e1a39c1b3bd56d287fb4ac9d3f3695cd",
+    "status": "confirmed",
+    "answer_text": "Group1: Contributor; Group2: Admin; Group3: Member",
+    "summary": "Answer area shows Contributor/Admin/Member for the three groups."
+  },
+  {
+    "id": "q_bb0e804a5fb168f9f36e7e007d2d4551",
+    "status": "confirmed",
+    "node": "spark_notebooks",
+    "answer_text": "format('delta'); saveAsTable('tables/sales')",
+    "summary": "The explanation and the final answer area require Delta format and the Tables path; the earlier highlighted 'files/sales' is a wrong attempt."
+  },
+  {
+    "id": "q_73c5b2a91200bb9a830c39f2b05b11e7",
+    "status": "unverifiable",
+    "node": "eventhouse_kql",
+    "summary": "The options omit the project step the explanation requires, and the answer area uses summarize, which would not return the required columns. The item is broken."
+  },
+  {
+    "id": "q_e2ed42da033c55639bd92d59588a05e7",
+    "status": "confirmed",
+    "answer_text": "DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1); DATENAME(weekday, OrderDate)",
+    "summary": "Answer area selects DATEFROMPARTS for PeriodDate and weekday for DayName."
+  },
+  {
+    "id": "q_fa7930c910453c148152f293fdd77d19",
+    "status": "confirmed",
+    "answer_text": "A — PARTITION BY SalesOrderID",
+    "summary": "The window must partition by SalesOrderID to divide each product quantity by its order total."
+  },
+  {
+    "id": "q_79b30101faf0857faf4421d5ffc26734",
+    "status": "confirmed",
+    "answer_text": "ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC); WHERE X = 1",
+    "summary": "Answer area selects ROW_NUMBER() and WHERE X = 1."
+  },
+  {
+    "id": "q_0b6114a78d1076d99749e0b77a83e77b",
+    "status": "confirmed",
+    "answer_text": "D — reduce the number of visuals",
+    "summary": "Duration table: DAX 27 ms, Visual display 39 ms, Other 1047 ms. Other dominates, so reducing visuals is the largest lever; the explanation's DAX focus is wrong."
+  },
+  {
+    "id": "q_378907aa07fead50db850cc7c2e08346",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "GREATEST(ListPrice, WholesalePrice, AgentPrice); COALESCE(AgentPrice, WholesalePrice, ListPrice)",
+    "summary": "Answer area selects GREATEST and COALESCE. T-SQL 2022+ supports GREATEST; the explanation's 'no GREATEST' claim is outdated."
+  },
+  {
+    "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
+    "status": "confirmed",
+    "answer_text": "BEGIN; SELECT DISTINCT",
+    "summary": "Answer area selects BEGIN and DISTINCT; BEGIN DISTRIBUTED TRANSACTION is unnecessary."
+  },
+  {
+    "id": "q_bb79b93278ac02887efd2deee585bc28",
+    "status": "confirmed",
+    "answer_text": "capture a recording; enable Query Timings and Server Timings and run; view Server Timings; view Query Timings; sort Duration (ms) descending by DAX query time",
+    "summary": "Answer area drag order matches that sequence."
+  },
+  {
+    "id": "q_535adaac30a422b43d7f5228bd0cf479",
+    "status": "confirmed",
+    "node": "spark_notebooks",
+    "answer_text": "A — broadcast the smaller customers DataFrame",
+    "options": [
+      { "value": "A", "text": "transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)" },
+      { "value": "B", "text": "transactions.join(customers, transactions.customer_id == customers.customer_id).distinct()" },
+      { "value": "C", "text": "transactions.join(customers, transactions.customer_id == customers.customer_id)" },
+      { "value": "D", "text": "transactions.crossJoin(customers).where(transactions.customer_id == customers.customer_id)" }
+    ],
+    "answer": ["A"],
+    "summary": "Options are code images. The broadcast hint on the 1,000-row customers DataFrame minimizes shuffling."
+  },
+  {
+    "id": "q_947d49a96a988022b4bc697655cd897c",
+    "status": "unverifiable",
+    "node": "storage_modes",
+    "summary": "Fallback is DirectQueryOnly, but the answer area selects 'the composite model' for the query executor while the explanation says DirectQuery. The image and explanation conflict."
+  },
+  {
+    "id": "q_bdeaf2af9a2f7f301bbb41b965d90b1e",
+    "status": "confirmed",
+    "answer_text": "CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Date])); set the dynamic format string of the calculation item to #,###.00%",
+    "summary": "Answer area selects the DATESYTD measure pattern and the dynamic format string on the calculation item."
+  },
+  {
+    "id": "q_537d8200bf3555dd87f7d57cf119eca7",
+    "status": "corrected",
+    "corrected_answer": ["A", "B", "E"],
+    "node": "dataflows_gen2",
+    "summary": "Exhibit shows column quality and value-distribution bars. The three needed view options are Enable column profile, Show column quality details, and Show column value distribution; the bank key D is wrong."
+  },
+  {
+    "id": "q_f4bb163d3e929d040c77bb7efb331820",
+    "status": "confirmed",
+    "answer_text": "Connection: abfss; Endpoint: dfs",
+    "summary": "Answer area selects abfss and dfs."
+  },
+  {
+    "id": "q_ecb3cf1f4877631567be5d58b6d9dfbd",
+    "status": "confirmed",
+    "node": "spark_notebooks",
+    "answer_text": "A — spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")",
+    "options": [
+      { "value": "A", "text": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")" },
+      { "value": "B", "text": "spark.read.format(\"delta\").load(\"Files/ResearchProduct\")" },
+      { "value": "C", "text": "spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\")" },
+      { "value": "D", "text": "external_table('Tables/ResearchProduct')" }
+    ],
+    "answer": ["A"],
+    "summary": "Options are code images. Querying the shortcut by database.table name is the correct syntax."
+  },
+  {
+    "id": "q_72b3eea4c0170701bac9dd9666d3d7bd",
+    "status": "confirmed",
+    "node": "delta_parquet",
+    "answer_text": "mode('append'); option('mergeSchema','true'); saveAsTable('Lakehouse1.TableName')",
+    "summary": "Answer area selects append and mergeSchema true."
+  },
+  {
+    "id": "q_f2c50cdf134a72ef3afe107782049fad",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "TOP (3); GROUP BY company; ORDER BY SUM(tripDistance) DESC",
+    "summary": "Answer area selects Top (3), GROUP BY company, and ORDER BY sum(tripDistance) DESC."
+  },
+  {
+    "id": "q_d21380a8f7fd19490f4f236ab07d000a",
+    "status": "confirmed",
+    "node": "spark_notebooks",
+    "answer_text": "Yes; No; Yes",
+    "summary": "The select reads only the four named columns (Yes); removing partitionBy does not reduce time (No); inferSchema adds a scan (Yes)."
+  },
+  {
+    "id": "q_c21dc961daa4ef6376463bb488a58c33",
+    "status": "unverifiable",
+    "node": "semantic_model_performance",
+    "summary": "The image shows EVALUATE FILTER(...) and ISEMPTY(RELATEDTABLE('Order Item')), but the explanation is copy-pasted from a DESCRIBE DETAIL item. The replacement code is ambiguous."
+  },
+  {
+    "id": "q_78a05519cbac1856079f4f57da890643",
+    "status": "confirmed",
+    "answer_text": "Some; the Microsoft Power Query engine",
+    "summary": "Answer area selects Some folding and the Power Query engine for the custom step."
+  },
+  {
+    "id": "q_eaaff441d3707d6334628f07e03d604d",
+    "status": "confirmed",
+    "answer_text": "SELECTEDVALUE(TemperatureUnit[Unit]); format strings '0.0 °C' / '0.0 °F' / '0.0'",
+    "summary": "Answer area selects SELECTEDVALUE(TemperatureUnit[Unit]) and the Celsius/Fahrenheit format strings."
+  },
+  {
+    "id": "q_9f6e31025fbf638862a272d4887ffbd7",
+    "status": "confirmed",
+    "node": "item_permissions",
+    "answer_text": "Read via the OneLake endpoint; query via OneLake file explorer",
+    "summary": "The share dialog grants Read all SQL endpoint data; the answer area selects OneLake endpoint and OneLake file explorer."
+  },
+  {
+    "id": "q_6ea98077b106b2ec4e77ffb0f94b8810",
+    "status": "confirmed",
+    "node": "large_semantic_model",
+    "answer_text": "Step 1: Implement query folding; Step 2: Add a filter step on OrderDateTime that uses Range1 and Range2",
+    "summary": "Answer area selects query folding first, then the Range1/Range2 filter."
+  },
+  {
+    "id": "q_0e2185cce390807eac4f0b4a2eb50610",
+    "status": "confirmed",
+    "answer_text": "Group by CustomerID + max version date; filter version date = max; remove duplicates by CustomerID; remove max version date column",
+    "summary": "Answer area order matches that sequence."
+  },
+  {
+    "id": "q_d01e59366d1990a2df5eaf6e70452970",
+    "status": "confirmed",
+    "answer_text": "Fact table: Sales; relationship: Many-to-one",
+    "summary": "Answer area selects Sales and Many-to-one."
+  },
+  {
+    "id": "q_cc52c209ee84d4f8309105cac060371f",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "CREATE TABLE dbo.POSCustomers AS SELECT ... FROM lakehouse1.dbo.customer",
+    "summary": "Answer area selects CTAS and the lakehouse1.dbo.customer source."
+  },
+  {
+    "id": "q_eb425dd303a025c35fd96884da4b2ed1",
+    "status": "confirmed",
+    "node": "dax_fundamentals",
+    "answer_text": "C — VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD(...)) RETURN DIVIDE(...)",
+    "options": [
+      { "value": "A", "text": "VAR SalesPriorYear = [Sales] RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)" },
+      { "value": "B", "text": "DIVIDE(([Sales] - CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH))), CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH)))" },
+      { "value": "C", "text": "VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH)) RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)" },
+      { "value": "D", "text": "VAR SalesPriorYear = PARALLELPERIOD('Date'[Date], -12, MONTH) RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)" }
+    ],
+    "answer": ["C"],
+    "summary": "The variable evaluates the prior-year sales once per query; option C is the only correct rewrite."
+  },
+  {
+    "id": "q_37abe0dc7bb5e978412bae0fdf5e6e85",
+    "status": "confirmed",
+    "answer_text": "No; No; Yes",
+    "summary": "OUTER APPLY uses a table-valued function (No scalar), it runs per left row (No once), and every employee yields at least one output row (Yes)."
+  },
+  {
+    "id": "q_912a541a40e217211bc33357c4633640",
+    "status": "confirmed",
+    "node": "rls_cls_ols",
+    "answer_text": "Employees: Column-level security; Sales: Row-level security",
+    "summary": "Answer area selects CLS for Employees and RLS for Sales."
+  },
+  {
+    "id": "q_6bf91674a8e82ad5ca538a24d6f9b7ac",
+    "status": "confirmed",
+    "node": "spark_notebooks",
+    "answer_text": ".withColumn('pickupDate', df['tpepPickupDateTime'].cast('date')); .filter('fareAmount > 0 AND fareAmount < 100')",
+    "summary": "Answer area selects withColumn + cast('date') and the combined fareAmount filter."
+  },
+  {
+    "id": "q_91b508cca82c755e5285432e21ff2204",
+    "status": "confirmed",
+    "node": "storage_modes",
+    "answer_text": "Authentication: Service principal; Mode: DirectQuery",
+    "summary": "Answer area selects service principal authentication and DirectQuery."
+  },
+  {
+    "id": "q_6fea0d4c473684c1c03b9bc22dc31570",
+    "status": "confirmed",
+    "node": "relationships_cardinality",
+    "answer_text": "Type: Bridging; Cardinality: Many-to-many",
+    "summary": "The campaign table bridges Sales and Product; answer area selects Bridging and Many-to-many."
+  },
+  {
+    "id": "q_f4ce0284581e27a7a30c878a51198865",
+    "status": "confirmed",
+    "node": "calculation_groups",
+    "answer_text": "SELECTEDVALUE(TemperatureUnit[Unit]); format strings '0.0 °C' / '0.0 °F' / '0.0'",
+    "summary": "Duplicate of the TemperatureUnit item; answer area selects SELECTEDVALUE and the two format strings."
+  },
+  {
+    "id": "q_6f06ea4ef6b03f8c92524cdbe881b985",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTrip; GROUP BY d.IsHoliday",
+    "summary": "Answer area selects the distance/count expression and GROUP BY d.IsHoliday."
+  },
+  {
+    "id": "q_a22351052753bcc0b7fc49bdfae0fc3b",
+    "status": "confirmed",
+    "node": "pipelines_copy_activity",
+    "answer_text": "Orchestration: Invoke pipeline; Bronze: Copy activity; Silver: Dataflow activity; Gold: Stored procedure activity",
+    "summary": "Answer area maps each layer to its execution method."
+  },
+  {
+    "id": "q_54952c00b4c7e3b7424eea00a60439a6",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "YEAR(SO.ModifiedDate); ROLLUP(YEAR(SO.ModifiedDate), P.Name)",
+    "summary": "Answer area selects YEAR and ROLLUP for the yearly subtotal."
+  },
+  {
+    "id": "q_ab5aa6d276d70a866983b576d912a587",
+    "status": "confirmed",
+    "node": "t_sql_surface",
+    "answer_text": "C — SUM(OrderQty) OVER (PARTITION BY SalesOrderID)",
+    "options": [
+      { "value": "A", "text": "SUM(OrderQty) OVER (ORDER BY ProductID)" },
+      { "value": "B", "text": "SUM(OrderQty) OVER (PARTITION BY ProductID)" },
+      { "value": "C", "text": "SUM(OrderQty) OVER (PARTITION BY SalesOrderID)" },
+      { "value": "D", "text": "SUM(OrderQty) OVER (ORDER BY SalesOrderID)" }
+    ],
+    "answer": ["C"],
+    "summary": "Options are code images. Partitioning by SalesOrderID gives the per-order denominator."
+  }
+]

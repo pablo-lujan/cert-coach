@@ -1,0 +1,37 @@
+[
+  {
+    "target": "q_46f05a455dd975bef2a242ddcbcd87e0",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-tiles",
+    "confidence": "high",
+    "note": "The dashboard tiles doc: \"A tile is a snapshot of your data... If the original visualization used to create the tile changes, the tile does not change. For example, if you pinned a line chart from a report and you changed the line chart to a bar chart, the dashboard tile continues to show a line chart.\" The data refreshes but the visual type does not, so the bar chart must be pinned as a new tile."
+  },
+  {
+    "target": "q_ea2c691b2b3f61346b16bc6941d13b25",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+    "confidence": "high",
+    "note": "The export doc lists exactly three designer options: allow summarized data, allow summarized and underlying, or allow no data. They are set in Power BI Desktop under File > Options and Settings > Options > CURRENT FILE > Report settings, Export data. So the report setting in Desktop is the control, not data load settings, dataset permissions or data source permissions."
+  },
+  {
+    "target": "q_4a077b89813e8558239972e721ff8a49",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+    "confidence": "high",
+    "note": "Same doc: \"Dont allow end users to export any data from the service or Report Server\" is a per-report export setting. Setting it on report1 blocks export from that report only, which satisfies \"minimise exfiltration\" while \"preventing other reports from being affected\" — RLS on the shared dataset would change data visibility for every dependent report."
+  },
+  {
+    "target": "q_7d4baf83917c7fa4923d3af66791e7f7",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+    "confidence": "high",
+    "note": "Build permission is what enables Analyze in Excel from the dataset, and the report-level export setting set to none stops people exporting the report data. That combination forces users through the direct dataset connection. Certifying the dataset changes no permission and visual interaction settings are unrelated to export."
+  },
+  {
+    "target": "q_7137fb2315632c290e8e6343d824cdf4",
+    "status": "confirmed",
+    "source_url": "https://learn.microsoft.com/en-us/azure/devops/report/powerbi/data-connector-connect",
+    "confidence": "high",
+    "note": "The Azure DevOps data-connector doc: to read Analytics views, choose Get Data > Online Services > Azure DevOps (Boards only) for the cloud service, or Azure DevOps Server (Boards only) for on-premises. Analytics views only surface work item data, and the connector queries the service directly, which is the \"filter data from the cloud\" requirement."
+  }
+]

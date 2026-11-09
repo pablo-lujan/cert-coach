@@ -1,0 +1,45 @@
+{
+  "id": "b",
+  "name": "Databricks analyst with engineering background",
+  "cert": "DATABRICKSDA",
+  "background": "Spark, SQL, PySpark. Comfortable with dataframes, Delta basics and query tuning; has never configured Genie, built AI/BI dashboards, or managed Unity Catalog privileges.",
+  "cognitive": {
+    "slip": 0.08,
+    "guess": 0.22,
+    "learn": 0.13,
+    "learnFromError": 0.6,
+    "retain": 0.85,
+    "note": "P(correct) = m*(1-slip) + (1-m)*guess, then mastery moves toward 1 on exposure (errors teach less than correct answers). Between sessions mastery relaxes back toward the prior (forgetting)."
+  },
+  "domainPrior": {
+    "executing_queries": 0.72,
+    "data_modeling": 0.68,
+    "importing_data": 0.62,
+    "platform": 0.6,
+    "managing_data": 0.55,
+    "analyzing_queries": 0.5,
+    "securing_data": 0.35,
+    "dashboards": 0.32,
+    "genie": 0.22
+  },
+  "nodePrior": {
+    "auto_loader": 0.7,
+    "sql_query_basics": 0.8,
+    "sql_joins_sets": 0.75,
+    "sql_aggregations": 0.74,
+    "delta_lake_basics": 0.72,
+    "star_schema": 0.62,
+    "medallion": 0.6,
+    "unity_catalog_basics": 0.45,
+    "uc_privileges": 0.32,
+    "row_column_security": 0.28,
+    "genie_agents": 0.18,
+    "genie_trusted_assets": 0.15,
+    "genie_governance": 0.15,
+    "ai_bi_dashboards": 0.3,
+    "descriptive_statistics": 0.55,
+    "jobs_workflows": 0.5,
+    "git_repos": 0.58
+  },
+  "predicts": "A working probe/practice run should surface genie, securing_data and dashboards as the weakest domains. If the coach reports executing_queries or data_modeling as weakest, its blueprint weighting or node mapping is wrong."
+}

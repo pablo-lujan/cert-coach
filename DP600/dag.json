@@ -1,0 +1,872 @@
+{
+  "schema": 2,
+  "cert": "DP-600",
+  "generated_at": "2026-10-21",
+  "note": "Nodes are the join key between bank questions, theory anchors, and gaps. A node may be referenced by questions from more than one domain; `domain` is the primary owner.",
+  "nodes": [
+    {
+      "id": "onelake_foundation",
+      "domain": "prepare_data",
+      "title": "OneLake is the single tenant-wide lake",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "OneLake is one logical data lake per tenant, built on ADLS Gen2. Workspaces are containers inside it, not separate lakes. Every Fabric engine reads the same physical data.",
+      "anchor": "onelake",
+      "keywords": [
+        "onelake",
+        "adls",
+        "data lake",
+        "one lake",
+        "single lake",
+        "logical lake"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview",
+      "verified": true
+    },
+    {
+      "id": "delta_parquet",
+      "domain": "prepare_data",
+      "title": "Fabric tables are Delta tables",
+      "type": "unconditional_truth",
+      "deps": [
+        "onelake_foundation"
+      ],
+      "summary": "Lakehouse tables and Warehouse tables are stored as Delta Lake: Parquet files plus a _delta_log transaction log. This is why Spark, T-SQL, and Power BI can share the same table.",
+      "anchor": "delta",
+      "keywords": [
+        "delta",
+        "parquet",
+        "delta log",
+        "_delta_log",
+        "acid",
+        "table format"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables",
+      "verified": true
+    },
+    {
+      "id": "lakehouse_vs_warehouse",
+      "domain": "prepare_data",
+      "title": "Lakehouse vs Warehouse selection",
+      "type": "derived_concept",
+      "deps": [
+        "onelake_foundation",
+        "delta_parquet"
+      ],
+      "summary": "A Lakehouse stores files plus managed Delta tables and is queried by Spark and a read-only SQL analytics endpoint. A Warehouse is T-SQL-first with full DDL/DML and a read-write SQL engine.",
+      "anchor": "lakehouse-vs-warehouse",
+      "keywords": [
+        "lakehouse",
+        "warehouse",
+        "sql analytics endpoint",
+        "read-only",
+        "ddl",
+        "dml",
+        "choose between",
+        "which should you create"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse",
+      "verified": true
+    },
+    {
+      "id": "shortcuts",
+      "domain": "prepare_data",
+      "title": "Shortcuts are pointers, not copies",
+      "type": "derived_concept",
+      "deps": [
+        "onelake_foundation"
+      ],
+      "summary": "A OneLake shortcut exposes data from another location (OneLake, ADLS Gen2, S3, Dataverse, Google Cloud Storage) as if it were local. Reads go to the source; no data is duplicated.",
+      "anchor": "shortcuts",
+      "keywords": [
+        "shortcut",
+        "shortcuts",
+        "adls gen2",
+        "s3",
+        "gcs",
+        "dataverse",
+        "no copy",
+        "pointer"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+      "verified": true
+    },
+    {
+      "id": "spark_notebooks",
+      "domain": "prepare_data",
+      "title": "Spark notebooks for distributed transformation",
+      "type": "derived_concept",
+      "deps": [
+        "delta_parquet",
+        "lakehouse_vs_warehouse"
+      ],
+      "summary": "A Fabric notebook runs PySpark/Scala/Spark SQL on a Spark cluster. Use it for large-scale, parallel transformation and for writing Delta tables in a Lakehouse.",
+      "anchor": "spark",
+      "keywords": [
+        "pyspark",
+        "spark",
+        "notebook",
+        "dataframe",
+        "display function",
+        "chart view",
+        "scala",
+        "spark sql",
+        "parallel processing",
+        "distributed processing"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook",
+      "verified": true
+    },
+    {
+      "id": "dataflows_gen2",
+      "domain": "prepare_data",
+      "title": "Dataflows Gen2 and Power Query Online",
+      "type": "derived_concept",
+      "deps": [
+        "lakehouse_vs_warehouse"
+      ],
+      "summary": "Dataflows Gen2 run Power Query Online transformations and write to Lakehouse, Warehouse, Azure SQL, or KQL Database. They are the low-code path and can stage output before a pipeline loads it.",
+      "anchor": "dataflows",
+      "keywords": [
+        "dataflow",
+        "dataflows gen2",
+        "power query online",
+        "low-code",
+        "staging",
+        "mashup",
+        "table.profile",
+        "table.profile",
+        "power query"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview",
+      "verified": true
+    },
+    {
+      "id": "pipelines_copy_activity",
+      "domain": "prepare_data",
+      "title": "Pipelines orchestrate movement",
+      "type": "derived_concept",
+      "deps": [
+        "dataflows_gen2",
+        "spark_notebooks"
+      ],
+      "summary": "A Data Pipeline is the orchestration layer: Copy Activity moves data, and other activities invoke notebooks, dataflows, stored procedures, and notebooks with parameters, retries, and failure paths.",
+      "anchor": "pipelines",
+      "keywords": [
+        "pipeline",
+        "copy activity",
+        "copy data",
+        "orchestration",
+        "activity",
+        "parameter",
+        "failure",
+        "retry",
+        "foreach",
+        "schedule"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "verified": true
+    },
+    {
+      "id": "t_sql_surface",
+      "domain": "prepare_data",
+      "title": "T-SQL surface of the Warehouse and SQL endpoint",
+      "type": "derived_concept",
+      "deps": [
+        "lakehouse_vs_warehouse"
+      ],
+      "summary": "The Warehouse supports full T-SQL DDL/DML (CREATE TABLE, INSERT, UPDATE, DELETE, MERGE), views, stored procedures, COPY INTO, and cross-database queries. The Lakehouse SQL analytics endpoint is read-only and exposes Delta tables as views; external Spark tables are not exposed.",
+      "anchor": "t-sql",
+      "keywords": [
+        "t-sql",
+        "transact-sql",
+        "stored procedure",
+        "ctas",
+        "merge statement",
+        "insert",
+        "update",
+        "delete",
+        "cross-database",
+        "sys.dm_exec_requests",
+        "sql analytics endpoint read-only"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse",
+      "verified": true
+    },
+    {
+      "id": "visual_query_editor",
+      "domain": "prepare_data",
+      "title": "Visual query editor",
+      "type": "derived_concept",
+      "deps": [
+        "lakehouse_vs_warehouse"
+      ],
+      "summary": "The visual query editor builds transformations (joins, filters, aggregations) over Lakehouse/Warehouse tables without writing code, then outputs the result as a table or view.",
+      "anchor": "visual-query",
+      "keywords": [
+        "visual query",
+        "visual query editor",
+        "join type",
+        "inner join",
+        "left outer",
+        "full outer",
+        "merge two tables",
+        "visual query merge"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor",
+      "verified": true
+    },
+    {
+      "id": "medallion_layers",
+      "domain": "prepare_data",
+      "title": "Medallion layering (bronze/silver/gold)",
+      "type": "derived_concept",
+      "deps": [
+        "lakehouse_vs_warehouse",
+        "spark_notebooks"
+      ],
+      "summary": "A Lakehouse commonly organizes data into bronze (raw), silver (cleansed/conformed), and gold (business-level) layers, each a set of Delta tables refined from the previous layer.",
+      "anchor": "medallion",
+      "keywords": [
+        "medallion",
+        "bronze",
+        "silver",
+        "gold",
+        "raw layer",
+        "curated"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture",
+      "verified": true
+    },
+    {
+      "id": "star_schema_dimensional",
+      "domain": "prepare_data",
+      "title": "Star schema and denormalization",
+      "type": "derived_concept",
+      "deps": [
+        "t_sql_surface"
+      ],
+      "summary": "A star schema has fact tables at the center and dimension tables around them. Denormalizing a dimension means collapsing related attributes into one row per key to reduce joins and improve query performance.",
+      "anchor": "star-schema",
+      "keywords": [
+        "star schema",
+        "fact table",
+        "dimension",
+        "denormalize",
+        "surrogate key",
+        "one row per",
+        "dimension table"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+      "verified": true
+    },
+    {
+      "id": "vorder_optimize_vacuum",
+      "domain": "prepare_data",
+      "title": "Delta maintenance: V-Order, OPTIMIZE, VACUUM",
+      "type": "derived_concept",
+      "deps": [
+        "delta_parquet"
+      ],
+      "summary": "V-Order is a write-time Parquet layout optimized for Fabric engines. OPTIMIZE compacts small files. VACUUM removes unreferenced files older than the retention threshold; the default retention is 7 days, and going below it requires disabling the retention duration check.",
+      "anchor": "delta-maintenance",
+      "keywords": [
+        "v-order",
+        "vorder",
+        "optimize",
+        "vacuum",
+        "compaction",
+        "small files",
+        "retention",
+        "z-order",
+        "maintenance",
+        "slow query",
+        "delta table maintenance"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "verified": true
+    },
+    {
+      "id": "eventhouse_kql",
+      "domain": "prepare_data",
+      "title": "Eventhouse and KQL for real-time data",
+      "type": "derived_concept",
+      "deps": [
+        "onelake_foundation"
+      ],
+      "summary": "An Eventhouse stores streaming/telemetry data in KQL databases, queried with KQL. It integrates with OneLake so other engines can access the data.",
+      "anchor": "eventhouse",
+      "keywords": [
+        "eventhouse",
+        "kql",
+        "kusto",
+        "real-time",
+        "streaming",
+        "eventstream"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/real-time-analytics/overview",
+      "verified": true
+    },
+    {
+      "id": "storage_modes",
+      "domain": "semantic_models",
+      "title": "Storage modes: Import, DirectQuery, Dual, Direct Lake",
+      "type": "unconditional_truth",
+      "deps": [
+        "delta_parquet"
+      ],
+      "summary": "A semantic model table has a storage mode. Import copies data into VertiPaq; DirectQuery translates queries to the source; Dual can act as either; Direct Lake reads Delta/Parquet in OneLake without importing.",
+      "anchor": "storage-modes",
+      "keywords": [
+        "import mode",
+        "directquery",
+        "dual",
+        "storage mode",
+        "vertipaq",
+        "import storage"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+      "verified": true
+    },
+    {
+      "id": "direct_lake",
+      "domain": "semantic_models",
+      "title": "Direct Lake reads Delta without copying",
+      "type": "derived_concept",
+      "deps": [
+        "storage_modes",
+        "onelake_foundation",
+        "delta_parquet"
+      ],
+      "summary": "Direct Lake on OneLake loads column segments from Delta Parquet files in OneLake directly into the VertiPaq engine at query time. There is no import refresh and no SQL translation. Direct Lake on OneLake runs in DirectLakeOnly mode and does not support DirectQuery fallback.",
+      "anchor": "direct-lake",
+      "keywords": [
+        "direct lake",
+        "delta parquet",
+        "no import",
+        "no duplication",
+        "framing",
+        "column segments",
+        "onelake direct"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+      "verified": true
+    },
+    {
+      "id": "direct_lake_fallback",
+      "domain": "semantic_models",
+      "title": "Direct Lake guardrails and fallback",
+      "type": "derived_concept",
+      "deps": [
+        "direct_lake"
+      ],
+      "summary": "Direct Lake on OneLake does not support DirectQuery fallback. Direct Lake on SQL analytics endpoints does: DirectLakeBehavior Automatic (default) silently falls back to DirectQuery when SQL RLS/DDM/OLS, unmaterialized views, guardrails, framing, or capacity memory prevent Direct Lake; DirectLakeOnly errors instead; DirectQueryOnly always uses DirectQuery. Use TABLETRAITS() to diagnose fallback reasons.",
+      "anchor": "direct-lake-fallback",
+      "keywords": [
+        "fallback",
+        "guardrail",
+        "row group",
+        "directquery fallback",
+        "unsupported",
+        "skipping",
+        "sql analytics endpoint fallback"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
+      "verified": true
+    },
+    {
+      "id": "dax_fundamentals",
+      "domain": "semantic_models",
+      "title": "DAX evaluation contexts and CALCULATE",
+      "type": "unconditional_truth",
+      "deps": [
+        "storage_modes"
+      ],
+      "summary": "DAX has row context and filter context. Measures evaluate in filter context. CALCULATE and CALCULATETABLE modify filter context; iterators create row context. Variables are evaluated once and are not re-evaluated per row.",
+      "anchor": "dax",
+      "keywords": [
+        "dax",
+        "calculate",
+        "calculatetable",
+        "filter context",
+        "row context",
+        "measure",
+        "iterator",
+        "sumx",
+        "var",
+        "variables",
+        "selectedvalue"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/dax/dax-overview",
+      "verified": true
+    },
+    {
+      "id": "relationships_cardinality",
+      "domain": "semantic_models",
+      "title": "Relationships, cardinality, and bridge tables",
+      "type": "derived_concept",
+      "deps": [
+        "star_schema_dimensional",
+        "dax_fundamentals"
+      ],
+      "summary": "Relationships define filter propagation. Cardinality can be one-to-many, one-to-one, or many-to-many; cross-filter direction can be single or both. A bridge table resolves many-to-many between dimensions and facts.",
+      "anchor": "relationships",
+      "keywords": [
+        "relationship",
+        "cardinality",
+        "many-to-many",
+        "bridge table",
+        "cross-filter",
+        "bidirectional",
+        "inactive",
+        "userelationship"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+      "verified": true
+    },
+    {
+      "id": "calculation_groups",
+      "domain": "semantic_models",
+      "title": "Calculation groups and field parameters",
+      "type": "derived_concept",
+      "deps": [
+        "dax_fundamentals"
+      ],
+      "summary": "A calculation group applies a calculation item (a DAX expression) to any measure in the model, eliminating duplicate time-intelligence measures. Dynamic format strings attach a format expression to the selected item. Field parameters let a report swap the field used by a visual.",
+      "anchor": "calculation-groups",
+      "keywords": [
+        "calculation group",
+        "calculation item",
+        "dynamic format string",
+        "field parameter",
+        "selectedmeasure"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
+      "verified": true
+    },
+    {
+      "id": "composite_models",
+      "domain": "semantic_models",
+      "title": "Composite models",
+      "type": "derived_concept",
+      "deps": [
+        "storage_modes",
+        "relationships_cardinality"
+      ],
+      "summary": "A composite model combines tables with different storage modes (for example Import dimensions with a DirectQuery fact, or Direct Lake plus DirectQuery) and can include multiple DirectQuery sources. Many-to-many relationships and dual-mode tables are common in composite models.",
+      "anchor": "composite",
+      "keywords": [
+        "composite model",
+        "mixed storage",
+        "dual mode",
+        "aggregation table",
+        "multiple sources"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models",
+      "verified": true
+    },
+    {
+      "id": "large_semantic_model",
+      "domain": "semantic_models",
+      "title": "Large semantic model storage format and incremental refresh",
+      "type": "derived_concept",
+      "deps": [
+        "storage_modes",
+        "delta_parquet"
+      ],
+      "summary": "The large semantic model storage format removes the default model-size limit and enables fine-grained control over table partitions. Incremental refresh uses RangeStart/RangeEnd parameters and a refresh policy to refresh only recent partitions.",
+      "anchor": "large-model",
+      "keywords": [
+        "large semantic model",
+        "large model",
+        "incremental refresh",
+        "rangestart",
+        "rangeend",
+        "partition",
+        "refresh policy"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-large-models",
+      "verified": true
+    },
+    {
+      "id": "semantic_model_performance",
+      "domain": "semantic_models",
+      "title": "Semantic model and DAX performance",
+      "type": "derived_concept",
+      "deps": [
+        "dax_fundamentals",
+        "relationships_cardinality"
+      ],
+      "summary": "Performance work targets high-cardinality columns, unnecessary columns/rows, expensive iterators, and relationship fan-out. DAX query view and Performance Analyzer expose the queries and timings behind visuals.",
+      "anchor": "model-performance",
+      "keywords": [
+        "performance",
+        "cardinality",
+        "dax query view",
+        "performance analyzer",
+        "slow",
+        "optimize dax",
+        "granularity",
+        "summarize"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer",
+      "verified": true
+    },
+    {
+      "id": "workspace_roles",
+      "domain": "maintain_solutions",
+      "title": "Workspace roles",
+      "type": "unconditional_truth",
+      "deps": [
+        "onelake_foundation"
+      ],
+      "summary": "Workspace roles are Admin, Member, Contributor, and Viewer. Admin and Member can manage workspace access; Contributor can create and edit content; Viewer can view content but not edit it.",
+      "anchor": "workspace-roles",
+      "keywords": [
+        "workspace role",
+        "admin",
+        "member",
+        "contributor",
+        "viewer",
+        "domain admin",
+        "fabric admin",
+        "role assignment"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces",
+      "verified": true
+    },
+    {
+      "id": "item_permissions",
+      "domain": "maintain_solutions",
+      "title": "Item-level access control",
+      "type": "derived_concept",
+      "deps": [
+        "workspace_roles"
+      ],
+      "summary": "Beyond workspace roles, individual items can be shared or have permissions set (Read, Build, Reshare). OneLake security roles can restrict data at the folder/table level for engines that read OneLake directly.",
+      "anchor": "item-permissions",
+      "keywords": [
+        "item-level",
+        "share",
+        "build permission",
+        "read permission",
+        "onelake security",
+        "folder access",
+        "table access"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/security/security-overview",
+      "verified": true
+    },
+    {
+      "id": "rls_cls_ols",
+      "domain": "maintain_solutions",
+      "title": "Row, column, object, and file-level security",
+      "type": "derived_concept",
+      "deps": [
+        "dax_fundamentals",
+        "item_permissions"
+      ],
+      "summary": "RLS filters rows with a DAX predicate per role. OLS hides tables/columns from a role. CLS can be emulated with OLS plus measures. File-level access is enforced by OneLake security roles where supported.",
+      "anchor": "rls",
+      "keywords": [
+        "rls",
+        "row-level security",
+        "object-level",
+        "column-level",
+        "cls",
+        "userprincipalname",
+        "security role",
+        "file-level"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+      "verified": true
+    },
+    {
+      "id": "sensitivity_labels",
+      "domain": "maintain_solutions",
+      "title": "Sensitivity labels and endorsement",
+      "type": "derived_concept",
+      "deps": [
+        "item_permissions"
+      ],
+      "summary": "Microsoft Purview sensitivity labels travel with Fabric items and can enforce encryption/protection. Endorsement is separate: Promoted (any author) and Certified (authorized reviewers) signal trust.",
+      "anchor": "sensitivity",
+      "keywords": [
+        "sensitivity label",
+        "purview",
+        "endorse",
+        "promoted",
+        "certified",
+        "protection",
+        "encryption"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+      "verified": true
+    },
+    {
+      "id": "git_version_control",
+      "domain": "maintain_solutions",
+      "title": "Git integration and .pbip",
+      "type": "derived_concept",
+      "deps": [
+        "workspace_roles"
+      ],
+      "summary": "A workspace can be connected to a Git repository (Azure Repos/GitHub) for version control. Power BI Desktop projects (.pbip) store the report and semantic model as text files that can be committed and diffed.",
+      "anchor": "git",
+      "keywords": [
+        "git",
+        "version control",
+        "repository",
+        "branch",
+        "commit",
+        "pbip",
+        "desktop project",
+        "diff"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+      "verified": true
+    },
+    {
+      "id": "deployment_pipelines",
+      "domain": "maintain_solutions",
+      "title": "Deployment pipelines",
+      "type": "derived_concept",
+      "deps": [
+        "git_version_control",
+        "workspace_roles"
+      ],
+      "summary": "Deployment pipelines promote content across stages (typically Development, Test, Production). Deployment rules let environment-specific values (connections, parameters) differ per stage; selective deployment controls which items move.",
+      "anchor": "deployment-pipelines",
+      "keywords": [
+        "deployment pipeline",
+        "deployment rule",
+        "selective deploy",
+        "stage",
+        "promote",
+        "development test production"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "verified": true
+    },
+    {
+      "id": "xmla_endpoint",
+      "domain": "maintain_solutions",
+      "title": "XMLA endpoint",
+      "type": "derived_concept",
+      "deps": [
+        "storage_modes",
+        "workspace_roles"
+      ],
+      "summary": "The XMLA endpoint exposes semantic models for programmatic management and deployment using TMSL/TOM and tools such as Tabular Editor, SSMS, and scripts. Read/write requires the right capacity and permission.",
+      "anchor": "xmla",
+      "keywords": [
+        "xmla",
+        "tmsl",
+        "tom",
+        "tabular editor",
+        "ssms",
+        "read-write",
+        "xmla endpoint"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-connect-tools",
+      "verified": true
+    },
+    {
+      "id": "capacity_management",
+      "domain": "maintain_solutions",
+      "title": "Capacity, CU, throttling, and smoothing",
+      "type": "derived_concept",
+      "deps": [
+        "workspace_roles"
+      ],
+      "summary": "Fabric capacities are measured in Capacity Units (CUs). Overload is handled with throttling and smoothing (spreading burst usage over time); autoscale can add capacity. Capacity settings and workload assignment determine what a workspace can consume.",
+      "anchor": "capacity",
+      "keywords": [
+        "capacity",
+        "cu",
+        "capacity unit",
+        "throttling",
+        "smoothing",
+        "autoscale",
+        "sku",
+        "f64",
+        "overload"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/enterprise/licenses",
+      "verified": true
+    },
+    {
+      "id": "impact_analysis",
+      "domain": "maintain_solutions",
+      "title": "Lineage and impact analysis",
+      "type": "derived_concept",
+      "deps": [
+        "onelake_foundation",
+        "workspace_roles"
+      ],
+      "summary": "Fabric lineage shows upstream sources and downstream dependents across lakehouses, warehouses, dataflows, and semantic models. Impact analysis uses that graph before changing or deleting an item.",
+      "anchor": "lineage",
+      "keywords": [
+        "lineage",
+        "impact analysis",
+        "downstream",
+        "upstream",
+        "dependency graph"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/governance/lineage",
+      "verified": true
+    },
+    {
+      "id": "fabric_data_agent",
+      "domain": "semantic_models",
+      "title": "Fabric data agent",
+      "type": "derived_concept",
+      "deps": [
+        "dax_fundamentals"
+      ],
+      "summary": "A Fabric data agent exposes a semantic model to natural-language questions and returns answers grounded in that model. It is reusable outside a single report.",
+      "anchor": "data-agent",
+      "keywords": [
+        "data agent",
+        "plain-english",
+        "plain english",
+        "natural language",
+        "grounded",
+        "copilot"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent",
+      "verified": false
+    },
+    {
+      "id": "tenant_admin_settings",
+      "domain": "maintain_solutions",
+      "title": "Tenant admin settings",
+      "type": "derived_concept",
+      "deps": [
+        "workspace_roles"
+      ],
+      "summary": "Fabric tenant settings in the admin portal control capabilities such as creating items, trying paid features, and guest access, scoped to specific security groups or the whole organization.",
+      "anchor": "tenant-settings",
+      "keywords": [
+        "admin portal",
+        "tenant setting",
+        "tenant-level",
+        "users can create",
+        "paid features",
+        "guest users",
+        "security groups"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/admin/tenant-settings-index",
+      "verified": true
+    },
+    {
+      "id": "onelake_catalog",
+      "domain": "prepare_data",
+      "title": "OneLake catalog and Real-Time hub",
+      "type": "derived_concept",
+      "deps": [
+        "onelake_foundation"
+      ],
+      "summary": "The OneLake catalog is the discovery surface for Fabric data items across workspaces; the Real-Time hub is the discovery surface for streaming data. Both reduce the need to know where an item physically lives.",
+      "anchor": "onelake-catalog",
+      "keywords": [
+        "onelake catalog",
+        "real-time hub",
+        "discover data",
+        "data hub",
+        "catalog"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview",
+      "verified": true
+    },
+    {
+      "id": "direct_lake_sql_endpoint",
+      "domain": "semantic_models",
+      "title": "Direct Lake on the SQL analytics endpoint",
+      "type": "derived_concept",
+      "deps": [
+        "direct_lake"
+      ],
+      "summary": "Direct Lake on SQL analytics endpoints reads Delta tables through the endpoint and supports DirectQuery fallback with the DirectLakeBehavior setting. It is a different path from Direct Lake on OneLake, which has no fallback.",
+      "anchor": "direct-lake-sql-endpoint",
+      "keywords": [
+        "direct lake sql analytics endpoint",
+        "sql analytics endpoint",
+        "direct lake on sql",
+        "endpoint"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-develop",
+      "verified": true
+    },
+    {
+      "id": "onelake_integration",
+      "domain": "prepare_data",
+      "title": "OneLake integration and OneLake availability",
+      "type": "unconditional_truth",
+      "deps": [
+        "onelake_foundation",
+        "eventhouse_kql"
+      ],
+      "summary": "Two separate mechanisms share the name: turning on OneLake availability for a KQL database publishes its data to OneLake as Delta, and OneLake integration automatically writes Import-mode semantic model tables to Delta tables in OneLake. Neither changes the item storage mode.",
+      "anchor": "onelake-integration",
+      "keywords": [
+        "onelake availability",
+        "kql database",
+        "eventhouse",
+        "onelake integration",
+        "import mode",
+        "delta format"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+      "verified": true
+    },
+    {
+      "id": "direct_lake_refresh",
+      "domain": "semantic_models",
+      "title": "Direct Lake refresh is framing, not a data copy",
+      "type": "unconditional_truth",
+      "deps": [
+        "direct_lake",
+        "direct_lake_fallback"
+      ],
+      "summary": "A Direct Lake refresh copies metadata only (framing) and re-points the model at the newest Delta files. Automatic updates remove the need for refresh schedules. Default fallback is DirectLakeBehavior=Automatic, and guardrail breaches fail the model on OneLake but fall back on SQL.",
+      "anchor": "direct-lake-refresh",
+      "keywords": [
+        "framing",
+        "refresh",
+        "automatic updates",
+        "default fallback",
+        "directlakebehavior",
+        "guardrail",
+        "compatibilitylevel"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+      "verified": true
+    },
+    {
+      "id": "reusable_assets",
+      "domain": "maintain_solutions",
+      "title": "Reusable assets: .pbip, .pbit, .pbids, shared semantic models",
+      "type": "unconditional_truth",
+      "deps": [
+        "git_version_control",
+        "item_permissions"
+      ],
+      "summary": "A .pbip is a text folder for version control; a .pbit is a template with model and queries but no data; a .pbids is a one-source connection stub with no credentials; a shared semantic model is reused through Build permission.",
+      "anchor": "reusable-assets",
+      "keywords": [
+        "pbit",
+        "pbids",
+        "pbip",
+        "template",
+        "data source file",
+        "build permission",
+        "shared semantic model"
+      ],
+      "doc_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates",
+      "verified": true
+    }
+  ],
+  "research_checked": "2026-10-21",
+  "doc_urls_checked": "2026-10-21"
+}

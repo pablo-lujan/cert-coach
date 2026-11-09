@@ -1,0 +1,317 @@
+[
+  {
+    "prereq": "P1.1",
+    "feeds": ["network_arch"],
+    "stem": "An EC2 instance is in a security group that allows inbound traffic on TCP port 443 but has no outbound rules. When the instance responds to an HTTPS request, is the response allowed?",
+    "options": [
+      {"value": "A", "text": "Yes — security groups are stateful, so response traffic is automatically allowed regardless of outbound rules."},
+      {"value": "B", "text": "No — without an explicit outbound rule for port 443, the response is blocked."},
+      {"value": "C", "text": "Yes — but only because the default security group allows all outbound traffic by default."},
+      {"value": "D", "text": "No — security groups evaluate rules in numbered order and outbound rules are checked last."}
+    ],
+    "answer": ["A"],
+    "explanation": "Security groups are stateful: once inbound traffic is allowed, the return traffic for that connection is allowed automatically, so no outbound rule is needed. B encodes the stateless mental model (that is how a network ACL, not a security group, behaves). C is wrong twice — it drags in the default security group (irrelevant here) and treats 'allow outbound' as the reason. D is wrong because numbering-and-order is how NACL rules work; security groups have no rule numbering.",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "doc_quote": "Security groups are stateful, which means that information about previously sent or received traffic is saved. If, for example, a security group allows inbound traffic to an EC2 instance, responses are automatically allowed regardless of outbound security group rules."
+  },
+  {
+    "prereq": "P1.1",
+    "feeds": ["network_arch", "network_cost"],
+    "stem": "An application in a private subnet must download software updates from the internet, but nothing on the internet should be able to initiate a connection to it. Which component enables this?",
+    "options": [
+      {"value": "A", "text": "A NAT gateway in a public subnet, because it lets private instances reach out while blocking unsolicited inbound connections."},
+      {"value": "B", "text": "An internet gateway, because it gives any subnet two-way internet access."},
+      {"value": "C", "text": "A VPC peering connection to a public VPC."},
+      {"value": "D", "text": "A security group that allows only outbound traffic."}
+    ],
+    "answer": ["A"],
+    "explanation": "A NAT gateway lets resources in private subnets initiate connections to the internet while refusing unsolicited inbound requests — exactly the stated requirement. B is wrong because an internet gateway provides inbound reachability too (and instances would need public IPs), defeating the 'no inbound' requirement. C is wrong because peering only connects two VPCs; it does not provide internet access. D is wrong because a security group alone cannot route a private subnet to the internet — you need a route plus the NAT device.",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat.html",
+    "doc_quote": "You can use a NAT device to allow resources in private subnets to connect to the internet, other VPCs, or on-premises networks. These instances can communicate with services outside the VPC, but they cannot receive unsolicited connection requests."
+  },
+  {
+    "prereq": "P1.1",
+    "feeds": ["network_arch", "network_cost"],
+    "stem": "Your private subnets need private access to AWS services without traversing the public internet. For which pair is a gateway VPC endpoint (route-table based, no elastic network interface) the correct choice?",
+    "options": [
+      {"value": "A", "text": "Amazon S3 and Amazon DynamoDB."},
+      {"value": "B", "text": "Amazon SQS and Amazon SNS."},
+      {"value": "C", "text": "AWS Lambda and Amazon API Gateway."},
+      {"value": "D", "text": "Any AWS service, because gateway endpoints support every service."}
+    ],
+    "answer": ["A"],
+    "explanation": "Gateway VPC endpoints exist only for Amazon S3 and DynamoDB and are added via a route table; everything else is reached through interface endpoints (AWS PrivateLink). B, C and D all encode the misconception that gateway endpoints are generic: SQS/SNS, Lambda, and API Gateway are reached through interface endpoints, and D's 'every service' claim is the opposite of the documented limit.",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
+    "doc_quote": "There is another type of VPC endpoint, Gateway, which creates a gateway endpoint to send traffic to Amazon S3 or DynamoDB. Gateway endpoints do not use AWS PrivateLink, unlike the other types of VPC endpoints."
+  },
+  {
+    "prereq": "P1.2",
+    "feeds": ["arch_cloud_design", "business_continuity"],
+    "stem": "A public web application must route HTTP requests to different backend services based on the URL path (/cart versus /search). Which load balancer should you use?",
+    "options": [
+      {"value": "A", "text": "An Application Load Balancer, because it operates at OSI layer 7 and can route on request content such as the URL path."},
+      {"value": "B", "text": "A Network Load Balancer, because it operates at OSI layer 7."},
+      {"value": "C", "text": "A Gateway Load Balancer, because it inspects and routes application traffic."},
+      {"value": "D", "text": "A Classic Load Balancer, because it supports path-based routing."}
+    ],
+    "answer": ["A"],
+    "explanation": "Only the Application Load Balancer works at the application layer (OSI layer 7) and can route on the URL path and host. B is wrong on the fact — a Network Load Balancer works at layer 4 (TCP/UDP), not layer 7, so it cannot route on URL paths. C is wrong because a Gateway Load Balancer fronts third-party virtual appliances, not path-based routing. D is wrong because the Classic Load Balancer is the previous generation and does not support path-based routing.",
+    "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "doc_quote": "An Application Load Balancer functions at the application layer, the seventh layer of the Open Systems Interconnection (OSI) model."
+  },
+  {
+    "prereq": "P1.2",
+    "feeds": ["arch_cloud_design", "pricing_models"],
+    "stem": "You are running an in-memory database that keeps a multi-gigabyte dataset entirely in RAM and whose performance is limited by memory size. Which EC2 instance family should you choose?",
+    "options": [
+      {"value": "A", "text": "Memory optimized (R family), because it is designed for workloads that process large datasets in memory."},
+      {"value": "B", "text": "Compute optimized (C family), because more vCPUs speed up memory access."},
+      {"value": "C", "text": "Storage optimized (I family), because the dataset persists to local disks."},
+      {"value": "D", "text": "General purpose (M family), because it balances all resources and is always the cheapest."}
+    ],
+    "answer": ["A"],
+    "explanation": "Memory optimized (R) instances are designed for workloads that process large datasets in memory, which is exactly an in-memory database. B confuses the bottleneck: more vCPUs (compute optimized) do not help a memory-bound workload. C is wrong because storage optimized (I) instances target high local-disk IOPS/NVMe, not large RAM. D is wrong because general purpose is a balanced default, not tuned for memory-heavy workloads, and 'always cheapest' is false.",
+    "source_url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
+    "doc_quote": "Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory."
+  },
+  {
+    "prereq": "P1.2",
+    "feeds": ["arch_cloud_design", "pricing_models"],
+    "stem": "A developer writes a function that must run whenever a new object is uploaded to an S3 bucket, and she does not want to provision, patch, or manage any servers. Which service fits?",
+    "options": [
+      {"value": "A", "text": "AWS Lambda, which runs code in response to events without provisioning or managing servers."},
+      {"value": "B", "text": "An Auto Scaling group of EC2 instances that polls the bucket for new objects."},
+      {"value": "C", "text": "Amazon ECS on EC2 running a long-lived container that watches the bucket."},
+      {"value": "D", "text": "An AWS Elastic Beanstalk environment dedicated to watching the bucket."}
+    ],
+    "answer": ["A"],
+    "explanation": "Lambda is a serverless compute service that runs code in response to events (like an S3 upload) with no servers to provision or manage. B is wrong because it is the server-based, poll-based alternative the developer explicitly wants to avoid. C is wrong because ECS on EC2 still requires you to run and manage a cluster of hosts. D is wrong because Elastic Beanstalk still provisions and runs servers for you — it is a platform, not serverless.",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "doc_quote": "AWS Lambda is a serverless compute service. With Lambda, you can run code without provisioning or managing servers."
+  },
+  {
+    "prereq": "P1.3",
+    "feeds": ["data_storage_db"],
+    "stem": "Several Linux EC2 instances across multiple Availability Zones must mount the same shared file system over NFS with POSIX permissions. Which storage service provides this?",
+    "options": [
+      {"value": "A", "text": "Amazon EFS, a shared file system that supports the NFS protocol and is accessible from multiple instances."},
+      {"value": "B", "text": "Amazon EBS, a block volume attached to a single instance."},
+      {"value": "C", "text": "Amazon S3, an object store mounted like a disk on each instance."},
+      {"value": "D", "text": "An instance store volume, which is fast local NVMe."}
+    ],
+    "answer": ["A"],
+    "explanation": "EFS is a shared, POSIX-compliant file system that speaks NFS and can be mounted by many instances at once — matching the requirement. B is wrong because EBS is block storage attached to one instance in one AZ; it is not a shared, multi-instance file system. C is wrong because S3 is object storage reached over an HTTPS API, not a filesystem you mount with POSIX/NFS semantics. D is wrong because instance store is ephemeral local disk tied to one instance, not shared.",
+    "source_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "doc_quote": "Amazon EFS supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so the applications and tools that you use today work seamlessly with Amazon EFS."
+  },
+  {
+    "prereq": "P1.3",
+    "feeds": ["data_storage_db", "storage_db_cost"],
+    "stem": "A workload streams large sequential files for a data warehouse and needs high throughput in MiB/s, not high IOPS. Which EBS volume type should you choose?",
+    "options": [
+      {"value": "A", "text": "Throughput Optimized HDD (st1), because HDD volumes are optimized for large streaming workloads where throughput dominates."},
+      {"value": "B", "text": "General Purpose SSD (gp3), because SSDs always deliver the highest throughput."},
+      {"value": "C", "text": "Provisioned IOPS SSD (io2), because higher IOPS always means higher throughput."},
+      {"value": "D", "text": "Cold HDD (sc1), because it is the cheapest choice for any sequential workload."}
+    ],
+    "answer": ["A"],
+    "explanation": "HDD-backed volumes (st1) are optimized for large streaming workloads where throughput is the dominant performance attribute — exactly a warehouse streaming big files. B is wrong because general purpose SSDs are tuned for IOPS on transactional, small-I/O work, not for maximizing streaming throughput. C is wrong because provisioned IOPS SSDs (io2) optimize IOPS and latency, not raw sequential throughput, and 'higher IOPS = higher throughput' is a false equivalence. D is wrong because sc1 (cold HDD) is for *infrequently accessed* data; st1 is the throughput choice for frequently accessed streaming data.",
+    "source_url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "doc_quote": "HDD-backed volumes are optimized for large streaming workloads where the dominant performance attribute is throughput."
+  },
+  {
+    "prereq": "P1.3",
+    "feeds": ["data_storage_db", "storage_db_cost", "disaster_recovery"],
+    "stem": "An organization must keep compliance archives that are almost never read and can tolerate retrieval times of hours. Which S3 storage class should you use?",
+    "options": [
+      {"value": "A", "text": "S3 Glacier Deep Archive, which archives data that rarely needs access and is not available for real-time reads."},
+      {"value": "B", "text": "S3 Standard, because it is the default and always the fastest."},
+      {"value": "C", "text": "S3 Standard-IA, because 'infrequent access' means archive."},
+      {"value": "D", "text": "S3 Glacier Instant Retrieval, because archives always need instant access."}
+    ],
+    "answer": ["A"],
+    "explanation": "S3 Glacier Deep Archive is for data that rarely needs to be accessed, with retrieval times measured in hours — matching a compliance archive. B is wrong because S3 Standard is for frequently accessed data and would be the most expensive choice for an archive. C is wrong because Standard-IA is for data accessed about once a month that still needs millisecond retrieval — it is 'infrequent', not 'never'. D is wrong because Glacier Instant Retrieval is the archive class for data that still needs millisecond access; the question explicitly tolerates hours, so Deep Archive is correct.",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "doc_quote": "S3 Glacier Deep Archive ( DEEP_ARCHIVE ) – Use for archiving data that rarely needs to be accessed. Data in this storage class is archived, and not available for real-time access."
+  },
+  {
+    "prereq": "P1.4",
+    "feeds": ["data_storage_db", "disaster_recovery", "business_continuity"],
+    "stem": "You need your RDS database to fail over automatically to a standby in another Availability Zone, and the standby must not serve read traffic. Which feature provides this?",
+    "options": [
+      {"value": "A", "text": "A Multi-AZ DB instance deployment, whose standby provides failover support but does not serve read traffic."},
+      {"value": "B", "text": "A read replica, because it provides automatic failover."},
+      {"value": "C", "text": "A Multi-AZ deployment, because its standby serves read traffic to offload the primary."},
+      {"value": "D", "text": "A cross-Region read replica, because it gives synchronous failover."}
+    ],
+    "answer": ["A"],
+    "explanation": "A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ that provides automatic failover and, by design, does not serve reads. B is wrong because a read replica is for read scaling and requires manual promotion — it does not provide automatic failover. C inverts the key fact: the Multi-AZ standby does *not* serve read traffic. D is wrong because read replicas replicate asynchronously (including cross-Region), so they do not give synchronous failover.",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "doc_quote": "A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn't serve read traffic."
+  },
+  {
+    "prereq": "P1.4",
+    "feeds": ["data_storage_db"],
+    "stem": "A DynamoDB table uses UserID as its partition key. You now need to query items by EmailAddress, which is a different attribute. Which feature should you add?",
+    "options": [
+      {"value": "A", "text": "A global secondary index (GSI), because it can use a partition key different from the table's."},
+      {"value": "B", "text": "A local secondary index (LSI), because it uses a different partition key."},
+      {"value": "C", "text": "A second table with the same partition key."},
+      {"value": "D", "text": "DAX, because it enables queries on any attribute."}
+    ],
+    "answer": ["A"],
+    "explanation": "A GSI is an index whose partition key (and sort key) can differ from the table's, which is exactly what lets you query by EmailAddress. B is wrong because an LSI keeps the *same* partition key as the table and can only change the sort key. C is wrong because a second table splits your data and still does not give an EmailAddress key. D is wrong because DAX is an in-memory cache for reads — it does not add query capabilities or new keys.",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html",
+    "doc_quote": "Global secondary index – An index with a partition key and sort key that can be different from those on the table."
+  },
+  {
+    "prereq": "P1.4",
+    "feeds": ["data_storage_db", "storage_db_cost"],
+    "stem": "A team analyzes billions of rows with complex SQL joins across many tables for business reporting. They need a petabyte-scale, columnar, SQL analytics engine. Which service fits?",
+    "options": [
+      {"value": "A", "text": "Amazon Redshift, a fully managed, petabyte-scale data warehouse."},
+      {"value": "B", "text": "Amazon DynamoDB, because it scales to billions of items."},
+      {"value": "C", "text": "Amazon ElastiCache, because it stores data in memory for fast queries."},
+      {"value": "D", "text": "Amazon RDS, because it runs SQL and scales to petabytes."}
+    ],
+    "answer": ["A"],
+    "explanation": "Redshift is a fully managed, petabyte-scale data warehouse built for columnar, SQL-based analytics over billions of rows. B is wrong because DynamoDB is a key-value store; it scales in item count but is not built for complex multi-table SQL joins. C is wrong because ElastiCache is an in-memory cache, not a durable analytics warehouse. D is wrong because RDS is a transactional (OLTP) relational engine sized to a single database, not a petabyte-scale columnar analytics platform.",
+    "source_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+    "doc_quote": "Amazon Redshift is a fully managed, petabyte-scale data warehouse service in the cloud."
+  },
+  {
+    "prereq": "P1.5",
+    "feeds": ["identity_security", "multiaccount_governance"],
+    "stem": "An application running on an EC2 instance needs programmatic access to S3, and you must not store any static access keys on the instance. What should you use?",
+    "options": [
+      {"value": "A", "text": "An IAM role attached to the instance, which provides temporary credentials and no long-term keys."},
+      {"value": "B", "text": "An IAM user whose access keys are stored in a file on the instance."},
+      {"value": "C", "text": "The AWS account root user's credentials."},
+      {"value": "D", "text": "An IAM group, which grants the instance permissions."}
+    ],
+    "answer": ["A"],
+    "explanation": "An IAM role has no long-term credentials — when the instance assumes it, AWS delivers rotating temporary credentials, so nothing static is stored on the host. B is wrong because it embeds long-term IAM user keys on the instance, exactly what the requirement forbids. C is wrong because the root user must never be used for routine application access. D is wrong because an IAM group is a container for users — you cannot attach a group to an EC2 instance.",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+    "doc_quote": "However, instead of being uniquely associated with one person, a role is intended to be assumable by anyone who needs it. Also, a role does not have standard long-term credentials such as a password or access keys associated with it. Instead, when you assume a role, it provides you with temporary security credentials for your role session."
+  },
+  {
+    "prereq": "P1.5",
+    "feeds": ["identity_security", "multiaccount_governance"],
+    "stem": "An S3 bucket owner wants to grant an IAM user in a different AWS account permission to read the bucket's objects. Which policy type must the bucket owner attach to the bucket to name that external principal?",
+    "options": [
+      {"value": "A", "text": "A resource-based policy (bucket policy), because it grants permissions to a principal specified in the policy, which can be in another account."},
+      {"value": "B", "text": "An identity-based policy, because it attaches to the external user."},
+      {"value": "C", "text": "A permissions boundary on the bucket."},
+      {"value": "D", "text": "A service control policy (SCP), because it grants cross-account permissions."}
+    ],
+    "answer": ["A"],
+    "explanation": "A resource-based policy (like an S3 bucket policy) grants permissions to the principal named in the policy, and that principal may be in another account — the standard way a resource owner grants cross-account access. B is wrong because the bucket owner cannot attach an identity-based policy to a user in a *different* account. C is wrong because permissions boundaries limit the maximum permissions an *identity* can receive; they are not attached to buckets. D is wrong because an SCP only *restricts* permissions across an organization — it never grants access.",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+    "doc_quote": "Resource-based policies grant permissions to the principal that is specified in the policy. Principals can be in the same account as the resource or in other accounts."
+  },
+  {
+    "prereq": "P1.5",
+    "feeds": ["identity_security"],
+    "stem": "A mobile app must let users sign up and sign in, and then obtain temporary AWS credentials so the app can read from Amazon S3 on the user's behalf. Which Cognito components are needed?",
+    "options": [
+      {"value": "A", "text": "A user pool for authentication, then an identity pool to exchange the user's token for temporary AWS credentials."},
+      {"value": "B", "text": "An identity pool only, because it both authenticates users and issues credentials."},
+      {"value": "C", "text": "A user pool only, because it issues AWS credentials directly."},
+      {"value": "D", "text": "Neither — create an IAM user for every app user."}
+    ],
+    "answer": ["A"],
+    "explanation": "The user pool answers 'who is this user?' (sign-up/sign-in and JWTs); the identity pool answers 'what AWS resources may this user reach?' by exchanging the token for temporary AWS credentials. B is wrong because an identity pool does not store or authenticate users — it only brokers credentials from a trusted token. C is wrong because a user pool authenticates and issues JWTs, not AWS credentials. D is wrong because creating an IAM user per app user is the exact anti-pattern Cognito exists to eliminate.",
+    "source_url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "doc_quote": "An identity pool exchanges a trusted token (from a user pool, a social provider, or a SAML or OIDC provider) for temporary, limited-privilege AWS credentials so that your app can call services like Amazon S3 and Amazon DynamoDB on the user's behalf."
+  },
+  {
+    "prereq": "P1.6",
+    "feeds": ["data_storage_db", "storage_db_cost"],
+    "stem": "A data analyst wants to run standard SQL against files already stored in S3, with no servers to manage and paying only for the queries run. Which service fits?",
+    "options": [
+      {"value": "A", "text": "Amazon Athena, which analyzes data directly in S3 using standard SQL"},
+      {"value": "B", "text": "Amazon Redshift, a petabyte-scale data warehouse you load data into"},
+      {"value": "C", "text": "Amazon EMR, a managed cluster for Hadoop and Spark"},
+      {"value": "D", "text": "Amazon Quick Sight, which builds dashboards and visualizations"}
+    ],
+    "answer": ["A"],
+    "explanation": "Athena queries data in place in S3 with standard SQL and is serverless with pay-per-query pricing — no load step, no cluster. Redshift (B) is a warehouse you load the data into first, which is heavier than needed here. EMR (C) is a Hadoop/Spark cluster, not ad-hoc SQL over S3. Quick Sight (D) visualizes data; it does not run the queries.",
+    "source_url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+    "doc_quote": "Amazon Athena is an interactive query service that makes it easy to analyze data directly in Amazon Simple Storage Service (Amazon S3) using standard SQL."
+  },
+  {
+    "prereq": "P1.6",
+    "feeds": ["ai_ml_integration", "responsible_ai"],
+    "stem": "A team wants to train and deploy its own custom machine-learning model into a production-ready hosted environment. Which service is this?",
+    "options": [
+      {"value": "A", "text": "Amazon SageMaker AI, for building, training, and deploying ML models"},
+      {"value": "B", "text": "Amazon Bedrock, for consuming ready foundation models from multiple providers"},
+      {"value": "C", "text": "AWS Glue, a serverless ETL and data catalog service"},
+      {"value": "D", "text": "Amazon Quick, the natural-language analytics and BI service"}
+    ],
+    "answer": ["A"],
+    "explanation": "SageMaker AI is the build/train/deploy service for your own models. Bedrock (B) is the opposite path — consume foundation models you did not train. Glue (C) prepares data for analytics; it does not train models. Amazon Quick (D) is the BI/analytics surface, not a model-training platform.",
+    "source_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+    "doc_quote": "Amazon SageMaker AI is a fully managed machine learning (ML) service. With SageMaker AI, data scientists and developers can quickly and confidently build, train, and deploy ML models into a production-ready hosted environment."
+  },
+  {
+    "prereq": "P1.6",
+    "feeds": ["data_storage_db"],
+    "stem": "A team runs large Apache Spark jobs and wants a managed cluster platform for Hadoop and Spark that it can tune itself, rather than a serverless ETL service. Which service fits?",
+    "options": [
+      {"value": "A", "text": "Amazon EMR, a managed cluster platform for Hadoop and Spark"},
+      {"value": "B", "text": "AWS Glue, a serverless data integration service with a data catalog"},
+      {"value": "C", "text": "Amazon Athena, an interactive query service over S3"},
+      {"value": "D", "text": "Amazon Redshift, a data warehouse for analytical SQL"}
+    ],
+    "answer": ["A"],
+    "explanation": "EMR is the managed cluster platform for big-data frameworks (Hadoop and Spark) — you get and tune the cluster. Glue (B) is serverless ETL: Spark runs for you with no cluster to manage, which is not what 'tune it yourself' wants. Athena (C) queries S3 in place, and Redshift (D) warehouses data — neither is a Hadoop/Spark cluster.",
+    "source_url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+    "doc_quote": "Amazon EMR, which was previously called Amazon Elastic MapReduce, is a managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, on AWS to process and analyze vast amounts of data."
+  },
+  {
+    "prereq": "P1.7",
+    "feeds": ["hybrid_integration", "data_storage_db", "migration_strategies"],
+    "stem": "An on-premises application must keep using NFS/SMB file shares while its data lives in S3, with frequently accessed files cached locally. Which service provides this?",
+    "options": [
+      {"value": "A", "text": "AWS Storage Gateway (S3 File Gateway), a file interface to S3 with transparent local caching"},
+      {"value": "B", "text": "AWS DataSync, an online file and object transfer service"},
+      {"value": "C", "text": "AWS Snowball Edge, a physical device shipped to move data offline"},
+      {"value": "D", "text": "AWS Database Migration Service, which migrates database data"}
+    ],
+    "answer": ["A"],
+    "explanation": "S3 File Gateway presents S3 as an NFS/SMB file share with transparent local caching — a continuing hybrid connection. DataSync (B) is a transfer job, not a mounted share with caching. Snowball Edge (C) is offline physical transfer. DMS (D) migrates databases, not file shares.",
+    "source_url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
+    "doc_quote": "It also provides low-latency access to data through transparent local caching."
+  },
+  {
+    "prereq": "P1.7",
+    "feeds": ["migration_strategies", "data_storage_db"],
+    "stem": "You are migrating an Oracle database to Aurora PostgreSQL. Which tool converts the existing database schema from one engine to another before the data moves?",
+    "options": [
+      {"value": "A", "text": "AWS Schema Conversion Tool (SCT), which converts your schema between database engines"},
+      {"value": "B", "text": "AWS Database Migration Service (DMS), which migrates data between data stores"},
+      {"value": "C", "text": "AWS DataSync, which transfers files and objects over the network"},
+      {"value": "D", "text": "AWS Transform MGN, which migrates whole servers"}
+    ],
+    "answer": ["A"],
+    "explanation": "SCT converts the schema from one engine to another; a heterogeneous move uses it alongside DMS. DMS (B) migrates the data (and ongoing changes) but is not the schema converter. DataSync (C) moves files, not database schemas. Transform MGN (D) migrates servers, not database schemas.",
+    "source_url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+    "doc_quote": "You can use the AWS Schema Conversion Tool (AWS SCT) to convert your existing database schema from one database engine to another."
+  },
+  {
+    "prereq": "P1.7",
+    "feeds": ["migration_strategies", "hybrid_integration"],
+    "stem": "A remote site has petabytes of data and a network too slow to finish the transfer in months. What is the physical-device approach to move this data into S3 without the internet?",
+    "options": [
+      {"value": "A", "text": "Ship an AWS Snow device (a Snowball Edge appliance) to move the data offline"},
+      {"value": "B", "text": "Use AWS DataSync to send the data over the network"},
+      {"value": "C", "text": "Use AWS Storage Gateway to cache the data on premises"},
+      {"value": "D", "text": "Use AWS Transform MGN to replicate the servers"}
+    ],
+    "answer": ["A"],
+    "explanation": "Snow devices physically transport data into S3 without the internet — the offline path when the network is too slow. DataSync (B) is online, so it inherits the slow network. Storage Gateway (C) is ongoing hybrid access, not a one-time bulk move. Transform MGN (D) migrates servers, not bulk datasets. Note: this line is being retired — Snowcone was discontinued in 2024 and Snowball Edge is no longer available to new customers; AWS now points them to Data Transfer Terminal for physical transfers.",
+    "source_url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html",
+    "doc_quote": "You can import or export data between your local environments and Amazon S3, and physically transport the data with one or more devices without using the internet."
+  }
+]

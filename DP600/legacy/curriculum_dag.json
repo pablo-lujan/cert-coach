@@ -1,0 +1,128 @@
+{
+  "certification": "DP-600",
+  "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
+  "domains": [
+    {
+      "id": "prepare_data",
+      "name": "Prepare Data",
+      "weight": 0.45,
+      "description": "Ingesting, transforming, and modeling data using Delta Lake, Lakehouses, Warehouses, Pipelines, Dataflows Gen2, and Apache Spark / T-SQL.",
+      "nodes": [
+        {
+          "id": "onelake_foundation",
+          "title": "OneLake Unified Storage",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "summary": "OneLake is a single, unified, logical data lake for the entire tenant built on ADLS Gen2. All compute engines (Spark, SQL, Power BI) read and write to the same OneLake Parquet files without data duplication."
+        },
+        {
+          "id": "delta_format_standard",
+          "title": "Delta Lake Storage Format",
+          "type": "unconditional_truth",
+          "dependencies": ["onelake_foundation"],
+          "summary": "All tabular data in Microsoft Fabric Lakehouse and Warehouse is stored as Delta Lake tables (Parquet files + ACID transaction log _delta_log/)."
+        },
+        {
+          "id": "lakehouse_vs_warehouse",
+          "title": "Lakehouse vs Warehouse Architectural Selection",
+          "type": "derived_concept",
+          "dependencies": ["onelake_foundation", "delta_format_standard"],
+          "summary": "Lakehouse supports both files and managed/external tables with multi-language compute (PySpark, SQL). Warehouse provides enterprise T-SQL relational capabilities with full DDL/DML, primary/foreign key constraints (unenforced), and ACID transactions across tables."
+        },
+        {
+          "id": "shortcuts_virtualization",
+          "title": "OneLake Shortcuts",
+          "type": "derived_concept",
+          "dependencies": ["onelake_foundation"],
+          "summary": "Shortcuts are embedded references in OneLake pointing to internal Lakehouse/KQL data or external cloud storage (ADLS Gen2, AWS S3, Google Cloud Storage) without copying or moving physical data."
+        },
+        {
+          "id": "ingestion_dataflows_vs_pipelines",
+          "title": "Data Ingestion: Dataflows Gen2 vs Pipelines",
+          "type": "derived_concept",
+          "dependencies": ["lakehouse_vs_warehouse"],
+          "summary": "Dataflows Gen2 provide low-code Power Query ETL with compute staging into Lakehouse/Warehouse destinations. Data Pipelines provide high-scale orchestration, Copy activities, parameterization, and dependency control."
+        },
+        {
+          "id": "spark_optimization_delta",
+          "title": "Spark & Delta Operations (V-Order, OPTIMIZE, VACUUM)",
+          "type": "competency",
+          "dependencies": ["delta_format_standard"],
+          "summary": "Fabric applies Microsoft V-Order sorting to Parquet files by default for lightning-fast reads in Power BI. OPTIMIZE compacts small files; VACUUM removes files older than retention period (default 7 days)."
+        }
+      ]
+    },
+    {
+      "id": "semantic_models",
+      "name": "Implement and Manage Semantic Models",
+      "weight": 0.30,
+      "description": "Designing star schemas, configuring storage modes (Import, DirectQuery, Direct Lake), authoring DAX measures, and tuning performance.",
+      "nodes": [
+        {
+          "id": "storage_modes_spectrum",
+          "title": "Storage Modes Architecture (Import vs DirectQuery vs Direct Lake)",
+          "type": "unconditional_truth",
+          "dependencies": ["onelake_foundation", "delta_format_standard"],
+          "summary": "Direct Lake bypasses SQL translation and data import by mapping VertiPaq columns directly to OneLake Delta Parquet files in memory. DirectQuery translates DAX into live SQL. Import mode copies data into a compressed VertiPaq file with scheduled refreshes."
+        },
+        {
+          "id": "direct_lake_guardrails",
+          "title": "Direct Lake Guardrails & Fallback Behavior",
+          "type": "derived_concept",
+          "dependencies": ["storage_modes_spectrum"],
+          "summary": "Direct Lake falls back to DirectQuery if capacity memory limits are exceeded, views are queried, or advanced unsupported DAX features are used. Fallback can be configured to 'DirectLakeOnly' to prevent unexpected SQL query load."
+        },
+        {
+          "id": "star_schema_relationships",
+          "title": "Star Schema & Relationship Cardinality",
+          "type": "derived_concept",
+          "dependencies": ["storage_modes_spectrum"],
+          "summary": "Fact tables represent transactional events; dimension tables represent context. Active 1:many single-direction relationships provide optimal VertiPaq compression and query performance."
+        },
+        {
+          "id": "advanced_dax_calculation_groups",
+          "title": "Advanced DAX & Calculation Groups",
+          "type": "competency",
+          "dependencies": ["star_schema_relationships"],
+          "summary": "Authoring performant measures, handling time intelligence without schema explosion using Calculation Groups, and enforcing referential integrity."
+        }
+      ]
+    },
+    {
+      "id": "maintain_solutions",
+      "name": "Maintain a Data Analytics Solution",
+      "weight": 0.25,
+      "description": "Managing workspace roles, item-level security, RLS/CLS, Git integration, deployment pipelines, and capacity monitoring.",
+      "nodes": [
+        {
+          "id": "fabric_security_hierarchy",
+          "title": "Fabric Security Hierarchy (Workspace vs Item vs Data)",
+          "type": "unconditional_truth",
+          "dependencies": [],
+          "summary": "Workspace Roles (Admin, Member, Contributor, Viewer) govern management permissions. Item permissions (Read, ReadData, Build, Execute) govern asset consumption. Data security (RLS, CLS, OLS) restricts what specific rows and columns a user can query."
+        },
+        {
+          "id": "data_security_rls_cls",
+          "title": "Row-Level (RLS) & Column-Level Security (CLS)",
+          "type": "derived_concept",
+          "dependencies": ["fabric_security_hierarchy"],
+          "summary": "RLS in Semantic Models or SQL Warehouses filters rows based on USERPRINCIPALNAME(). CLS restricts access to sensitive columns (e.g., PII, salaries)."
+        },
+        {
+          "id": "cicd_git_deployment_pipelines",
+          "title": "Lifecycle Management: Git Integration & Deployment Pipelines",
+          "type": "competency",
+          "dependencies": ["fabric_security_hierarchy"],
+          "summary": "Connecting Fabric workspaces to Azure DevOps or GitHub repositories for version-controlling definitions (TMDL, Notebooks, Reports), and moving artifacts across Development, Test, and Production environments."
+        },
+        {
+          "id": "capacity_monitoring_metrics",
+          "title": "Fabric Capacity Monitoring & Throttling",
+          "type": "competency",
+          "dependencies": ["fabric_security_hierarchy"],
+          "summary": "Tracking Capacity Unit (CU) consumption via the Fabric Capacity Metrics app, understanding interactive vs background operations, smoothing, and throttling mitigation."
+        }
+      ]
+    }
+  ]
+}
