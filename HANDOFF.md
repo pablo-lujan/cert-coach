@@ -734,3 +734,10 @@ Newest last. Add `### 19.` on the next change.
     - **Verified in Chrome from file://**: full 20-question probe completes and flips the Path to "done"; readiness 26% / coverage 28% after it; box + due recorded and surviving a reload; test locked at 0% coverage and unlocked once 58/72 (81%) were seen; the timed test then runs (40:00 timer, 20-cell palette). No console errors.
     - **Honest limits kept in the footer:** the answers and theory are inside the file (anyone can read them), README-style honesty about dropped items, and that Microsoft's 700/1000 is a scaled score a raw percentage cannot reproduce.
     - Both files are on the Desktop (`DP600-coach.html`, `DP600-standalone.html`); `dist/` stays gitignored as generated output.
+
+### 74. **Portable coach built for SAP-C03 as well (2026-11-09)** — `node engine/scripts/build_coach.mjs SAPC03` → `dist/SAPC03-coach.html` (233 KB), copied to the Desktop.
+    - **Contents:** 122 of 123 bank items included (1 excluded as unverifiable), **0 dropped for missing exhibits** (the SAP-C03 bank has no image items), 21 theory sections (the DEEP_PASS, each keyed by its DAG anchor), probe / path / readiness / boxes / gated test as for DP600.
+    - **Mix inside the file:** arch_cloud 30.3% (blueprint 25) · security_gov 21.3% (25) · cost 13.9% (15) · resilience 16.4% (15) · ops 18.0% (20). Slightly architecture-heavy because the six extra in-scope services were authored into that domain.
+    - **Format gap, stated plainly:** **0 multiple-response items** — every item is single-answer, while the real SAP-C03 has 2-of-5+ questions. The coach cannot rehearse that format until the bank gains some.
+    - **Gating:** test unlocks at 80% coverage = **98 of 122** questions seen, which is deliberately strict for a 2.5-hour exam that expects breadth.
+    - **Verified from file://**: tabs and locked test at 0% coverage, 21 theory nodes with "Unconditional truth" text and source links, probe runs (question 4 of 20 after three answers), practice feedback with a 587-character explanation and a source link, no console errors.
