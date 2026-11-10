@@ -214,11 +214,18 @@
       const tp = parseQuestionText(raw);
       const domOpts = optionsFromDom(el);
       const options = domOpts.length >= 2 ? domOpts : tp.options;
-      const answer = answerFromDom(el).length ? answerFromDom(el) : tp.answer;
+      const rawAnswer = answerFromDom(el).length ? answerFromDom(el) : tp.answer;
       const question = tp.question || clean(raw).slice(0, 500);
+      // Sanity: an answer letter that is not among the parsed options is a parse
+      // artefact (e.g. "ans=F" with only A–D, taken from an "F." in the prose).
+      // Dropping it is safe: the item becomes study-only instead of wrongly graded.
+      const validLetters = new Set(options.map((o) => o.value));
+      const answer = rawAnswer.filter((L) => validLetters.has(L));
+      const dropped = rawAnswer.filter((L) => !validLetters.has(L));
       if (question && options.length >= 2) {
         parsed.push({ question, options, answer, explanation: tp.explanation, type: answer.length > 1 ? "multi" : "mcq", page: pageNo });
-        log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"}`);
+        log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"}${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
+        if (dropped.length) debug.push({ page: pageNo, q: i + 1, why: `answer letter(s) ${dropped.join("")} not among options ${[...validLetters].join("")}`, text: clean(raw).slice(0, 1800) });
         if (!answer.length) debug.push({ page: pageNo, q: i + 1, why: "no answer found", text: clean(raw).slice(0, 1800) });
       } else {
         log(`p${pageNo} q${i + 1}: FAILED opts=${options.length} raw="${short(raw, 90)}"`);

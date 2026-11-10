@@ -141,26 +141,36 @@ both earlier guesses:
 | options are inputs/classes | options are **plain text lines** (`A. …`), no radios, no option classes |
 | exam 34 = SAP-C03 | **exam 34 = SAP-C02** (from the page title) |
 
-`engine/examprepper-extractor.js` is built to that shape. Its history is worth keeping, because
-each version failed for a *different* reason — none of them the site's fault:
+`engine/examprepper-extractor.js` (currently **v8**) runs as a pasted console script. Its history is
+worth keeping, because each version failed for a *different* reason and every one of them is recorded
+in the owner's console output:
 
 | Version | Failure | Fix |
 |---|---|---|
 | v1 | `fetch` + `DOMParser` for pages that need a click — a parsed document is **inert**, so answers never appeared | load a live document instead |
 | v2 | one question per URL (wrong: 5 per page), one reveal per page (wrong: one per question) | page-based traversal |
-| v3 | **iframes** — the site's auth guard redirects them (`redirecting … to login page`), so page 2 never loaded | drive the top window's own **Next** |
-| v4 | **stale nodes** — it collected all "Show Answer" buttons, then clicked them; every click re-renders the accordion, so all but the first click did nothing (page 2 revealed 0 of 5) | **click one, re-query, repeat**; options parsed by element rather than by text line |
+| v3 | **iframes** — `redirecting … to login page`: the auth guard runs inside every iframe and bounces it, so page 2 never loaded | drive the top window instead |
+| v4 | **stale nodes** — it collected all "Show Answer" buttons then clicked them; each click re-renders the accordion, so every click after the first was on a detached node (page 2 revealed **0 of 5**) | **click one, re-query, repeat**; options parsed by element, not by text line |
+| v5 | **429 lost 12 pages** — it downloaded only after the loop finished, and a rate-limited page replaces the document and kills the script | persist every page + `try/finally` + error handlers |
+| v7 | `currentPage 2 → redirecting to login → /login → signed in! → currentPage 1` — the guard also bounces **client-side page changes** and lands on the wrong page | **cannot paginate inside one document** |
 
-What the current version does:
+**v8 crawls in a popup.** It opens one popup and points it at `/exam/34/1`, `/exam/34/2`, … Each
+navigation is a full document load — exactly like opening the page by hand — so the auth guard runs
+from scratch, resolves (`signed in!`), and the correct page renders. The owner's tab is never
+navigated, so the script survives the whole crawl; the popup is same-origin, so its DOM is readable
+and its buttons clickable.
 
-- clicks **Next** in the top window (client-side route change), so the script survives and the session stays valid
-- reveals by **re-querying after every click**, which is what makes more than one answer per page appear
-- parses options from **DOM elements** (`A. …` blocks), stopping at the first gap in the letter sequence, so explanation paragraphs are no longer counted as options (option counts of 10 and 16 were that bug)
-- looks for the answer in three places: an explicit `Correct Answer: B`, a descendant flagged as correct, then the text parser
-- logs **one line per question** plus a per-page summary: `page 2: items=5 revealed=5 parsed=5`
+How it behaves:
 
-**Smoke first.** `MAX_PAGES = 3` by default; if every page reports `revealed=5` and most items show
-`ans=B`, set `MAX_PAGES = null` for the 106-page crawl.
+- **"Start crawl" is a button, not automatic** — browsers only allow a popup from a real user gesture.
+  If the popup is blocked the panel says so.
+- reveals by **re-querying after every click** (4 clicks of a stale list = 1 answer; the other three do nothing)
+- parses options from **DOM elements** (`A. …`), stopping at the first gap in the letter sequence, so explanation paragraphs are not counted as options (option counts of 10 and 16 were that bug)
+- finds the answer in three places: explicit `Correct Answer: B`, a descendant flagged correct, then the text parser
+- a **429** triggers exponential cooldown (30s → 54s → 97s … max 5 min) with a live countdown; detection requires the page to render **no questions** *and* carry error text, so a question that mentions "429" cannot trip it
+- a **`/login` detour** is retried after 10s instead of being mistaken for the end of the exam
+- **nothing is lost**: state in `sessionStorage` after every page, `try/finally`, `window` error handlers, and `engine/examprepper-recover.js` rebuilds the JSON from `sessionStorage` if the tab dies
+- `MAX_PAGES` is `null` (whole exam, 106 pages); set `3` for a smoke test. Starts from the page in the URL, and the download dedupes by stem so resuming is safe.
 
 `engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
 JSON line describing the DOM without changing anything.
