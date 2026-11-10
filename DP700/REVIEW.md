@@ -73,3 +73,39 @@ All 47 gradeable items were checked against Microsoft Learn, one batch per domai
 | `q_1a0acb93c48f…` | error_resolution | Case-study scenario exhibit missing. The stem references 'MAR1 connectivity issues', but the extracted Litware case study (embedded in this item's explanation) never defines MAR1 or the conn |
 | `q_6df118ac2d57…` | performance_optimization | Exhibit missing. The KQL queryset and the Stream/Reference table schemas are embedded images (needs_vision) and are not present in the extracted text, so the specific queryset cannot be veri |
 
+
+## 6. `monitor_optimize` top-up — 16 authored items (2026-11-10)
+
+The domain had **4 gradeable items against a 30–35% blueprint**, and the dump items it did have
+were mostly unverifiable because they depended on exhibits. Sixteen questions were authored from
+Microsoft Learn, each self-contained (no exhibit), each with a verbatim `doc_quote`.
+
+**Coverage of the gaps the verifier named:**
+
+| Gap | Items |
+|---|---|
+| Retries vs fault tolerance, incl. retry/timeout defaults | 4 (`activity-overview`) |
+| KQL `project` vs `extend` | 1 (`kusto/query/project-operator`) |
+| Query Insights views vs the Query activity UI, and retention | 2 (`data-warehouse/query-insights`) |
+| V-Order defaults, irreversibility, write cost | 3 (`delta-optimization-and-v-order`, warehouse guidelines) |
+| Eventstream/eventhouse monitoring | 1 (`real-time-intelligence/event-streams/monitor`) |
+| Semantic-model refresh status | 1 (`admin/monitoring-hub-jobs`) |
+| Notifications and Monitoring hub behaviour | 4 (`monitor-pipeline-runs`, `pipeline-runs`) |
+
+**Process notes, because they matter more than the count:**
+
+1. **Every answer was "A" on the first draft.** The author wrote keys in place rather than
+   shuffling, which would have made the whole set guessable. Options are now placed so the key
+   cycles (6 A · 4 B · 3 C · 3 D) — verified programmatically.
+2. **16 of 16 quotes re-checked against their pages** after writing; one initially failed only
+   because the page interleaves a table label with its description.
+3. **The items went through the normal pipeline**, not hand-edited into the bank: a raw source
+   file → `ingest` → node overrides → verification batch. Re-running `ingest` will therefore
+   keep them, unlike items injected straight into `bank.json`.
+4. Their first ingest minted **`q_idx_N` ids** because the source carried no `md5`, so the
+   overrides could not bind to them. Fixed by giving each authored stem a content hash — the ids
+   are now stable across re-ingest.
+
+**Result:** `monitor_optimize` 4 → **20 gradeable items** (27.5% of the bank, up from 12%),
+split monitoring 8 / error resolution 5 / performance 7. All 52 gradeable items in the bank are
+answer-verified; `verify_queue` reports 0 pending.

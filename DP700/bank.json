@@ -1,9 +1,905 @@
 [
   {
+    "id": "q_d02c160a73d529c10a0f89f94b72926a",
+    "md5": "d02c160a73d529c10a0f89f94b72926a",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You manage a Fabric workspace and need to keep pipeline and activity-level execution logs in an eventhouse so the team can query them with Kusto Query Language (KQL) and build custom reports across the workspace. Which pipeline monitoring option should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Workspace monitoring"
+      },
+      {
+        "value": "B",
+        "text": "Pipeline run alerts"
+      },
+      {
+        "value": "C",
+        "text": "The legacy Monitoring hub"
+      },
+      {
+        "value": "D",
+        "text": "The new Monitoring hub"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Workspace monitoring is the only option that stores pipeline and activity-level execution logs in an eventhouse so they can be queried with KQL and turned into custom reports. The new Monitoring hub surfaces run history, execution relationships, and alerts in the UI; the legacy Monitoring hub browses/filters/reruns runs and exports data; pipeline run alerts only send notifications on pipeline or activity events. None of those persist a KQL-queryable eventhouse.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 1,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "d02c160a73d529c10a0f89f94b72926a",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs",
+      "note": "Authored gap question. Doc: \"Store pipeline and activity-level execution logs in an eventhouse, query the logs with Kusto Query Language (KQL), or build custom reports across a workspace.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_c2303e3c946ad8dcfcf5bbdee0057493",
+    "md5": "c2303e3c946ad8dcfcf5bbdee0057493",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A warehouse and its SQL analytics endpoint serve reporting workloads, and you need to analyze query performance trends over the past month. For how long does the query insights feature provide historical query data and actionable insights?",
+    "options": [
+      {
+        "value": "A",
+        "text": "24 hours"
+      },
+      {
+        "value": "B",
+        "text": "30 days"
+      },
+      {
+        "value": "C",
+        "text": "7 days"
+      },
+      {
+        "value": "D",
+        "text": "90 days"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Query insights retains historical query data and actionable insights for 30 days. 24 hours and 7 days are the short time-range filters offered in the Monitor (Query Activity) UI for the recent-query grid, and 90 days overstates the window — none of those is the query insights retention figure.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 2,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "c2303e3c946ad8dcfcf5bbdee0057493",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights",
+      "note": "Authored gap question. Doc: \"The query insights feature provides a central location for historic query data and actionable insights for 30 days, helping you to make informed decisions to enhance the performance of your Warehouse or SQL analytics end\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_5c360b5922a8654daa71c28bf28c6f02",
+    "md5": "5c360b5922a8654daa71c28bf28c6f02",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You must write T-SQL to retrieve information about each completed SQL request in a warehouse so you can rank them by allocated CPU time and read their query text. Which queryinsights view should you query?",
+    "options": [
+      {
+        "value": "A",
+        "text": "queryinsights.long_running_queries"
+      },
+      {
+        "value": "B",
+        "text": "sys.dm_exec_requests"
+      },
+      {
+        "value": "C",
+        "text": "queryinsights.exec_requests_history"
+      },
+      {
+        "value": "D",
+        "text": "queryinsights.frequently_run_queries"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "exec_requests_history returns information about each completed SQL request/query, so it is the right view for per-request CPU time and query text. long_running_queries aggregates queries by execution time and frequently_run_queries aggregates by run frequency — neither lists every completed request. sys.dm_exec_requests shows only currently running requests, not completed history.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 3,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "5c360b5922a8654daa71c28bf28c6f02",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights",
+      "note": "Authored gap question. Doc: \"queryinsights.exec_requests_history — Returns information about each completed SQL request/query.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_72c316fdaac973da9ce93fdd3adcdc01",
+    "md5": "72c316fdaac973da9ce93fdd3adcdc01",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You configure email failure notifications on a pipeline. Later, an engineer starts the pipeline manually with Run, the pipeline fails, and no one receives an email. Why were no notifications sent?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Notifications fire only after two consecutive failures"
+      },
+      {
+        "value": "B",
+        "text": "Notifications require a Data Activator alert rule to fire"
+      },
+      {
+        "value": "C",
+        "text": "Notifications are delivered only to workspace admins"
+      },
+      {
+        "value": "D",
+        "text": "Notifications are sent only for scheduled runs, not on-demand runs"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Failure notifications are sent only when a scheduled pipeline run fails; an on-demand (manual) run that fails does not trigger them. That is the gap between the configured notification and the observed silence. The other options invent requirements: a Data Activator alert is a separate richer channel, notifications go to the users/groups you add rather than only admins, and there is no two-failure threshold.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 4,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "72c316fdaac973da9ce93fdd3adcdc01",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "note": "Authored gap question. Doc: \"You can configure email notifications to be sent when a scheduled pipeline run fails. Notifications aren't sent for on-demand runs.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_d7702e70c67fc28d6069a9e0c865fd56",
+    "md5": "d7702e70c67fc28d6069a9e0c865fd56",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "An eventstream routes data from an Azure Event Hubs source to a lakehouse destination. You need to check per-node metrics such as backlogged input events, runtime errors, and deserialization errors. Which eventstream view provides these metrics?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Data insights"
+      },
+      {
+        "value": "B",
+        "text": "Workspace monitoring"
+      },
+      {
+        "value": "C",
+        "text": "Runtime logs"
+      },
+      {
+        "value": "D",
+        "text": "The Monitor hub Job runs page"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "The Data insights tab shows per-node metrics — including backlogged input events, runtime errors, and deserialization errors — for the node you select on the canvas. Runtime logs is the other eventstream monitoring experience, but it shows detailed log entries with severity levels, not these metrics. The Monitor hub Job runs page tracks item job executions, and workspace monitoring stores pipeline/activity logs in an eventhouse; neither exposes per-node stream metrics.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 5,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "d7702e70c67fc28d6069a9e0c865fd56",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor",
+      "note": "Authored gap question. Doc: \"The Data insights tab appears on the lower pane of the main editor. The tab provides metrics that you can use to monitor the status and performance of the eventstream, sources, and destinations.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_8c0debe1ac7f10111698e1e1a2c4faa4",
+    "md5": "8c0debe1ac7f10111698e1e1a2c4faa4",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Several semantic models in a workspace refresh on a nightly schedule. You need to confirm at a glance whether each scheduled refresh succeeded and to spot any that failed, all in one list. Which Monitor hub page should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Capacity and cost"
+      },
+      {
+        "value": "B",
+        "text": "Job runs"
+      },
+      {
+        "value": "C",
+        "text": "Applications"
+      },
+      {
+        "value": "D",
+        "text": "Alerts"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "The Job runs page lists one row per job run for every job-producing item type — including semantic models — with a color-coded Last run status (In progress, Succeeded, Failed, Canceled), so a single scan confirms whether each scheduled refresh succeeded. Alerts manages notification recipients, Capacity and cost shows consumption, and Applications covers application telemetry; none of those shows the per-item refresh status list.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 6,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "8c0debe1ac7f10111698e1e1a2c4faa4",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub-jobs",
+      "note": "Authored gap question. Doc: \"Because every item type that produces jobs lands in one list, the Job runs page is usually the fastest way to find out if a scheduled job ran successfully.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_fed1d672458ab58b002143eb615185e8",
+    "md5": "fed1d672458ab58b002143eb615185e8",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "An activity runs a long transformation. Without changing any settings, how long can the activity run before it times out, and what is the maximum timeout you can configure?",
+    "options": [
+      {
+        "value": "A",
+        "text": "12 hours by default; maximum 7 days"
+      },
+      {
+        "value": "B",
+        "text": "1 hour by default; maximum 7 days"
+      },
+      {
+        "value": "C",
+        "text": "1 hour by default; maximum 24 hours"
+      },
+      {
+        "value": "D",
+        "text": "12 hours by default; maximum 24 hours"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "The activity timeout defaults to 12 hours and can be set up to a maximum of seven days. The distractors swap in the wrong default (1 hour) or the wrong ceiling (24 hours); the only combination the page states is 12 hours default with a 7-day maximum.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 7,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "fed1d672458ab58b002143eb615185e8",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "note": "Authored gap question. Doc: \"Timeout — How long an activity can run before timing out. The default is 12 hours, and the maximum is seven days. Use the format D.HH:MM:SS.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_a851b9f9992b45391dcb82005cb74d7d",
+    "md5": "a851b9f9992b45391dcb82005cb74d7d",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You enable the retry option on an activity and accept all default values. When the activity fails, how many automatic retries occur, and after what interval?",
+    "options": [
+      {
+        "value": "A",
+        "text": "3 retries after 60 seconds"
+      },
+      {
+        "value": "B",
+        "text": "1 retry after 30 seconds"
+      },
+      {
+        "value": "C",
+        "text": "1 retry after 60 seconds"
+      },
+      {
+        "value": "D",
+        "text": "3 retries after 30 seconds"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "The retry count defaults to 1 and the retry interval defaults to 30 seconds, so an activity that fails is retried once after a 30-second wait. The distractors inflate the count to 3 or the interval to 60 seconds; the documented defaults are 1 and 30 seconds.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 8,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "a851b9f9992b45391dcb82005cb74d7d",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "note": "Authored gap question. Doc: \"Retry — How many times to retry if the activity fails. Defaults to 1. Retry interval (sec) — How many seconds to wait between retry attempts. The default is 30 seconds.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_05d8acb851eca86d8a198ea08df67f62",
+    "md5": "05d8acb851eca86d8a198ea08df67f62",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A pipeline activity occasionally fails because of a temporary network timeout between the source and sink. Which type of failure is the activity retry feature designed to handle?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Rows whose schema does not match the destination"
+      },
+      {
+        "value": "B",
+        "text": "Expired or invalid connection credentials"
+      },
+      {
+        "value": "C",
+        "text": "Transient failures such as network timeouts or temporary service unavailability"
+      },
+      {
+        "value": "D",
+        "text": "Deterministic logic errors in the activity's own code"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Retry targets transient failures — network timeouts, temporary service unavailability, intermittent connection issues — where the same attempt may succeed moments later. A logic error fails deterministically and retrying just fails again; incompatible rows are handled by copy fault tolerance (skip/log), not retry; expired credentials remain expired and need a credential fix, not a re-attempt.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 9,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "05d8acb851eca86d8a198ea08df67f62",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "note": "Authored gap question. Doc: \"This feature is useful for handling transient errors like network timeouts, temporary service unavailability, or intermittent connection issues.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_7b432c87a893131d49583300e7a32956",
+    "md5": "7b432c87a893131d49583300e7a32956",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A pipeline's Copy activity fails partway through because some rows in the source file do not match the destination schema. You need the valid rows to load and the run to finish, with the bad rows logged for later review. What should you configure?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Retries on the Copy activity"
+      },
+      {
+        "value": "B",
+        "text": "Deactivate the Copy activity"
+      },
+      {
+        "value": "C",
+        "text": "A longer activity timeout"
+      },
+      {
+        "value": "D",
+        "text": "Fault tolerance to skip the incompatible rows"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "Fault tolerance lets the copy continue by skipping incompatible rows (and optionally logging them), so the valid data loads and the run completes. Retries re-run the same operation and hit the same incompatible rows; deactivating the activity means nothing copies; a longer timeout does not change that the rows are incompatible. This is the retry-vs-fault-tolerance split: retry absorbs transient failures, fault tolerance skips/logs bad data so the run continues.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 10,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "7b432c87a893131d49583300e7a32956",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-fault-tolerance",
+      "note": "Authored gap question. Doc: \"You can continue to copy the rest by enabling fault tolerance to skip the incompatible data.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_093a3d47985ca1ecad947993d3686d46",
+    "md5": "093a3d47985ca1ecad947993d3686d46",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "An activity in a pipeline is set to an inactive state, and its Mark activity as setting is Failed. When the pipeline runs, which branch executes after that activity?",
+    "options": [
+      {
+        "value": "A",
+        "text": "The UponFailure or UponCompletion branch"
+      },
+      {
+        "value": "B",
+        "text": "The UponSuccess or UponCompletion branch"
+      },
+      {
+        "value": "C",
+        "text": "The UponSkip branch"
+      },
+      {
+        "value": "D",
+        "text": "The activity still runs and then fails"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "An inactive activity never actually executes; its Mark activity as setting controls which branch fires. Marked Failed, it triggers the UponFailure or UponCompletion branch. Marked Succeeded would fire UponSuccess/UponCompletion, and marked Skipped would fire UponSkip — the distractors map to the wrong mark. The activity does not run, so it cannot itself fail.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 11,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "093a3d47985ca1ecad947993d3686d46",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "note": "Authored gap question. Doc: \"If you mark the activity as Failed, the UponFailure or UponCompletion branch runs.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_cfbdfae4b85a0e5c4e7b0973c2a45fd9",
+    "md5": "cfbdfae4b85a0e5c4e7b0973c2a45fd9",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A new Fabric workspace is created with default settings. A Spark notebook in that workspace writes Delta tables without setting any V-Order configuration. Is V-Order applied to those writes by default?",
+    "options": [
+      {
+        "value": "A",
+        "text": "No — V-Order is disabled by default in new Spark workspaces"
+      },
+      {
+        "value": "B",
+        "text": "No — V-Order can only be applied in warehouses, never in Spark"
+      },
+      {
+        "value": "C",
+        "text": "Yes — V-Order is enabled by default in all Fabric workspaces"
+      },
+      {
+        "value": "D",
+        "text": "Yes — V-Order is enabled by default only for Delta tables"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "V-Order is disabled by default for newly created Spark workspaces (spark.sql.parquet.vorder.default=false) to favor write performance for ingestion and transformation pipelines. Option B confuses the Spark default with the warehouse, where V-Order is on by default; C invents a Delta-only default; D is wrong because V-Order can be enabled in Spark at the session, table, or write level.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 12,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "cfbdfae4b85a0e5c4e7b0973c2a45fd9",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Authored gap question. Doc: \"V-order is disabled by default in new Fabric workspaces (spark.sql.parquet.vorder.default=false) to improve write performance for ingestion and transformation pipelines.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_c796ceec468d80f1a5e1940b1b2a12b0",
+    "md5": "c796ceec468d80f1a5e1940b1b2a12b0",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "V-Order is enabled by default on all Fabric warehouses. A team manages a warehouse used only for high-throughput ingestion and transformation, and they want to disable V-Order to reduce write overhead. What limitation must they accept?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Disabling V-Order makes the warehouse read-only"
+      },
+      {
+        "value": "B",
+        "text": "Once disabled on that warehouse, V-Order cannot be re-enabled"
+      },
+      {
+        "value": "C",
+        "text": "V-Order can be re-enabled only during a maintenance window"
+      },
+      {
+        "value": "D",
+        "text": "Disabling V-Order also disables automatic data compaction"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Unlike Spark, where V-Order is a reversible session/table/write setting, disabling V-Order on a warehouse is permanent — it cannot be re-enabled. Options B, C, and D invent restrictions: there is no maintenance-window re-enable, compaction is a separate automatic background process unaffected by V-Order, and a warehouse with V-Order disabled still supports reads and writes.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 13,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "c796ceec468d80f1a5e1940b1b2a12b0",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+      "note": "Authored gap question. Doc: \"It's important to note that once V-Order is disabled on a warehouse, it can't be re-enabled.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_0895cd775de0adee3363675bb7ad80b8",
+    "md5": "0895cd775de0adee3363675bb7ad80b8",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You enable V-Order for a lakehouse table that supports interactive dashboard queries with many repeated scans. What tradeoff should you expect from applying V-Order?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Writes speed up about 15%, and reads slow down"
+      },
+      {
+        "value": "B",
+        "text": "Writes speed up, and reads are unaffected"
+      },
+      {
+        "value": "C",
+        "text": "Reads improve significantly, but writes take about 15% longer on average"
+      },
+      {
+        "value": "D",
+        "text": "Reads and writes both speed up"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "V-Order reorganizes the Parquet layout to speed read-heavy workloads at a write cost — writes can take about 15% longer on average. Options B and D get the direction backwards (writes do not speed up), and C ignores the write overhead entirely. The ~15% figure is the documented average, and it is why write-heavy staging workloads keep V-Order off.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 14,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "0895cd775de0adee3363675bb7ad80b8",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Authored gap question. Doc: \"Typical tradeoff: Writes might take longer (often around 15% on average), while reads can improve significantly depending on workload.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_ebd58293eb79d4beae7e919722891d38",
+    "md5": "ebd58293eb79d4beae7e919722891d38",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A KQL query returns a wide table, but only three columns are needed by the downstream steps, and you want to reduce the data carried forward. Which operator should you use to keep only those three columns and drop all others?",
+    "options": [
+      {
+        "value": "A",
+        "text": "extend"
+      },
+      {
+        "value": "B",
+        "text": "summarize"
+      },
+      {
+        "value": "C",
+        "text": "where"
+      },
+      {
+        "value": "D",
+        "text": "project"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "project selects the columns to keep and drops every other input column, so it prunes the wide table down to the three needed columns. extend keeps all input columns and adds or overwrites one calculated column — it never removes columns. summarize aggregates rows into groups, and where filters rows, not columns.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 15,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "ebd58293eb79d4beae7e919722891d38",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+      "note": "Authored gap question. Doc: \"Only the columns specified in the arguments are included in the result. Any other columns in the input are dropped.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_8fdcdc5c912de66ed75f25ddba553bb2",
+    "md5": "8fdcdc5c912de66ed75f25ddba553bb2",
+    "cert": "DP-700",
+    "exam_version": "DP-700 authored top-up",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A Fabric warehouse's queries have slowed, and you find thousands of small Parquet files with fragmented row groups in the tables. Which practice most likely caused this, and what should the team do instead?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Many small INSERT/UPDATE/DELETE transactions; batch the writes"
+      },
+      {
+        "value": "B",
+        "text": "Using CTAS for large loads; split loads into many small inserts"
+      },
+      {
+        "value": "C",
+        "text": "Bulk loading with COPY INTO; switch to row-by-row inserts"
+      },
+      {
+        "value": "D",
+        "text": "Disabling V-Order on the warehouse; re-enable V-Order"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Many small row-level INSERT/UPDATE/DELETE statements each generate a new Parquet file, producing large numbers of small files and fragmented row groups; batching the writes avoids this. Option B is backwards — COPY INTO with files in the recommended size range is the good practice, not the cause. Disabling V-Order does not fragment row groups, and CTAS is itself a recommended batch method rather than something to replace with small inserts.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 16,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "8fdcdc5c912de66ed75f25ddba553bb2",
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+      "note": "Authored gap question. Doc: \"These row-level changes generate a new Parquet file for each operation, resulting in a large number of small files and fragmented row groups.\"",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:48:32.143Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
     "id": "q_28c83b24905001a2d2f816ac5d0fc1af",
     "md5": "28c83b24905001a2d2f816ac5d0fc1af",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "monitoring",
     "classification_score": 99,
@@ -36,7 +932,7 @@
     "source": {
       "kind": "freecram",
       "ref": "28c83b24905001a2d2f816ac5d0fc1af",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -49,7 +945,7 @@
     "id": "q_8e5f98f0967cc99000964cde8e2f48b1",
     "md5": "8e5f98f0967cc99000964cde8e2f48b1",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 6,
@@ -100,7 +996,7 @@
     "source": {
       "kind": "freecram",
       "ref": "8e5f98f0967cc99000964cde8e2f48b1",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "corrected",
@@ -115,7 +1011,7 @@
     "id": "q_1a0acb93c48ffce7d94bada6afcdf6ac",
     "md5": "1a0acb93c48ffce7d94bada6afcdf6ac",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "error_resolution",
     "classification_score": 8,
@@ -158,7 +1054,7 @@
     "source": {
       "kind": "freecram",
       "ref": "1a0acb93c48ffce7d94bada6afcdf6ac",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -173,7 +1069,7 @@
     "id": "q_686d0ea149ed5d5b4873f01858cb30b4",
     "md5": "686d0ea149ed5d5b4873f01858cb30b4",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 99,
@@ -207,7 +1103,7 @@
     "source": {
       "kind": "freecram",
       "ref": "686d0ea149ed5d5b4873f01858cb30b4",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -220,7 +1116,7 @@
     "id": "q_29967d7402197e43ed6a23de4f5d76fb",
     "md5": "29967d7402197e43ed6a23de4f5d76fb",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -254,7 +1150,7 @@
     "source": {
       "kind": "freecram",
       "ref": "29967d7402197e43ed6a23de4f5d76fb",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -267,7 +1163,7 @@
     "id": "q_a568e599726fd0482bd5838b9295d7c1",
     "md5": "a568e599726fd0482bd5838b9295d7c1",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -310,7 +1206,7 @@
     "source": {
       "kind": "freecram",
       "ref": "a568e599726fd0482bd5838b9295d7c1",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -325,7 +1221,7 @@
     "id": "q_792d8c99d99358d9c631a91b658cae4b",
     "md5": "792d8c99d99358d9c631a91b658cae4b",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 4,
@@ -370,7 +1266,7 @@
     "source": {
       "kind": "freecram",
       "ref": "792d8c99d99358d9c631a91b658cae4b",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -385,7 +1281,7 @@
     "id": "q_a9a20fa7c4f05501c2bcc51da8c2a2ea",
     "md5": "a9a20fa7c4f05501c2bcc51da8c2a2ea",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 99,
@@ -419,7 +1315,7 @@
     "source": {
       "kind": "freecram",
       "ref": "a9a20fa7c4f05501c2bcc51da8c2a2ea",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -432,7 +1328,7 @@
     "id": "q_f1cbc8d33a1cd536347984c5d3a792b1",
     "md5": "f1cbc8d33a1cd536347984c5d3a792b1",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 3,
@@ -479,7 +1375,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f1cbc8d33a1cd536347984c5d3a792b1",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "corrected",
@@ -494,7 +1390,7 @@
     "id": "q_0f9b4dadda7d7e76394977fa90302671",
     "md5": "0f9b4dadda7d7e76394977fa90302671",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 5,
@@ -537,7 +1433,7 @@
     "source": {
       "kind": "freecram",
       "ref": "0f9b4dadda7d7e76394977fa90302671",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -552,7 +1448,7 @@
     "id": "q_497121937793b05cfc978bd0f109c332",
     "md5": "497121937793b05cfc978bd0f109c332",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -587,7 +1483,7 @@
     "source": {
       "kind": "freecram",
       "ref": "497121937793b05cfc978bd0f109c332",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -602,7 +1498,7 @@
     "id": "q_26fd97c10cf2f270822ecb122260e7fd",
     "md5": "26fd97c10cf2f270822ecb122260e7fd",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -636,7 +1532,7 @@
     "source": {
       "kind": "freecram",
       "ref": "26fd97c10cf2f270822ecb122260e7fd",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -649,7 +1545,7 @@
     "id": "q_c7571147fa7a0f7c406476bbce238852",
     "md5": "c7571147fa7a0f7c406476bbce238852",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -705,7 +1601,7 @@
     "source": {
       "kind": "freecram",
       "ref": "c7571147fa7a0f7c406476bbce238852",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -720,7 +1616,7 @@
     "id": "q_613349575c9a74f734d268ecb9f521a6",
     "md5": "613349575c9a74f734d268ecb9f521a6",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 4,
@@ -763,7 +1659,7 @@
     "source": {
       "kind": "freecram",
       "ref": "613349575c9a74f734d268ecb9f521a6",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -778,7 +1674,7 @@
     "id": "q_e715be7864b8c6e6e4ac33bc643ba2c9",
     "md5": "e715be7864b8c6e6e4ac33bc643ba2c9",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 5,
@@ -821,7 +1717,7 @@
     "source": {
       "kind": "freecram",
       "ref": "e715be7864b8c6e6e4ac33bc643ba2c9",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -836,7 +1732,7 @@
     "id": "q_3c947d63a7787f22f414244049b64a9b",
     "md5": "3c947d63a7787f22f414244049b64a9b",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -879,7 +1775,7 @@
     "source": {
       "kind": "freecram",
       "ref": "3c947d63a7787f22f414244049b64a9b",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -894,7 +1790,7 @@
     "id": "q_5772653e5545d0157787aa770c31cdf9",
     "md5": "5772653e5545d0157787aa770c31cdf9",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -928,7 +1824,7 @@
     "source": {
       "kind": "freecram",
       "ref": "5772653e5545d0157787aa770c31cdf9",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -941,7 +1837,7 @@
     "id": "q_ba25d04ec9ab1a0be94b1e217d05a26b",
     "md5": "ba25d04ec9ab1a0be94b1e217d05a26b",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "workspace_settings",
     "classification_score": 99,
@@ -984,7 +1880,7 @@
     "source": {
       "kind": "freecram",
       "ref": "ba25d04ec9ab1a0be94b1e217d05a26b",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -999,7 +1895,7 @@
     "id": "q_4e06073fe7e1fbbe6cedd58dd8af4d6c",
     "md5": "4e06073fe7e1fbbe6cedd58dd8af4d6c",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -1039,7 +1935,7 @@
     "source": {
       "kind": "freecram",
       "ref": "4e06073fe7e1fbbe6cedd58dd8af4d6c",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -1054,7 +1950,7 @@
     "id": "q_b658b7b4b253c1f8217593e9f5ebc1ef",
     "md5": "b658b7b4b253c1f8217593e9f5ebc1ef",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 3,
@@ -1097,7 +1993,7 @@
     "source": {
       "kind": "freecram",
       "ref": "b658b7b4b253c1f8217593e9f5ebc1ef",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1112,7 +2008,7 @@
     "id": "q_6af440107b864b0a30e194bfb02c7b3b",
     "md5": "6af440107b864b0a30e194bfb02c7b3b",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -1155,7 +2051,7 @@
     "source": {
       "kind": "freecram",
       "ref": "6af440107b864b0a30e194bfb02c7b3b",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1170,7 +2066,7 @@
     "id": "q_1792ee595bfed47dcc7f39fa7228a1c4",
     "md5": "1792ee595bfed47dcc7f39fa7228a1c4",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -1217,7 +2113,7 @@
     "source": {
       "kind": "freecram",
       "ref": "1792ee595bfed47dcc7f39fa7228a1c4",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1232,7 +2128,7 @@
     "id": "q_747f5b22b21090857200ecd229389f95",
     "md5": "747f5b22b21090857200ecd229389f95",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 3,
@@ -1279,7 +2175,7 @@
     "source": {
       "kind": "freecram",
       "ref": "747f5b22b21090857200ecd229389f95",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1294,7 +2190,7 @@
     "id": "q_456a79835d7e1058e04189e2689d4226",
     "md5": "456a79835d7e1058e04189e2689d4226",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 10,
@@ -1337,7 +2233,7 @@
     "source": {
       "kind": "freecram",
       "ref": "456a79835d7e1058e04189e2689d4226",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1352,7 +2248,7 @@
     "id": "q_40ed8f523db54d285eeb4fdd341ade51",
     "md5": "40ed8f523db54d285eeb4fdd341ade51",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 5,
@@ -1395,7 +2291,7 @@
     "source": {
       "kind": "freecram",
       "ref": "40ed8f523db54d285eeb4fdd341ade51",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -1410,7 +2306,7 @@
     "id": "q_df874279be743338286ba360e040c90c",
     "md5": "df874279be743338286ba360e040c90c",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 9,
@@ -1453,7 +2349,7 @@
     "source": {
       "kind": "freecram",
       "ref": "df874279be743338286ba360e040c90c",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1468,7 +2364,7 @@
     "id": "q_e41841b9628f6db3b5548776db206bf5",
     "md5": "e41841b9628f6db3b5548776db206bf5",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "performance_optimization",
     "classification_score": 3,
@@ -1511,7 +2407,7 @@
     "source": {
       "kind": "freecram",
       "ref": "e41841b9628f6db3b5548776db206bf5",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1526,7 +2422,7 @@
     "id": "q_01601842aae7ec82100aaebc014315ca",
     "md5": "01601842aae7ec82100aaebc014315ca",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 99,
@@ -1559,7 +2455,7 @@
     "source": {
       "kind": "freecram",
       "ref": "01601842aae7ec82100aaebc014315ca",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -1572,7 +2468,7 @@
     "id": "q_31fa3d0b26e1d868fb2ed0f3386d8dfc",
     "md5": "31fa3d0b26e1d868fb2ed0f3386d8dfc",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "monitoring",
     "classification_score": 99,
@@ -1605,7 +2501,7 @@
     "source": {
       "kind": "freecram",
       "ref": "31fa3d0b26e1d868fb2ed0f3386d8dfc",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -1618,7 +2514,7 @@
     "id": "q_b0234df94e1dbbd74345753fd605fb05",
     "md5": "b0234df94e1dbbd74345753fd605fb05",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 99,
@@ -1661,7 +2557,7 @@
     "source": {
       "kind": "freecram",
       "ref": "b0234df94e1dbbd74345753fd605fb05",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1676,7 +2572,7 @@
     "id": "q_878b725789e3d6eacf8f1a4d02ac1d02",
     "md5": "878b725789e3d6eacf8f1a4d02ac1d02",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 4,
@@ -1719,7 +2615,7 @@
     "source": {
       "kind": "freecram",
       "ref": "878b725789e3d6eacf8f1a4d02ac1d02",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "corrected",
@@ -1734,7 +2630,7 @@
     "id": "q_6d5261d163f31c2dec09b4f2535ff9d2",
     "md5": "6d5261d163f31c2dec09b4f2535ff9d2",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 3,
@@ -1767,7 +2663,7 @@
     "source": {
       "kind": "freecram",
       "ref": "6d5261d163f31c2dec09b4f2535ff9d2",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -1780,7 +2676,7 @@
     "id": "q_ce12bc20df43881a567257e8b8f77c57",
     "md5": "ce12bc20df43881a567257e8b8f77c57",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -1814,7 +2710,7 @@
     "source": {
       "kind": "freecram",
       "ref": "ce12bc20df43881a567257e8b8f77c57",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -1827,7 +2723,7 @@
     "id": "q_365fbf24ddcec18e498c1ed33405f839",
     "md5": "365fbf24ddcec18e498c1ed33405f839",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -1870,7 +2766,7 @@
     "source": {
       "kind": "freecram",
       "ref": "365fbf24ddcec18e498c1ed33405f839",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1885,7 +2781,7 @@
     "id": "q_cb22b0c53c7a337a14a905c72a929e8e",
     "md5": "cb22b0c53c7a337a14a905c72a929e8e",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "workspace_settings",
     "classification_score": 6,
@@ -1928,7 +2824,7 @@
     "source": {
       "kind": "freecram",
       "ref": "cb22b0c53c7a337a14a905c72a929e8e",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1943,7 +2839,7 @@
     "id": "q_4d3462c26d935f12ba33c757195ec901",
     "md5": "4d3462c26d935f12ba33c757195ec901",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 3,
@@ -1986,7 +2882,7 @@
     "source": {
       "kind": "freecram",
       "ref": "4d3462c26d935f12ba33c757195ec901",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2001,7 +2897,7 @@
     "id": "q_6bc9628cb5527f415f414e45b77ac9ab",
     "md5": "6bc9628cb5527f415f414e45b77ac9ab",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 3,
@@ -2044,7 +2940,7 @@
     "source": {
       "kind": "freecram",
       "ref": "6bc9628cb5527f415f414e45b77ac9ab",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2059,7 +2955,7 @@
     "id": "q_b7a07054ccd458bbf2501a6c64391d3a",
     "md5": "b7a07054ccd458bbf2501a6c64391d3a",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -2093,7 +2989,7 @@
     "source": {
       "kind": "freecram",
       "ref": "b7a07054ccd458bbf2501a6c64391d3a",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2106,7 +3002,7 @@
     "id": "q_bad9c06c4437433e56fd57b2d84c35d1",
     "md5": "bad9c06c4437433e56fd57b2d84c35d1",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -2140,7 +3036,7 @@
     "source": {
       "kind": "freecram",
       "ref": "bad9c06c4437433e56fd57b2d84c35d1",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2153,7 +3049,7 @@
     "id": "q_74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
     "md5": "74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 5,
@@ -2196,7 +3092,7 @@
     "source": {
       "kind": "freecram",
       "ref": "74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2211,7 +3107,7 @@
     "id": "q_edd4cb474cd37982ff6d9c6fea40dd55",
     "md5": "edd4cb474cd37982ff6d9c6fea40dd55",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 99,
@@ -2258,7 +3154,7 @@
     "source": {
       "kind": "freecram",
       "ref": "edd4cb474cd37982ff6d9c6fea40dd55",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2273,7 +3169,7 @@
     "id": "q_6df118ac2d575f4d47e66f9e25932294",
     "md5": "6df118ac2d575f4d47e66f9e25932294",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "performance_optimization",
     "classification_score": 99,
@@ -2314,7 +3210,7 @@
     "source": {
       "kind": "freecram",
       "ref": "6df118ac2d575f4d47e66f9e25932294",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2329,7 +3225,7 @@
     "id": "q_cc0455c79d0003e20c4f3e36d4ad8afa",
     "md5": "cc0455c79d0003e20c4f3e36d4ad8afa",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 4,
@@ -2372,7 +3268,7 @@
     "source": {
       "kind": "freecram",
       "ref": "cc0455c79d0003e20c4f3e36d4ad8afa",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2387,7 +3283,7 @@
     "id": "q_09c300e796dd671b3b0ba848146fb256",
     "md5": "09c300e796dd671b3b0ba848146fb256",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 5,
@@ -2420,7 +3316,7 @@
     "source": {
       "kind": "freecram",
       "ref": "09c300e796dd671b3b0ba848146fb256",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2433,7 +3329,7 @@
     "id": "q_06d854061d2d31916978f4b2aafc1853",
     "md5": "06d854061d2d31916978f4b2aafc1853",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 3,
@@ -2469,7 +3365,7 @@
     "source": {
       "kind": "freecram",
       "ref": "06d854061d2d31916978f4b2aafc1853",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2482,7 +3378,7 @@
     "id": "q_5871924234aa810334351eef28b2cd7a",
     "md5": "5871924234aa810334351eef28b2cd7a",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -2533,7 +3429,7 @@
     "source": {
       "kind": "freecram",
       "ref": "5871924234aa810334351eef28b2cd7a",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2548,7 +3444,7 @@
     "id": "q_cd69448748b04fd1bfc1ba8ae4e98e5c",
     "md5": "cd69448748b04fd1bfc1ba8ae4e98e5c",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "performance_optimization",
     "classification_score": 6,
@@ -2591,7 +3487,7 @@
     "source": {
       "kind": "freecram",
       "ref": "cd69448748b04fd1bfc1ba8ae4e98e5c",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2606,7 +3502,7 @@
     "id": "q_0460988bc25c1d91c3d60af311a89891",
     "md5": "0460988bc25c1d91c3d60af311a89891",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 4,
@@ -2639,7 +3535,7 @@
     "source": {
       "kind": "freecram",
       "ref": "0460988bc25c1d91c3d60af311a89891",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2652,7 +3548,7 @@
     "id": "q_88b892b0a80b599b9bc99f041b1983cd",
     "md5": "88b892b0a80b599b9bc99f041b1983cd",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 8,
@@ -2695,7 +3591,7 @@
     "source": {
       "kind": "freecram",
       "ref": "88b892b0a80b599b9bc99f041b1983cd",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2710,7 +3606,7 @@
     "id": "q_4af9e665dadc88dad1f8ce47e8894817",
     "md5": "4af9e665dadc88dad1f8ce47e8894817",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "monitoring",
     "classification_score": 99,
@@ -2765,7 +3661,7 @@
     "source": {
       "kind": "freecram",
       "ref": "4af9e665dadc88dad1f8ce47e8894817",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2780,7 +3676,7 @@
     "id": "q_f6af7e7938b790d5c9229d07c1958adc",
     "md5": "f6af7e7938b790d5c9229d07c1958adc",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 4,
@@ -2823,7 +3719,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f6af7e7938b790d5c9229d07c1958adc",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2838,7 +3734,7 @@
     "id": "q_17d48b5feee9c292b0cd1a6106f0b98e",
     "md5": "17d48b5feee9c292b0cd1a6106f0b98e",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 99,
@@ -2885,7 +3781,7 @@
     "source": {
       "kind": "freecram",
       "ref": "17d48b5feee9c292b0cd1a6106f0b98e",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2900,7 +3796,7 @@
     "id": "q_1c0d2ec312b3d32e7b7ff4f988eb4fc6",
     "md5": "1c0d2ec312b3d32e7b7ff4f988eb4fc6",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 4,
@@ -2933,7 +3829,7 @@
     "source": {
       "kind": "freecram",
       "ref": "1c0d2ec312b3d32e7b7ff4f988eb4fc6",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -2946,7 +3842,7 @@
     "id": "q_1eeb323ecf278fea9ab183907e8f609c",
     "md5": "1eeb323ecf278fea9ab183907e8f609c",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 3,
@@ -2989,7 +3885,7 @@
     "source": {
       "kind": "freecram",
       "ref": "1eeb323ecf278fea9ab183907e8f609c",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3004,7 +3900,7 @@
     "id": "q_c03d78935200c17d781de4654aee52c4",
     "md5": "c03d78935200c17d781de4654aee52c4",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -3037,7 +3933,7 @@
     "source": {
       "kind": "freecram",
       "ref": "c03d78935200c17d781de4654aee52c4",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3050,7 +3946,7 @@
     "id": "q_7e972ea057c45a2f84695d00585c6fbc",
     "md5": "7e972ea057c45a2f84695d00585c6fbc",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 6,
@@ -3083,7 +3979,7 @@
     "source": {
       "kind": "freecram",
       "ref": "7e972ea057c45a2f84695d00585c6fbc",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3096,7 +3992,7 @@
     "id": "q_8b6904ee77c99261c0500e33c7da939a",
     "md5": "8b6904ee77c99261c0500e33c7da939a",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 3,
@@ -3141,7 +4037,7 @@
     "source": {
       "kind": "freecram",
       "ref": "8b6904ee77c99261c0500e33c7da939a",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -3156,7 +4052,7 @@
     "id": "q_0d2368682e8e90a25dd7be05ee4d495f",
     "md5": "0d2368682e8e90a25dd7be05ee4d495f",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 4,
@@ -3214,7 +4110,7 @@
     "source": {
       "kind": "freecram",
       "ref": "0d2368682e8e90a25dd7be05ee4d495f",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3229,7 +4125,7 @@
     "id": "q_4aa34db7bd4d4fc9072d506c731fe226",
     "md5": "4aa34db7bd4d4fc9072d506c731fe226",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -3288,7 +4184,7 @@
     "source": {
       "kind": "freecram",
       "ref": "4aa34db7bd4d4fc9072d506c731fe226",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3301,7 +4197,7 @@
     "id": "q_919d8b577745766e1cda3e0cf3baf28a",
     "md5": "919d8b577745766e1cda3e0cf3baf28a",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "monitoring",
     "classification_score": 99,
@@ -3344,7 +4240,7 @@
     "source": {
       "kind": "freecram",
       "ref": "919d8b577745766e1cda3e0cf3baf28a",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3359,7 +4255,7 @@
     "id": "q_be9d1ac8eb01af05a8918ae13a0a8934",
     "md5": "be9d1ac8eb01af05a8918ae13a0a8934",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 99,
@@ -3412,7 +4308,7 @@
     "source": {
       "kind": "freecram",
       "ref": "be9d1ac8eb01af05a8918ae13a0a8934",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -3427,7 +4323,7 @@
     "id": "q_e8bb7b7022c0631984767912e33d1666",
     "md5": "e8bb7b7022c0631984767912e33d1666",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 4,
@@ -3460,7 +4356,7 @@
     "source": {
       "kind": "freecram",
       "ref": "e8bb7b7022c0631984767912e33d1666",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3473,7 +4369,7 @@
     "id": "q_f49dfae72149935d131e0a14ef2dcce3",
     "md5": "f49dfae72149935d131e0a14ef2dcce3",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "loading_patterns",
     "classification_score": 5,
@@ -3516,7 +4412,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f49dfae72149935d131e0a14ef2dcce3",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3531,7 +4427,7 @@
     "id": "q_df3d40e5479c12a5749143d2cd958e19",
     "md5": "df3d40e5479c12a5749143d2cd958e19",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "lifecycle_version_control",
     "classification_score": 4,
@@ -3574,7 +4470,7 @@
     "source": {
       "kind": "freecram",
       "ref": "df3d40e5479c12a5749143d2cd958e19",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3589,7 +4485,7 @@
     "id": "q_72e8a32d385ff0f0eb1d02852ecf7ebd",
     "md5": "72e8a32d385ff0f0eb1d02852ecf7ebd",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -3640,7 +4536,7 @@
     "source": {
       "kind": "freecram",
       "ref": "72e8a32d385ff0f0eb1d02852ecf7ebd",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "corrected",
@@ -3655,7 +4551,7 @@
     "id": "q_5e9a88b768e269bccf1dc747d320430d",
     "md5": "5e9a88b768e269bccf1dc747d320430d",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 3,
@@ -3688,7 +4584,7 @@
     "source": {
       "kind": "freecram",
       "ref": "5e9a88b768e269bccf1dc747d320430d",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3701,7 +4597,7 @@
     "id": "q_7b2b18101fa579faa3ac3b92bcede105",
     "md5": "7b2b18101fa579faa3ac3b92bcede105",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "monitor_optimize",
     "node": "error_resolution",
     "classification_score": 99,
@@ -3734,7 +4630,7 @@
     "source": {
       "kind": "freecram",
       "ref": "7b2b18101fa579faa3ac3b92bcede105",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3747,7 +4643,7 @@
     "id": "q_f9525a37ba07d7c9e1e268533976ea40",
     "md5": "f9525a37ba07d7c9e1e268533976ea40",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -3781,7 +4677,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f9525a37ba07d7c9e1e268533976ea40",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3794,7 +4690,7 @@
     "id": "q_a7b3ca500ae53d09ff10b73152f24998",
     "md5": "a7b3ca500ae53d09ff10b73152f24998",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "orchestration",
     "classification_score": 7,
@@ -3827,7 +4723,7 @@
     "source": {
       "kind": "freecram",
       "ref": "a7b3ca500ae53d09ff10b73152f24998",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3840,7 +4736,7 @@
     "id": "q_5c8b0dc9726d201e299a70d1237f19d5",
     "md5": "5c8b0dc9726d201e299a70d1237f19d5",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -3874,7 +4770,7 @@
     "source": {
       "kind": "freecram",
       "ref": "5c8b0dc9726d201e299a70d1237f19d5",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3887,7 +4783,7 @@
     "id": "q_6032041588554b945533539b87c3a0d1",
     "md5": "6032041588554b945533539b87c3a0d1",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "workspace_settings",
     "classification_score": 99,
@@ -3930,7 +4826,7 @@
     "source": {
       "kind": "freecram",
       "ref": "6032041588554b945533539b87c3a0d1",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3945,7 +4841,7 @@
     "id": "q_0b74c4c5802944aec368bab2a30e8285",
     "md5": "0b74c4c5802944aec368bab2a30e8285",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 99,
@@ -3981,7 +4877,7 @@
     "source": {
       "kind": "freecram",
       "ref": "0b74c4c5802944aec368bab2a30e8285",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -3994,7 +4890,7 @@
     "id": "q_38459008891ba09b2fb4e1b5e3cc17ef",
     "md5": "38459008891ba09b2fb4e1b5e3cc17ef",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "streaming",
     "classification_score": 14,
@@ -4038,7 +4934,7 @@
     "source": {
       "kind": "freecram",
       "ref": "38459008891ba09b2fb4e1b5e3cc17ef",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4053,7 +4949,7 @@
     "id": "q_f5982e6ca9ab8cb9ff9760f7cbd14882",
     "md5": "f5982e6ca9ab8cb9ff9760f7cbd14882",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "analytics_solution",
     "node": "security_governance",
     "classification_score": 99,
@@ -4086,7 +4982,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f5982e6ca9ab8cb9ff9760f7cbd14882",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",
@@ -4099,7 +4995,7 @@
     "id": "q_f67eec8f38fd57c44f03a205c36cd4a0",
     "md5": "f67eec8f38fd57c44f03a205c36cd4a0",
     "cert": "DP-700",
-    "exam_version": "DP-700 V15.35",
+    "exam_version": "DP-700 authored top-up",
     "domain": "ingest_transform",
     "node": "batch_ingest_transform",
     "classification_score": 99,
@@ -4132,7 +5028,7 @@
     "source": {
       "kind": "freecram",
       "ref": "f67eec8f38fd57c44f03a205c36cd4a0",
-      "file": "DP700_questions.json"
+      "file": "authored_monitor_optimize.json, DP700_questions.json"
     },
     "verification": {
       "status": "pending",

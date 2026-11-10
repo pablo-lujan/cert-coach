@@ -1,0 +1,114 @@
+[
+  {
+    "md5": "d02c160a73d529c10a0f89f94b72926a",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs",
+    "doc_quote": "Store pipeline and activity-level execution logs in an eventhouse, query the logs with Kusto Query Language (KQL), or build custom reports across a workspace.",
+    "stem": "You manage a Fabric workspace and need to keep pipeline and activity-level execution logs in an eventhouse so the team can query them with Kusto Query Language (KQL) and build custom reports across the workspace. Which pipeline monitoring option should you use?"
+  },
+  {
+    "md5": "c2303e3c946ad8dcfcf5bbdee0057493",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights",
+    "doc_quote": "The query insights feature provides a central location for historic query data and actionable insights for 30 days, helping you to make informed decisions to enhance the performance of your Warehouse or SQL analytics endpoint.",
+    "stem": "A warehouse and its SQL analytics endpoint serve reporting workloads, and you need to analyze query performance trends over the past month. For how long does the query insights feature provide historical query data and actionable insights?"
+  },
+  {
+    "md5": "5c360b5922a8654daa71c28bf28c6f02",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights",
+    "doc_quote": "queryinsights.exec_requests_history — Returns information about each completed SQL request/query.",
+    "stem": "You must write T-SQL to retrieve information about each completed SQL request in a warehouse so you can rank them by allocated CPU time and read their query text. Which queryinsights view should you query?"
+  },
+  {
+    "md5": "72c316fdaac973da9ce93fdd3adcdc01",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+    "doc_quote": "You can configure email notifications to be sent when a scheduled pipeline run fails. Notifications aren't sent for on-demand runs.",
+    "stem": "You configure email failure notifications on a pipeline. Later, an engineer starts the pipeline manually with Run, the pipeline fails, and no one receives an email. Why were no notifications sent?"
+  },
+  {
+    "md5": "d7702e70c67fc28d6069a9e0c865fd56",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor",
+    "doc_quote": "The Data insights tab appears on the lower pane of the main editor. The tab provides metrics that you can use to monitor the status and performance of the eventstream, sources, and destinations.",
+    "stem": "An eventstream routes data from an Azure Event Hubs source to a lakehouse destination. You need to check per-node metrics such as backlogged input events, runtime errors, and deserialization errors. Which eventstream view provides these metrics?"
+  },
+  {
+    "md5": "8c0debe1ac7f10111698e1e1a2c4faa4",
+    "node": "monitoring",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub-jobs",
+    "doc_quote": "Because every item type that produces jobs lands in one list, the Job runs page is usually the fastest way to find out if a scheduled job ran successfully.",
+    "stem": "Several semantic models in a workspace refresh on a nightly schedule. You need to confirm at a glance whether each scheduled refresh succeeded and to spot any that failed, all in one list. Which Monitor hub page should you use?"
+  },
+  {
+    "md5": "fed1d672458ab58b002143eb615185e8",
+    "node": "error_resolution",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+    "doc_quote": "Timeout — How long an activity can run before timing out. The default is 12 hours, and the maximum is seven days. Use the format D.HH:MM:SS.",
+    "stem": "An activity runs a long transformation. Without changing any settings, how long can the activity run before it times out, and what is the maximum timeout you can configure?"
+  },
+  {
+    "md5": "a851b9f9992b45391dcb82005cb74d7d",
+    "node": "error_resolution",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+    "doc_quote": "Retry — How many times to retry if the activity fails. Defaults to 1. Retry interval (sec) — How many seconds to wait between retry attempts. The default is 30 seconds.",
+    "stem": "You enable the retry option on an activity and accept all default values. When the activity fails, how many automatic retries occur, and after what interval?"
+  },
+  {
+    "md5": "05d8acb851eca86d8a198ea08df67f62",
+    "node": "error_resolution",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+    "doc_quote": "This feature is useful for handling transient errors like network timeouts, temporary service unavailability, or intermittent connection issues.",
+    "stem": "A pipeline activity occasionally fails because of a temporary network timeout between the source and sink. Which type of failure is the activity retry feature designed to handle?"
+  },
+  {
+    "md5": "7b432c87a893131d49583300e7a32956",
+    "node": "error_resolution",
+    "source_url": "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-fault-tolerance",
+    "doc_quote": "You can continue to copy the rest by enabling fault tolerance to skip the incompatible data.",
+    "stem": "A pipeline's Copy activity fails partway through because some rows in the source file do not match the destination schema. You need the valid rows to load and the run to finish, with the bad rows logged for later review. What should you configure?"
+  },
+  {
+    "md5": "093a3d47985ca1ecad947993d3686d46",
+    "node": "error_resolution",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+    "doc_quote": "If you mark the activity as Failed, the UponFailure or UponCompletion branch runs.",
+    "stem": "An activity in a pipeline is set to an inactive state, and its Mark activity as setting is Failed. When the pipeline runs, which branch executes after that activity?"
+  },
+  {
+    "md5": "cfbdfae4b85a0e5c4e7b0973c2a45fd9",
+    "node": "performance_optimization",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+    "doc_quote": "V-order is disabled by default in new Fabric workspaces (spark.sql.parquet.vorder.default=false) to improve write performance for ingestion and transformation pipelines.",
+    "stem": "A new Fabric workspace is created with default settings. A Spark notebook in that workspace writes Delta tables without setting any V-Order configuration. Is V-Order applied to those writes by default?"
+  },
+  {
+    "md5": "c796ceec468d80f1a5e1940b1b2a12b0",
+    "node": "performance_optimization",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+    "doc_quote": "It's important to note that once V-Order is disabled on a warehouse, it can't be re-enabled.",
+    "stem": "V-Order is enabled by default on all Fabric warehouses. A team manages a warehouse used only for high-throughput ingestion and transformation, and they want to disable V-Order to reduce write overhead. What limitation must they accept?"
+  },
+  {
+    "md5": "0895cd775de0adee3363675bb7ad80b8",
+    "node": "performance_optimization",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+    "doc_quote": "Typical tradeoff: Writes might take longer (often around 15% on average), while reads can improve significantly depending on workload.",
+    "stem": "You enable V-Order for a lakehouse table that supports interactive dashboard queries with many repeated scans. What tradeoff should you expect from applying V-Order?"
+  },
+  {
+    "md5": "ebd58293eb79d4beae7e919722891d38",
+    "node": "performance_optimization",
+    "source_url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+    "doc_quote": "Only the columns specified in the arguments are included in the result. Any other columns in the input are dropped.",
+    "stem": "A KQL query returns a wide table, but only three columns are needed by the downstream steps, and you want to reduce the data carried forward. Which operator should you use to keep only those three columns and drop all others?"
+  },
+  {
+    "md5": "8fdcdc5c912de66ed75f25ddba553bb2",
+    "node": "performance_optimization",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance",
+    "doc_quote": "These row-level changes generate a new Parquet file for each operation, resulting in a large number of small files and fragmented row groups.",
+    "stem": "A Fabric warehouse's queries have slowed, and you find thousands of small Parquet files with fragmented row groups in the tables. Which practice most likely caused this, and what should the team do instead?"
+  }
+]

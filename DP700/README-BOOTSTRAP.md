@@ -21,9 +21,12 @@ enumerate formats ("may have interactive components").
 **36 of 36 gradeable items are answer-verified** (32 confirmed · 4 corrected), 11 items were
 unverifiable and are now study-only, and `verify_queue` reports **0 gradeable pending**.
 
-Remaining work: **gap questions for `monitor_optimize`** (only 4 gradeable items now, 12%
-of the bank against a 30–35% blueprint) and a vision pass for the 28 interactive items.
-See `REVIEW.md`.
+**`monitor_optimize` was topped up** with 16 authored, doc-grounded questions (see
+`REVIEW.md` §6): it now holds **20 gradeable items, 27.5% of the bank**, up from 4 items and
+12%. Bank total 91 items · **52 gradeable · all 52 answer-verified**.
+
+Remaining work: a **vision pass** for the 28 interactive items that are still study-only, and
+re-extraction with a paid account for the other 16 pages.
 
 ## What changed in `extractor.js` (vs the shared template)
 
