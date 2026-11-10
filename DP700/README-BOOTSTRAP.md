@@ -14,11 +14,12 @@ enumerate formats ("may have interactive components").
 | `raw/` | empty — no dump yet |
 | `dag.json` | **done** — 10 nodes across the three domains, every doc_url HTTP-verified |
 | `bank.json` | **done** — 75 items ingested, 47 gradeable, 0 unmapped |
-| `theory.md` | **missing** — anchors must match the 10 node ids |
+| `theory.md` | **done** — `DEEP_PASS`, 10 anchored sections, 2 547 words, 27 cited Learn pages |
 | `overrides.json` | **done** — 38 items classified by hand and written down |
 
-`validate` now **PASSES**. Remaining work is verification (all 75 items are `pending`),
-theory, and gap questions for `monitor_optimize` — see `REVIEW.md`.
+`validate` **PASSES** and the theory gate is satisfied. Remaining work: **verification**
+(all 75 items are `pending`), **gap questions for `monitor_optimize`** (12% vs a 30–35%
+blueprint), and a vision pass for the 28 interactive items. See `REVIEW.md`.
 
 ## What changed in `extractor.js` (vs the shared template)
 

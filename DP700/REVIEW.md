@@ -33,8 +33,9 @@ Two causes:
   the coach should prefer items with explanations when drilling.
 - **One duplicate stem** — `q_38459008` duplicates `q_88b892b0`. Neither is removed
   automatically; the ingester keeps both and flags it.
-- **`theory.md` does not exist yet**, so `validate` warns and the Theory tab has nothing to
-  show. Anchors must match the 10 DAG node ids exactly.
+- **`theory.md` is written** — 10 sections, anchors 1:1 with the DAG node ids, every section
+  citing Microsoft Learn pages it actually fetched (27 distinct URLs, all verified live).
+  `build_theory.mjs` now refuses to overwrite it, which is the intended gate for a deep pass.
 
 ## 4. Verification state
 
