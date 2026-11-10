@@ -15,20 +15,33 @@
 
 **Who it's for.** One learner preparing for one exam at a time, with an AI agent (pi) in the loop.
 
-## Status (2026-10-26)
+## Status (2026-11-10)
 
-Counts are live in `progress.json` / `/api/status`; this is a snapshot.
+Counts are live in `progress.json` / `/api/status`; this is a snapshot taken from
+`validate.mjs`, which is the source of truth.
 
-| Cert | Items | Gradeable | Verified | Readiness |
-|---|---:|---:|---|---:|
-| **DP-600** | 117 | 74 | 105 confirmed · 5 corrected · 7 unverifiable · 0 pending | 22% |
-| **PL-300** | 532 | 375 | 370 confirmed · 5 corrected · 157 unverifiable · 0 pending | 0% |
-| **Databricks DA** | 24 | 24 | 24 confirmed · 0 corrected · 0 unverifiable · 0 pending | bootstrap |
+| Cert | Items | Gradeable (all verified) | DAG nodes | Verified ledger | Readiness |
+|---|---:|---:|---:|---|---:|
+| **DP-700** Fabric Data Engineer | 91 | **52** | 10 | 48 confirmed · 4 corrected · 11 unverifiable · 28 pending (non-gradeable) | not started |
+| **DP-600** Fabric Analytics Engineer | 124 | **81** | 38 | 112 confirmed · 5 corrected · 7 unverifiable · 0 pending | 21% |
+| **PL-300** Power BI Data Analyst | 532 | **375** | 27 | 370 confirmed · 5 corrected · 157 unverifiable · 0 pending | 0% (reset) |
+| **Databricks DA** Associate | 106 | **91** | 36 | 88 confirmed · 3 corrected · 15 unverifiable · 0 pending | not started |
+| **SAP-C03** AWS Solutions Architect Pro | 123 | **122** | 21 | 122 confirmed · 1 unverifiable · 0 pending | 49% (13% cov) |
+| **AWS-CORE** prerequisites (internal) | 63 | **63** | 21 | 63 confirmed · 0 unverifiable · 0 pending | 0% |
 
-- **Works today:** TUI (`cert_*` tools) + web console (Study, Path, Dashboard, Theory, Logs, optional teaching chat), Chat v2 (read + research + verify), full mock, live Mermaid, browser cert scaffold, `pi` auto-install, OpenRouter free-model config.
-- **Green:** 83 tests + 4 Playwright E2E; four certs (DP600, PL300, DATABRICKSDA, SAPC03) `validate` PASS; `npm pack` 73 files and **no banks**.
-- **Published:** `cert-coach-web@0.1.2` on npm (code only). Internal workspaces ship separately — see *For a colleague* below.
-- **Next:** steward T1 checks; `cert_sim` (learner simulation) starting with pool-exhaustion.
+Every gradeable item in every workspace is answer-verified against official documentation.
+`AWSCORE` is an internal course, not an AWS exam: it holds the Practitioner/Associate body of
+knowledge that the AWS Professional exams assume, so `SAPC03` can stay blueprint-pure.
+
+- **Works today:** terminal agent (`cert_*` tools) + web console (Study, Path, Dashboard,
+  Theory, optional Logs/chat), a **gated timed Exam** in the console, **retention tracking**,
+  spaced repetition, live Mermaid, and **one-file shareable coaches** (below).
+- **Green:** **131 unit tests** + **28 Playwright E2E** (1 skipped: real-model chat);
+  all six workspaces `validate` PASS; `npm pack` ships code only, **no banks**.
+- **Published:** `cert-coach-web@0.1.2` on npm (code only). Banks ship only in the private
+  export, and the repo is **private on purpose** — it contains question banks.
+- **Next:** a vision pass for the 28 interactive DP-700 items, and re-extraction with a paid
+  account for the pages the free half misses.
 
 ## Quickstart
 
@@ -202,6 +215,67 @@ The agent reads the certification-coach skill, asks four questions, researches t
 
 Existing workspace? Say `resume DP-600` or run `/cert`.
 
+## Launching the coach
+
+Two launchers, two surfaces. **One grading surface at a time** — a running console takes a lock
+on its workspace, so `cert_ask` in the terminal refuses until it is closed.
+
+```powershell
+.\Start-Study.ps1 -Cert DP700            # terminal agent: teaches AND quizzes (cert_ask)
+.\Start-Study.ps1 -Cert DP700 -Resume    # continue the previous session
+.\Start-CertCoach.ps1 -Cert DP700        # browser console: reading, practice, timed test
+```
+
+`Start-Study.ps1` loads the coach extension and tells the agent to read the cert's `CONTEXT.md`
+and `GLOSSARY.md`, run `cert_status`, and report in plain language before asking anything.
+`-DryRun` prints the command instead of launching.
+
+`Start-CertCoach.ps1` options worth knowing:
+
+| Flag | Effect |
+|---|---|
+| `-BindHost 0.0.0.0` | reachable from other machines on the LAN (prints the firewall rule you need) |
+| `-WithChat` / `-WithLogs` | show the teaching-chat rail and the Logs tab — both are **hidden by default** |
+| `-Port 5602` | fixed port, so the tokenised URL stays the same between runs |
+
+Console behaviour you should expect:
+
+- **It opens on a question.** If the loop is idle at bootstrap, practice starts immediately; the
+  idle menu is reachable mid-session by stopping the loop.
+- **The Exam tab is gated at 80% coverage** (`plan.examUnlocked`; `CERT_COACH_EXAM_GATE=off` for
+  tests). A rehearsal score taken on an unseen bank is noise.
+- **The Path view shows retention**, not just readiness: the share of answers that were still
+  correct when the question came back after 3+ days.
+
+## Share it: one-file coaches
+
+Two generators produce a single HTML file a colleague can double-click — no Node, no server, no
+network, no account. Progress lives in that browser's `localStorage`.
+
+```powershell
+node engine/scripts/build_coach.mjs DP700        # full coach  -> dist/DP700-coach.html
+node engine/scripts/build_standalone.mjs DP700   # test+drill  -> dist/DP700-standalone.html
+```
+
+The **coach** carries four tabs: Path (probe → readiness/coverage/retention → weakest topics),
+Practice (real spaced repetition), Theory (every section with its official source), and Test
+(timed, gated at 80% coverage). It renders **all six question formats** — mcq, multi-select,
+dropdown, build-list, drag-drop, and SVG hot-area/active-screen.
+
+What it honestly cannot do:
+
+- **Items whose exhibit images are not stored locally are dropped**, because an offline file
+  cannot show a remote screenshot. DP-700 loses 3, DP-600 9, PL-300 46.
+- **The answers and the theory are inside the file.** Anyone can read them with a text editor, so
+  it is a study and calibration tool, not a proctored exam — and the page says so.
+- **A raw percentage cannot reproduce a scaled score.** Microsoft's 700/1000 and Databricks'
+  scaled cut are not the same thing as "70% correct", and the footer states that instead of
+  pretending otherwise.
+
+For a colleague, hand over the HTML **plus a short README written for them** (see
+`DP700-coach-README.txt` as the model): what it is, how to use it, that progress is local, and
+what is missing.
+
 ## What was wrong before
 
 - The DP-600 bank had **38/105** items with no options and no key; PL-300 had **79/235**. They were quarantined, not deleted.
@@ -239,6 +313,26 @@ tests/                     deterministic core/server/web/chat/mock tests
 DP600/  PL300/  DATABRICKSDA/  SAPC03/   internal data (shareable as-is; progress.json is owner-only)
 ```
 
+### What lives in a cert workspace
+
+```
+<CERT>/
+  cert_meta.json    blueprint: domains, weights, exam facts, sources, verified_at
+  dag.json          concept nodes (id, domain, deps, keywords, doc_url, anchor)
+  theory.md         deep theory, one ### section per node id
+  bank.json         items + the verification ledger
+  raw/              the dump (never redistributed)
+  vision_assets/    exhibits referenced by items
+  CONTEXT.md        who the learner is, what was decided and why, what is open
+  GLOSSARY.md       decodes every short code used in that workspace
+  STUDY_PATH.md     the order to work in (DP-600, PL-300, SAP-C03, AWS-CORE, DP-700)
+  labs/             hands-on exercises, where the exam needs them
+```
+
+`CONTEXT.md` and `GLOSSARY.md` are the files that make a new session productive: they carry the
+learner's situation and the decisions already taken, so nobody re-litigates them. `AGENTS.md`
+requires reading both before touching a cert.
+
 ## Move your own workspace to another PC
 
 For a private move (your own second machine), use the archive script:
@@ -247,9 +341,9 @@ For a private move (your own second machine), use the archive script:
 powershell -ExecutionPolicy Bypass -File engine/scripts/export_private.ps1
 ```
 
-It writes a zip to your Desktop containing the engine **and** `DP600/`, `PL300/`,
-`DATABRICKSDA/`, `SAPC03/`
-including `raw/`, verified `bank.json`, and `vision_assets/`. Progress is reset
+It writes a zip to your Desktop containing the engine **and** every workspace —
+`DP700/`, `DP600/`, `PL300/`, `DATABRICKSDA/`, `SAPC03/`, `AWSCORE/` — including `raw/`,
+verified `bank.json`, and `vision_assets/`. Progress is reset
 in the archive and study logs are removed by default. Page state (`.cert-coach/`)
 and `node_modules/` are excluded. Use `-KeepProgress` to include attempts/history.
 
@@ -358,14 +452,43 @@ node engine/scripts/validate.mjs DP600
 node engine/scripts/build_theory.mjs DP600
 node engine/scripts/verify_queue.mjs DP600
 node engine/scripts/apply_verification.mjs DP600 DP600/verification_pass1.json
+
+# the shareable one-file builds
+node engine/scripts/build_coach.mjs DP700
+node engine/scripts/build_standalone.mjs DP700
+
+# cert-specific research/verification tooling (kept with its workspace)
+node SAPC03/merge_research.mjs          # fold research into theory + bank
+node SAPC03/verify_quotes.mjs           # re-fetch every cited page and re-check the quote
+node AWSCORE/build_course.mjs           # rebuild the prerequisite course (keeps progress)
 ```
 
 Pi: `cert_setup`, `cert_status`, `cert_ask`, `cert_next`, `cert_answer`, `cert_verify`, `cert_run`, `/cert`; plus `quiz`, `ask_user_question`, `subagent`, `/researcher`, `/mermaid-maker`, `/svg-maker`, `/md-log`.
 
 ## Honest caveats
 
-- **DP-600:** 74/74 gradeable items verified; ledger 117 items (105 confirmed, 5 corrected, 7 unverifiable, 0 pending). Free half only (21/43 pages) — full coverage needs a paid account and `MAX_PAGES`.
-- **PL-300:** 375/375 gradeable items verified; ledger 532 items (370 confirmed, 5 corrected, 157 unverifiable, 0 pending). Free half (47/95 pages). Gradeable domain share: prepare 37% / model 26.5% / visualize 20.1% / manage 16.4% vs the 25–30/25–30/25–30/15–20 blueprint.
-- **Image items are not lost.** 42 DP-600 / 79 PL-300 items depend on exhibits or code images. They are marked `needs_vision` with asset URLs; a vision pass can recover them.
-- **Data is internal-shareable, as-is.** `DP600/`, `PL300/`, `DATABRICKSDA/`, and `SAPC03/` (banks, `raw/`, `vision_assets/`) ship in the *internal* package only, never the public npm tarball. Scraping is still subject to the source site's terms, so keep the internal export inside your org. `progress.json` is owner-only and reset on export.
-- **The extension is pi-only.** The portable protocol is the certification-coach skill; the deterministic state layer requires pi.
+- **Coverage beats confidence.** Each workspace was built from the *free half* of its source:
+  DP-600 21/43 pages, PL-300 47/95, DP-700 15/31. `validate` prints this as a warning on every
+  run, because a bank that covers half the exam can produce a score that feels better than it is.
+- **DP-700 is the newest and thinnest.** 52 gradeable items across three 30–35% domains
+  (38.5 / 34.1 / 27.5). Its `monitor_optimize` domain began with 4 items and was topped up to 20
+  with authored, doc-grounded questions — read `DP700/REVIEW.md` before trusting it.
+- **Unverifiable is not the same as unknown.** 11 DP-700 items, 7 DP-600, 15 Databricks and 157
+  PL-300 items are `unverifiable`: the documents do not settle them (usually because the item
+  depends on an exhibit or a case-study scenario). They stay in the bank as study material and
+  are **never graded**.
+- **Image items are not lost, but they are not graded either.** Items that depend on exhibits are
+  marked `needs_vision` with asset URLs; a vision pass can turn them into real questions. Until
+  then they are study-only — which is why the shareable coach drops them.
+- **Readiness is not a probability of passing.** It is a blueprint-weighted accuracy over what
+  you have attempted. Under 80% coverage it is a floor, not a forecast — say so out loud.
+- **Retention is the only memory metric, and it starts empty.** It counts only answers that came
+  back after 3+ days (configurable via `CERT_COACH_RETENTION_DAYS`); same-session repeats are
+  excluded on purpose. `null` means "no data yet", not "0%".
+- **Data is internal-shareable, as-is.** `DP700/`, `DP600/`, `PL300/`, `DATABRICKSDA/`,
+  `SAPC03/` and `AWSCORE/` (banks, `raw/`, `vision_assets/`) ship in the *internal* package only,
+  never in the public npm tarball. Scraping is subject to the source site's terms, so keep the
+  internal export inside your org. `progress.json` is owner-only and reset on export.
+- **The extension is pi-only.** The portable protocol is the certification-coach skill; the
+  deterministic state layer requires pi. The shareable HTML coaches need neither.
+
