@@ -123,3 +123,25 @@ Progress notes, honestly:
   `census.withoutAnswer`**; they stay study-only.
 - Everything still arrives `pending` and must be verified against official documentation before
   it can be graded.
+
+---
+
+## Examprepper blocks automated browsers — use the console, not Playwright
+
+Verified 2026-11-10: an automated (Playwright-driven) Chrome gets **"Failed to verify your
+browser — Code 21"** and only ~120 characters of text, on every question URL. That is bot
+protection refusing a DevTools-driven session. Evading it is unreliable and against the site's
+terms, so the extractor is meant to be **pasted into your own Chrome console**, where the session
+is already trusted and no automation is involved.
+
+Because the DOM has therefore never been inspected, the extractor's selectors are informed guesses.
+Two files exist to close that loop:
+
+| File | Purpose |
+|---|---|
+| `engine/examprepper-probe.js` | ~40 lines. Reads one question page and prints **one JSON line** (`EPPROBE {...}`) describing the real DOM: answer markers, container classes, button labels, links, counts. Copies it to the clipboard. Changes nothing. |
+| `engine/examprepper-extractor.js` | The extractor itself: iframe/popup reveal handling, Next-following traversal, resumable, census + keyless warnings. |
+
+**Order of operations:** run the probe first, send the `EPPROBE` line back, then the extractor's
+selectors get pinned to the real markup before a long run is attempted. Running the extractor
+blind risks a 300-question crawl that silently produces questions without keys.
