@@ -3,12 +3,26 @@
     "node": "arch_cloud_design",
     "stem": "A payments company processes trades from a matching engine into a downstream ledger. Ledger entries must be applied in the exact order they were produced, and a trade must never be processed twice. The system must still scale to high throughput. Which solution meets these requirements?",
     "options": [
-      { "value": "A", "text": "An SQS FIFO queue with message groups keyed by account, and content-based deduplication enabled" },
-      { "value": "B", "text": "An SQS standard queue with a visibility timeout and consumer-side retry logic" },
-      { "value": "C", "text": "An SNS topic that fans each trade out to multiple ledger Lambda subscribers" },
-      { "value": "D", "text": "A Kinesis Data Stream with a single shard and no partition key on the records" }
+      {
+        "text": "An SQS standard queue with a visibility timeout and consumer-side retry logic",
+        "value": "A"
+      },
+      {
+        "text": "An SQS FIFO queue with message groups keyed by account, and content-based deduplication enabled",
+        "value": "B"
+      },
+      {
+        "text": "A Kinesis Data Stream with a single shard and no partition key on the records",
+        "value": "C"
+      },
+      {
+        "text": "An SNS topic that fans each trade out to multiple ledger Lambda subscribers",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Ordering and exactly-once are the two hard requirements, and only SQS FIFO provides both. Key A is correct because FIFO queues preserve the order in which messages are sent and received and never introduce duplicates, and message groups let independent accounts be processed in parallel while each account's entries stay ordered. B fails because a standard queue gives at-least-once delivery and no ordering guarantee, so duplicates and reordering would corrupt the ledger. C fails because SNS is a fan-out pub/sub service with no queue ordering or deduplication. D fails because a single shard serializes throughput (and a Kinesis stream still needs consumer-side dedup), whereas the requirement is high throughput with service-side exactly-once.",
     "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
     "confidence": "high",
@@ -18,12 +32,26 @@
     "node": "arch_cloud_design",
     "stem": "A bank is migrating a loan-approval process that runs several days, includes a manual underwriting sign-off, and must execute each step exactly once even if a Lambda invocation times out. The team wants the least operational code. Which solution meets these requirements?",
     "options": [
-      { "value": "A", "text": "A Step Functions Standard workflow using a task-token callback for the manual approval" },
-      { "value": "B", "text": "A Step Functions Express workflow that polls the approval step every minute" },
-      { "value": "C", "text": "A Lambda function that retries the whole process on every failure" },
-      { "value": "D", "text": "An SQS FIFO queue with the loan stages stored as separate messages" }
+      {
+        "text": "A Step Functions Express workflow that polls the approval step every minute",
+        "value": "A"
+      },
+      {
+        "text": "An SQS FIFO queue with the loan stages stored as separate messages",
+        "value": "B"
+      },
+      {
+        "text": "A Step Functions Standard workflow using a task-token callback for the manual approval",
+        "value": "C"
+      },
+      {
+        "text": "A Lambda function that retries the whole process on every failure",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The workflow is long-running, needs a human-in-the-loop pause, and must be exactly-once, which is precisely the Standard workflow profile. Key A is correct because Standard workflows have exactly-once execution, can run up to one year, and support waiting for a callback via a task token for the human approval step. B fails because Express workflows are at-least-once and capped at five minutes, so they cannot hold a multi-day approval or guarantee each step runs once. C fails because Lambda retries rerun completed steps (no exactly-once boundary across the whole process) and build ad-hoc orchestration. D fails because a queue of separate messages has no durable state machine or human-approval primitive across stages.",
     "source_url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
     "confidence": "high",
@@ -33,12 +61,26 @@
     "node": "arch_cloud_design",
     "stem": "A media site needs an edge function that inspects each viewer request, calls an external fraud-scoring API, and rewrites the response accordingly. The function must run at CloudFront edge locations with no infrastructure to manage. Which service meets these requirements?",
     "options": [
-      { "value": "A", "text": "Lambda@Edge on the viewer-request and viewer-response events" },
-      { "value": "B", "text": "CloudFront Functions on the viewer-request event" },
-      { "value": "C", "text": "A Lambda function behind an API Gateway Regional endpoint" },
-      { "value": "D", "text": "A Lambda function in the origin VPC invoked by CloudFront" }
+      {
+        "text": "A Lambda function behind an API Gateway Regional endpoint",
+        "value": "A"
+      },
+      {
+        "text": "CloudFront Functions on the viewer-request event",
+        "value": "B"
+      },
+      {
+        "text": "Lambda@Edge on the viewer-request and viewer-response events",
+        "value": "C"
+      },
+      {
+        "text": "A Lambda function in the origin VPC invoked by CloudFront",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The decisive constraint is the external API call, which requires network access. Key A is correct because Lambda@Edge supports network access, adjustable CPU/memory, third-party libraries, and up to 30 seconds, so it can call the fraud service from the edge. B fails because CloudFront Functions have no network access, file-system access, or request-body access — they can only run lightweight, self-contained logic. C fails because a Regional Lambda adds a full round trip to the origin Region instead of running at the edge. D fails for the same reason and adds VPC plumbing the requirement explicitly avoids.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/edge-functions-choosing.html",
     "confidence": "high",
@@ -48,28 +90,55 @@
     "node": "arch_cloud_design",
     "stem": "A company has a security account that must aggregate AWS CloudTrail and security findings from event buses in every member account, including accounts in other Regions, so the security team can run its own detection rules centrally. Which design meets these requirements?",
     "options": [
-      { "value": "A", "text": "EventBridge rules targeting the security account's event bus, with a resource-based policy on the receiver" },
-      { "value": "B", "text": "An SNS topic in each member account that the security account subscribes to" },
-      { "value": "C", "text": "A Kinesis Data Stream per member account with a central Lambda consumer" },
-      { "value": "D", "text": "An SQS FIFO queue in the security account that member accounts write to directly" }
+      {
+        "text": "An SNS topic in each member account that the security account subscribes to",
+        "value": "A"
+      },
+      {
+        "text": "EventBridge rules targeting the security account's event bus, with a resource-based policy on the receiver",
+        "value": "B"
+      },
+      {
+        "text": "An SQS FIFO queue in the security account that member accounts write to directly",
+        "value": "C"
+      },
+      {
+        "text": "A Kinesis Data Stream per member account with a central Lambda consumer",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is central event-bus routing across accounts and Regions, which is EventBridge's cross-account model. Key A is correct because EventBridge can send and receive events between event buses in different accounts, including across Regions, with a resource-based policy on the receiving bus plus an IAM role on the sender to authorize and scope which accounts may send. B fails because SNS is a pub/sub topic, not a central event bus the security team can run its own rules against, and it does not provide the account-scoped bus policy model. C fails because Kinesis streams are single-Region and are not an event-bus routing mechanism. D fails because SQS is a single-consumer queue, not a cross-account event bus with rule-based routing.",
     "source_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cross-account.html",
     "confidence": "high",
     "doc_quote": "You can send and receive events between event buses in AWS accounts within the same Region in all Regions and between accounts in different Regions as long as the destination Region is a supported cross-Region destination Region."
   },
-
   {
     "node": "ai_ml_integration",
     "stem": "A European bank wants a generative-AI assistant that stays highly available and can burst across Regions, but regulation requires every prompt and completion to be processed inside the EU. Cost is secondary to compliance. Which Bedrock configuration meets these requirements?",
     "options": [
-      { "value": "A", "text": "A Geographic cross-Region inference profile scoped to EU Regions" },
-      { "value": "B", "text": "A Global cross-Region inference profile for maximum throughput" },
-      { "value": "C", "text": "On-demand inference in a single EU Region with no inference profile" },
-      { "value": "D", "text": "Provisioned Throughput purchased for one EU Region" }
+      {
+        "text": "On-demand inference in a single EU Region with no inference profile",
+        "value": "A"
+      },
+      {
+        "text": "A Geographic cross-Region inference profile scoped to EU Regions",
+        "value": "B"
+      },
+      {
+        "text": "A Global cross-Region inference profile for maximum throughput",
+        "value": "C"
+      },
+      {
+        "text": "Provisioned Throughput purchased for one EU Region",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Data residency inside the EU is the binding constraint, and that is exactly what a geographic profile enforces. Key A is correct because geographic cross-Region inference routes requests only within the Regions listed in the profile (for example, an EU profile), keeping data inside the geography while still giving multi-Region availability. B fails because a global profile routes requests to any supported commercial Region worldwide, violating the EU data-residency rule. C fails because a single Region has no cross-Region resilience or burst capacity, which the high-availability requirement demands. D fails because Provisioned Throughput is a per-Region capacity purchase, and inference profiles do not support Provisioned Throughput, so it cannot satisfy the multi-Region requirement.",
     "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
     "confidence": "high",
@@ -79,12 +148,26 @@
     "node": "ai_ml_integration",
     "stem": "A support team wants an assistant that answers from thousands of PDFs and wiki pages in Amazon S3 with citations. The team has no vector-database expertise and wants the least operational overhead, with Bedrock managing ingestion, indexing, and retrieval. Which option meets these requirements?",
     "options": [
-      { "value": "A", "text": "A Managed Knowledge Base connected to the S3 data source" },
-      { "value": "B", "text": "A Customer-managed Knowledge Base over a self-run OpenSearch cluster" },
-      { "value": "C", "text": "A SageMaker AI endpoint hosting a custom embedding and retrieval model" },
-      { "value": "D", "text": "A Lambda function that chunks files and queries an Aurora vector index" }
+      {
+        "text": "A Lambda function that chunks files and queries an Aurora vector index",
+        "value": "A"
+      },
+      {
+        "text": "A Managed Knowledge Base connected to the S3 data source",
+        "value": "B"
+      },
+      {
+        "text": "A SageMaker AI endpoint hosting a custom embedding and retrieval model",
+        "value": "C"
+      },
+      {
+        "text": "A Customer-managed Knowledge Base over a self-run OpenSearch cluster",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The binding constraint is minimal operational overhead with no vector-DB expertise. Key A is correct because a Managed Knowledge Base has Bedrock manage the underlying data ingestion, indexing, storage, and retrieval infrastructure, including embeddings and re-ranking, so the team only connects its data source. B fails because a customer-managed Knowledge Base requires the team to set up and manage its own vector store (for example, OpenSearch Serverless, Aurora, or Neptune) and the parsing/indexing pipeline — the exact overhead to be avoided. C fails because a SageMaker endpoint is for hosting a model you deploy, not a managed RAG ingestion and retrieval service over documents. D fails because a hand-built Lambda plus vector index is the most operational overhead of all.",
     "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
     "confidence": "high",
@@ -94,12 +177,26 @@
     "node": "ai_ml_integration",
     "stem": "A retail bank's customer chatbot must never reveal account numbers, and must block or mask personally identifiable information in both user prompts and model responses before they are shown. Which control meets these requirements?",
     "options": [
-      { "value": "A", "text": "A Bedrock Guardrails sensitive-information filter" },
-      { "value": "B", "text": "A Bedrock Guardrails content filter set to block harmful categories" },
-      { "value": "C", "text": "An IAM policy restricting model access by principal" },
-      { "value": "D", "text": "A KMS customer-managed key for the model's data" }
+      {
+        "text": "An IAM policy restricting model access by principal",
+        "value": "A"
+      },
+      {
+        "text": "A Bedrock Guardrails content filter set to block harmful categories",
+        "value": "B"
+      },
+      {
+        "text": "A Bedrock Guardrails sensitive-information filter",
+        "value": "C"
+      },
+      {
+        "text": "A KMS customer-managed key for the model's data",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is PII redaction in prompt text and response text, which maps to one specific Guardrails filter. Key A is correct because Guardrails sensitive-information filters block or mask personally identifiable information such as SSNs, dates of birth, and addresses in user inputs and model responses. B fails because content filters target harmful-category content (hate, insults, sexual, violence, misconduct, prompt attack) — they do not redact PII. C fails because IAM controls who may call a model, not what text the model may return. D fails because KMS encrypts data at rest and in transit; it does not inspect or mask PII inside generated text.",
     "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
     "confidence": "high",
@@ -109,28 +206,55 @@
     "node": "ai_ml_integration",
     "stem": "A data-science team trained a custom fraud model in-house and must serve it at low latency, scale instances automatically with traffic, and retain full control over instance types and GPU hardware. Which option meets these requirements?",
     "options": [
-      { "value": "A", "text": "A SageMaker AI real-time endpoint with auto scaling" },
-      { "value": "B", "text": "Amazon Bedrock on-demand inference for the model" },
-      { "value": "C", "text": "A SageMaker AI batch transform job run every minute" },
-      { "value": "D", "text": "An AWS Lambda function that loads the model into memory" }
+      {
+        "text": "A SageMaker AI real-time endpoint with auto scaling",
+        "value": "A"
+      },
+      {
+        "text": "An AWS Lambda function that loads the model into memory",
+        "value": "B"
+      },
+      {
+        "text": "A SageMaker AI batch transform job run every minute",
+        "value": "C"
+      },
+      {
+        "text": "Amazon Bedrock on-demand inference for the model",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The binding constraint is full control over instance types and GPUs for a model the team trained itself, which is the self-hosted plane. Key A is correct because SageMaker AI real-time inference deploys your model to a fully managed endpoint that supports autoscaling and lets you choose the instance and hardware. B fails because Bedrock serves foundation models through a serverless API and does not give instance-type or GPU control over an in-house model. C fails because batch transform is asynchronous offline processing, not low-latency real-time serving. D fails because Lambda cannot host a GPU-accelerated model or scale instance hardware the way the requirement demands.",
     "source_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html",
     "confidence": "high",
     "doc_quote": "Real-time inference is ideal for inference workloads where you have real-time, interactive, low latency requirements. You can deploy your model to SageMaker AI hosting services and get an endpoint that can be used for inference."
   },
-
   {
     "node": "hybrid_integration",
     "stem": "A trading firm's on-premises data center connects to AWS and must keep processing during a fiber cut, a router device failure, and a total loss of one Direct Connect location. Which connectivity design meets these requirements?",
     "options": [
-      { "value": "A", "text": "The Direct Connect maximum resiliency model across multiple locations" },
-      { "value": "B", "text": "A single Direct Connect connection with a Site-to-Site VPN backup" },
-      { "value": "C", "text": "The Direct Connect high resiliency model with two connections" },
-      { "value": "D", "text": "The Direct Connect development-and-test model in one location" }
+      {
+        "text": "A single Direct Connect connection with a Site-to-Site VPN backup",
+        "value": "A"
+      },
+      {
+        "text": "The Direct Connect high resiliency model with two connections",
+        "value": "B"
+      },
+      {
+        "text": "The Direct Connect development-and-test model in one location",
+        "value": "C"
+      },
+      {
+        "text": "The Direct Connect maximum resiliency model across multiple locations",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The requirement demands survival of a complete location failure, which only the maximum-resiliency model guarantees. Key A is correct because maximum resiliency uses separate connections terminating on separate devices in more than one location, providing resilience against device, connectivity, and complete location failures. B fails because a single Direct Connect connection is a single point of failure at both device and location, and the VPN backup does not remove that failure domain. C fails because high resiliency (two single connections to multiple locations) covers a fiber cut or device failure but only helps prevent, and does not fully protect against, a complete location failure. D fails because development-and-test places separate connections on separate devices in one location, which provides no location-failure protection.",
     "source_url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html",
     "confidence": "high",
@@ -140,12 +264,26 @@
     "node": "hybrid_integration",
     "stem": "A company must migrate 40 TB of files from an on-premises NFS server to Amazon S3 over its existing network, with encryption and integrity validation, then decommission the on-premises server. Which service meets these requirements with the least effort?",
     "options": [
-      { "value": "A", "text": "AWS DataSync to transfer the files from NFS to S3" },
-      { "value": "B", "text": "AWS Storage Gateway to cache the files locally in S3" },
-      { "value": "C", "text": "AWS Transfer Family to expose the files over SFTP" },
-      { "value": "D", "text": "AWS Snowball to ship the data on a physical device" }
+      {
+        "text": "AWS Storage Gateway to cache the files locally in S3",
+        "value": "A"
+      },
+      {
+        "text": "AWS DataSync to transfer the files from NFS to S3",
+        "value": "B"
+      },
+      {
+        "text": "AWS Transfer Family to expose the files over SFTP",
+        "value": "C"
+      },
+      {
+        "text": "AWS Snowball to ship the data on a physical device",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is a bulk, network-based migration with the on-premises server retired afterward, which is DataSync's core purpose. Key A is correct because DataSync is a file transfer service that moves data to, from, and between AWS storage over the network with automatic encryption and data-integrity validation. B fails because Storage Gateway keeps a local cache for ongoing low-latency access — it does not retire the on-premises footprint. C fails because Transfer Family provides managed SFTP/FTPS/FTP access to data, not a migration engine. D fails because Snowball is a physical-device transfer for very large data or low bandwidth; the requirement specifies the existing network, making Snowball unnecessary and slower to stage.",
     "source_url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
     "confidence": "high",
@@ -155,12 +293,26 @@
     "node": "hybrid_integration",
     "stem": "On-premises application servers reach AWS over Direct Connect and must resolve hostnames inside a VPC's private hosted zone, while VPC workloads must keep resolving on-premises names. Which configuration enables on-premises queries into the VPC?",
     "options": [
-      { "value": "A", "text": "A Route 53 Resolver inbound endpoint in the VPC" },
-      { "value": "B", "text": "A Route 53 Resolver outbound endpoint in the VPC" },
-      { "value": "C", "text": "A Route 53 public hosted zone for the private domain" },
-      { "value": "D", "text": "A Route 53 Resolver DNS Firewall rule set" }
+      {
+        "text": "A Route 53 public hosted zone for the private domain",
+        "value": "A"
+      },
+      {
+        "text": "A Route 53 Resolver DNS Firewall rule set",
+        "value": "B"
+      },
+      {
+        "text": "A Route 53 Resolver inbound endpoint in the VPC",
+        "value": "C"
+      },
+      {
+        "text": "A Route 53 Resolver outbound endpoint in the VPC",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The question asks specifically for on-premises queries entering the VPC, which is the inbound direction. Key A is correct because inbound Resolver endpoints allow DNS queries to your VPC from your on-premises network (or another VPC), letting on-premises servers resolve private-hosted-zone names. B fails because outbound endpoints allow queries from the VPC out to on-premises — the reverse direction, which is the second requirement but not what the question asks for. C fails because a public hosted zone is resolved over the public internet, not over the private Direct Connect path, and is not the mechanism for on-premises resolution of VPC-internal names. D fails because DNS Firewall filters and blocks domains; it does not answer DNS queries.",
     "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
     "confidence": "high",
@@ -170,28 +322,55 @@
     "node": "hybrid_integration",
     "stem": "A hospital must run a latency-sensitive imaging application on premises so patient data never leaves the building, while still using managed AWS APIs such as EC2, EBS, and RDS. Which option meets these requirements?",
     "options": [
-      { "value": "A", "text": "AWS Outposts racks installed in the hospital's data center" },
-      { "value": "B", "text": "AWS Local Zones for compute near the hospital's metro area" },
-      { "value": "C", "text": "Amazon EKS Anywhere on the hospital's own servers" },
-      { "value": "D", "text": "AWS Wavelength at a mobile edge location" }
+      {
+        "text": "AWS Wavelength at a mobile edge location",
+        "value": "A"
+      },
+      {
+        "text": "AWS Local Zones for compute near the hospital's metro area",
+        "value": "B"
+      },
+      {
+        "text": "AWS Outposts racks installed in the hospital's data center",
+        "value": "C"
+      },
+      {
+        "text": "Amazon EKS Anywhere on the hospital's own servers",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The binding constraints are on-premises data residency plus managed AWS APIs, which only Outposts provides. Key A is correct because Outposts extends AWS infrastructure, services, APIs, and tools to the customer premises, so the hospital runs EC2, EBS, and RDS locally while data stays on site. B fails because a Local Zone is an AWS-owned edge location in a metro — data leaves the hospital building, violating residency. C fails because EKS Anywhere provides self-managed Kubernetes only; it does not provide AWS-managed compute, storage, or RDS, so the managed-API requirement is unmet. D fails because Wavelength embeds AWS compute at a telecommunications provider's 5G edge for mobile latency, not on-premises data residency.",
     "source_url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
     "confidence": "high",
     "doc_quote": "AWS Outposts is a fully managed service that extends AWS infrastructure, services, APIs, and tools to customer premises."
   },
-
   {
     "node": "network_arch",
     "stem": "An organization runs 40 VPCs across many accounts and wants any VPC to reach any other through a single central hub with one place to manage routing and on-premises connectivity. Which design meets these requirements with the least management?",
     "options": [
-      { "value": "A", "text": "A Transit Gateway with all VPCs attached as spokes" },
-      { "value": "B", "text": "VPC peering between every pair of VPCs" },
-      { "value": "C", "text": "AWS PrivateLink endpoints between every pair of VPCs" },
-      { "value": "D", "text": "A Client VPN endpoint shared by all VPCs" }
+      {
+        "text": "A Transit Gateway with all VPCs attached as spokes",
+        "value": "A"
+      },
+      {
+        "text": "VPC peering between every pair of VPCs",
+        "value": "B"
+      },
+      {
+        "text": "AWS PrivateLink endpoints between every pair of VPCs",
+        "value": "C"
+      },
+      {
+        "text": "A Client VPN endpoint shared by all VPCs",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is any-to-any VPC connectivity through a central hub with centralized routing, which is the Transit Gateway model. Key A is correct because Transit Gateway is a network transit hub that interconnects VPCs and on-premises networks with a single place to manage attachments and route tables. B fails because VPC peering is point-to-point and non-transitive, requiring roughly 780 peering connections for 40 VPCs, which does not scale or centralize routing. C fails because PrivateLink is one-way service consumption over interface endpoints, not transitive any-to-any connectivity. D fails because Client VPN is for remote user access, not VPC-to-VPC routing.",
     "source_url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
     "confidence": "high",
@@ -201,12 +380,26 @@
     "node": "network_arch",
     "stem": "A platform team manages 200 VPCs across many accounts and must plan non-overlapping CIDR ranges, allocate them automatically by business rules, and track which ranges are in use. Which service meets these requirements?",
     "options": [
-      { "value": "A", "text": "Amazon VPC IP Address Manager (IPAM)" },
-      { "value": "B", "text": "AWS Organizations SCPs plus manual CIDR assignment" },
-      { "value": "C", "text": "AWS Resource Access Manager to share the CIDR ranges" },
-      { "value": "D", "text": "Amazon Route 53 hosted zones for each VPC" }
+      {
+        "text": "Amazon Route 53 hosted zones for each VPC",
+        "value": "A"
+      },
+      {
+        "text": "AWS Organizations SCPs plus manual CIDR assignment",
+        "value": "B"
+      },
+      {
+        "text": "Amazon VPC IP Address Manager (IPAM)",
+        "value": "C"
+      },
+      {
+        "text": "AWS Resource Access Manager to share the CIDR ranges",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is organization-wide CIDR planning, automatic allocation, and tracking, which is IPAM's purpose. Key A is correct because IPAM makes it easier to plan, track, and monitor IP addresses, and can automatically allocate CIDRs to VPCs using business rules. B fails because SCPs govern permissions, not address allocation, leaving manual assignment that cannot auto-allocate or track ranges. C fails because RAM shares existing resources across accounts; it does not plan, allocate, or track IP address space. D fails because Route 53 is a DNS service and does not manage VPC CIDR ranges.",
     "source_url": "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html",
     "confidence": "high",
@@ -216,12 +409,26 @@
     "node": "network_arch",
     "stem": "A company must inspect all traffic entering and leaving its VPC, including non-HTTP protocols and east-west traffic between subnets, using stateful intrusion-prevention rules and domain filtering. Which service meets these requirements?",
     "options": [
-      { "value": "A", "text": "AWS Network Firewall with stateful rule groups" },
-      { "value": "B", "text": "AWS WAF attached to the VPC's load balancers" },
-      { "value": "C", "text": "Security groups on every instance" },
-      { "value": "D", "text": "Network ACLs on every subnet" }
+      {
+        "text": "Network ACLs on every subnet",
+        "value": "A"
+      },
+      {
+        "text": "AWS Network Firewall with stateful rule groups",
+        "value": "B"
+      },
+      {
+        "text": "AWS WAF attached to the VPC's load balancers",
+        "value": "C"
+      },
+      {
+        "text": "Security groups on every instance",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is stateful IPS and domain filtering across all VPC traffic, including non-HTTP and east-west, which only Network Firewall provides. Key A is correct because Network Firewall is a stateful, managed network firewall and intrusion detection and prevention service that filters traffic at the VPC perimeter using Suricata-compatible rules and domain filtering. B fails because WAF inspects HTTP/HTTPS application traffic only; it cannot inspect non-HTTP protocols or east-west traffic at the network layer. C fails because security groups are stateful allow-lists per resource with no intrusion-prevention or domain-filtering capability. D fails because NACLs are stateless and cannot perform deep packet inspection or domain filtering.",
     "source_url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html",
     "confidence": "high",
@@ -231,28 +438,55 @@
     "node": "network_arch",
     "stem": "A trading application serves global users over TCP and needs two fixed anycast IP addresses and failover to a healthy Region within seconds, without waiting on DNS TTL propagation. Which service meets these requirements?",
     "options": [
-      { "value": "A", "text": "AWS Global Accelerator with a standard accelerator" },
-      { "value": "B", "text": "Amazon Route 53 with failover routing" },
-      { "value": "C", "text": "Amazon CloudFront in front of the application" },
-      { "value": "D", "text": "An Elastic Load Balancer with cross-zone balancing" }
+      {
+        "text": "Amazon Route 53 with failover routing",
+        "value": "A"
+      },
+      {
+        "text": "AWS Global Accelerator with a standard accelerator",
+        "value": "B"
+      },
+      {
+        "text": "An Elastic Load Balancer with cross-zone balancing",
+        "value": "C"
+      },
+      {
+        "text": "Amazon CloudFront in front of the application",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirements are fixed anycast IPs, generic TCP, and sub-second failover, which is Global Accelerator's profile. Key A is correct because Global Accelerator provides static anycast IP addresses from the AWS edge network and routes traffic over the AWS global network to the nearest healthy endpoint, reacting instantly to health changes. B fails because Route 53 is DNS-based, so failover depends on TTL and health-check intervals and cannot switch within seconds. C fails because CloudFront is an HTTP content-delivery cache, not a generic TCP accelerator with static anycast IPs for arbitrary applications. D fails because an Elastic Load Balancer is Regional and exposes regional addresses, not global anycast IPs with cross-Region failover.",
     "source_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
     "confidence": "high",
     "doc_quote": "By default, Global Accelerator provides you with static IP addresses that you associate with your accelerator. The static IP addresses are anycast from the AWS edge network."
   },
-
   {
     "node": "data_storage_db",
     "stem": "A global booking system uses a relational database with a single writer and needs a read-only copy near users in each Region, with cross-Region disaster recovery that fails over within minutes and sub-second replication. Which solution meets these requirements?",
     "options": [
-      { "value": "A", "text": "Amazon Aurora Global Database with secondary clusters per Region" },
-      { "value": "B", "text": "Amazon RDS Multi-AZ in the primary Region" },
-      { "value": "C", "text": "Amazon DynamoDB global tables for the relational schema" },
-      { "value": "D", "text": "Cross-Region read replicas with manual promotion" }
+      {
+        "text": "Amazon Aurora Global Database with secondary clusters per Region",
+        "value": "A"
+      },
+      {
+        "text": "Amazon DynamoDB global tables for the relational schema",
+        "value": "B"
+      },
+      {
+        "text": "Cross-Region read replicas with manual promotion",
+        "value": "C"
+      },
+      {
+        "text": "Amazon RDS Multi-AZ in the primary Region",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is a single-writer relational database with cross-Region read copies and fast managed failover, which is Aurora Global Database. Key A is correct because Aurora Global Database spans a primary cluster and up to 10 read-only secondary clusters in different Regions, with automatic synchronization and fast recovery from a Region-wide outage. B fails because RDS Multi-AZ provides high availability within one Region only, not cross-Region copies or Region failover. C fails because DynamoDB global tables are a NoSQL key-value store, the wrong data model for a relational schema. D fails because cross-Region read replicas are read-only and require manual promotion, not managed minutes-scale Region failover.",
     "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
     "confidence": "high",
@@ -262,12 +496,26 @@
     "node": "data_storage_db",
     "stem": "A gaming leaderboard on DynamoDB needs players in every Region to read and write locally with low latency, and any Region must keep serving writes if another Region fails. Which solution meets these requirements?",
     "options": [
-      { "value": "A", "text": "DynamoDB global tables with a replica in each Region" },
-      { "value": "B", "text": "Aurora Global Database with write forwarding enabled" },
-      { "value": "C", "text": "DynamoDB Accelerator (DAX) clusters in each Region" },
-      { "value": "D", "text": "DynamoDB Streams plus a custom cross-Region replicator" }
+      {
+        "text": "DynamoDB global tables with a replica in each Region",
+        "value": "A"
+      },
+      {
+        "text": "DynamoDB Accelerator (DAX) clusters in each Region",
+        "value": "B"
+      },
+      {
+        "text": "DynamoDB Streams plus a custom cross-Region replicator",
+        "value": "C"
+      },
+      {
+        "text": "Aurora Global Database with write forwarding enabled",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is multi-active writes in every Region, which only global tables provide. Key A is correct because DynamoDB global tables are a fully managed, multi-Region, multi-active feature in which any replica can serve reads and writes, giving local read and write performance and business continuity if a Region fails. B fails because Aurora Global Database is single-writer — secondary clusters are read-only, and write forwarding merely routes writes back to the one primary Region, so it is not multi-active. C fails because DAX is a single-Region in-memory cache for reads; it provides no cross-Region replication or multi-Region writes. D fails because a custom Streams replicator is unmanaged, adds operational overhead, and does not meet the fully managed requirement.",
     "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
     "confidence": "high",
@@ -277,12 +525,26 @@
     "node": "data_storage_db",
     "stem": "A real-time bidding app reads a small set of hot DynamoDB items millions of times per second, needs microsecond read latency, tolerates eventual consistency, and cannot rewrite its application code. Which solution meets these requirements?",
     "options": [
-      { "value": "A", "text": "DynamoDB Accelerator (DAX) in front of the table" },
-      { "value": "B", "text": "Amazon ElastiCache for Redis as a read cache" },
-      { "value": "C", "text": "DynamoDB auto scaling to raise read capacity" },
-      { "value": "D", "text": "An Aurora read replica for the hot items" }
+      {
+        "text": "Amazon ElastiCache for Redis as a read cache",
+        "value": "A"
+      },
+      {
+        "text": "DynamoDB auto scaling to raise read capacity",
+        "value": "B"
+      },
+      {
+        "text": "An Aurora read replica for the hot items",
+        "value": "C"
+      },
+      {
+        "text": "DynamoDB Accelerator (DAX) in front of the table",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The binding constraints are microsecond latency, eventual consistency, and no application rewrite. Key A is correct because DAX is a DynamoDB-compatible caching service that reduces eventually-consistent read latency from single-digit milliseconds to microseconds with minimal functional changes. B fails because ElastiCache requires the application to be rewritten to a different cache API, violating the no-code-change constraint. C fails because auto scaling increases throughput capacity but does not reduce per-request latency below single-digit milliseconds. D fails because Aurora is a relational engine, the wrong data model, and a read replica does not provide microsecond DynamoDB reads.",
     "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
     "confidence": "high",
@@ -292,12 +554,26 @@
     "node": "data_storage_db",
     "stem": "A company's central data lake on S3 is queried by Athena, Redshift Spectrum, and EMR. Analysts in different teams must be limited to specific rows and columns, and data must be shared across accounts with fine-grained control. Which service meets these requirements?",
     "options": [
-      { "value": "A", "text": "AWS Lake Formation permissions on the Glue Data Catalog" },
-      { "value": "B", "text": "IAM policies on the S3 buckets" },
-      { "value": "C", "text": "S3 bucket policies granting per-bucket access" },
-      { "value": "D", "text": "AWS KMS grants on the data-encryption keys" }
+      {
+        "text": "S3 bucket policies granting per-bucket access",
+        "value": "A"
+      },
+      {
+        "text": "AWS Lake Formation permissions on the Glue Data Catalog",
+        "value": "B"
+      },
+      {
+        "text": "IAM policies on the S3 buckets",
+        "value": "C"
+      },
+      {
+        "text": "AWS KMS grants on the data-encryption keys",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is row-, column-, and cell-level access control plus cross-account sharing over the data catalog, which is Lake Formation's model. Key A is correct because Lake Formation centrally governs and secures data-lake data on S3 and its metadata in the Glue Data Catalog, enforcing granular controls at the column, row, and cell levels across Athena, Redshift Spectrum, EMR, and Glue, and it supports cross-account sharing. B fails because IAM policies on S3 buckets operate at the bucket/object level and cannot express row- or column-level restrictions on table data. C fails because bucket policies are also coarse object-level controls, not fine-grained row/column permissions. D fails because KMS controls encryption-key access, not which rows and columns a query may return.",
     "source_url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
     "confidence": "high",

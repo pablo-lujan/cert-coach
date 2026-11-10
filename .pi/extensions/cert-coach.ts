@@ -247,8 +247,16 @@ const setupTool = defineTool({
     cert: Type.Optional(Type.String({ description: "Exam code, e.g. DP-600 or DP600" })),
   }),
   async execute(_id, params, _signal, _upd, ctx: ExtensionToolContext) {
-    const code = normCode(params.cert || "");
+    const typed = String(params.cert || "").trim().toUpperCase();
+    const code = normCode(typed);
     if (!code) fail("Pass cert, e.g. cert_setup({cert:'DP-600'}).");
+    // Exam code for the extractor. Preserve a dash the caller typed, otherwise
+    // insert one where the pattern is unambiguous. The old rule only handled
+    // "letters + 3 digits" (DP-600), so AWS codes with a letter-suffixed edition
+    // (SAP-C02, CLF-C02, SAA-C03) were injected as SAPC02 / CLFC02 / SAAC03.
+    const examCode = typed.includes("-")
+      ? typed.replace(/\s+/g, "")
+      : code.replace(/^([A-Z]{2,4})(\d{3})$/, "$1-$2");
     const dir = path.join(ctx.cwd, code);
     fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
 
@@ -257,7 +265,7 @@ const setupTool = defineTool({
       : path.join(ctx.cwd, "engine/extractor.js");
     let extractorWritten = false;
     if (exists(template)) {
-      const src = fs.readFileSync(template, "utf8").replace(/\{\{CERT\}\}/g, code.replace(/^([A-Z]{2,4})(\d{3})$/, "$1-$2"));
+      const src = fs.readFileSync(template, "utf8").replace(/\{\{CERT\}\}/g, examCode);
       fs.writeFileSync(path.join(dir, "extractor.js"), src, "utf8");
       extractorWritten = true;
     }

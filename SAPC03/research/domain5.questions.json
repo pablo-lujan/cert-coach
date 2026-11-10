@@ -3,12 +3,26 @@
     "node": "iac",
     "stem": "A company wants to define its AWS infrastructure in TypeScript using loops and conditionals, but it must keep the predictable, rollback-on-error deployments it already gets from CloudFormation. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Define the infrastructure with the AWS CDK in TypeScript and deploy it through AWS CloudFormation" },
-      { "value": "B", "text": "Author a JSON CloudFormation template that lists every resource and its properties explicitly" },
-      { "value": "C", "text": "Use AWS CodeDeploy to provision the resources from a TypeScript build artifact" },
-      { "value": "D", "text": "Use AWS OpsWorks to define the stack in TypeScript and apply it directly" }
+      {
+        "text": "Use AWS CodeDeploy to provision the resources from a TypeScript build artifact",
+        "value": "A"
+      },
+      {
+        "text": "Author a JSON CloudFormation template that lists every resource and its properties explicitly",
+        "value": "B"
+      },
+      {
+        "text": "Define the infrastructure with the AWS CDK in TypeScript and deploy it through AWS CloudFormation",
+        "value": "C"
+      },
+      {
+        "text": "Use AWS OpsWorks to define the stack in TypeScript and apply it directly",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is programming-language constructs plus CloudFormation's deployment guarantees, which is exactly the CDK. Key A is correct because the CDK lets you use loops and conditionals and then deploys through CloudFormation, retaining rollback-on-error. B is a declarative template that cannot express loops or conditionals in code. C is wrong because CodeDeploy deploys application revisions to compute targets; it does not provision infrastructure. D is wrong because OpsWorks is a configuration-management service, not a general IaC layer, and it does not ride on CloudFormation's deployment engine.",
     "source_url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
     "confidence": "high",
@@ -18,12 +32,26 @@
     "node": "iac",
     "stem": "A company must prevent non-compliant resources, such as public S3 buckets, from ever being provisioned, even by developers who deploy directly with CloudFormation. The check must run proactively at deployment time and block non-compliant changes. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Deploy a CloudFormation Hook that inspects resource configuration before provisioning and fails non-compliant operations" },
-      { "value": "B", "text": "Write an AWS Config rule that evaluates resources and marks them NON_COMPLIANT after creation" },
-      { "value": "C", "text": "Add a service control policy that denies s3:CreateBucket across the organization" },
-      { "value": "D", "text": "Schedule CloudFormation drift detection to find resources that changed outside CloudFormation" }
+      {
+        "text": "Write an AWS Config rule that evaluates resources and marks them NON_COMPLIANT after creation",
+        "value": "A"
+      },
+      {
+        "text": "Schedule CloudFormation drift detection to find resources that changed outside CloudFormation",
+        "value": "B"
+      },
+      {
+        "text": "Deploy a CloudFormation Hook that inspects resource configuration before provisioning and fails non-compliant operations",
+        "value": "C"
+      },
+      {
+        "text": "Add a service control policy that denies s3:CreateBucket across the organization",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is proactive, pre-provisioning validation, which is what CloudFormation Hooks do. Key A is correct because a Hook inspects resource configuration before provisioning and can fail the operation. B is reactive: Config rules evaluate resources after they exist, so a non-compliant bucket is already created. C denies a specific API action org-wide but cannot inspect resource configuration, so it is both too coarse and the wrong layer. D detects out-of-band changes after the fact; it does not prevent non-compliant provisioning.",
     "source_url": "https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/what-is-cloudformation-hooks.html",
     "confidence": "high",
@@ -33,12 +61,26 @@
     "node": "iac",
     "stem": "An operator manually edited an EC2 security group that is managed by a CloudFormation stack, and now stack updates fail. The team must discover exactly which resources no longer match the template and restore consistency. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Run CloudFormation drift detection on the stack, then re-sync the drifted resources to the template" },
-      { "value": "B", "text": "Delete the stack and re-create it from the template to guarantee a clean state" },
-      { "value": "C", "text": "Run AWS Config and mark the resources compliant by editing them in the console" },
-      { "value": "D", "text": "Update the template to match the manual change and redeploy the stack" }
+      {
+        "text": "Update the template to match the manual change and redeploy the stack",
+        "value": "A"
+      },
+      {
+        "text": "Delete the stack and re-create it from the template to guarantee a clean state",
+        "value": "B"
+      },
+      {
+        "text": "Run AWS Config and mark the resources compliant by editing them in the console",
+        "value": "C"
+      },
+      {
+        "text": "Run CloudFormation drift detection on the stack, then re-sync the drifted resources to the template",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The requirement is to identify and remediate out-of-band changes, which is drift detection followed by corrective action. Key A is correct because drift detection identifies resources changed outside CloudFormation and you then re-sync them to the template. B causes unnecessary downtime and does not first identify the drift. C reports configuration but does not restore template consistency. D codifies the unmanaged change into the template instead of remediating it, which hides the drift rather than fixing it.",
     "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
     "confidence": "high",
@@ -48,12 +90,26 @@
     "node": "iac",
     "stem": "An application needs database credentials that must be automatically rotated and must be accessible from a second AWS account. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Store the credentials in AWS Secrets Manager and enable automatic rotation" },
-      { "value": "B", "text": "Store the credentials as a SecureString parameter in Systems Manager Parameter Store" },
-      { "value": "C", "text": "Encrypt the credentials with AWS KMS and embed them in a CloudFormation template" },
-      { "value": "D", "text": "Store the credentials in AWS AppConfig and retrieve them at runtime" }
+      {
+        "text": "Store the credentials in AWS AppConfig and retrieve them at runtime",
+        "value": "A"
+      },
+      {
+        "text": "Encrypt the credentials with AWS KMS and embed them in a CloudFormation template",
+        "value": "B"
+      },
+      {
+        "text": "Store the credentials as a SecureString parameter in Systems Manager Parameter Store",
+        "value": "C"
+      },
+      {
+        "text": "Store the credentials in AWS Secrets Manager and enable automatic rotation",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Automatic rotation plus cross-account access is the Secrets Manager profile. Key A is correct because Secrets Manager is purpose-built for secrets and provides automatic rotation and replication. B stores secrets but Parameter Store has no automatic rotation, so the rotation requirement is unmet. C embeds secrets in a template (an anti-pattern) and KMS encryption alone does not rotate them. D is for deploying application configuration with validation and rollback, not for rotating secrets.",
     "source_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
     "confidence": "high",
@@ -63,12 +119,26 @@
     "node": "iac",
     "stem": "A company must deploy an identical IAM role and VPC configuration into 40 accounts across three AWS Regions, and must roll out future updates to all of them from one place. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Create a CloudFormation StackSet and deploy the template to the target accounts and Regions" },
-      { "value": "B", "text": "Copy the template into each account and run 120 separate CloudFormation stacks" },
-      { "value": "C", "text": "Use AWS Control Tower to deploy the resources into each account individually" },
-      { "value": "D", "text": "Use AWS Service Catalog to share the template and have each account launch it" }
+      {
+        "text": "Use AWS Control Tower to deploy the resources into each account individually",
+        "value": "A"
+      },
+      {
+        "text": "Create a CloudFormation StackSet and deploy the template to the target accounts and Regions",
+        "value": "B"
+      },
+      {
+        "text": "Use AWS Service Catalog to share the template and have each account launch it",
+        "value": "C"
+      },
+      {
+        "text": "Copy the template into each account and run 120 separate CloudFormation stacks",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is a single, centralized, multi-account, multi-Region rollout with later updates, which is StackSets. Key A is correct because a StackSet deploys one template across accounts and Regions in a single operation and propagates future updates. B is manual per-account/per-Region work with no centralized control. C governs and manages accounts but does not deploy a resource template across them. D lets each account launch its own copy of a product, so there is no single centralized rollout of updates.",
     "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html",
     "confidence": "high",
@@ -78,12 +148,26 @@
     "node": "cicd_devsecops",
     "stem": "A team commits code to a source repository and wants every commit to automatically flow through source, build, test, and deploy stages with a visible pipeline. Which service should own the orchestration of these stages?",
     "options": [
-      { "value": "A", "text": "AWS CodePipeline" },
-      { "value": "B", "text": "AWS CodeBuild" },
-      { "value": "C", "text": "AWS CodeDeploy" },
-      { "value": "D", "text": "AWS CodeCommit" }
+      {
+        "text": "AWS CodePipeline",
+        "value": "A"
+      },
+      {
+        "text": "AWS CodeBuild",
+        "value": "B"
+      },
+      {
+        "text": "AWS CodeDeploy",
+        "value": "C"
+      },
+      {
+        "text": "AWS CodeCommit",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is orchestration of the release stages, which is CodePipeline's job. Key A is correct because CodePipeline models and automates the steps required to release software. B compiles and tests code but does not orchestrate a multi-stage release. C performs the deploy action only, not the full stage chain. D is the source repository, not an orchestrator.",
     "source_url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
     "confidence": "high",
@@ -93,12 +177,26 @@
     "node": "cicd_devsecops",
     "stem": "A company builds container images in Amazon ECR and wants continuous scanning for vulnerabilities in both the operating system and the programming-language packages, with results updated as new CVEs appear. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Enable ECR Enhanced scanning, which integrates with Amazon Inspector" },
-      { "value": "B", "text": "Enable ECR Basic scanning on push" },
-      { "value": "C", "text": "Run Amazon GuardDuty to scan the container images" },
-      { "value": "D", "text": "Run AWS Shield Advanced to inspect the images at build time" }
+      {
+        "text": "Run Amazon GuardDuty to scan the container images",
+        "value": "A"
+      },
+      {
+        "text": "Run AWS Shield Advanced to inspect the images at build time",
+        "value": "B"
+      },
+      {
+        "text": "Enable ECR Enhanced scanning, which integrates with Amazon Inspector",
+        "value": "C"
+      },
+      {
+        "text": "Enable ECR Basic scanning on push",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is continuous, dual-scope (OS plus language-package) scanning that updates as CVEs appear, which is Enhanced scanning. Key A is correct because Enhanced scanning integrates with Inspector for automated, continuous scanning of OS and language-package vulnerabilities. B scans only the OS and only on push or manual scan, not continuously across language packages. C is threat detection for accounts and workloads, not image vulnerability scanning. D is DDoS protection, not image inspection.",
     "source_url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html",
     "confidence": "high",
@@ -108,12 +206,26 @@
     "node": "cicd_devsecops",
     "stem": "A pipeline in a tooling account must deploy a CodeDeploy application that lives in a separate production account. The production account must grant least-privilege access without sharing any long-term credentials. Which configuration meets these requirements MOST securely?",
     "options": [
-      { "value": "A", "text": "In the production account, create an IAM role the pipeline's service role can assume, with only the needed CodeDeploy and S3 permissions" },
-      { "value": "B", "text": "Copy the tooling account's access keys into the production account's CodeDeploy configuration" },
-      { "value": "C", "text": "Grant the pipeline the production account's root credentials so it can deploy" },
-      { "value": "D", "text": "Run the deployment with the same service role the pipeline uses in the tooling account" }
+      {
+        "text": "In the production account, create an IAM role the pipeline's service role can assume, with only the needed CodeDeploy and S3 permissions",
+        "value": "A"
+      },
+      {
+        "text": "Run the deployment with the same service role the pipeline uses in the tooling account",
+        "value": "B"
+      },
+      {
+        "text": "Copy the tooling account's access keys into the production account's CodeDeploy configuration",
+        "value": "C"
+      },
+      {
+        "text": "Grant the pipeline the production account's root credentials so it can deploy",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is cross-account role delegation with least privilege. Key A is correct because the production account creates a role whose trust policy lets the pipeline's service role assume it, scoped to the needed resources. B shares static credentials, which is exactly what the requirement forbids. C grants root access, which is over-privileged and unsafe. D reuses the tooling account's own role, which cannot act on resources in the production account.",
     "source_url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html",
     "confidence": "high",
@@ -123,12 +235,26 @@
     "node": "cicd_devsecops",
     "stem": "Before promoting a new foundation model to production, a team must automatically validate that the model's generated responses meet quality standards by using a second LLM to score each response. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Create an Amazon Bedrock model evaluation job that uses a judge model" },
-      { "value": "B", "text": "Configure Amazon SageMaker Model Monitor to score the model's outputs" },
-      { "value": "C", "text": "Use AWS Config rules to evaluate each inference response" },
-      { "value": "D", "text": "Use Amazon Inspector to assess the model's response quality" }
+      {
+        "text": "Create an Amazon Bedrock model evaluation job that uses a judge model",
+        "value": "A"
+      },
+      {
+        "text": "Configure Amazon SageMaker Model Monitor to score the model's outputs",
+        "value": "B"
+      },
+      {
+        "text": "Use Amazon Inspector to assess the model's response quality",
+        "value": "C"
+      },
+      {
+        "text": "Use AWS Config rules to evaluate each inference response",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is LLM-based scoring of model outputs, which is Bedrock's judge-model evaluation. Key A is correct because a judge-model job scores responses using a second LLM. B monitors data and model drift, not response scoring by an LLM (and Model Monitor is no longer open to new customers). C evaluates resource configuration compliance, not model output quality. D scans for software vulnerabilities, not LLM response quality.",
     "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
     "confidence": "high",
@@ -138,12 +264,26 @@
     "node": "cicd_devsecops",
     "stem": "A company must deploy a new version of an EC2 application with the ability to roll back instantly by rerouting traffic to the previous environment, and it must test the new version in a full replacement environment first. Which deployment strategy meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "A CodeDeploy blue/green deployment that reroutes traffic to a replacement environment" },
-      { "value": "B", "text": "A CodeDeploy in-place deployment that updates each instance one at a time" },
-      { "value": "C", "text": "A CodeDeploy in-place deployment that updates all instances at once" },
-      { "value": "D", "text": "A manual redeploy of the previous AMI after a failed release" }
+      {
+        "text": "A CodeDeploy in-place deployment that updates all instances at once",
+        "value": "A"
+      },
+      {
+        "text": "A manual redeploy of the previous AMI after a failed release",
+        "value": "B"
+      },
+      {
+        "text": "A CodeDeploy in-place deployment that updates each instance one at a time",
+        "value": "C"
+      },
+      {
+        "text": "A CodeDeploy blue/green deployment that reroutes traffic to a replacement environment",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The requirement is a separate, testable replacement environment plus instant traffic-based rollback, which is blue/green. Key A is correct because blue/green provisions a replacement environment, reroutes traffic to it, and can route traffic back to the original environment for a fast rollback. B and C update the same instances in place, so rolling back means redeploying the previous version, not rerouting traffic. D is manual and slow, failing both the instant-rollback and least-overhead requirements.",
     "source_url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
     "confidence": "high",
@@ -153,12 +293,26 @@
     "node": "observability",
     "stem": "A microservices application on Lambda and ECS is experiencing high latency, but the team cannot tell which downstream call in the request path is slow. They need an end-to-end view of each request and its calls across services. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Instrument the application with AWS X-Ray and use the trace map to find the slow downstream call" },
-      { "value": "B", "text": "Query CloudWatch Logs Insights for error messages in each service" },
-      { "value": "C", "text": "Enable VPC Flow Logs to capture traffic between the services" },
-      { "value": "D", "text": "Enable AWS CloudTrail to record the API calls between the services" }
+      {
+        "text": "Instrument the application with AWS X-Ray and use the trace map to find the slow downstream call",
+        "value": "A"
+      },
+      {
+        "text": "Enable AWS CloudTrail to record the API calls between the services",
+        "value": "B"
+      },
+      {
+        "text": "Query CloudWatch Logs Insights for error messages in each service",
+        "value": "C"
+      },
+      {
+        "text": "Enable VPC Flow Logs to capture traffic between the services",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is an end-to-end request path across services, which is distributed tracing. Key A is correct because X-Ray traces each request and its downstream calls, and the trace map pinpoints the slow call. B shows log events but not the cross-service request path. C captures IP-level traffic metadata, not application request paths. D records management API calls, not request latency across microservices.",
     "source_url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     "confidence": "high",
@@ -168,12 +322,26 @@
     "node": "observability",
     "stem": "A company runs services on Amazon EKS and needs to collect and aggregate container metrics such as CPU, memory, and network, plus logs, at the cluster, node, pod, and service level, with minimal setup. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Enable CloudWatch Container Insights for the cluster" },
-      { "value": "B", "text": "Install and manage a self-hosted Prometheus and Grafana stack" },
-      { "value": "C", "text": "Enable AWS CloudTrail for the cluster" },
-      { "value": "D", "text": "Enable Amazon GuardDuty for the cluster" }
+      {
+        "text": "Enable Amazon GuardDuty for the cluster",
+        "value": "A"
+      },
+      {
+        "text": "Install and manage a self-hosted Prometheus and Grafana stack",
+        "value": "B"
+      },
+      {
+        "text": "Enable CloudWatch Container Insights for the cluster",
+        "value": "C"
+      },
+      {
+        "text": "Enable AWS CloudTrail for the cluster",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is aggregated container metrics and logs with minimal setup, which is Container Insights. Key A is correct because Container Insights collects, aggregates, and summarizes container metrics and logs. B requires the team to operate its own monitoring stack, the opposite of minimal setup. C records API calls for audit, not container metrics. D is threat detection, not metric collection.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html",
     "confidence": "high",
@@ -183,12 +351,26 @@
     "node": "observability",
     "stem": "A security team must centralize production logs from many AWS accounts into one account for analysis, and retain the logs for seven years at low cost. Which solution meets these requirements MOST cost-effectively?",
     "options": [
-      { "value": "A", "text": "Use CloudWatch Logs cross-account subscriptions to stream logs to a central Firehose that writes to S3, with a lifecycle rule to archive to S3 Glacier" },
-      { "value": "B", "text": "Have each account run its own CloudWatch Logs Insights queries and email monthly reports" },
-      { "value": "C", "text": "Copy the logs from each account to a shared EBS volume and snapshot it monthly" },
-      { "value": "D", "text": "Store only CloudTrail events and query them with Athena on demand" }
+      {
+        "text": "Have each account run its own CloudWatch Logs Insights queries and email monthly reports",
+        "value": "A"
+      },
+      {
+        "text": "Store only CloudTrail events and query them with Athena on demand",
+        "value": "B"
+      },
+      {
+        "text": "Use CloudWatch Logs cross-account subscriptions to stream logs to a central Firehose that writes to S3, with a lifecycle rule to archive to S3 Glacier",
+        "value": "C"
+      },
+      {
+        "text": "Copy the logs from each account to a shared EBS volume and snapshot it monthly",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is centralization plus cheap long-term retention, which is cross-account subscriptions into S3 with lifecycle archival. Key A is correct because cross-account subscriptions deliver logs to a central Firehose into S3, and a lifecycle rule tiers them to Glacier for low-cost archival. B leaves logs decentralized, so there is no central analysis. C is manual, per-volume, and expensive for seven years. D covers only management events in CloudTrail, not all application logs.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CrossAccountSubscriptions.html",
     "confidence": "high",
@@ -198,12 +380,26 @@
     "node": "observability",
     "stem": "When a critical metric breaches a threshold, the team must be notified immediately and an operational item must be opened in Systems Manager. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "A CloudWatch alarm that sends an SNS notification and creates a Systems Manager OpsItem or incident" },
-      { "value": "B", "text": "A CloudTrail trail that emails an administrator on each metric event" },
-      { "value": "C", "text": "An AWS Config rule that publishes the metric to an SNS topic" },
-      { "value": "D", "text": "A CloudWatch dashboard widget that highlights the breached metric" }
+      {
+        "text": "A CloudWatch dashboard widget that highlights the breached metric",
+        "value": "A"
+      },
+      {
+        "text": "A CloudTrail trail that emails an administrator on each metric event",
+        "value": "B"
+      },
+      {
+        "text": "A CloudWatch alarm that sends an SNS notification and creates a Systems Manager OpsItem or incident",
+        "value": "C"
+      },
+      {
+        "text": "An AWS Config rule that publishes the metric to an SNS topic",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "The requirement is notify-plus-record, which is a CloudWatch alarm action. Key A is correct because an alarm's action can send an SNS notification and create a Systems Manager OpsItem or incident. B records API calls; CloudTrail does not alarm on metrics or send threshold notifications. C evaluates resource compliance, not metric thresholds. D visualizes the metric but neither notifies nor opens an operational item.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
     "confidence": "high",
@@ -213,12 +409,26 @@
     "node": "observability",
     "stem": "A company runs a generative AI agent whose responses can be well-formed yet factually wrong, so error-rate metrics alone miss the problem. The team needs to score response quality and watch it alongside latency and errors. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Use CloudWatch Omni evaluators to score agent response quality on the same trace as latency and errors" },
-      { "value": "B", "text": "Rely on standard CloudWatch error-rate metrics for the agent" },
-      { "value": "C", "text": "Use Amazon Inspector to score each agent response" },
-      { "value": "D", "text": "Use AWS Config rules to validate the agent's output correctness" }
+      {
+        "text": "Rely on standard CloudWatch error-rate metrics for the agent",
+        "value": "A"
+      },
+      {
+        "text": "Use Amazon Inspector to score each agent response",
+        "value": "B"
+      },
+      {
+        "text": "Use AWS Config rules to validate the agent's output correctness",
+        "value": "C"
+      },
+      {
+        "text": "Use CloudWatch Omni evaluators to score agent response quality on the same trace as latency and errors",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The requirement is to catch wrong-but-well-formed responses, which error rates cannot see, and to correlate it with latency and errors. Key A is correct because CloudWatch Omni scores response quality with evaluators on the same trace. B only sees errors, so a clean-but-wrong response is invisible to it. C scans for software vulnerabilities, not LLM output quality. D evaluates resource configuration, not agent output.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
     "confidence": "high",
@@ -228,12 +438,26 @@
     "node": "operational_automation",
     "stem": "A workload has regular daily spikes whose size varies day to day, and new instances take several minutes to initialize. The team must add capacity in advance of each forecasted spike without overprovisioning. Which scaling approach meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Configure Amazon EC2 Auto Scaling predictive scaling" },
-      { "value": "B", "text": "Configure a target tracking scaling policy on average CPU utilization" },
-      { "value": "C", "text": "Configure a scheduled scaling action for a fixed capacity every morning" },
-      { "value": "D", "text": "Configure a step scaling policy that adds instances after CPU exceeds a threshold" }
+      {
+        "text": "Configure Amazon EC2 Auto Scaling predictive scaling",
+        "value": "A"
+      },
+      {
+        "text": "Configure a target tracking scaling policy on average CPU utilization",
+        "value": "B"
+      },
+      {
+        "text": "Configure a scheduled scaling action for a fixed capacity every morning",
+        "value": "C"
+      },
+      {
+        "text": "Configure a step scaling policy that adds instances after CPU exceeds a threshold",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is to size and launch capacity in advance of a forecasted spike, which is predictive scaling. Key A is correct because predictive scaling forecasts daily or weekly patterns and launches capacity ahead of the load. B and D are dynamic policies that react only after the metric moves, so they add capacity too late for a slow-to-initialize workload. C adds capacity in advance but at a fixed size, so it cannot match a spike whose size varies, causing over- or under-provisioning.",
     "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
     "confidence": "high",
@@ -243,12 +467,26 @@
     "node": "operational_automation",
     "stem": "An application behind an Application Load Balancer must automatically replace any EC2 instance whose application stops responding, without manual intervention. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Put the instances in an Auto Scaling group with ELB health checks so impaired instances are replaced" },
-      { "value": "B", "text": "Set a CloudWatch alarm that emails the team when an instance fails" },
-      { "value": "C", "text": "Enable detailed monitoring on each instance" },
-      { "value": "D", "text": "Enable EC2 status checks and review them daily in the console" }
+      {
+        "text": "Put the instances in an Auto Scaling group with ELB health checks so impaired instances are replaced",
+        "value": "A"
+      },
+      {
+        "text": "Enable detailed monitoring on each instance",
+        "value": "B"
+      },
+      {
+        "text": "Set a CloudWatch alarm that emails the team when an instance fails",
+        "value": "C"
+      },
+      {
+        "text": "Enable EC2 status checks and review them daily in the console",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is automatic, health-check-driven replacement, which Auto Scaling provides. Key A is correct because Auto Scaling monitors health and replaces impaired instances to maintain desired capacity. B notifies but does not replace anything. C gathers more metrics but takes no action. D requires a human to review status and act, which is manual intervention.",
     "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
     "confidence": "high",
@@ -258,12 +496,26 @@
     "node": "operational_automation",
     "stem": "When a database runs out of storage, the team must automatically run a remediation that adds capacity, with an optional approval step and rate controls, triggered by the alarm event. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Trigger a Systems Manager Automation runbook from an EventBridge rule when the alarm fires" },
-      { "value": "B", "text": "Send an SNS notification to an on-call engineer who runs the remediation manually" },
-      { "value": "C", "text": "Run a cron job on an EC2 instance that polls the database every minute" },
-      { "value": "D", "text": "Use AWS Backup to restore the database when storage is exhausted" }
+      {
+        "text": "Run a cron job on an EC2 instance that polls the database every minute",
+        "value": "A"
+      },
+      {
+        "text": "Trigger a Systems Manager Automation runbook from an EventBridge rule when the alarm fires",
+        "value": "B"
+      },
+      {
+        "text": "Send an SNS notification to an on-call engineer who runs the remediation manually",
+        "value": "C"
+      },
+      {
+        "text": "Use AWS Backup to restore the database when storage is exhausted",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "The requirement is an event-triggered, automated runbook with approvals and rate controls, which is SSM Automation as an EventBridge target. Key A is correct because Automation runbooks are supported EventBridge targets, so the alarm event starts the remediation. B is manual and depends on a person being available. C is a self-managed polling cron with operational overhead and a single point of failure. D restores a backup, which does not add storage capacity and is not the event-triggered runbook asked for.",
     "source_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html",
     "confidence": "high",
@@ -273,12 +525,26 @@
     "node": "operational_automation",
     "stem": "A service calls a downstream API that returns intermittent throttling and 5xx errors. Retries must avoid synchronized retry storms, and when the downstream is down for a sustained period the client must fail fast instead of retrying indefinitely. Which retry design meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Exponential backoff with full jitter, plus a retry quota that stops retrying when tokens are exhausted" },
-      { "value": "B", "text": "Fixed-interval retries that repeat every second indefinitely" },
-      { "value": "C", "text": "Retry every request immediately with no delay" },
-      { "value": "D", "text": "Exponential backoff without jitter" }
+      {
+        "text": "Exponential backoff without jitter",
+        "value": "A"
+      },
+      {
+        "text": "Retry every request immediately with no delay",
+        "value": "B"
+      },
+      {
+        "text": "Fixed-interval retries that repeat every second indefinitely",
+        "value": "C"
+      },
+      {
+        "text": "Exponential backoff with full jitter, plus a retry quota that stops retrying when tokens are exhausted",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The requirement has two parts: spread retries (jitter) and fail fast on sustained failure (retry quota). Key A is correct because exponential backoff with full jitter randomizes retry timing to avoid the thundering herd, and the retry quota stops retrying when tokens are exhausted. B floods the dependency forever. C amplifies load on an already-failing service. D backs off but without jitter, so many clients still retry in lockstep and form a retry storm.",
     "source_url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
     "confidence": "high",
@@ -288,12 +554,26 @@
     "node": "operational_automation",
     "stem": "A workload's growth is approaching an AWS service quota, such as the number of EC2 instances per Region, and the team must track utilization and request an increase before deployments stall. Which solution meets these requirements MOST operationally efficient?",
     "options": [
-      { "value": "A", "text": "Use AWS Service Quotas to view the quota, monitor utilization, and request an increase" },
-      { "value": "B", "text": "Use AWS Trusted Advisor to change the quota directly" },
-      { "value": "C", "text": "Use AWS Budgets to raise the service limit" },
-      { "value": "D", "text": "Use Amazon CloudWatch to edit the account's service limits" }
+      {
+        "text": "Use AWS Service Quotas to view the quota, monitor utilization, and request an increase",
+        "value": "A"
+      },
+      {
+        "text": "Use AWS Budgets to raise the service limit",
+        "value": "B"
+      },
+      {
+        "text": "Use Amazon CloudWatch to edit the account's service limits",
+        "value": "C"
+      },
+      {
+        "text": "Use AWS Trusted Advisor to change the quota directly",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "The requirement is to view, monitor, and raise a service quota, which is Service Quotas' job. Key A is correct because Service Quotas lets you look up quotas and request increases from a central location. B surfaces service-limit recommendations, but the increase is requested through Service Quotas, not changed inside Trusted Advisor. C tracks cost and usage against budgets, not service limits. D can alarm on the SERVICE_QUOTA metric but does not request or change limits.",
     "source_url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html",
     "confidence": "high",

@@ -335,6 +335,31 @@
   );
   previewEl.textContent = `Páginas ${pagesProcessed}/${totalPaginas} · ${preguntasJSON.length} preguntas`;
 
+  // ── census: what did the site actually give us? ───────────────────────────
+  // A run against a listing, login or search page used to produce a perfectly
+  // valid-looking JSON with `questions: []`, discovered hours later. Refuse.
+  const census = preguntasJSON.reduce((acc, q) => {
+    acc[q.type] = (acc[q.type] || 0) + 1;
+    if (!q.answer || !q.answer.length) acc.withoutAnswer = (acc.withoutAnswer || 0) + 1;
+    if (q.images && q.images.length) acc.withImages = (acc.withImages || 0) + 1;
+    if (q.selects && q.selects.length) acc.withSelects = (acc.withSelects || 0) + 1;
+    return acc;
+  }, {});
+  const warnings = [];
+  if (!preguntasJSON.length) {
+    warnings.push("No questions parsed. Likely causes: this is not a question page (listing/search/login), the exam is not listed on the site yet, or the free account cannot open it.");
+  } else if (preguntasJSON.length < 5) {
+    warnings.push(`Only ${preguntasJSON.length} question(s) parsed — below the 5 this pipeline expects before a bank is usable.`);
+  }
+  if (census.withoutAnswer) warnings.push(`${census.withoutAnswer} item(s) have no parsed answer key; they stay study-only until verified or authored.`);
+
+  if (!preguntasJSON.length) {
+    setStatus(`❌ 0 preguntas · ${certificacion}<br><small>${warnings[0]}</small>`);
+    console.error(`[${certificacion}] 0 questions parsed.`, { totalSitio, totalPaginas, pagesProcessed, stopReason });
+    console.error("Check that you are on a question page of this exam, not a listing or login page.");
+    return; // never hand back an empty bank
+  }
+
   // ── download one file ─────────────────────────────────────────────────────
   const versiones = preguntasJSON.map((q) => q.examVersion).filter(Boolean);
   const payload = {
@@ -343,6 +368,8 @@
     examVersion: versiones[0] || null,
     sourceUrl: location.href,
     extractedAt: new Date().toISOString(),
+    census,
+    warnings,
     pages: { total: totalSitio, target: totalPaginas, processed: pagesProcessed, complete: targetComplete, full, stopReason },
     questions: preguntasJSON,
   };
@@ -367,10 +394,15 @@
     download(`<meta charset="utf-8"><h1>${certificacion}</h1>${bancoConSolucionesHTML}`, `${certificacionLimpia}_Con_Soluciones.html`);
   }
 
+  const censusText = Object.entries(census)
+    .filter(([k]) => ["mcq", "multi", "dropdown", "image", "unknown"].includes(k))
+    .map(([k, v]) => `${k}:${v}`)
+    .join(" ");
   console.log(
-    `%c${targetComplete ? "COMPLETO" : "PARCIAL"}: ${preguntasJSON.length} preguntas · ${pagesProcessed}/${totalPaginas} páginas · ${certificacion}`,
+    `%c${targetComplete ? "COMPLETO" : "PARCIAL"}: ${preguntasJSON.length} preguntas · ${pagesProcessed}/${totalPaginas} páginas · ${certificacion} · ${censusText}`,
     "color:#89b837;font-weight:bold"
   );
+  if (warnings.length) console.warn(`[${certificacion}] warnings:`, warnings);
   if (!targetComplete) console.warn("El banco está incompleto. El pipeline lo marcará como parcial; no lo trates como cobertura total.");
   else if (!full) console.warn(`Extracción de la mitad gratuita (${pagesProcessed}/${totalSitio} páginas). Para el examen completo, usa una cuenta con acceso y MAX_PAGES.`);
 })();

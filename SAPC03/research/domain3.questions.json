@@ -3,12 +3,26 @@
     "node": "pricing_models",
     "stem": "A company runs a 24/7 steady-state EC2 fleet that cannot tolerate interruption, but it frequently modernizes instance types across several families and Regions. Which purchase option minimizes cost while preserving that flexibility?",
     "options": [
-      { "value": "A", "text": "Compute Savings Plans" },
-      { "value": "B", "text": "EC2 Instance Savings Plans" },
-      { "value": "C", "text": "Reserved Instances" },
-      { "value": "D", "text": "Spot Instances" }
+      {
+        "text": "Reserved Instances",
+        "value": "A"
+      },
+      {
+        "text": "EC2 Instance Savings Plans",
+        "value": "B"
+      },
+      {
+        "text": "Spot Instances",
+        "value": "C"
+      },
+      {
+        "text": "Compute Savings Plans",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Compute Savings Plans are correct because they commit a $/hour usage amount, not a configuration, so the discount follows the workload even as instance families and Regions change. EC2 Instance Savings Plans lock the commitment to one instance family in one Region, so modernization breaks coverage. Reserved Instances lock instance type + Region (only justified when you also need a capacity reservation). Spot Instances violate the 'cannot tolerate interruption' constraint.",
     "source_url": "https://aws.amazon.com/savingsplans/compute-pricing/",
     "confidence": "high",
@@ -18,12 +32,26 @@
     "node": "pricing_models",
     "stem": "A company runs a nightly batch job that pulls work from a queue. The job is stateless, retryable, and individual runs can be interrupted and restarted without data loss. Which compute purchase option meets these requirements MOST cost-effectively?",
     "options": [
-      { "value": "A", "text": "Spot Instances" },
-      { "value": "B", "text": "On-Demand Instances" },
-      { "value": "C", "text": "Reserved Instances" },
-      { "value": "D", "text": "Dedicated Hosts" }
+      {
+        "text": "Reserved Instances",
+        "value": "A"
+      },
+      {
+        "text": "Dedicated Hosts",
+        "value": "B"
+      },
+      {
+        "text": "Spot Instances",
+        "value": "C"
+      },
+      {
+        "text": "On-Demand Instances",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Spot Instances are correct because the workload is stateless and interruptible, which is exactly the profile Spot rewards with the deepest discount. On-Demand Instances work but carry no discount. Reserved Instances commit 1-3 years of steady usage, wasting money on a job that runs only nightly. Dedicated Hosts are for per-socket licensing, the most expensive option here.",
     "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
     "confidence": "high",
@@ -33,12 +61,26 @@
     "node": "pricing_models",
     "stem": "A team builds an event-driven workflow that executes millions of times per month, each run lasting a few seconds and making a single API call. Which Step Functions workflow type minimizes cost for this high-volume, short-duration pattern?",
     "options": [
-      { "value": "A", "text": "Express Workflows" },
-      { "value": "B", "text": "Standard Workflows" },
-      { "value": "C", "text": "Standard Workflows with retries disabled" },
-      { "value": "D", "text": "Either type; they cost the same" }
+      {
+        "text": "Standard Workflows with retries disabled",
+        "value": "A"
+      },
+      {
+        "text": "Standard Workflows",
+        "value": "B"
+      },
+      {
+        "text": "Express Workflows",
+        "value": "C"
+      },
+      {
+        "text": "Either type; they cost the same",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Express Workflows are correct because they bill per request plus duration, which is cheap for millions of sub-second runs. Standard Workflows bill per state transition regardless of duration, so millions of executions each pay for every step — far more expensive. Disabling retries only removes one potential extra transition; the per-transition model remains. 'They cost the same' is false: the two types use entirely different meters.",
     "source_url": "https://aws.amazon.com/step-functions/pricing/",
     "confidence": "high",
@@ -48,12 +90,26 @@
     "node": "pricing_models",
     "stem": "A company wants to lower the On-Demand cost of its always-on, CPU-bound container workloads on x86-based instances without signing any 1- or 3-year commitment. Which change meets these requirements MOST cost-effectively?",
     "options": [
-      { "value": "A", "text": "Migrate to Graviton-based instances" },
-      { "value": "B", "text": "Purchase Reserved Instances" },
-      { "value": "C", "text": "Run the workload on Spot Instances" },
-      { "value": "D", "text": "Purchase a Compute Savings Plan" }
+      {
+        "text": "Purchase Reserved Instances",
+        "value": "A"
+      },
+      {
+        "text": "Run the workload on Spot Instances",
+        "value": "B"
+      },
+      {
+        "text": "Migrate to Graviton-based instances",
+        "value": "C"
+      },
+      {
+        "text": "Purchase a Compute Savings Plan",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Graviton-based instances are correct: they cost up to 20% less than comparable x86 with no commitment, and the workload is always-on (so Spot is out) and commitment-free (so Reserved Instances and Savings Plans are out). Reserved Instances and Compute Savings Plans both reduce cost but require a 1- or 3-year commitment, which the constraint forbids. Spot Instances are interruptible, so they fail the always-on requirement.",
     "source_url": "https://aws.amazon.com/ec2/graviton/",
     "confidence": "high",
@@ -63,12 +119,26 @@
     "node": "network_cost",
     "stem": "EC2 instances in a private subnet download large objects from Amazon S3 through a NAT gateway, and the team is surprised by a growing monthly NAT bill. Which change eliminates the NAT data-processing charge while keeping traffic private?",
     "options": [
-      { "value": "A", "text": "Route S3 traffic through a gateway VPC endpoint" },
-      { "value": "B", "text": "Add a second NAT gateway in another AZ" },
-      { "value": "C", "text": "Replace the NAT gateway with a Regional NAT gateway" },
-      { "value": "D", "text": "Move the instances to a public subnet" }
+      {
+        "text": "Move the instances to a public subnet",
+        "value": "A"
+      },
+      {
+        "text": "Route S3 traffic through a gateway VPC endpoint",
+        "value": "B"
+      },
+      {
+        "text": "Replace the NAT gateway with a Regional NAT gateway",
+        "value": "C"
+      },
+      {
+        "text": "Add a second NAT gateway in another AZ",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "A gateway VPC endpoint is correct: it reaches S3 over the private network with no hourly and no per-GB data-processing charge, so the NAT data-processing cost disappears. Adding a second NAT gateway doubles hourly cost and adds data processing. A Regional NAT gateway still bills hourly per AZ plus per-GB data processing. Moving to a public subnet drops the NAT fee but routes egress through an internet gateway (losing private connectivity and still incurring data transfer).",
     "source_url": "https://aws.amazon.com/vpc/pricing/",
     "confidence": "high",
@@ -78,12 +148,26 @@
     "node": "network_cost",
     "stem": "A video platform serves a popular live stream through CloudFront from an origin that performs just-in-time packaging, and duplicate requests from many edge locations are inflating origin costs. Which change reduces the number of requests that reach the origin?",
     "options": [
-      { "value": "A", "text": "Enable CloudFront Origin Shield" },
-      { "value": "B", "text": "Add a second origin for failover" },
-      { "value": "C", "text": "Disable the regional edge cache" },
-      { "value": "D", "text": "Require signed URLs on the stream" }
+      {
+        "text": "Add a second origin for failover",
+        "value": "A"
+      },
+      {
+        "text": "Require signed URLs on the stream",
+        "value": "B"
+      },
+      {
+        "text": "Disable the regional edge cache",
+        "value": "C"
+      },
+      {
+        "text": "Enable CloudFront Origin Shield",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Origin Shield is correct: it inserts an extra caching layer so concurrent requests for the same uncached object are consolidated into as few as one origin request, cutting origin load and just-in-time packaging cost. A second origin only adds failover redundancy, not request consolidation. Disabling the regional edge cache removes a caching layer and increases origin hits. Signed URLs control access, not request volume or cost.",
     "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html",
     "confidence": "high",
@@ -93,12 +177,26 @@
     "node": "network_cost",
     "stem": "A company runs an inference application on Amazon Bedrock that can be processed in any commercial AWS Region and has no data-residency requirement. The team wants to lower inference cost without changing models. Which option meets these requirements MOST cost-effectively?",
     "options": [
-      { "value": "A", "text": "Route through a global cross-Region inference profile" },
-      { "value": "B", "text": "Pin requests to a single Region's model" },
-      { "value": "C", "text": "Purchase Provisioned Throughput" },
-      { "value": "D", "text": "Use a geographic cross-Region inference profile" }
+      {
+        "text": "Pin requests to a single Region's model",
+        "value": "A"
+      },
+      {
+        "text": "Route through a global cross-Region inference profile",
+        "value": "B"
+      },
+      {
+        "text": "Purchase Provisioned Throughput",
+        "value": "C"
+      },
+      {
+        "text": "Use a geographic cross-Region inference profile",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "A global cross-Region inference profile is correct: with no data-residency constraint, the global profile routes anywhere and returns approximately 10% savings over standard pricing. Pinning to one Region forgoes that discount. Provisioned Throughput buys guaranteed throughput for a cost, not general savings, and inference profiles don't support it. A geographic profile keeps traffic inside one geography and is the compliance choice, not the cheapest one.",
     "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html",
     "confidence": "high",
@@ -108,12 +206,26 @@
     "node": "network_cost",
     "stem": "A company stores configuration objects in an S3 bucket in us-east-1 and needs an automated, low-touch copy in eu-west-1 for disaster recovery. Which replication approach meets these requirements MOST cost-effectively?",
     "options": [
-      { "value": "A", "text": "S3 Cross-Region Replication (CRR)" },
-      { "value": "B", "text": "DynamoDB global tables" },
-      { "value": "C", "text": "S3 Same-Region Replication (SRR)" },
-      { "value": "D", "text": "A nightly scheduled EC2 copy job" }
+      {
+        "text": "S3 Same-Region Replication (SRR)",
+        "value": "A"
+      },
+      {
+        "text": "A nightly scheduled EC2 copy job",
+        "value": "B"
+      },
+      {
+        "text": "S3 Cross-Region Replication (CRR)",
+        "value": "C"
+      },
+      {
+        "text": "DynamoDB global tables",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "S3 Cross-Region Replication is correct: it automatically and asynchronously copies objects across Regions, paying destination storage, replication PUTs, and inter-Region Data Transfer OUT — the cheapest automated cross-Region object copy. DynamoDB global tables are a multi-active database feature that would charge replicated write units and storage for database items, not the right (or cheapest) tool for object files. SRR stays within one Region, failing the DR requirement. A nightly EC2 job is manual overhead and not low-touch.",
     "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
     "confidence": "high",
@@ -123,12 +235,26 @@
     "node": "cost_allocation",
     "stem": "A finance team tags EC2 instances with a 'CostCenter' tag, but the tag never appears in Cost Explorer or on the cost allocation report. Which step is missing?",
     "options": [
-      { "value": "A", "text": "Activate the tags as cost allocation tags" },
-      { "value": "B", "text": "Re-tag with lowercase keys" },
-      { "value": "C", "text": "Enable Cost Anomaly Detection" },
-      { "value": "D", "text": "Create a cost category for the tag" }
+      {
+        "text": "Re-tag with lowercase keys",
+        "value": "A"
+      },
+      {
+        "text": "Activate the tags as cost allocation tags",
+        "value": "B"
+      },
+      {
+        "text": "Enable Cost Anomaly Detection",
+        "value": "C"
+      },
+      {
+        "text": "Create a cost category for the tag",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Activation is correct: user-defined tags appear in Cost Explorer and cost allocation reports only after they are activated as cost allocation tags in the Billing console. Case treatment is a tag-policy concern, not the reason the tag is absent. Cost Anomaly Detection alerts on spend, it does not surface tags. Cost categories are a separate rule-based grouping and would not make a raw tag appear in reports.",
     "source_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
     "confidence": "high",
@@ -138,12 +264,26 @@
     "node": "cost_allocation",
     "stem": "A company wants to distribute the shared cost of a central observability account across business units proportionally in its chargeback reports. Which feature allocates these shared costs to the units?",
     "options": [
-      { "value": "A", "text": "Cost categories with split charge rules" },
-      { "value": "B", "text": "Cost allocation tags" },
-      { "value": "C", "text": "AWS Budgets" },
-      { "value": "D", "text": "AWS Cost Explorer default view" }
+      {
+        "text": "AWS Cost Explorer default view",
+        "value": "A"
+      },
+      {
+        "text": "Cost categories with split charge rules",
+        "value": "B"
+      },
+      {
+        "text": "Cost allocation tags",
+        "value": "C"
+      },
+      {
+        "text": "AWS Budgets",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Cost categories with split charge rules are correct: they map costs to teams or environments and their split charge rules proportionally allocate shared costs across those groupings. Cost allocation tags organize costs by tag but cannot split one shared cost across many units. AWS Budgets produce threshold alerts, not allocations. The Cost Explorer default view only visualizes unallocated costs.",
     "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-cost-categories.html",
     "confidence": "high",
@@ -153,12 +293,26 @@
     "node": "cost_allocation",
     "stem": "An organization's management account must require every EC2 instance to carry a compliant 'Environment' tag value and must block noncompliant tagging requests at creation time. Which mechanism enforces this requirement?",
     "options": [
-      { "value": "A", "text": "Tag policies in AWS Organizations" },
-      { "value": "B", "text": "AWS Config rules" },
-      { "value": "C", "text": "Service control policies (SCPs)" },
-      { "value": "D", "text": "Cost allocation tags" }
+      {
+        "text": "Service control policies (SCPs)",
+        "value": "A"
+      },
+      {
+        "text": "AWS Config rules",
+        "value": "B"
+      },
+      {
+        "text": "Cost allocation tags",
+        "value": "C"
+      },
+      {
+        "text": "Tag policies in AWS Organizations",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Tag policies are correct: they standardize tag keys and values and can enforce compliance by preventing noncompliant tagging requests from completing. AWS Config rules detect and report noncompliant resources after the fact but do not block the tagging request itself. SCPs gate which API actions an account may call, not tag-value compliance. Cost allocation tags only affect reporting, not enforcement.",
     "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
     "confidence": "high",
@@ -168,12 +322,26 @@
     "node": "cost_allocation",
     "stem": "A team wants automatic alerts when spend deviates from its normal pattern without setting per-service thresholds by hand. Which service detects these anomalies using machine learning?",
     "options": [
-      { "value": "A", "text": "AWS Cost Anomaly Detection" },
-      { "value": "B", "text": "AWS Budgets" },
-      { "value": "C", "text": "AWS Cost Explorer" },
-      { "value": "D", "text": "AWS Cost and Usage Reports" }
+      {
+        "text": "AWS Cost Explorer",
+        "value": "A"
+      },
+      {
+        "text": "AWS Cost and Usage Reports",
+        "value": "B"
+      },
+      {
+        "text": "AWS Budgets",
+        "value": "C"
+      },
+      {
+        "text": "AWS Cost Anomaly Detection",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Cost Anomaly Detection is correct: it applies machine-learning models to learn normal spend and alert on anomalies without manual thresholds. AWS Budgets alert only against thresholds you define, and it is the fallback for AWS Marketplace spend that anomaly detection does not monitor. Cost Explorer analyzes and forecasts but does not alert. Cost and Usage Reports export raw billing data and do not detect anomalies.",
     "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
     "confidence": "high",
@@ -183,12 +351,26 @@
     "node": "storage_db_cost",
     "stem": "A company stores 500 TB of log data with unknown, changing access patterns: some files are read daily, others once a year, and it cannot predict which. Which storage approach minimizes cost without manual monitoring?",
     "options": [
-      { "value": "A", "text": "S3 Intelligent-Tiering" },
-      { "value": "B", "text": "S3 Lifecycle rules to Glacier Deep Archive" },
-      { "value": "C", "text": "S3 Standard for all objects" },
-      { "value": "D", "text": "S3 One Zone-IA for all objects" }
+      {
+        "text": "S3 Intelligent-Tiering",
+        "value": "A"
+      },
+      {
+        "text": "S3 Lifecycle rules to Glacier Deep Archive",
+        "value": "B"
+      },
+      {
+        "text": "S3 One Zone-IA for all objects",
+        "value": "C"
+      },
+      {
+        "text": "S3 Standard for all objects",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "Intelligent-Tiering is correct: it auto-tiers objects whose access pattern is unknown, and it has no retrieval charges and no tiering charges when objects move between tiers — ideal when you can't predict access. Lifecycle rules to Glacier Deep Archive would be wrong for daily-read files, which would incur retrievals and a 180-day minimum duration. S3 Standard pays top rate for everything. One Zone-IA suits infrequent, re-creatable data and charges retrieval fees for the daily-read files.",
     "source_url": "https://aws.amazon.com/s3/pricing/",
     "confidence": "high",
@@ -198,12 +380,26 @@
     "node": "storage_db_cost",
     "stem": "A team needs a general-purpose EBS volume for a MySQL data volume that requires about 3,000 IOPS and 125 MB/s of baseline performance. Which volume type provides this at the lowest cost?",
     "options": [
-      { "value": "A", "text": "General Purpose SSD (gp3)" },
-      { "value": "B", "text": "General Purpose SSD (gp2)" },
-      { "value": "C", "text": "Provisioned IOPS SSD (io2)" },
-      { "value": "D", "text": "Throughput Optimized HDD (st1)" }
+      {
+        "text": "General Purpose SSD (gp2)",
+        "value": "A"
+      },
+      {
+        "text": "Provisioned IOPS SSD (io2)",
+        "value": "B"
+      },
+      {
+        "text": "General Purpose SSD (gp3)",
+        "value": "C"
+      },
+      {
+        "text": "Throughput Optimized HDD (st1)",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "gp3 is correct: its 3,000 IOPS and 125 MB/s baseline are included free and its IOPS are independent of volume size, so it is cheaper per GB than gp2. gp2's IOPS scale with provisioned size, so reaching 3,000 IOPS means over-provisioning more (costlier) GB. io2 charges separately for provisioned IOPS and is for sustained high-IOPS workloads, not this baseline need. st1 is a throughput-optimized HDD, wrong for database latency.",
     "source_url": "https://aws.amazon.com/ebs/pricing/",
     "confidence": "high",
@@ -213,12 +409,26 @@
     "node": "storage_db_cost",
     "stem": "A new serverless application has highly variable, unpredictable DynamoDB traffic with occasional viral spikes. Which capacity mode minimizes cost while meeting the unpredictable demand?",
     "options": [
-      { "value": "A", "text": "On-demand capacity mode" },
-      { "value": "B", "text": "Provisioned capacity with Auto Scaling" },
-      { "value": "C", "text": "Provisioned capacity with reserved capacity" },
-      { "value": "D", "text": "Standard-IA table class" }
+      {
+        "text": "Standard-IA table class",
+        "value": "A"
+      },
+      {
+        "text": "Provisioned capacity with Auto Scaling",
+        "value": "B"
+      },
+      {
+        "text": "On-demand capacity mode",
+        "value": "C"
+      },
+      {
+        "text": "Provisioned capacity with reserved capacity",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "On-demand mode is correct: it charges per request and scales automatically, so the team pays only for what the spiky traffic actually uses. Provisioned with Auto Scaling still bills provisioned capacity and can throttle during a sharp spike before it scales up. Reserved capacity commits to a steady throughput level — the wrong fit for unpredictable traffic and the most expensive if idle. Standard-IA table class optimizes storage cost, not throughput behavior.",
     "source_url": "https://aws.amazon.com/dynamodb/pricing/",
     "confidence": "high",
@@ -228,12 +438,26 @@
     "node": "storage_db_cost",
     "stem": "An Aurora PostgreSQL workload is I/O-intensive, and its read/write I/O charges already exceed 25% of the cluster's total database spend. Which configuration reduces the total cost of this workload?",
     "options": [
-      { "value": "A", "text": "Aurora I/O-Optimized" },
-      { "value": "B", "text": "Aurora Standard" },
-      { "value": "C", "text": "Aurora Serverless" },
-      { "value": "D", "text": "Provisioned IOPS storage" }
+      {
+        "text": "Aurora I/O-Optimized",
+        "value": "A"
+      },
+      {
+        "text": "Aurora Serverless",
+        "value": "B"
+      },
+      {
+        "text": "Provisioned IOPS storage",
+        "value": "C"
+      },
+      {
+        "text": "Aurora Standard",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "Aurora I/O-Optimized is correct: once I/O exceeds 25% of total spend it can save up to 40% because there are zero charges for read/write I/O — you pay only instances and storage. Aurora Standard is the current pay-per-request I/O model that is already over budget. Aurora Serverless scales compute capacity but I/O charges still apply under the Standard configuration. Provisioned IOPS storage is an EBS concept; Aurora storage is provisioned automatically and billed per GB-month.",
     "source_url": "https://aws.amazon.com/rds/aurora/pricing/",
     "confidence": "high",

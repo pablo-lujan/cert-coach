@@ -13,24 +13,24 @@
     "stem": "A service control policy (SCP) is attached to an organizational unit. What does the SCP do?",
     "options": [
       {
-        "value": "A",
-        "text": "It grants permissions to IAM users in the OU."
+        "text": "It sets the maximum permissions available in the member accounts of the OU.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "It sets the maximum permissions available in the member accounts of the OU."
+        "text": "It grants permissions to IAM users in the OU.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "It replaces the IAM policies in each member account."
+        "text": "It replaces the IAM policies in each member account.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "It applies only to the management account."
+        "text": "It applies only to the management account.",
+        "value": "D"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
     "explanation": "SCPs filter the maximum permissions available in member accounts. They never grant permissions; the effective permission is the intersection of SCP and IAM allow.",
     "assets": [],
@@ -69,24 +69,24 @@
     "stem": "A company must quickly provision 100+ new AWS accounts with a standard secure baseline and central governance. What should they use?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Config with custom rules."
+        "text": "IAM Identity Center permission sets.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "IAM Identity Center permission sets."
+        "text": "AWS Service Catalog.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Control Tower with Account Factory."
+        "text": "AWS Config with custom rules.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Service Catalog."
+        "text": "AWS Control Tower with Account Factory.",
+        "value": "D"
       }
     ],
     "answer": [
-      "C"
+      "D"
     ],
     "explanation": "Control Tower + Account Factory provisions new accounts with baseline guardrails (logging, SCPs, Config) automatically.",
     "assets": [],
@@ -125,24 +125,24 @@
     "stem": "Employees need a single login across every AWS account, federated to the company IdP. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "IAM Identity Center."
+        "text": "STS session tokens per user.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A separate IAM user per account."
+        "text": "A separate IAM user per account.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon Cognito user pools."
+        "text": "IAM Identity Center.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "STS session tokens per user."
+        "text": "Amazon Cognito user pools.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "IAM Identity Center (SSO) gives workforce users one login across all accounts in the organization via permission sets and IdP federation.",
     "assets": [],
@@ -181,24 +181,24 @@
     "stem": "Fifty VPCs across five accounts must connect with centralized routing in a hub-and-spoke model. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "A full mesh of VPC peerings."
+        "text": "AWS Direct Connect.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Direct Connect."
+        "text": "AWS PrivateLink.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS PrivateLink."
+        "text": "AWS Transit Gateway.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Transit Gateway."
+        "text": "A full mesh of VPC peerings.",
+        "value": "D"
       }
     ],
     "answer": [
-      "D"
+      "C"
     ],
     "explanation": "Transit Gateway is the regional hub for many VPCs/VPNs/DX with centralized route tables; a full mesh of peerings does not scale.",
     "assets": [],
@@ -237,24 +237,24 @@
     "stem": "A principal in Account A must access resources in Account B. Which is the least-operational cross-account pattern?",
     "options": [
       {
-        "value": "A",
-        "text": "Create an IAM user in Account B and share its keys."
+        "text": "Create a role in Account B whose trust policy names Account A, and allow sts:AssumeRole in A.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Create a VPC peering between the accounts."
+        "text": "Create an IAM user in Account B and share its keys.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Create a role in Account B whose trust policy names Account A, and allow sts:AssumeRole in A."
+        "text": "Create a VPC peering between the accounts.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Share only the KMS key with Account A."
+        "text": "Share only the KMS key with Account A.",
+        "value": "D"
       }
     ],
     "answer": [
-      "C"
+      "A"
     ],
     "explanation": "Cross-account access via an assumed role: the target role trusts the source principal (trust policy), and the source allows sts:AssumeRole. No long-lived keys.",
     "assets": [],
@@ -293,24 +293,24 @@
     "stem": "A batch job is interruption-tolerant and must minimize compute cost. Which purchase option should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Spot Instances."
+        "text": "Dedicated Hosts.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "On-Demand Instances."
+        "text": "On-Demand Instances.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Reserved Instances."
+        "text": "Spot Instances.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Dedicated Hosts."
+        "text": "Reserved Instances.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Spot uses spare capacity at deep discounts for fault-tolerant, interruptible workloads.",
     "assets": [],
@@ -349,24 +349,24 @@
     "stem": "An S3 bucket has an unknown and changing access pattern and must minimize cost. Which storage class should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "S3 Standard."
+        "text": "S3 One Zone-IA.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "S3 Glacier Deep Archive."
+        "text": "S3 Intelligent-Tiering.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "S3 One Zone-IA."
+        "text": "S3 Glacier Deep Archive.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "S3 Intelligent-Tiering."
+        "text": "S3 Standard.",
+        "value": "D"
       }
     ],
     "answer": [
-      "D"
+      "B"
     ],
     "explanation": "Intelligent-Tiering automatically moves objects between tiers as access changes, with no retrieval fees, ideal for unknown patterns.",
     "assets": [],
@@ -405,24 +405,24 @@
     "stem": "A global application needs an active-active key-value store with single-digit-millisecond latency in multiple regions. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Aurora Global Database."
+        "text": "RDS Multi-AZ.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon Redshift."
+        "text": "Amazon Redshift.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "DynamoDB Global Tables."
+        "text": "Aurora Global Database.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "RDS Multi-AZ."
+        "text": "DynamoDB Global Tables.",
+        "value": "D"
       }
     ],
     "answer": [
-      "C"
+      "D"
     ],
     "explanation": "DynamoDB Global Tables provide multi-region active-active replication for key-value access at single-digit-ms latency.",
     "assets": [],
@@ -461,20 +461,20 @@
     "stem": "One event must be delivered to several independent subscribers in parallel (fan-out). What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon SNS."
+        "text": "Amazon SNS.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon SQS."
+        "text": "AWS Step Functions.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Step Functions."
+        "text": "Amazon Kinesis Data Streams.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Kinesis Data Streams."
+        "text": "Amazon SQS.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -517,20 +517,20 @@
     "stem": "A workload needs millions of low-latency TCP connections and one static IP per AZ. Which load balancer should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Application Load Balancer."
+        "text": "CloudFront.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Network Load Balancer."
+        "text": "Network Load Balancer.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "CloudFront."
+        "text": "Application Load Balancer.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "API Gateway."
+        "text": "API Gateway.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -573,20 +573,20 @@
     "stem": "A team wants to use a foundation model without managing infrastructure. What should they use?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon SageMaker to train a model."
+        "text": "Amazon SageMaker to train a model.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon EKS with GPU nodes."
+        "text": "AWS Lambda with a custom model.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Lambda with a custom model."
+        "text": "Amazon EKS with GPU nodes.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Bedrock."
+        "text": "Amazon Bedrock.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -629,24 +629,24 @@
     "stem": "A steady-state fleet runs 24/7 across several instance families and must minimize cost flexibly. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Spot Instances."
+        "text": "Spot Instances.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "On-Demand Instances."
+        "text": "Compute Savings Plans.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Compute Savings Plans."
+        "text": "Dedicated Hosts.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Dedicated Hosts."
+        "text": "On-Demand Instances.",
+        "value": "D"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
     "explanation": "Compute Savings Plans give committed-use discounts that apply across instance families/regions, flexible for steady-state fleets.",
     "assets": [],
@@ -685,24 +685,24 @@
     "stem": "A workload requires the lowest RTO and near-zero data loss, and cost is secondary. Which DR strategy fits?",
     "options": [
       {
-        "value": "A",
-        "text": "Backup and restore."
+        "text": "Backup and restore.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Pilot light."
+        "text": "Multi-site active-active.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Warm standby."
+        "text": "Pilot light.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Multi-site active-active."
+        "text": "Warm standby.",
+        "value": "D"
       }
     ],
     "answer": [
-      "D"
+      "B"
     ],
     "explanation": "Multi-site active-active runs full capacity in multiple regions, giving the lowest RTO/RPO at the highest cost.",
     "assets": [],
@@ -741,24 +741,24 @@
     "stem": "A request traverses several microservices and is slow. What shows the end-to-end latency path?",
     "options": [
       {
-        "value": "A",
-        "text": "CloudWatch metrics per service."
+        "text": "CloudTrail API audit.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS X-Ray traces."
+        "text": "CloudWatch metrics per service.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "CloudTrail API audit."
+        "text": "AWS Config history.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Config history."
+        "text": "AWS X-Ray traces.",
+        "value": "D"
       }
     ],
     "answer": [
-      "B"
+      "D"
     ],
     "explanation": "X-Ray traces a request across services, showing where latency accumulates; CloudWatch metrics are per-resource.",
     "assets": [],
@@ -797,24 +797,24 @@
     "stem": "You must deploy the same baseline template to every account and region. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "CloudFormation StackSets."
+        "text": "AWS OpsWorks.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A single CloudFormation stack."
+        "text": "A single CloudFormation stack.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS OpsWorks."
+        "text": "CloudFormation StackSets.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A CDK app run manually per account."
+        "text": "A CDK app run manually per account.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "StackSets deploy one template across many accounts/regions with a single operation.",
     "assets": [],
@@ -853,24 +853,24 @@
     "stem": "You must discover personally identifiable information (PII) stored in S3 buckets. Which service?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon GuardDuty."
+        "text": "AWS Shield.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon Inspector."
+        "text": "Amazon Macie.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon Macie."
+        "text": "Amazon Inspector.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Shield."
+        "text": "Amazon GuardDuty.",
+        "value": "D"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
     "explanation": "Macie uses ML to discover and classify PII in S3. GuardDuty = threat detection; Inspector = vulnerability scanning; Shield = DDoS.",
     "assets": [],
@@ -909,20 +909,20 @@
     "stem": "The business needs the fastest migration with no application code changes. Which migration strategy?",
     "options": [
       {
-        "value": "A",
-        "text": "Replatform."
+        "text": "Refactor.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Rehost (lift-and-shift)."
+        "text": "Rehost (lift-and-shift).",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Refactor."
+        "text": "Repurchase.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Repurchase."
+        "text": "Replatform.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -965,20 +965,20 @@
     "stem": "A live database must migrate to Amazon RDS with near-zero downtime. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "Export and import a database dump during a window."
+        "text": "Copy the files with Snowball only.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Copy the files with Snowball only."
+        "text": "Application Migration Service (MGN).",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS DMS with change data capture (CDC) and a short cutover."
+        "text": "AWS DMS with change data capture (CDC) and a short cutover.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Application Migration Service (MGN)."
+        "text": "Export and import a database dump during a window.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -1021,24 +1021,24 @@
     "stem": "You must migrate 200 running servers with minimal downtime. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Application Migration Service (MGN)."
+        "text": "AWS Snowball Edge.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Snowball Edge."
+        "text": "AWS Storage Gateway.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS DMS."
+        "text": "AWS DMS.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Storage Gateway."
+        "text": "AWS Application Migration Service (MGN).",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "MGN continuously replicates live servers (block-level) for a low-downtime lift-and-shift.",
     "assets": [],
@@ -1077,20 +1077,20 @@
     "stem": "You must move 800 TB of files to Amazon S3 and network transfer is impractical. What should you use?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Direct Connect."
+        "text": "AWS Storage Gateway (File).",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Storage Gateway (File)."
+        "text": "AWS Direct Connect.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS DataSync over the public internet."
+        "text": "AWS DataSync over the public internet.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Snowball."
+        "text": "AWS Snowball.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -1134,24 +1134,24 @@
     "stem": "A payments company processes trades from a matching engine into a downstream ledger. Ledger entries must be applied in the exact order they were produced, and a trade must never be processed twice. The system must still scale to high throughput. Which solution meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "An SQS FIFO queue with message groups keyed by account, and content-based deduplication enabled"
+        "text": "An SQS standard queue with a visibility timeout and consumer-side retry logic",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "An SQS standard queue with a visibility timeout and consumer-side retry logic"
+        "text": "An SQS FIFO queue with message groups keyed by account, and content-based deduplication enabled",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An SNS topic that fans each trade out to multiple ledger Lambda subscribers"
+        "text": "A Kinesis Data Stream with a single shard and no partition key on the records",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Kinesis Data Stream with a single shard and no partition key on the records"
+        "text": "An SNS topic that fans each trade out to multiple ledger Lambda subscribers",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Ordering and exactly-once are the two hard requirements, and only SQS FIFO provides both. Key A is correct because FIFO queues preserve the order in which messages are sent and received and never introduce duplicates, and message groups let independent accounts be processed in parallel while each account's entries stay ordered. B fails because a standard queue gives at-least-once delivery and no ordering guarantee, so duplicates and reordering would corrupt the ledger. C fails because SNS is a fan-out pub/sub service with no queue ordering or deduplication. D fails because a single shard serializes throughput (and a Kinesis stream still needs consumer-side dedup), whereas the requirement is high throughput with service-side exactly-once.",
     "assets": [],
@@ -1187,24 +1187,24 @@
     "stem": "A bank is migrating a loan-approval process that runs several days, includes a manual underwriting sign-off, and must execute each step exactly once even if a Lambda invocation times out. The team wants the least operational code. Which solution meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A Step Functions Standard workflow using a task-token callback for the manual approval"
+        "text": "A Step Functions Express workflow that polls the approval step every minute",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Step Functions Express workflow that polls the approval step every minute"
+        "text": "An SQS FIFO queue with the loan stages stored as separate messages",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A Lambda function that retries the whole process on every failure"
+        "text": "A Step Functions Standard workflow using a task-token callback for the manual approval",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An SQS FIFO queue with the loan stages stored as separate messages"
+        "text": "A Lambda function that retries the whole process on every failure",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The workflow is long-running, needs a human-in-the-loop pause, and must be exactly-once, which is precisely the Standard workflow profile. Key A is correct because Standard workflows have exactly-once execution, can run up to one year, and support waiting for a callback via a task token for the human approval step. B fails because Express workflows are at-least-once and capped at five minutes, so they cannot hold a multi-day approval or guarantee each step runs once. C fails because Lambda retries rerun completed steps (no exactly-once boundary across the whole process) and build ad-hoc orchestration. D fails because a queue of separate messages has no durable state machine or human-approval primitive across stages.",
     "assets": [],
@@ -1240,24 +1240,24 @@
     "stem": "A media site needs an edge function that inspects each viewer request, calls an external fraud-scoring API, and rewrites the response accordingly. The function must run at CloudFront edge locations with no infrastructure to manage. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "Lambda@Edge on the viewer-request and viewer-response events"
+        "text": "A Lambda function behind an API Gateway Regional endpoint",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "CloudFront Functions on the viewer-request event"
+        "text": "CloudFront Functions on the viewer-request event",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A Lambda function behind an API Gateway Regional endpoint"
+        "text": "Lambda@Edge on the viewer-request and viewer-response events",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Lambda function in the origin VPC invoked by CloudFront"
+        "text": "A Lambda function in the origin VPC invoked by CloudFront",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The decisive constraint is the external API call, which requires network access. Key A is correct because Lambda@Edge supports network access, adjustable CPU/memory, third-party libraries, and up to 30 seconds, so it can call the fraud service from the edge. B fails because CloudFront Functions have no network access, file-system access, or request-body access — they can only run lightweight, self-contained logic. C fails because a Regional Lambda adds a full round trip to the origin Region instead of running at the edge. D fails for the same reason and adds VPC plumbing the requirement explicitly avoids.",
     "assets": [],
@@ -1293,24 +1293,24 @@
     "stem": "A company has a security account that must aggregate AWS CloudTrail and security findings from event buses in every member account, including accounts in other Regions, so the security team can run its own detection rules centrally. Which design meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "EventBridge rules targeting the security account's event bus, with a resource-based policy on the receiver"
+        "text": "An SNS topic in each member account that the security account subscribes to",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "An SNS topic in each member account that the security account subscribes to"
+        "text": "EventBridge rules targeting the security account's event bus, with a resource-based policy on the receiver",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A Kinesis Data Stream per member account with a central Lambda consumer"
+        "text": "An SQS FIFO queue in the security account that member accounts write to directly",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An SQS FIFO queue in the security account that member accounts write to directly"
+        "text": "A Kinesis Data Stream per member account with a central Lambda consumer",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is central event-bus routing across accounts and Regions, which is EventBridge's cross-account model. Key A is correct because EventBridge can send and receive events between event buses in different accounts, including across Regions, with a resource-based policy on the receiving bus plus an IAM role on the sender to authorize and scope which accounts may send. B fails because SNS is a pub/sub topic, not a central event bus the security team can run its own rules against, and it does not provide the account-scoped bus policy model. C fails because Kinesis streams are single-Region and are not an event-bus routing mechanism. D fails because SQS is a single-consumer queue, not a cross-account event bus with rule-based routing.",
     "assets": [],
@@ -1346,24 +1346,24 @@
     "stem": "A European bank wants a generative-AI assistant that stays highly available and can burst across Regions, but regulation requires every prompt and completion to be processed inside the EU. Cost is secondary to compliance. Which Bedrock configuration meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A Geographic cross-Region inference profile scoped to EU Regions"
+        "text": "On-demand inference in a single EU Region with no inference profile",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Global cross-Region inference profile for maximum throughput"
+        "text": "A Geographic cross-Region inference profile scoped to EU Regions",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "On-demand inference in a single EU Region with no inference profile"
+        "text": "A Global cross-Region inference profile for maximum throughput",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Provisioned Throughput purchased for one EU Region"
+        "text": "Provisioned Throughput purchased for one EU Region",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Data residency inside the EU is the binding constraint, and that is exactly what a geographic profile enforces. Key A is correct because geographic cross-Region inference routes requests only within the Regions listed in the profile (for example, an EU profile), keeping data inside the geography while still giving multi-Region availability. B fails because a global profile routes requests to any supported commercial Region worldwide, violating the EU data-residency rule. C fails because a single Region has no cross-Region resilience or burst capacity, which the high-availability requirement demands. D fails because Provisioned Throughput is a per-Region capacity purchase, and inference profiles do not support Provisioned Throughput, so it cannot satisfy the multi-Region requirement.",
     "assets": [],
@@ -1399,24 +1399,24 @@
     "stem": "A support team wants an assistant that answers from thousands of PDFs and wiki pages in Amazon S3 with citations. The team has no vector-database expertise and wants the least operational overhead, with Bedrock managing ingestion, indexing, and retrieval. Which option meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A Managed Knowledge Base connected to the S3 data source"
+        "text": "A Lambda function that chunks files and queries an Aurora vector index",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Customer-managed Knowledge Base over a self-run OpenSearch cluster"
+        "text": "A Managed Knowledge Base connected to the S3 data source",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A SageMaker AI endpoint hosting a custom embedding and retrieval model"
+        "text": "A SageMaker AI endpoint hosting a custom embedding and retrieval model",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Lambda function that chunks files and queries an Aurora vector index"
+        "text": "A Customer-managed Knowledge Base over a self-run OpenSearch cluster",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The binding constraint is minimal operational overhead with no vector-DB expertise. Key A is correct because a Managed Knowledge Base has Bedrock manage the underlying data ingestion, indexing, storage, and retrieval infrastructure, including embeddings and re-ranking, so the team only connects its data source. B fails because a customer-managed Knowledge Base requires the team to set up and manage its own vector store (for example, OpenSearch Serverless, Aurora, or Neptune) and the parsing/indexing pipeline — the exact overhead to be avoided. C fails because a SageMaker endpoint is for hosting a model you deploy, not a managed RAG ingestion and retrieval service over documents. D fails because a hand-built Lambda plus vector index is the most operational overhead of all.",
     "assets": [],
@@ -1452,24 +1452,24 @@
     "stem": "A retail bank's customer chatbot must never reveal account numbers, and must block or mask personally identifiable information in both user prompts and model responses before they are shown. Which control meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A Bedrock Guardrails sensitive-information filter"
+        "text": "An IAM policy restricting model access by principal",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Bedrock Guardrails content filter set to block harmful categories"
+        "text": "A Bedrock Guardrails content filter set to block harmful categories",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An IAM policy restricting model access by principal"
+        "text": "A Bedrock Guardrails sensitive-information filter",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A KMS customer-managed key for the model's data"
+        "text": "A KMS customer-managed key for the model's data",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is PII redaction in prompt text and response text, which maps to one specific Guardrails filter. Key A is correct because Guardrails sensitive-information filters block or mask personally identifiable information such as SSNs, dates of birth, and addresses in user inputs and model responses. B fails because content filters target harmful-category content (hate, insults, sexual, violence, misconduct, prompt attack) — they do not redact PII. C fails because IAM controls who may call a model, not what text the model may return. D fails because KMS encrypts data at rest and in transit; it does not inspect or mask PII inside generated text.",
     "assets": [],
@@ -1505,20 +1505,20 @@
     "stem": "A data-science team trained a custom fraud model in-house and must serve it at low latency, scale instances automatically with traffic, and retain full control over instance types and GPU hardware. Which option meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A SageMaker AI real-time endpoint with auto scaling"
+        "text": "A SageMaker AI real-time endpoint with auto scaling",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon Bedrock on-demand inference for the model"
+        "text": "An AWS Lambda function that loads the model into memory",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A SageMaker AI batch transform job run every minute"
+        "text": "A SageMaker AI batch transform job run every minute",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An AWS Lambda function that loads the model into memory"
+        "text": "Amazon Bedrock on-demand inference for the model",
+        "value": "D"
       }
     ],
     "answer": [
@@ -1558,24 +1558,24 @@
     "stem": "A trading firm's on-premises data center connects to AWS and must keep processing during a fiber cut, a router device failure, and a total loss of one Direct Connect location. Which connectivity design meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "The Direct Connect maximum resiliency model across multiple locations"
+        "text": "A single Direct Connect connection with a Site-to-Site VPN backup",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A single Direct Connect connection with a Site-to-Site VPN backup"
+        "text": "The Direct Connect high resiliency model with two connections",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "The Direct Connect high resiliency model with two connections"
+        "text": "The Direct Connect development-and-test model in one location",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "The Direct Connect development-and-test model in one location"
+        "text": "The Direct Connect maximum resiliency model across multiple locations",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement demands survival of a complete location failure, which only the maximum-resiliency model guarantees. Key A is correct because maximum resiliency uses separate connections terminating on separate devices in more than one location, providing resilience against device, connectivity, and complete location failures. B fails because a single Direct Connect connection is a single point of failure at both device and location, and the VPN backup does not remove that failure domain. C fails because high resiliency (two single connections to multiple locations) covers a fiber cut or device failure but only helps prevent, and does not fully protect against, a complete location failure. D fails because development-and-test places separate connections on separate devices in one location, which provides no location-failure protection.",
     "assets": [],
@@ -1611,24 +1611,24 @@
     "stem": "A company must migrate 40 TB of files from an on-premises NFS server to Amazon S3 over its existing network, with encryption and integrity validation, then decommission the on-premises server. Which service meets these requirements with the least effort?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS DataSync to transfer the files from NFS to S3"
+        "text": "AWS Storage Gateway to cache the files locally in S3",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Storage Gateway to cache the files locally in S3"
+        "text": "AWS DataSync to transfer the files from NFS to S3",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Transfer Family to expose the files over SFTP"
+        "text": "AWS Transfer Family to expose the files over SFTP",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Snowball to ship the data on a physical device"
+        "text": "AWS Snowball to ship the data on a physical device",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is a bulk, network-based migration with the on-premises server retired afterward, which is DataSync's core purpose. Key A is correct because DataSync is a file transfer service that moves data to, from, and between AWS storage over the network with automatic encryption and data-integrity validation. B fails because Storage Gateway keeps a local cache for ongoing low-latency access — it does not retire the on-premises footprint. C fails because Transfer Family provides managed SFTP/FTPS/FTP access to data, not a migration engine. D fails because Snowball is a physical-device transfer for very large data or low bandwidth; the requirement specifies the existing network, making Snowball unnecessary and slower to stage.",
     "assets": [],
@@ -1664,24 +1664,24 @@
     "stem": "On-premises application servers reach AWS over Direct Connect and must resolve hostnames inside a VPC's private hosted zone, while VPC workloads must keep resolving on-premises names. Which configuration enables on-premises queries into the VPC?",
     "options": [
       {
-        "value": "A",
-        "text": "A Route 53 Resolver inbound endpoint in the VPC"
+        "text": "A Route 53 public hosted zone for the private domain",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Route 53 Resolver outbound endpoint in the VPC"
+        "text": "A Route 53 Resolver DNS Firewall rule set",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A Route 53 public hosted zone for the private domain"
+        "text": "A Route 53 Resolver inbound endpoint in the VPC",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Route 53 Resolver DNS Firewall rule set"
+        "text": "A Route 53 Resolver outbound endpoint in the VPC",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The question asks specifically for on-premises queries entering the VPC, which is the inbound direction. Key A is correct because inbound Resolver endpoints allow DNS queries to your VPC from your on-premises network (or another VPC), letting on-premises servers resolve private-hosted-zone names. B fails because outbound endpoints allow queries from the VPC out to on-premises — the reverse direction, which is the second requirement but not what the question asks for. C fails because a public hosted zone is resolved over the public internet, not over the private Direct Connect path, and is not the mechanism for on-premises resolution of VPC-internal names. D fails because DNS Firewall filters and blocks domains; it does not answer DNS queries.",
     "assets": [],
@@ -1717,24 +1717,24 @@
     "stem": "A hospital must run a latency-sensitive imaging application on premises so patient data never leaves the building, while still using managed AWS APIs such as EC2, EBS, and RDS. Which option meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Outposts racks installed in the hospital's data center"
+        "text": "AWS Wavelength at a mobile edge location",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Local Zones for compute near the hospital's metro area"
+        "text": "AWS Local Zones for compute near the hospital's metro area",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon EKS Anywhere on the hospital's own servers"
+        "text": "AWS Outposts racks installed in the hospital's data center",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Wavelength at a mobile edge location"
+        "text": "Amazon EKS Anywhere on the hospital's own servers",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The binding constraints are on-premises data residency plus managed AWS APIs, which only Outposts provides. Key A is correct because Outposts extends AWS infrastructure, services, APIs, and tools to the customer premises, so the hospital runs EC2, EBS, and RDS locally while data stays on site. B fails because a Local Zone is an AWS-owned edge location in a metro — data leaves the hospital building, violating residency. C fails because EKS Anywhere provides self-managed Kubernetes only; it does not provide AWS-managed compute, storage, or RDS, so the managed-API requirement is unmet. D fails because Wavelength embeds AWS compute at a telecommunications provider's 5G edge for mobile latency, not on-premises data residency.",
     "assets": [],
@@ -1770,20 +1770,20 @@
     "stem": "An organization runs 40 VPCs across many accounts and wants any VPC to reach any other through a single central hub with one place to manage routing and on-premises connectivity. Which design meets these requirements with the least management?",
     "options": [
       {
-        "value": "A",
-        "text": "A Transit Gateway with all VPCs attached as spokes"
+        "text": "A Transit Gateway with all VPCs attached as spokes",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "VPC peering between every pair of VPCs"
+        "text": "VPC peering between every pair of VPCs",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS PrivateLink endpoints between every pair of VPCs"
+        "text": "AWS PrivateLink endpoints between every pair of VPCs",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Client VPN endpoint shared by all VPCs"
+        "text": "A Client VPN endpoint shared by all VPCs",
+        "value": "D"
       }
     ],
     "answer": [
@@ -1823,24 +1823,24 @@
     "stem": "A platform team manages 200 VPCs across many accounts and must plan non-overlapping CIDR ranges, allocate them automatically by business rules, and track which ranges are in use. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon VPC IP Address Manager (IPAM)"
+        "text": "Amazon Route 53 hosted zones for each VPC",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Organizations SCPs plus manual CIDR assignment"
+        "text": "AWS Organizations SCPs plus manual CIDR assignment",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Resource Access Manager to share the CIDR ranges"
+        "text": "Amazon VPC IP Address Manager (IPAM)",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Route 53 hosted zones for each VPC"
+        "text": "AWS Resource Access Manager to share the CIDR ranges",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is organization-wide CIDR planning, automatic allocation, and tracking, which is IPAM's purpose. Key A is correct because IPAM makes it easier to plan, track, and monitor IP addresses, and can automatically allocate CIDRs to VPCs using business rules. B fails because SCPs govern permissions, not address allocation, leaving manual assignment that cannot auto-allocate or track ranges. C fails because RAM shares existing resources across accounts; it does not plan, allocate, or track IP address space. D fails because Route 53 is a DNS service and does not manage VPC CIDR ranges.",
     "assets": [],
@@ -1876,24 +1876,24 @@
     "stem": "A company must inspect all traffic entering and leaving its VPC, including non-HTTP protocols and east-west traffic between subnets, using stateful intrusion-prevention rules and domain filtering. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Network Firewall with stateful rule groups"
+        "text": "Network ACLs on every subnet",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS WAF attached to the VPC's load balancers"
+        "text": "AWS Network Firewall with stateful rule groups",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Security groups on every instance"
+        "text": "AWS WAF attached to the VPC's load balancers",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Network ACLs on every subnet"
+        "text": "Security groups on every instance",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is stateful IPS and domain filtering across all VPC traffic, including non-HTTP and east-west, which only Network Firewall provides. Key A is correct because Network Firewall is a stateful, managed network firewall and intrusion detection and prevention service that filters traffic at the VPC perimeter using Suricata-compatible rules and domain filtering. B fails because WAF inspects HTTP/HTTPS application traffic only; it cannot inspect non-HTTP protocols or east-west traffic at the network layer. C fails because security groups are stateful allow-lists per resource with no intrusion-prevention or domain-filtering capability. D fails because NACLs are stateless and cannot perform deep packet inspection or domain filtering.",
     "assets": [],
@@ -1929,24 +1929,24 @@
     "stem": "A trading application serves global users over TCP and needs two fixed anycast IP addresses and failover to a healthy Region within seconds, without waiting on DNS TTL propagation. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Global Accelerator with a standard accelerator"
+        "text": "Amazon Route 53 with failover routing",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon Route 53 with failover routing"
+        "text": "AWS Global Accelerator with a standard accelerator",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon CloudFront in front of the application"
+        "text": "An Elastic Load Balancer with cross-zone balancing",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An Elastic Load Balancer with cross-zone balancing"
+        "text": "Amazon CloudFront in front of the application",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirements are fixed anycast IPs, generic TCP, and sub-second failover, which is Global Accelerator's profile. Key A is correct because Global Accelerator provides static anycast IP addresses from the AWS edge network and routes traffic over the AWS global network to the nearest healthy endpoint, reacting instantly to health changes. B fails because Route 53 is DNS-based, so failover depends on TTL and health-check intervals and cannot switch within seconds. C fails because CloudFront is an HTTP content-delivery cache, not a generic TCP accelerator with static anycast IPs for arbitrary applications. D fails because an Elastic Load Balancer is Regional and exposes regional addresses, not global anycast IPs with cross-Region failover.",
     "assets": [],
@@ -1982,20 +1982,20 @@
     "stem": "A global booking system uses a relational database with a single writer and needs a read-only copy near users in each Region, with cross-Region disaster recovery that fails over within minutes and sub-second replication. Which solution meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Aurora Global Database with secondary clusters per Region"
+        "text": "Amazon Aurora Global Database with secondary clusters per Region",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon RDS Multi-AZ in the primary Region"
+        "text": "Amazon DynamoDB global tables for the relational schema",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon DynamoDB global tables for the relational schema"
+        "text": "Cross-Region read replicas with manual promotion",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Cross-Region read replicas with manual promotion"
+        "text": "Amazon RDS Multi-AZ in the primary Region",
+        "value": "D"
       }
     ],
     "answer": [
@@ -2035,20 +2035,20 @@
     "stem": "A gaming leaderboard on DynamoDB needs players in every Region to read and write locally with low latency, and any Region must keep serving writes if another Region fails. Which solution meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "DynamoDB global tables with a replica in each Region"
+        "text": "DynamoDB global tables with a replica in each Region",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Aurora Global Database with write forwarding enabled"
+        "text": "DynamoDB Accelerator (DAX) clusters in each Region",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "DynamoDB Accelerator (DAX) clusters in each Region"
+        "text": "DynamoDB Streams plus a custom cross-Region replicator",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "DynamoDB Streams plus a custom cross-Region replicator"
+        "text": "Aurora Global Database with write forwarding enabled",
+        "value": "D"
       }
     ],
     "answer": [
@@ -2088,24 +2088,24 @@
     "stem": "A real-time bidding app reads a small set of hot DynamoDB items millions of times per second, needs microsecond read latency, tolerates eventual consistency, and cannot rewrite its application code. Which solution meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "DynamoDB Accelerator (DAX) in front of the table"
+        "text": "Amazon ElastiCache for Redis as a read cache",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon ElastiCache for Redis as a read cache"
+        "text": "DynamoDB auto scaling to raise read capacity",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "DynamoDB auto scaling to raise read capacity"
+        "text": "An Aurora read replica for the hot items",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An Aurora read replica for the hot items"
+        "text": "DynamoDB Accelerator (DAX) in front of the table",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The binding constraints are microsecond latency, eventual consistency, and no application rewrite. Key A is correct because DAX is a DynamoDB-compatible caching service that reduces eventually-consistent read latency from single-digit milliseconds to microseconds with minimal functional changes. B fails because ElastiCache requires the application to be rewritten to a different cache API, violating the no-code-change constraint. C fails because auto scaling increases throughput capacity but does not reduce per-request latency below single-digit milliseconds. D fails because Aurora is a relational engine, the wrong data model, and a read replica does not provide microsecond DynamoDB reads.",
     "assets": [],
@@ -2141,24 +2141,24 @@
     "stem": "A company's central data lake on S3 is queried by Athena, Redshift Spectrum, and EMR. Analysts in different teams must be limited to specific rows and columns, and data must be shared across accounts with fine-grained control. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Lake Formation permissions on the Glue Data Catalog"
+        "text": "S3 bucket policies granting per-bucket access",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "IAM policies on the S3 buckets"
+        "text": "AWS Lake Formation permissions on the Glue Data Catalog",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "S3 bucket policies granting per-bucket access"
+        "text": "IAM policies on the S3 buckets",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS KMS grants on the data-encryption keys"
+        "text": "AWS KMS grants on the data-encryption keys",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is row-, column-, and cell-level access control plus cross-account sharing over the data catalog, which is Lake Formation's model. Key A is correct because Lake Formation centrally governs and secures data-lake data on S3 and its metadata in the Glue Data Catalog, enforcing granular controls at the column, row, and cell levels across Athena, Redshift Spectrum, EMR, and Glue, and it supports cross-account sharing. B fails because IAM policies on S3 buckets operate at the bucket/object level and cannot express row- or column-level restrictions on table data. C fails because bucket policies are also coarse object-level controls, not fine-grained row/column permissions. D fails because KMS controls encryption-key access, not which rows and columns a query may return.",
     "assets": [],
@@ -2194,24 +2194,24 @@
     "stem": "A company with 2,000 employees uses Microsoft Entra ID as its identity provider. Employees must sign in once with corporate credentials and reach multiple AWS accounts and AWS-managed applications, without managing separate AWS credentials. Which solution meets these requirements with the LEAST administrative overhead?",
     "options": [
       {
-        "value": "A",
-        "text": "Enable an IAM Identity Center organization instance, connect Entra ID as the external IdP with SAML 2.0, and provision users with SCIM."
+        "text": "Issue each employee an X.509 certificate and use IAM Roles Anywhere to obtain temporary AWS credentials.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Create an IAM user per employee and configure cross-account IAM roles in every account for them to assume."
+        "text": "Enable an IAM Identity Center organization instance, connect Entra ID as the external IdP with SAML 2.0, and provision users with SCIM.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use an Amazon Cognito user pool to federate with Entra ID and issue temporary AWS credentials to each employee."
+        "text": "Create an IAM user per employee and configure cross-account IAM roles in every account for them to assume.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Issue each employee an X.509 certificate and use IAM Roles Anywhere to obtain temporary AWS credentials."
+        "text": "Use an Amazon Cognito user pool to federate with Entra ID and issue temporary AWS credentials to each employee.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "IAM Identity Center is AWS's workforce-SSO solution: it federates once against a SAML 2.0 IdP so employees use corporate credentials, and SCIM keeps their identities in sync. Option B gives long-term IAM users, which is not single sign-on and multiplies administrative overhead. Option C misuses Cognito: a user pool authenticates application users and issues JWTs, but it is not the mechanism for granting workforce access to AWS accounts. Option D is for non-AWS *workloads* (servers, containers) proving themselves with X.509 certificates, not for human workforce sign-in.",
     "assets": [],
@@ -2247,24 +2247,24 @@
     "stem": "A mobile app lets customers sign in with Google and must let each customer read objects directly from a private Amazon S3 bucket using temporary credentials, with no long-term AWS keys shipped in the app. Which combination meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "A Cognito user pool for sign-in, then an identity pool that exchanges the token for temporary AWS credentials."
+        "text": "A Cognito identity pool alone to store user profiles and issue JWTs for sign-in.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Cognito identity pool alone to store user profiles and issue JWTs for sign-in."
+        "text": "An IAM user with long-term access keys embedded in the mobile application.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An IAM Identity Center instance with a permission set assigned to each customer."
+        "text": "A Cognito user pool for sign-in, then an identity pool that exchanges the token for temporary AWS credentials.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An IAM user with long-term access keys embedded in the mobile application."
+        "text": "An IAM Identity Center instance with a permission set assigned to each customer.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The user pool answers 'who is this user' (authentication) and the identity pool answers 'what AWS resources may they reach' by exchanging the token for temporary credentials — used together, this matches the requirement. Option B inverts the components: an identity pool does not store profiles or issue sign-in JWTs; it brokers credentials from a trusted token. Option C is workforce SSO, not consumer sign-in. Option D embeds long-term keys, a security anti-pattern that fails the 'no long-term keys' constraint.",
     "assets": [],
@@ -2300,24 +2300,24 @@
     "stem": "A team runs Kubernetes on Amazon EKS and must grant individual pods scoped IAM permissions without creating OIDC identity providers, and without exposing the node's instance role to every pod on that node. Which solution meets these requirements with the least operational overhead?",
     "options": [
       {
-        "value": "A",
-        "text": "Use EKS Pod Identity to associate an IAM role with each Kubernetes service account."
+        "text": "Attach the permissions to the node's EC2 instance profile.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Use IAM roles for service accounts (IRSA) with a per-cluster OIDC provider."
+        "text": "Use IAM roles for service accounts (IRSA) with a per-cluster OIDC provider.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Attach the permissions to the node's EC2 instance profile."
+        "text": "Embed static access keys in each pod's environment variables.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Embed static access keys in each pod's environment variables."
+        "text": "Use EKS Pod Identity to associate an IAM role with each Kubernetes service account.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "EKS Pod Identity maps an IAM role to a service account and explicitly does not use OIDC identity providers, satisfying both constraints. Option B (IRSA) also scopes permissions per service account but requires OIDC providers, violating the stated constraint. Option C shares one node-level role across every pod on the node, breaking least privilege. Option D ships static keys, a security anti-pattern.",
     "assets": [],
@@ -2353,24 +2353,24 @@
     "stem": "A security administrator must delegate IAM user creation to a junior engineer, while guaranteeing that any user the engineer creates can never exceed a fixed set of permitted services — even if the engineer attaches AdministratorAccess. Which mechanism enforces this maximum?",
     "options": [
       {
-        "value": "A",
-        "text": "Attach a permissions boundary to every user the engineer creates."
+        "text": "Attach a service control policy (SCP) to the account.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Pass a session policy each time the engineer assumes a role."
+        "text": "Attach a permissions boundary to every user the engineer creates.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Attach a service control policy (SCP) to the account."
+        "text": "Attach an inline policy that grants only the permitted services.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Attach an inline policy that grants only the permitted services."
+        "text": "Pass a session policy each time the engineer assumes a role.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "A permissions boundary is a managed policy that sets the *maximum* permissions an identity-based policy can grant, so a created user's effective permissions are the intersection of the boundary and any attached policy — AdministratorAccess cannot exceed it. Option B caps a single temporary session, not a durable user, and does not constrain what the engineer creates. Option C is an org-level guardrail on the account's principals; it does not let the engineer safely create bounded users and would constrain the engineer too. Option D grants permissions but does not set a ceiling, so an attached AdministratorAccess would still win.",
     "assets": [],
@@ -2406,24 +2406,24 @@
     "stem": "A regulator requires annual rotation of the encryption keys protecting customer data, with no application code changes. The company uses a customer managed symmetric KMS key whose material AWS KMS generated. Which action meets the requirement?",
     "options": [
       {
-        "value": "A",
-        "text": "Enable automatic key rotation on the KMS key."
+        "text": "Delete and re-import the key material every year.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Create a new KMS key each year and re-encrypt all ciphertext."
+        "text": "Enable automatic key rotation on the KMS key.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Enable automatic rotation on an asymmetric KMS key."
+        "text": "Create a new KMS key each year and re-encrypt all ciphertext.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Delete and re-import the key material every year."
+        "text": "Enable automatic rotation on an asymmetric KMS key.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Automatic key rotation defaults to yearly and swaps only the key material while the logical key (and its ARN) stays the same, so applications decrypt transparently with no code changes. Option B is manual rotation and forces re-encryption or key migrations — unnecessary work. Option C is unsupported: automatic rotation applies only to symmetric encryption keys with AWS-generated material. Option D describes imported (EXTERNAL-origin) key handling and is a manual burden, not the supported automatic path for this key.",
     "assets": [],
@@ -2459,24 +2459,24 @@
     "stem": "An enterprise must issue thousands of internal TLS certificates to servers, IoT devices, and API endpoints under its own private root and subordinate certificate authorities, with revocation, at the lowest operational overhead. Which service provides this?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Private CA."
+        "text": "Self-managed OpenSSL certificates on each host.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Certificate Manager public certificates."
+        "text": "AWS CloudHSM.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS CloudHSM."
+        "text": "AWS Certificate Manager public certificates.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Self-managed OpenSSL certificates on each host."
+        "text": "AWS Private CA.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "AWS Private CA lets you create a private root/subordinate CA hierarchy and issue end-entity certificates to arbitrary endpoints without running an on-premises CA — exactly the requirement. Option B issues publicly trusted certificates for ACM-integrated services, not an internal PKI where you are your own trust anchor for devices and IoT. Option C is dedicated cryptographic hardware, not a managed CA. Option D is the high-overhead, on-premises approach the requirement is trying to avoid.",
     "assets": [],
@@ -2512,24 +2512,24 @@
     "stem": "A payments company must run cryptographic operations on single-tenant, FIPS 140-3 level-3 validated hardware that it fully controls, with key material invisible to AWS, to satisfy a regulation mandating dedicated HSMs. Which service meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS CloudHSM."
+        "text": "AWS Certificate Manager.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS KMS."
+        "text": "AWS Private CA.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Certificate Manager."
+        "text": "AWS KMS.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Private CA."
+        "text": "AWS CloudHSM.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "CloudHSM provides single-tenant HSMs validated to FIPS 140-3 level-3 whose data plane is end-to-end encrypted and invisible to AWS, and where you manage users outside IAM — the dedicated-HSM requirement. Option B (KMS) is a managed multi-tenant service; its keys live in AWS-operated HSMs, so it does not satisfy 'single-tenant, invisible to AWS.' Option C manages certificates and option D manages a private CA — neither provides general-purpose dedicated HSMs.",
     "assets": [],
@@ -2565,24 +2565,24 @@
     "stem": "An organization must begin migrating to post-quantum cryptography now: it must protect long-term data confidentiality from 'harvest now, decrypt later' attacks and sign firmware artifacts that cannot be updated after deployment. Which AWS KMS capabilities address both needs?",
     "options": [
       {
-        "value": "A",
-        "text": "ML-KEM keys for post-quantum key establishment and ML-DSA keys for post-quantum signatures."
+        "text": "RSA 2048 keys for signing and elliptic curve P-256 keys for key exchange.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "RSA 2048 keys for signing and elliptic curve P-256 keys for key exchange."
+        "text": "A single symmetric AES-256 key used for both signing and key exchange.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A single symmetric AES-256 key used for both signing and key exchange."
+        "text": "Hybrid ML-KEM TLS used for both artifact signing and key exchange.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Hybrid ML-KEM TLS used for both artifact signing and key exchange."
+        "text": "ML-KEM keys for post-quantum key establishment and ML-DSA keys for post-quantum signatures.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "AWS KMS offers two post-quantum key types: ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) for digital signatures — exactly the two needs. Option B relies on classical algorithms vulnerable to Shor's algorithm. Option C is wrong twice: AES-256 is already quantum-resistant for encryption but a symmetric key cannot produce digital signatures or asymmetric key exchange. Option D protects only the transport (in-transit TLS), not the signing of firmware artifacts.",
     "assets": [],
@@ -2618,24 +2618,24 @@
     "stem": "An enterprise with 40 existing AWS accounts must establish a governed multi-account landing zone with preventive and detective guardrails and standardized, pre-approved account provisioning for its teams, without building governance tooling from scratch. Which service orchestrates this?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Control Tower."
+        "text": "AWS Config alone.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Organizations alone."
+        "text": "AWS Control Tower.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Config alone."
+        "text": "AWS Service Catalog alone.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Service Catalog alone."
+        "text": "AWS Organizations alone.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Control Tower orchestrates Organizations, Service Catalog, and IAM Identity Center to build a landing zone with guardrails and an Account Factory for standardized account provisioning. Option B supplies the underlying primitives (accounts, OUs, SCPs) but does not itself stand up a landing zone or Account Factory. Option C records and evaluates configuration; it does not orchestrate governance. Option D is one component Control Tower builds on, and alone provides neither guardrails nor a landing zone.",
     "assets": [],
@@ -2671,20 +2671,20 @@
     "stem": "A company must (1) stop principals in its member accounts from using a disabled AWS Region, and (2) prevent principals in external accounts from reading an S3 bucket in a member account even when that bucket's policy grants them access. Which organization policies should be used, respectively?",
     "options": [
       {
-        "value": "A",
-        "text": "An SCP to deny the Region, and an RCP to limit external access to the bucket."
+        "text": "An SCP to deny the Region, and an RCP to limit external access to the bucket.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "An RCP to deny the Region, and an SCP to limit external access to the bucket."
+        "text": "Two service control policies (SCPs).",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Two service control policies (SCPs)."
+        "text": "An RCP to deny the Region, and an SCP to limit external access to the bucket.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Two resource control policies (RCPs)."
+        "text": "Two resource control policies (RCPs).",
+        "value": "D"
       }
     ],
     "answer": [
@@ -2724,24 +2724,24 @@
     "stem": "An organization needs a single immutable audit trail of API activity across every member account, and a single read-only view of resource configuration and compliance across accounts and Regions. Which combination provides both?",
     "options": [
       {
-        "value": "A",
-        "text": "A CloudTrail organization trail and an AWS Config aggregator."
+        "text": "A per-account CloudTrail trail and Amazon CloudWatch Logs.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A per-account CloudTrail trail and Amazon CloudWatch Logs."
+        "text": "A CloudTrail organization trail and AWS CloudTrail Insights.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An AWS Config aggregator and Amazon Security Lake."
+        "text": "A CloudTrail organization trail and an AWS Config aggregator.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A CloudTrail organization trail and AWS CloudTrail Insights."
+        "text": "An AWS Config aggregator and Amazon Security Lake.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "A CloudTrail organization trail logs every member account and cannot be turned off or modified by members, and an AWS Config aggregator collects configuration and compliance data across accounts and Regions into one read-only view. Option B's per-account trails can be altered by each member and CloudWatch Logs is not a compliance/config view. Option C's Security Lake normalizes security *logs*, not resource configuration. Option D's Insights adds anomaly detection to the trail but no cross-account configuration view.",
     "assets": [],
@@ -2777,24 +2777,24 @@
     "stem": "A company shares a central VPC subnet with 30 accounts in its organization. Consuming accounts must see the subnet in their own VPC console as if it were native, and the owner must not enumerate 30 account IDs. Which mechanism meets these requirements?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Resource Access Manager (RAM) shared with the organization or an OU."
+        "text": "VPC peering between every pair of accounts.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A resource-based policy attached to the subnet."
+        "text": "A resource-based policy attached to the subnet.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "VPC peering between every pair of accounts."
+        "text": "AWS Resource Access Manager (RAM) shared with the organization or an OU.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A Transit Gateway attachment for each account."
+        "text": "A Transit Gateway attachment for each account.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "AWS RAM shares a resource with an organization or OU without enumerating account IDs, and consumers see the shared subnet in their own VPC console as if it were theirs. Option B requires listing account IDs and the shared resource is not visible as native in the consuming account's console. Option C is pairwise connectivity, not subnet sharing, and does not scale cleanly to 30 accounts. Option D provides network connectivity, not resource sharing or native console visibility.",
     "assets": [],
@@ -2830,24 +2830,24 @@
     "stem": "A company's external auditor requires the SOC 2 and ISO 27001 reports for AWS, plus PCI DSS attestations, as evidence of AWS's security and compliance posture, downloadable on demand. Which service provides these documents?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Artifact."
+        "text": "AWS Config.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Security Hub CSPM."
+        "text": "AWS Security Hub CSPM.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Config."
+        "text": "AWS Artifact.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon GuardDuty."
+        "text": "Amazon GuardDuty.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "AWS Artifact provides on-demand downloads of AWS's own compliance reports (ISO, PCI, SOC) and agreements — the AWS side of the shared-responsibility evidence. Option B aggregates security findings and runs standards checks; it does not host AWS compliance reports. Option C records resource configuration. Option D is threat detection. None of B, C, or D produces the third-party attestation documents an auditor requests.",
     "assets": [],
@@ -2883,24 +2883,24 @@
     "stem": "A European bank must guarantee that customer data stored in the Europe (Frankfurt) Region never moves to another Region without an explicit, bank-initiated action. Which statement about AWS behavior is the correct basis for meeting this requirement?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS does not move customer data between Regions; only a customer-initiated replication moves it."
+        "text": "AWS moves customer data between Regions only for billing purposes.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS automatically replicates data to a backup Region for durability."
+        "text": "AWS does not move customer data between Regions; only a customer-initiated replication moves it.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Data must be stored on-premises to remain within the country."
+        "text": "AWS automatically replicates data to a backup Region for durability.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS moves customer data between Regions only for billing purposes."
+        "text": "Data must be stored on-premises to remain within the country.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The residency guarantee rests on AWS's documented behavior that data placed in a Region stays there unless the customer organizes cross-Region replication or movement; the bank then adds controls to prevent those actions. Option B is false — AWS does not auto-replicate customer data across Regions. Option C is false; the Region itself satisfies in-Region residency. Option D is false; customer content is not moved for billing.",
     "assets": [],
@@ -2938,24 +2938,24 @@
     "stem": "A regulated bank runs an Amazon Bedrock agent that invokes foundation models. Its compliance team must capture an audit record of every model invocation and guardrail evaluation. Which service records these API calls?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS CloudTrail."
+        "text": "Amazon CloudWatch Logs.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon CloudWatch Logs."
+        "text": "AWS Config.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Artifact."
+        "text": "AWS CloudTrail.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Config."
+        "text": "AWS Artifact.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "CloudTrail records every Amazon Bedrock API call, and guardrail evaluations are captured as ApplyGuardrail data events, giving the bank its API-level audit trail. Option B collects application logs and metrics but is not the authoritative record of who called which API. Option C provides compliance reports, not API activity. Option D records resource configuration changes, not invocations.",
     "assets": [],
@@ -2991,20 +2991,20 @@
     "stem": "An architecture team must systematically enumerate potential threats to a new payment workload and prioritize mitigations before building, so that fixes cost less than late-lifecycle changes. Which practice does AWS recommend?",
     "options": [
       {
-        "value": "A",
-        "text": "Threat modeling performed as early as possible in the workload lifecycle."
+        "text": "Threat modeling performed as early as possible in the workload lifecycle.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Enabling Amazon Inspector after deployment to scan for vulnerabilities."
+        "text": "Running a penetration test only after the system reaches production.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Configuring AWS Config rules to detect misconfiguration after deployment."
+        "text": "Enabling Amazon Inspector after deployment to scan for vulnerabilities.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Running a penetration test only after the system reaches production."
+        "text": "Configuring AWS Config rules to detect misconfiguration after deployment.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -3044,24 +3044,24 @@
     "stem": "A customer-support chatbot must block toxic responses, prevent users from extracting personally identifiable information, and refuse topics the company has banned — all without retraining the foundation model. Which service applies these controls at inference time?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Bedrock Guardrails."
+        "text": "Amazon Macie.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon GuardDuty."
+        "text": "Amazon Bedrock Guardrails.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS WAF."
+        "text": "Amazon GuardDuty.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Macie."
+        "text": "AWS WAF.",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Bedrock Guardrails applies content filters, denied topics, word filters, and sensitive-information (PII) filters to model inputs and outputs at inference, with no model retraining. Option B detects threats in CloudTrail/logs — it does not filter LLM content. Option C filters web traffic at the edge, not model responses. Option D discovers sensitive data in S3, not in chatbot output.",
     "assets": [],
@@ -3097,20 +3097,20 @@
     "stem": "An agent built on Amazon Bedrock AgentCore must call third-party APIs and AWS resources on behalf of users, storing each user's OAuth tokens and API keys securely so the agent can act without holding credentials in its own code. Which service provides this?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Bedrock AgentCore Identity."
+        "text": "Amazon Bedrock AgentCore Identity.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Secrets Manager."
+        "text": "IAM Roles Anywhere.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "IAM Roles Anywhere."
+        "text": "Amazon Cognito identity pools.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Cognito identity pools."
+        "text": "AWS Secrets Manager.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -3150,20 +3150,20 @@
     "stem": "A workflow must pause and wait for a human reviewer to approve or reject a high-value transaction before the next step runs, resuming only when the reviewer's decision is returned. Which Step Functions integration pattern supports this?",
     "options": [
       {
-        "value": "A",
-        "text": "Wait for Callback with Task Token (.waitForTaskToken)."
+        "text": "Wait for Callback with Task Token (.waitForTaskToken).",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Request Response."
+        "text": "An Express Workflow using Request Response.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Run a Job (.sync)."
+        "text": "Request Response.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "An Express Workflow using Request Response."
+        "text": "Run a Job (.sync).",
+        "value": "D"
       }
     ],
     "answer": [
@@ -3203,20 +3203,20 @@
     "stem": "A retrieval-augmented generation (RAG) assistant answers from a curated knowledge base. The compliance team must block responses that are factually inaccurate or that add information not present in the retrieved sources. Which Bedrock Guardrails filter addresses this?",
     "options": [
       {
-        "value": "A",
-        "text": "Contextual grounding checks."
+        "text": "Contextual grounding checks.",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Content filters."
+        "text": "Sensitive information filters.",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Word filters."
+        "text": "Content filters.",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Sensitive information filters."
+        "text": "Word filters.",
+        "value": "D"
       }
     ],
     "answer": [
@@ -3256,24 +3256,24 @@
     "stem": "A company runs a 24/7 steady-state EC2 fleet that cannot tolerate interruption, but it frequently modernizes instance types across several families and Regions. Which purchase option minimizes cost while preserving that flexibility?",
     "options": [
       {
-        "value": "A",
-        "text": "Compute Savings Plans"
+        "text": "Reserved Instances",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "EC2 Instance Savings Plans"
+        "text": "EC2 Instance Savings Plans",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Reserved Instances"
+        "text": "Spot Instances",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Spot Instances"
+        "text": "Compute Savings Plans",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Compute Savings Plans are correct because they commit a $/hour usage amount, not a configuration, so the discount follows the workload even as instance families and Regions change. EC2 Instance Savings Plans lock the commitment to one instance family in one Region, so modernization breaks coverage. Reserved Instances lock instance type + Region (only justified when you also need a capacity reservation). Spot Instances violate the 'cannot tolerate interruption' constraint.",
     "assets": [],
@@ -3309,24 +3309,24 @@
     "stem": "A company runs a nightly batch job that pulls work from a queue. The job is stateless, retryable, and individual runs can be interrupted and restarted without data loss. Which compute purchase option meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Spot Instances"
+        "text": "Reserved Instances",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "On-Demand Instances"
+        "text": "Dedicated Hosts",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Reserved Instances"
+        "text": "Spot Instances",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Dedicated Hosts"
+        "text": "On-Demand Instances",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Spot Instances are correct because the workload is stateless and interruptible, which is exactly the profile Spot rewards with the deepest discount. On-Demand Instances work but carry no discount. Reserved Instances commit 1-3 years of steady usage, wasting money on a job that runs only nightly. Dedicated Hosts are for per-socket licensing, the most expensive option here.",
     "assets": [],
@@ -3362,24 +3362,24 @@
     "stem": "A team builds an event-driven workflow that executes millions of times per month, each run lasting a few seconds and making a single API call. Which Step Functions workflow type minimizes cost for this high-volume, short-duration pattern?",
     "options": [
       {
-        "value": "A",
-        "text": "Express Workflows"
+        "text": "Standard Workflows with retries disabled",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Standard Workflows"
+        "text": "Standard Workflows",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Standard Workflows with retries disabled"
+        "text": "Express Workflows",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Either type; they cost the same"
+        "text": "Either type; they cost the same",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Express Workflows are correct because they bill per request plus duration, which is cheap for millions of sub-second runs. Standard Workflows bill per state transition regardless of duration, so millions of executions each pay for every step — far more expensive. Disabling retries only removes one potential extra transition; the per-transition model remains. 'They cost the same' is false: the two types use entirely different meters.",
     "assets": [],
@@ -3415,24 +3415,24 @@
     "stem": "A company wants to lower the On-Demand cost of its always-on, CPU-bound container workloads on x86-based instances without signing any 1- or 3-year commitment. Which change meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Migrate to Graviton-based instances"
+        "text": "Purchase Reserved Instances",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Purchase Reserved Instances"
+        "text": "Run the workload on Spot Instances",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Run the workload on Spot Instances"
+        "text": "Migrate to Graviton-based instances",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Purchase a Compute Savings Plan"
+        "text": "Purchase a Compute Savings Plan",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Graviton-based instances are correct: they cost up to 20% less than comparable x86 with no commitment, and the workload is always-on (so Spot is out) and commitment-free (so Reserved Instances and Savings Plans are out). Reserved Instances and Compute Savings Plans both reduce cost but require a 1- or 3-year commitment, which the constraint forbids. Spot Instances are interruptible, so they fail the always-on requirement.",
     "assets": [],
@@ -3468,24 +3468,24 @@
     "stem": "EC2 instances in a private subnet download large objects from Amazon S3 through a NAT gateway, and the team is surprised by a growing monthly NAT bill. Which change eliminates the NAT data-processing charge while keeping traffic private?",
     "options": [
       {
-        "value": "A",
-        "text": "Route S3 traffic through a gateway VPC endpoint"
+        "text": "Move the instances to a public subnet",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Add a second NAT gateway in another AZ"
+        "text": "Route S3 traffic through a gateway VPC endpoint",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Replace the NAT gateway with a Regional NAT gateway"
+        "text": "Replace the NAT gateway with a Regional NAT gateway",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Move the instances to a public subnet"
+        "text": "Add a second NAT gateway in another AZ",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "A gateway VPC endpoint is correct: it reaches S3 over the private network with no hourly and no per-GB data-processing charge, so the NAT data-processing cost disappears. Adding a second NAT gateway doubles hourly cost and adds data processing. A Regional NAT gateway still bills hourly per AZ plus per-GB data processing. Moving to a public subnet drops the NAT fee but routes egress through an internet gateway (losing private connectivity and still incurring data transfer).",
     "assets": [],
@@ -3521,24 +3521,24 @@
     "stem": "A video platform serves a popular live stream through CloudFront from an origin that performs just-in-time packaging, and duplicate requests from many edge locations are inflating origin costs. Which change reduces the number of requests that reach the origin?",
     "options": [
       {
-        "value": "A",
-        "text": "Enable CloudFront Origin Shield"
+        "text": "Add a second origin for failover",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Add a second origin for failover"
+        "text": "Require signed URLs on the stream",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Disable the regional edge cache"
+        "text": "Disable the regional edge cache",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Require signed URLs on the stream"
+        "text": "Enable CloudFront Origin Shield",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Origin Shield is correct: it inserts an extra caching layer so concurrent requests for the same uncached object are consolidated into as few as one origin request, cutting origin load and just-in-time packaging cost. A second origin only adds failover redundancy, not request consolidation. Disabling the regional edge cache removes a caching layer and increases origin hits. Signed URLs control access, not request volume or cost.",
     "assets": [],
@@ -3574,24 +3574,24 @@
     "stem": "A company runs an inference application on Amazon Bedrock that can be processed in any commercial AWS Region and has no data-residency requirement. The team wants to lower inference cost without changing models. Which option meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Route through a global cross-Region inference profile"
+        "text": "Pin requests to a single Region's model",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Pin requests to a single Region's model"
+        "text": "Route through a global cross-Region inference profile",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Purchase Provisioned Throughput"
+        "text": "Purchase Provisioned Throughput",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use a geographic cross-Region inference profile"
+        "text": "Use a geographic cross-Region inference profile",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "A global cross-Region inference profile is correct: with no data-residency constraint, the global profile routes anywhere and returns approximately 10% savings over standard pricing. Pinning to one Region forgoes that discount. Provisioned Throughput buys guaranteed throughput for a cost, not general savings, and inference profiles don't support it. A geographic profile keeps traffic inside one geography and is the compliance choice, not the cheapest one.",
     "assets": [],
@@ -3627,24 +3627,24 @@
     "stem": "A company stores configuration objects in an S3 bucket in us-east-1 and needs an automated, low-touch copy in eu-west-1 for disaster recovery. Which replication approach meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "S3 Cross-Region Replication (CRR)"
+        "text": "S3 Same-Region Replication (SRR)",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "DynamoDB global tables"
+        "text": "A nightly scheduled EC2 copy job",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "S3 Same-Region Replication (SRR)"
+        "text": "S3 Cross-Region Replication (CRR)",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A nightly scheduled EC2 copy job"
+        "text": "DynamoDB global tables",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "S3 Cross-Region Replication is correct: it automatically and asynchronously copies objects across Regions, paying destination storage, replication PUTs, and inter-Region Data Transfer OUT — the cheapest automated cross-Region object copy. DynamoDB global tables are a multi-active database feature that would charge replicated write units and storage for database items, not the right (or cheapest) tool for object files. SRR stays within one Region, failing the DR requirement. A nightly EC2 job is manual overhead and not low-touch.",
     "assets": [],
@@ -3680,24 +3680,24 @@
     "stem": "A finance team tags EC2 instances with a 'CostCenter' tag, but the tag never appears in Cost Explorer or on the cost allocation report. Which step is missing?",
     "options": [
       {
-        "value": "A",
-        "text": "Activate the tags as cost allocation tags"
+        "text": "Re-tag with lowercase keys",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Re-tag with lowercase keys"
+        "text": "Activate the tags as cost allocation tags",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Enable Cost Anomaly Detection"
+        "text": "Enable Cost Anomaly Detection",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Create a cost category for the tag"
+        "text": "Create a cost category for the tag",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Activation is correct: user-defined tags appear in Cost Explorer and cost allocation reports only after they are activated as cost allocation tags in the Billing console. Case treatment is a tag-policy concern, not the reason the tag is absent. Cost Anomaly Detection alerts on spend, it does not surface tags. Cost categories are a separate rule-based grouping and would not make a raw tag appear in reports.",
     "assets": [],
@@ -3733,24 +3733,24 @@
     "stem": "A company wants to distribute the shared cost of a central observability account across business units proportionally in its chargeback reports. Which feature allocates these shared costs to the units?",
     "options": [
       {
-        "value": "A",
-        "text": "Cost categories with split charge rules"
+        "text": "AWS Cost Explorer default view",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Cost allocation tags"
+        "text": "Cost categories with split charge rules",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Budgets"
+        "text": "Cost allocation tags",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Cost Explorer default view"
+        "text": "AWS Budgets",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Cost categories with split charge rules are correct: they map costs to teams or environments and their split charge rules proportionally allocate shared costs across those groupings. Cost allocation tags organize costs by tag but cannot split one shared cost across many units. AWS Budgets produce threshold alerts, not allocations. The Cost Explorer default view only visualizes unallocated costs.",
     "assets": [],
@@ -3786,24 +3786,24 @@
     "stem": "An organization's management account must require every EC2 instance to carry a compliant 'Environment' tag value and must block noncompliant tagging requests at creation time. Which mechanism enforces this requirement?",
     "options": [
       {
-        "value": "A",
-        "text": "Tag policies in AWS Organizations"
+        "text": "Service control policies (SCPs)",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Config rules"
+        "text": "AWS Config rules",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Service control policies (SCPs)"
+        "text": "Cost allocation tags",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Cost allocation tags"
+        "text": "Tag policies in AWS Organizations",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Tag policies are correct: they standardize tag keys and values and can enforce compliance by preventing noncompliant tagging requests from completing. AWS Config rules detect and report noncompliant resources after the fact but do not block the tagging request itself. SCPs gate which API actions an account may call, not tag-value compliance. Cost allocation tags only affect reporting, not enforcement.",
     "assets": [],
@@ -3839,24 +3839,24 @@
     "stem": "A team wants automatic alerts when spend deviates from its normal pattern without setting per-service thresholds by hand. Which service detects these anomalies using machine learning?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Cost Anomaly Detection"
+        "text": "AWS Cost Explorer",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Budgets"
+        "text": "AWS Cost and Usage Reports",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Cost Explorer"
+        "text": "AWS Budgets",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Cost and Usage Reports"
+        "text": "AWS Cost Anomaly Detection",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Cost Anomaly Detection is correct: it applies machine-learning models to learn normal spend and alert on anomalies without manual thresholds. AWS Budgets alert only against thresholds you define, and it is the fallback for AWS Marketplace spend that anomaly detection does not monitor. Cost Explorer analyzes and forecasts but does not alert. Cost and Usage Reports export raw billing data and do not detect anomalies.",
     "assets": [],
@@ -3892,20 +3892,20 @@
     "stem": "A company stores 500 TB of log data with unknown, changing access patterns: some files are read daily, others once a year, and it cannot predict which. Which storage approach minimizes cost without manual monitoring?",
     "options": [
       {
-        "value": "A",
-        "text": "S3 Intelligent-Tiering"
+        "text": "S3 Intelligent-Tiering",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "S3 Lifecycle rules to Glacier Deep Archive"
+        "text": "S3 Lifecycle rules to Glacier Deep Archive",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "S3 Standard for all objects"
+        "text": "S3 One Zone-IA for all objects",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "S3 One Zone-IA for all objects"
+        "text": "S3 Standard for all objects",
+        "value": "D"
       }
     ],
     "answer": [
@@ -3945,24 +3945,24 @@
     "stem": "A team needs a general-purpose EBS volume for a MySQL data volume that requires about 3,000 IOPS and 125 MB/s of baseline performance. Which volume type provides this at the lowest cost?",
     "options": [
       {
-        "value": "A",
-        "text": "General Purpose SSD (gp3)"
+        "text": "General Purpose SSD (gp2)",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "General Purpose SSD (gp2)"
+        "text": "Provisioned IOPS SSD (io2)",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Provisioned IOPS SSD (io2)"
+        "text": "General Purpose SSD (gp3)",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Throughput Optimized HDD (st1)"
+        "text": "Throughput Optimized HDD (st1)",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "gp3 is correct: its 3,000 IOPS and 125 MB/s baseline are included free and its IOPS are independent of volume size, so it is cheaper per GB than gp2. gp2's IOPS scale with provisioned size, so reaching 3,000 IOPS means over-provisioning more (costlier) GB. io2 charges separately for provisioned IOPS and is for sustained high-IOPS workloads, not this baseline need. st1 is a throughput-optimized HDD, wrong for database latency.",
     "assets": [],
@@ -3998,24 +3998,24 @@
     "stem": "A new serverless application has highly variable, unpredictable DynamoDB traffic with occasional viral spikes. Which capacity mode minimizes cost while meeting the unpredictable demand?",
     "options": [
       {
-        "value": "A",
-        "text": "On-demand capacity mode"
+        "text": "Standard-IA table class",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Provisioned capacity with Auto Scaling"
+        "text": "Provisioned capacity with Auto Scaling",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Provisioned capacity with reserved capacity"
+        "text": "On-demand capacity mode",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Standard-IA table class"
+        "text": "Provisioned capacity with reserved capacity",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "On-demand mode is correct: it charges per request and scales automatically, so the team pays only for what the spiky traffic actually uses. Provisioned with Auto Scaling still bills provisioned capacity and can throttle during a sharp spike before it scales up. Reserved capacity commits to a steady throughput level — the wrong fit for unpredictable traffic and the most expensive if idle. Standard-IA table class optimizes storage cost, not throughput behavior.",
     "assets": [],
@@ -4051,20 +4051,20 @@
     "stem": "An Aurora PostgreSQL workload is I/O-intensive, and its read/write I/O charges already exceed 25% of the cluster's total database spend. Which configuration reduces the total cost of this workload?",
     "options": [
       {
-        "value": "A",
-        "text": "Aurora I/O-Optimized"
+        "text": "Aurora I/O-Optimized",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Aurora Standard"
+        "text": "Aurora Serverless",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Aurora Serverless"
+        "text": "Provisioned IOPS storage",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Provisioned IOPS storage"
+        "text": "Aurora Standard",
+        "value": "D"
       }
     ],
     "answer": [
@@ -4104,24 +4104,24 @@
     "stem": "A company runs a self-managed Microsoft SQL Server database on premises. The team spends hours each week on patching, backups, and failover, and wants to move to AWS while keeping the application code unchanged and reducing operational overhead. Which solution meets these requirements with the LEAST operational overhead?",
     "options": [
       {
-        "value": "A",
-        "text": "Replatform the database to Amazon RDS for SQL Server and let RDS manage patching, backups, and Multi-AZ failover"
+        "text": "Refactor the application to Amazon DynamoDB and rewrite the data-access layer to a NoSQL model",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Rehost the database on Amazon EC2 instances and continue managing patching, backups, and failover yourself"
+        "text": "Repurchase a SaaS analytics product and decommission the custom database entirely",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Refactor the application to Amazon DynamoDB and rewrite the data-access layer to a NoSQL model"
+        "text": "Rehost the database on Amazon EC2 instances and continue managing patching, backups, and failover yourself",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Repurchase a SaaS analytics product and decommission the custom database entirely"
+        "text": "Replatform the database to Amazon RDS for SQL Server and let RDS manage patching, backups, and Multi-AZ failover",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement is managed operations with unchanged code, which is exactly replatforming to a managed database. Key A is correct because moving from a self-service model to Amazon RDS for SQL Server eliminates provisioning, patching, and backups. B (rehost on EC2) keeps all database administration on the team, so operational overhead does not drop. C (refactor to DynamoDB) rewrites the data-access layer and the data model, violating 'code unchanged' and adding migration risk. D (repurchase SaaS) replaces the product rather than keeping the application, which is a different 7-R strategy than the requirement asks for.",
     "assets": [],
@@ -4157,20 +4157,20 @@
     "stem": "A company plans to migrate hundreds of on-premises databases and analytics servers to AWS and needs to inventory them and identify which are migration candidates before planning migration waves. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Use AWS DMS Fleet Advisor to collect data and build an inventory of servers, databases, and schemas"
+        "text": "Use AWS DMS Fleet Advisor to collect data and build an inventory of servers, databases, and schemas",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Use AWS DataSync to transfer the database files into Amazon S3 for later analysis"
+        "text": "Use AWS DMS Schema Conversion to assess and convert each source schema to a target engine",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS DMS Schema Conversion to assess and convert each source schema to a target engine"
+        "text": "Use AWS DataSync to transfer the database files into Amazon S3 for later analysis",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use AWS CloudFormation to template the target databases and deploy them in parallel"
+        "text": "Use AWS CloudFormation to template the target databases and deploy them in parallel",
+        "value": "D"
       }
     ],
     "answer": [
@@ -4210,20 +4210,20 @@
     "stem": "A company must migrate 400 on-premises servers running Windows and Linux to AWS with minimal downtime and no application changes. The migration must proceed wave by wave, with cutover windows measured in minutes. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Use AWS Transform MGN for continuous block-level replication, then cut over each wave in minutes"
+        "text": "Use AWS Transform MGN for continuous block-level replication, then cut over each wave in minutes",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Use AWS DataSync to copy the server images to Amazon S3 and re-import them as AMIs"
+        "text": "Use AWS Database Migration Service to replicate each server's system volume into Amazon RDS",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS Database Migration Service to replicate each server's system volume into Amazon RDS"
+        "text": "Reinstall the applications on new EC2 instances and replay logs to synchronize state",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Reinstall the applications on new EC2 instances and replay logs to synchronize state"
+        "text": "Use AWS DataSync to copy the server images to Amazon S3 and re-import them as AMIs",
+        "value": "D"
       }
     ],
     "answer": [
@@ -4263,20 +4263,20 @@
     "stem": "A company must move 60 TB of NFS file data from an on-premises NAS to Amazon S3 before decommissioning the NAS. The transfer must be encrypted, validate data integrity, and require the least operational effort. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Use AWS DataSync to transfer the NFS data to Amazon S3 over the network"
+        "text": "Use AWS DataSync to transfer the NFS data to Amazon S3 over the network",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Use AWS Database Migration Service to migrate the NAS file system into Amazon RDS"
+        "text": "Write and maintain a custom rsync-to-S3 script that handles encryption and retries",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Write and maintain a custom rsync-to-S3 script that handles encryption and retries"
+        "text": "Deploy a Storage Gateway File Gateway to expose S3 and copy files through it",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Deploy a Storage Gateway File Gateway to expose S3 and copy files through it"
+        "text": "Use AWS Database Migration Service to migrate the NAS file system into Amazon RDS",
+        "value": "D"
       }
     ],
     "answer": [
@@ -4316,24 +4316,24 @@
     "stem": "A company wants to refactor a large monolithic application into microservices without a big-bang rewrite, so new features can ship while the monolith keeps running. Which approach meets these requirements with the LEAST business disruption?",
     "options": [
       {
-        "value": "A",
-        "text": "Use the strangler fig pattern with a proxy layer that routes each call to the monolith or a new microservice, extracting features one at a time"
+        "text": "Rehost the monolith on EC2 without changes and defer microservices indefinitely",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Rewrite the entire monolith into microservices in a single release and switch all traffic at once"
+        "text": "Rewrite the entire monolith into microservices in a single release and switch all traffic at once",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Rehost the monolith on EC2 without changes and defer microservices indefinitely"
+        "text": "Use the strangler fig pattern with a proxy layer that routes each call to the monolith or a new microservice, extracting features one at a time",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Replatform the monolith into a single container without changing its internal structure"
+        "text": "Replatform the monolith into a single container without changing its internal structure",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Incremental refactoring is exactly what the strangler fig pattern provides. Key A is correct because it replaces specific functionality one component at a time behind a proxy, so new features ship while the monolith keeps running. B (big-bang rewrite) is the high-risk approach the pattern exists to avoid. C (rehost) makes no code changes, so the application stays a monolith and the refactor never happens. D (single container) moves the monolith but preserves its internal coupling, which is replatforming, not refactoring.",
     "assets": [],
@@ -4369,20 +4369,20 @@
     "stem": "A workload tolerates an RTO of 24 hours and an RPO of 24 hours. The company wants the lowest-cost disaster recovery that still meets these targets, and does not require regional failover in minutes. Which strategy meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Backup and restore: replicate backups to a second Region and redeploy from IaC when needed"
+        "text": "Backup and restore: replicate backups to a second Region and redeploy from IaC when needed",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Pilot light: keep data replication and core infrastructure always running in a second Region"
+        "text": "Pilot light: keep data replication and core infrastructure always running in a second Region",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Warm standby: run a scaled-down, fully functional copy in a second Region"
+        "text": "Warm standby: run a scaled-down, fully functional copy in a second Region",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Multi-site active/active: serve traffic from all Regions continuously"
+        "text": "Multi-site active/active: serve traffic from all Regions continuously",
+        "value": "D"
       }
     ],
     "answer": [
@@ -4422,24 +4422,24 @@
     "stem": "A company runs its ERP on-premises on VMware and needs continuous, block-level replication of its servers to AWS so it can launch recovery instances within minutes and recover to a previous point in time after a disaster. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Elastic Disaster Recovery, replicating to a staging area subnet and launching recovery instances on demand"
+        "text": "AWS Backup with daily snapshots of the on-premises servers restored manually to EC2",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Backup with daily snapshots of the on-premises servers restored manually to EC2"
+        "text": "AWS Database Migration Service with ongoing replication of the ERP database only",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Database Migration Service with ongoing replication of the ERP database only"
+        "text": "AWS Elastic Disaster Recovery, replicating to a staging area subnet and launching recovery instances on demand",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon S3 Cross-Region Replication of exported VM images"
+        "text": "Amazon S3 Cross-Region Replication of exported VM images",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Continuous server replication with point-in-time recovery is Elastic Disaster Recovery's exact function. Key A is correct because DRS continuously block-replicates servers to a staging area and launches recovery instances within minutes, at any chosen point in time. B (AWS Backup snapshots) is periodic, not continuous, and recovery is manual. C (DMS) replicates only the database, not the whole server stack, so the application layer is left unreplicated. D (S3 CRR) copies exported images as objects, not running servers, and gives you no launch-ready recovery instance.",
     "assets": [],
@@ -4475,24 +4475,24 @@
     "stem": "A company runs a global application in two Regions and needs a highly available, manually-initiated failover that reroutes all traffic from the primary to the standby Region without depending on a control-plane operation. Which solution meets these requirements MOST reliably?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Application Recovery Controller (ARC) routing controls acting as on/off switches tied to Route 53 health checks"
+        "text": "A Global Accelerator traffic dial that you adjust to move traffic between endpoints",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A Route 53 weighted routing policy where you edit the weights to shift traffic"
+        "text": "A Route 53 weighted routing policy where you edit the weights to shift traffic",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A Global Accelerator traffic dial that you adjust to move traffic between endpoints"
+        "text": "Amazon Application Recovery Controller (ARC) routing controls acting as on/off switches tied to Route 53 health checks",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "CloudFront origin failover that retries each failed request against the secondary origin"
+        "text": "CloudFront origin failover that retries each failed request against the secondary origin",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is a data-plane failover, which is what ARC routing controls provide. Key A is correct because routing controls are simple on/off switches integrated with Route 53 health checks that reroute all traffic between Regional replicas through a data-plane API. B (weighted routing) works but changing weights is a control-plane operation, which is explicitly less resilient than the data-plane approach. C (Global Accelerator traffic dial) is also a control-plane operation. D (CloudFront origin failover) retries only the failing request and sends subsequent requests back to the primary origin, so it is per-request, not a full failover.",
     "assets": [],
@@ -4528,24 +4528,24 @@
     "stem": "A company must continuously validate that its workloads can meet their RTO and RPO targets and needs automated, repeatable recovery procedures for its DR runbook. Which solution meets these requirements with the LEAST operational overhead?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Resilience Hub to assess resilience posture against RTO/RPO, and AWS Systems Manager Automation runbooks to execute recovery steps"
+        "text": "AWS CloudTrail to log recovery API calls for later review",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Trusted Advisor to review best practices, with manual runbooks stored in a wiki"
+        "text": "AWS Resilience Hub to assess resilience posture against RTO/RPO, and AWS Systems Manager Automation runbooks to execute recovery steps",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Config rules to audit resource configuration compliance"
+        "text": "AWS Config rules to audit resource configuration compliance",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS CloudTrail to log recovery API calls for later review"
+        "text": "AWS Trusted Advisor to review best practices, with manual runbooks stored in a wiki",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Assessing RTO/RPO posture plus automated recovery is the Resilience Hub + SSM Automation pairing. Key A is correct because Resilience Hub defines resilience goals and assesses the workload against them, while SSM Automation runbooks execute repeatable recovery procedures. B (Trusted Advisor) checks best practices but does not measure RTO/RPO, and wiki runbooks are manual. C (Config) audits configuration compliance, not resilience or recovery. D (CloudTrail) records API calls for audit — it neither assesses nor performs recovery.",
     "assets": [],
@@ -4581,24 +4581,24 @@
     "stem": "A company has implemented multi-Region disaster recovery but has never tested it. Leadership requires regular confidence that failover will work without disrupting production. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Run non-disruptive recovery and failback drills, and use AWS Resilience Hub to validate RTO/RPO targets"
+        "text": "Perform a full production failover every month during business hours",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Declare DR complete after the initial architecture review without recurring tests"
+        "text": "Declare DR complete after the initial architecture review without recurring tests",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Perform a full production failover every month during business hours"
+        "text": "Run non-disruptive recovery and failback drills, and use AWS Resilience Hub to validate RTO/RPO targets",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Test only the backup job completion status in CloudWatch, never the restore path"
+        "text": "Test only the backup job completion status in CloudWatch, never the restore path",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Untested DR is not DR; the requirement is recurring, non-disruptive validation. Key A is correct because regular non-disruptive recovery drills plus Resilience Hub RTO/RPO validation build the required confidence without a production outage. B (one-time review) never exercises failover, so there is no evidence it works. C (monthly full failover in business hours) disrupts production, directly contradicting the non-disruptive constraint. D (backup completion only) proves backups ran, not that you can restore or fail over — the exact failure mode the requirement is guarding against.",
     "assets": [],
@@ -4634,24 +4634,24 @@
     "stem": "A company with many accounts under AWS Organizations needs one centrally managed backup policy applied across all accounts, so backups stay consistent and compliance is auditable without duplicating plans in each account. Which solution meets these requirements with the LEAST operational overhead?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Backup cross-account management with backup policies that apply backup plans across the organization"
+        "text": "A separate AWS Backup plan manually recreated in every account",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A separate AWS Backup plan manually recreated in every account"
+        "text": "AWS Backup cross-account management with backup policies that apply backup plans across the organization",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Native per-service snapshots scheduled by individual team scripts"
+        "text": "Native per-service snapshots scheduled by individual team scripts",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Backup Audit Manager used without any backup plans"
+        "text": "AWS Backup Audit Manager used without any backup plans",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Central governance across accounts is AWS Backup cross-account management. Key A is correct because backup policies automatically apply backup plans across the accounts in the organization, eliminating per-account duplication. B (a plan per account) recreates the exact operational overhead the requirement wants to remove. C (per-service snapshots via scripts) has no central governance or consistent policy. D (Audit Manager alone) reports on compliance but does not create any backups.",
     "assets": [],
@@ -4687,24 +4687,24 @@
     "stem": "A financial firm must ensure that even an attacker with root access to the AWS account cannot delete or shorten the retention of its backups. Which solution meets this requirement MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Backup Vault Lock in compliance mode, which becomes immutable after the grace period"
+        "text": "AWS Backup Vault Lock in governance mode, which authorized IAM users can still remove",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Backup Vault Lock in governance mode, which authorized IAM users can still remove"
+        "text": "S3 bucket versioning on a bucket holding exported backup copies",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An IAM policy denying backup:DeleteRecoveryPoint to all roles"
+        "text": "AWS Backup Vault Lock in compliance mode, which becomes immutable after the grace period",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "S3 bucket versioning on a bucket holding exported backup copies"
+        "text": "An IAM policy denying backup:DeleteRecoveryPoint to all roles",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is immutability that survives even root, which only compliance-mode Vault Lock provides. Key A is correct because a vault lock in compliance mode cannot be altered or deleted by any user or by AWS once the grace period ends. B (governance mode) can be removed by users with sufficient IAM permissions, so it does not defeat a privileged attacker. C (IAM deny) can be edited or assumed around by a compromised administrator. D (versioning) is not a lock — versions can still be deleted.",
     "assets": [],
@@ -4740,24 +4740,24 @@
     "stem": "A healthcare company stores regulated records in Amazon S3 that must be protected from deletion or overwrite for seven years, with no user, including the account root user, able to delete them early. Which solution meets this requirement MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "S3 Object Lock in compliance mode with a 7-year retention period on the bucket"
+        "text": "A bucket policy denying s3:DeleteObject to all principals",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "S3 Object Lock in governance mode with s3:BypassGovernanceRetention granted to administrators"
+        "text": "S3 Object Lock in compliance mode with a 7-year retention period on the bucket",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "S3 Versioning alone, with MFA Delete enabled on the bucket"
+        "text": "S3 Object Lock in governance mode with s3:BypassGovernanceRetention granted to administrators",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A bucket policy denying s3:DeleteObject to all principals"
+        "text": "S3 Versioning alone, with MFA Delete enabled on the bucket",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Seven-year WORM with no root override is S3 Object Lock in compliance mode. Key A is correct because a compliance-mode object version cannot be overwritten or deleted by any user, including root, for the retention period. B (governance mode) allows any principal with the bypass permission to delete, so it does not meet 'no user.' C (MFA Delete) gates deletion behind MFA but does not prevent overwrite and is not a retention lock. D (a deny policy) is itself mutable — anyone who can edit the policy can delete the objects.",
     "assets": [],
@@ -4793,24 +4793,24 @@
     "stem": "A company must guarantee that its Amazon EBS snapshots cannot be deleted by any user or role, even an administrator, for the duration of a retention window, to protect against ransomware and accidental deletion. Which solution meets this requirement MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Lock the snapshots with EBS snapshot lock in compliance mode for the retention duration"
+        "text": "Copy the snapshots to another account and rely on that account's administrator credentials",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Tag the snapshots and add an IAM deny policy that privileged admins can still edit"
+        "text": "Lock the snapshots with EBS snapshot lock in compliance mode for the retention duration",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Copy the snapshots to another account and rely on that account's administrator credentials"
+        "text": "Tag the snapshots and add an IAM deny policy that privileged admins can still edit",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Enable EBS fast snapshot restore to protect the snapshots"
+        "text": "Enable EBS fast snapshot restore to protect the snapshots",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is tamper-proof snapshot retention, which is EBS snapshot lock. Key A is correct because a locked snapshot cannot be deleted by any user regardless of their IAM permissions for the lock duration. B (IAM deny) is not immutable — a privileged admin can edit the policy and then delete. C (copy to another account) does not stop that account's own administrators from deleting the copies. D (fast snapshot restore) is a performance feature that speeds volume creation; it offers no deletion protection.",
     "assets": [],
@@ -4846,24 +4846,24 @@
     "stem": "A team wants to inject controlled failures into a production application to observe how it behaves under fault conditions, with automatic rollback if a defined metric threshold is exceeded. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Fault Injection Service experiment templates with actions, targets, and stop conditions tied to CloudWatch alarms"
+        "text": "AWS Config rules that detect non-compliant resources",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Manually terminating EC2 instances in the console during business hours"
+        "text": "Manually terminating EC2 instances in the console during business hours",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Config rules that detect non-compliant resources"
+        "text": "CloudWatch Synthetics canaries that monitor endpoint availability",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "CloudWatch Synthetics canaries that monitor endpoint availability"
+        "text": "AWS Fault Injection Service experiment templates with actions, targets, and stop conditions tied to CloudWatch alarms",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Controlled fault injection with an automatic stop is AWS FIS experiment templates. Key A is correct because an experiment template defines the actions, targets, and stop conditions, and a stop condition halts the experiment when a CloudWatch alarm threshold is reached. B (manual termination) injects faults with no template and no automatic rollback, which is exactly the uncontrolled risk the requirement excludes. C (Config) detects configuration drift; it does not inject failures. D (Synthetics canaries) observe availability but never inject faults, so they cannot test the response to failure.",
     "assets": [],
@@ -4899,24 +4899,24 @@
     "stem": "A company wants to define its AWS infrastructure in TypeScript using loops and conditionals, but it must keep the predictable, rollback-on-error deployments it already gets from CloudFormation. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Define the infrastructure with the AWS CDK in TypeScript and deploy it through AWS CloudFormation"
+        "text": "Use AWS CodeDeploy to provision the resources from a TypeScript build artifact",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Author a JSON CloudFormation template that lists every resource and its properties explicitly"
+        "text": "Author a JSON CloudFormation template that lists every resource and its properties explicitly",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS CodeDeploy to provision the resources from a TypeScript build artifact"
+        "text": "Define the infrastructure with the AWS CDK in TypeScript and deploy it through AWS CloudFormation",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use AWS OpsWorks to define the stack in TypeScript and apply it directly"
+        "text": "Use AWS OpsWorks to define the stack in TypeScript and apply it directly",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is programming-language constructs plus CloudFormation's deployment guarantees, which is exactly the CDK. Key A is correct because the CDK lets you use loops and conditionals and then deploys through CloudFormation, retaining rollback-on-error. B is a declarative template that cannot express loops or conditionals in code. C is wrong because CodeDeploy deploys application revisions to compute targets; it does not provision infrastructure. D is wrong because OpsWorks is a configuration-management service, not a general IaC layer, and it does not ride on CloudFormation's deployment engine.",
     "assets": [],
@@ -4952,24 +4952,24 @@
     "stem": "A company must prevent non-compliant resources, such as public S3 buckets, from ever being provisioned, even by developers who deploy directly with CloudFormation. The check must run proactively at deployment time and block non-compliant changes. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Deploy a CloudFormation Hook that inspects resource configuration before provisioning and fails non-compliant operations"
+        "text": "Write an AWS Config rule that evaluates resources and marks them NON_COMPLIANT after creation",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Write an AWS Config rule that evaluates resources and marks them NON_COMPLIANT after creation"
+        "text": "Schedule CloudFormation drift detection to find resources that changed outside CloudFormation",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Add a service control policy that denies s3:CreateBucket across the organization"
+        "text": "Deploy a CloudFormation Hook that inspects resource configuration before provisioning and fails non-compliant operations",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Schedule CloudFormation drift detection to find resources that changed outside CloudFormation"
+        "text": "Add a service control policy that denies s3:CreateBucket across the organization",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is proactive, pre-provisioning validation, which is what CloudFormation Hooks do. Key A is correct because a Hook inspects resource configuration before provisioning and can fail the operation. B is reactive: Config rules evaluate resources after they exist, so a non-compliant bucket is already created. C denies a specific API action org-wide but cannot inspect resource configuration, so it is both too coarse and the wrong layer. D detects out-of-band changes after the fact; it does not prevent non-compliant provisioning.",
     "assets": [],
@@ -5005,24 +5005,24 @@
     "stem": "An operator manually edited an EC2 security group that is managed by a CloudFormation stack, and now stack updates fail. The team must discover exactly which resources no longer match the template and restore consistency. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Run CloudFormation drift detection on the stack, then re-sync the drifted resources to the template"
+        "text": "Update the template to match the manual change and redeploy the stack",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Delete the stack and re-create it from the template to guarantee a clean state"
+        "text": "Delete the stack and re-create it from the template to guarantee a clean state",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Run AWS Config and mark the resources compliant by editing them in the console"
+        "text": "Run AWS Config and mark the resources compliant by editing them in the console",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Update the template to match the manual change and redeploy the stack"
+        "text": "Run CloudFormation drift detection on the stack, then re-sync the drifted resources to the template",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement is to identify and remediate out-of-band changes, which is drift detection followed by corrective action. Key A is correct because drift detection identifies resources changed outside CloudFormation and you then re-sync them to the template. B causes unnecessary downtime and does not first identify the drift. C reports configuration but does not restore template consistency. D codifies the unmanaged change into the template instead of remediating it, which hides the drift rather than fixing it.",
     "assets": [],
@@ -5058,24 +5058,24 @@
     "stem": "An application needs database credentials that must be automatically rotated and must be accessible from a second AWS account. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Store the credentials in AWS Secrets Manager and enable automatic rotation"
+        "text": "Store the credentials in AWS AppConfig and retrieve them at runtime",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Store the credentials as a SecureString parameter in Systems Manager Parameter Store"
+        "text": "Encrypt the credentials with AWS KMS and embed them in a CloudFormation template",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Encrypt the credentials with AWS KMS and embed them in a CloudFormation template"
+        "text": "Store the credentials as a SecureString parameter in Systems Manager Parameter Store",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Store the credentials in AWS AppConfig and retrieve them at runtime"
+        "text": "Store the credentials in AWS Secrets Manager and enable automatic rotation",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Automatic rotation plus cross-account access is the Secrets Manager profile. Key A is correct because Secrets Manager is purpose-built for secrets and provides automatic rotation and replication. B stores secrets but Parameter Store has no automatic rotation, so the rotation requirement is unmet. C embeds secrets in a template (an anti-pattern) and KMS encryption alone does not rotate them. D is for deploying application configuration with validation and rollback, not for rotating secrets.",
     "assets": [],
@@ -5111,24 +5111,24 @@
     "stem": "A company must deploy an identical IAM role and VPC configuration into 40 accounts across three AWS Regions, and must roll out future updates to all of them from one place. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Create a CloudFormation StackSet and deploy the template to the target accounts and Regions"
+        "text": "Use AWS Control Tower to deploy the resources into each account individually",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Copy the template into each account and run 120 separate CloudFormation stacks"
+        "text": "Create a CloudFormation StackSet and deploy the template to the target accounts and Regions",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS Control Tower to deploy the resources into each account individually"
+        "text": "Use AWS Service Catalog to share the template and have each account launch it",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use AWS Service Catalog to share the template and have each account launch it"
+        "text": "Copy the template into each account and run 120 separate CloudFormation stacks",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is a single, centralized, multi-account, multi-Region rollout with later updates, which is StackSets. Key A is correct because a StackSet deploys one template across accounts and Regions in a single operation and propagates future updates. B is manual per-account/per-Region work with no centralized control. C governs and manages accounts but does not deploy a resource template across them. D lets each account launch its own copy of a product, so there is no single centralized rollout of updates.",
     "assets": [],
@@ -5164,20 +5164,20 @@
     "stem": "A team commits code to a source repository and wants every commit to automatically flow through source, build, test, and deploy stages with a visible pipeline. Which service should own the orchestration of these stages?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS CodePipeline"
+        "text": "AWS CodePipeline",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS CodeBuild"
+        "text": "AWS CodeBuild",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS CodeDeploy"
+        "text": "AWS CodeDeploy",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS CodeCommit"
+        "text": "AWS CodeCommit",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5217,24 +5217,24 @@
     "stem": "A company builds container images in Amazon ECR and wants continuous scanning for vulnerabilities in both the operating system and the programming-language packages, with results updated as new CVEs appear. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Enable ECR Enhanced scanning, which integrates with Amazon Inspector"
+        "text": "Run Amazon GuardDuty to scan the container images",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Enable ECR Basic scanning on push"
+        "text": "Run AWS Shield Advanced to inspect the images at build time",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Run Amazon GuardDuty to scan the container images"
+        "text": "Enable ECR Enhanced scanning, which integrates with Amazon Inspector",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Run AWS Shield Advanced to inspect the images at build time"
+        "text": "Enable ECR Basic scanning on push",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is continuous, dual-scope (OS plus language-package) scanning that updates as CVEs appear, which is Enhanced scanning. Key A is correct because Enhanced scanning integrates with Inspector for automated, continuous scanning of OS and language-package vulnerabilities. B scans only the OS and only on push or manual scan, not continuously across language packages. C is threat detection for accounts and workloads, not image vulnerability scanning. D is DDoS protection, not image inspection.",
     "assets": [],
@@ -5270,20 +5270,20 @@
     "stem": "A pipeline in a tooling account must deploy a CodeDeploy application that lives in a separate production account. The production account must grant least-privilege access without sharing any long-term credentials. Which configuration meets these requirements MOST securely?",
     "options": [
       {
-        "value": "A",
-        "text": "In the production account, create an IAM role the pipeline's service role can assume, with only the needed CodeDeploy and S3 permissions"
+        "text": "In the production account, create an IAM role the pipeline's service role can assume, with only the needed CodeDeploy and S3 permissions",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Copy the tooling account's access keys into the production account's CodeDeploy configuration"
+        "text": "Run the deployment with the same service role the pipeline uses in the tooling account",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Grant the pipeline the production account's root credentials so it can deploy"
+        "text": "Copy the tooling account's access keys into the production account's CodeDeploy configuration",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Run the deployment with the same service role the pipeline uses in the tooling account"
+        "text": "Grant the pipeline the production account's root credentials so it can deploy",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5323,20 +5323,20 @@
     "stem": "Before promoting a new foundation model to production, a team must automatically validate that the model's generated responses meet quality standards by using a second LLM to score each response. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Create an Amazon Bedrock model evaluation job that uses a judge model"
+        "text": "Create an Amazon Bedrock model evaluation job that uses a judge model",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Configure Amazon SageMaker Model Monitor to score the model's outputs"
+        "text": "Configure Amazon SageMaker Model Monitor to score the model's outputs",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS Config rules to evaluate each inference response"
+        "text": "Use Amazon Inspector to assess the model's response quality",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use Amazon Inspector to assess the model's response quality"
+        "text": "Use AWS Config rules to evaluate each inference response",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5376,24 +5376,24 @@
     "stem": "A company must deploy a new version of an EC2 application with the ability to roll back instantly by rerouting traffic to the previous environment, and it must test the new version in a full replacement environment first. Which deployment strategy meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "A CodeDeploy blue/green deployment that reroutes traffic to a replacement environment"
+        "text": "A CodeDeploy in-place deployment that updates all instances at once",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A CodeDeploy in-place deployment that updates each instance one at a time"
+        "text": "A manual redeploy of the previous AMI after a failed release",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "A CodeDeploy in-place deployment that updates all instances at once"
+        "text": "A CodeDeploy in-place deployment that updates each instance one at a time",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A manual redeploy of the previous AMI after a failed release"
+        "text": "A CodeDeploy blue/green deployment that reroutes traffic to a replacement environment",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement is a separate, testable replacement environment plus instant traffic-based rollback, which is blue/green. Key A is correct because blue/green provisions a replacement environment, reroutes traffic to it, and can route traffic back to the original environment for a fast rollback. B and C update the same instances in place, so rolling back means redeploying the previous version, not rerouting traffic. D is manual and slow, failing both the instant-rollback and least-overhead requirements.",
     "assets": [],
@@ -5429,20 +5429,20 @@
     "stem": "A microservices application on Lambda and ECS is experiencing high latency, but the team cannot tell which downstream call in the request path is slow. They need an end-to-end view of each request and its calls across services. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Instrument the application with AWS X-Ray and use the trace map to find the slow downstream call"
+        "text": "Instrument the application with AWS X-Ray and use the trace map to find the slow downstream call",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Query CloudWatch Logs Insights for error messages in each service"
+        "text": "Enable AWS CloudTrail to record the API calls between the services",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Enable VPC Flow Logs to capture traffic between the services"
+        "text": "Query CloudWatch Logs Insights for error messages in each service",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Enable AWS CloudTrail to record the API calls between the services"
+        "text": "Enable VPC Flow Logs to capture traffic between the services",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5482,24 +5482,24 @@
     "stem": "A company runs services on Amazon EKS and needs to collect and aggregate container metrics such as CPU, memory, and network, plus logs, at the cluster, node, pod, and service level, with minimal setup. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Enable CloudWatch Container Insights for the cluster"
+        "text": "Enable Amazon GuardDuty for the cluster",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Install and manage a self-hosted Prometheus and Grafana stack"
+        "text": "Install and manage a self-hosted Prometheus and Grafana stack",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Enable AWS CloudTrail for the cluster"
+        "text": "Enable CloudWatch Container Insights for the cluster",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Enable Amazon GuardDuty for the cluster"
+        "text": "Enable AWS CloudTrail for the cluster",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is aggregated container metrics and logs with minimal setup, which is Container Insights. Key A is correct because Container Insights collects, aggregates, and summarizes container metrics and logs. B requires the team to operate its own monitoring stack, the opposite of minimal setup. C records API calls for audit, not container metrics. D is threat detection, not metric collection.",
     "assets": [],
@@ -5535,24 +5535,24 @@
     "stem": "A security team must centralize production logs from many AWS accounts into one account for analysis, and retain the logs for seven years at low cost. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Use CloudWatch Logs cross-account subscriptions to stream logs to a central Firehose that writes to S3, with a lifecycle rule to archive to S3 Glacier"
+        "text": "Have each account run its own CloudWatch Logs Insights queries and email monthly reports",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Have each account run its own CloudWatch Logs Insights queries and email monthly reports"
+        "text": "Store only CloudTrail events and query them with Athena on demand",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Copy the logs from each account to a shared EBS volume and snapshot it monthly"
+        "text": "Use CloudWatch Logs cross-account subscriptions to stream logs to a central Firehose that writes to S3, with a lifecycle rule to archive to S3 Glacier",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Store only CloudTrail events and query them with Athena on demand"
+        "text": "Copy the logs from each account to a shared EBS volume and snapshot it monthly",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is centralization plus cheap long-term retention, which is cross-account subscriptions into S3 with lifecycle archival. Key A is correct because cross-account subscriptions deliver logs to a central Firehose into S3, and a lifecycle rule tiers them to Glacier for low-cost archival. B leaves logs decentralized, so there is no central analysis. C is manual, per-volume, and expensive for seven years. D covers only management events in CloudTrail, not all application logs.",
     "assets": [],
@@ -5588,24 +5588,24 @@
     "stem": "When a critical metric breaches a threshold, the team must be notified immediately and an operational item must be opened in Systems Manager. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "A CloudWatch alarm that sends an SNS notification and creates a Systems Manager OpsItem or incident"
+        "text": "A CloudWatch dashboard widget that highlights the breached metric",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "A CloudTrail trail that emails an administrator on each metric event"
+        "text": "A CloudTrail trail that emails an administrator on each metric event",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "An AWS Config rule that publishes the metric to an SNS topic"
+        "text": "A CloudWatch alarm that sends an SNS notification and creates a Systems Manager OpsItem or incident",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "A CloudWatch dashboard widget that highlights the breached metric"
+        "text": "An AWS Config rule that publishes the metric to an SNS topic",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The requirement is notify-plus-record, which is a CloudWatch alarm action. Key A is correct because an alarm's action can send an SNS notification and create a Systems Manager OpsItem or incident. B records API calls; CloudTrail does not alarm on metrics or send threshold notifications. C evaluates resource compliance, not metric thresholds. D visualizes the metric but neither notifies nor opens an operational item.",
     "assets": [],
@@ -5641,24 +5641,24 @@
     "stem": "A company runs a generative AI agent whose responses can be well-formed yet factually wrong, so error-rate metrics alone miss the problem. The team needs to score response quality and watch it alongside latency and errors. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Use CloudWatch Omni evaluators to score agent response quality on the same trace as latency and errors"
+        "text": "Rely on standard CloudWatch error-rate metrics for the agent",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Rely on standard CloudWatch error-rate metrics for the agent"
+        "text": "Use Amazon Inspector to score each agent response",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use Amazon Inspector to score each agent response"
+        "text": "Use AWS Config rules to validate the agent's output correctness",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use AWS Config rules to validate the agent's output correctness"
+        "text": "Use CloudWatch Omni evaluators to score agent response quality on the same trace as latency and errors",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement is to catch wrong-but-well-formed responses, which error rates cannot see, and to correlate it with latency and errors. Key A is correct because CloudWatch Omni scores response quality with evaluators on the same trace. B only sees errors, so a clean-but-wrong response is invisible to it. C scans for software vulnerabilities, not LLM output quality. D evaluates resource configuration, not agent output.",
     "assets": [],
@@ -5694,20 +5694,20 @@
     "stem": "A workload has regular daily spikes whose size varies day to day, and new instances take several minutes to initialize. The team must add capacity in advance of each forecasted spike without overprovisioning. Which scaling approach meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Configure Amazon EC2 Auto Scaling predictive scaling"
+        "text": "Configure Amazon EC2 Auto Scaling predictive scaling",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Configure a target tracking scaling policy on average CPU utilization"
+        "text": "Configure a target tracking scaling policy on average CPU utilization",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Configure a scheduled scaling action for a fixed capacity every morning"
+        "text": "Configure a scheduled scaling action for a fixed capacity every morning",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Configure a step scaling policy that adds instances after CPU exceeds a threshold"
+        "text": "Configure a step scaling policy that adds instances after CPU exceeds a threshold",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5747,20 +5747,20 @@
     "stem": "An application behind an Application Load Balancer must automatically replace any EC2 instance whose application stops responding, without manual intervention. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Put the instances in an Auto Scaling group with ELB health checks so impaired instances are replaced"
+        "text": "Put the instances in an Auto Scaling group with ELB health checks so impaired instances are replaced",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Set a CloudWatch alarm that emails the team when an instance fails"
+        "text": "Enable detailed monitoring on each instance",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Enable detailed monitoring on each instance"
+        "text": "Set a CloudWatch alarm that emails the team when an instance fails",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Enable EC2 status checks and review them daily in the console"
+        "text": "Enable EC2 status checks and review them daily in the console",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5800,24 +5800,24 @@
     "stem": "When a database runs out of storage, the team must automatically run a remediation that adds capacity, with an optional approval step and rate controls, triggered by the alarm event. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Trigger a Systems Manager Automation runbook from an EventBridge rule when the alarm fires"
+        "text": "Run a cron job on an EC2 instance that polls the database every minute",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Send an SNS notification to an on-call engineer who runs the remediation manually"
+        "text": "Trigger a Systems Manager Automation runbook from an EventBridge rule when the alarm fires",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Run a cron job on an EC2 instance that polls the database every minute"
+        "text": "Send an SNS notification to an on-call engineer who runs the remediation manually",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use AWS Backup to restore the database when storage is exhausted"
+        "text": "Use AWS Backup to restore the database when storage is exhausted",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The requirement is an event-triggered, automated runbook with approvals and rate controls, which is SSM Automation as an EventBridge target. Key A is correct because Automation runbooks are supported EventBridge targets, so the alarm event starts the remediation. B is manual and depends on a person being available. C is a self-managed polling cron with operational overhead and a single point of failure. D restores a backup, which does not add storage capacity and is not the event-triggered runbook asked for.",
     "assets": [],
@@ -5853,24 +5853,24 @@
     "stem": "A service calls a downstream API that returns intermittent throttling and 5xx errors. Retries must avoid synchronized retry storms, and when the downstream is down for a sustained period the client must fail fast instead of retrying indefinitely. Which retry design meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Exponential backoff with full jitter, plus a retry quota that stops retrying when tokens are exhausted"
+        "text": "Exponential backoff without jitter",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Fixed-interval retries that repeat every second indefinitely"
+        "text": "Retry every request immediately with no delay",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Retry every request immediately with no delay"
+        "text": "Fixed-interval retries that repeat every second indefinitely",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Exponential backoff without jitter"
+        "text": "Exponential backoff with full jitter, plus a retry quota that stops retrying when tokens are exhausted",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The requirement has two parts: spread retries (jitter) and fail fast on sustained failure (retry quota). Key A is correct because exponential backoff with full jitter randomizes retry timing to avoid the thundering herd, and the retry quota stops retrying when tokens are exhausted. B floods the dependency forever. C amplifies load on an already-failing service. D backs off but without jitter, so many clients still retry in lockstep and form a retry storm.",
     "assets": [],
@@ -5906,20 +5906,20 @@
     "stem": "A workload's growth is approaching an AWS service quota, such as the number of EC2 instances per Region, and the team must track utilization and request an increase before deployments stall. Which solution meets these requirements MOST operationally efficient?",
     "options": [
       {
-        "value": "A",
-        "text": "Use AWS Service Quotas to view the quota, monitor utilization, and request an increase"
+        "text": "Use AWS Service Quotas to view the quota, monitor utilization, and request an increase",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Use AWS Trusted Advisor to change the quota directly"
+        "text": "Use AWS Budgets to raise the service limit",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Use AWS Budgets to raise the service limit"
+        "text": "Use Amazon CloudWatch to edit the account's service limits",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Use Amazon CloudWatch to edit the account's service limits"
+        "text": "Use AWS Trusted Advisor to change the quota directly",
+        "value": "D"
       }
     ],
     "answer": [
@@ -5959,24 +5959,24 @@
     "stem": "A retail company has sales data in an S3 data lake. Business analysts must build and share interactive dashboards with drill-down, and those dashboards must be embeddable in an internal web portal. The team has no dashboard tooling today. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon QuickSight datasets and dashboards, embedded in the portal"
+        "text": "Amazon Athena queries with results exported to Excel for distribution",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon Athena queries with results exported to Excel for distribution"
+        "text": "Amazon OpenSearch Service with OpenSearch Dashboards over the sales data",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon Redshift with queries run manually by each analyst"
+        "text": "Amazon Redshift with queries run manually by each analyst",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon OpenSearch Service with OpenSearch Dashboards over the sales data"
+        "text": "Amazon QuickSight datasets and dashboards, embedded in the portal",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "QuickSight is the BI/dashboard layer: it connects to sources, builds interactive dashboards, and embeds them. Key A is correct because dashboarding and embedding are exactly QuickSight's job. B is the 'Athena + Excel' rival: Athena is a query engine that returns result sets, not a managed dashboard, so an export-to-Excel workflow has no interactive drill-down, no sharing model, and no embedding. C confuses a warehouse (Redshift stores and queries data, but has no dashboard layer). D confuses search analytics (OpenSearch Dashboards) with business BI over a data lake.",
     "assets": [],
@@ -5991,9 +5991,9 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
-      "note": "Doc: \"Amazon Quick Sight – Interactive data visualization and business intelligence. Connect to data sources, build dashboards, and embed analytics in applications.\"",
+      "note": "Doc: \"Quick includes the following features: AWS Quick Sight - Interactive data visualization and business intelligence.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T12:51:08.050Z",
+      "checked_at": "2026-11-10T12:11:46.233Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -6012,24 +6012,24 @@
     "stem": "An analytics team's dashboard queries a Redshift warehouse directly on every page load, which is slow and runs up per-query charges. The team wants fast dashboard response without re-querying the source for data that has not changed. Which QuickSight feature meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Import the dataset into SPICE so the in-memory engine serves the dashboard"
+        "text": "Schedule an Athena query to cache results into an S3 bucket",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Keep the dashboard on a direct query to the Redshift cluster"
+        "text": "Import the dataset into SPICE so the in-memory engine serves the dashboard",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Schedule an Athena query to cache results into an S3 bucket"
+        "text": "Keep the dashboard on a direct query to the Redshift cluster",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Replicate the warehouse into a second Redshift cluster for reads"
+        "text": "Replicate the warehouse into a second Redshift cluster for reads",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "SPICE is QuickSight's in-memory calculation engine that serves data fast and reuses it without re-querying a per-query source. Key A is correct because importing into SPICE removes the per-render source query. B is the direct-query rival — it is exactly the slow, charge-accruing path the team is trying to escape. C confuses Athena/S3 caching for QuickSight's own SPICE mechanism. D confuses horizontal read scaling (a second cluster) for an in-memory serving cache; it also still queries a warehouse on every render.",
     "assets": [],
@@ -6044,7 +6044,7 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://docs.aws.amazon.com/quick/latest/userguide/spice.html",
-      "note": "Doc: \"SPICE (Super-fast, Parallel, In-memory Calculation Engine) is the robust in-memory engine that Amazon Quick Sight uses. It's engineered to rapidly perform advanced calculations and serve data.\"",
+      "note": "Doc: \"SPICE (Super-fast, Parallel, In-memory Calculation Engine) is the robust in-memory engine that AWS Quick Sight uses.\"",
       "confidence": "high",
       "checked_at": "2026-11-09T12:51:08.050Z",
       "pass": "docs-first-pass-author"
@@ -6065,24 +6065,24 @@
     "stem": "A company's content-management application is written against MongoDB, using its drivers and document queries. The team must move it onto a managed AWS database without rewriting the application code. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon DocumentDB with MongoDB compatibility"
+        "text": "Amazon DynamoDB with a document data model",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon DynamoDB with a document data model"
+        "text": "Self-managed MongoDB on Amazon EC2 instances",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon RDS for PostgreSQL with a JSON column type"
+        "text": "Amazon DocumentDB with MongoDB compatibility",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Self-managed MongoDB on Amazon EC2 instances"
+        "text": "Amazon RDS for PostgreSQL with a JSON column type",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "DocumentDB runs the same drivers and tools as MongoDB, so a MongoDB application moves without a rewrite. Key A is correct because the hard constraint is 'no code changes', and only DocumentDB speaks the MongoDB protocol as a managed service. B is the DynamoDB rival: it is NoSQL but uses its own API, so 'a document data model' is not MongoDB compatibility — the move is a rewrite. C confuses a relational JSON column for a document database with the MongoDB API. D is MongoDB but self-managed, so it is not 'managed'.",
     "assets": [],
@@ -6118,24 +6118,24 @@
     "stem": "A regulated workload stores documents and needs its database storage replicated across multiple Availability Zones so that losing one AZ loses no data, while remaining MongoDB-compatible. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon DocumentDB, which replicates six copies of data across three Availability Zones"
+        "text": "Amazon RDS for MySQL in a Multi-AZ deployment",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon DynamoDB with multi-Region global tables"
+        "text": "Amazon DynamoDB with multi-Region global tables",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon RDS for MySQL in a Multi-AZ deployment"
+        "text": "Amazon DocumentDB, which replicates six copies of data across three Availability Zones",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "MongoDB Community on a single EC2 instance in one Availability Zone"
+        "text": "MongoDB Community on a single EC2 instance in one Availability Zone",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "DocumentDB's storage layer replicates six copies of data across three Availability Zones, so a single-AZ loss loses no data, and it stays MongoDB-compatible. Key A is correct because it satisfies both durability and compatibility. B is the DynamoDB rival: global tables give multi-Region HA but are not MongoDB-compatible, so it fails the compatibility constraint. C confuses relational Multi-AZ HA for a MongoDB-compatible document store. D is a single node in one AZ — neither durable nor managed.",
     "assets": [],
@@ -6171,20 +6171,20 @@
     "stem": "An IoT platform ingests millions of sensor readings per day. The team wants to keep recent data fast in memory while automatically moving older data to a cheaper tier, and query both tiers through one SQL interface. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Timestream with a memory store and a magnetic store"
+        "text": "Amazon Timestream with a memory store and a magnetic store",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon DynamoDB with TTL to expire old records"
+        "text": "Amazon RDS for PostgreSQL with table partitioning",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon RDS for PostgreSQL with table partitioning"
+        "text": "Amazon ElastiCache for Redis holding only the recent data",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon ElastiCache for Redis holding only the recent data"
+        "text": "Amazon DynamoDB with TTL to expire old records",
+        "value": "D"
       }
     ],
     "answer": [
@@ -6224,20 +6224,20 @@
     "stem": "A monitoring team stores per-second CPU and memory metrics and must compute trends, smoothing, and interpolation across time windows with SQL, without managing any servers. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon Timestream with built-in time-series analytics functions"
+        "text": "Amazon Timestream with built-in time-series analytics functions",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon DynamoDB with hand-built aggregation jobs"
+        "text": "Amazon DynamoDB with hand-built aggregation jobs",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon CloudWatch Logs with Logs Insights queries"
+        "text": "Amazon RDS for PostgreSQL with recursive CTEs",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon RDS for PostgreSQL with recursive CTEs"
+        "text": "Amazon CloudWatch Logs with Logs Insights queries",
+        "value": "D"
       }
     ],
     "answer": [
@@ -6277,24 +6277,24 @@
     "stem": "An operations team needs to search continuously generated application logs with full-text queries, fuzzy matching, and relevance ranking, and to visualise them in dashboards. Which solution meets these requirements MOST cost-effectively?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon OpenSearch Service with OpenSearch Dashboards"
+        "text": "Amazon CloudWatch Logs with Logs Insights queries",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon CloudWatch Logs with Logs Insights queries"
+        "text": "Amazon Kinesis Data Streams for log ingestion and replay",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon Athena over logs exported to S3"
+        "text": "Amazon Athena over logs exported to S3",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Kinesis Data Streams for log ingestion and replay"
+        "text": "Amazon OpenSearch Service with OpenSearch Dashboards",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "OpenSearch is a search-and-analytics engine for log analytics with full-text search, relevance, fuzzy matching, and Dashboards. Key A is correct because those are exactly its use cases. B is the CloudWatch Logs rival: it collects and stores logs and runs Insights queries, but it is not a full-text search engine, so it lacks relevance ranking and fuzzy matching. C is the Athena rival: SQL over S3 logs does not index for search relevance. D confuses transport (Kinesis ingests and replays streams) with search and visualisation.",
     "assets": [],
@@ -6330,24 +6330,24 @@
     "stem": "An e-commerce site needs product search with relevance ranking, typo tolerance, and faceted filtering over millions of catalogue items, delivered by a managed service. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "Amazon OpenSearch Service domain for the product catalogue"
+        "text": "Amazon CloudWatch Logs storing the catalogue and querying with Insights",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "Amazon CloudWatch Logs storing the catalogue and querying with Insights"
+        "text": "Amazon OpenSearch Service domain for the product catalogue",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon DynamoDB with a search index on the item table"
+        "text": "Amazon DynamoDB with a search index on the item table",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Self-managed Elasticsearch on EC2 instances"
+        "text": "Self-managed Elasticsearch on EC2 instances",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "OpenSearch Service is a managed service for search with relevance, typo tolerance (fuzzy matching), and faceting (aggregations), which product search needs. Key A is correct because it provides full-text search as a managed service. B is the CloudWatch Logs rival: it stores operational logs, not a searchable product catalogue with relevance ranking. C is the DynamoDB rival: key-value storage has no relevance-ranked or fuzzy full-text search. D provides the search engine but is self-managed, so it is not 'managed'.",
     "assets": [],
@@ -6383,24 +6383,24 @@
     "stem": "A startup's developers want to deploy a Python web application by uploading code, and have AWS automatically provision servers, load balancing, and auto scaling while they focus on application code. They want the least infrastructure management. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Elastic Beanstalk, which provisions and manages the environment"
+        "text": "AWS CloudFormation with an EC2, ELB, and Auto Scaling template",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS CloudFormation with an EC2, ELB, and Auto Scaling template"
+        "text": "Amazon EC2 instances configured by a bootstrap script",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "Amazon ECS on Fargate with a task definition"
+        "text": "Amazon ECS on Fargate with a task definition",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon EC2 instances configured by a bootstrap script"
+        "text": "AWS Elastic Beanstalk, which provisions and manages the environment",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Elastic Beanstalk takes application code and provisions the environment — EC2, load balancing, health monitoring, and scaling — so the team manages code, not infrastructure. Key A is correct because that abstraction is Beanstalk's whole purpose. B is the CloudFormation rival: infrastructure-as-code gives full control but requires the team to author and manage every resource, not 'upload code and go'. C confuses container orchestration (ECS/Fargate still needs container packaging and task definitions you operate) with a managed application platform. D is fully manual — no managed capacity, health, or scaling.",
     "assets": [],
@@ -6436,24 +6436,24 @@
     "stem": "A company runs a long-running Java web application and wants a managed platform to handle capacity, health, and patching, while the team still needs to access the underlying EC2 instances to install a monitoring agent. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Elastic Beanstalk, which provisions and manages EC2 instances you can configure"
+        "text": "AWS Lambda with a custom Java runtime",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS Lambda with a custom Java runtime"
+        "text": "AWS CloudFormation deploying EC2 with a manual agent-install script",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Fargate with a task definition"
+        "text": "AWS Fargate with a task definition",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS CloudFormation deploying EC2 with a manual agent-install script"
+        "text": "AWS Elastic Beanstalk, which provisions and manages EC2 instances you can configure",
+        "value": "D"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Elastic Beanstalk provisions real EC2 instances and manages capacity, health, and scaling while you retain access to the hosts to install agents. Key A is correct because it combines a managed platform with host-level customisation. B is the serverless rival: Lambda has no host to configure and is wrong for a long-running, stateful app needing an installed agent. C is the container rival: Fargate abstracts the host away, so there is no instance to install an agent on. D is the CloudFormation rival: it provisions resources but does not manage health or patching — the team builds the platform itself.",
     "assets": [],
@@ -6489,20 +6489,20 @@
     "stem": "A company is moving Windows workloads to AWS. The applications need Active Directory features — domain-joining EC2 instances, Group Policy, Kerberos authentication, and SQL Server Always On — and there is no existing on-premises AD to reuse. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Managed Microsoft AD in AWS Directory Service"
+        "text": "AWS Managed Microsoft AD in AWS Directory Service",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS IAM Identity Center with users imported from a CSV"
+        "text": "AWS IAM Identity Center with users imported from a CSV",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Directory Service AD Connector"
+        "text": "Amazon Cognito user pool for the Windows applications",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "Amazon Cognito user pool for the Windows applications"
+        "text": "AWS Directory Service AD Connector",
+        "value": "D"
       }
     ],
     "answer": [
@@ -6542,20 +6542,20 @@
     "stem": "A company has an on-premises Microsoft AD and wants its AWS applications — WorkSpaces and EC2 domain join — to authenticate users with the existing on-premises credentials, without hosting a second directory in AWS. Which solution meets these requirements MOST operationally efficiently?",
     "options": [
       {
-        "value": "A",
-        "text": "AWS Directory Service AD Connector"
+        "text": "AWS Directory Service AD Connector",
+        "value": "A"
       },
       {
-        "value": "B",
-        "text": "AWS IAM Identity Center connected to the on-premises AD"
+        "text": "AWS IAM Identity Center connected to the on-premises AD",
+        "value": "B"
       },
       {
-        "value": "C",
-        "text": "AWS Managed Microsoft AD with a forest trust to on-premises"
+        "text": "AWS Managed Microsoft AD with a forest trust to on-premises",
+        "value": "C"
       },
       {
-        "value": "D",
-        "text": "AWS Directory Service Simple AD"
+        "text": "AWS Directory Service Simple AD",
+        "value": "D"
       }
     ],
     "answer": [
@@ -6574,7 +6574,7 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
-      "note": "Doc: \"AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, Amazon Quick, and Amazon EC2 for Windows Server instances, to your existing on-premises Microsoft Active Directory.\"",
+      "note": "Doc: \"AD Connector AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, AWS Quick, and Amazon EC2 for Windows Server instances, to your existing on-premises Microsoft Active \"",
       "confidence": "high",
       "checked_at": "2026-11-09T12:51:08.050Z",
       "pass": "docs-first-pass-author"

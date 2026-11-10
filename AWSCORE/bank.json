@@ -15,15 +15,15 @@
     "options": [
       {
         "value": "A",
-        "text": "Across multiple Availability Zones in the Region"
+        "text": "Across multiple edge locations"
       },
       {
         "value": "B",
-        "text": "Across multiple Regions"
+        "text": "Across multiple Availability Zones in the Region"
       },
       {
         "value": "C",
-        "text": "Across multiple edge locations"
+        "text": "Across multiple Regions"
       },
       {
         "value": "D",
@@ -31,7 +31,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Availability Zones are multiple, isolated locations within a Region, so spreading across them survives a single-location failure. (B) multiple Regions is the heavier answer for whole-Region disasters, not a single data center. (C) edge locations are CloudFront caches that deliver content, not places to run your servers. (D) Local Zones bring compute closer to users but are not the standard fault-isolation unit.",
     "assets": [],
@@ -48,7 +48,7 @@
       "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
       "note": "Doc: \"By launching EC2 instances in multiple Availability Zones, you can protect your applications from the failure of a single location in the Region.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -68,7 +68,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Trade fixed upfront expense for variable expense you pay only as you consume"
+        "text": "Remove the need to configure any security settings"
       },
       {
         "value": "B",
@@ -76,15 +76,15 @@
       },
       {
         "value": "C",
-        "text": "Stop being charged once the first year of usage is over"
+        "text": "Trade fixed upfront expense for variable expense you pay only as you consume"
       },
       {
         "value": "D",
-        "text": "Remove the need to configure any security settings"
+        "text": "Stop being charged once the first year of usage is over"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The six advantages are led by 'trade fixed expense for variable expense — pay only when you consume.' (B) describes Reserved Instances/Savings Plans, which are discount instruments on top of the base shift, not the shift itself. (C) is false — pay-as-you-go continues for as long as you consume. (D) confuses pricing with the shared responsibility model; you still configure your own security.",
     "assets": [],
@@ -101,7 +101,7 @@
       "source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
       "note": "Doc: \"Trade fixed expense for variable expense – Instead of having to invest heavily in data centers and servers before you know how you're going to use them, you can pay only when you consume computing resources, and pay only for how much you consume.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -125,15 +125,15 @@
       },
       {
         "value": "B",
-        "text": "Availability Zones"
-      },
-      {
-        "value": "C",
         "text": "Local Zones"
       },
       {
-        "value": "D",
+        "value": "C",
         "text": "Wavelength Zones"
+      },
+      {
+        "value": "D",
+        "text": "Availability Zones"
       }
     ],
     "answer": [
@@ -154,7 +154,7 @@
       "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
       "note": "Doc: \"CloudFront delivers your content through a worldwide network of data centers called edge locations.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -174,23 +174,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability"
-      },
-      {
-        "value": "B",
-        "text": "Compute, storage, database, networking, security, cost"
-      },
-      {
-        "value": "C",
         "text": "Availability, scalability, durability, security, cost, compliance"
       },
       {
-        "value": "D",
+        "value": "B",
+        "text": "Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability"
+      },
+      {
+        "value": "C",
         "text": "Performance, security, elasticity, governance, monitoring, automation"
+      },
+      {
+        "value": "D",
+        "text": "Compute, storage, database, networking, security, cost"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The Framework names six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. (B) lists service categories, not pillars. (C) and (D) mix in design qualities (availability, scalability, elasticity, monitoring) that are outcomes or concerns, not the six named pillars. Sustainability is the sixth pillar, a common miss.",
     "assets": [],
@@ -205,9 +205,9 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html",
-      "note": "Doc: \"When architecting technology solutions, if you neglect the six pillars of operational excellence\"",
+      "note": "Doc: \"When architecting technology solutions, if you neglect the six pillars of operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability, it can become challenging to build a system that delivers on your expectations and requirements.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:44.826Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -227,7 +227,7 @@
     "options": [
       {
         "value": "A",
-        "text": "As a trade-off between pillars (cost vs reliability) to weigh against the requirement"
+        "text": "Always pick the more resilient design, because reliability outranks cost"
       },
       {
         "value": "B",
@@ -235,7 +235,7 @@
       },
       {
         "value": "C",
-        "text": "Always pick the more resilient design, because reliability outranks cost"
+        "text": "As a trade-off between pillars (cost vs reliability) to weigh against the requirement"
       },
       {
         "value": "D",
@@ -243,7 +243,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "The Framework exists to help you understand 'the pros and cons of decisions' — pillars are balanced, not ranked. (B) and (C) wrongly promote a single pillar to an absolute rule. (D) is wrong because trade-offs are normal and expected; the task is to choose the option that best satisfies the stated requirement while accepting the trade.",
     "assets": [],
@@ -257,10 +257,10 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/architecture.html",
       "note": "Doc: \"The AWS Well-Architected Framework helps you understand the pros and cons of decisions you make while building systems on AWS.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:44.829Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -284,11 +284,11 @@
       },
       {
         "value": "B",
-        "text": "AWS Trusted Advisor"
+        "text": "AWS Config"
       },
       {
         "value": "C",
-        "text": "AWS Config"
+        "text": "AWS Trusted Advisor"
       },
       {
         "value": "D",
@@ -310,10 +310,10 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "source_url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/architecture.html",
       "note": "Doc: \"The AWS Well-Architected Tool (AWS WA Tool) is a service in the cloud that provides a consistent process for you to review and measure your architecture using the AWS Well-Architected Framework.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:44.829Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -333,23 +333,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Patching the guest operating system"
-      },
-      {
-        "value": "B",
         "text": "Physical security of the AWS data centers"
       },
       {
-        "value": "C",
+        "value": "B",
         "text": "Patching the virtualization (hypervisor) layer"
       },
       {
-        "value": "D",
+        "value": "C",
         "text": "Securing the hardware that runs AWS services"
+      },
+      {
+        "value": "D",
+        "text": "Patching the guest operating system"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Customers 'are responsible for management of the guest operating system (including updates and security patches).' (B), (C), and (D) are all 'security OF the cloud' — AWS operates the host OS, virtualization layer, hardware, and physical facilities. The split is: guest OS and above = yours; host/hypervisor/facilities and below = AWS's.",
     "assets": [],
@@ -366,7 +366,7 @@
       "source_url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
       "note": "Doc: \"Customers that deploy an Amazon EC2 instance are responsible for management of the guest operating system (including updates and security patches), any application software or utilities installed by the customer on the instances, and the configuration of the AWS-provided firewall (called a security group) on each instance.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -386,23 +386,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Managing their data, classifying assets, and setting IAM permissions"
+        "text": "Managing the platform layer"
       },
       {
         "value": "B",
-        "text": "Operating the infrastructure layer"
-      },
-      {
-        "value": "C",
         "text": "Patching the operating system"
       },
       {
+        "value": "C",
+        "text": "Managing their data, classifying assets, and setting IAM permissions"
+      },
+      {
         "value": "D",
-        "text": "Managing the platform layer"
+        "text": "Operating the infrastructure layer"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "For abstracted services, 'AWS operates the infrastructure layer, the operating system, and platforms,' and 'Customers are responsible for managing their data (including encryption options), classifying their assets, and using IAM tools to apply the appropriate permissions.' (B), (C), and (D) are all AWS's responsibility for S3/DynamoDB — the customer's share shrinks to data and access control.",
     "assets": [],
@@ -419,7 +419,7 @@
       "source_url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
       "note": "Doc: \"For abstracted services, such as Amazon S3 and Amazon DynamoDB, AWS operates the infrastructure layer, the operating system, and platforms, and customers access the endpoints to store and retrieve data. Customers are responsible for managing their data (including encryption options), classifying their assets, and using IAM tools to apply the appropriate permissions.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -439,23 +439,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Artifact"
-      },
-      {
-        "value": "B",
         "text": "AWS Trusted Advisor"
       },
       {
+        "value": "B",
+        "text": "AWS Artifact"
+      },
+      {
         "value": "C",
-        "text": "AWS CloudTrail"
+        "text": "AWS Config"
       },
       {
         "value": "D",
-        "text": "AWS Config"
+        "text": "AWS CloudTrail"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "AWS Artifact 'provides on-demand downloads of AWS security and compliance documents,' including ISO, PCI, and SOC reports. (B) Trusted Advisor recommends cost/availability/security fixes. (C) CloudTrail records API activity for auditing your own usage. (D) Config tracks whether your resource configurations meet rules — none of these is the compliance-report portal.",
     "assets": [],
@@ -472,7 +472,7 @@
       "source_url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
       "note": "Doc: \"AWS Artifact provides on-demand downloads of AWS security and compliance documents. For example, reports on compliance with International Organization for Standardization (ISO) standards and Payment Card Industry (PCI) Security Standards, and System and Organization Controls (SOC) reports.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -492,23 +492,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon EBS"
-      },
-      {
-        "value": "B",
-        "text": "Amazon S3"
-      },
-      {
-        "value": "C",
         "text": "Amazon EFS"
       },
       {
-        "value": "D",
+        "value": "B",
+        "text": "Amazon EBS"
+      },
+      {
+        "value": "C",
         "text": "Amazon DynamoDB"
+      },
+      {
+        "value": "D",
+        "text": "Amazon S3"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "EBS volumes attach to an EC2 instance and are used 'the same way you would use a local hard drive.' (B) S3 is object storage accessed over HTTP, not an attachable volume. (C) EFS is a shared network file system, not block storage for one instance. (D) DynamoDB is a NoSQL database, not storage for an instance.",
     "assets": [],
@@ -525,7 +525,7 @@
       "source_url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
       "note": "Doc: \"Amazon EBS volumes — These are storage volumes that you attach to Amazon EC2 instances. After you attach a volume to an instance, you can use it in the same way you would use a local hard drive attached to a computer, for example to store files or to install applications.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -545,23 +545,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon Route 53"
-      },
-      {
-        "value": "B",
-        "text": "Amazon CloudFront"
-      },
-      {
-        "value": "C",
         "text": "AWS WAF"
       },
       {
-        "value": "D",
+        "value": "B",
+        "text": "Amazon Route 53"
+      },
+      {
+        "value": "C",
         "text": "Elastic Load Balancing"
+      },
+      {
+        "value": "D",
+        "text": "Amazon CloudFront"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Route 53 is 'a highly available and scalable Domain Name System (DNS) web service.' (B) CloudFront caches and delivers content from edge locations — it is not DNS. (C) WAF filters malicious web requests. (D) ELB distributes traffic across multiple instances once DNS has already directed the client.",
     "assets": [],
@@ -578,7 +578,7 @@
       "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
       "note": "Doc: \"Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. You can use Route 53 to perform three main functions in any combination: domain registration, DNS routing, and health checking.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -631,7 +631,7 @@
       "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
       "note": "Doc: \"AWS Lambda is a serverless compute service. With Lambda, you can run code without provisioning or managing servers.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -651,23 +651,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Savings Plans"
-      },
-      {
-        "value": "B",
         "text": "Reserved Instances"
       },
       {
+        "value": "B",
+        "text": "Savings Plans"
+      },
+      {
         "value": "C",
-        "text": "On-Demand Instances"
+        "text": "Spot Instances"
       },
       {
         "value": "D",
-        "text": "Spot Instances"
+        "text": "On-Demand Instances"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Savings Plans commit to 'a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.' (B) Reserved Instances commit to a specific instance configuration including type and Region. (C) On-Demand is pay-by-the-second with no commitment. (D) Spot is spare capacity with no commitment that can be interrupted.",
     "assets": [],
@@ -684,7 +684,7 @@
       "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
       "note": "Doc: \"Savings Plans – Reduce your Amazon EC2 costs by making a commitment to a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -712,11 +712,11 @@
       },
       {
         "value": "C",
-        "text": "Savings Plans"
+        "text": "Dedicated Hosts"
       },
       {
         "value": "D",
-        "text": "Dedicated Hosts"
+        "text": "Savings Plans"
       }
     ],
     "answer": [
@@ -737,7 +737,7 @@
       "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
       "note": "Doc: \"Spot Instances are a cost-effective choice if you can be flexible about when your applications run and if they can be interrupted.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -757,15 +757,15 @@
     "options": [
       {
         "value": "A",
-        "text": "Data transfer out to the internet (DTO)"
-      },
-      {
-        "value": "B",
         "text": "Data ingress (into AWS)"
       },
       {
-        "value": "C",
+        "value": "B",
         "text": "Data transfer between Availability Zones (DTAZ)"
+      },
+      {
+        "value": "C",
+        "text": "Data transfer out to the internet (DTO)"
       },
       {
         "value": "D",
@@ -773,7 +773,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "DTO is 'data transfer from a service within an AWS Region... to the internet' — the egress that dominates surprise bills. (B) ingress into AWS is free ('there is no charge'). (C) DTAZ is traffic between AZs within one Region. (D) DTIR is traffic between Regions — both are separate categories from egress to the public internet.",
     "assets": [],
@@ -790,7 +790,7 @@
       "source_url": "https://aws.amazon.com/about-aws/global-infrastructure/global-network/faqs/",
       "note": "Doc: \"Data transfer out to the internet (DTO): Data transfer from a service within an AWS Region/Local Zone/Wavelength Zone to the internet\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -810,15 +810,15 @@
     "options": [
       {
         "value": "A",
-        "text": "The AWS account root user"
+        "text": "An IAM role"
       },
       {
         "value": "B",
-        "text": "An IAM user"
+        "text": "The AWS account root user"
       },
       {
         "value": "C",
-        "text": "An IAM role"
+        "text": "An IAM user"
       },
       {
         "value": "D",
@@ -826,7 +826,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "You begin with 'a single sign-in identity that has complete access to all AWS services and resources... called the AWS account root user,' and AWS recommends not using it for everyday tasks. (B) IAM users are identities you create with limited permissions. (C) roles are assumable with temporary credentials. (D) groups are collections of users, not a sign-in identity.",
     "assets": [],
@@ -843,7 +843,7 @@
       "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html",
       "note": "Doc: \"When you first create an Amazon Web Services (AWS) account, you begin with a single sign-in identity that has complete access to all AWS services and resources in the account. This identity is called the AWS account root user.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -863,15 +863,15 @@
     "options": [
       {
         "value": "A",
-        "text": "An IAM role"
-      },
-      {
-        "value": "B",
         "text": "An IAM user"
       },
       {
-        "value": "C",
+        "value": "B",
         "text": "The root user"
+      },
+      {
+        "value": "C",
+        "text": "An IAM role"
       },
       {
         "value": "D",
@@ -879,7 +879,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "A role 'does not have standard long-term credentials such as a password or access keys... when you assume a role, it provides you with temporary security credentials.' (B) IAM users hold long-term credentials. (C) the root user holds long-term credentials with complete access. (D) a group has no credentials at all — it only organizes users.",
     "assets": [],
@@ -896,7 +896,7 @@
       "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
       "note": "Doc: \"a role does not have standard long-term credentials such as a password or access keys associated with it. Instead, when you assume a role, it provides you with temporary security credentials for your role session.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -916,11 +916,11 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS accounts are natural boundaries for permission, security, costs, and workloads"
+        "text": "Accounts automatically replicate resources between each other"
       },
       {
         "value": "B",
-        "text": "All accounts share a single root user, simplifying sign-in"
+        "text": "AWS accounts are natural boundaries for permission, security, costs, and workloads"
       },
       {
         "value": "C",
@@ -928,11 +928,11 @@
       },
       {
         "value": "D",
-        "text": "Accounts automatically replicate resources between each other"
+        "text": "All accounts share a single root user, simplifying sign-in"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The Organizations guide states accounts are 'natural boundaries for permission, security, costs, and workloads,' and that multi-account is 'a recommended best-practice.' (B) is false — every account has its own root user. (C) contradicts the recommendation; blast-radius isolation is the point. (D) is false — accounts are isolated and do not auto-replicate resources.",
     "assets": [],
@@ -949,7 +949,7 @@
       "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
       "note": "Doc: \"AWS accounts are natural boundaries for permission, security, costs, and workloads. Using a multi-account environment is a recommended best-practice when scaling your cloud environment.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -969,23 +969,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Global Accelerator, which directs traffic over the AWS global network to endpoints in the nearest Region"
+        "text": "AWS Local Zones, which place compute in a nearby metro area"
       },
       {
         "value": "B",
-        "text": "Amazon CloudFront, which caches content at edge locations close to viewers"
-      },
-      {
-        "value": "C",
         "text": "Amazon Route 53, which resolves domain names to IP addresses"
       },
       {
+        "value": "C",
+        "text": "AWS Global Accelerator, which directs traffic over the AWS global network to endpoints in the nearest Region"
+      },
+      {
         "value": "D",
-        "text": "AWS Local Zones, which place compute in a nearby metro area"
+        "text": "Amazon CloudFront, which caches content at edge locations close to viewers"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Global Accelerator gives static anycast IPs and carries traffic over the AWS global network to the nearest healthy endpoint — a network-path improvement, not a cache or a name resolution. CloudFront (B) caches content but does not give a fixed anycast IP for arbitrary TCP/UDP traffic. Route 53 (C) is DNS: it resolves names but does not itself carry the traffic on the backbone. Local Zones (D) place compute near a metro, unrelated to global routing.",
     "assets": [],
@@ -1002,7 +1002,7 @@
       "source_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
       "note": "Doc: \"With a standard accelerator, Global Accelerator directs traffic over the AWS global network to endpoints in the nearest Region to the client.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1022,23 +1022,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Local Zones, which place compute and storage close to large population and industry centers"
+        "text": "AWS Global Accelerator, which routes traffic over the AWS backbone"
       },
       {
         "value": "B",
-        "text": "AWS Wavelength, which embeds compute in 5G carrier networks"
-      },
-      {
-        "value": "C",
         "text": "AWS Outposts, which installs AWS racks in your own data center"
       },
       {
+        "value": "C",
+        "text": "AWS Wavelength, which embeds compute in 5G carrier networks"
+      },
+      {
         "value": "D",
-        "text": "AWS Global Accelerator, which routes traffic over the AWS backbone"
+        "text": "AWS Local Zones, which place compute and storage close to large population and industry centers"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Local Zones place AWS resources close to large population centers — the 'metro' placement. Wavelength (B) is for 5G carrier networks (the mobile edge), not a general metro. Outposts (C) is hardware in your own building, not an AWS-owned metro location. Global Accelerator (D) routes connections; it does not place compute anywhere.",
     "assets": [],
@@ -1055,7 +1055,7 @@
       "source_url": "https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html",
       "note": "Doc: \"AWS Local Zones places compute, storage, database, and other select AWS resources close to large population and industry centers.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1075,23 +1075,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Outposts, which extends AWS infrastructure, services, APIs, and tools to customer premises"
-      },
-      {
-        "value": "B",
-        "text": "AWS Local Zones, which are AWS-owned metro locations near population centers"
-      },
-      {
-        "value": "C",
         "text": "AWS Wavelength, which places compute at 5G carrier networks"
       },
       {
-        "value": "D",
+        "value": "B",
         "text": "AWS Snowball Edge, a rugged device shipped to move data offline"
+      },
+      {
+        "value": "C",
+        "text": "AWS Local Zones, which are AWS-owned metro locations near population centers"
+      },
+      {
+        "value": "D",
+        "text": "AWS Outposts, which extends AWS infrastructure, services, APIs, and tools to customer premises"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Outposts extends AWS infrastructure to customer premises and AWS operates it — the on-premises option. Local Zones (B) and Wavelength (C) are AWS-owned locations, not your building. Snowball Edge (D) is a data-transfer device, not a place you run AWS workloads; note Snowball Edge is also no longer available to new customers.",
     "assets": [],
@@ -1108,7 +1108,7 @@
       "source_url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
       "note": "Doc: \"AWS Outposts is a fully managed service that extends AWS infrastructure, services, APIs, and tools to customer premises.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1136,11 +1136,11 @@
       },
       {
         "value": "C",
-        "text": "Yes — but only because the default security group allows all outbound traffic by default."
+        "text": "No — security groups evaluate rules in numbered order and outbound rules are checked last."
       },
       {
         "value": "D",
-        "text": "No — security groups evaluate rules in numbered order and outbound rules are checked last."
+        "text": "Yes — but only because the default security group allows all outbound traffic by default."
       }
     ],
     "answer": [
@@ -1161,7 +1161,7 @@
       "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
       "note": "Doc: \"Security groups are stateful, which means that information about previously sent or received traffic is saved. If, for example, a security group allows inbound traffic to an EC2 instance, responses are automatically allowed regardless of outbound security group rules.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1185,11 +1185,11 @@
       },
       {
         "value": "B",
-        "text": "An internet gateway, because it gives any subnet two-way internet access."
+        "text": "A VPC peering connection to a public VPC."
       },
       {
         "value": "C",
-        "text": "A VPC peering connection to a public VPC."
+        "text": "An internet gateway, because it gives any subnet two-way internet access."
       },
       {
         "value": "D",
@@ -1214,7 +1214,7 @@
       "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat.html",
       "note": "Doc: \"You can use a NAT device to allow resources in private subnets to connect to the internet, other VPCs, or on-premises networks. These instances can communicate with services outside the VPC, but they cannot receive unsolicited connection requests.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1234,23 +1234,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon S3 and Amazon DynamoDB."
-      },
-      {
-        "value": "B",
         "text": "Amazon SQS and Amazon SNS."
       },
       {
+        "value": "B",
+        "text": "Amazon S3 and Amazon DynamoDB."
+      },
+      {
         "value": "C",
-        "text": "AWS Lambda and Amazon API Gateway."
+        "text": "Any AWS service, because gateway endpoints support every service."
       },
       {
         "value": "D",
-        "text": "Any AWS service, because gateway endpoints support every service."
+        "text": "AWS Lambda and Amazon API Gateway."
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Gateway VPC endpoints exist only for Amazon S3 and DynamoDB and are added via a route table; everything else is reached through interface endpoints (AWS PrivateLink). B, C and D all encode the misconception that gateway endpoints are generic: SQS/SNS, Lambda, and API Gateway are reached through interface endpoints, and D's 'every service' claim is the opposite of the documented limit.",
     "assets": [],
@@ -1267,7 +1267,7 @@
       "source_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html",
       "note": "Doc: \"There is another type of VPC endpoint, Gateway, which creates a gateway endpoint to send traffic to Amazon S3 or DynamoDB. Gateway endpoints do not use AWS PrivateLink, unlike the other types of VPC endpoints.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1287,23 +1287,23 @@
     "options": [
       {
         "value": "A",
-        "text": "An Application Load Balancer, because it operates at OSI layer 7 and can route on request content such as the URL path."
+        "text": "A Classic Load Balancer, because it supports path-based routing."
       },
       {
         "value": "B",
-        "text": "A Network Load Balancer, because it operates at OSI layer 7."
+        "text": "An Application Load Balancer, because it operates at OSI layer 7 and can route on request content such as the URL path."
       },
       {
         "value": "C",
-        "text": "A Gateway Load Balancer, because it inspects and routes application traffic."
+        "text": "A Network Load Balancer, because it operates at OSI layer 7."
       },
       {
         "value": "D",
-        "text": "A Classic Load Balancer, because it supports path-based routing."
+        "text": "A Gateway Load Balancer, because it inspects and routes application traffic."
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Only the Application Load Balancer works at the application layer (OSI layer 7) and can route on the URL path and host. B is wrong on the fact — a Network Load Balancer works at layer 4 (TCP/UDP), not layer 7, so it cannot route on URL paths. C is wrong because a Gateway Load Balancer fronts third-party virtual appliances, not path-based routing. D is wrong because the Classic Load Balancer is the previous generation and does not support path-based routing.",
     "assets": [],
@@ -1320,7 +1320,7 @@
       "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
       "note": "Doc: \"An Application Load Balancer functions at the application layer, the seventh layer of the Open Systems Interconnection (OSI) model.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1340,11 +1340,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Memory optimized (R family), because it is designed for workloads that process large datasets in memory."
+        "text": "Compute optimized (C family), because more vCPUs speed up memory access."
       },
       {
         "value": "B",
-        "text": "Compute optimized (C family), because more vCPUs speed up memory access."
+        "text": "Memory optimized (R family), because it is designed for workloads that process large datasets in memory."
       },
       {
         "value": "C",
@@ -1356,7 +1356,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Memory optimized (R) instances are designed for workloads that process large datasets in memory, which is exactly an in-memory database. B confuses the bottleneck: more vCPUs (compute optimized) do not help a memory-bound workload. C is wrong because storage optimized (I) instances target high local-disk IOPS/NVMe, not large RAM. D is wrong because general purpose is a balanced default, not tuned for memory-heavy workloads, and 'always cheapest' is false.",
     "assets": [],
@@ -1373,7 +1373,7 @@
       "source_url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html",
       "note": "Doc: \"Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1397,15 +1397,15 @@
       },
       {
         "value": "B",
-        "text": "An Auto Scaling group of EC2 instances that polls the bucket for new objects."
-      },
-      {
-        "value": "C",
         "text": "Amazon ECS on EC2 running a long-lived container that watches the bucket."
       },
       {
-        "value": "D",
+        "value": "C",
         "text": "An AWS Elastic Beanstalk environment dedicated to watching the bucket."
+      },
+      {
+        "value": "D",
+        "text": "An Auto Scaling group of EC2 instances that polls the bucket for new objects."
       }
     ],
     "answer": [
@@ -1426,7 +1426,7 @@
       "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
       "note": "Doc: \"AWS Lambda is a serverless compute service. With Lambda, you can run code without provisioning or managing servers.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1446,11 +1446,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon EFS, a shared file system that supports the NFS protocol and is accessible from multiple instances."
+        "text": "Amazon EBS, a block volume attached to a single instance."
       },
       {
         "value": "B",
-        "text": "Amazon EBS, a block volume attached to a single instance."
+        "text": "An instance store volume, which is fast local NVMe."
       },
       {
         "value": "C",
@@ -1458,11 +1458,11 @@
       },
       {
         "value": "D",
-        "text": "An instance store volume, which is fast local NVMe."
+        "text": "Amazon EFS, a shared file system that supports the NFS protocol and is accessible from multiple instances."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "EFS is a shared, POSIX-compliant file system that speaks NFS and can be mounted by many instances at once — matching the requirement. B is wrong because EBS is block storage attached to one instance in one AZ; it is not a shared, multi-instance file system. C is wrong because S3 is object storage reached over an HTTPS API, not a filesystem you mount with POSIX/NFS semantics. D is wrong because instance store is ephemeral local disk tied to one instance, not shared.",
     "assets": [],
@@ -1479,7 +1479,7 @@
       "source_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
       "note": "Doc: \"Amazon EFS supports the Network File System version 4 (NFSv4.1 and NFSv4.0) protocol, so the applications and tools that you use today work seamlessly with Amazon EFS.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1532,7 +1532,7 @@
       "source_url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
       "note": "Doc: \"HDD-backed volumes are optimized for large streaming workloads where the dominant performance attribute is throughput.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1556,15 +1556,15 @@
       },
       {
         "value": "B",
-        "text": "S3 Standard, because it is the default and always the fastest."
-      },
-      {
-        "value": "C",
         "text": "S3 Standard-IA, because 'infrequent access' means archive."
       },
       {
-        "value": "D",
+        "value": "C",
         "text": "S3 Glacier Instant Retrieval, because archives always need instant access."
+      },
+      {
+        "value": "D",
+        "text": "S3 Standard, because it is the default and always the fastest."
       }
     ],
     "answer": [
@@ -1585,7 +1585,7 @@
       "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
       "note": "Doc: \"S3 Glacier Deep Archive ( DEEP_ARCHIVE ) – Use for archiving data that rarely needs to be accessed. Data in this storage class is archived, and not available for real-time access.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1605,11 +1605,11 @@
     "options": [
       {
         "value": "A",
-        "text": "A Multi-AZ DB instance deployment, whose standby provides failover support but does not serve read traffic."
+        "text": "A read replica, because it provides automatic failover."
       },
       {
         "value": "B",
-        "text": "A read replica, because it provides automatic failover."
+        "text": "A Multi-AZ DB instance deployment, whose standby provides failover support but does not serve read traffic."
       },
       {
         "value": "C",
@@ -1621,7 +1621,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ that provides automatic failover and, by design, does not serve reads. B is wrong because a read replica is for read scaling and requires manual promotion — it does not provide automatic failover. C inverts the key fact: the Multi-AZ standby does *not* serve read traffic. D is wrong because read replicas replicate asynchronously (including cross-Region), so they do not give synchronous failover.",
     "assets": [],
@@ -1638,7 +1638,7 @@
       "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
       "note": "Doc: \"A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn't serve read traffic.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1658,7 +1658,7 @@
     "options": [
       {
         "value": "A",
-        "text": "A global secondary index (GSI), because it can use a partition key different from the table's."
+        "text": "A second table with the same partition key."
       },
       {
         "value": "B",
@@ -1666,7 +1666,7 @@
       },
       {
         "value": "C",
-        "text": "A second table with the same partition key."
+        "text": "A global secondary index (GSI), because it can use a partition key different from the table's."
       },
       {
         "value": "D",
@@ -1674,7 +1674,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "A GSI is an index whose partition key (and sort key) can differ from the table's, which is exactly what lets you query by EmailAddress. B is wrong because an LSI keeps the *same* partition key as the table and can only change the sort key. C is wrong because a second table splits your data and still does not give an EmailAddress key. D is wrong because DAX is an in-memory cache for reads — it does not add query capabilities or new keys.",
     "assets": [],
@@ -1691,7 +1691,7 @@
       "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html",
       "note": "Doc: \"Global secondary index – An index with a partition key and sort key that can be different from those on the table.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1715,11 +1715,11 @@
       },
       {
         "value": "B",
-        "text": "Amazon DynamoDB, because it scales to billions of items."
+        "text": "Amazon ElastiCache, because it stores data in memory for fast queries."
       },
       {
         "value": "C",
-        "text": "Amazon ElastiCache, because it stores data in memory for fast queries."
+        "text": "Amazon DynamoDB, because it scales to billions of items."
       },
       {
         "value": "D",
@@ -1744,7 +1744,7 @@
       "source_url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
       "note": "Doc: \"Amazon Redshift is a fully managed, petabyte-scale data warehouse service in the cloud.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1764,7 +1764,7 @@
     "options": [
       {
         "value": "A",
-        "text": "An IAM role attached to the instance, which provides temporary credentials and no long-term keys."
+        "text": "An IAM group, which grants the instance permissions."
       },
       {
         "value": "B",
@@ -1776,11 +1776,11 @@
       },
       {
         "value": "D",
-        "text": "An IAM group, which grants the instance permissions."
+        "text": "An IAM role attached to the instance, which provides temporary credentials and no long-term keys."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "An IAM role has no long-term credentials — when the instance assumes it, AWS delivers rotating temporary credentials, so nothing static is stored on the host. B is wrong because it embeds long-term IAM user keys on the instance, exactly what the requirement forbids. C is wrong because the root user must never be used for routine application access. D is wrong because an IAM group is a container for users — you cannot attach a group to an EC2 instance.",
     "assets": [],
@@ -1797,7 +1797,7 @@
       "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
       "note": "Doc: \"However, instead of being uniquely associated with one person, a role is intended to be assumable by anyone who needs it. Also, a role does not have standard long-term credentials such as a password or access keys associated with it. Instead, when you assume a role, it provides you with temporary security credentials for your role session.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1821,15 +1821,15 @@
       },
       {
         "value": "B",
-        "text": "An identity-based policy, because it attaches to the external user."
+        "text": "A service control policy (SCP), because it grants cross-account permissions."
       },
       {
         "value": "C",
-        "text": "A permissions boundary on the bucket."
+        "text": "An identity-based policy, because it attaches to the external user."
       },
       {
         "value": "D",
-        "text": "A service control policy (SCP), because it grants cross-account permissions."
+        "text": "A permissions boundary on the bucket."
       }
     ],
     "answer": [
@@ -1850,7 +1850,7 @@
       "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
       "note": "Doc: \"Resource-based policies grant permissions to the principal that is specified in the policy. Principals can be in the same account as the resource or in other accounts.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1870,15 +1870,15 @@
     "options": [
       {
         "value": "A",
-        "text": "A user pool for authentication, then an identity pool to exchange the user's token for temporary AWS credentials."
+        "text": "A user pool only, because it issues AWS credentials directly."
       },
       {
         "value": "B",
-        "text": "An identity pool only, because it both authenticates users and issues credentials."
+        "text": "A user pool for authentication, then an identity pool to exchange the user's token for temporary AWS credentials."
       },
       {
         "value": "C",
-        "text": "A user pool only, because it issues AWS credentials directly."
+        "text": "An identity pool only, because it both authenticates users and issues credentials."
       },
       {
         "value": "D",
@@ -1886,7 +1886,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "The user pool answers 'who is this user?' (sign-up/sign-in and JWTs); the identity pool answers 'what AWS resources may this user reach?' by exchanging the token for temporary AWS credentials. B is wrong because an identity pool does not store or authenticate users — it only brokers credentials from a trusted token. C is wrong because a user pool authenticates and issues JWTs, not AWS credentials. D is wrong because creating an IAM user per app user is the exact anti-pattern Cognito exists to eliminate.",
     "assets": [],
@@ -1903,7 +1903,7 @@
       "source_url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
       "note": "Doc: \"An identity pool exchanges a trusted token (from a user pool, a social provider, or a SAML or OIDC provider) for temporary, limited-privilege AWS credentials so that your app can call services like Amazon S3 and Amazon DynamoDB on the user's behalf.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1923,23 +1923,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon Athena, which analyzes data directly in S3 using standard SQL"
+        "text": "Amazon Quick Sight, which builds dashboards and visualizations"
       },
       {
         "value": "B",
-        "text": "Amazon Redshift, a petabyte-scale data warehouse you load data into"
-      },
-      {
-        "value": "C",
         "text": "Amazon EMR, a managed cluster for Hadoop and Spark"
       },
       {
+        "value": "C",
+        "text": "Amazon Redshift, a petabyte-scale data warehouse you load data into"
+      },
+      {
         "value": "D",
-        "text": "Amazon Quick Sight, which builds dashboards and visualizations"
+        "text": "Amazon Athena, which analyzes data directly in S3 using standard SQL"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Athena queries data in place in S3 with standard SQL and is serverless with pay-per-query pricing — no load step, no cluster. Redshift (B) is a warehouse you load the data into first, which is heavier than needed here. EMR (C) is a Hadoop/Spark cluster, not ad-hoc SQL over S3. Quick Sight (D) visualizes data; it does not run the queries.",
     "assets": [],
@@ -1956,7 +1956,7 @@
       "source_url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
       "note": "Doc: \"Amazon Athena is an interactive query service that makes it easy to analyze data directly in Amazon Simple Storage Service (Amazon S3) using standard SQL.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -1976,11 +1976,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon SageMaker AI, for building, training, and deploying ML models"
+        "text": "Amazon Quick, the natural-language analytics and BI service"
       },
       {
         "value": "B",
-        "text": "Amazon Bedrock, for consuming ready foundation models from multiple providers"
+        "text": "Amazon SageMaker AI, for building, training, and deploying ML models"
       },
       {
         "value": "C",
@@ -1988,11 +1988,11 @@
       },
       {
         "value": "D",
-        "text": "Amazon Quick, the natural-language analytics and BI service"
+        "text": "Amazon Bedrock, for consuming ready foundation models from multiple providers"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "SageMaker AI is the build/train/deploy service for your own models. Bedrock (B) is the opposite path — consume foundation models you did not train. Glue (C) prepares data for analytics; it does not train models. Amazon Quick (D) is the BI/analytics surface, not a model-training platform.",
     "assets": [],
@@ -2009,7 +2009,7 @@
       "source_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
       "note": "Doc: \"Amazon SageMaker AI is a fully managed machine learning (ML) service. With SageMaker AI, data scientists and developers can quickly and confidently build, train, and deploy ML models into a production-ready hosted environment.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2029,23 +2029,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon EMR, a managed cluster platform for Hadoop and Spark"
-      },
-      {
-        "value": "B",
-        "text": "AWS Glue, a serverless data integration service with a data catalog"
-      },
-      {
-        "value": "C",
         "text": "Amazon Athena, an interactive query service over S3"
       },
       {
-        "value": "D",
+        "value": "B",
         "text": "Amazon Redshift, a data warehouse for analytical SQL"
+      },
+      {
+        "value": "C",
+        "text": "AWS Glue, a serverless data integration service with a data catalog"
+      },
+      {
+        "value": "D",
+        "text": "Amazon EMR, a managed cluster platform for Hadoop and Spark"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "EMR is the managed cluster platform for big-data frameworks (Hadoop and Spark) — you get and tune the cluster. Glue (B) is serverless ETL: Spark runs for you with no cluster to manage, which is not what 'tune it yourself' wants. Athena (C) queries S3 in place, and Redshift (D) warehouses data — neither is a Hadoop/Spark cluster.",
     "assets": [],
@@ -2062,7 +2062,7 @@
       "source_url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
       "note": "Doc: \"Amazon EMR, which was previously called Amazon Elastic MapReduce, is a managed cluster platform that simplifies running big data frameworks, such as Apache Hadoop and Apache Spark, on AWS to process and analyze vast amounts of data.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2082,23 +2082,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Storage Gateway (S3 File Gateway), a file interface to S3 with transparent local caching"
-      },
-      {
-        "value": "B",
         "text": "AWS DataSync, an online file and object transfer service"
       },
       {
+        "value": "B",
+        "text": "AWS Database Migration Service, which migrates database data"
+      },
+      {
         "value": "C",
-        "text": "AWS Snowball Edge, a physical device shipped to move data offline"
+        "text": "AWS Storage Gateway (S3 File Gateway), a file interface to S3 with transparent local caching"
       },
       {
         "value": "D",
-        "text": "AWS Database Migration Service, which migrates database data"
+        "text": "AWS Snowball Edge, a physical device shipped to move data offline"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "S3 File Gateway presents S3 as an NFS/SMB file share with transparent local caching — a continuing hybrid connection. DataSync (B) is a transfer job, not a mounted share with caching. Snowball Edge (C) is offline physical transfer. DMS (D) migrates databases, not file shares.",
     "assets": [],
@@ -2115,7 +2115,7 @@
       "source_url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html",
       "note": "Doc: \"It also provides low-latency access to data through transparent local caching.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2135,23 +2135,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Schema Conversion Tool (SCT), which converts your schema between database engines"
+        "text": "AWS Transform MGN, which migrates whole servers"
       },
       {
         "value": "B",
-        "text": "AWS Database Migration Service (DMS), which migrates data between data stores"
-      },
-      {
-        "value": "C",
         "text": "AWS DataSync, which transfers files and objects over the network"
       },
       {
+        "value": "C",
+        "text": "AWS Database Migration Service (DMS), which migrates data between data stores"
+      },
+      {
         "value": "D",
-        "text": "AWS Transform MGN, which migrates whole servers"
+        "text": "AWS Schema Conversion Tool (SCT), which converts your schema between database engines"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "SCT converts the schema from one engine to another; a heterogeneous move uses it alongside DMS. DMS (B) migrates the data (and ongoing changes) but is not the schema converter. DataSync (C) moves files, not database schemas. Transform MGN (D) migrates servers, not database schemas.",
     "assets": [],
@@ -2168,7 +2168,7 @@
       "source_url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
       "note": "Doc: \"You can use the AWS Schema Conversion Tool (AWS SCT) to convert your existing database schema from one database engine to another.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2192,11 +2192,11 @@
       },
       {
         "value": "B",
-        "text": "Use AWS DataSync to send the data over the network"
+        "text": "Use AWS Storage Gateway to cache the data on premises"
       },
       {
         "value": "C",
-        "text": "Use AWS Storage Gateway to cache the data on premises"
+        "text": "Use AWS DataSync to send the data over the network"
       },
       {
         "value": "D",
@@ -2221,7 +2221,7 @@
       "source_url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html",
       "note": "Doc: \"You can import or export data between your local environments and Amazon S3, and physically transport the data with one or more devices without using the internet.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2241,23 +2241,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Multi-AZ redundancy for the data-center loss; a multi-Region DR strategy (pilot light, warm standby, or multi-site) for the Region loss."
-      },
-      {
-        "value": "B",
         "text": "Multi-Region for both, because Availability Zones are not independent enough to fail over automatically."
       },
       {
-        "value": "C",
+        "value": "B",
         "text": "Multi-AZ for both, because Availability Zones are separate physical locations and therefore already cover a Region-wide outage."
       },
       {
-        "value": "D",
+        "value": "C",
         "text": "A single AZ with backup and restore for both, because backups restore either kind of loss."
+      },
+      {
+        "value": "D",
+        "text": "Multi-AZ redundancy for the data-center loss; a multi-Region DR strategy (pilot light, warm standby, or multi-site) for the Region loss."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The DR whitepaper splits on blast radius: loss of one physical data center is handled by a highly available (multi-AZ) design, while a Region-level disaster needs a multi-Region strategy. B over-provisions — a Region-wide strategy is far heavier than a data-center loss needs. C is the core misconception: AZs are separate data centers but still inside one Region, so they do not survive a Region-wide outage. D is wrong because single-AZ backup and restore cannot meet the 'no manual failover' requirement for even a data-center loss.",
     "assets": [],
@@ -2274,7 +2274,7 @@
       "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
       "note": "Doc: \"For a disaster event based on disruption or loss of one physical data center for a well-architected, highly available workload, you may only require a backup and restore approach to disaster recovery. If your definition of a disaster goes beyond the disruption or loss of a physical data center to that of a Region or if you are subject to regulatory requirements that require it, then you should consider Pilot Light, Warm Standby, or Multi-Site Active/Active.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2294,23 +2294,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Pilot light cannot serve traffic until servers are turned on and scaled up; warm standby is already running and can serve traffic at reduced capacity immediately."
+        "text": "There is no practical difference; both are active/active across Regions."
       },
       {
         "value": "B",
-        "text": "Pilot light serves read traffic but not writes, while warm standby serves both."
-      },
-      {
-        "value": "C",
         "text": "Warm standby must run at full production capacity at all times, which is why it recovers faster."
       },
       {
+        "value": "C",
+        "text": "Pilot light serves read traffic but not writes, while warm standby serves both."
+      },
+      {
         "value": "D",
-        "text": "There is no practical difference; both are active/active across Regions."
+        "text": "Pilot light cannot serve traffic until servers are turned on and scaled up; warm standby is already running and can serve traffic at reduced capacity immediately."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "The whitepaper states the distinction explicitly: pilot light needs additional action first, warm standby serves immediately at reduced capacity. B confuses pilot light with a database read replica. C is wrong — warm standby is explicitly scaled down, not full capacity (running full-on in two Regions is hot standby / multi-site). D collapses active/passive strategies into active/active, which serves traffic from every Region.",
     "assets": [],
@@ -2327,7 +2327,7 @@
       "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
       "note": "Doc: \"The distinction is that pilot light cannot process requests without additional action taken first, whereas warm standby can handle traffic (at reduced capacity levels) immediately.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2355,11 +2355,11 @@
       },
       {
         "value": "C",
-        "text": "Both are RTO objectives, because both are measured in time."
+        "text": "Both are RPO objectives, because both describe recovery points."
       },
       {
         "value": "D",
-        "text": "Both are RPO objectives, because both describe recovery points."
+        "text": "Both are RTO objectives, because both are measured in time."
       }
     ],
     "answer": [
@@ -2380,7 +2380,7 @@
       "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/introduction.html",
       "note": "Doc: \"This response must be based on your organization's business objectives which specify your workload's strategy for avoiding loss of data, known as the Recovery Point Objective (RPO), and reducing downtime where your workload is not available for use, known as the Recovery Time Objective (RTO).\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2400,23 +2400,23 @@
     "options": [
       {
         "value": "A",
-        "text": "A FIFO queue, because it provides exactly-once processing and preserves message order."
+        "text": "A standard queue with a dead-letter queue, because the DLQ removes duplicate messages."
       },
       {
         "value": "B",
-        "text": "A standard queue, because it deduplicates messages automatically and has higher throughput."
-      },
-      {
-        "value": "C",
         "text": "A FIFO queue, because FIFO queues have unlimited transactions per second."
       },
       {
+        "value": "C",
+        "text": "A standard queue, because it deduplicates messages automatically and has higher throughput."
+      },
+      {
         "value": "D",
-        "text": "A standard queue with a dead-letter queue, because the DLQ removes duplicate messages."
+        "text": "A FIFO queue, because it provides exactly-once processing and preserves message order."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "FIFO queues deliver exactly-once and in order, matching both requirements. B is wrong: standard queues are at-least-once and may deliver duplicates out of order. C is wrong on the fact — FIFO queues have a per-second throughput limit (unlike standard queues). D encodes two mistakes: a DLQ captures messages that failed after retries, it does not deduplicate, and a standard queue still does not preserve order.",
     "assets": [],
@@ -2433,7 +2433,7 @@
       "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
       "note": "Doc: \"The order in which messages are sent and received is strictly preserved and a message is delivered once and remains unavailable until a consumer processes and deletes it. Duplicates aren't introduced into the queue.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2453,11 +2453,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Publish to an Amazon SNS topic that has all three SQS queues subscribed, so one message is fanned out to each."
+        "text": "Send the message to a single SQS queue that all three systems poll, so each receives a copy."
       },
       {
         "value": "B",
-        "text": "Send the message to a single SQS queue that all three systems poll, so each receives a copy."
+        "text": "Use three SQS queues and have the producer send the message to each in turn."
       },
       {
         "value": "C",
@@ -2465,11 +2465,11 @@
       },
       {
         "value": "D",
-        "text": "Use three SQS queues and have the producer send the message to each in turn."
+        "text": "Publish to an Amazon SNS topic that has all three SQS queues subscribed, so one message is fanned out to each."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "SNS fan-out replicates one published message to every subscribed endpoint, so three queues each get their own copy. B is the central misconception: a queue is point-to-point — competing consumers split the messages, so the three systems would each get only some orders, not all. C is wrong because an EventBridge pipe is single-source to single-target, not one-to-many. D technically works but is the anti-pattern — the producer becomes tightly coupled to three consumers instead of one topic.",
     "assets": [],
@@ -2486,7 +2486,7 @@
       "source_url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
       "note": "Doc: \"The Fanout scenario is when a message published to an SNS topic is replicated and pushed to multiple endpoints, such as Firehose delivery streams, Amazon SQS queues, HTTP(S) endpoints, and Lambda functions. This allows for parallel asynchronous processing.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2506,11 +2506,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon EventBridge, an event bus that routes events from many sources to many targets using rules."
+        "text": "Amazon SNS, because a topic's subscribers receive messages and SNS filters them by content."
       },
       {
         "value": "B",
-        "text": "Amazon SNS, because a topic's subscribers receive messages and SNS filters them by content."
+        "text": "Amazon EventBridge, an event bus that routes events from many sources to many targets using rules."
       },
       {
         "value": "C",
@@ -2522,7 +2522,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "EventBridge is a bus: many sources in, many targets out, with rules that select and route (and transform) per event. B is the common near-miss — SNS is a topic that fans one publisher's message to subscribers, not a many-source router with per-event rule matching. C is wrong because SQS is a single queue, not a routing layer with rules. D is wrong because Step Functions orchestrates a known sequence of steps, not content-based routing of arbitrary events.",
     "assets": [],
@@ -2539,7 +2539,7 @@
       "source_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
       "note": "Doc: \"Event buses are routers that receive events and delivers them to zero or more targets. Use EventBridge to route events from sources such as home-grown applications, AWS services, and third-party software to consumer applications across your organization.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2559,7 +2559,7 @@
     "options": [
       {
         "value": "A",
-        "text": "A customer managed key, which you can rotate on your schedule and audit in CloudTrail."
+        "text": "A customer managed key, because it carries no monthly fee."
       },
       {
         "value": "B",
@@ -2571,11 +2571,11 @@
       },
       {
         "value": "D",
-        "text": "A customer managed key, because it carries no monthly fee."
+        "text": "A customer managed key, which you can rotate on your schedule and audit in CloudTrail."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Only customer managed keys give you control over rotation and full auditability. B fails the requirement: AWS managed keys auto-rotate yearly but you cannot change that schedule — compliance here demands your control, not AWS's. C is wrong because AWS owned keys are invisible to you (no policy changes, no audit of their use). D is a factual error — customer managed keys do carry a monthly fee plus per-use charges; the free options are the AWS managed/owned keys.",
     "assets": [],
@@ -2592,7 +2592,7 @@
       "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
       "note": "Doc: \"You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants, enabling and disabling them, rotating their cryptographic material, adding tags, creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2612,7 +2612,7 @@
     "options": [
       {
         "value": "A",
-        "text": "KMS protects the keys that protect your data: a data key encrypts the data, and that data key is itself encrypted under a KMS key that never leaves KMS unencrypted."
+        "text": "KMS stores your plaintext encryption keys in Amazon S3 so any service can read them."
       },
       {
         "value": "B",
@@ -2620,7 +2620,7 @@
       },
       {
         "value": "C",
-        "text": "KMS stores your plaintext encryption keys in Amazon S3 so any service can read them."
+        "text": "KMS protects the keys that protect your data: a data key encrypts the data, and that data key is itself encrypted under a KMS key that never leaves KMS unencrypted."
       },
       {
         "value": "D",
@@ -2628,7 +2628,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Envelope encryption is the point: bulk data is encrypted with a data key, and that data key is wrapped under a KMS key (the root key) that stays inside KMS. B is the misconception that KMS encrypts arbitrary bulk data directly — it protects keys and never exports them in plaintext. C is backwards: KMS never stores plaintext keys, and the KMS key does not leave the service. D confuses at-rest key management with in-transit encryption, which TLS handles.",
     "assets": [],
@@ -2645,7 +2645,7 @@
       "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
       "note": "Doc: \"When you encrypt data, you need to protect your encryption key. If you encrypt your key, you need to protect its encryption key. Eventually, you must protect the highest level encryption key (known as a root key) in the hierarchy that protects your data. That's where AWS KMS comes in.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2665,15 +2665,15 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon GuardDuty, which monitors logs and data sources and generates findings for suspicious activity."
+        "text": "A security group, which drops traffic that is not explicitly allowed."
       },
       {
         "value": "B",
-        "text": "AWS WAF, which blocks web requests that match your rules."
+        "text": "Amazon GuardDuty, which monitors logs and data sources and generates findings for suspicious activity."
       },
       {
         "value": "C",
-        "text": "A security group, which drops traffic that is not explicitly allowed."
+        "text": "AWS WAF, which blocks web requests that match your rules."
       },
       {
         "value": "D",
@@ -2681,7 +2681,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "GuardDuty is a threat detection service: it watches and reports findings for you to act on — detective. B (WAF blocks), C (security group drops), and D (Shield mitigates) are all preventive: they stop or absorb the traffic before it reaches the application. The misconception being tested is treating 'security service' as 'blocking service' — detection alerts, it does not enforce.",
     "assets": [],
@@ -2698,7 +2698,7 @@
       "source_url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
       "note": "Doc: \"Amazon GuardDuty is a threat detection service that continuously monitors, analyzes, and processes AWS data sources and logs in your AWS environment.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2722,15 +2722,15 @@
       },
       {
         "value": "B",
-        "text": "Rehost — because the application code does not change."
+        "text": "Repurchase — because RDS is a different product than self-managed SQL Server."
       },
       {
         "value": "C",
-        "text": "Refactor — because changing to a managed service means re-architecting."
+        "text": "Rehost — because the application code does not change."
       },
       {
         "value": "D",
-        "text": "Repurchase — because RDS is a different product than self-managed SQL Server."
+        "text": "Refactor — because changing to a managed service means re-architecting."
       }
     ],
     "answer": [
@@ -2751,7 +2751,7 @@
       "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
       "note": "Doc: \"Using this migration strategy, you move the application to the cloud, and you introduce some level of optimization in order to operate the application efficiently, to reduce costs, or to take advantage of cloud capabilities. For example, you might replatform a Microsoft SQL Server database to Amazon RDS for SQL Server.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2771,15 +2771,15 @@
     "options": [
       {
         "value": "A",
-        "text": "MGN for servers, DMS for the database, DataSync for the files."
-      },
-      {
-        "value": "B",
         "text": "DataSync for the database, DMS for the servers, MGN for the files."
       },
       {
-        "value": "C",
+        "value": "B",
         "text": "MGN for the database, DMS for the files, DataSync for the servers."
+      },
+      {
+        "value": "C",
+        "text": "MGN for servers, DMS for the database, DataSync for the files."
       },
       {
         "value": "D",
@@ -2787,7 +2787,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Each tool is specialized: MGN block-replicates whole servers, DMS migrates databases (and keeps replicating ongoing changes), DataSync transfers files and objects. B and C scramble the mappings — DataSync does not migrate a running database engine, MGN does not migrate a database's logical data, and DMS does not lift whole servers or bulk files. D over-generalizes: DMS is for data stores (relational, NoSQL, warehouse), not servers or arbitrary files.",
     "assets": [],
@@ -2804,7 +2804,7 @@
       "source_url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
       "note": "Doc: \"AWS Database Migration Service (AWS DMS) is a cloud service that makes it possible to migrate relational databases, data warehouses, NoSQL databases, and other types of data stores.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2824,7 +2824,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Rehosting moves servers quickly as-is; once running in AWS they can be replatformed or refactored, making rehost a first step toward modernization."
+        "text": "Rehosting means the servers can never be changed afterward."
       },
       {
         "value": "B",
@@ -2836,11 +2836,11 @@
       },
       {
         "value": "D",
-        "text": "Rehosting means the servers can never be changed afterward."
+        "text": "Rehosting moves servers quickly as-is; once running in AWS they can be replatformed or refactored, making rehost a first step toward modernization."
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "AWS documents rehosting as a fast first step: after migration you can replatform or refactor, so 'lift and shift, then optimize' is an accepted, staged path. B is the misconception that modernization must precede migration. C invents a restriction that does not exist — MGN migrates servers regardless of application state. D is wrong because rehosted workloads remain fully changeable in AWS, which is the entire point of optimizing afterward.",
     "assets": [],
@@ -2857,7 +2857,7 @@
       "source_url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
       "note": "Doc: \"After migration, you can use AWS services to replatform or refactor your applications, making rehosting a fast first step toward modernization.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2877,7 +2877,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Drift — a change made outside CloudFormation; detect it and reconcile the resource back to (or update) the template."
+        "text": "A rollback, because CloudFormation automatically reverts console edits."
       },
       {
         "value": "B",
@@ -2885,7 +2885,7 @@
       },
       {
         "value": "C",
-        "text": "A rollback, because CloudFormation automatically reverts console edits."
+        "text": "Drift — a change made outside CloudFormation; detect it and reconcile the resource back to (or update) the template."
       },
       {
         "value": "D",
@@ -2893,7 +2893,7 @@
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "Drift is the documented term for a resource changed outside CloudFormation; you detect it and bring the resource back in sync. B is false — users can always edit resources directly in the underlying service. C is wrong: CloudFormation does not auto-revert out-of-band edits; it only reports the drift. D overstates it — drift does not fail the stack and does not require recreation; you reconcile the resource or the template.",
     "assets": [],
@@ -2910,7 +2910,7 @@
       "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
       "note": "Doc: \"Drift detection enables you to detect whether a stack's actual configuration differs, or has drifted, from its expected configuration.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2963,7 +2963,7 @@
       "source_url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
       "note": "Doc: \"For any traced request to your application, you can see detailed information not only about the request and response, but also about calls that your application makes to downstream AWS resources, microservices, databases, and web APIs.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -2983,23 +2983,23 @@
     "options": [
       {
         "value": "A",
-        "text": "CUR for raw line items, Cost Explorer for trends and forecast, Budgets for threshold alerts."
-      },
-      {
-        "value": "B",
         "text": "Cost Explorer for raw line items, CUR for trends and forecast, Budgets for threshold alerts."
       },
       {
+        "value": "B",
+        "text": "CUR for trends and forecast, Cost Explorer for raw line items, Anomaly Detection for threshold alerts."
+      },
+      {
         "value": "C",
-        "text": "Budgets for raw line items, CUR for trends and forecast, Cost Explorer for threshold alerts."
+        "text": "CUR for raw line items, Cost Explorer for trends and forecast, Budgets for threshold alerts."
       },
       {
         "value": "D",
-        "text": "CUR for trends and forecast, Cost Explorer for raw line items, Anomaly Detection for threshold alerts."
+        "text": "Budgets for raw line items, CUR for trends and forecast, Cost Explorer for threshold alerts."
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "CUR is the comprehensive line-item dataset (published to S3, queryable via Athena), Cost Explorer is the interactive analysis with a forecast, and Budgets alerts at thresholds (and can trigger actions). B swaps the first two — Cost Explorer visualizes, it is not the raw record. C and D misassign Budgets, CUR, and Anomaly Detection; Anomaly Detection flags unusual spend with machine learning, which is different from a fixed budget threshold.",
     "assets": [],
@@ -3016,7 +3016,7 @@
       "source_url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
       "note": "Doc: \"AWS Cost and Usage Reports (AWS CUR) contains the most comprehensive set of cost and usage data available. You can use Cost and Usage Reports to publish your AWS billing reports to an Amazon Simple Storage Service (Amazon S3) bucket that you own.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3036,23 +3036,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Config, which evaluates configuration settings against your rules and flags noncompliance"
-      },
-      {
-        "value": "B",
-        "text": "AWS Trusted Advisor, which recommends ways to save money and close security gaps"
-      },
-      {
-        "value": "C",
         "text": "AWS Compute Optimizer, which recommends rightsizing from utilization data"
       },
       {
-        "value": "D",
+        "value": "B",
+        "text": "AWS Config, which evaluates configuration settings against your rules and flags noncompliance"
+      },
+      {
+        "value": "C",
         "text": "AWS Health Dashboard, which reports AWS service and resource health events"
+      },
+      {
+        "value": "D",
+        "text": "AWS Trusted Advisor, which recommends ways to save money and close security gaps"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Config evaluates resources against rules and flags noncompliant ones — detection against your own definitions. Trusted Advisor (B) gives best-practice recommendations (cost, security, availability), not rule-based compliance evaluation. Compute Optimizer (C) recommends rightsizing, not rule compliance. Health Dashboard (D) reports AWS-side health events, not your resources' compliance.",
     "assets": [],
@@ -3069,7 +3069,7 @@
       "source_url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
       "note": "Doc: \"You can use AWS Config rules to evaluate the configuration settings of your AWS resources. When AWS Config detects that a resource violates the conditions in one of your rules, AWS Config flags the resource as noncompliant.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3089,15 +3089,15 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Control Tower, which sets up and governs a multi-account landing zone with guardrails"
+        "text": "AWS Config, which records resource configurations and evaluates rules"
       },
       {
         "value": "B",
-        "text": "AWS Service Catalog, which curates an approved catalogue of products users can launch"
+        "text": "AWS Control Tower, which sets up and governs a multi-account landing zone with guardrails"
       },
       {
         "value": "C",
-        "text": "AWS Config, which records resource configurations and evaluates rules"
+        "text": "AWS Service Catalog, which curates an approved catalogue of products users can launch"
       },
       {
         "value": "D",
@@ -3105,7 +3105,7 @@
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "Control Tower builds a governed multi-account landing zone and applies guardrails across accounts. Service Catalog (B) curates a product catalogue for self-service — it is one thing Control Tower orchestrates, not the multi-account governance layer itself. Config (C) evaluates resource rules, not account provisioning. Marketplace (D) sells third-party software.",
     "assets": [],
@@ -3122,7 +3122,7 @@
       "source_url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
       "note": "Doc: \"AWS Control Tower offers a straightforward way to set up and govern an AWS multi-account environment, following prescriptive best practices.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3142,23 +3142,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS Fault Injection Service, which runs chaos-engineering fault-injection experiments"
-      },
-      {
-        "value": "B",
-        "text": "AWS Health Dashboard, which reports AWS service availability events"
-      },
-      {
-        "value": "C",
         "text": "AWS Trusted Advisor, which recommends availability improvements"
       },
       {
-        "value": "D",
+        "value": "B",
+        "text": "AWS Fault Injection Service, which runs chaos-engineering fault-injection experiments"
+      },
+      {
+        "value": "C",
         "text": "AWS Compute Optimizer, which recommends rightsizing"
+      },
+      {
+        "value": "D",
+        "text": "AWS Health Dashboard, which reports AWS service availability events"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
     "explanation": "FIS runs fault-injection (chaos) experiments so you can observe how the system behaves under failure. Health Dashboard (B) reports AWS-side events; it does not inject faults. Trusted Advisor (C) recommends availability improvements but does not test them. Compute Optimizer (D) recommends resource sizing, unrelated to failure testing.",
     "assets": [],
@@ -3175,7 +3175,7 @@
       "source_url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
       "note": "Doc: \"AWS Fault Injection Service (AWS FIS) is a managed service that enables you to perform fault injection experiments on your AWS workloads. Fault injection is based on the principles of chaos engineering.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3195,11 +3195,11 @@
     "options": [
       {
         "value": "A",
-        "text": "AD Connector, a proxy that forwards sign-in requests to your on-premises Active Directory"
+        "text": "AWS Managed Microsoft AD, a Microsoft Active Directory managed by AWS in the cloud"
       },
       {
         "value": "B",
-        "text": "AWS Managed Microsoft AD, a Microsoft Active Directory managed by AWS in the cloud"
+        "text": "IAM Identity Center, workforce SSO into AWS accounts"
       },
       {
         "value": "C",
@@ -3207,11 +3207,11 @@
       },
       {
         "value": "D",
-        "text": "IAM Identity Center, workforce SSO into AWS accounts"
+        "text": "AD Connector, a proxy that forwards sign-in requests to your on-premises Active Directory"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "AD Connector proxies authentication to your existing on-premises AD, so no directory data is copied into AWS. AWS Managed Microsoft AD (B) runs a real AD in AWS (it stores directory data in the cloud). Simple AD (C) is a standalone cloud directory, not a link to your on-premises AD. IAM Identity Center (D) is workforce SSO, not a directory service.",
     "assets": [],
@@ -3228,7 +3228,7 @@
       "source_url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
       "note": "Doc: \"AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, Amazon Quick, and Amazon EC2 for Windows Server instances, to your existing on-premises Microsoft Active Directory.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3248,23 +3248,23 @@
     "options": [
       {
         "value": "A",
-        "text": "Amazon Verified Permissions, fine-grained authorization with the Cedar policy language"
+        "text": "AWS Resource Access Manager, which shares resources across accounts"
       },
       {
         "value": "B",
-        "text": "Amazon Cognito user pool, which authenticates users and issues tokens"
-      },
-      {
-        "value": "C",
         "text": "IAM Identity Center, workforce SSO into AWS accounts"
       },
       {
+        "value": "C",
+        "text": "Amazon Cognito user pool, which authenticates users and issues tokens"
+      },
+      {
         "value": "D",
-        "text": "AWS Resource Access Manager, which shares resources across accounts"
+        "text": "Amazon Verified Permissions, fine-grained authorization with the Cedar policy language"
       }
     ],
     "answer": [
-      "A"
+      "D"
     ],
     "explanation": "Verified Permissions makes app-level authorization decisions with Cedar, assuming the principal is already authenticated elsewhere. The user pool (B) authenticates and issues JWTs — the step already done. IAM Identity Center (C) is workforce SSO, and RAM (D) shares resources across accounts — neither makes per-request app authorization decisions.",
     "assets": [],
@@ -3281,7 +3281,7 @@
       "source_url": "https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html",
       "note": "Doc: \"Amazon Verified Permissions is a scalable, fine-grained permissions management and authorization service for custom applications built by you.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   },
@@ -3301,23 +3301,23 @@
     "options": [
       {
         "value": "A",
-        "text": "AWS RAM, which shares resources across accounts, including whole organizations and OUs"
-      },
-      {
-        "value": "B",
-        "text": "A resource-based policy, which names specific external principals"
-      },
-      {
-        "value": "C",
         "text": "IAM Identity Center, which manages workforce access to accounts"
       },
       {
-        "value": "D",
+        "value": "B",
         "text": "AWS Directory Service, which manages directory-based access"
+      },
+      {
+        "value": "C",
+        "text": "AWS RAM, which shares resources across accounts, including whole organizations and OUs"
+      },
+      {
+        "value": "D",
+        "text": "A resource-based policy, which names specific external principals"
       }
     ],
     "answer": [
-      "A"
+      "C"
     ],
     "explanation": "RAM shares a resource with an organization or OU without enumerating account IDs, and the resource appears in each consuming account's console. A resource-based policy (B) can also share, but you must name each principal and the resource is not visible as native in the other console. IAM Identity Center (C) manages workforce sign-in and access, and Directory Service (D) manages directories — neither shares resources.",
     "assets": [],
@@ -3334,7 +3334,7 @@
       "source_url": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
       "note": "Doc: \"You can share with an organization or an organizational unit (OU) without having to enumerate every one of the AWS account IDs.\"",
       "confidence": "high",
-      "checked_at": "2026-11-09T13:07:08.468Z",
+      "checked_at": "2026-11-10T12:10:21.976Z",
       "pass": "docs-first-pass-author"
     }
   }

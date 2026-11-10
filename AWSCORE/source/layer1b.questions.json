@@ -1,315 +1,667 @@
 [
   {
     "prereq": "P2.1",
-    "feeds": ["disaster_recovery", "business_continuity"],
+    "feeds": [
+      "disaster_recovery",
+      "business_continuity"
+    ],
     "stem": "A workload must survive the loss of one physical data center with no manual failover, and a separate requirement is to survive the loss of an entire AWS Region. What scope does each requirement demand?",
     "options": [
-      {"value": "A", "text": "Multi-AZ redundancy for the data-center loss; a multi-Region DR strategy (pilot light, warm standby, or multi-site) for the Region loss."},
-      {"value": "B", "text": "Multi-Region for both, because Availability Zones are not independent enough to fail over automatically."},
-      {"value": "C", "text": "Multi-AZ for both, because Availability Zones are separate physical locations and therefore already cover a Region-wide outage."},
-      {"value": "D", "text": "A single AZ with backup and restore for both, because backups restore either kind of loss."}
+      {
+        "text": "Multi-Region for both, because Availability Zones are not independent enough to fail over automatically.",
+        "value": "A"
+      },
+      {
+        "text": "Multi-AZ for both, because Availability Zones are separate physical locations and therefore already cover a Region-wide outage.",
+        "value": "B"
+      },
+      {
+        "text": "A single AZ with backup and restore for both, because backups restore either kind of loss.",
+        "value": "C"
+      },
+      {
+        "text": "Multi-AZ redundancy for the data-center loss; a multi-Region DR strategy (pilot light, warm standby, or multi-site) for the Region loss.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The DR whitepaper splits on blast radius: loss of one physical data center is handled by a highly available (multi-AZ) design, while a Region-level disaster needs a multi-Region strategy. B over-provisions — a Region-wide strategy is far heavier than a data-center loss needs. C is the core misconception: AZs are separate data centers but still inside one Region, so they do not survive a Region-wide outage. D is wrong because single-AZ backup and restore cannot meet the 'no manual failover' requirement for even a data-center loss.",
     "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     "doc_quote": "For a disaster event based on disruption or loss of one physical data center for a well-architected, highly available workload, you may only require a backup and restore approach to disaster recovery. If your definition of a disaster goes beyond the disruption or loss of a physical data center to that of a Region or if you are subject to regulatory requirements that require it, then you should consider Pilot Light, Warm Standby, or Multi-Site Active/Active."
   },
   {
     "prereq": "P2.1",
-    "feeds": ["disaster_recovery"],
+    "feeds": [
+      "disaster_recovery"
+    ],
     "stem": "Both pilot light and warm standby keep a scaled-down copy of production in a second Region. What is the deciding difference?",
     "options": [
-      {"value": "A", "text": "Pilot light cannot serve traffic until servers are turned on and scaled up; warm standby is already running and can serve traffic at reduced capacity immediately."},
-      {"value": "B", "text": "Pilot light serves read traffic but not writes, while warm standby serves both."},
-      {"value": "C", "text": "Warm standby must run at full production capacity at all times, which is why it recovers faster."},
-      {"value": "D", "text": "There is no practical difference; both are active/active across Regions."}
+      {
+        "text": "There is no practical difference; both are active/active across Regions.",
+        "value": "A"
+      },
+      {
+        "text": "Warm standby must run at full production capacity at all times, which is why it recovers faster.",
+        "value": "B"
+      },
+      {
+        "text": "Pilot light serves read traffic but not writes, while warm standby serves both.",
+        "value": "C"
+      },
+      {
+        "text": "Pilot light cannot serve traffic until servers are turned on and scaled up; warm standby is already running and can serve traffic at reduced capacity immediately.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "The whitepaper states the distinction explicitly: pilot light needs additional action first, warm standby serves immediately at reduced capacity. B confuses pilot light with a database read replica. C is wrong — warm standby is explicitly scaled down, not full capacity (running full-on in two Regions is hot standby / multi-site). D collapses active/passive strategies into active/active, which serves traffic from every Region.",
     "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
     "doc_quote": "The distinction is that pilot light cannot process requests without additional action taken first, whereas warm standby can handle traffic (at reduced capacity levels) immediately."
   },
   {
     "prereq": "P2.1",
-    "feeds": ["disaster_recovery", "business_continuity"],
+    "feeds": [
+      "disaster_recovery",
+      "business_continuity"
+    ],
     "stem": "A business can lose at most 5 minutes of data, and it must be back online within 1 hour of a disaster. Which objectives do these two requirements correspond to?",
     "options": [
-      {"value": "A", "text": "RPO = 5 minutes (acceptable data loss); RTO = 1 hour (acceptable downtime)."},
-      {"value": "B", "text": "RTO = 5 minutes (acceptable data loss); RPO = 1 hour (acceptable downtime)."},
-      {"value": "C", "text": "Both are RTO objectives, because both are measured in time."},
-      {"value": "D", "text": "Both are RPO objectives, because both describe recovery points."}
+      {
+        "text": "RPO = 5 minutes (acceptable data loss); RTO = 1 hour (acceptable downtime).",
+        "value": "A"
+      },
+      {
+        "text": "RTO = 5 minutes (acceptable data loss); RPO = 1 hour (acceptable downtime).",
+        "value": "B"
+      },
+      {
+        "text": "Both are RPO objectives, because both describe recovery points.",
+        "value": "C"
+      },
+      {
+        "text": "Both are RTO objectives, because both are measured in time.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "RPO is about data — the point in time you can restore to (5 minutes is the tolerable data loss); RTO is about downtime — how long you can be unavailable (1 hour). B swaps the two, the classic mistake. C and D both collapse the pair into a single metric, but the two are independent targets measured on different axes (data lost vs time down).",
     "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/introduction.html",
     "doc_quote": "This response must be based on your organization's business objectives which specify your workload's strategy for avoiding loss of data, known as the Recovery Point Objective (RPO), and reducing downtime where your workload is not available for use, known as the Recovery Time Objective (RTO)."
   },
   {
     "prereq": "P2.2",
-    "feeds": ["arch_cloud_design"],
+    "feeds": [
+      "arch_cloud_design"
+    ],
     "stem": "An order-processing system must never process a duplicate message and must handle orders in the order they were placed. Which queue type satisfies this, and why?",
     "options": [
-      {"value": "A", "text": "A FIFO queue, because it provides exactly-once processing and preserves message order."},
-      {"value": "B", "text": "A standard queue, because it deduplicates messages automatically and has higher throughput."},
-      {"value": "C", "text": "A FIFO queue, because FIFO queues have unlimited transactions per second."},
-      {"value": "D", "text": "A standard queue with a dead-letter queue, because the DLQ removes duplicate messages."}
+      {
+        "text": "A standard queue with a dead-letter queue, because the DLQ removes duplicate messages.",
+        "value": "A"
+      },
+      {
+        "text": "A FIFO queue, because FIFO queues have unlimited transactions per second.",
+        "value": "B"
+      },
+      {
+        "text": "A standard queue, because it deduplicates messages automatically and has higher throughput.",
+        "value": "C"
+      },
+      {
+        "text": "A FIFO queue, because it provides exactly-once processing and preserves message order.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "FIFO queues deliver exactly-once and in order, matching both requirements. B is wrong: standard queues are at-least-once and may deliver duplicates out of order. C is wrong on the fact — FIFO queues have a per-second throughput limit (unlike standard queues). D encodes two mistakes: a DLQ captures messages that failed after retries, it does not deduplicate, and a standard queue still does not preserve order.",
     "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
     "doc_quote": "The order in which messages are sent and received is strictly preserved and a message is delivered once and remains unavailable until a consumer processes and deletes it. Duplicates aren't introduced into the queue."
   },
   {
     "prereq": "P2.2",
-    "feeds": ["arch_cloud_design"],
+    "feeds": [
+      "arch_cloud_design"
+    ],
     "stem": "A single order-placed event must reach three independent systems — fulfillment, invoicing, and analytics — each with its own queue. How should the event be delivered?",
     "options": [
-      {"value": "A", "text": "Publish to an Amazon SNS topic that has all three SQS queues subscribed, so one message is fanned out to each."},
-      {"value": "B", "text": "Send the message to a single SQS queue that all three systems poll, so each receives a copy."},
-      {"value": "C", "text": "Use an EventBridge pipe from the order source to a single SQS queue."},
-      {"value": "D", "text": "Use three SQS queues and have the producer send the message to each in turn."}
+      {
+        "text": "Send the message to a single SQS queue that all three systems poll, so each receives a copy.",
+        "value": "A"
+      },
+      {
+        "text": "Use three SQS queues and have the producer send the message to each in turn.",
+        "value": "B"
+      },
+      {
+        "text": "Use an EventBridge pipe from the order source to a single SQS queue.",
+        "value": "C"
+      },
+      {
+        "text": "Publish to an Amazon SNS topic that has all three SQS queues subscribed, so one message is fanned out to each.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "SNS fan-out replicates one published message to every subscribed endpoint, so three queues each get their own copy. B is the central misconception: a queue is point-to-point — competing consumers split the messages, so the three systems would each get only some orders, not all. C is wrong because an EventBridge pipe is single-source to single-target, not one-to-many. D technically works but is the anti-pattern — the producer becomes tightly coupled to three consumers instead of one topic.",
     "source_url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
     "doc_quote": "The Fanout scenario is when a message published to an SNS topic is replicated and pushed to multiple endpoints, such as Firehose delivery streams, Amazon SQS queues, HTTP(S) endpoints, and Lambda functions. This allows for parallel asynchronous processing."
   },
   {
     "prereq": "P2.2",
-    "feeds": ["arch_cloud_design", "ai_ml_integration"],
+    "feeds": [
+      "arch_cloud_design",
+      "ai_ml_integration"
+    ],
     "stem": "A decoupled architecture must route events from many AWS services and in-house apps to many targets, where content-based rules decide which target receives each event. Which service is built for this?",
     "options": [
-      {"value": "A", "text": "Amazon EventBridge, an event bus that routes events from many sources to many targets using rules."},
-      {"value": "B", "text": "Amazon SNS, because a topic's subscribers receive messages and SNS filters them by content."},
-      {"value": "C", "text": "Amazon SQS, because a queue buffers events from many producers for many consumers."},
-      {"value": "D", "text": "AWS Step Functions, because a workflow decides which service to call next."}
+      {
+        "text": "Amazon SNS, because a topic's subscribers receive messages and SNS filters them by content.",
+        "value": "A"
+      },
+      {
+        "text": "Amazon EventBridge, an event bus that routes events from many sources to many targets using rules.",
+        "value": "B"
+      },
+      {
+        "text": "Amazon SQS, because a queue buffers events from many producers for many consumers.",
+        "value": "C"
+      },
+      {
+        "text": "AWS Step Functions, because a workflow decides which service to call next.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "EventBridge is a bus: many sources in, many targets out, with rules that select and route (and transform) per event. B is the common near-miss — SNS is a topic that fans one publisher's message to subscribers, not a many-source router with per-event rule matching. C is wrong because SQS is a single queue, not a routing layer with rules. D is wrong because Step Functions orchestrates a known sequence of steps, not content-based routing of arbitrary events.",
     "source_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
     "doc_quote": "Event buses are routers that receive events and delivers them to zero or more targets. Use EventBridge to route events from sources such as home-grown applications, AWS services, and third-party software to consumer applications across your organization."
   },
   {
     "prereq": "P2.3",
-    "feeds": ["encryption_kms", "compliance"],
+    "feeds": [
+      "encryption_kms",
+      "compliance"
+    ],
     "stem": "A compliance rule requires your team to control when encryption keys rotate and to audit every key use in CloudTrail. Which KMS key type meets this?",
     "options": [
-      {"value": "A", "text": "A customer managed key, which you can rotate on your schedule and audit in CloudTrail."},
-      {"value": "B", "text": "An AWS managed key, because AWS rotates it automatically every year."},
-      {"value": "C", "text": "An AWS owned key, because it is free and transparent."},
-      {"value": "D", "text": "A customer managed key, because it carries no monthly fee."}
+      {
+        "text": "A customer managed key, because it carries no monthly fee.",
+        "value": "A"
+      },
+      {
+        "text": "An AWS managed key, because AWS rotates it automatically every year.",
+        "value": "B"
+      },
+      {
+        "text": "An AWS owned key, because it is free and transparent.",
+        "value": "C"
+      },
+      {
+        "text": "A customer managed key, which you can rotate on your schedule and audit in CloudTrail.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Only customer managed keys give you control over rotation and full auditability. B fails the requirement: AWS managed keys auto-rotate yearly but you cannot change that schedule — compliance here demands your control, not AWS's. C is wrong because AWS owned keys are invisible to you (no policy changes, no audit of their use). D is a factual error — customer managed keys do carry a monthly fee plus per-use charges; the free options are the AWS managed/owned keys.",
     "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
     "doc_quote": "You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants, enabling and disabling them, rotating their cryptographic material, adding tags, creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion."
   },
   {
     "prereq": "P2.3",
-    "feeds": ["encryption_kms"],
+    "feeds": [
+      "encryption_kms"
+    ],
     "stem": "AWS services already encrypt data at rest, so why does AWS KMS exist? Choose the mechanism it provides.",
     "options": [
-      {"value": "A", "text": "KMS protects the keys that protect your data: a data key encrypts the data, and that data key is itself encrypted under a KMS key that never leaves KMS unencrypted."},
-      {"value": "B", "text": "KMS encrypts all your data directly, one API call per object, replacing the need for any other key."},
-      {"value": "C", "text": "KMS stores your plaintext encryption keys in Amazon S3 so any service can read them."},
-      {"value": "D", "text": "KMS replaces TLS to encrypt data in transit between services."}
+      {
+        "text": "KMS stores your plaintext encryption keys in Amazon S3 so any service can read them.",
+        "value": "A"
+      },
+      {
+        "text": "KMS encrypts all your data directly, one API call per object, replacing the need for any other key.",
+        "value": "B"
+      },
+      {
+        "text": "KMS protects the keys that protect your data: a data key encrypts the data, and that data key is itself encrypted under a KMS key that never leaves KMS unencrypted.",
+        "value": "C"
+      },
+      {
+        "text": "KMS replaces TLS to encrypt data in transit between services.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Envelope encryption is the point: bulk data is encrypted with a data key, and that data key is wrapped under a KMS key (the root key) that stays inside KMS. B is the misconception that KMS encrypts arbitrary bulk data directly — it protects keys and never exports them in plaintext. C is backwards: KMS never stores plaintext keys, and the KMS key does not leave the service. D confuses at-rest key management with in-transit encryption, which TLS handles.",
     "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
     "doc_quote": "When you encrypt data, you need to protect your encryption key. If you encrypt your key, you need to protect its encryption key. Eventually, you must protect the highest level encryption key (known as a root key) in the hierarchy that protects your data. That's where AWS KMS comes in."
   },
   {
     "prereq": "P2.3",
-    "feeds": ["identity_security", "compliance", "network_arch"],
+    "feeds": [
+      "identity_security",
+      "compliance",
+      "network_arch"
+    ],
     "stem": "Which of these is a detective control — it finds and reports a problem rather than blocking it before it happens?",
     "options": [
-      {"value": "A", "text": "Amazon GuardDuty, which monitors logs and data sources and generates findings for suspicious activity."},
-      {"value": "B", "text": "AWS WAF, which blocks web requests that match your rules."},
-      {"value": "C", "text": "A security group, which drops traffic that is not explicitly allowed."},
-      {"value": "D", "text": "AWS Shield, which mitigates DDoS attacks."}
+      {
+        "text": "A security group, which drops traffic that is not explicitly allowed.",
+        "value": "A"
+      },
+      {
+        "text": "Amazon GuardDuty, which monitors logs and data sources and generates findings for suspicious activity.",
+        "value": "B"
+      },
+      {
+        "text": "AWS WAF, which blocks web requests that match your rules.",
+        "value": "C"
+      },
+      {
+        "text": "AWS Shield, which mitigates DDoS attacks.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "GuardDuty is a threat detection service: it watches and reports findings for you to act on — detective. B (WAF blocks), C (security group drops), and D (Shield mitigates) are all preventive: they stop or absorb the traffic before it reaches the application. The misconception being tested is treating 'security service' as 'blocking service' — detection alerts, it does not enforce.",
     "source_url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
     "doc_quote": "Amazon GuardDuty is a threat detection service that continuously monitors, analyzes, and processes AWS data sources and logs in your AWS environment."
   },
   {
     "prereq": "P2.4",
-    "feeds": ["migration_strategies", "data_storage_db"],
+    "feeds": [
+      "migration_strategies",
+      "data_storage_db"
+    ],
     "stem": "A self-managed SQL Server database on-premises must move to AWS quickly, keep SQL Server, and offload engine maintenance. Which migration strategy is this?",
     "options": [
-      {"value": "A", "text": "Replatform — move to Amazon RDS for SQL Server, a small optimization that keeps the engine while AWS manages it."},
-      {"value": "B", "text": "Rehost — because the application code does not change."},
-      {"value": "C", "text": "Refactor — because changing to a managed service means re-architecting."},
-      {"value": "D", "text": "Repurchase — because RDS is a different product than self-managed SQL Server."}
+      {
+        "text": "Replatform — move to Amazon RDS for SQL Server, a small optimization that keeps the engine while AWS manages it.",
+        "value": "A"
+      },
+      {
+        "text": "Repurchase — because RDS is a different product than self-managed SQL Server.",
+        "value": "B"
+      },
+      {
+        "text": "Rehost — because the application code does not change.",
+        "value": "C"
+      },
+      {
+        "text": "Refactor — because changing to a managed service means re-architecting.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "Replatform ('lift and reshape') introduces a small cloud optimization — moving a self-managed database to RDS — without changing the engine or the app. B misses the key: rehost would keep you managing SQL Server on EC2 with no optimization, so 'no code change' is not what decides; it is whether you hand the engine to AWS. C overstates it — refactor means changing the architecture or engine (e.g., SQL Server to Aurora PostgreSQL). D is wrong because repurchase means buying a SaaS replacement, not using a managed AWS service.",
     "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
     "doc_quote": "Using this migration strategy, you move the application to the cloud, and you introduce some level of optimization in order to operate the application efficiently, to reduce costs, or to take advantage of cloud capabilities. For example, you might replatform a Microsoft SQL Server database to Amazon RDS for SQL Server."
   },
   {
     "prereq": "P2.4",
-    "feeds": ["migration_strategies", "hybrid_integration"],
+    "feeds": [
+      "migration_strategies",
+      "hybrid_integration"
+    ],
     "stem": "You must migrate (1) running servers, (2) a relational database with ongoing writes, and (3) a large set of files. Which tool serves each?",
     "options": [
-      {"value": "A", "text": "MGN for servers, DMS for the database, DataSync for the files."},
-      {"value": "B", "text": "DataSync for the database, DMS for the servers, MGN for the files."},
-      {"value": "C", "text": "MGN for the database, DMS for the files, DataSync for the servers."},
-      {"value": "D", "text": "DMS for all three, because it migrates any data store."}
+      {
+        "text": "DataSync for the database, DMS for the servers, MGN for the files.",
+        "value": "A"
+      },
+      {
+        "text": "MGN for the database, DMS for the files, DataSync for the servers.",
+        "value": "B"
+      },
+      {
+        "text": "MGN for servers, DMS for the database, DataSync for the files.",
+        "value": "C"
+      },
+      {
+        "text": "DMS for all three, because it migrates any data store.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Each tool is specialized: MGN block-replicates whole servers, DMS migrates databases (and keeps replicating ongoing changes), DataSync transfers files and objects. B and C scramble the mappings — DataSync does not migrate a running database engine, MGN does not migrate a database's logical data, and DMS does not lift whole servers or bulk files. D over-generalizes: DMS is for data stores (relational, NoSQL, warehouse), not servers or arbitrary files.",
     "source_url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
     "doc_quote": "AWS Database Migration Service (AWS DMS) is a cloud service that makes it possible to migrate relational databases, data warehouses, NoSQL databases, and other types of data stores."
   },
   {
     "prereq": "P2.4",
-    "feeds": ["migration_strategies"],
+    "feeds": [
+      "migration_strategies"
+    ],
     "stem": "An enterprise must move 500 servers fast with minimal disruption and modernize gradually. Why is rehosting first a legitimate strategy?",
     "options": [
-      {"value": "A", "text": "Rehosting moves servers quickly as-is; once running in AWS they can be replatformed or refactored, making rehost a first step toward modernization."},
-      {"value": "B", "text": "It is not legitimate — cloud value requires refactoring before you migrate anything."},
-      {"value": "C", "text": "Rehosting is legitimate only for stateless web servers, not for the rest of the estate."},
-      {"value": "D", "text": "Rehosting means the servers can never be changed afterward."}
+      {
+        "text": "Rehosting means the servers can never be changed afterward.",
+        "value": "A"
+      },
+      {
+        "text": "It is not legitimate — cloud value requires refactoring before you migrate anything.",
+        "value": "B"
+      },
+      {
+        "text": "Rehosting is legitimate only for stateless web servers, not for the rest of the estate.",
+        "value": "C"
+      },
+      {
+        "text": "Rehosting moves servers quickly as-is; once running in AWS they can be replatformed or refactored, making rehost a first step toward modernization.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "AWS documents rehosting as a fast first step: after migration you can replatform or refactor, so 'lift and shift, then optimize' is an accepted, staged path. B is the misconception that modernization must precede migration. C invents a restriction that does not exist — MGN migrates servers regardless of application state. D is wrong because rehosted workloads remain fully changeable in AWS, which is the entire point of optimizing afterward.",
     "source_url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
     "doc_quote": "After migration, you can use AWS services to replatform or refactor your applications, making rehosting a fast first step toward modernization."
   },
   {
     "prereq": "P2.5",
-    "feeds": ["iac", "operational_automation"],
+    "feeds": [
+      "iac",
+      "operational_automation"
+    ],
     "stem": "After a CloudFormation deployment, an operator edits a security group directly in the EC2 console. The template now disagrees with the live resource. What is this called?",
     "options": [
-      {"value": "A", "text": "Drift — a change made outside CloudFormation; detect it and reconcile the resource back to (or update) the template."},
-      {"value": "B", "text": "An impossible state, because CloudFormation blocks all out-of-band changes."},
-      {"value": "C", "text": "A rollback, because CloudFormation automatically reverts console edits."},
-      {"value": "D", "text": "A stack failure, which requires deleting and recreating the stack."}
+      {
+        "text": "A rollback, because CloudFormation automatically reverts console edits.",
+        "value": "A"
+      },
+      {
+        "text": "An impossible state, because CloudFormation blocks all out-of-band changes.",
+        "value": "B"
+      },
+      {
+        "text": "Drift — a change made outside CloudFormation; detect it and reconcile the resource back to (or update) the template.",
+        "value": "C"
+      },
+      {
+        "text": "A stack failure, which requires deleting and recreating the stack.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "Drift is the documented term for a resource changed outside CloudFormation; you detect it and bring the resource back in sync. B is false — users can always edit resources directly in the underlying service. C is wrong: CloudFormation does not auto-revert out-of-band edits; it only reports the drift. D overstates it — drift does not fail the stack and does not require recreation; you reconcile the resource or the template.",
     "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
     "doc_quote": "Drift detection enables you to detect whether a stack's actual configuration differs, or has drifted, from its expected configuration."
   },
   {
     "prereq": "P2.5",
-    "feeds": ["observability", "operational_automation"],
+    "feeds": [
+      "observability",
+      "operational_automation"
+    ],
     "stem": "You need to see the end-to-end path of one request across several microservices, including the latency of each hop. Which observability signal provides this?",
     "options": [
-      {"value": "A", "text": "A trace (AWS X-Ray), which records one request's journey and its calls to downstream services."},
-      {"value": "B", "text": "A metric, because CloudWatch metrics show request latency."},
-      {"value": "C", "text": "A log, because each service logs its own request handling."},
-      {"value": "D", "text": "An alarm, because it fires when a latency threshold is crossed."}
+      {
+        "text": "A trace (AWS X-Ray), which records one request's journey and its calls to downstream services.",
+        "value": "A"
+      },
+      {
+        "text": "A metric, because CloudWatch metrics show request latency.",
+        "value": "B"
+      },
+      {
+        "text": "A log, because each service logs its own request handling.",
+        "value": "C"
+      },
+      {
+        "text": "An alarm, because it fires when a latency threshold is crossed.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "A"
+    ],
     "explanation": "Only a trace correlates one request across services, showing each hop and its latency. B is wrong because a metric is an aggregate number (e.g., average latency) with no per-request path. C is wrong because logs are per-service, uncorrelated records — you cannot follow one request across them without a trace/request ID. D is wrong because an alarm only signals a threshold breach; it shows no path at all.",
     "source_url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html",
     "doc_quote": "For any traced request to your application, you can see detailed information not only about the request and response, but also about calls that your application makes to downstream AWS resources, microservices, databases, and web APIs."
   },
   {
     "prereq": "P2.5",
-    "feeds": ["cost_allocation", "pricing_models"],
+    "feeds": [
+      "cost_allocation",
+      "pricing_models"
+    ],
     "stem": "Which pairing correctly matches the cost tool to its job — a queryable line-item record, an interactive trend and forecast, and a threshold alert?",
     "options": [
-      {"value": "A", "text": "CUR for raw line items, Cost Explorer for trends and forecast, Budgets for threshold alerts."},
-      {"value": "B", "text": "Cost Explorer for raw line items, CUR for trends and forecast, Budgets for threshold alerts."},
-      {"value": "C", "text": "Budgets for raw line items, CUR for trends and forecast, Cost Explorer for threshold alerts."},
-      {"value": "D", "text": "CUR for trends and forecast, Cost Explorer for raw line items, Anomaly Detection for threshold alerts."}
+      {
+        "text": "Cost Explorer for raw line items, CUR for trends and forecast, Budgets for threshold alerts.",
+        "value": "A"
+      },
+      {
+        "text": "CUR for trends and forecast, Cost Explorer for raw line items, Anomaly Detection for threshold alerts.",
+        "value": "B"
+      },
+      {
+        "text": "CUR for raw line items, Cost Explorer for trends and forecast, Budgets for threshold alerts.",
+        "value": "C"
+      },
+      {
+        "text": "Budgets for raw line items, CUR for trends and forecast, Cost Explorer for threshold alerts.",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "CUR is the comprehensive line-item dataset (published to S3, queryable via Athena), Cost Explorer is the interactive analysis with a forecast, and Budgets alerts at thresholds (and can trigger actions). B swaps the first two — Cost Explorer visualizes, it is not the raw record. C and D misassign Budgets, CUR, and Anomaly Detection; Anomaly Detection flags unusual spend with machine learning, which is different from a fixed budget threshold.",
     "source_url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html",
     "doc_quote": "AWS Cost and Usage Reports (AWS CUR) contains the most comprehensive set of cost and usage data available. You can use Cost and Usage Reports to publish your AWS billing reports to an Amazon Simple Storage Service (Amazon S3) bucket that you own."
   },
   {
     "prereq": "P2.6",
-    "feeds": ["multiaccount_governance", "compliance"],
+    "feeds": [
+      "multiaccount_governance",
+      "compliance"
+    ],
     "stem": "You need a service that continuously evaluates whether resource configurations violate rules you define, and flags resources as noncompliant. Which service is this?",
     "options": [
-      {"value": "A", "text": "AWS Config, which evaluates configuration settings against your rules and flags noncompliance"},
-      {"value": "B", "text": "AWS Trusted Advisor, which recommends ways to save money and close security gaps"},
-      {"value": "C", "text": "AWS Compute Optimizer, which recommends rightsizing from utilization data"},
-      {"value": "D", "text": "AWS Health Dashboard, which reports AWS service and resource health events"}
+      {
+        "text": "AWS Compute Optimizer, which recommends rightsizing from utilization data",
+        "value": "A"
+      },
+      {
+        "text": "AWS Config, which evaluates configuration settings against your rules and flags noncompliance",
+        "value": "B"
+      },
+      {
+        "text": "AWS Health Dashboard, which reports AWS service and resource health events",
+        "value": "C"
+      },
+      {
+        "text": "AWS Trusted Advisor, which recommends ways to save money and close security gaps",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Config evaluates resources against rules and flags noncompliant ones — detection against your own definitions. Trusted Advisor (B) gives best-practice recommendations (cost, security, availability), not rule-based compliance evaluation. Compute Optimizer (C) recommends rightsizing, not rule compliance. Health Dashboard (D) reports AWS-side health events, not your resources' compliance.",
     "source_url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
     "doc_quote": "You can use AWS Config rules to evaluate the configuration settings of your AWS resources. When AWS Config detects that a resource violates the conditions in one of your rules, AWS Config flags the resource as noncompliant."
   },
   {
     "prereq": "P2.6",
-    "feeds": ["multiaccount_governance"],
+    "feeds": [
+      "multiaccount_governance"
+    ],
     "stem": "A large organization wants to standardize account provisioning and apply guardrails across a multi-account environment. Which service sets this up?",
     "options": [
-      {"value": "A", "text": "AWS Control Tower, which sets up and governs a multi-account landing zone with guardrails"},
-      {"value": "B", "text": "AWS Service Catalog, which curates an approved catalogue of products users can launch"},
-      {"value": "C", "text": "AWS Config, which records resource configurations and evaluates rules"},
-      {"value": "D", "text": "AWS Marketplace, a catalogue of third-party software"}
+      {
+        "text": "AWS Config, which records resource configurations and evaluates rules",
+        "value": "A"
+      },
+      {
+        "text": "AWS Control Tower, which sets up and governs a multi-account landing zone with guardrails",
+        "value": "B"
+      },
+      {
+        "text": "AWS Service Catalog, which curates an approved catalogue of products users can launch",
+        "value": "C"
+      },
+      {
+        "text": "AWS Marketplace, a catalogue of third-party software",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "Control Tower builds a governed multi-account landing zone and applies guardrails across accounts. Service Catalog (B) curates a product catalogue for self-service — it is one thing Control Tower orchestrates, not the multi-account governance layer itself. Config (C) evaluates resource rules, not account provisioning. Marketplace (D) sells third-party software.",
     "source_url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
     "doc_quote": "AWS Control Tower offers a straightforward way to set up and govern an AWS multi-account environment, following prescriptive best practices."
   },
   {
     "prereq": "P2.6",
-    "feeds": ["business_continuity", "operational_automation"],
+    "feeds": [
+      "business_continuity",
+      "operational_automation"
+    ],
     "stem": "A team wants to deliberately inject failures (such as terminating instances) into a running workload to observe how it responds and improve resiliency. Which service is this?",
     "options": [
-      {"value": "A", "text": "AWS Fault Injection Service, which runs chaos-engineering fault-injection experiments"},
-      {"value": "B", "text": "AWS Health Dashboard, which reports AWS service availability events"},
-      {"value": "C", "text": "AWS Trusted Advisor, which recommends availability improvements"},
-      {"value": "D", "text": "AWS Compute Optimizer, which recommends rightsizing"}
+      {
+        "text": "AWS Trusted Advisor, which recommends availability improvements",
+        "value": "A"
+      },
+      {
+        "text": "AWS Fault Injection Service, which runs chaos-engineering fault-injection experiments",
+        "value": "B"
+      },
+      {
+        "text": "AWS Compute Optimizer, which recommends rightsizing",
+        "value": "C"
+      },
+      {
+        "text": "AWS Health Dashboard, which reports AWS service availability events",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "B"
+    ],
     "explanation": "FIS runs fault-injection (chaos) experiments so you can observe how the system behaves under failure. Health Dashboard (B) reports AWS-side events; it does not inject faults. Trusted Advisor (C) recommends availability improvements but does not test them. Compute Optimizer (D) recommends resource sizing, unrelated to failure testing.",
     "source_url": "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html",
     "doc_quote": "AWS Fault Injection Service (AWS FIS) is a managed service that enables you to perform fault injection experiments on your AWS workloads. Fault injection is based on the principles of chaos engineering."
   },
   {
     "prereq": "P2.7",
-    "feeds": ["identity_security", "hybrid_integration"],
+    "feeds": [
+      "identity_security",
+      "hybrid_integration"
+    ],
     "stem": "A company wants to use its existing on-premises Active Directory with AWS applications, without storing a copy of the directory in AWS. Which Directory Service option is this?",
     "options": [
-      {"value": "A", "text": "AD Connector, a proxy that forwards sign-in requests to your on-premises Active Directory"},
-      {"value": "B", "text": "AWS Managed Microsoft AD, a Microsoft Active Directory managed by AWS in the cloud"},
-      {"value": "C", "text": "Simple AD, a Samba-based standalone directory in the cloud"},
-      {"value": "D", "text": "IAM Identity Center, workforce SSO into AWS accounts"}
+      {
+        "text": "AWS Managed Microsoft AD, a Microsoft Active Directory managed by AWS in the cloud",
+        "value": "A"
+      },
+      {
+        "text": "IAM Identity Center, workforce SSO into AWS accounts",
+        "value": "B"
+      },
+      {
+        "text": "Simple AD, a Samba-based standalone directory in the cloud",
+        "value": "C"
+      },
+      {
+        "text": "AD Connector, a proxy that forwards sign-in requests to your on-premises Active Directory",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "AD Connector proxies authentication to your existing on-premises AD, so no directory data is copied into AWS. AWS Managed Microsoft AD (B) runs a real AD in AWS (it stores directory data in the cloud). Simple AD (C) is a standalone cloud directory, not a link to your on-premises AD. IAM Identity Center (D) is workforce SSO, not a directory service.",
     "source_url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html",
     "doc_quote": "AD Connector is a proxy service that provides an easy way to connect compatible AWS applications, such as Amazon WorkSpaces, Amazon Quick, and Amazon EC2 for Windows Server instances, to your existing on-premises Microsoft Active Directory."
   },
   {
     "prereq": "P2.7",
-    "feeds": ["identity_security", "responsible_ai"],
+    "feeds": [
+      "identity_security",
+      "responsible_ai"
+    ],
     "stem": "An application has already authenticated its users. It now needs fine-grained, policy-based decisions about whether a principal may perform a specific action on a resource. Which service makes those decisions?",
     "options": [
-      {"value": "A", "text": "Amazon Verified Permissions, fine-grained authorization with the Cedar policy language"},
-      {"value": "B", "text": "Amazon Cognito user pool, which authenticates users and issues tokens"},
-      {"value": "C", "text": "IAM Identity Center, workforce SSO into AWS accounts"},
-      {"value": "D", "text": "AWS Resource Access Manager, which shares resources across accounts"}
+      {
+        "text": "AWS Resource Access Manager, which shares resources across accounts",
+        "value": "A"
+      },
+      {
+        "text": "IAM Identity Center, workforce SSO into AWS accounts",
+        "value": "B"
+      },
+      {
+        "text": "Amazon Cognito user pool, which authenticates users and issues tokens",
+        "value": "C"
+      },
+      {
+        "text": "Amazon Verified Permissions, fine-grained authorization with the Cedar policy language",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "D"
+    ],
     "explanation": "Verified Permissions makes app-level authorization decisions with Cedar, assuming the principal is already authenticated elsewhere. The user pool (B) authenticates and issues JWTs — the step already done. IAM Identity Center (C) is workforce SSO, and RAM (D) shares resources across accounts — neither makes per-request app authorization decisions.",
     "source_url": "https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html",
     "doc_quote": "Amazon Verified Permissions is a scalable, fine-grained permissions management and authorization service for custom applications built by you."
   },
   {
     "prereq": "P2.7",
-    "feeds": ["multiaccount_governance", "identity_security"],
+    "feeds": [
+      "multiaccount_governance",
+      "identity_security"
+    ],
     "stem": "You want to share a subnet you own with every account in your organization, without listing each account ID, and have it appear natively in each account's console. Which service does this?",
     "options": [
-      {"value": "A", "text": "AWS RAM, which shares resources across accounts, including whole organizations and OUs"},
-      {"value": "B", "text": "A resource-based policy, which names specific external principals"},
-      {"value": "C", "text": "IAM Identity Center, which manages workforce access to accounts"},
-      {"value": "D", "text": "AWS Directory Service, which manages directory-based access"}
+      {
+        "text": "IAM Identity Center, which manages workforce access to accounts",
+        "value": "A"
+      },
+      {
+        "text": "AWS Directory Service, which manages directory-based access",
+        "value": "B"
+      },
+      {
+        "text": "AWS RAM, which shares resources across accounts, including whole organizations and OUs",
+        "value": "C"
+      },
+      {
+        "text": "A resource-based policy, which names specific external principals",
+        "value": "D"
+      }
     ],
-    "answer": ["A"],
+    "answer": [
+      "C"
+    ],
     "explanation": "RAM shares a resource with an organization or OU without enumerating account IDs, and the resource appears in each consuming account's console. A resource-based policy (B) can also share, but you must name each principal and the resource is not visible as native in the other console. IAM Identity Center (C) manages workforce sign-in and access, and Directory Service (D) manages directories — neither shares resources.",
     "source_url": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html",
     "doc_quote": "You can share with an organization or an organizational unit (OU) without having to enumerate every one of the AWS account IDs."
