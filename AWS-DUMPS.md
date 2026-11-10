@@ -141,19 +141,16 @@ both earlier guesses:
 | options are inputs/classes | options are **plain text lines** (`A. …`), no radios, no option classes |
 | exam 34 = SAP-C03 | **exam 34 = SAP-C02** (from the page title) |
 
-`engine/examprepper-extractor.js` (v3) is built to that shape:
+`engine/examprepper-extractor.js` (v4) is built to that shape, after v3's smoke run failed:
 
-- walks **pages** `PAGE_FROM … PAGE_TO` (`PAGE_TO = null` walks until two empty pages in a row)
-- loads each page in a **hidden same-origin iframe**, clicks every **Show Answer**, waits, then reads
-  the iframe DOM — because clicking a parsed document does nothing (the v1/v2 trap)
-- parses each `.chakra-accordion__item`: stem, `A. …` options, `Correct Answer: X`, `Explanation: …`
-- logs one line per page — `p1: items=5 revealed=5 parsed=5 · first answer=B` — so a page that
-  reveals or parses nothing is visible immediately instead of at the end
-- keeps `perPage` diagnostics, lists keyless items, and has a **Stop & save** button
+| v3 failed with | v4 does instead |
+|---|---|
+| `p2: SKIP (iframe empty/blocked)` — the site log showed `redirecting … to login page` | **no iframes**. It clicks the site's own **Next** button, which is a client-side route change, so the script keeps running and the session stays valid |
+| `parsed=3` of 5 items | **tolerant parser**: options on separate lines *or* inline in one paragraph; `Correct Answer: A` / `Answer - A` / `Correct Answers: A, C`; explanation after `Explanation` |
+| no visibility into which items failed | **one log line per question**: `p1 q3: opts=4 ans=B`, or `p1 q5: FAILED opts=0 raw="Question 5 …"` — the failing text is in the log, so no extra probe run is needed |
 
-**Run it on two pages first** (`PAGE_TO = 2`, which is the shipped default). If the log shows
-`items=5 revealed=5 parsed=5`, set `PAGE_TO = null` for the full crawl. If it shows `parsed=0`,
-the log plus the item text tells us exactly which selector to change.
+It ships with `MAX_PAGES = 3` (a smoke test), then `MAX_PAGES = null` walks until the Next button stops
+advancing. `Stop & save` writes out what it has, so a 106-page exam can be collected in sittings.
 
 `engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
 JSON line describing the DOM without changing anything.
