@@ -1,0 +1,63 @@
+# DP-700 — bootstrap state
+
+**Exam:** DP-700, Implementing Data Engineering Solutions Using Microsoft Fabric
+(Microsoft Certified: Fabric Data Engineer Associate).
+Pass **700**/1000 · **100 minutes** · Microsoft publishes **no question count** and does not
+enumerate formats ("may have interactive components").
+
+## Where this workspace stands
+
+| Artefact | State |
+|---|---|
+| `cert_meta.json` | **done** — three domains at 30–35%, skills transcribed from the study guide, sources and dates recorded |
+| `extractor.js` | **done and adapted** (see below) |
+| `raw/` | empty — no dump yet |
+| `dag.json` | **missing** — next research step |
+| `theory.md` | **missing** — anchors must match the DAG |
+| `bank.json` | **missing** — comes from ingest |
+
+`validate` therefore fails with "missing dag / missing bank" — expected until the
+research and ingest steps run.
+
+## What changed in `extractor.js` (vs the shared template)
+
+1. **`PROFILE` block** carrying the verified blueprint — code, title, pass mark, the three
+   domain ids with their bands, and the item types this exam can contain. It is used for
+   **reporting only**; classification stays in `ingest`.
+2. **Refuses to hand back an empty bank.** Previously a run on a listing/login page (or an
+   exam the site does not list yet) produced a valid-looking JSON with `questions: []`.
+   Now it stops, prints the likely causes, and downloads nothing.
+3. **A census in the output** — counts per item type, how many items arrived with no answer
+   key, how many carry images or `<select>` controls — plus a `warnings[]` array that flags
+   a bank below 5 questions, unknown item types, and answers it could not parse.
+4. Item answers with no key are surfaced rather than silently trusted: they become
+   study-only material until verified against docs.
+
+## Bug fixed in the shared template too
+
+The closing log referenced an **undefined variable `complete`** (`%c${complete ? ...}`),
+which threw a `ReferenceError` at the end of every extraction — after the download, so it
+went unnoticed. It now reads `targetComplete`. Fixed in `engine/extractor.js` and in the
+already-generated extractors of every existing cert.
+
+## How to run the extraction
+
+1. Sign in to the dump site with the free account, open the **DP-700 question page**
+   (not a listing or search page).
+2. F12 → Console → `allow pasting` if Chrome blocks paste → paste `DP700/extractor.js`.
+3. The panel reports pages processed, questions parsed, and a census. If it says
+   "0 preguntas", read the printed reason instead of assuming the exam is empty.
+4. The file lands in Downloads as `DP700_questions.json`; move it to `DP700/raw/`.
+5. Then: `node engine/scripts/ingest.mjs DP700` and
+   `node engine/scripts/validate.mjs DP700`.
+
+**Free-half caveat:** the extractor targets `floor(total/2)` pages by default. DP-700 is a
+new exam, so the site may list far fewer pages than a mature exam — do not treat a small
+page count as coverage.
+
+## Next steps
+
+1. Write `dag.json` from the study guide's task list (do **not** copy DP600's DAG — the
+   emphasis moved to orchestration and monitoring).
+2. Deepen `theory.md` per node with official sources.
+3. Extract, ingest, validate, then run the verification queue before any study.

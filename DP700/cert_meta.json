@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "code": "DP-700",
+  "folder": "DP700",
+  "title": "Microsoft Certified: Fabric Data Engineer Associate",
+  "vendor": "Microsoft",
+  "study_guide_url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+  "exam_page_url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+  "verified_at": "2026-11-10",
+  "exam": {
+    "minutes": 100,
+    "seat_minutes": null,
+    "question_count": null,
+    "sim_size": 45,
+    "passing_score": 700,
+    "score_scale": 1000,
+    "cost_usd": null,
+    "formats": [
+      "multiple-choice",
+      "multiple-select",
+      "interactive"
+    ],
+    "notes": "Official (exam page, fetched 2026-11-10): 100 minutes to complete the assessment; scored 0-1000 with a pass of 700 or greater (study guide). The exam page says 'You may have interactive components to complete as part of this exam' but does NOT enumerate formats, and neither page publishes a question count - both are recorded as unknown rather than guessed. sim_size 45 is OUR rehearsal default (midway in DP-600's published 40-60 band) and is not an official figure; change it when a real count is known."
+  },
+  "domains": [
+    {
+      "id": "analytics_solution",
+      "name": "Implement and manage an analytics solution",
+      "weight_min": 0.3,
+      "weight_max": 0.35,
+      "skills": [
+        "Configure Microsoft Fabric workspace settings",
+        "Configure Spark workspace settings",
+        "Configure domain workspace settings",
+        "Configure OneLake workspace settings",
+        "Configure data workflow workspace settings",
+        "Implement lifecycle management in Fabric: configure version control; implement database projects; create and configure deployment pipelines",
+        "Configure security and governance: implement workspace-level access controls; implement item-level access controls; implement row-level, column-level, object-level, and file-level access controls; implement dynamic data masking; apply sensitivity labels to items; endorse items",
+        "Orchestrate processes: choose between a pipeline and a notebook; design and implement schedules and event-based triggers; implement orchestration patterns with notebooks and pipelines, including parameters and dynamic expressions"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700"
+    },
+    {
+      "id": "ingest_transform",
+      "name": "Ingest and transform data",
+      "weight_min": 0.3,
+      "weight_max": 0.35,
+      "skills": [
+        "Design and implement loading patterns: design and implement full and incremental data loads; prepare data for loading into a dimensional model; design and implement a loading pattern for streaming data",
+        "Ingest and transform batch data: choose an appropriate data store; choose between dataflows, notebooks, and T-SQL for data transformation; create and manage shortcuts to data; implement mirroring; ingest data by using pipelines; transform data by using PySpark, SQL, and KQL; denormalize data; group and aggregate data; handle duplicate, missing, and late-arriving data",
+        "Ingest and transform streaming data: choose an appropriate streaming engine; process data by using eventstreams; process data by using Spark structured streaming; process data by using KQL; create windowing functions"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700"
+    },
+    {
+      "id": "monitor_optimize",
+      "name": "Monitor and optimize an analytics solution",
+      "weight_min": 0.3,
+      "weight_max": 0.35,
+      "skills": [
+        "Monitor Fabric items: monitor data ingestion; monitor data transformation; monitor semantic model refresh; configure alerts",
+        "Identify and resolve errors: pipeline errors; dataflow errors; notebook errors; eventhouse errors; eventstream errors; T-SQL errors",
+        "Optimize performance: optimize a lakehouse table; optimize a pipeline; optimize a data warehouse; optimize eventstreams and eventhouses; optimize Spark performance; optimize query performance"
+      ],
+      "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700"
+    }
+  ],
+  "notes": "Blueprint fetched and verified 2026-11-10 from the study guide (last updated 2026-10-30) and the certification page (last updated 2026-10-19). THREE domains, each weighted 30-35%: the published bands sum to 0.90/1.05, whose midpoint 0.975 is inside validate.mjs's 0.05 tolerance, so the official ranges are stored unnormalised. Candidate profile: subject-matter expertise with data loading patterns, data architectures and orchestration; SQL, PySpark and KQL. This exam replaces the DP-600-era skill split with an orchestration/monitoring emphasis, so the DAG must be written from THIS guide, not copied from DP600.",
+  "research": {
+    "official_checked": "2026-11-10",
+    "community_checked": null,
+    "official_sources": [
+      "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700",
+      "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+    ],
+    "community_sources": [],
+    "notes": "Both official pages fetched directly. No question count and no format enumeration are published for DP-700, so the extractor's PROFILE keeps those fields explicit rather than guessed."
+  }
+}

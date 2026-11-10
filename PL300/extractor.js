@@ -369,7 +369,7 @@
   }
 
   console.log(
-    `%c${complete ? "COMPLETO" : "PARCIAL"}: ${preguntasJSON.length} preguntas · ${pagesProcessed}/${totalPaginas} páginas · ${certificacion}`,
+    `%c${targetComplete ? "COMPLETO" : "PARCIAL"}: ${preguntasJSON.length} preguntas · ${pagesProcessed}/${totalPaginas} páginas · ${certificacion}`,
     "color:#89b837;font-weight:bold"
   );
   if (!targetComplete) console.warn("El banco está incompleto. El pipeline lo marcará como parcial; no lo trates como cobertura total.");
