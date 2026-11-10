@@ -189,7 +189,10 @@
    * items. Treating "fewer than 2 options" as a parse failure discarded them and,
    * worse, a page of five such items produced parsed=0 and stopped the crawl.
    */
-  const INTERACTIVE_PREFIX = /^(HOTSPOT|DRAG DROP|DRAG AND DROP|BUILD LIST|HOT AREA|CASE STUDY|SIMULATION|LIVE)\b\s*[-–:]?\s*/i;
+  // The label never sits at the very start of an item: the text is
+  // "Question 41 HOTSPOT - …". Anchoring without that prefix silently matched
+  // nothing, so 34 of PL-300's first 80 items were still logged as FAILED.
+  const INTERACTIVE_PREFIX = /^(?:Question\s+\d+\s*)?(HOTSPOT|DRAG DROP|DRAG AND DROP|BUILD LIST|HOT AREA|CASE STUDY|SIMULATION|LIVE)\b\s*[-–:]?\s*/i;
   function interactiveType(text) {
     const m = String(text).match(INTERACTIVE_PREFIX);
     if (!m) return null;

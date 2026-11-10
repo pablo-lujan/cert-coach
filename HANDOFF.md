@@ -906,3 +906,9 @@ Newest last. Add `### 19.` on the next change.
     - **Expected shape of a full PL-300 crawl:** ~215 gradeable MCQs (community-keyed, `agreement` recorded) + ~155 interactive items as study-only — the same treatment PL-300 already applies to its 44 study-only shells.
     - **Dump parked, not merged:** `PL300/raw/PL300_examprepper_questions.json` was moved to `PL300/incoming/`. `ingest` merges everything under `raw/`, and unmapped items make `validate` fail — so incoming dumps wait outside until node mapping exists.
     - Two 429 cooldowns were absorbed mid-run (`p10`, `p15`) with no data loss, which is the v7 backoff working in the wild.
+
+### 100. **v11's interactive detection silently matched nothing on real data (2026-11-10)** — the owner's PL-300 run continued past page 16 (so the stop-rule fix worked) but every HOTSPOT and DRAG DROP still logged `FAILED opts=0`.
+    - **Cause:** `INTERACTIVE_PREFIX` was anchored at the start of the string, but the real item text begins with `Question 41 HOTSPOT - …`. My unit tests used `HOTSPOT - …` and passed, so the bug survived a green test suite — a test that does not use the production shape is not a test.
+    - **Fix:** the regex now tolerates an optional leading `Question N`, and `stripInteractiveLabel()` strips it with the label.
+    - **Regression test:** `interactiveType` is now asserted on the exact failing strings (`Question 41 HOTSPOT - …`, `Question 77 DRAG DROP - …`, padded spaces), plus `stripInteractiveLabel` on the same shape.
+    - **Simultaneous good news:** the crawl no longer dies on an all-interactive page — page 16 (`parsed=0`) was followed by page 17, and the run reached page 60 with 189 items and absorbed eight 429 cooldowns.

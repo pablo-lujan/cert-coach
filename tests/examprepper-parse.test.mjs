@@ -180,6 +180,15 @@ test("interactiveType: recognises the lab-style prefixes", () => {
   assert.equal(interactiveType("CASE STUDY - Contoso Ltd"), "CASE STUDY");
 });
 
+test("interactiveType: works on REAL item text, which starts with 'Question N'", () => {
+  // This is the exact shape that broke the PL-300 run: the label never starts
+  // the string, so an anchored regex matched nothing.
+  assert.equal(interactiveType("Question 41 HOTSPOT - You plan to create the Power BI model shown in the exhibit."), "HOTSPOT");
+  assert.equal(interactiveType("Question 77 DRAG DROP - You plan to create a report that will display sales data."), "DRAG DROP");
+  assert.equal(interactiveType("Question 9   HOTSPOT - extra spaces"), "HOTSPOT");
+  assert.equal(stripInteractiveLabel("Question 41 HOTSPOT - You plan to create a model."), "You plan to create a model.");
+});
+
 test("interactiveType: ordinary questions are not interactive", () => {
   assert.equal(interactiveType("You have a CSV file that contains user complaints."), null);
   // A stem that merely MENTIONS a hotspot is not one.
