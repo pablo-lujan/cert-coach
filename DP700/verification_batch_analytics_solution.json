@@ -1,0 +1,159 @@
+[
+  {
+    "target": "q_ba25d04ec9ab1a0be94b1e217d05a26b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/high-concurrency-overview",
+    "note": "\"High concurrency mode lets compatible Spark workloads share one running Spark session instead of starting a separate session for each workload\" and \"Each REPL core isolates execution state, so local variables in one workload don't overwrite variables in another workload.\" That is exactly 'share Spark cluster resources across notebooks' while keeping variables/code isolated, so enabling high concurrency mode (B) is correct."
+  },
+  {
+    "target": "q_cb22b0c53c7a337a14a905c72a929e8e",
+    "status": "confirmed",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-audit-usage",
+    "note": "\"Power BI integration with Azure Log Analytics enables Fabric administrators and Premium workspace owners to connect their Premium workspaces to Azure Log Analytics to monitor the connected workspaces.\" Connecting a Log Analytics workspace from Workspace settings auto-collects logs/metrics, matching the requirement (A). Note: the same page describes a newer 'workspace monitoring (preview)' that creates an Eventhouse, but the Log Analytics connection is the documented 'connect' option."
+  },
+  {
+    "target": "q_6032041588554b945533539b87c3a0d1",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/governance/domains",
+    "note": "\"To create domain, you must be a Fabric admin.\" Subdomain creation and workspace assignment allow Fabric admin OR domain admin, but creating a NEW domain requires Fabric admin, and the user must perform all four tasks. Least privilege that satisfies everything is Fabric admin (C)."
+  },
+  {
+    "target": "q_792d8c99d99358d9c631a91b658cae4b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
+    "note": "\"To access the Git integration feature, you need a Fabric capacity\" and the required tenant switches include \"Users can synchronize workspace items with their Git repositories\". The GitHub switch is \"For GitHub users only\" and PPU is not a Fabric capacity, so assign to a capacity (B) + enable the Git sync tenant switch (C) are the two correct actions."
+  },
+  {
+    "target": "q_456a79835d7e1058e04189e2689d4226",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches",
+    "note": "\"The Fabric workspace is a shared runtime environment for all items, and each workspace can thus be connected to a single branch.\" The get-started page adds you can \"select + New Branch to create a new branch\" and \"only connect to one branch at a time.\" Creating a branch from the hotfix commit and re-pointing the workspace to it deploys only the hotfix without rewriting main or disrupting other developers (C)."
+  },
+  {
+    "target": "q_878b725789e3d6eacf8f1a4d02ac1d02",
+    "status": "corrected",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+    "note": "\"When you deploy content from one pipeline stage to another, the copied content can contain the following items: ... Eventhouse ...\" Eventhouse is a supported deployment-pipeline item, so you add it to the Fabric deployment pipeline (B), not an Azure DevOps pipeline. Bank's answer (C) is wrong.",
+    "corrected_answer": ["B"]
+  },
+  {
+    "target": "q_1eeb323ecf278fea9ab183907e8f609c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/security/security-managed-private-endpoints-overview",
+    "note": "\"Managed private endpoints are connections that workspace admins can create to access data sources that are behind a firewall or that are blocked from public internet access\" and they \"support various data sources, such as Azure Storage, Azure SQL Database and many more.\" Spark job definitions are a supported workload, so a managed private endpoint (B) is the answer."
+  },
+  {
+    "target": "q_df3d40e5479c12a5749143d2cd958e19",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+    "note": "\"When you deploy content that contains folders to a different stage, the folder hierarchy of the applied items is automatically applied.\" So on deploy, Folder1 is created, Pipeline1 is placed in Folder1, and Lakehouse1 (already paired) is deployed (A)."
+  },
+  {
+    "target": "q_a568e599726fd0482bd5838b9295d7c1",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+    "note": "\"Access to row-level data in a table is restricted by a security predicate defined as an inline table-valued function. The function is then invoked and enforced by a security policy.\" The predicate is created first, then the policy binds it, so the first step is to create the security predicate (C)."
+  },
+  {
+    "target": "q_497121937793b05cfc978bd0f109c332",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
+    "note": "\"getSecret returns an Azure Key Vault secret for a given Azure Key Vault endpoint and secret name\" and \"Use the fully qualified Key Vault URL.\" In Fabric the linked-service variant (getSecretWithLS) is not supported; getSecret takes (vault URL, secret name), not a linked service. The solution's 'key vault URL + linked service name' is wrong, so it does not meet the goal (A = No)."
+  },
+  {
+    "target": "q_e715be7864b8c6e6e4ac33bc643ba2c9",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+    "note": "\"Implement RLS by using the CREATE SECURITY POLICY Transact-SQL statement, and predicates created as inline table-valued functions.\" The predicate is a function, so the warehouse object required to implement RLS is a FUNCTION (D)."
+  },
+  {
+    "target": "q_72e8a32d385ff0f0eb1d02852ecf7ebd",
+    "status": "corrected",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview",
+    "note": "\"All Fabric items and Power BI items except Power BI dashboards can be promoted or certified.\" Dashboard1 is a Power BI dashboard, which cannot be endorsed, so the endorsable items are Lakehouse1, Model1, and Report1 only (E). Bank's answer (B) wrongly includes the dashboard.",
+    "corrected_answer": ["E"]
+  },
+  {
+    "target": "q_f1cbc8d33a1cd536347984c5d3a792b1",
+    "status": "corrected",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook",
+    "note": "\"You can use %%configure in Fabric pipelines, but if it's not set in the first code cell, the pipeline run fails due to can't restart session.\" With %%configure in cell 3 the pipeline fails; moving %%configure to cell 1 (C) fixes it. The current docs state no 'parameters cell must be first' rule, so B does not fix the documented failure. Bank's answer (B) is wrong.",
+    "corrected_answer": ["C"]
+  },
+  {
+    "target": "q_613349575c9a74f734d268ecb9f521a6",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity",
+    "note": "Copy activity execution details \"are also returned in the Activity runs > Output section\" as metrics only (dataRead, filesRead, rowsRead, throughput, copyDuration, etc.) - the output JSON never contains the query text. The resolved dynamic SQL query is in the activity's input JSON, so view the input JSON (B) to identify which SQL query ran."
+  },
+  {
+    "target": "q_b658b7b4b253c1f8217593e9f5ebc1ef",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/connector-dataverse",
+    "note": "\"You can connect dataflow Gen2 to Dataverse in Fabric by using Power Query connectors.\" Dataflow Gen2 is the documented way to access Dataverse data from Fabric (A); the connector supports Copy and Dataflow Gen2, not a shortcut or mirroring."
+  },
+  {
+    "target": "q_747f5b22b21090857200ecd229389f95",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/monitor-using-dmv",
+    "note": "\"sys.dm_exec_sessions - Returns information about each authenticated session\" and exposes login_name (the doc's sample query selects sessions.login_name to identify the user running each query). sys.dm_exec_requests carries no login_name, so the view that names the active users is sys.dm_exec_sessions (E)."
+  },
+  {
+    "target": "q_40ed8f523db54d285eeb4fdd341ade51",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+    "note": "Stem only says 'meet the technical requirements'; the requirements that decide A (sequential bronze->silver->gold, notify on failure, parallel imports where possible) come from a case study not present in the extracted text. Docs describe the Invoke Pipeline parent/child pattern but cannot settle which orchestration item the unseen requirements mandate. Missing: the case-study technical requirements."
+  },
+  {
+    "target": "q_4d3462c26d935f12ba33c757195ec901",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-limitations",
+    "note": "\"Maximum activities per pipeline, which includes inner activities for containers | 120.\" Pipeline1 has 150 activities, exceeding the limit, so it fails validation; splitting into two pipelines chained by an Invoke Pipeline activity keeps each under the limit (D). Capacity, ForEach, and parallel execution don't bypass the definition limit."
+  },
+  {
+    "target": "q_74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+    "note": "Stem only says 'meet the technical requirements' with no requirements in the extracted text, so VACUUM (remove old Delta files) vs a Delete data activity (delete old files) cannot be settled from docs alone. Missing: the case-study technical requirements."
+  },
+  {
+    "target": "q_cc0455c79d0003e20c4f3e36d4ad8afa",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+    "note": "\"Copy activity - Moves data from one place to another at any scale ... manual control of parallel copying for improved performance\" and pipelines can \"trigger them based on events.\" A data pipeline (Copy activity) gives high-throughput, no-transform copy triggered when a new file arrives (A); Dataflow Gen2 is for Power Query transformation."
+  },
+  {
+    "target": "q_f6af7e7938b790d5c9229d07c1958adc",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/azure/data-factory/connector-snowflake",
+    "note": "\"Staged copy from Snowflake: When your sink data store or format isn't natively compatible with the Snowflake COPY command ... enable the built-in staged copy.\" A Fabric warehouse is not a native Snowflake COPY sink, so Enable staging (C) is required for the Snowflake->warehouse copy."
+  },
+  {
+    "target": "q_17d48b5feee9c292b0cd1a6106f0b98e",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-notebook-run",
+    "note": "Item is flagged has_images/needs_vision: the answer depends on the DAG-definition exhibit image that is not available. The documented runMultiple DAG uses 'dependencies' and 'concurrency' (not 'stages' as in the options), so the correct stage arrangement cannot be confirmed. Missing: the DAG exhibit image."
+  }
+]

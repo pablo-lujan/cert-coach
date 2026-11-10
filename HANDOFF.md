@@ -777,3 +777,17 @@ Newest last. Add `### 19.` on the next change.
     - **Verification:** 27 distinct Microsoft Learn URLs cited, **all 27 fetched and live**. The quoted numbers were spot-checked against their pages rather than trusted: the eventstream "1 MB message cap / 90-day retention / F4 minimum", Query Insights' 30 days of history, and the pipeline activity defaults ("Retry … Defaults to 1", "interval … default is 30 s", "timeout … default is 12 hours, maximum seven days") all appear verbatim on the pages the sections cite.
     - **Deliberately left out** where the docs did not settle it: KQL `hop()`/`session_start()` window syntax (the page fetched covered serialized row-sets, not time windows), so the streaming section asserts only `bin()` + `summarize` tumbling buckets. No SKU prices, capacities or question counts were invented; the mirroring free-storage-per-CU figure and the workspace item cap were dropped as inventory noise.
     - `validate` PASSES with 26 warnings, all pre-existing bank issues (free-half coverage, empty explanations, thin `monitor_optimize`, one duplicate stem) — none about theory.
+
+### 80. **DP-700 docs pass: 47 gradeable items checked, 4 answer keys corrected, 0 gradeable pending (2026-11-10)** — the gate that was blocking study.
+    - **Method:** three verification agents, one per domain, each reading every stem and option against Microsoft Learn pages it fetched. Batch format only (`DP700/verification_batch_*.json`), 47 per-item `q_…` targets, **no `node:` targets** (which would have rewritten whole nodes), no non-Learn URLs.
+    - **Outcome:** **32 confirmed · 4 corrected · 11 unverifiable**. `cert_status` now reads *75 total · 36 gradeable · 36 answer-verified*; `verify_queue` reports **0 gradeable items pending**. The 28 remaining `pending` items are the interactive shells that were never gradeable.
+    - **The four corrections, each independently re-checked by me against the cited page before applying:**
+      | Item | Was | Now | Evidence on the page |
+      |---|---|---|---|
+      | `q_878b7257…` | an Azure DevOps pipeline | **a deployment pipeline** | Eventhouse appears in the deployment-pipelines supported-items list |
+      | `q_72e8a32d…` | included Dashboard1 | **Lakehouse1, Model1, Report1 only** | "any Fabric or Power BI item **except Power BI dashboards** can be promoted" |
+      | `q_f1cbc8d3…` | move the parameters cell to cell 1 | **move `%%configure` to cell 1** | "if it's not set in the first code cell, the pipeline run fails" |
+      | `q_8e5f98f0…` | Drop statistics | **Disable V-Order** | "disabling V-Order can be useful for write-intensive warehouses … staging data" |
+    - **11 unverifiable, all for the same structural reason:** the item depends on a case-study scenario or exhibit that the extractor could not capture (MAR1/Litware/medallion requirements, KQL code segments, DAG definitions, shortcut-cache tables). They are study-only, not graded, and each reason is recorded in `REVIEW.md`.
+    - **Cost of honesty made visible:** gradeable items fell 47 → 36, and `monitor_optimize` now has only **4** gradeable items. That is the true state of this bank; inflating it would have been the alternative. The verify agent supplied concrete gap-question targets for that domain (retry vs fault tolerance; `project` vs `extend`; Query Insights schema views vs the Query activity UI; V-Order defaults).
+    - `validate` PASSES with 24 warnings, all known bank issues.

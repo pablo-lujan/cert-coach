@@ -1,0 +1,154 @@
+[
+  {
+    "target": "q_8e5f98f0967cc99000964cde8e2f48b1",
+    "status": "corrected",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/v-order",
+    "note": "Bank says 'Drop statistics' (D), but the V-Order doc states the write-intensive staging-warehouse scenario verbatim: 'Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. Staging tables are often dropped and recreated (or truncated) to process new data. These staging tables might then be read only once or twice, which might not justify the ingestion time added by applying V-Order. By disabling V-Order and reducing the time to ingest data, your overall time to process data during ingestion jobs might be reduced.' The correct action is Disable V-Order (option A).",
+    "corrected_answer": ["A"]
+  },
+  {
+    "target": "q_0f9b4dadda7d7e76394977fa90302671",
+    "status": "confirmed",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+    "note": "Bank answer 'Group by' (B) is supported. The eventstream transformation table lists Aggregate as 'an aggregation (sum, minimum, maximum, or average)' — standard deviation is not among those four — while Group by is described as 'provides more options for aggregation and includes more complex options for time windows'. Standard deviation is one of those additional aggregations, so Group by is the operator that can compute it; Aggregate's documented function set excludes it.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_c7571147fa7a0f7c406476bbce238852",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+    "note": "Unverifiable: the answer (which shortcuts are served from the cache) depends on the two exhibit tables referenced in the stem — the GCS container file list and the shortcut list with file formats and last-accessed timestamps. Both are images (img_293, img_294) absent from the extracted text. The shortcut-caching doc describes caching generally but does not supply the per-file data needed to pick 'Stores and Products only'.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_3c947d63a7787f22f414244049b64a9b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/how-to-handle-schema-drift",
+    "note": "Bank answer 'set Update method to Replace' (B) is supported. The doc defines Replace: 'Data gets replaced every time the dataflow refreshes. Any existing data in the destination is removed first. Then the destination gets the new output data from the dataflow.' Replace is the update method that performs a full load (vs Append, which adds to existing data).",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_4e06073fe7e1fbbe6cedd58dd8af4d6c",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+    "note": "Unverifiable: the item asks whether 'the following code segment' meets the goal, but the code segment is an image (img_249/img_185) absent from the extracted text. Without seeing the actual KQL/SQL code that was proposed, whether it filters Neighbourhood='Sands End', No_Bikes>=15, and orders by No_Bikes ascending cannot be checked against docs.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_6af440107b864b0a30e194bfb02c7b3b",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-vacuum",
+    "note": "Bank answer 'VACUUM' (A) is supported. The doc states: 'Use the Delta Lake VACUUM command to permanently remove data files that are no longer referenced by a Delta table and that are older than your retention threshold.' Removing files older than seven days that are no longer in use is exactly VACUUM's job (OPTIMIZE compacts, CLONE copies, COMPUTE is not a Delta maintenance command).",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_1792ee595bfed47dcc7f39fa7228a1c4",
+    "status": "confirmed",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data",
+    "note": "Bank answer B — customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\") — is supported. The doc's canonical snippet is: 'df.write.mode(\"overwrite\").format(\"delta\").saveAsTable(delta_table_name)' with the comment 'save dataframe as a delta lake ... table to Tables section'. delta + saveAsTable registers a queryable table in the Tables section; parquet (.format(\"parquet\")) and .save(\"Tables/...\") do not create the managed table the stem requires. The exhibit listing the lakehouse resources is an image and absent, but the write-statement discriminator is fully documented.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_df874279be743338286ba360e040c90c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+    "note": "Bank answer 'an eventstream' (B) is supported. The overview documents an Azure Event Hubs source ('If you have an Azure event hub, you can ingest event hub data into Fabric by using eventstreams'), a Filter transformation ('filter events based on the value of a field in the input'), and a Lakehouse destination ('transform your real-time events before ingesting them into your lakehouse... converted into Delta Lake format'). Eventstream routes the events through a filter to the lakehouse with no code.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_b0234df94e1dbbd74345753fd605fb05",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure",
+    "note": "Bank answer D is supported. The doc states: 'Incremental refresh requires RangeStart and RangeEnd parameters to define the time window for each refresh operation. You can't configure incremental refresh without these parameters.' It then instructs to 'filter the data to be loaded into the model based on those parameters' in Power Query. Defining RangeStart/RangeEnd and filtering rows on them is the documented way to refresh only new/changed data on a scheduled Import refresh.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_365fbf24ddcec18e498c1ed33405f839",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+    "note": "Bank answer 'Enable change data capture (CDC)' (A) is supported. The overview's Azure SQL Database source is the 'Azure SQL Database Change Data Capture (CDC)' connector: 'capture a snapshot of the current data in an Azure SQL database... then monitors and records any future row-level changes.' To stream record changes from an Azure SQL DB via eventstream the CDC source connector is required, so CDC must be enabled on the database.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_6bc9628cb5527f415f414e45b77ac9ab",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+    "note": "Bank answer 'tumbling' (D) is supported. The windowing doc defines tumbling windows as 'a contiguous series of fixed-size, non-overlapping time segments' with the key differentiator 'An event can't belong to more than one tumbling window' — exactly the stem's 'non-overlapping and contiguous time intervals of one minute; each event belongs to exactly one window'. Hopping windows overlap; sliding windows fire only when events enter/exit; session windows group by activity.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_edd4cb474cd37982ff6d9c6fea40dd55",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-incremental-refresh",
+    "note": "Unverifiable: the stem is only 'resolve the sales data issue' — the case-study scenario that defines that issue (which data is stale, which period changes, whether history must be retained) is absent from the extracted text. Options C and E differ only in 'Store rows from the past' vs 'Refresh rows from the past' (both 1 Month) and D is 1 Year; choosing among them requires the scenario's retention/refresh statements, so the bank's answer E cannot be confirmed or refuted from docs alone.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_5871924234aa810334351eef28b2cd7a",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+    "note": "Unverifiable: the answer depends on the exhibit table 'the Delta Parquet files shown in the following table' (file name, storage location ADLS Gen2 vs S3, size) — image img_250, absent from the extracted text. Which shortcuts (Products/Stores/Trips) are cache-served is decided by those per-file attributes against the shortcut-cache retention/size rules, which the docs do not enumerate for this specific exhibit.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_88b892b0a80b599b9bc99f041b1983cd",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+    "note": "Bank answer B (hopping window, 60-second size, 5-second hop) is supported. The doc defines hopping windows as 'tumbling windows that can overlap and be emitted more often than the window size' and gives the exact example 'windowsize is 60 seconds and the hopsize is 30 seconds... outputs an event every 30 seconds containing the maximum reading value that occurred over the last 60 seconds'. A 60s window with a 5s hop emits every 5s while each result covers a rolling 60s history.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_8b6904ee77c99261c0500e33c7da939a",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+    "note": "Unverifiable: the stem references 'the MAR1 data' and 'the bronze layer', both defined in a case-study scenario absent from the extracted text. The dump's own explanation relies on scenario facts ('MAR1 has seven entities, each accessible via a different API endpoint') that do not appear in the stem, so the two activities (ForEach + Copy data) cannot be confirmed against docs without that case-study context.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_0d2368682e8e90a25dd7be05ee4d495f",
+    "status": "confirmed",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+    "note": "Bank answer B,C,F (ProductName, ProductColor, ProductID) is supported. The doc states: 'Dimension tables describe the entities... Fact tables store measurements... Fact tables contain dimension keys together with granular values that can be aggregated.' In a star schema the product dimension holds the descriptive product attributes (name, color) and its key (ProductID), while Date, TransactionID, and SalesAmount are fact-side (transaction identifier / measure / date). The flat-table column-list exhibit is an image and absent, but the dimension-vs-fact split is documented.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_be9d1ac8eb01af05a8918ae13a0a8934",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+    "note": "Unverifiable: the stem says 'the following tables' but the exhibit (image img_174) listing the warehouse tables and their foreign-key relationships is absent. The general rule (load dimension tables before fact tables to preserve referential integrity) is documented, but the question asks for two specific tables out of three dimension candidates (DimProduct, DimCustomer, DimGeography) plus two facts — which two come first depends on the absent exhibit's relationship diagram.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_f49dfae72149935d131e0a14ef2dcce3",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two",
+    "note": "Bank answer 'Type 2' (D) is supported. The doc states: 'Slowly changing dimension type 2 is a data warehousing technique used to track changes to dimension data over time. When a value changes, the system creates a new record with a unique identifier while preserving the original record. This method preserves a complete history of all changes.' The ValidFrom/ValidTo columns in the stem are the StartDate/EndDate signature of a Type 2 dimension, which is what enables analyzing historical sales by the customer location in effect at each sale.",
+    "corrected_answer": null
+  },
+  {
+    "target": "q_38459008891ba09b2fb4e1b5e3cc17ef",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+    "note": "Bank answer A (hopping window, 60-second size, 5-second hop) is supported — same item as q_88b892b0a80b599b9bc99f041b1983cd (duplicate_of). The doc defines hopping windows as 'tumbling windows that can overlap and be emitted more often than the window size', with the 60s-size/30s-hop example that 'outputs an event every 30 seconds... over the last 60 seconds'. A 60s window with a 5s hop updates every 5s while each result reflects a rolling 60-second history.",
+    "corrected_answer": null
+  }
+]

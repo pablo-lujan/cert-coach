@@ -1,0 +1,44 @@
+[
+  {
+    "target": "q_1a0acb93c48ffce7d94bada6afcdf6ac",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+    "note": "Case-study scenario exhibit missing. The stem references 'MAR1 connectivity issues', but the extracted Litware case study (embedded in this item's explanation) never defines MAR1 or the connectivity fault, so the deciding scenario cannot be checked. The general principle is consistent with B — activity-overview says retries handle 'intermittent connection issues' — but there is no quotable sentence settling this specific scenario, so it stays study-only."
+  },
+  {
+    "target": "q_e41841b9628f6db3b5548776db206bf5",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/table-compaction",
+    "note": "Confirmed. 'The OPTIMIZE command is the primary compaction operation. It groups small files into bins targeting an ideal file size, then rewrites them to storage' and 'It rewrites small files into larger files to improve the data layout in Delta tables.' That is exactly 'consolidate the underlying Parquet files', so C (OPTIMIZE) is correct; VACUUM removes old files rather than consolidating."
+  },
+  {
+    "target": "q_6df118ac2d575f4d47e66f9e25932294",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+    "note": "Exhibit missing. The KQL queryset and the Stream/Reference table schemas are embedded images (needs_vision) and are not present in the extracted text, so the specific queryset cannot be verified. KQL semantics lean 'No' (project: 'Only the columns specified ... are included ... Any other columns ... are dropped', whereas extend keeps all input columns and adds one), but without the queryset the bank's 'No' cannot be line-checked against this exhibit. Study-only."
+  },
+  {
+    "target": "q_cd69448748b04fd1bfc1ba8ae4e98e5c",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview",
+    "note": "Confirmed. 'You can use Direct Lake mode with mirrored databases in Microsoft Fabric to enable high-performance querying over mirrored data without the need for data movement or duplication.' Mirrored tables are stored as Delta in OneLake, so a Direct Lake semantic model reads them near-real-time without querying DB1 — satisfying both 'access updated data' and 'minimize the load on DB1.' C is correct; B (DirectQuery to DB1) routes report queries back to the source."
+  },
+  {
+    "target": "q_4af9e665dadc88dad1f8ce47e8894817",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub",
+    "note": "Confirmed. The Monitoring hub's Location column identifies the workspace — the official docs define it as 'Location — Select which workspaces to view item activities from.' To tell which of five workspaces a specific item runs in, view Location (G). (The page has since been reworked into the 'Monitor hub', whose Job runs page filters by Workspace — the same concept.)"
+  },
+  {
+    "target": "q_919d8b577745766e1cda3e0cf3baf28a",
+    "status": "confirmed",
+    "confidence": "high",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-activity",
+    "note": "Confirmed. 'Monitor was previously named Query Activity.' The Query history grid lists 'Query text — Text of the executed query' and 'Submitted by — Name of the user or system that sent the query', with a submit-time filter — exactly the required username + query statements for the last 60 minutes. A is correct; sys.dm_exec_requests (C) shows only currently running requests, and the Capacity Metrics app (D) carries no query text or user."
+  }
+]

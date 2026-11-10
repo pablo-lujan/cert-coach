@@ -42,3 +42,34 @@ Two causes:
 **All 75 items are `pending`.** Nothing may be graded as truth until its answer is checked
 against official documentation — that is the next gate before any study session, and it is
 why `cert_status` will read "0 verified" no matter what else is done here.
+## 5. Docs pass — results (applied 2026-11-10)
+
+All 47 gradeable items were checked against Microsoft Learn, one batch per domain.
+
+**36 gradeable items are now answer-verified** (32 confirmed · 4 corrected), **11 are unverifiable**, and the remaining 28 items are the interactive shells that were never gradeable. `verify_queue` reports **0 gradeable pending**, so the bank is studyable.
+
+### Corrections (answer key changed)
+
+| Item | Bank said | Docs say | Evidence |
+|---|---|---|---|
+| `q_878b725789e3…` | B — a deployment pipeline | **B — a deployment pipeline** | "When you deploy content from one pipeline stage to another, the copied content can contain the following items: . |
+| `q_72e8a32d385f…` | E — Lakehouse1, Model1, and Report1 only | **E — Lakehouse1, Model1, and Report1 only** | "All Fabric items and Power BI items except Power BI dashboards can be promoted or certified. |
+| `q_f1cbc8d33a1c…` | C — Move the %%configure code to a cell 1. | **C — Move the %%configure code to a cell 1.** | "You can use %%configure in Fabric pipelines, but if it's not set in the first code cell, the pipeline run fails due to can't restart session. |
+| `q_8e5f98f0967c…` | A — Disable V-Order. | **A — Disable V-Order.** | Bank says 'Drop statistics' (D), but the V-Order doc states the write-intensive staging-warehouse scenario verbatim: 'Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. |
+
+### Unverifiable (study-only — the docs do not settle them)
+
+| Item | Node | Why |
+|---|---|---|
+| `q_40ed8f523db5…` | orchestration | Stem only says 'meet the technical requirements'; the requirements that decide A (sequential bronze->silver->gold, notify on failure, parallel imports where possible) come from a case study  |
+| `q_74eb9ebf0233…` | orchestration | Stem only says 'meet the technical requirements' with no requirements in the extracted text, so VACUUM (remove old Delta files) vs a Delete data activity (delete old files) cannot be settled |
+| `q_17d48b5feee9…` | orchestration | Item is flagged has_images/needs_vision: the answer depends on the DAG-definition exhibit image that is not available. The documented runMultiple DAG uses 'dependencies' and 'concurrency' (n |
+| `q_c7571147fa7a…` | batch_ingest_transform | Unverifiable: the answer (which shortcuts are served from the cache) depends on the two exhibit tables referenced in the stem — the GCS container file list and the shortcut list with file fo |
+| `q_4e06073fe7e1…` | streaming | Unverifiable: the item asks whether 'the following code segment' meets the goal, but the code segment is an image (img_249/img_185) absent from the extracted text. Without seeing the actual  |
+| `q_edd4cb474cd3…` | loading_patterns | Unverifiable: the stem is only 'resolve the sales data issue' — the case-study scenario that defines that issue (which data is stale, which period changes, whether history must be retained)  |
+| `q_5871924234aa…` | batch_ingest_transform | Unverifiable: the answer depends on the exhibit table 'the Delta Parquet files shown in the following table' (file name, storage location ADLS Gen2 vs S3, size) — image img_250, absent from  |
+| `q_8b6904ee77c9…` | batch_ingest_transform | Unverifiable: the stem references 'the MAR1 data' and 'the bronze layer', both defined in a case-study scenario absent from the extracted text. The dump's own explanation relies on scenario  |
+| `q_be9d1ac8eb01…` | loading_patterns | Unverifiable: the stem says 'the following tables' but the exhibit (image img_174) listing the warehouse tables and their foreign-key relationships is absent. The general rule (load dimensio |
+| `q_1a0acb93c48f…` | error_resolution | Case-study scenario exhibit missing. The stem references 'MAR1 connectivity issues', but the extracted Litware case study (embedded in this item's explanation) never defines MAR1 or the conn |
+| `q_6df118ac2d57…` | performance_optimization | Exhibit missing. The KQL queryset and the Stream/Reference table schemas are embedded images (needs_vision) and are not present in the extracted text, so the specific queryset cannot be veri |
+

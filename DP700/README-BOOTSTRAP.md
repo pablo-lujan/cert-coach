@@ -17,9 +17,13 @@ enumerate formats ("may have interactive components").
 | `theory.md` | **done** — `DEEP_PASS`, 10 anchored sections, 2 547 words, 27 cited Learn pages |
 | `overrides.json` | **done** — 38 items classified by hand and written down |
 
-`validate` **PASSES** and the theory gate is satisfied. Remaining work: **verification**
-(all 75 items are `pending`), **gap questions for `monitor_optimize`** (12% vs a 30–35%
-blueprint), and a vision pass for the 28 interactive items. See `REVIEW.md`.
+`validate` **PASSES**, the theory gate is satisfied and **the docs pass is done**:
+**36 of 36 gradeable items are answer-verified** (32 confirmed · 4 corrected), 11 items were
+unverifiable and are now study-only, and `verify_queue` reports **0 gradeable pending**.
+
+Remaining work: **gap questions for `monitor_optimize`** (only 4 gradeable items now, 12%
+of the bank against a 30–35% blueprint) and a vision pass for the 28 interactive items.
+See `REVIEW.md`.
 
 ## What changed in `extractor.js` (vs the shared template)
 

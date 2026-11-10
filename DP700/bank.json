@@ -76,7 +76,7 @@
       }
     ],
     "answer": [
-      "D"
+      "A"
     ],
     "explanation": "",
     "assets": [
@@ -85,13 +85,17 @@
     "flags": [
       "has_images",
       "needs_vision",
-      "explanation_noise"
+      "explanation_noise",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 2,
       "domain": null,
-      "correct_raw": "D"
+      "correct_raw": "D",
+      "answer_before_verification": [
+        "D"
+      ]
     },
     "source": {
       "kind": "freecram",
@@ -99,10 +103,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/v-order",
+      "note": "Bank says 'Drop statistics' (D), but the V-Order doc states the write-intensive staging-warehouse scenario verbatim: 'Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. Staging tables are often dropped and recreated (or truncated) to process new data. These staging tables might then be read only once or twice, which might not justify the ingestion time added by applying V-Order. By disabling V-Order and reducing the time to ingest data, your overall time to process data during ingestion jobs might be reduced.' The correct action is Disable V-Order (option A).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -115,7 +121,7 @@
     "classification_score": 8,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You need to recommend a solution to resolve the MAR1 connectivity issues. The solution must minimize development effort. What should you recommend?",
     "options": [
       {
@@ -155,10 +161,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview",
+      "note": "Case-study scenario exhibit missing. The stem references 'MAR1 connectivity issues', but the extracted Litware case study (embedded in this item's explanation) never defines MAR1 or the connectivity fault, so the deciding scenario cannot be checked. The general principle is consistent with B — activity-overview says retries handle 'intermittent connection issues' — but there is no quotable sentence settling this specific scenario, so it stays study-only.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -305,10 +313,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+      "note": "\"Access to row-level data in a table is restricted by a security predicate defined as an inline table-valued function. The function is then invoked and enforced by a security policy.\" The predicate is created first, then the policy binds it, so the first step is to create the security predicate (C).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -363,10 +373,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
+      "note": "\"To access the Git integration feature, you need a Fabric capacity\" and the required tenant switches include \"Users can synchronize workspace items with their Git repositories\". The GitHub switch is \"For GitHub users only\" and PPU is not a Fabric capacity, so assign to a capacity (B) + enable the Git sync tenant switch (C) are the two correct actions.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -447,18 +459,22 @@
       }
     ],
     "answer": [
-      "B"
+      "C"
     ],
     "explanation": "",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 9,
       "domain": null,
-      "correct_raw": "B"
+      "correct_raw": "B",
+      "answer_before_verification": [
+        "B"
+      ]
     },
     "source": {
       "kind": "freecram",
@@ -466,10 +482,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook",
+      "note": "\"You can use %%configure in Fabric pipelines, but if it's not set in the first code cell, the pipeline run fails due to can't restart session.\" With %%configure in cell 3 the pipeline fails; moving %%configure to cell 1 (C) fixes it. The current docs state no 'parameters cell must be first' rule, so B does not fix the documented failure. Bank's answer (B) is wrong.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -522,10 +540,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "Bank answer 'Group by' (B) is supported. The eventstream transformation table lists Aggregate as 'an aggregation (sum, minimum, maximum, or average)' — standard deviation is not among those four — while Group by is described as 'provides more options for aggregation and includes more complex options for time windows'. Standard deviation is one of those additional aggregations, so Group by is the operator that can compute it; Aggregate's documented function set excludes it.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -570,10 +590,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
+      "note": "\"getSecret returns an Azure Key Vault secret for a given Azure Key Vault endpoint and secret name\" and \"Use the fully qualified Key Vault URL.\" In Fabric the linked-service variant (getSecretWithLS) is not supported; getSecret takes (vault URL, secret name), not a linked service. The solution's 'key vault URL + linked service name' is wrong, so it does not meet the goal (A = No).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -633,7 +655,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Google Cloud Storage (GCS) container named storage1 that contains the files shown in the following table.You have a Fabric workspace named Workspace1 that has the cache for shortcuts enabled. Workspace1 contains a lakehouse named Lakehouse1. Lakehouse1 has the shortcuts shown in the following table.You need to read data from all the shortcuts.Which shortcuts will retrieve data from the cache?",
     "options": [
       {
@@ -686,10 +708,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Unverifiable: the answer (which shortcuts are served from the cache) depends on the two exhibit tables referenced in the stem — the GCS container file list and the shortcut list with file formats and last-accessed timestamps. Both are images (img_293, img_294) absent from the extracted text. The shortcut-caching doc describes caching generally but does not supply the per-file data needed to pick 'Stores and Products only'.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -742,10 +766,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity",
+      "note": "Copy activity execution details \"are also returned in the Activity runs > Output section\" as metrics only (dataRead, filesRead, rowsRead, throughput, copyDuration, etc.) - the output JSON never contains the query text. The resolved dynamic SQL query is in the activity's input JSON, so view the input JSON (B) to identify which SQL query ran.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -798,10 +824,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+      "note": "\"Implement RLS by using the CREATE SECURITY POLICY Transact-SQL statement, and predicates created as inline table-valued functions.\" The predicate is a function, so the warehouse object required to implement RLS is a FUNCTION (D).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -854,10 +882,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/how-to-handle-schema-drift",
+      "note": "Bank answer 'set Update method to Replace' (B) is supported. The doc defines Replace: 'Data gets replaced every time the dataflow refreshes. Any existing data in the destination is removed first. Then the destination gets the new output data from the dataflow.' Replace is the update method that performs a full load (vs Append, which adds to existing data).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -957,10 +987,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/high-concurrency-overview",
+      "note": "\"High concurrency mode lets compatible Spark workloads share one running Spark session instead of starting a separate session for each workload\" and \"Each REPL core isolates execution state, so local variables in one workload don't overwrite variables in another workload.\" That is exactly 'share Spark cluster resources across notebooks' while keeping variables/code isolated, so enabling high concurrency mode (B) is correct.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -973,7 +1005,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a Fabric eventstream that loads data into a table named Bike_Location in a KQL database. The table contains the following columns:BikepointIDStreetNeighbourhoodNo_BikesNo_Empty_DocksTimestampYou need to apply transformation and filter logic to prepare the data for consumption. The solution must return data for a neighbourhood named Sands End when No_Bikes is at least 15. The results must be ordered by No_Bikes in ascending order.Solution: You use the following code segment:Does this meet the goal?",
     "options": [
       {
@@ -1010,10 +1042,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "Unverifiable: the item asks whether 'the following code segment' meets the goal, but the code segment is an image (img_249/img_185) absent from the extracted text. Without seeing the actual KQL/SQL code that was proposed, whether it filters Neighbourhood='Sands End', No_Bikes>=15, and orders by No_Bikes ascending cannot be checked against docs.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1066,10 +1100,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/connector-dataverse",
+      "note": "\"You can connect dataflow Gen2 to Dataverse in Fabric by using Power Query connectors.\" Dataflow Gen2 is the documented way to access Dataverse data from Fabric (A); the connector supports Copy and Dataflow Gen2, not a shortcut or mirroring.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1122,10 +1158,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-lake-vacuum",
+      "note": "Bank answer 'VACUUM' (A) is supported. The doc states: 'Use the Delta Lake VACUUM command to permanently remove data files that are no longer referenced by a Delta table and that are older than your retention threshold.' Removing files older than seven days that are no longer in use is exactly VACUUM's job (OPTIMIZE compacts, CLONE copies, COMPUTE is not a Delta maintenance command).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1182,10 +1220,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data",
+      "note": "Bank answer B — customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\") — is supported. The doc's canonical snippet is: 'df.write.mode(\"overwrite\").format(\"delta\").saveAsTable(delta_table_name)' with the comment 'save dataframe as a delta lake ... table to Tables section'. delta + saveAsTable registers a queryable table in the Tables section; parquet (.format(\"parquet\")) and .save(\"Tables/...\") do not create the managed table the stem requires. The exhibit listing the lakehouse resources is an image and absent, but the write-statement discriminator is fully documented.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1242,10 +1282,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/monitor-using-dmv",
+      "note": "\"sys.dm_exec_sessions - Returns information about each authenticated session\" and exposes login_name (the doc's sample query selects sessions.login_name to identify the user running each query). sys.dm_exec_requests carries no login_name, so the view that names the active users is sys.dm_exec_sessions (E).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1298,10 +1340,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/manage-branches",
+      "note": "\"The Fabric workspace is a shared runtime environment for all items, and each workspace can thus be connected to a single branch.\" The get-started page adds you can \"select + New Branch to create a new branch\" and \"only connect to one branch at a time.\" Creating a branch from the hotfix commit and re-pointing the workspace to it deploys only the hotfix without rewriting main or disrupting other developers (C).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1314,7 +1358,7 @@
     "classification_score": 5,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You need to schedule the population of the medallion layers to meet the technical requirements.What should you do?",
     "options": [
       {
@@ -1354,10 +1398,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "Stem only says 'meet the technical requirements'; the requirements that decide A (sequential bronze->silver->gold, notify on failure, parallel imports where possible) come from a case study not present in the extracted text. Docs describe the Invoke Pipeline parent/child pattern but cannot settle which orchestration item the unseen requirements mandate. Missing: the case-study technical requirements.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1410,10 +1456,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "Bank answer 'an eventstream' (B) is supported. The overview documents an Azure Event Hubs source ('If you have an Azure event hub, you can ingest event hub data into Fabric by using eventstreams'), a Filter transformation ('filter events based on the value of a field in the input'), and a Lakehouse destination ('transform your real-time events before ingesting them into your lakehouse... converted into Delta Lake format'). Eventstream routes the events through a filter to the lakehouse with no code.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1466,10 +1514,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/table-compaction",
+      "note": "Confirmed. 'The OPTIMIZE command is the primary compaction operation. It groups small files into bins targeting an ideal file size, then rewrites them to storage' and 'It rewrites small files into larger files to improve the data layout in Delta tables.' That is exactly 'consolidate the underlying Parquet files', so C (OPTIMIZE) is correct; VACUUM removes old files rather than consolidating.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1614,10 +1664,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure",
+      "note": "Bank answer D is supported. The doc states: 'Incremental refresh requires RangeStart and RangeEnd parameters to define the time window for each refresh operation. You can't configure incremental refresh without these parameters.' It then instructs to 'filter the data to be loaded into the model based on those parameters' in Power Query. Defining RangeStart/RangeEnd and filtering rows on them is the documented way to refresh only new/changed data on a scheduled Import refresh.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1647,18 +1699,22 @@
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
     "explanation": "A deployment pipeline in Fabric is designed to automate the process of deploying assets (such as reports, datasets, eventhouses, and other objects) between environments like Dev, Test, and Prod. Since you need to deploy an eventhouse as part of the deployment process, a deployment pipeline is the appropriate tool to move this asset through the different stages of your environment.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 31,
       "domain": null,
-      "correct_raw": "C"
+      "correct_raw": "C",
+      "answer_before_verification": [
+        "C"
+      ]
     },
     "source": {
       "kind": "freecram",
@@ -1666,10 +1722,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "note": "\"When you deploy content from one pipeline stage to another, the copied content can contain the following items: ... Eventhouse ...\" Eventhouse is a supported deployment-pipeline item, so you add it to the Fabric deployment pipeline (B), not an Azure DevOps pipeline. Bank's answer (C) is wrong.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1815,10 +1873,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "Bank answer 'Enable change data capture (CDC)' (A) is supported. The overview's Azure SQL Database source is the 'Azure SQL Database Change Data Capture (CDC)' connector: 'capture a snapshot of the current data in an Azure SQL database... then monitors and records any future row-level changes.' To stream record changes from an Azure SQL DB via eventstream the CDC source connector is required, so CDC must be enabled on the database.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1871,10 +1931,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-audit-usage",
+      "note": "\"Power BI integration with Azure Log Analytics enables Fabric administrators and Premium workspace owners to connect their Premium workspaces to Azure Log Analytics to monitor the connected workspaces.\" Connecting a Log Analytics workspace from Workspace settings auto-collects logs/metrics, matching the requirement (A). Note: the same page describes a newer 'workspace monitoring (preview)' that creates an Eventhouse, but the Log Analytics connection is the documented 'connect' option.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1927,10 +1989,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-limitations",
+      "note": "\"Maximum activities per pipeline, which includes inner activities for containers | 120.\" Pipeline1 has 150 activities, exceeding the limit, so it fails validation; splitting into two pipelines chained by an Invoke Pipeline activity keeps each under the limit (D). Capacity, ForEach, and parallel execution don't bypass the definition limit.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1983,10 +2047,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+      "note": "Bank answer 'tumbling' (D) is supported. The windowing doc defines tumbling windows as 'a contiguous series of fixed-size, non-overlapping time segments' with the key differentiator 'An event can't belong to more than one tumbling window' — exactly the stem's 'non-overlapping and contiguous time intervals of one minute; each event belongs to exactly one window'. Hopping windows overlap; sliding windows fire only when events enter/exit; session windows group by activity.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2093,7 +2159,7 @@
     "classification_score": 5,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You need to recommend a solution for handling old files. The solution must meet the technical requirements.What should you include in the recommendation?",
     "options": [
       {
@@ -2133,10 +2199,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "Stem only says 'meet the technical requirements' with no requirements in the extracted text, so VACUUM (remove old Delta files) vs a Delete data activity (delete old files) cannot be settled from docs alone. Missing: the case-study technical requirements.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2149,7 +2217,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You need to resolve the sales data issue. The solution must minimize the amount of data transferred.What should you do?",
     "options": [
       {
@@ -2193,10 +2261,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-incremental-refresh",
+      "note": "Unverifiable: the stem is only 'resolve the sales data issue' — the case-study scenario that defines that issue (which data is stale, which period changes, whether history must be retained) is absent from the extracted text. Options C and E differ only in 'Store rows from the past' vs 'Refresh rows from the past' (both 1 Month) and D is 1 Year; choosing among them requires the scenario's retention/refresh statements, so the bank's answer E cannot be confirmed or refuted from docs alone.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2209,7 +2279,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format.Reference contains reference data in the following format.Both tables contain millions of rows.You have the following KQL queryset.You need to reduce how long it takes to run the KQL queryset.Solution: You change project to extend.Does this meet the goal?",
     "options": [
       {
@@ -2247,10 +2317,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+      "note": "Exhibit missing. The KQL queryset and the Stream/Reference table schemas are embedded images (needs_vision) and are not present in the extracted text, so the specific queryset cannot be verified. KQL semantics lean 'No' (project: 'Only the columns specified ... are included ... Any other columns ... are dropped', whereas extend keeps all input columns and adds one), but without the queryset the bank's 'No' cannot be line-checked against this exhibit. Study-only.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2303,10 +2375,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "\"Copy activity - Moves data from one place to another at any scale ... manual control of parallel copying for improved performance\" and pipelines can \"trigger them based on events.\" A data pipeline (Copy activity) gives high-throughput, no-transform copy triggered when a new file arrives (A); Dataflow Gen2 is for Power Query transformation.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2414,7 +2488,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 and an Amazon S3 bucket named storage2.You have the Delta Parquet files shown in the following table.You have a Fabric workspace named Workspace1 that has the cache for shortcuts enabled. Workspace1 contains a lakehouse named Lakehouse1. Lakehouse1 has the following shortcuts:A shortcut to ProductFile aliased as ProductsA shortcut to StoreFile aliased as StoresA shortcut to TripsFile aliased as TripsThe data from which shortcuts will be retrieved from the cache?",
     "options": [
       {
@@ -2462,10 +2536,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Unverifiable: the answer depends on the exhibit table 'the Delta Parquet files shown in the following table' (file name, storage location ADLS Gen2 vs S3, size) — image img_250, absent from the extracted text. Which shortcuts (Products/Stores/Trips) are cache-served is decided by those per-file attributes against the shortcut-cache retention/size rules, which the docs do not enumerate for this specific exhibit.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2518,10 +2594,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/mirroring/overview",
+      "note": "Confirmed. 'You can use Direct Lake mode with mirrored databases in Microsoft Fabric to enable high-performance querying over mirrored data without the need for data movement or duplication.' Mirrored tables are stored as Delta in OneLake, so a Direct Lake semantic model reads them near-real-time without querying DB1 — satisfying both 'access updated data' and 'minimize the load on DB1.' C is correct; B (DirectQuery to DB1) routes report queries back to the source.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2620,10 +2698,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+      "note": "Bank answer B (hopping window, 60-second size, 5-second hop) is supported. The doc defines hopping windows as 'tumbling windows that can overlap and be emitted more often than the window size' and gives the exact example 'windowsize is 60 seconds and the hopsize is 30 seconds... outputs an event every 30 seconds containing the maximum reading value that occurred over the last 60 seconds'. A 60s window with a 5s hop emits every 5s while each result covers a rolling 60s history.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2688,10 +2768,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/admin/monitoring-hub",
+      "note": "Confirmed. The Monitoring hub's Location column identifies the workspace — the official docs define it as 'Location — Select which workspaces to view item activities from.' To tell which of five workspaces a specific item runs in, view Location (G). (The page has since been reworked into the 'Monitor hub', whose Job runs page filters by Workspace — the same concept.)",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2744,10 +2826,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/data-factory/connector-snowflake",
+      "note": "\"Staged copy from Snowflake: When your sink data store or format isn't natively compatible with the Snowflake COPY command ... enable the built-in staged copy.\" A Fabric warehouse is not a native Snowflake COPY sink, so Enable staging (C) is required for the Snowflake->warehouse copy.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2760,7 +2844,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace named Workspace1 that contains three notebooks named notebook_01, notebook_02, and notebook_03.You are building a new notebook in Workspace1 that will contain the following Directed Acyclic Graph (DAG) definition.You need to modify the DAG definition to meet the following requirements:* Ensure that notebook.01 and notebook_02 run in parallel.* Ensure that notebook_02 only runs after the execution of notebook_03 is complete.How should you modify the DAG definition?",
     "options": [
       {
@@ -2804,10 +2888,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-notebook-run",
+      "note": "Item is flagged has_images/needs_vision: the answer depends on the DAG-definition exhibit image that is not available. The documented runMultiple DAG uses 'dependencies' and 'concurrency' (not 'stages' as in the options), so the correct stage arrangement cannot be confirmed. Missing: the DAG exhibit image.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2906,10 +2992,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/security/security-managed-private-endpoints-overview",
+      "note": "\"Managed private endpoints are connections that workspace admins can create to access data sources that are behind a firewall or that are blocked from public internet access\" and they \"support various data sources, such as Azure Storage, Azure SQL Database and many more.\" Spark job definitions are a supported workload, so a managed private endpoint (B) is the answer.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3014,7 +3102,7 @@
     "classification_score": 3,
     "classification_overridden": false,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You need to populate the MAR1 data in the bronze layer.Which two types of activities should you include in the pipeline? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
     "options": [
       {
@@ -3056,10 +3144,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "Unverifiable: the stem references 'the MAR1 data' and 'the bronze layer', both defined in a case-study scenario absent from the extracted text. The dump's own explanation relies on scenario facts ('MAR1 has seven entities, each accessible via a different API endpoint') that do not appear in the stem, so the two activities (ForEach + Copy data) cannot be confirmed against docs without that case-study context.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3127,10 +3217,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+      "note": "Bank answer B,C,F (ProductName, ProductColor, ProductID) is supported. The doc states: 'Dimension tables describe the entities... Fact tables store measurements... Fact tables contain dimension keys together with granular values that can be aggregated.' In a star schema the product dimension holds the descriptive product attributes (name, color) and its key (ProductID), while Date, TransactionID, and SalesAmount are fact-side (transaction identifier / measure / date). The flat-table column-list exhibit is an image and absent, but the dimension-vs-fact split is documented.",
+      "confidence": "medium",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3255,10 +3347,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-activity",
+      "note": "Confirmed. 'Monitor was previously named Query Activity.' The Query history grid lists 'Query text — Text of the executed query' and 'Submitted by — Name of the user or system that sent the query', with a submit-time filter — exactly the required username + query statements for the last 60 minutes. A is correct; sys.dm_exec_requests (C) shows only currently running requests, and the Capacity Metrics app (D) carries no query text or user.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.240Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3271,7 +3365,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric data warehouse that contains the following tables.You need to refresh the tables by using an automated pipeline. The solution must ensure that table updates occur in the correct order to maintain referential integrity.Which two tables should you refresh first? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
     "options": [
       {
@@ -3321,10 +3415,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+      "note": "Unverifiable: the stem says 'the following tables' but the exhibit (image img_174) listing the warehouse tables and their foreign-key relationships is absent. The general rule (load dimension tables before fact tables to preserve referential integrity) is documented, but the question asks for two specific tables out of three dimension candidates (DimProduct, DimCustomer, DimGeography) plus two facts — which two come first depends on the absent exhibit's relationship diagram.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3423,10 +3519,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two",
+      "note": "Bank answer 'Type 2' (D) is supported. The doc states: 'Slowly changing dimension type 2 is a data warehousing technique used to track changes to dimension data over time. When a value changes, the system creates a new record with a unique identifier while preserving the original record. This method preserves a complete history of all changes.' The ValidFrom/ValidTo columns in the stem are the StartDate/EndDate signature of a Type 2 dimension, which is what enables analyzing historical sales by the customer location in effect at each sale.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3479,10 +3577,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "note": "\"When you deploy content that contains folders to a different stage, the folder hierarchy of the applied items is automatically applied.\" So on deploy, Folder1 is created, Pipeline1 is placed in Folder1, and Lakehouse1 (already paired) is deployed (A).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3520,18 +3620,22 @@
       }
     ],
     "answer": [
-      "B"
+      "E"
     ],
     "explanation": "",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 65,
       "domain": null,
-      "correct_raw": "B"
+      "correct_raw": "B",
+      "answer_before_verification": [
+        "B"
+      ]
     },
     "source": {
       "kind": "freecram",
@@ -3539,10 +3643,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview",
+      "note": "\"All Fabric items and Power BI items except Power BI dashboards can be promoted or certified.\" Dashboard1 is a Power BI dashboard, which cannot be endorsed, so the endorsable items are Lakehouse1, Model1, and Report1 only (E). Bank's answer (B) wrongly includes the dashboard.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3827,10 +3933,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/governance/domains",
+      "note": "\"To create domain, you must be a Fabric admin.\" Subdomain creation and workspace assignment allow Fabric admin OR domain admin, but creating a NEW domain requires Fabric admin, and the user must perform all four tasks. Least privilege that satisfies everything is Fabric admin (C).",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:55.895Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3933,10 +4041,12 @@
       "file": "DP700_questions.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+      "note": "Bank answer A (hopping window, 60-second size, 5-second hop) is supported — same item as q_88b892b0a80b599b9bc99f041b1983cd (duplicate_of). The doc defines hopping windows as 'tumbling windows that can overlap and be emitted more often than the window size', with the 60s-size/30s-hop example that 'outputs an event every 30 seconds... over the last 60 seconds'. A 60s window with a 5s hop updates every 5s while each result reflects a rolling 60-second history.",
+      "confidence": "high",
+      "checked_at": "2026-11-10T11:32:56.064Z",
+      "pass": "docs-first-pass"
     }
   },
   {
