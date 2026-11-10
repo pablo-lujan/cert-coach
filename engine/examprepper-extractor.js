@@ -148,12 +148,71 @@
     return items;
   }
 
+  /**
+   * Reveal every answer on the page.
+   *
+   * CRITICAL: click ONE button, then RE-QUERY. Collecting all the buttons first
+   * and clicking them in a loop fails silently — each click re-renders the
+   * accordion, so every button after the first is a detached node and its
+   * .click() does nothing. That is why page 2 revealed 0 of 5 answers even
+   * though 5 buttons were "clicked".
+   */
   async function revealAll() {
-    const btns = [...document.querySelectorAll("button,a,[role=button]")].filter((b) => /^show answer$/i.test(clean(b.textContent)));
     let clicked = 0;
-    for (const b of btns) { try { b.click(); clicked++; } catch { /* one failure is fine */ } await sleep(90); }
+    for (let guard = 0; guard < 40; guard++) {
+      const btn = [...document.querySelectorAll("button,a,[role=button]")].find(
+        (b) => /^show answer$/i.test(clean(b.textContent)) && !b.dataset.epClicked
+      );
+      if (!btn) break;
+      btn.dataset.epClicked = "1"; // mark before clicking: the node may be replaced
+      try { btn.click(); clicked++; } catch { /* ignore */ }
+      await sleep(220); // let the re-render settle before re-querying
+    }
     if (clicked) await sleep(REVEAL_WAIT_MS);
     return clicked;
+  }
+
+  /**
+   * DOM-aware answer lookup: an explicit "Correct Answer: B" anywhere in the item,
+   * or an element whose class/aria says it is the correct option, or the letter
+   * that follows a "Show Answer" toggle that stayed open.
+   */
+  function answerFromDom(el) {
+    const text = clean(el.innerText || "");
+    const explicit =
+      text.match(/correct\s*answers?\s*[:\-]?\s*([A-F](?:\s*[,/&]\s*[A-F])*)/i) ||
+      text.match(/\banswers?\s*[:\-]\s*([A-F](?:\s*[,/&]\s*[A-F])*)/i);
+    if (explicit) return [...new Set(explicit[1].match(/[A-F]/g) || [])].sort();
+
+    // A highlighted correct option: any descendant flagged as correct.
+    const flagged = [...el.querySelectorAll('[class*="correct" i], [data-correct], [aria-label*="correct" i]')]
+      .map((n) => clean(n.innerText || n.textContent || ""))
+      .map((t) => (t.match(/^([A-F])[.)\]:\-]?/) || [])[1])
+      .filter(Boolean);
+    if (flagged.length) return [...new Set(flagged)].sort();
+
+    return [];
+  }
+
+  /** Options by element: sibling blocks whose text starts with A./B./… */
+  function optionsFromDom(el) {
+    const marked = [...el.querySelectorAll("div,p,li,span")]
+      .map((n) => ({ n, t: clean(n.innerText || n.textContent || "") }))
+      .filter(({ t }) => /^[A-F][.)\]:\-]\s+\S/.test(t) && t.length < 600);
+    // Keep the shallowest nodes and stop at the first gap in the A,B,C sequence.
+    const seen = new Map();
+    for (const { n, t } of marked) {
+      const m = t.match(/^([A-F])[.)\]:\-]\s*([\s\S]*)$/);
+      if (!m) continue;
+      if (!seen.has(m[1])) seen.set(m[1], { value: m[1], text: clean(m[2]), node: n });
+    }
+    const out = [];
+    const letters = "ABCDEF";
+    for (const L of letters) {
+      if (!seen.has(L)) break;
+      out.push({ value: L, text: seen.get(L).text });
+    }
+    return out;
   }
 
   async function extractCurrentPage(pageNo) {
@@ -162,13 +221,18 @@
     const parsed = [];
     items.forEach((el, i) => {
       const raw = el.innerText || el.textContent || "";
-      const q = parseQuestionText(raw);
-      const ok = q.question && q.options.length >= 2;
+      const textParsed = parseQuestionText(raw);
+      const domOptions = optionsFromDom(el);
+      const options = domOptions.length >= 2 ? domOptions : textParsed.options;
+      const answer = answerFromDom(el).length ? answerFromDom(el) : textParsed.answer;
+      const question = textParsed.question || clean(raw).slice(0, 500);
+
+      const ok = question && options.length >= 2;
       if (ok) {
-        parsed.push({ ...q, page: pageNo });
-        log(`p${pageNo} q${i + 1}: opts=${q.options.length} ans=${q.answer.join("") || "-"}${q.answer.length ? "" : ' raw="' + short(raw, 90) + '"'}`);
+        parsed.push({ question, options, answer, explanation: textParsed.explanation, type: options.length >= 2 ? (answer.length > 1 ? "multi" : "mcq") : "unknown", page: pageNo });
+        log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"}${answer.length ? "" : ' raw="' + short(raw, 80) + '"'}`);
       } else {
-        log(`p${pageNo} q${i + 1}: FAILED opts=${q.options.length} raw="${short(raw, 90)}"`);
+        log(`p${pageNo} q${i + 1}: FAILED opts=${options.length} raw="${short(raw, 90)}"`);
       }
     });
     return { clicked, itemCount: items.length, parsed };
@@ -209,6 +273,7 @@
     setStatus(`Page ${currentPage} · ${questions.length} questions`);
     const res = await extractCurrentPage(currentPage);
     perPage.push({ page: currentPage, items: res.itemCount, revealed: res.clicked, parsed: res.parsed.length });
+    log(`page ${currentPage}: items=${res.itemCount} revealed=${res.clicked} parsed=${res.parsed.length}`);
     questions.push(...res.parsed);
     pages++;
 

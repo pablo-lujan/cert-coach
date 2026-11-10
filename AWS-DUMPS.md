@@ -141,16 +141,26 @@ both earlier guesses:
 | options are inputs/classes | options are **plain text lines** (`A. …`), no radios, no option classes |
 | exam 34 = SAP-C03 | **exam 34 = SAP-C02** (from the page title) |
 
-`engine/examprepper-extractor.js` (v4) is built to that shape, after v3's smoke run failed:
+`engine/examprepper-extractor.js` is built to that shape. Its history is worth keeping, because
+each version failed for a *different* reason — none of them the site's fault:
 
-| v3 failed with | v4 does instead |
-|---|---|
-| `p2: SKIP (iframe empty/blocked)` — the site log showed `redirecting … to login page` | **no iframes**. It clicks the site's own **Next** button, which is a client-side route change, so the script keeps running and the session stays valid |
-| `parsed=3` of 5 items | **tolerant parser**: options on separate lines *or* inline in one paragraph; `Correct Answer: A` / `Answer - A` / `Correct Answers: A, C`; explanation after `Explanation` |
-| no visibility into which items failed | **one log line per question**: `p1 q3: opts=4 ans=B`, or `p1 q5: FAILED opts=0 raw="Question 5 …"` — the failing text is in the log, so no extra probe run is needed |
+| Version | Failure | Fix |
+|---|---|---|
+| v1 | `fetch` + `DOMParser` for pages that need a click — a parsed document is **inert**, so answers never appeared | load a live document instead |
+| v2 | one question per URL (wrong: 5 per page), one reveal per page (wrong: one per question) | page-based traversal |
+| v3 | **iframes** — the site's auth guard redirects them (`redirecting … to login page`), so page 2 never loaded | drive the top window's own **Next** |
+| v4 | **stale nodes** — it collected all "Show Answer" buttons, then clicked them; every click re-renders the accordion, so all but the first click did nothing (page 2 revealed 0 of 5) | **click one, re-query, repeat**; options parsed by element rather than by text line |
 
-It ships with `MAX_PAGES = 3` (a smoke test), then `MAX_PAGES = null` walks until the Next button stops
-advancing. `Stop & save` writes out what it has, so a 106-page exam can be collected in sittings.
+What the current version does:
+
+- clicks **Next** in the top window (client-side route change), so the script survives and the session stays valid
+- reveals by **re-querying after every click**, which is what makes more than one answer per page appear
+- parses options from **DOM elements** (`A. …` blocks), stopping at the first gap in the letter sequence, so explanation paragraphs are no longer counted as options (option counts of 10 and 16 were that bug)
+- looks for the answer in three places: an explicit `Correct Answer: B`, a descendant flagged as correct, then the text parser
+- logs **one line per question** plus a per-page summary: `page 2: items=5 revealed=5 parsed=5`
+
+**Smoke first.** `MAX_PAGES = 3` by default; if every page reports `revealed=5` and most items show
+`ans=B`, set `MAX_PAGES = null` for the 106-page crawl.
 
 `engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
 JSON line describing the DOM without changing anything.
