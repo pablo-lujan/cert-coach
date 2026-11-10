@@ -111,6 +111,57 @@
 
   // ── parsing (identical rules to v7, now doc-scoped) ───────────────────────
   const OPT_LINE = /^([A-F])[.)\]:\-]\s*([\s\S]+)$/;
+
+  // ── PURE TEXT PARSING (BEGIN) — extracted verbatim by tests/examprepper-parse.test.mjs ──
+  /**
+   * The site has NO answer key. "Show Answer" opens a comments thread, and the
+   * only answers in it are community ones:
+   *     Selected Answer: A     (that commenter's choice)
+   *     Correct Answer: A      (a commenter asserting the key)
+   * So the key has to be DERIVED and its confidence RECORDED — never assumed.
+   * "Selected Answer" counts 1, "Correct Answer" counts 2 (an explicit claim of
+   * the key outranks a personal pick), and an item whose community never agrees
+   * is left keyless instead of being graded on one stranger's guess.
+   */
+  function votesFromText(text) {
+    const votes = {};
+    const add = (letters, weight) => { for (const L of letters) votes[L] = (votes[L] || 0) + weight; };
+    for (const m of text.matchAll(/Selected\s+Answers?\s*:\s*([A-F](?:\s*,\s*[A-F])*)/gi)) add(m[1].match(/[A-F]/g), 1);
+    for (const m of text.matchAll(/(?<!Selected\s)Correct\s+Answers?\s*:\s*([A-F](?:\s*,\s*[A-F])*)/gi)) add(m[1].match(/[A-F]/g), 2);
+    return votes;
+  }
+
+  /**
+   * Turn a vote tally into an answer + a confidence, restricted to letters that
+   * actually exist among the parsed options.
+   */
+  function pickAnswer(votes, validLetters, minAgreement = 0.5, minVotes = 2) {
+    const entries = Object.entries(votes).filter(([L]) => validLetters.has(L));
+    const total = entries.reduce((a, [, v]) => a + v, 0);
+    if (!entries.length || total < minVotes) return { answer: [], agreement: 0, total, votes };
+    const max = Math.max(...entries.map(([, v]) => v));
+    // Letters tied with the leader (within 30%) survive, so "Choose two" items work.
+    const answer = entries.filter(([, v]) => v >= Math.max(2, max * 0.7)).map(([L]) => L).sort();
+    const chosen = entries.filter(([L]) => answer.includes(L)).reduce((a, [, v]) => a + v, 0);
+    return { answer, agreement: total ? chosen / total : 0, total, votes };
+  }
+
+  /** The longest comment body is the closest thing to an explanation on this site. */
+  function bestComment(text) {
+    const parts = text.split(/\[-\]/).slice(1); // first chunk is stem + options
+    const bodies = parts.map((p) => p
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l && !/^\d+\s+points?$/i.test(l) && !/^(about|almost|over|more than|less than)?\s*\d+\s+(year|month|week|day|hour)s?\s+ago$/i.test(l))
+      .slice(1)                       // drop the username line
+      .join(" ")
+      .trim()
+    ).filter(Boolean);
+    if (!bodies.length) return "";
+    return bodies.sort((a, b) => b.length - a.length)[0].slice(0, 3000);
+  }
+  // ── PURE TEXT PARSING (END) ──
+
   const ERROR_TEXT = /\b429\b|too many requests|rate limit|too many attempts/i;
 
   function parseQuestionText(raw) {
@@ -214,7 +265,9 @@
       const tp = parseQuestionText(raw);
       const domOpts = optionsFromDom(el);
       const options = domOpts.length >= 2 ? domOpts : tp.options;
-      const rawAnswer = answerFromDom(el).length ? answerFromDom(el) : tp.answer;
+      const valid = new Set(options.map((o) => o.value));
+      const picked = pickAnswer(votesFromText(clean(raw)), valid);
+      const rawAnswer = picked.answer.length ? picked.answer : (answerFromDom(el).length ? answerFromDom(el) : tp.answer);
       const question = tp.question || clean(raw).slice(0, 500);
       // Sanity: an answer letter that is not among the parsed options is a parse
       // artefact (e.g. "ans=F" with only A–D, taken from an "F." in the prose).
@@ -223,8 +276,11 @@
       const answer = rawAnswer.filter((L) => validLetters.has(L));
       const dropped = rawAnswer.filter((L) => !validLetters.has(L));
       if (question && options.length >= 2) {
-        parsed.push({ question, options, answer, explanation: tp.explanation, type: answer.length > 1 ? "multi" : "mcq", page: pageNo });
-        log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"}${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
+        const explanation = tp.explanation || bestComment(clean(raw));
+        parsed.push({ question, options, answer, explanation, type: answer.length > 1 ? "multi" : "mcq", page: pageNo,
+          communityVotes: picked.votes, agreement: Number(picked.agreement.toFixed(2)), votesTotal: picked.total });
+        const conf = picked.total ? `${Math.round(picked.agreement * 100)}% of ${picked.total}` : "no votes";
+        log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"} [${conf}]${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
         if (dropped.length) debug.push({ page: pageNo, q: i + 1, why: `answer letter(s) ${dropped.join("")} not among options ${[...validLetters].join("")}`, text: clean(raw).slice(0, 1800) });
         if (!answer.length) debug.push({ page: pageNo, q: i + 1, why: "no answer found", text: clean(raw).slice(0, 1800) });
       } else {
@@ -310,6 +366,9 @@
         options: q.options.map((o) => ({ value: o.value, text: o.text, images: [] })),
         answer: q.answer, correctRaw: q.answer.join(","),
         explanation: q.explanation,
+        communityVotes: q.communityVotes || {},
+        agreement: q.agreement ?? null,
+        answerSource: "community-vote",
         images: [], expImages: [], selects: [],
         type: q.type,
         sourceUrl: `${location.origin}/exam/${examId}/${q.page}`,
