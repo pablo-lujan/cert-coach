@@ -13,6 +13,11 @@ import fs from "node:fs";
 
 // How much a new answer moves an item's ability estimate.
 const EWMA_ALPHA = 0.5;
+// A re-test counts as RETENTION only when it comes back after a real delay.
+// Same-session repeats measure short-term recall, not retention. The Leitner
+// ladder schedules box 2 at +3 days and box 3 at +14, so 3 days is the point
+// where a correct answer starts meaning "still known" rather than "still fresh".
+const RETAIN_DAYS = Math.max(1, Number(process.env.CERT_COACH_RETENTION_DAYS) || 3);
 // Pseudo-observations borrowed from sibling items in the same concept node.
 const SHRINK_K = 1;
 // One-sided z for the "ready" gate (~90% confidence).
@@ -540,6 +545,36 @@ export function evaluateAnswer(q, selected) {
  * Grade and commit one answer. The only mutation path for progress.json.
  * `answerId` makes retries idempotent (important for crash recovery).
  */
+/**
+ * Retention: of the answers that came back after a delay of at least
+ * RETAIN_DAYS, how many were still correct. Deliberately separate from
+ * readiness — readiness measures accuracy on what has been attempted, this
+ * measures whether it survived. It reports null until real delayed re-tests
+ * exist, because 0% and "no data" are different things.
+ */
+export function retention(c) {
+  let checks = 0;
+  let correct = 0;
+  const perDomain = {};
+  for (const q of c.bank || []) {
+    const it = c.progress.items?.[q.id];
+    if (!it || !it.delayed) continue;
+    checks += it.delayed;
+    correct += Number(it.delayedCorrect || 0);
+    const d = (perDomain[q.domain] ??= { checks: 0, correct: 0 });
+    d.checks += it.delayed;
+    d.correct += Number(it.delayedCorrect || 0);
+  }
+  for (const d of Object.values(perDomain)) d.rate = d.checks ? Number((d.correct / d.checks).toFixed(3)) : null;
+  return {
+    days: RETAIN_DAYS,
+    checks,
+    correct,
+    rate: checks ? Number((correct / checks).toFixed(3)) : null,
+    perDomain,
+  };
+}
+
 export function gradeAnswer(c, q, opts) {
   const answerId = opts.answerId || crypto.randomUUID();
   const prior = priorAttempt(c, q, answerId);
@@ -565,6 +600,10 @@ export function gradeAnswer(c, q, opts) {
   const selected = ev.selected;
   const correct = ev.correct;
   const now = nowIso();
+  // Retention is measured per item: was this answer a re-test after a real gap?
+  const prevSeenAt = c.progress.items?.[q.id]?.last_seen;
+  const gapDays = prevSeenAt ? (Date.parse(now) - Date.parse(prevSeenAt)) / 86400000 : null;
+  const isDelayed = gapDays != null && gapDays >= RETAIN_DAYS;
   const confidence = Number.isFinite(opts.confidence) ? Number(opts.confidence) : null;
   const seconds = Number.isFinite(opts.seconds) ? Math.max(0, Number(opts.seconds)) : null;
 
@@ -592,6 +631,11 @@ export function gradeAnswer(c, q, opts) {
   const priorEwma = Number.isFinite(it.ewma) ? it.ewma : correct ? 1 : 0;
   it.ewma = Number((EWMA_ALPHA * (correct ? 1 : 0) + (1 - EWMA_ALPHA) * priorEwma).toFixed(4));
   it.attempts++;
+  if (isDelayed) {
+    it.delayed = Number(it.delayed || 0) + 1;
+    if (correct) it.delayedCorrect = Number(it.delayedCorrect || 0) + 1;
+    it.lastGapDays = Number(gapDays.toFixed(1));
+  }
   it.last_seen = now;
   it.lastCorrect = correct;
   it.confidence = confidence;

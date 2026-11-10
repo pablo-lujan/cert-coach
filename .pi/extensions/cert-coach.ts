@@ -318,6 +318,12 @@ const statusTool = defineTool({
     const text = [
       `${c.code} — ${c.meta.title}`,
       `readiness: ${(r.value * 100).toFixed(1)}% (${r.label}) · coverage ${(r.coverage * 100).toFixed(0)}%`,
+      (() => {
+        const rt = core.retention(c);
+        return rt.checks
+          ? `retention: ${((rt.rate || 0) * 100).toFixed(1)}% · ${rt.correct}/${rt.checks} answers still correct after ${rt.days}+ days`
+          : `retention: no delayed re-tests yet (a question must come back after ${rt.days}+ days)`;
+      })(),
       `bank: ${c.bank.length} total · ${gradeable.length} gradeable · ${confirmed} answer-verified`,
       `verification: high ${conf.high} · medium ${conf.medium} · low ${conf.low} · unknown ${conf.none} · pending ${c.bank.filter((q) => q.verification?.status === "pending").length} · unverifiable ${c.bank.filter((q) => q.verification?.status === "unverifiable").length}`,
       `boxes: unseen ${boxes[0]} · gaps ${boxes[1]} · review ${boxes[2]} · mastered ${boxes[3]} · due now ${due}`,

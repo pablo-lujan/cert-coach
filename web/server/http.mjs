@@ -6,7 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CoreError, computeReadiness, loadCert, teachingCard } from "../../engine/core/cert-core.mjs";
+import { CoreError, computeReadiness, loadCert, retention, teachingCard } from "../../engine/core/cert-core.mjs";
 import { readStatus } from "./page-state.mjs";
 import { isAuthorized, sameToken, setAuthCookie, originAllowed } from "./auth.mjs";
 import { localAssetPath, proxyRemote } from "./assets.mjs";
@@ -358,6 +358,9 @@ function planSnapshot(root, loop) {
     domains: domainRows,
     nodes: nodeRows,
     weakNodes,
+    // Delayed recall: of the answers that came back after >= N days, how many
+    // were still right. null until real delayed re-tests exist.
+    retention: retention(c),
     // The exam is a rehearsal instrument: exposing it before most of the bank
     // has been seen produces a meaningless score. Gated until coverage >= 80%.
     // CERT_COACH_EXAM_GATE=off is the test/ops override.

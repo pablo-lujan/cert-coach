@@ -58,17 +58,37 @@ const exam = meta.exam || {};
 const band = String(exam.question_count || "").match(/(\d+)\s*[-–]\s*(\d+)/);
 const examSize = Number(exam.sim_size) || (band ? Math.round((Number(band[1]) + Number(band[2])) / 2) : 50);
 
-const items = usable.map((q) => ({
-  id: q.id,
-  d: q.domain,
-  n: q.node,
-  t: (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq",
-  s: String(q.stem || "").trim(),
-  o: (q.options || []).map((o) => ({ v: String(o.value), x: String(o.text || "") })),
-  a: (q.answer || []).map((x) => String(x).toUpperCase()),
-  e: String(q.explanation || "").trim(),
-  u: String(q.verification?.source_url || ""),
-}));
+const opt = (o) => ({ v: String(o.value), x: String(o.text ?? o.value ?? "") });
+const TYPE = (q) => {
+  const t = String(q.type || "");
+  if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen"].includes(t)) return t;
+  return (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq";
+};
+const items = usable.map((q) => {
+  const t = TYPE(q);
+  const base = {
+    id: q.id,
+    d: q.domain,
+    n: q.node,
+    t,
+    s: String(q.stem || "").trim(),
+    o: (q.options || []).map(opt),
+    a: (q.answer || []).map((x) => String(x)),
+    e: String(q.explanation || "").trim(),
+    u: String(q.verification?.source_url || ""),
+  };
+  // Interactive extras, only when the item actually uses them.
+  if (t === "dropdown" && Array.isArray(q.blanks) && q.blanks.length) {
+    base.bl = q.blanks.map((b) => (b?.options || []).map(opt));
+  }
+  if (t === "drag-drop" && Array.isArray(q.targets)) base.tg = q.targets.map(opt);
+  if ((t === "hot-area" || t === "active-screen") && q.svg) {
+    base.svg = String(q.svg);
+    base.areas = (q.areas || []).map(String);
+    base.actions = (q.actions || []).map(String);
+  }
+  return base;
+});
 
 const nodes = (dag.nodes || []).map((n) => ({
   id: n.id,
@@ -166,6 +186,18 @@ td.num{font-variant-numeric:tabular-nums}
 .verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
 .expl{color:var(--ink2);white-space:pre-wrap}
 a.src,a{color:var(--accent)}
+select.sel{border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:8px;padding:5px 8px;font-size:14px;margin:0 4px}
+.blist{margin:6px 0 12px}
+.brow{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fff}
+.brow .x{flex:1}
+.brow .grip{font-weight:800;color:var(--ink3);min-width:14px}
+button.mv{border:1px solid var(--rule);background:var(--surface);border-radius:7px;width:26px;height:26px;font-size:11px;cursor:pointer;color:var(--ink2)}
+button.mv:disabled{opacity:.35;cursor:not-allowed}
+.svg-frame{border:1px solid var(--rule);border-radius:12px;padding:8px;background:#fff;margin:6px 0 10px}
+.svg-frame svg{max-width:100%;height:auto;display:block}
+.svg-frame [data-area],.svg-frame [data-action]{cursor:pointer}
+.svg-frame [data-area].picked,.svg-frame [data-action].picked{outline:3px solid var(--accent);outline-offset:-3px}
+.svg-frame [data-action][data-step]::after{content:attr(data-step)}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:16px}
 .pal button{height:32px;border:1px solid var(--rule);background:var(--surface);border-radius:8px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
 .pal button.cur{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -228,12 +260,168 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const rec = (id) => S.items[id] || (S.items[id] = { box: 0, attempts: 0, correct: 0, wrong: 0, due: null, last: null, seen: null });
 const INTERVALS = { 0: 1, 1: 1, 2: 3, 3: 14 };
 
+const ORDERED = ["build-list", "drag-drop", "dropdown", "active-screen"];
 function grade(it, sel) {
+  if (ORDERED.includes(it.t)) {
+    return sel.length === it.a.length && sel.every((v, i) => v === it.a[i]);
+  }
   const a = sel.slice().sort(), k = it.a.slice().sort();
   return a.length === k.length && a.every((v, i) => v === k[i]);
 }
+const isInteractive = (it) => ORDERED.includes(it.t) || it.t === "hot-area";
+/** Initial selection for a question instance (build-list starts shuffled). */
+function initialSel(it) {
+  if (it.t === "build-list") return shuffle(it.o.map((o) => o.v));
+  if (it.t === "dropdown") return it.bl ? new Array(it.bl.length).fill("") : [""];
+  if (it.t === "drag-drop") return it.o.map(() => "");
+  return []; // hot-area, active-screen
+}
+/** Human label for an answer value (build-list answers are keys like "A"). */
+function labelFor(it, v) {
+  const hit = it.o.find((o) => o.v === v)
+    || (it.bl || []).flat().find((o) => o.v === v)
+    || (it.tg || []).find((o) => o.v === v);
+  return hit ? (hit.x || hit.v) : v;
+}
+function answerText(it) { return (it.a || []).map((v) => labelFor(it, v)).join(", "); }
+function isComplete(it, sel) {
+  if (it.t === "build-list") return sel.length === it.o.length && sel.length > 0;
+  if (it.t === "hot-area") return sel.length === 1;
+  if (it.t === "active-screen") return sel.length > 0;
+  return sel.length > 0 && sel.every((v) => v);
+}
+/** Render the answer area for any type. setSel receives the new selection. */
+function renderAnswerArea(card, it, sel, setSel, locked, verdict) {
+  const safeSvg = (raw) => String(raw || "")
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, "")
+    .replace(/\\son\\w+\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]+)/gi, "")   // drop inline handlers
+    .replace(/javascript:/gi, "");
+  if (!isInteractive(it)) {
+    it.o.forEach((o) => card.append(optionButton(o, sel.includes(o.v), () => {
+      if (locked) return;
+      let next;
+      if (it.t === "multi") { next = sel.slice(); const i = next.indexOf(o.v); if (i >= 0) next.splice(i, 1); else next.push(o.v); }
+      else next = [o.v];
+      setSel(next);
+    }, locked, verdict)));
+    return;
+  }
+  if (it.t === "dropdown") {
+    const wrap = el("div", "stem");
+    const stem = it.s || "";
+    const blanks = it.bl || [it.o];
+    const re = /\\[(\\d+)\\]/g;
+    let last = 0, m, bi = 0;
+    const frag = document.createDocumentFragment();
+    const addSelect = (choices, value, idx) => {
+      const s2 = document.createElement("select");
+      s2.className = "sel";
+      const blank = document.createElement("option");
+      blank.value = ""; blank.textContent = "— select —";
+      s2.append(blank);
+      choices.forEach((c) => { const o = document.createElement("option"); o.value = c.v; o.textContent = c.x || c.v; s2.append(o); });
+      if (value) s2.value = value;
+      s2.disabled = !!locked;
+      s2.addEventListener("change", () => { const next = sel.slice(); next[idx] = s2.value; setSel(next); });
+      frag.append(s2);
+    };
+    while ((m = re.exec(stem)) !== null) {
+      if (m.index > last) frag.append(document.createTextNode(stem.slice(last, m.index)));
+      addSelect(blanks[bi] || [], sel[bi] || "", bi);
+      bi++; last = m.index + m[0].length;
+    }
+    if (!bi) { // no [n] placeholders: one menu at the end
+      frag.append(document.createTextNode(stem));
+      addSelect(blanks[0] || [], sel[0] || "", 0);
+    } else if (last < stem.length) {
+      frag.append(document.createTextNode(stem.slice(last)));
+    }
+    wrap.append(frag);
+    card.append(wrap);
+    return;
+  }
+  if (it.t === "build-list") {
+    const list = el("div", "blist");
+    sel.forEach((v, i) => {
+      const row = el("div", "brow");
+      const label = it.o.find((o) => o.v === v);
+      row.append(el("span", "grip", String(i + 1)), el("span", "x", label ? label.x : v));
+      const up = el("button", "mv", "▲"); up.type = "button"; up.disabled = locked || i === 0;
+      up.addEventListener("click", () => { const n = sel.slice(); [n[i - 1], n[i]] = [n[i], n[i - 1]]; setSel(n); });
+      const dn = el("button", "mv", "▼"); dn.type = "button"; dn.disabled = locked || i === sel.length - 1;
+      dn.addEventListener("click", () => { const n = sel.slice(); [n[i + 1], n[i]] = [n[i], n[i + 1]]; setSel(n); });
+      row.append(up, dn);
+      list.append(row);
+    });
+    card.append(list);
+    if (!locked) card.append(el("p", "note", "Put the steps in the correct order with the arrows."));
+    return;
+  }
+  if (it.t === "drag-drop") {
+    const list = el("div", "blist");
+    it.o.forEach((row, i) => {
+      const line = el("div", "brow");
+      line.append(el("span", "x", row.x));
+      const s2 = document.createElement("select");
+      s2.className = "sel";
+      const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— match —"; s2.append(blank);
+      (it.tg || []).forEach((t2) => { const o = document.createElement("option"); o.value = t2.v; o.textContent = t2.x || t2.v; s2.append(o); });
+      if (sel[i]) s2.value = sel[i];
+      s2.disabled = !!locked;
+      s2.addEventListener("change", () => { const next = sel.slice(); next[i] = s2.value; setSel(next); });
+      line.append(s2);
+      list.append(line);
+    });
+    card.append(list);
+    return;
+  }
+  if (it.t === "hot-area" || it.t === "active-screen") {
+    const frame = el("div", "svg-frame");
+    frame.innerHTML = safeSvg(it.svg);
+    card.append(frame);
+    const areas = it.t === "hot-area" ? "[data-area]" : "[data-action]";
+    const nodes = [...frame.querySelectorAll(areas)];
+    const paint = () => {
+      nodes.forEach((n) => {
+        const id = n.getAttribute("data-area") || n.getAttribute("data-action");
+        n.classList.toggle("picked", sel.includes(id));
+        if (it.t === "active-screen" && sel.includes(id)) {
+          const idx = sel.indexOf(id) + 1;
+          n.setAttribute("data-step", String(idx));
+        } else n.removeAttribute("data-step");
+      });
+      const old = card.querySelector(".seq"); if (old) old.remove();
+      if (it.t === "active-screen" && sel.length) {
+        const seq = el("p", "note seq", "Order: " + sel.map((v, i) => (i + 1) + ". " + v).join("  →  "));
+        card.append(seq);
+      }
+    };
+    nodes.forEach((n) => {
+      n.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (locked) return;
+        const id = n.getAttribute("data-area") || n.getAttribute("data-action");
+        if (it.t === "hot-area") { setSel([id]); return; }
+        const next = sel.slice(); const i = next.indexOf(id);
+        if (i >= 0) next.splice(i, 1); else next.push(id);
+        setSel(next);
+      });
+    });
+    paint();
+    if (!locked) card.append(el("p", "note", it.t === "hot-area" ? "Click the correct area of the diagram." : "Click the controls in the order you would use them."));
+    return;
+  }
+}
+// Retention: a re-test counts only when it comes back after >= RETAIN_DAYS.
+// Same-session repeats measure short-term recall, not retention.
+const RETAIN_DAYS = 3;
 function record(it, ok) {
   const r = rec(it.id);
+  const gapDays = r.seen ? (Date.now() - r.seen) / 86400000 : null;
+  if (gapDays != null && gapDays >= RETAIN_DAYS) {
+    r.delayed = (r.delayed || 0) + 1;
+    if (ok) r.delayedCorrect = (r.delayedCorrect || 0) + 1;
+  }
   r.attempts++;
   if (ok) { r.correct++; r.box = Math.min(3, (r.box || 0) + 1); }
   else { r.wrong++; r.box = 1; }
@@ -260,6 +448,15 @@ function metrics() {
   const present = per.filter((p) => p.accuracy != null);
   const wsum = present.reduce((a, p) => a + p.w, 0);
   const readiness = wsum ? present.reduce((a, p) => a + p.w * p.accuracy, 0) / wsum : 0;
+  let rtChecks = 0, rtCorrect = 0;
+  for (const q of DATA.items) {
+    const r = S.items[q.id];
+    if (!r || !r.delayed) continue;
+    rtChecks += r.delayed;
+    rtCorrect += r.delayedCorrect || 0;
+  }
+  const retention = { checks: rtChecks, correct: rtCorrect, rate: rtChecks ? rtCorrect / rtChecks : null, days: RETAIN_DAYS };
+
   const weakNodes = DATA.nodes.map((n) => {
     const its = DATA.items.filter((q) => q.n === n.id);
     const seen = its.filter((q) => (S.items[q.id]?.attempts || 0) > 0);
@@ -267,7 +464,7 @@ function metrics() {
     return { id: n.id, title: n.t, domain: n.d, total: its.length, seen: seen.length,
              accuracy: seen.length ? right.length / seen.length : null };
   }).filter((n) => n.seen > 0 && n.accuracy < 0.7).sort((a, b) => a.accuracy - b.accuracy);
-  return { per, totalSeen, coverage, readiness, weakNodes };
+  return { per, totalSeen, coverage, readiness, weakNodes, retention };
 }
 
 /* ── minimal markdown → HTML (headings, bold, code, links, lists, tables) ── */
@@ -374,9 +571,14 @@ function renderPath() {
   grid.append(statBox("Readiness", pct(M.readiness, 1) + "%", "blueprint-weighted accuracy, attempted items only"));
   grid.append(statBox("Coverage", pct(M.coverage, 1) + "%", M.totalSeen + " of " + DATA.items.length + " questions seen"));
   grid.append(statBox("Probe", probe.done ? "done" : "pending", probe.done ? "20 questions answered" : "not started yet"));
+  grid.append(statBox("Retention", M.retention.checks ? pct(M.retention.rate, 1) + "%" : "—",
+    M.retention.checks
+      ? M.retention.correct + "/" + M.retention.checks + " still right after " + M.retention.days + "+ days"
+      : "no re-tests after " + M.retention.days + "+ days yet"));
   stats.append(grid);
   stats.append(progressBar(M.coverage, M.coverage >= DATA.target.coverage));
   stats.append(el("p", "note", "Target: readiness ≥ " + pct(DATA.target.readiness, 1) + "% and coverage ≥ " + pct(DATA.target.coverage, 1) + "%. Readiness under low coverage is a floor, not a forecast."));
+  stats.append(el("p", "note", "Retention is the only number here about memory rather than performance: it counts only answers that came back after " + M.retention.days + " or more days, so same-session repeats do not flatter it. It stays empty until such a re-test happens."));
   m.append(stats);
 
   const per = el("section", "card");
@@ -432,7 +634,7 @@ function startProbe() {
   let pool = DATA.items.filter((q) => !seen.has(q.id));
   if (pool.length < 20) pool = DATA.items.filter((q) => !seen.has(q.id)).concat(shuffle(DATA.items.filter((q) => seen.has(q.id))));
   const items = shuffle(pool).slice(0, 20).map(withOrder);
-  run = { kind: "probe", items, idx: 0, answers: items.map(() => []), checked: false, sel: [] };
+  run = { kind: "probe", items, idx: 0, answers: items.map((it) => initialSel(it)), checked: false, sel: [] };
   renderQuestion();
 }
 
@@ -448,7 +650,7 @@ function pickPractice(nodeFilter) {
 }
 function startPractice(nodeFilter) {
   const it = withOrder(pickPractice(nodeFilter));
-  run = { kind: "practice", it, sel: [], checked: false, nodeFilter };
+  run = { kind: "practice", it, sel: initialSel(it), checked: false, nodeFilter };
   renderQuestion();
 }
 
@@ -470,18 +672,16 @@ function renderQuestion() {
   const sel = isProbe ? run.answers[run.idx] : run.sel;
   const checked = !isProbe && run.checked;
   const verdict = checked ? { right: it.a } : null;
-  it.o.forEach((o) => card.append(optionButton(o, sel.includes(o.v), () => {
-    if (checked) return;
-    if (it.t === "multi") { const i = sel.indexOf(o.v); if (i >= 0) sel.splice(i, 1); else sel.push(o.v); }
-    else { if (isProbe) run.answers[run.idx] = [o.v]; else run.sel = [o.v]; }
+  renderAnswerArea(card, it, sel, (next) => {
+    if (isProbe) run.answers[run.idx] = next; else run.sel = next;
     renderQuestion();
-  }, checked, verdict)));
+  }, checked, verdict);
 
   const row = el("div", "row"); row.style.marginTop = "12px";
   if (isProbe) {
     const next = el("button", "primary", run.idx === run.items.length - 1 ? "Finish probe" : "Next →");
     next.type = "button";
-    next.disabled = sel.length === 0;
+    next.disabled = !isComplete(it, sel);
     next.addEventListener("click", () => {
       const cur = run.items[run.idx];
       record(cur, grade(cur, run.answers[run.idx]));
@@ -494,7 +694,7 @@ function renderQuestion() {
     card.append(row);
     card.append(el("p", "note", "The probe does not tell you whether you were right — that would turn a map into a test. Answers and explanations appear afterwards in Practice."));
   } else if (!checked) {
-    const b = el("button", "primary", "Check answer"); b.type = "button"; b.disabled = sel.length === 0;
+    const b = el("button", "primary", "Check answer"); b.type = "button"; b.disabled = !isComplete(it, sel);
     b.addEventListener("click", () => {
       run.ok = grade(it, run.sel);
       record(it, run.ok);
@@ -515,7 +715,7 @@ function renderQuestion() {
     row.append(same, anywhere, read);
     card.append(row);
     card.append(el("p", "verdict " + (run.ok ? "good" : "bad"), run.ok ? "Correct" : "Incorrect"));
-    card.append(el("p", "expl", "Answer: " + it.a.join(", ") + (it.e ? "\\n\\n" + it.e : "")));
+    card.append(el("p", "expl", "Answer: " + answerText(it) + (it.e ? "\\n\\n" + it.e : "")));
     if (it.u) { const a = el("a", "src", "Source: " + it.u); a.href = it.u; a.target = "_blank"; a.rel = "noreferrer"; card.append(a); }
     const hy = historyLine(it.id);
     if (hy) card.append(hy);
@@ -538,7 +738,7 @@ function renderTheory(nodeId) {
   DATA.nodes.forEach((n) => {
     const b = el("button", "nodebtn" + (n.id === theoryNode ? " sel" : ""));
     b.type = "button";
-    b.textContent = n.title;
+    b.textContent = n.t || n.id;
     b.addEventListener("click", () => renderTheory(n.id));
     list.append(b);
   });
@@ -587,7 +787,7 @@ function testIntro() {
 function startTest(n) {
   const chosen = shuffle(DATA.items).slice(0, Math.min(n, DATA.items.length)).map(withOrder);
   const minutes = Math.max(5, Math.round((chosen.length / DATA.exam.size) * DATA.exam.minutes));
-  test = { items: chosen, answers: chosen.map(() => []), idx: 0, deadline: Date.now() + minutes * 60000, finished: false };
+  test = { items: chosen, answers: chosen.map((it) => initialSel(it)), idx: 0, deadline: Date.now() + minutes * 60000, finished: false };
   if (timer) clearInterval(timer);
   timer = setInterval(() => { if (!test || test.finished) return; if (Date.now() >= test.deadline) return finishTest(true); const t = $("#timer"); if (t) t.textContent = clock(); }, 1000);
   renderTest();
@@ -603,11 +803,7 @@ function renderTest() {
   card.append(head);
   card.append(el("h2", "stem", it.s));
   const sel = test.answers[test.idx];
-  it.o.forEach((o) => card.append(optionButton(o, sel.includes(o.v), () => {
-    if (it.t === "multi") { const i = sel.indexOf(o.v); if (i >= 0) sel.splice(i, 1); else sel.push(o.v); }
-    else test.answers[test.idx] = [o.v];
-    renderTest();
-  }, false, null)));
+  renderAnswerArea(card, it, sel, (next) => { test.answers[test.idx] = next; renderTest(); }, false, null);
   if (it.t === "multi") card.append(el("p", "note", "Select every correct option — partial credit does not exist on the real exam."));
   const row = el("div", "row"); row.style.marginTop = "14px";
   const prev = el("button", "ghost", "← Previous"); prev.type = "button"; prev.disabled = test.idx === 0;
@@ -654,7 +850,7 @@ function finishTest(timedOut) {
       const box = el("div", "miss");
       box.append(el("h2", "stem", r.it.s));
       r.it.o.forEach((o) => box.append(optionButton(o, r.sel.includes(o.v), null, true, { right: r.key })));
-      box.append(el("p", "verdict bad", "Correct: " + r.key.join(", ") + " · you: " + (r.sel.join(", ") || "—")));
+      box.append(el("p", "verdict bad", "Correct: " + answerText(r.it) + " · you: " + (r.sel.map((v) => labelFor(r.it, v)).join(", ") || "—")));
       if (r.it.e) box.append(el("p", "expl", r.it.e));
       if (r.it.u) { const a = el("a", "src", "Source: " + r.it.u); a.href = r.it.u; a.target = "_blank"; a.rel = "noreferrer"; box.append(a); }
       const dr = el("button", "ghost", "Drill this topic"); dr.type = "button"; dr.addEventListener("click", () => startPractice(r.it.n));

@@ -85,9 +85,11 @@ export async function loadPath() {
   try {
     const data = await api("/api/status");
     const p = data.plan || {};
-    el.pathMeta.textContent = p.ready
-      ? "target met"
-      : `probe ${Math.min(p.seenQuestions || 0, p.probeSize || 20)}/${p.probeSize || 20} · target ${Math.round((p.target?.readiness || 0.85) * 100)}% readiness / ${Math.round((p.target?.coverage || 0.8) * 100)}% coverage`;
+    const ret = p.retention || {};
+    const retText = ret.checks
+      ? `retention ${Math.round((ret.rate || 0) * 100)}% (${ret.correct}/${ret.checks} re-tests after ${ret.days}+ days)`
+      : `retention: no delayed re-tests yet (needs a question revisited after ${ret.days || 3}+ days)`;
+    el.pathMeta.textContent = (p.ready ? "target met" : `probe ${Math.min(p.seenQuestions || 0, p.probeSize || 20)}/${p.probeSize || 20} · target ${Math.round((p.target?.readiness || 0.85) * 100)}% readiness / ${Math.round((p.target?.coverage || 0.8) * 100)}% coverage`) + ` · ${retText}`;
     el.pathRoute.replaceChildren();
     const steps = document.createElement("div");
     steps.className = "route-steps";
