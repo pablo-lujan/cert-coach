@@ -91,6 +91,7 @@
   const perPage = [];
   const debug = [];
   let pages = 0;
+  let consecutiveEmpty = 0;
 
   const saveState = (nextPage) => {
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ cert, examId, questions, perPage, debug, nextPage, savedAt: new Date().toISOString() })); }
@@ -182,6 +183,24 @@
     return out;
   }
 
+  /**
+   * PL-300 (and any exam with lab-style questions) mixes in HOTSPOT, DRAG DROP
+   * and BUILD LIST items, which have NO A/B/C/D options — 34 of its first 80
+   * items. Treating "fewer than 2 options" as a parse failure discarded them and,
+   * worse, a page of five such items produced parsed=0 and stopped the crawl.
+   */
+  const INTERACTIVE_PREFIX = /^(HOTSPOT|DRAG DROP|DRAG AND DROP|BUILD LIST|HOT AREA|CASE STUDY|SIMULATION|LIVE)\b\s*[-–:]?\s*/i;
+  function interactiveType(text) {
+    const m = String(text).match(INTERACTIVE_PREFIX);
+    if (!m) return null;
+    return m[1].toUpperCase().replace(/\s+AND\s+/g, " ").replace(/\s+/g, " ");
+  }
+
+  /** Strip the "HOTSPOT - " style label so the stem reads as a question. */
+  function stripInteractiveLabel(text) {
+    return String(text).replace(INTERACTIVE_PREFIX, "").trim();
+  }
+
   /** The longest comment body is the closest thing to an explanation on this site. */
   function bestComment(text) {
     const parts = text.split(/\[-\]/).slice(1); // first chunk is stem + options
@@ -257,12 +276,28 @@
       .filter(({ t }) => /^[A-F][.)\]:\-]\s+\S/.test(t) && t.length < 600);
     const seen = new Map();
     for (const { t } of marked) {
+      // One element may carry several choices: "A. Excel Workbook\nB. Text/CSV\nC. Folder".
+      // That produced an option A whose text was the whole list.
+      if ((t.match(/[A-F][.)]/g) || []).length > 1 && /\n/.test(t)) {
+        for (const part of t.split(/\n+/)) {
+          const mm = part.match(/^([A-F])[.)\]:\-]\s*([\s\S]*)$/);
+          if (mm && clean(mm[2]) && !seen.has(mm[1])) seen.set(mm[1], clean(mm[2]));
+        }
+        continue;
+      }
       const mm = t.match(/^([A-F])[.)\]:\-]\s*([\s\S]*)$/);
       if (mm && !seen.has(mm[1])) seen.set(mm[1], clean(mm[2]));
     }
     const out = [];
     for (const L of "ABCDEF") { if (!seen.has(L)) break; out.push({ value: L, text: seen.get(L) }); }
     return out;
+  }
+
+  function imagesIn(el) {
+    return [...el.querySelectorAll("img")]
+      .map((i) => i.currentSrc || i.src || "")
+      .filter((u) => /^https?:/i.test(u))
+      .slice(0, 12);
   }
 
   function itemsIn(doc) {
@@ -307,6 +342,9 @@
       const picked = pickAnswer(votesFromText(clean(raw)), valid);
       const rawAnswer = picked.answer.length ? picked.answer : (answerFromDom(el).length ? answerFromDom(el) : tp.answer);
       const question = tp.question || clean(raw).slice(0, 500);
+      const images = imagesIn(el);
+      const bodyText = clean(String(raw).split(/\[-\]/)[0]);
+      const itype = interactiveType(bodyText);
       // Sanity: an answer letter that is not among the parsed options is a parse
       // artefact (e.g. "ans=F" with only A–D, taken from an "F." in the prose).
       // Dropping it is safe: the item becomes study-only instead of wrongly graded.
@@ -316,12 +354,25 @@
       if (question && options.length >= 2) {
         const explanation = tp.explanation || bestComment(clean(raw));
         const discussion = threadFromText(raw);
-        parsed.push({ question, options, answer, explanation, discussion, type: answer.length > 1 ? "multi" : "mcq", page: pageNo,
+        parsed.push({ question, options, answer, explanation, discussion, images, type: answer.length > 1 ? "multi" : "mcq", page: pageNo,
           communityVotes: picked.votes, agreement: Number(picked.agreement.toFixed(2)), votesTotal: picked.total });
         const conf = picked.total ? `${Math.round(picked.agreement * 100)}% of ${picked.total}` : "no votes";
         log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"} [${conf}]${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
         if (dropped.length) debug.push({ page: pageNo, q: i + 1, why: `answer letter(s) ${dropped.join("")} not among options ${[...validLetters].join("")}`, text: clean(raw).slice(0, 1800) });
         if (!answer.length) debug.push({ page: pageNo, q: i + 1, why: "no answer found", text: clean(raw).slice(0, 1800) });
+      } else if (itype) {
+        // HOTSPOT / DRAG DROP / BUILD LIST: genuine questions with no A–D options.
+        // They cannot be graded here, but they are study material — and they must
+        // not count as a failed page (that is what stopped the PL-300 crawl at 16).
+        const discussion = threadFromText(raw);
+        parsed.push({
+          question: stripInteractiveLabel(bodyText).slice(0, 4000), options: [], answer: [],
+          explanation: bestComment(clean(raw)), discussion, images,
+          type: "interactive", interactiveType: itype,
+          communityVotes: votesFromText(clean(raw)), agreement: null, votesTotal: 0, page: pageNo,
+        });
+        log(`p${pageNo} q${i + 1}: ${itype} · interactive · comments=${discussion.length}${images.length ? ` · imgs=${images.length}` : ""}`);
+        debug.push({ page: pageNo, q: i + 1, why: `${itype} captured as interactive/study-only`, text: clean(raw).slice(0, 1800) });
       } else {
         log(`p${pageNo} q${i + 1}: FAILED opts=${options.length} raw="${short(raw, 90)}"`);
         debug.push({ page: pageNo, q: i + 1, why: "no stem or <2 options", text: clean(raw).slice(0, 1800) });
@@ -404,12 +455,14 @@
         question: q.question,
         options: q.options.map((o) => ({ value: o.value, text: o.text, images: [] })),
         answer: q.answer, correctRaw: q.answer.join(","),
+        interactiveType: q.interactiveType || null,
+        images: q.images || [],
         explanation: q.explanation,
         discussion: q.discussion || [],
         discussionCount: (q.discussion || []).length,
         communityVotes: q.communityVotes || {},
         agreement: q.agreement ?? null,
-        answerSource: "community-vote",
+        answerSource: q.type === "interactive" ? "none (interactive)" : "community-vote",
         images: [], expImages: [], selects: [],
         type: q.type,
         sourceUrl: `${location.origin}/exam/${examId}/${q.page}`,
@@ -458,7 +511,10 @@
         saveState(page);
         log(`page ${page}: items=${perPage[perPage.length - 1].items} revealed=${revealed} parsed=${parsed.length} · total ${questions.length}`);
 
-        if (!parsed.length) { log("stopping: page parsed 0 questions"); break; }
+        // An empty page means the site did not render (login bounce / end of exam).
+        // A page of interactive items parses plenty — it just has no options.
+        consecutiveEmpty = parsed.length ? 0 : consecutiveEmpty + 1;
+        if (consecutiveEmpty >= 2) { log("stopping: two consecutive pages produced nothing"); break; }
         if (MAX_PAGES != null && pages >= MAX_PAGES) { log(`stopping after ${MAX_PAGES} page(s) (smoke test)`); break; }
         await sleep(PAGE_DELAY_MS);
       }

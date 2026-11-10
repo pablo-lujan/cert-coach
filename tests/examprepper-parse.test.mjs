@@ -22,7 +22,7 @@ const begin = src.indexOf("// ── PURE TEXT PARSING (BEGIN)");
 const end = src.indexOf("// ── PURE TEXT PARSING (END)");
 assert.ok(begin > 0 && end > begin, "PURE TEXT PARSING markers must exist in the extractor");
 const block = src.slice(begin, end);
-const { votesFromText, pickAnswer, bestComment, threadFromText } = new Function(`${block}; return { votesFromText, pickAnswer, bestComment, threadFromText };`)();
+const { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel } = new Function(`${block}; return { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel };`)();
 
 const PAGE = `
 Question 346
@@ -169,4 +169,24 @@ test("threadFromText: never includes the question block", () => {
 test("threadFromText: caps absurd threads", () => {
   const fake = "[-]\nuser\n1 point\nover 1 year ago\nhello".repeat(100);
   assert.equal(threadFromText(fake).length, 40);
+});
+
+// PL-300 is ~42% interactive items, which have no A/B/C/D options at all.
+test("interactiveType: recognises the lab-style prefixes", () => {
+  assert.equal(interactiveType("HOTSPOT - You plan to create the Power BI model shown in the exhibit."), "HOTSPOT");
+  assert.equal(interactiveType("DRAG DROP - You have a folder that contains 100 CSV files."), "DRAG DROP");
+  assert.equal(interactiveType("DRAG AND DROP - move the items"), "DRAG DROP");
+  assert.equal(interactiveType("BUILD LIST - order the steps"), "BUILD LIST");
+  assert.equal(interactiveType("CASE STUDY - Contoso Ltd"), "CASE STUDY");
+});
+
+test("interactiveType: ordinary questions are not interactive", () => {
+  assert.equal(interactiveType("You have a CSV file that contains user complaints."), null);
+  // A stem that merely MENTIONS a hotspot is not one.
+  assert.equal(interactiveType("You need to configure a hotspot in the report."), null);
+});
+
+test("stripInteractiveLabel: leaves a readable stem", () => {
+  assert.equal(stripInteractiveLabel("HOTSPOT - You plan to create a model."), "You plan to create a model.");
+  assert.equal(stripInteractiveLabel("DRAG DROP - Move the items."), "Move the items.");
 });

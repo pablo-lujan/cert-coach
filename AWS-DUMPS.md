@@ -172,5 +172,24 @@ How it behaves:
 - **nothing is lost**: state in `sessionStorage` after every page, `try/finally`, `window` error handlers, and `engine/examprepper-recover.js` rebuilds the JSON from `sessionStorage` if the tab dies
 - `MAX_PAGES` is `null` (whole exam, 106 pages); set `3` for a smoke test. Starts from the page in the URL, and the download dedupes by stem so resuming is safe.
 
+### Exam shape matters: PL-300 is not SAP-C02
+
+The PL-300 bank on examprepper is **~42% interactive** — `HOTSPOT`, `DRAG DROP` and `BUILD LIST` items, which have
+no A–D options at all. The first PL-300 crawl died at **page 16 of 74** because five interactive items on one page
+produced `parsed=0`, and the loop treated an empty parse as the end of the exam. v11 fixes both:
+
+| Problem | Fix |
+|---|---|
+| interactive item has <2 options → counted as a parse failure | `interactiveType()` recognises the prefix; the item is kept as `type: "interactive"` with stem, full body, images and discussion, marked `answerSource: "none (interactive)"` |
+| a page of interactive items ends the crawl | the stop signal is now **two consecutive pages with no items at all** (login bounce / end of exam), not "nothing parseable" |
+| one DOM element holding several choices (`A. Excel Workbook\nB. Text/CSV\nC. Folder`) became a single option | `optionsFromDom()` splits multi-marker blocks |
+| hotspot exhibits are pictures | `imagesIn()` records absolute image URLs per item |
+
+With that, a PL-300 crawl yields about **215 gradeable MCQs** (community-keyed, with `agreement`) plus about
+**155 interactive items as study material** — the same treatment PL-300 already gives its 44 study-only shells.
+
+**Do not put an examprepper dump straight into `<CERT>/raw/`.** `ingest` merges everything under `raw/`, and
+unmapped items make `validate` fail. Park incoming dumps in `<CERT>/incoming/` until the node mapping is done.
+
 `engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
 JSON line describing the DOM without changing anything.
