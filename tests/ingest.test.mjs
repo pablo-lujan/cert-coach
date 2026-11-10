@@ -193,3 +193,44 @@ test("ingest: seeds progress without resetting existing attempts", () => {
   const after = readJson(progressPath);
   assert.equal(after.items[`q_${MD5.mcq}`].attempts, 3);
 });
+
+test("ingest: refuses to delete verified items whose source vanished", () => {
+  // Real incident: SAP-C03's 103 authored items lived only in bank.json, and a
+  // rebuild from raw/ removed 102 confirmed items. Losing documented truth must
+  // never be the default.
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const bankPath = path.join(dir, "bank.json");
+  const before = JSON.parse(fs.readFileSync(bankPath, "utf8"));
+  for (const q of before) q.verification = { status: "confirmed", source_url: "https://example.com" };
+  fs.writeFileSync(bankPath, JSON.stringify(before));
+
+  // The dump now contains only ONE of the items, so the rest cannot be rebuilt.
+  const keep = DUMP.questions.filter((q) => q.md5 === MD5.multi);
+  fs.writeFileSync(path.join(dir, "raw", "dump.json"), JSON.stringify({ questions: keep }));
+
+  const r = spawnSync(process.execPath, [INGEST, "INGTEST"], { cwd: root, encoding: "utf8" });
+  assert.notEqual(r.status, 0, "ingest must fail instead of deleting verified work");
+  assert.match(r.stderr, /REFUSING TO WRITE/);
+  const after = JSON.parse(fs.readFileSync(bankPath, "utf8"));
+  assert.equal(after.length, before.length, "bank.json must be untouched");
+  assert.equal(after.find((q) => q.md5 === MD5.mcq)?.verification?.status, "confirmed");
+});
+
+test("ingest: --force performs the removal when it is intended", () => {
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const bankPath = path.join(dir, "bank.json");
+  const before = JSON.parse(fs.readFileSync(bankPath, "utf8"));
+  for (const q of before) q.verification = { status: "confirmed" };
+  fs.writeFileSync(bankPath, JSON.stringify(before));
+
+  const keep = DUMP.questions.filter((q) => q.md5 === MD5.multi);
+  fs.writeFileSync(path.join(dir, "raw", "dump.json"), JSON.stringify({ questions: keep }));
+
+  const r = spawnSync(process.execPath, [INGEST, "INGTEST", "--force"], { cwd: root, encoding: "utf8" });
+  assert.equal(r.status, 0, `--force should proceed: ${r.stderr}`);
+  const after = JSON.parse(fs.readFileSync(bankPath, "utf8"));
+  assert.ok(after.length < before.length, "--force actually removed the vanished items");
+  assert.ok(after.every((q) => q.md5 === MD5.multi), "only the sourced item remains");
+});

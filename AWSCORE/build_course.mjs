@@ -218,7 +218,9 @@ for (const layer of LAYERS) {
       flags: [],
       duplicate_of: null,
       legacy: null,
-      source: { kind: "authored", ref: `${layer.file}#${q.prereq}`, origin: "AWS-CORE builder" },
+      // "generated" is the repo-wide name for an item we wrote ourselves and
+      // doc-checked; "authored" lingered here and made reports inconsistent.
+      source: { kind: "generated", ref: `${layer.file}#${q.prereq}`, origin: "AWS-CORE builder" },
       verification: {
         status: "confirmed",
         source_url: q.source_url,

@@ -350,7 +350,35 @@ for (const q of source.arr) {
     flags,
     duplicate_of: duplicateOf,
     legacy: { id: q.id ?? null, domain: legacyDomain || null, correct_raw: rawCorrect || null },
-    source: { kind: "freecram", ref: md5 || null, file: source.file },
+    // Provenance must be true. The bank used to record EVERY item as "freecram",
+    // which is how 235 community-voted PL-300 items looked like a keyed source.
+    // An item can live in several dumps, so record every one it was seen in and
+    // pick the most authoritative kind for `kind`:
+    //   freecram (a published site key) > generated (we authored it, doc-checked)
+    //   > examprepper (community votes) > other
+    source: (() => {
+      const files = Array.isArray(q._files) && q._files.length ? q._files : [source.file];
+      const catOf = (f) => {
+        if (/examprepper/i.test(f)) return "examprepper";
+        if (/(^|[\\/])(generated_|authored_)/i.test(f)) return "generated";
+        if (/\.html?$/i.test(f) || /questions\.json$/i.test(f) || /simulador/i.test(f)) return "freecram";
+        return "other";
+      };
+      const as = String(q.answerSource || "");
+      const kinds = new Set(files.map(catOf));
+      if (/community-vote|interactive|none \(interactive\)/i.test(as)) kinds.add("examprepper");
+      if (/authored/i.test(as)) kinds.add("generated");
+      const order = ["freecram", "generated", "examprepper", "other"];
+      const list = order.filter((k) => kinds.has(k));
+      return {
+        kind: list[0] || "other",
+        kinds: list,
+        answerSource: q.answerSource || null,
+        ref: md5 || null,
+        files,
+        file: source.file,
+      };
+    })(),
     verification: { status: "pending", source_url: null, note: null, checked_at: null },
   };
   const prior = md5 ? priorByMd5.get(md5) : null;
@@ -409,7 +437,23 @@ for (const q of source.arr) {
 const diff = { added: 0, removed: 0, answer_changed: [], explanation_changed: [], verification_status_changed: [], verification_preserved: 0 };
 const oldByKey = new Map([...priorByMd5.entries()]);
 const newByKey = new Map(bank.filter((q) => q.md5).map((q) => [q.md5, q]));
-for (const [key, oldQ] of oldByKey) if (!newByKey.has(key)) diff.removed++;
+// ── GUARD: never silently delete verified work ───────────────────────────────
+// A workspace whose bank holds items with no source in raw/ (authored and
+// verified through other channels) loses them on any rebuild. That happened for
+// real: re-ingesting SAP-C03 removed 103 authored items, 102 of them confirmed.
+// Deleting documented truth is never the right default, so refuse unless --force.
+const removedVerified = [];
+for (const [key, oldQ] of oldByKey) {
+  if (newByKey.has(key)) continue;
+  diff.removed++;
+  if (["confirmed", "corrected"].includes(oldQ.verification?.status)) removedVerified.push(oldQ.id);
+}
+if (removedVerified.length && !force) {
+  console.error(`\nREFUSING TO WRITE: ${removedVerified.length} verified item(s) would be removed because their source is no longer in raw/.`);
+  console.error(`  first: ${removedVerified.slice(0, 5).join(", ")}`);
+  console.error(`  Nothing was written. Either restore the source file into <CERT>/raw/, or re-run with --force if the removal is intended.`);
+  process.exit(1);
+}
 for (const [key, newQ] of newByKey) {
   const oldQ = oldByKey.get(key);
   if (!oldQ) { diff.added++; continue; }
@@ -489,6 +533,7 @@ const report = {
   ...stats,
   excluded: excludedMd5s.size,
   answer_protected: protectedAnswers,
+  removed_verified: removedVerified,
   diff,
   domain_breakdown: byDomain,
   node_coverage: {
