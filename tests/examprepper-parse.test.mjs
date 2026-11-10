@@ -22,7 +22,7 @@ const begin = src.indexOf("// ── PURE TEXT PARSING (BEGIN)");
 const end = src.indexOf("// ── PURE TEXT PARSING (END)");
 assert.ok(begin > 0 && end > begin, "PURE TEXT PARSING markers must exist in the extractor");
 const block = src.slice(begin, end);
-const { votesFromText, pickAnswer, bestComment } = new Function(`${block}; return { votesFromText, pickAnswer, bestComment };`)();
+const { votesFromText, pickAnswer, bestComment, threadFromText } = new Function(`${block}; return { votesFromText, pickAnswer, bestComment, threadFromText };`)();
 
 const PAGE = `
 Question 346
@@ -148,4 +148,25 @@ test("bestComment: returns a comment body, not a username or a timestamp", () =>
 test("bestComment: prefers the longest body", () => {
   const text = `[-]\nuser1\n5 points\nover 1 year ago\nshort\n[-]\nuser2\n2 points\nover 2 years ago\n${"x ".repeat(200)}`;
   assert.ok(bestComment(text).length > 100);
+});
+
+test("threadFromText: parses comments with user, points, age and body", () => {
+  const t = threadFromText(PAGE);
+  assert.ok(t.length >= 5, `expected several comments, got ${t.length}`);
+  const first = t[0];
+  assert.equal(first.user, "zhangyu20000");
+  assert.equal(first.points, 25);
+  assert.match(first.ago, /ago$/);
+  assert.match(first.text, /^A is correct/);
+  assert.ok(!first.text.includes("Selected Answer"), "the body must not swallow the vote line");
+});
+
+test("threadFromText: never includes the question block", () => {
+  const t = threadFromText(PAGE);
+  assert.ok(!JSON.stringify(t).includes("Amazon DynamoDB."), "stem must not appear in the discussion");
+});
+
+test("threadFromText: caps absurd threads", () => {
+  const fake = "[-]\nuser\n1 point\nover 1 year ago\nhello".repeat(100);
+  assert.equal(threadFromText(fake).length, 40);
 });

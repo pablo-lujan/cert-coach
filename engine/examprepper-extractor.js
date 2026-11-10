@@ -146,6 +146,42 @@
     return { answer, agreement: total ? chosen / total : 0, total, votes };
   }
 
+  /**
+   * Parse the discussion thread.
+   *
+   * The thread is separated by "[-]" markers; each block is
+   *     [-], username, "N points", "X ago", then the comment body.
+   * The FIRST block is the question itself and is dropped.
+   *
+   * Comments are stored verbatim (bounded) because they are the only reasoning
+   * this site offers — and because a stem that swallows them is unusable.
+   */
+  function threadFromText(text) {
+    const blocks = String(text).split(/\[-\]/).slice(1);
+    const out = [];
+    for (const block of blocks) {
+      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+      let user = /^[\w .\-]{2,40}$/.test(lines[0]) && !/^(Selected|Correct)\s/.test(lines[0]) ? lines[0] : "";
+      let i = user ? 1 : 0;
+      let points = null, ago = "";
+      if (i < lines.length && /^\d+\s+points?$/i.test(lines[i])) { points = Number(lines[i].replace(/\D+/g, "")); i++; }
+      if (i < lines.length && /^((about|almost|over|more than|less than)\s+)?\d+\s+(year|month|week|day|hour)s?\s+ago$/i.test(lines[i])) { ago = lines[i]; i++; }
+      let body = lines.slice(i).join(" ").trim();
+      if (!body) continue;
+      // Single-line blocks (the whole comment on one line) still carry the
+      // username / "N points" / "X ago" prefix — peel it off here.
+      if (!points && !ago) {
+        const m = body.match(/^(\S.{0,39}?)\s+(\d+)\s+points?\s+((?:about|almost|over|more than|less than)?\s*\d+\s+(?:year|month|week|day|hour)s?\s+ago)\s+([\s\S]+)$/i);
+        if (m) { user = m[1]; points = Number(m[2]); ago = m[3]; body = m[4]; }
+      }
+      body = body.replace(/\s*(?:Hide|Show)\s+Answer\s*$/i, "").trim();
+      out.push({ user: String(user || "").slice(0, 40), points, ago: String(ago || "").slice(0, 40), text: body.slice(0, 1200) });
+      if (out.length >= 40) break;
+    }
+    return out;
+  }
+
   /** The longest comment body is the closest thing to an explanation on this site. */
   function bestComment(text) {
     const parts = text.split(/\[-\]/).slice(1); // first chunk is stem + options
@@ -165,7 +201,9 @@
   const ERROR_TEXT = /\b429\b|too many requests|rate limit|too many attempts/i;
 
   function parseQuestionText(raw) {
-    const text = clean(raw);
+    // Cut the discussion off FIRST: 152 of 530 items in the first full crawl had
+    // usernames, "N points", "ago" and whole comments appended to the stem.
+    const text = clean(String(raw).split(/\[-\]/)[0]);
     const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
     const startIdx = lines.findIndex((l) => /^question\s+\d+/i.test(l));
     const body = startIdx >= 0 ? lines.slice(startIdx + 1) : lines.slice();
@@ -181,7 +219,7 @@
       if (options.length) { options[options.length - 1].text = clean(options[options.length - 1].text + " " + line); continue; }
       stemLines.push(line);
     }
-    let stem = clean(stemLines.join(" "));
+    let stem = clean(stemLines.join(" ")).replace(/\s*(?:Hide|Show)\s+Answer\s*$/i, "").trim();
     if (options.length < 2) {
       const candidates = stem.split(/\s+(?=[A-F][.)]\s)/).map((s) => s.trim()).filter((s) => /^[A-F][.)]\s/.test(s));
       if (candidates.length >= 2) {
@@ -277,7 +315,8 @@
       const dropped = rawAnswer.filter((L) => !validLetters.has(L));
       if (question && options.length >= 2) {
         const explanation = tp.explanation || bestComment(clean(raw));
-        parsed.push({ question, options, answer, explanation, type: answer.length > 1 ? "multi" : "mcq", page: pageNo,
+        const discussion = threadFromText(raw);
+        parsed.push({ question, options, answer, explanation, discussion, type: answer.length > 1 ? "multi" : "mcq", page: pageNo,
           communityVotes: picked.votes, agreement: Number(picked.agreement.toFixed(2)), votesTotal: picked.total });
         const conf = picked.total ? `${Math.round(picked.agreement * 100)}% of ${picked.total}` : "no votes";
         log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"} [${conf}]${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
@@ -366,6 +405,8 @@
         options: q.options.map((o) => ({ value: o.value, text: o.text, images: [] })),
         answer: q.answer, correctRaw: q.answer.join(","),
         explanation: q.explanation,
+        discussion: q.discussion || [],
+        discussionCount: (q.discussion || []).length,
         communityVotes: q.communityVotes || {},
         agreement: q.agreement ?? null,
         answerSource: "community-vote",
