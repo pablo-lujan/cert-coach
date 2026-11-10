@@ -561,3 +561,22 @@ test("examDefaults reads the published exam shape", () => {
   assert.equal(core.examDefaults({ exam: { question_count: 45, minutes: 90 } }).size, 45);
   assert.equal(core.examDefaults({ exam: { question_count: null } }).size, 45, "falls back to a sane number rather than 1");
 });
+
+test("coverage ignores items the learner can never be asked", () => {
+  // Merging a dump adds pending questions. They are never served by
+  // readyCandidates, so if they counted in the denominator, 100% coverage — and
+  // therefore the exam gate — would be unreachable.
+  const { root } = makeCert();
+  const c = loadCert(root, "DP600");
+  const verified = (id) => ({
+    id, md5: id, domain: "prepare_data", node: "node_a", stem: `q ${id}`, type: "mcq", gradeable: true,
+    options: [{ value: "A", text: "a" }, { value: "B", text: "b" }], answer: ["A"],
+    explanation: "e", verification: { status: "confirmed" },
+  });
+  const pending = (id) => ({ ...verified(id), verification: { status: "pending" } });
+  c.bank = [verified("a"), verified("b"), pending("c"), pending("d")];
+  c.progress = { items: { a: { attempts: 2, lastCorrect: true }, b: { attempts: 2, lastCorrect: true } } };
+  const r = computeReadiness(c);
+  assert.equal(r.coverage, 1, `2 of 2 answerable items were seen, got ${r.coverage}`);
+  assert.notEqual(r.examUnlocked, false, "the gate must not be blocked by unpractisable items");
+});

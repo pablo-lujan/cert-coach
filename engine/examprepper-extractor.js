@@ -512,7 +512,8 @@
         questions.push(...parsed);
         pages++;
         saveState(page);
-        log(`page ${page}: items=${perPage[perPage.length - 1].items} revealed=${revealed} parsed=${parsed.length} · total ${questions.length}`);
+        const assetCount = parsed.reduce((a, q) => a + (q.images || []).length, 0);
+        log(`page ${page}: items=${perPage[perPage.length - 1].items} revealed=${revealed} parsed=${parsed.length} · assets=${assetCount} · total ${questions.length}`);
 
         // An empty page means the site did not render (login bounce / end of exam).
         // A page of interactive items parses plenty — it just has no options.

@@ -225,7 +225,11 @@ export function computeReadiness(c) {
     wsum += w;
   }
   const value = wsum ? weighted / wsum : 0;
-  const gradeable = c.bank.filter((q) => q.gradeable).length || 1;
+  // Coverage counts only items the learner can actually be asked. A pending item
+  // is never served (`readyCandidates` filters unverified), so counting it in the
+  // denominator makes 100% unreachable: merging 152 pending questions into PL-300
+  // capped coverage at 65%, permanently below the 80% exam gate.
+  const gradeable = c.bank.filter((q) => q.gradeable && isVerified(q)).length || 1;
   const seen = Object.values(by).reduce((a, b) => a + b.seen, 0);
   const hits = Object.values(by).reduce((a, b) => a + b.hits, 0);
   const coverage = seen / gradeable;

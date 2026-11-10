@@ -251,6 +251,7 @@ const seenMd5 = new Map();
 const seenStem = new Map();
 const excludedMd5s = new Set();
 const bank = [];
+const protectedAnswers = [];
 const stats = { total: 0, gradeable: 0, mcq: 0, multi: 0, interactive: 0, broken: 0, unmapped: 0, duplicates: 0, ocr: 0, prefixed: 0, emptyOptionText: 0, needsVision: 0, verified: 0 };
 
 for (const q of source.arr) {
@@ -371,12 +372,26 @@ for (const q of source.arr) {
       item.gradeable = prior.gradeable;
       item.flags = [...new Set([...(item.flags || []), "reconstructed_from_vision"])];
     }
-    if (prior.verification?.status === "corrected" && Array.isArray(prior.answer) && prior.answer.length) {
-      item.answer = prior.answer;
+    // A dump must never overwrite an answer that official documentation settled.
+    // `corrected` always won; `confirmed` must win for exactly the same reason —
+    // a community vote cannot silently replace what a doc said. Without this guard,
+    // merging the PL-300 dump rewrote 48 confirmed answers while their status stayed
+    // "confirmed", i.e. the bank claimed doc-backed truth for a community vote.
+    const vstatus = prior.verification?.status;
+    const hasPriorAnswer = Array.isArray(prior.answer) && prior.answer.length > 0;
+    if ((vstatus === "corrected" || vstatus === "confirmed") && hasPriorAnswer) {
+      const same = [...prior.answer].sort().join(",") === [...item.answer].sort().join(",");
+      if (!same) {
+        protectedAnswers.push({ id: item.id, status: vstatus, kept: prior.answer, dropped: item.answer });
+        item.answer = prior.answer;
+        item.flags = [...new Set([...(item.flags || []), "answer_protected"])];
+      }
       item.type = prior.type;
       item.gradeable = prior.gradeable;
-      item.legacy = prior.legacy || item.legacy;
-      item.flags = [...new Set([...(item.flags || []), "answer_corrected"])];
+      if (vstatus === "corrected") {
+        item.legacy = prior.legacy || item.legacy;
+        item.flags = [...new Set([...(item.flags || []), "answer_corrected"])];
+      }
     }
     if (prior.verification?.status === "unverifiable") item.gradeable = false;
   }
@@ -473,6 +488,7 @@ const report = {
   extractor_pages: source.payloadMeta?.pages || null,
   ...stats,
   excluded: excludedMd5s.size,
+  answer_protected: protectedAnswers,
   diff,
   domain_breakdown: byDomain,
   node_coverage: {
