@@ -1,0 +1,4034 @@
+[
+  {
+    "id": "q_28c83b24905001a2d2f816ac5d0fc1af",
+    "md5": "28c83b24905001a2d2f816ac5d0fc1af",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You need to ensure that the data engineer s are notified if any step in populating the lakehouses fails. The solution must meet the technical requirements and minimize development effort.What should you use? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_11_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_13_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_14_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 1,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "28c83b24905001a2d2f816ac5d0fc1af",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_8e5f98f0967cc99000964cde8e2f48b1",
+    "md5": "8e5f98f0967cc99000964cde8e2f48b1",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 6,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Exhibit.You have a Fabric workspace that contains a write-intensive warehouse named DW1. DW1 stores staging tables that are used to load a dimensional model. The tables are often read once, dropped, and then recreated to process new data.You need to minimize the load time of DW1.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Disable V-Order."
+      },
+      {
+        "value": "B",
+        "text": "Create statistics."
+      },
+      {
+        "value": "C",
+        "text": "Enable V-O-der."
+      },
+      {
+        "value": "D",
+        "text": "Drop statistics."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_168_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 2,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "8e5f98f0967cc99000964cde8e2f48b1",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_1a0acb93c48ffce7d94bada6afcdf6ac",
+    "md5": "1a0acb93c48ffce7d94bada6afcdf6ac",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 8,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to recommend a solution to resolve the MAR1 connectivity issues. The solution must minimize development effort. What should you recommend?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Add a ForEach activity to the data pipeline."
+      },
+      {
+        "value": "B",
+        "text": "Configure retries for the Copy data activity."
+      },
+      {
+        "value": "C",
+        "text": "Configure Fault tolerance for the Copy data activity."
+      },
+      {
+        "value": "D",
+        "text": "Call a notebook from the data pipeline."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Topic 2, Litware, IncCase StudyThis is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided.To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study.At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section.To start the case studyTo display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question.OverviewLitware, Inc. is a publishing company that has an online bookstore and several retail bookstores worldwide.Litware also manages an online advertising business for the authors it represents.Existing Environment. Fabric EnvironmentLitware has a Fabric workspace named Workspace1. High concurrency is enabled for Workspace1.The company has a data engineering team that uses Python for data processing.Existing Environment. Data ProcessingThe retail bookstores send sales data at the end of each business day, while the online bookstore constantly provides logs and sales data to a central enterprise resource planning (ERP) system.Litware implements a medallion architecture by using the following three layers: bronze, silver, and gold. The sales data is ingested from the ERP system as Parquet files that land in the Files folder in a lakehouse.Notebooks are used to transform the files in a Delta table for the bronze and silver layers. The gold layer is in a warehouse that has V-Order disabled.Litware has i mag e files of book covers in Azure Blob Storage. The files are loaded into the Files folder.Existing Environment. Sales DataMonth-end sales data is processed on the first calendar day of each month. Data that is older than one month never changes.In the source system, the sales data refreshes every six hours starting at midnight each day.The sales data is captured in a Dataflow Gen1 dataflow. When the dataflow runs, new and historical data is captured. The dataflow captures the following fields of the source:Sales DateAuthorPriceUnitsSKUA table named AuthorSales stores the sales data that relates to each author. The table contains a column named AuthorEmail. Authors authenticate to a guest Fabric tenant by using their email address.Existing Environment. Security GroupsLitware has the following security groups:SalesFabric AdminsStreaming AdminsExisting Environment. Performance IssuesBusiness users perform ad-hoc queries against the warehouse. The business users indicate that reports against the warehouse sometimes run for two hours and fail to load as expected. Upon further investigation, the data engineering team receives the following error message when the reports fail to load: \"The SQL query failed while running.\" The data engineering team wants to debug the issue and find queries that cause more than one failure.When the authors have new book releases, there is often an increase in sales activity. This increase slows the data ingestion process.The company's sales team reports that during the last month, the sales data has NOT been up-to-date when they arrive at work in the morning.Requirements. Planned ChangesLitware recently signed a contract to receive book reviews. The provider of the reviews exposes the data in Amazon Simple Storage Service (Amazon S3) buckets.Litware plans to manage Search Engine Optimization (SEO) for the authors. The SEO data will be streamed from a REST API.Requirements. Version ControlLitware plans to implement a version control solution in Fabric that will use GitHub integration and follow the principle of least privilege.Requirements. Governance RequirementsTo control data platform costs, the data platform must use only Fabric services and items. Additional Azure resources must NOT be provisioned.Requirements. Data RequirementsLitware identifies the following data requirements:Process the SEO data in near-real-time (NRT).Make the book reviews available in the lakehouse without making a copy of the data.When a new book cover image arrives in the Files folder, process the image as soon as possible.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 3,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "1a0acb93c48ffce7d94bada6afcdf6ac",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_686d0ea149ed5d5b4873f01858cb30b4",
+    "md5": "686d0ea149ed5d5b4873f01858cb30b4",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "HOTSPOTYou are building a data loading pattern for Fabric notebook workloads.You have the following code segment:For each of the following statements, select Yes if the statement is true. Otherwise, select No.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_58_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_60_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_61_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_62_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 4,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "686d0ea149ed5d5b4873f01858cb30b4",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_29967d7402197e43ed6a23de4f5d76fb",
+    "md5": "29967d7402197e43ed6a23de4f5d76fb",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1. Warehouse! contains a table named Customer. Customer contains the following data.You have an internal Microsoft Entra user named User1 that has an email address of user1@contoso.com.You need to provide User1 with access to the Customer table. The solution must prevent User1 from accessing the CreditCard column.How should you complete the statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_82_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_83_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_85_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_86_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 5,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "29967d7402197e43ed6a23de4f5d76fb",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_a568e599726fd0482bd5838b9295d7c1",
+    "md5": "a568e599726fd0482bd5838b9295d7c1",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Table 1. You need to ensure that a user named User 1 can view only specific rows in Table1. What should you do first?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Grant User1 the SELECT permission for Table1."
+      },
+      {
+        "value": "B",
+        "text": "Create a security policy."
+      },
+      {
+        "value": "C",
+        "text": "Create a security predicate."
+      },
+      {
+        "value": "D",
+        "text": "Create a function."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 6,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "a568e599726fd0482bd5838b9295d7c1",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_792d8c99d99358d9c631a91b658cae4b",
+    "md5": "792d8c99d99358d9c631a91b658cae4b",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "multi",
+    "gradeable": true,
+    "stem": "You need to ensure that WorkspaceA can be configured for source control. Which two actions should you perform?Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "From Tenant setting, set Users can sync workspace items with GitHub repositories to Enabled"
+      },
+      {
+        "value": "B",
+        "text": "Assign WorkspaceA to Capl."
+      },
+      {
+        "value": "C",
+        "text": "From Tenant setting, set Users can synchronize workspace items with their Git repositories to Enabled"
+      },
+      {
+        "value": "D",
+        "text": "Configure WorkspaceA to use a Premium Per User (PPU) license"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "multi_select",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 7,
+      "domain": null,
+      "correct_raw": "B,C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "792d8c99d99358d9c631a91b658cae4b",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_a9a20fa7c4f05501c2bcc51da8c2a2ea",
+    "md5": "a9a20fa7c4f05501c2bcc51da8c2a2ea",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace named Workspace1 that contains the items shown in the following table.For Model1, the Keep your Direct Lake data up to date option is disabled.You need to configure the execution of the items to meet the following requirements:Notebook1 must execute every weekday at 8:00 AM.Notebook2 must execute when a file is saved to an Azure Blob Storage container.Model1 must refresh when Notebook1 has executed successfully.How should you orchestrate each item? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_105_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_107_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_109_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_111_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 8,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "a9a20fa7c4f05501c2bcc51da8c2a2ea",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f1cbc8d33a1cd536347984c5d3a792b1",
+    "md5": "f1cbc8d33a1cd536347984c5d3a792b1",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a notebook named Notebook1 and an Azure Data Factory pipeline named Pipeline1. Pipeline1 runs Notebook1 by using a notebook activity and passes simple parameter types.Notebook1 contains the following cells:Cell 3: Contains %%configure code that sets Apache Spark session properties Cell 5: Contains a designated parameters cell During an execution of Pipeline1, the pipeline fails before any business logic runs.You need to ensure that Pipeline1 runs successfully.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Move the %%configure code to cell 6."
+      },
+      {
+        "value": "B",
+        "text": "Move the designated parameters cell to cell 1."
+      },
+      {
+        "value": "C",
+        "text": "Move the %%configure code to a cell 1."
+      },
+      {
+        "value": "D",
+        "text": "Pass all the values directly from the notebook activity."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 9,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f1cbc8d33a1cd536347984c5d3a792b1",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_0f9b4dadda7d7e76394977fa90302671",
+    "md5": "0f9b4dadda7d7e76394977fa90302671",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains an eventstream named Eventstream1. Eventstream1 processes data from a thermal sensor by using event stream processing, and then stores the data in a lakehouse.You need to modify Eventstream1 to include the standard deviation of the temperature.Which transform operator should you include in the Eventstream1 logic?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Expand"
+      },
+      {
+        "value": "B",
+        "text": "Group by"
+      },
+      {
+        "value": "C",
+        "text": "Union"
+      },
+      {
+        "value": "D",
+        "text": "Aggregate"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "To compute the standard deviation of the temperature from the thermal sensor data, you would use the Aggregate transform operator in Eventstream1. The Aggregate operator allows you to apply functions like sum, average, count, and statistical functions like standard deviation across a group of rows or events. This operator is ideal for operations that require summarizing or computing statistics over a dataset, such as calculating the standard deviation.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 10,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "0f9b4dadda7d7e76394977fa90302671",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_497121937793b05cfc978bd0f109c332",
+    "md5": "497121937793b05cfc978bd0f109c332",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have an Azure key vault named KeyVaultl that contains secrets.You have a Fabric workspace named Workspace!. Workspace! contains a notebook named Notebookl that performs the following tasks:* Loads stage data to the target tables in a lakehouse* Triggers the refresh of a semantic modelYou plan to add functionality to Notebookl that will use the Fabric API to monitor the semantic model refreshes. You need to retrieve the registered application ID and secret from KeyVaultl to generate the authentication token. Solution: You use the following code segment:Use notebookutils. credentials.getSecret and specify key vault URL and the name of a linked service.Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "No"
+      },
+      {
+        "value": "B",
+        "text": "Yes"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 11,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "497121937793b05cfc978bd0f109c332",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_26fd97c10cf2f270822ecb122260e7fd",
+    "md5": "26fd97c10cf2f270822ecb122260e7fd",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1 Warehousel contains a table named DimCustomers. DimCustomers contains the following columns:* CustomerName* CustomerlD* Birth Date* EmailYou need to configure security to meet the following requirements:* Birth Date in DimCustomer must be masked and display 1960-01-01* Email in DimCustomer must be masked and display only the first leading character and the last five characters.How should you complete the statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_217_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_218_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_220_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "ocr_suspect",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 12,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "26fd97c10cf2f270822ecb122260e7fd",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_c7571147fa7a0f7c406476bbce238852",
+    "md5": "c7571147fa7a0f7c406476bbce238852",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Google Cloud Storage (GCS) container named storage1 that contains the files shown in the following table.You have a Fabric workspace named Workspace1 that has the cache for shortcuts enabled. Workspace1 contains a lakehouse named Lakehouse1. Lakehouse1 has the shortcuts shown in the following table.You need to read data from all the shortcuts.Which shortcuts will retrieve data from the cache?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Stores only"
+      },
+      {
+        "value": "B",
+        "text": "Products only"
+      },
+      {
+        "value": "C",
+        "text": "Stores and Products only"
+      },
+      {
+        "value": "D",
+        "text": "Products, Stores, and Trips"
+      },
+      {
+        "value": "E",
+        "text": "Trips only"
+      },
+      {
+        "value": "F",
+        "text": "Products and Trips only"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "When reading data from shortcuts in Fabric (in this case, from a lakehouse like Lakehouse1), the cache for shortcuts helps by storing the data locally for quick access. The last accessed timestamp and the cache expiration rules determine whether data is fetched from the cache or from the source (Google Cloud Storage, in this case).Products: The ProductFile.parquet was last accessed 12 hours ago. Since the cache has data available for up to12 hours, it is likely that this data will be retrieved from the cache, as it hasn ' t been too long since it was last accessed.Stores: The StoreFile.json was last accessed 4 hours ago, which is within the cache retention period.Therefore, this data will also be retrieved from the cache.Trips: The TripsFile.csv was last accessed 48 hours ago. Given that it ' s outside the typical caching window (assuming the cache has a maximum retention period of around 24 hours), it would not be retrieved from the cache. Instead, it will likely require a fresh read from the source.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_293_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_294_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 13,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "c7571147fa7a0f7c406476bbce238852",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_613349575c9a74f734d268ecb9f521a6",
+    "md5": "613349575c9a74f734d268ecb9f521a6",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse named DW1 that loads data by using a data pipeline named Pipeline1. Pipeline1 uses a Copy data activity with a dynamic SQL source. Pipeline1 is scheduled to run every 15 minutes.You discover that Pipeline1 keeps failing.You need to identify which SQL query was executed when the pipeline failed.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "From Monitoring hub, select the latest failed run of Pipeline1, and then view the output JSON."
+      },
+      {
+        "value": "B",
+        "text": "From Monitoring hub, select the latest failed run of Pipeline1, and then view the input JSON."
+      },
+      {
+        "value": "C",
+        "text": "From Real-time hub, select Fabric events, and then review the details of Microsoft.Fabric.ItemReadFailed."
+      },
+      {
+        "value": "D",
+        "text": "From Real-time hub, select Fabric events, and then review the details of Microsoft. Fabric.ItemUpdateFailed."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "The input JSON contains the configuration details and parameters passed to the Copy data activity during execution, including the dynamically generated SQL query.Viewing the input JSON for the failed pipeline run provides direct insight into what query was executed at the time of failure.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 14,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "613349575c9a74f734d268ecb9f521a6",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_e715be7864b8c6e6e4ac33bc643ba2c9",
+    "md5": "e715be7864b8c6e6e4ac33bc643ba2c9",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse named DW1. DW1 contains a table that stores sales data and is used by multiple sales representatives.You plan to implement row-level security (RLS).You need to ensure that the sales representatives can see only their respective data.Which warehouse object do you require to implement RLS?",
+    "options": [
+      {
+        "value": "A",
+        "text": "ISTORED PROCEDURE"
+      },
+      {
+        "value": "B",
+        "text": "CONSTRAINT"
+      },
+      {
+        "value": "C",
+        "text": "SCHEMA"
+      },
+      {
+        "value": "D",
+        "text": "FUNCTION"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "To implement Row-Level Security (RLS) in a Fabric warehouse, you need to use a function that defines the security logic for filtering the rows of data based on the user ' s identity or role. This function can be used in conjunction with a security policy to control access to specific rows in a table.In the case of sales representatives, the function would define the filtering criteria (e.g., based on a column such as SalesRepID or SalesRepName), ensuring that each representative can only see their respective data.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 15,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "e715be7864b8c6e6e4ac33bc643ba2c9",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_3c947d63a7787f22f414244049b64a9b",
+    "md5": "3c947d63a7787f22f414244049b64a9b",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. a Dataflow Gen2 named Dataflow1, and a pipeline named Pipeline1. Dataflow1 loads data into Lakehouse1.You need to ensure that Dataflow1always performs a full data load into Lakehouse1. The solution must minimize how long it takes to load the data.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "To Pipeline1, add an activity to invoke a SQL script."
+      },
+      {
+        "value": "B",
+        "text": "For Dataflow1.set Update method to Replace."
+      },
+      {
+        "value": "C",
+        "text": "To Dataflow1, add a data preview."
+      },
+      {
+        "value": "D",
+        "text": "Change the pipeline templates."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 16,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "3c947d63a7787f22f414244049b64a9b",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_5772653e5545d0157787aa770c31cdf9",
+    "md5": "5772653e5545d0157787aa770c31cdf9",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric tenant that is linked to a Microsoft Entra tenant. The Microsoft [intra tenant contains a user named User1 and two groups named Group! and Groups.The Fabric tenant contains the workspaces shown in the following table.You need to meet the following access requirements:* User1 must have read access to the following:* The operations department reports* The HR department warehouse and reports* The legal department warehouse and reports* User1 must be able to create new items in Workspace* Group1 must have access to the finance department warehouse and reports.* Group1 must be able to add new users to the finance department workspace.* Group2 must have access to only the HR warehouse and the legal warehouse.The solution must follow the principle of least privilege.What should you do? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_225_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_227_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_229_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_230_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 17,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "5772653e5545d0157787aa770c31cdf9",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_ba25d04ec9ab1a0be94b1e217d05a26b",
+    "md5": "ba25d04ec9ab1a0be94b1e217d05a26b",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "workspace_settings",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You plan to use Apache Spark to process the data in Lakehouse1.You need to configure the workspace to ensure that users can share Spark cluster resources across notebooks.The solution must ensure that variables and code execution in one notebook remain isolated from those in other notebooks.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Enable autoscaling for the Spark pool."
+      },
+      {
+        "value": "B",
+        "text": "Enable high concurrency mode."
+      },
+      {
+        "value": "C",
+        "text": "Enable the native execution engine."
+      },
+      {
+        "value": "D",
+        "text": "Modify the environment settings for each notebook."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "The correct configuration is high concurrency mode . High concurrency enables multiple compatible Fabric notebooks to share the resources of an existing Spark application rather than requiring a separate Spark application for every notebook. This improves Spark resource utilization and substantially reduces session startup overhead.Critically, sharing the Spark application does not mean that notebook execution state is merged. Microsoft Fabric assigns each workload its own REPL core within the shared Spark application. Each REPL core maintains isolated execution state, which prevents local variables or code execution in one notebook from overwriting the execution state of another notebook. This directly satisfies the requirement for both resource sharing and notebook-level isolation. Microsoft Learn For notebooks to share a high-concurrency session, Microsoft specifies compatibility requirements such as the same user boundary, default lakehouse, Spark compute configuration, and appropriate library configuration.Microsoft LearnAutoscaling changes the number of executors allocated according to workload demand but does not provide notebook session sharing. The native execution engine is intended to improve Spark execution performance rather than enable concurrent notebook isolation. Per-notebook environment configuration likewise does not provide the required shared Spark session architecture.Study Guide reference: Monitor and optimize an analytics solution # Configure and optimize Spark # high concurrency sessions # Spark resource utilization and workload isolation.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 18,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "ba25d04ec9ab1a0be94b1e217d05a26b",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_4e06073fe7e1fbbe6cedd58dd8af4d6c",
+    "md5": "4e06073fe7e1fbbe6cedd58dd8af4d6c",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a Fabric eventstream that loads data into a table named Bike_Location in a KQL database. The table contains the following columns:BikepointIDStreetNeighbourhoodNo_BikesNo_Empty_DocksTimestampYou need to apply transformation and filter logic to prepare the data for consumption. The solution must return data for a neighbourhood named Sands End when No_Bikes is at least 15. The results must be ordered by No_Bikes in ascending order.Solution: You use the following code segment:Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Yes"
+      },
+      {
+        "value": "B",
+        "text": "no"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "This code does not meet the goal because this is an SQL-like query and cannot be executed in KQL, which is required for the database.Correct code should look like:",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_249_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_185_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 19,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "4e06073fe7e1fbbe6cedd58dd8af4d6c",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_b658b7b4b253c1f8217593e9f5ebc1ef",
+    "md5": "b658b7b4b253c1f8217593e9f5ebc1ef",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Microsoft Power Apps app named App1 that has data stored in Microsoft Dataverse. You need to access the App1 data by using Fabric. What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Dataflow Gen2"
+      },
+      {
+        "value": "B",
+        "text": "mirroring"
+      },
+      {
+        "value": "C",
+        "text": "a shortcut"
+      },
+      {
+        "value": "D",
+        "text": "a data pipeline"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 20,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "b658b7b4b253c1f8217593e9f5ebc1ef",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_6af440107b864b0a30e194bfb02c7b3b",
+    "md5": "6af440107b864b0a30e194bfb02c7b3b",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains an eventstream named EventStream1. EventStream1 outputs events to a table in a lakehouse.You need to remove files that are older than seven days and are no longer in use.Which command should you run?",
+    "options": [
+      {
+        "value": "A",
+        "text": "VACUUM"
+      },
+      {
+        "value": "B",
+        "text": "COMPUTE"
+      },
+      {
+        "value": "C",
+        "text": "OPTIMIZE"
+      },
+      {
+        "value": "D",
+        "text": "CLONE"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "VACUUM is used to clean up storage by removing files no longer in use by a Delta table. It removes old and unreferenced files from Delta tables. For example, to remove files older than 7 days:VACUUM delta.`/path_to_table` RETAIN 7 HOURS;",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 21,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "6af440107b864b0a30e194bfb02c7b3b",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_1792ee595bfed47dcc7f39fa7228a1c4",
+    "md5": "1792ee595bfed47dcc7f39fa7228a1c4",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric lakehouse that contains the resources shown in the following table.You need to use a notebook to query for customers in the United States and load the filtered data into USCustomers. The solution must minimize the number of scripts used.Which statement should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "customers.write.format( \" parquet \" ).mode( \" append \" ).save( \" Tables/USCustomers \" )"
+      },
+      {
+        "value": "B",
+        "text": "customers.write.format( \" delta \" ).mode( \" overwrite \" ).saveAsTable( \" USCustomers \" )"
+      },
+      {
+        "value": "C",
+        "text": "customers.write.format( \" delta \" ).mode( \" overwrite \" ).save( \" Tables/USCustomers \" )"
+      },
+      {
+        "value": "D",
+        "text": "customers.write.format( \" parquet \" ).mode( \" append \" ).saveAsTable( \" USCustomers \" )"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_239_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 22,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "1792ee595bfed47dcc7f39fa7228a1c4",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_747f5b22b21090857200ecd229389f95",
+    "md5": "747f5b22b21090857200ecd229389f95",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1. Data is loaded daily into Warehouse1 by using data pipelines and stored procedures.You discover that the daily data load takes longer than expected.You need to monitor Warehouse1 to identify the names of users that are actively running queries.Which view should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "sys.dm_exec_connections"
+      },
+      {
+        "value": "B",
+        "text": "sys.dm_exec_requests"
+      },
+      {
+        "value": "C",
+        "text": "queryinsights.long_running_queries"
+      },
+      {
+        "value": "D",
+        "text": "queryinsights.frequently_run_queries"
+      },
+      {
+        "value": "E",
+        "text": "sys.dm_exec_sessions"
+      }
+    ],
+    "answer": [
+      "E"
+    ],
+    "explanation": "sys.dm_exec_sessions provides real-time information about all active sessions, including the user, session ID, and status of the session. You can filter on session status to see users actively running queries.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 23,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "747f5b22b21090857200ecd229389f95",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_456a79835d7e1058e04189e2689d4226",
+    "md5": "456a79835d7e1058e04189e2689d4226",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 10,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 that uses Git integration and is connected to the main branch of an Azure Repos Git repository named Repo1.Multiple developers sync from Workspace1.A hotfix was introduced two commits ago in main. The most recent commit in main contains unrelated changes that are NOT approved for release.You need to deploy only the hotfix, while keeping the main branch history intact. The solution must minimize disruptions for other developers working in main.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "From Repo1, reset main to the hotfix commit."
+      },
+      {
+        "value": "B",
+        "text": "Disconnect Workspace1 from Git integration, reconnect Workspace1 to main, and then sync."
+      },
+      {
+        "value": "C",
+        "text": "Create a new branch from the hotfix commit, switch the Git connection of Workspace1 to the new branch, and then sync from the source control pane."
+      },
+      {
+        "value": "D",
+        "text": "From Workspace1, select Undo to roll back the workspace items to the previous version, and then sync Workspace1 to Repo1."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 24,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "456a79835d7e1058e04189e2689d4226",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_40ed8f523db54d285eeb4fdd341ade51",
+    "md5": "40ed8f523db54d285eeb4fdd341ade51",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to schedule the population of the medallion layers to meet the technical requirements.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Schedule a data pipeline that calls other data pipelines."
+      },
+      {
+        "value": "B",
+        "text": "Schedule a notebook."
+      },
+      {
+        "value": "C",
+        "text": "Schedule an Apache Spark job."
+      },
+      {
+        "value": "D",
+        "text": "Schedule multiple data pipelines."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "The technical requirements specify that:Medallion layers must be fully populated sequentially (bronze # silver # gold). Each layer must be populated before the next.If any step fails, the process must notify the data engineers.Data imports should run simultaneously when possible.Why Use a Data Pipeline That Calls Other Data Pipelines?A data pipeline provides a modular and reusable approach to orchestrating the sequential population of medallion layers.By calling other pipelines, each pipeline can focus on populating a specific layer (bronze, silver, or gold), simplifying development and maintenance.A parent pipeline can handle:- Sequential execution of child pipelines.- Error handling to send email notifications upon failures.- Parallel execution of tasks where possible (e.g., simultaneous imports into the bronze layer).",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 25,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "40ed8f523db54d285eeb4fdd341ade51",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_df874279be743338286ba360e040c90c",
+    "md5": "df874279be743338286ba360e040c90c",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 9,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have an Azure event hub. Each event contains the following fields:BikepointIDStreetNeighbourhoodLatitudeLongitudeNo_BikesNo_Empty_DocksYou need to ingest the events. The solution must only retain events that have a Neighbourhood value of Chelsea, and then store the retained events in a Fabric lakehouse.What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "a KQL queryset"
+      },
+      {
+        "value": "B",
+        "text": "an eventstream"
+      },
+      {
+        "value": "C",
+        "text": "a streaming dataset"
+      },
+      {
+        "value": "D",
+        "text": "Apache Spark Structured Streaming"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "An eventstream is the best solution for ingesting data from Azure Event Hub into Fabric, while applying filtering logic such as retaining only the events that have a Neighbourhood value of \" Chelsea. \" Eventstreams in Microsoft Fabric are designed for handling real-time data streams and can apply transformation logic directly on incoming events. In this case, the eventstream can filter events based on the Neighbourhood field before storing the retained events in a Fabric lakehouse.Eventstreams are well-suited for stream processing, such as this case where you need to filter out only specific data (events with a Neighbourhood of \" Chelsea \" ) before storing it in the lakehouse.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 26,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "df874279be743338286ba360e040c90c",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_e41841b9628f6db3b5548776db206bf5",
+    "md5": "e41841b9628f6db3b5548776db206bf5",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a lakehouse and a notebook named Notebook1. Notebook1 reads data into a DataFrame from a table named Table1 and applies transformation logic. The data from the DataFrame is then written to a new Delta table named Table2 by using a merge operation.You need to consolidate the underlying Parquet files in Table1.Which command should you run?",
+    "options": [
+      {
+        "value": "A",
+        "text": "VACUUM"
+      },
+      {
+        "value": "B",
+        "text": "BROADCAST"
+      },
+      {
+        "value": "C",
+        "text": "OPTIMIZE"
+      },
+      {
+        "value": "D",
+        "text": "CACHE"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "To consolidate the underlying Parquet files in Table1 and improve query performance by optimizing the data layout, you should use the OPTIMIZE command in Delta Lake. The OPTIMIZE command coalesces smaller files into larger ones and reorganizes the data for more efficient reads. This is particularly useful when working with large datasets in Delta tables, as it helps reduce the number of files and improves performance for subsequent queries or operations like MERGE.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 27,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "e41841b9628f6db3b5548776db206bf5",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_01601842aae7ec82100aaebc014315ca",
+    "md5": "01601842aae7ec82100aaebc014315ca",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric tenant that contains a primary workspace named WS1 and a downstream workspace named WS2. WS1 contains curated Delta tables use by multiple teams at your company.You need to ensure that the company s data science team can read the curated tables in W52 without creating another physical copy of the data. The solution must ensure that source security is enforced for each user.What should you configure? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "The correct data-access method is OneLake shortcuts . Shortcuts allow WS2 to reference the Delta tables physically stored in WS1 without copying or duplicating the underlying data. This satisfies the requirement to expose curated data to a downstream workspace while maintaining a single source of truth. Microsoft explicitly recommends using OneLake shortcuts for downstream workspaces when data should remain centrally owned and governed in the producer workspace. Microsoft Learn The SQL analytics endpoint in WS2 must use User ' s identity mode . In this mode, the signed-in user ' s Microsoft Entra identity is passed through to OneLake, and access to shortcut-backed tables is evaluated against the security policies defined at the source. This is critical because the requirement states that source security must be enforced separately for each user . Microsoft documents that shortcut objects in User ' s identity mode honor the original OneLake security settings and validate the caller against the source.Microsoft LearnOwner/delegated identity mode would instead access OneLake by using the item owner ' s identity, which would not provide the required per-user source authorization. Database mirroring or pipeline copies would create additional physical replicas and therefore violate the no-copy requirement.Study Guide reference: Implement and manage an analytics solution # OneLake # shortcuts # downstream data sharing # OneLake security # SQL analytics endpoint identity modes.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_348_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_350_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_351_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 28,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "01601842aae7ec82100aaebc014315ca",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_31fa3d0b26e1d868fb2ed0f3386d8dfc",
+    "md5": "31fa3d0b26e1d868fb2ed0f3386d8dfc",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace named Workspace! that contains an Azure Data Factory pipeline named Pipeline1 You need to monitor the execution and activity status of Pipeline1 and automatically email an alert if the pipeline fails. The solution must minimize development and administrative effort.What should you use to monitor Pipeline1, and what should you use to email the alert? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_221_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_223_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_224_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 29,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "31fa3d0b26e1d868fb2ed0f3386d8dfc",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_b0234df94e1dbbd74345753fd605fb05",
+    "md5": "b0234df94e1dbbd74345753fd605fb05",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have an Azure SQL database named DB1. The data in DB1 is appended daily.You have a Fabric workspace named Workspace1 that contains a semanlk model named Model!. Modell is sourced from DB1. You need to configure Model1 to refresh only new and changed data during scheduled refreshes What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "In Model1, manually partition large tables by using monthly partitions."
+      },
+      {
+        "value": "B",
+        "text": "For Model1, change storage mode to Import"
+      },
+      {
+        "value": "C",
+        "text": "For Workspace1, select Large semantic model storage format"
+      },
+      {
+        "value": "D",
+        "text": "From Power Query, define the RangeStart and RangeEnd parameters and filter table rows by using the parameters."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 30,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "b0234df94e1dbbd74345753fd605fb05",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_878b725789e3d6eacf8f1a4d02ac1d02",
+    "md5": "878b725789e3d6eacf8f1a4d02ac1d02",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric deployment pipeline that uses three workspaces named Dev, Test, and Prod.You need to deploy an eventhouse as part of the deployment process.What should you use to add the eventhouse to the deployment process?",
+    "options": [
+      {
+        "value": "A",
+        "text": "GitHub Actions"
+      },
+      {
+        "value": "B",
+        "text": "a deployment pipeline"
+      },
+      {
+        "value": "C",
+        "text": "an Azure DevOps pipeline"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "A deployment pipeline in Fabric is designed to automate the process of deploying assets (such as reports, datasets, eventhouses, and other objects) between environments like Dev, Test, and Prod. Since you need to deploy an eventhouse as part of the deployment process, a deployment pipeline is the appropriate tool to move this asset through the different stages of your environment.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 31,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "878b725789e3d6eacf8f1a4d02ac1d02",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_6d5261d163f31c2dec09b4f2535ff9d2",
+    "md5": "6d5261d163f31c2dec09b4f2535ff9d2",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric warehouse named DW1 that contains four staging tables named ProductCategory, ProductSubcategory, Product, and SalesOrder. ProductCategory, ProductSubcategory, and Product are used often in analytical queries.You need to implement a star schema for DW1. The solution must minimize development effort.Which design approach should you use? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_265_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_266_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_268_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 32,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "6d5261d163f31c2dec09b4f2535ff9d2",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_ce12bc20df43881a567257e8b8f77c57",
+    "md5": "ce12bc20df43881a567257e8b8f77c57",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse!. Warehousel contains a table named DimCustomers. DimCustomers contains the following columns:* CustomerName* CustomerlD* BirthDate* EmailYou need to configure security to meet the following requirements:* BirthDate in DimCustomer must be masked and display 1900-01-01.* Email in DimCustomer must be masked and display only the first leading character and the last five characters.How should you complete the statement? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_157_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_158_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_160_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "ocr_suspect",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 33,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "ce12bc20df43881a567257e8b8f77c57",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_365fbf24ddcec18e498c1ed33405f839",
+    "md5": "365fbf24ddcec18e498c1ed33405f839",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have an Azure SQL database named DBlIn a Fabric workspace, you deploy an eventstream named EventSlreamDBI to stream record changes from DB1 into a lakehouse.You discover that events are NOT being propagated to EventStreamDBL You need to ensure that the events are propagated to EventStreamDBl. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Enable change data capture (CDC) for DB1."
+      },
+      {
+        "value": "B",
+        "text": "Enable Extended Events for DBl"
+      },
+      {
+        "value": "C",
+        "text": "Create a read-only replica of DB1."
+      },
+      {
+        "value": "D",
+        "text": "Create an Azure Stream Analytics job."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 34,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "365fbf24ddcec18e498c1ed33405f839",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_cb22b0c53c7a337a14a905c72a929e8e",
+    "md5": "cb22b0c53c7a337a14a905c72a929e8e",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "workspace_settings",
+    "classification_score": 6,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1.You need to implement workspace monitoring for Workspace1. The solution must meet the following requirements:* Ensure that the logs and metrics of the items in Workspace1 are collected automatically.* Minimize administrative effort.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "From Workspace settings, connect a Log Analytics workspace."
+      },
+      {
+        "value": "B",
+        "text": "From Workspace settings, add an eventhouse."
+      },
+      {
+        "value": "C",
+        "text": "From Workspace settings, connect an Azure Data Lake Storage Gen2 account."
+      },
+      {
+        "value": "D",
+        "text": "In Workspace1, create a lakehouse and an eventstream."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 35,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "cb22b0c53c7a337a14a905c72a929e8e",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_4d3462c26d935f12ba33c757195ec901",
+    "md5": "4d3462c26d935f12ba33c757195ec901",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to ensure that Pipeline1 runs successfully. The solution must minimize administrative effort.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Increase the capacity of Workspace1 to support larger pipeline executions."
+      },
+      {
+        "value": "B",
+        "text": "For Pipeline1, reduce the number of activities to 120 and use a ForEach activity to process the remaining steps."
+      },
+      {
+        "value": "C",
+        "text": "Configure parallel activity execution for Pipeline1 to optimize runtime performance."
+      },
+      {
+        "value": "D",
+        "text": "Split Pipeline1 into two pipelines and configure an Invoke Pipeline activity in the first pipeline to call the second pipeline."
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "The correct answer is D because Microsoft Fabric Data Factory imposes a documented limit of 120 activities per pipeline , and that limit includes activities nested inside container activities. Pipeline1 contains 150 activities, so it exceeds the supported pipeline definition limit and therefore fails validation. Microsoft Learn Splitting the workflow into two pipelines keeps each pipeline below the 120-activity limit. The first pipeline can orchestrate the initial portion of the workflow and then use an Invoke Pipeline activity to start the second pipeline. This preserves the logical execution flow while requiring comparatively little redesign.Option A does not solve the problem. The 120-activity restriction is a Data Factory service limit rather than a Fabric capacity sizing issue. Increasing capacity therefore cannot increase the maximum supported number of activities in a pipeline.Option B is also incorrect because the activity limit explicitly includes inner activities for containers . Placing additional activities inside a ForEach container does not provide a mechanism for bypassing the 120-activity definition limit. Option C only changes runtime concurrency; it does not reduce the number of defined activities or correct validation.Therefore, the appropriate architecture is to divide the orchestration across multiple pipelines and chain them .Study Guide reference: Monitor and optimize an analytics solution # Data Factory pipeline limits # orchestration design # Invoke Pipeline activity.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 36,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "4d3462c26d935f12ba33c757195ec901",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_6bc9628cb5527f415f414e45b77ac9ab",
+    "md5": "6bc9628cb5527f415f414e45b77ac9ab",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains an eventstream named EventStreaml. EventStreaml outputs events to a table named Tablel in a lakehouse. The streaming data is souiced from motorway sensors and represents the speed of cars.You need to add a transformation to EventStream1 to average the car speeds. The speeds must be grouped by non-overlapping and contiguous time intervals of one minute. Each event must belong to exactly one window.Which windowing function should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "hopping"
+      },
+      {
+        "value": "B",
+        "text": "sliding"
+      },
+      {
+        "value": "C",
+        "text": "session"
+      },
+      {
+        "value": "D",
+        "text": "tumbling"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 37,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "6bc9628cb5527f415f414e45b77ac9ab",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_b7a07054ccd458bbf2501a6c64391d3a",
+    "md5": "b7a07054ccd458bbf2501a6c64391d3a",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1. Warehouse1 contains a table named Customer. Customer contains the following data.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_118_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_119_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_120_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_122_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 38,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "b7a07054ccd458bbf2501a6c64391d3a",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_bad9c06c4437433e56fd57b2d84c35d1",
+    "md5": "bad9c06c4437433e56fd57b2d84c35d1",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "HOTSPOTYou have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns.You need to create an output that presents the summarized values of all the order quantities by year and product. The results must include a summary of the order quantities at the year level for all the products.How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_129_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_130_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_132_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_134_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 39,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "bad9c06c4437433e56fd57b2d84c35d1",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
+    "md5": "74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to recommend a solution for handling old files. The solution must meet the technical requirements.What should you include in the recommendation?",
+    "options": [
+      {
+        "value": "A",
+        "text": "a notebook that runs the VACUUM command"
+      },
+      {
+        "value": "B",
+        "text": "a data pipeline that includes a Delete data activity"
+      },
+      {
+        "value": "C",
+        "text": "a notebook that runs the OPTIMIZE command"
+      },
+      {
+        "value": "D",
+        "text": "a data pipeline that includes a Copy data activity"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 40,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "74eb9ebf0233d7b6ea2d9fe3dbdf01d6",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_edd4cb474cd37982ff6d9c6fea40dd55",
+    "md5": "edd4cb474cd37982ff6d9c6fea40dd55",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to resolve the sales data issue. The solution must minimize the amount of data transferred.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Spilt the dataflow into two dataflows."
+      },
+      {
+        "value": "B",
+        "text": "Configure scheduled refresh for the dataflow."
+      },
+      {
+        "value": "C",
+        "text": "Configure incremental refresh for the dataflow. Set Store rows from the past to 1 Month."
+      },
+      {
+        "value": "D",
+        "text": "Configure incremental refresh for the dataflow. Set Refresh rows from the past to 1 Year."
+      },
+      {
+        "value": "E",
+        "text": "Configure incremental refresh for the dataflow. Set Refresh rows from the past to 1 Month."
+      }
+    ],
+    "answer": [
+      "E"
+    ],
+    "explanation": "The sales data issue can be resolved by configuring incremental refresh for the dataflow. Incremental refresh allows for only the new or changed data to be processed, minimizing the amount of data transferred and improving performance.The solution specifies that data older than one month never changes, so setting the refresh period to 1 Month is appropriate. This ensures that only the most recent month of data will be refreshed, reducing unnecessary data transfers.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 41,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "edd4cb474cd37982ff6d9c6fea40dd55",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_6df118ac2d575f4d47e66f9e25932294",
+    "md5": "6df118ac2d575f4d47e66f9e25932294",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format.Reference contains reference data in the following format.Both tables contain millions of rows.You have the following KQL queryset.You need to reduce how long it takes to run the KQL queryset.Solution: You change project to extend.Does this meet the goal?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Yes"
+      },
+      {
+        "value": "B",
+        "text": "No"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Using extend retains all columns in the table, potentially increasing the size of the output unnecessarily.project is more efficient because it selects only the required columns.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_65_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_66_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_341_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 42,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "6df118ac2d575f4d47e66f9e25932294",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_cc0455c79d0003e20c4f3e36d4ad8afa",
+    "md5": "cc0455c79d0003e20c4f3e36d4ad8afa",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1.In an external data source, you have data files that are 500 GB each. A new file is added every day.You need to ingest the data into Lakehouse1 without applying any transformations. The solution must meet the following requirements Trigger the process when a new file is added.Provide the highest throughput.Which type of item should you use to ingest the data?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Data pipeline"
+      },
+      {
+        "value": "B",
+        "text": "Environment"
+      },
+      {
+        "value": "C",
+        "text": "KQL queryset"
+      },
+      {
+        "value": "D",
+        "text": "Dataflow Gen2"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "To efficiently ingest large data files (500 GB each) into Lakehouse1 with high throughput and trigger the process when a new file is added, a Data pipeline is the most suitable solution. Data pipelines in Fabric are ideal for orchestrating data movement and can be configured to automatically trigger based on file arrivals or other events. This solution meets both requirements: ingesting the data without transformations (since you just need to copy the data) and triggering the process when new files are added.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 43,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "cc0455c79d0003e20c4f3e36d4ad8afa",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_09c300e796dd671b3b0ba848146fb256",
+    "md5": "09c300e796dd671b3b0ba848146fb256",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You need to recommend a method to populate the POS1 data to the lakehouse medallion layers.What should you recommend for each layer? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "A screenshot of a computer Description automatically generatedBronze Layer: A pipeline Copy activityThe bronze layer is used to store raw, unprocessed data. The requirements specify that no transformations should be applied before landing the data in this layer. Using a pipeline Copy activity ensures minimal development effort, built-in connectors, and the ability to ingest the data directly into the Delta format in the bronze layer.Silver Layer: A notebookThe silver layer involves extensive data cleansing (deduplication, handling missing values, and standardizing capitalization). A notebook provides the flexibility to implement complex transformations and is well-suited for this task.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_15_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_17_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_18_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 44,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "09c300e796dd671b3b0ba848146fb256",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_06d854061d2d31916978f4b2aafc1853",
+    "md5": "06d854061d2d31916978f4b2aafc1853",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "DRAG DROPYou have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData.The following is a sample of the data in TaxiData.You need to build two KQL queries. The solution must meet the following requirements:One of the queries must partition RunningTotalAmount by VendorID.The other query must create a column named FirstPickupDateTime that shows the first value of each hour from tpep_pickup_datetime partitioned by payment_type.How should you complete each query? To answer, drag the appropriate values the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "Partition the RunningTotalAmount by VendorID. - Row_cumsumThe Row_cumsum function computes the cumulative sum of a column while optionally restarting the accumulation based on a condition. In this case, it calculates the cumulative sum of total_amount for each VendorID, restarting when the VendorID changes (VendorID != prev(VendorID)).Create a column FirstPickupDateTime that shows the first value of each hour from tpep_pickup_datetime, partitioned by payment_type - Row_window_session",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_255_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_256_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_258_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_259_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_260_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_261_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 45,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "06d854061d2d31916978f4b2aafc1853",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_5871924234aa810334351eef28b2cd7a",
+    "md5": "5871924234aa810334351eef28b2cd7a",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 and an Amazon S3 bucket named storage2.You have the Delta Parquet files shown in the following table.You have a Fabric workspace named Workspace1 that has the cache for shortcuts enabled. Workspace1 contains a lakehouse named Lakehouse1. Lakehouse1 has the following shortcuts:A shortcut to ProductFile aliased as ProductsA shortcut to StoreFile aliased as StoresA shortcut to TripsFile aliased as TripsThe data from which shortcuts will be retrieved from the cache?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Trips and Stores only"
+      },
+      {
+        "value": "B",
+        "text": "Products and Store only"
+      },
+      {
+        "value": "C",
+        "text": "Stores only"
+      },
+      {
+        "value": "D",
+        "text": "Products only"
+      },
+      {
+        "value": "E",
+        "text": "Products. Stores, and Trips"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "When the cache for shortcuts is enabled in Fabric, the data retrieval is governed by the caching behavior, which generally retains data for a specific period after it was last accessed. The data from the shortcuts will be retrieved from the cache if the data is stored in locations that support caching. Here ' s a breakdown based on the data ' s location:Products: The ProductFile is stored in Azure Data Lake Storage Gen2 (storage1). Since Azure Data Lake is a supported storage system in Fabric and the file is relatively small (50 MB), this data is most likely cached and can be retrieved from the cache.Stores: The StoreFile is stored in Amazon S3 (storage2), and even though it is stored in a different cloud provider, Fabric can cache data from Amazon S3 if caching is enabled. This data (25 MB) is likely cached and retrievable.Trips: The TripsFile is stored in Amazon S3 (storage2) and is significantly larger (2 GB) compared to the other files. While Fabric can cache data from Amazon S3, the larger size of the file (2 GB) may exceed typical cache sizes or retention windows, causing this file to likely be retrieved directly from the source instead of the cache.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_250_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 46,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "5871924234aa810334351eef28b2cd7a",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_cd69448748b04fd1bfc1ba8ae4e98e5c",
+    "md5": "cd69448748b04fd1bfc1ba8ae4e98e5c",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "performance_optimization",
+    "classification_score": 6,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need to ensure that users can access updated data and build and view reports interactively. The solution must minimize the load on DB1.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "From Microsoft Power BI, configure a dataflow to extract the data from the Fabric mirrored lakehouse and load the data into a dataset."
+      },
+      {
+        "value": "B",
+        "text": "Create a Microsoft Power BI report in DirectQuery storage mode to connect to DB1."
+      },
+      {
+        "value": "C",
+        "text": "Use a semantic model in Direct Lake storage mode that is connected to the Fabric mirrored lakehouse."
+      },
+      {
+        "value": "D",
+        "text": "Use Import storage mode to load the data from the Fabric mirrored lakehouse into a Microsoft Power BI dataset."
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "The correct answer is C . Azure SQL Database mirroring continuously replicates supported source tables into OneLake as Delta tables , providing a near-real-time analytics-ready copy. Power BI can then use those mirrored Delta tables without repeatedly querying the operational Azure SQL database. Microsoft explicitly confirms that Power BI reports over mirrored Azure SQL data support Direct Lake because the mirrored tables are stored as V-Ordered Delta tables. Microsoft Learn Direct Lake is optimized for interactive analytics over Delta tables in OneLake. Instead of importing another physical copy into a Power BI semantic model or issuing every report query back to DB1, Direct Lake loads required columns directly from OneLake into the VertiPaq engine. This provides interactive report performance while keeping analytical query pressure off the operational database. Microsoft Learn Option B is inferior because DirectQuery sends queries to the underlying data source or SQL endpoint during report interaction and therefore introduces additional query latency and potential workload pressure. Options A and D introduce another extraction/import layer and require refresh operations, unnecessarily duplicating data that is already replicated into OneLake.Study Guide reference: Implement and manage an analytics solution # OneLake and Mirroring # Direct Lake semantic models # optimize analytical access to operational data.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 47,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "cd69448748b04fd1bfc1ba8ae4e98e5c",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_0460988bc25c1d91c3d60af311a89891",
+    "md5": "0460988bc25c1d91c3d60af311a89891",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains a lakehouse named Lakehousel. Lakehousel contains a table named Status_Target that has the following columns:* Key* Status* LastModifiedThe data source contains a table named Status.Source that has the same columns as Status_Target. Status.Source is used to populate Status_Target. In a notebook name Notebook!, you load Status_Source to a DataFrame named sourceDF and Status_Target to a DataFrame named targetDF. You need to implement an incremental loading pattern by using Notebook-!. The solution must meet the following requirements:* For all the matching records that have the same value of key, update the value of LastModified in Status_Target to the value of LastModified in Status_Source.* Insert all the records that exist in Status_Source that do NOT exist in Status_Target.* Set the value of Status in Status_Target to inactive for all the records that were last modified more than seven days ago and that do NOT exist in Status.Source.How should you complete the statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_76_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_78_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_80_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 48,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "0460988bc25c1d91c3d60af311a89891",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_88b892b0a80b599b9bc99f041b1983cd",
+    "md5": "88b892b0a80b599b9bc99f041b1983cd",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 8,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric eventstream that ingests events from an Azure Event Hubs source named input1. You compute an aggregate by using a 60-second tumbling window.You need to ensure that the window meets the following requirements:* Provides updated results every five seconds.* Ensures that each update reflects a rolling, 60-second history of events.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Change the tumbling window size to 65 seconds to account for late-arriving events and increase the output frequency."
+      },
+      {
+        "value": "B",
+        "text": "Replace the tumbling window with a hopping window that has a 60-second window size and a five- second hop."
+      },
+      {
+        "value": "C",
+        "text": "Keep the 60-second tumbling window and add a filter that only emits rows when the event timestamp falls on a five-second boundary."
+      },
+      {
+        "value": "D",
+        "text": "Change the tumbling window size to five seconds."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 49,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "88b892b0a80b599b9bc99f041b1983cd",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_4af9e665dadc88dad1f8ce47e8894817",
+    "md5": "4af9e665dadc88dad1f8ce47e8894817",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have five Fabric workspaces.You are monitoring the execution of items by using Monitoring hub.You need to identify in which workspace a specific item runs.Which column should you view in Monitoring hub?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Start time"
+      },
+      {
+        "value": "B",
+        "text": "Capacity"
+      },
+      {
+        "value": "C",
+        "text": "Activity name"
+      },
+      {
+        "value": "D",
+        "text": "Submitter"
+      },
+      {
+        "value": "E",
+        "text": "Item type"
+      },
+      {
+        "value": "F",
+        "text": "Job type"
+      },
+      {
+        "value": "G",
+        "text": "Location"
+      }
+    ],
+    "answer": [
+      "G"
+    ],
+    "explanation": "To identify in which workspace a specific item runs in Monitoring hub, you should view the Location column. This column indicates the workspace where the item is executed. Since you have multiple workspaces and need to track the execution of items across them, the Location column will show you the exact workspace associated with each item or job execution.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 50,
+      "domain": null,
+      "correct_raw": "G"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "4af9e665dadc88dad1f8ce47e8894817",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f6af7e7938b790d5c9229d07c1958adc",
+    "md5": "f6af7e7938b790d5c9229d07c1958adc",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You are developing a data pipeline named Pipeline1.You need to add a Copy data activity that will copy data from a Snowflake data source to a Fabric warehouse.What should you configure?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Degree of copy parallelism"
+      },
+      {
+        "value": "B",
+        "text": "Fault tolerance"
+      },
+      {
+        "value": "C",
+        "text": "Enable staging"
+      },
+      {
+        "value": "D",
+        "text": "Enable logging"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "When using the Copy data activity in a data pipeline to move data from Snowflake to a Fabric warehouse, the process often involves intermediate staging to handle data efficiently, especially for large datasets or cross- cloud data transfers.Staging involves temporarily storing data in an intermediate location (e.g., Blob storage or Azure Data Lake) before loading it into the target destination.For cross-cloud data transfers (e.g., from Snowflake to Fabric), enabling staging ensures data is processed and stored temporarily in an efficient format for transfer.Staging is especially useful when dealing with large datasets, ensuring the process is optimized and avoids memory limitations.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 51,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f6af7e7938b790d5c9229d07c1958adc",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_17d48b5feee9c292b0cd1a6106f0b98e",
+    "md5": "17d48b5feee9c292b0cd1a6106f0b98e",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 that contains three notebooks named notebook_01, notebook_02, and notebook_03.You are building a new notebook in Workspace1 that will contain the following Directed Acyclic Graph (DAG) definition.You need to modify the DAG definition to meet the following requirements:* Ensure that notebook.01 and notebook_02 run in parallel.* Ensure that notebook_02 only runs after the execution of notebook_03 is complete.How should you modify the DAG definition?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Create a second DAG definition. Move notebook_03 and notebook_02 to the new DAG definition"
+      },
+      {
+        "value": "B",
+        "text": "Create two stages in the DAG definition. Add notebook_03 to the first stage. Add notebook_01 and notebook_02 to the second stage."
+      },
+      {
+        "value": "C",
+        "text": "Move the declaration of notebook 03 to the top of the DAG definition. Add a new stage that contains notebook 01 and notebook 02."
+      },
+      {
+        "value": "D",
+        "text": "Move the notebook_03 declaration to the top of the DAG definition. Add a concurrency to notebook_02 and notebook_01."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_73_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 52,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "17d48b5feee9c292b0cd1a6106f0b98e",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_1c0d2ec312b3d32e7b7ff4f988eb4fc6",
+    "md5": "1c0d2ec312b3d32e7b7ff4f988eb4fc6",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "HOTSPOTYou have a Fabric workspace named Workspace1_DEV that contains the following items:10 reportsFour notebooksThree lakehousesTwo data pipelinesTwo Dataflow Gen1 dataflowsThree Dataflow Gen2 dataflowsFive semantic models that each has a scheduled refresh policyYou create a deployment pipeline named Pipeline1 to move items from Workspace1_DEV to a new workspace named Workspace1_TEST.You deploy all the items from Workspace1_DEV to Workspace1_TEST.For each of the following statements, select Yes if the statement is true. Otherwise, select No.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_136_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_138_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_139_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 53,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "1c0d2ec312b3d32e7b7ff4f988eb4fc6",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_1eeb323ecf278fea9ab183907e8f609c",
+    "md5": "1eeb323ecf278fea9ab183907e8f609c",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 that contains an Apache Spark job definition named Job1.You have an Azure SQL database named Source1 that has public internet access disabled.You need to ensure that Job1 can access the data in Source1.What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "an on-premises data gateway"
+      },
+      {
+        "value": "B",
+        "text": "a managed private endpoint"
+      },
+      {
+        "value": "C",
+        "text": "an integration runtime"
+      },
+      {
+        "value": "D",
+        "text": "a data management gateway"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "To allow Job1 in Workspace1 to access an Azure SQL database (Source1) with public internet access disabled, you need to create a managed private endpoint. A managed private endpoint is a secure, private connection that enables services like Fabric (or other Azure services) to access resources such as databases, storage accounts, or other services within a virtual network (VNet) without requiring public internet access.This approach maintains the security and integrity of your data while enabling access to the Azure SQL database.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 54,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "1eeb323ecf278fea9ab183907e8f609c",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_c03d78935200c17d781de4654aee52c4",
+    "md5": "c03d78935200c17d781de4654aee52c4",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You need to ensure that the authors can see only their respective sales data.How should you complete the statement? To answer, drag the appropriate values the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_26_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_27_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_29_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 55,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "c03d78935200c17d781de4654aee52c4",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_7e972ea057c45a2f84695d00585c6fbc",
+    "md5": "7e972ea057c45a2f84695d00585c6fbc",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 6,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace named WS1 that is connected to the main branch of an Azure DevOps Git repository. WS1 contains a lakehouse a notebook and a pipeline.Two data engineer must update the notebook and people concurrently for separate features.You need to configure version control to support isolated feature development and controlled integration into the main branch.The solution must meet the following requirements:Prevent one engineer's reviewed workspace changes from affecting the other engineer workspace.Support a review before changes are integrated into the main branch.Track changes to the Fabric items in Git.How should you configure the development workflow? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_367_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_369_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_370_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 56,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "7e972ea057c45a2f84695d00585c6fbc",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_8b6904ee77c99261c0500e33c7da939a",
+    "md5": "8b6904ee77c99261c0500e33c7da939a",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "multi",
+    "gradeable": true,
+    "stem": "You need to populate the MAR1 data in the bronze layer.Which two types of activities should you include in the pipeline? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "ForEach"
+      },
+      {
+        "value": "B",
+        "text": "Copy data"
+      },
+      {
+        "value": "C",
+        "text": "WebHook"
+      },
+      {
+        "value": "D",
+        "text": "Stored procedure"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": "MAR1 has seven entities, each accessible via a different API endpoint. A ForEach activity is required to iterate over these endpoints to fetch data from each one. It enables dynamic execution of API calls for each entity.The Copy data activity is the primary mechanism to extract data from REST APIs and load it into the bronze layer in Delta format. It supports native connectors for REST APIs and Delta, minimizing development effort.",
+    "assets": [],
+    "flags": [
+      "multi_select",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 57,
+      "domain": null,
+      "correct_raw": "A,B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "8b6904ee77c99261c0500e33c7da939a",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_0d2368682e8e90a25dd7be05ee4d495f",
+    "md5": "0d2368682e8e90a25dd7be05ee4d495f",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "multi",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. Data is ingested into Lakehouse1 as one flat table. The table contains the following columns.You plan to load the data into a dimensional model and implement a star schema. From the original flat table, you create two tables named FactSales and DimProduct. You will track changes in DimProduct.You need to prepare the data.Which three columns should you include in the DimProduct table? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "Date"
+      },
+      {
+        "value": "B",
+        "text": "ProductName"
+      },
+      {
+        "value": "C",
+        "text": "ProductColor"
+      },
+      {
+        "value": "D",
+        "text": "TransactionID"
+      },
+      {
+        "value": "E",
+        "text": "SalesAmount"
+      },
+      {
+        "value": "F",
+        "text": "ProductID"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "F"
+    ],
+    "explanation": "In a star schema, the DimProduct table serves as a dimension table that contains descriptive attributes about products. It will provide context for the FactSales table, which contains transactional data. The following columns should be included in the DimProduct table:ProductName: The ProductName is an important descriptive attribute of the product, which is needed for analysis and reporting in a dimensional model.ProductColor: ProductColor is another descriptive attribute of the product. In a star schema, it makes sense to include attributes like color in the dimension table to help categorize products in the analysis.ProductID: ProductID is the primary key for the DimProduct table, which will be used to join the FactSales table to the product dimension. It ' s essential for uniquely identifying each product in the model.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_149_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "multi_select",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 58,
+      "domain": null,
+      "correct_raw": "B,C,F"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "0d2368682e8e90a25dd7be05ee4d495f",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_4aa34db7bd4d4fc9072d506c731fe226",
+    "md5": "4aa34db7bd4d4fc9072d506c731fe226",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains an eventhouse and a KQL database named Database1. Database1 has the following:A table named Table1A table named Table2An update policy named Policy1Policy1 sends data from Table1 to Table2.The following is a sample of the data in Table2.Recently, the following actions were performed on Table1:An additional element named temperature was added to the StreamData column.The data type of the Timestamp column was changed to date.The data type of the DeviceId column was changed to string.You plan to load additional records to Table2.Which two records will load from Table1 to Table2? Each correct answer presents a complete solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "",
+        "placeholder": true
+      },
+      {
+        "value": "B",
+        "text": "",
+        "placeholder": true
+      },
+      {
+        "value": "C",
+        "text": "",
+        "placeholder": true
+      },
+      {
+        "value": "D",
+        "text": "",
+        "placeholder": true
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "explanation": "Changes to Table1 Structure:StreamData column: An additional temperature element was added.Timestamp column: Data type changed from datetime to date.DeviceId column: Data type changed from guid to string.Impact of Changes:Only records that comply with Table2's structure will load.Records that deviate from Table2's column data types or structure will be rejected.Record B:Timestamp: Matches Table2 (datetime format).DeviceId: Matches Table2 (guid format).StreamData: Contains only the index and eventid, which matches Table2.Accepted because it fully matches Table2's structure and data types.Record D:Timestamp: Matches Table2 (datetime format).DeviceId: Matches Table2 (guid format).StreamData: Matches Table2's structure.Accepted because it fully matches Table2's structure and data types.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_284_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_286_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_287_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_288_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_289_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "image_options",
+      "interactive_item",
+      "multi_select",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 59,
+      "domain": null,
+      "correct_raw": "B,D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "4aa34db7bd4d4fc9072d506c731fe226",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_919d8b577745766e1cda3e0cf3baf28a",
+    "md5": "919d8b577745766e1cda3e0cf3baf28a",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "monitoring",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1.While monitoring Warehouse1, you discover that query performance has degraded during the last 60 minutes.You need to isolate all the queries that were run during the last 60 minutes. The results must include the username of the users that submitted the queries and the query statements. What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Query activity"
+      },
+      {
+        "value": "B",
+        "text": "views from the queryinsights schema"
+      },
+      {
+        "value": "C",
+        "text": "the sys.dm_exec_requests dynamic management view"
+      },
+      {
+        "value": "D",
+        "text": "the Microsoft Fabric Capacity Metrics app"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 60,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "919d8b577745766e1cda3e0cf3baf28a",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_be9d1ac8eb01af05a8918ae13a0a8934",
+    "md5": "be9d1ac8eb01af05a8918ae13a0a8934",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "multi",
+    "gradeable": true,
+    "stem": "You have a Fabric data warehouse that contains the following tables.You need to refresh the tables by using an automated pipeline. The solution must ensure that table updates occur in the correct order to maintain referential integrity.Which two tables should you refresh first? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "options": [
+      {
+        "value": "A",
+        "text": "Factlnventory"
+      },
+      {
+        "value": "B",
+        "text": "Dim Product"
+      },
+      {
+        "value": "C",
+        "text": "DimGeography"
+      },
+      {
+        "value": "D",
+        "text": "DimCustomer"
+      },
+      {
+        "value": "E",
+        "text": "FactSale"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_174_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "multi_select",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 61,
+      "domain": null,
+      "correct_raw": "B,C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "be9d1ac8eb01af05a8918ae13a0a8934",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_e8bb7b7022c0631984767912e33d1666",
+    "md5": "e8bb7b7022c0631984767912e33d1666",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric warehouse named Warehouse1 that contains a table named Table1. Table1 contains the following columns that store string values:* FirstName* Phone* EmailYou have two Microsoft Entra security groups named Group1 and Group2. The members of both groups can query Table1 and see full values for FirstName, Phone, and Email.You need to configure Table1 to meet the following requirements:. The members of Group1 must see masked values for Phone, showing only the last three characters of each phone number.. The Group1 members must see unmasked values for FirstName.. The members of Group2 must see unmasked values for all the columns.. The solution must use Fabric warehouse-supported permissions and T-SQL.What should you configure? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_207_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_208_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_210_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 62,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "e8bb7b7022c0631984767912e33d1666",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f49dfae72149935d131e0a14ef2dcce3",
+    "md5": "f49dfae72149935d131e0a14ef2dcce3",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "loading_patterns",
+    "classification_score": 5,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You are implementing a medallion architecture in a Fabric lakehouse.You plan to create a dimension table that will contain the following columns:* ID* CustomerCode* CustomerName* CustomerAddress* CustomerLocation* ValidFrom* ValidToYou need to ensure that the table supports the analysis of historical sales data by customer location at the time of each sale Which type of slowly changing dimension (SCD) should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Type 3"
+      },
+      {
+        "value": "B",
+        "text": "Type 0"
+      },
+      {
+        "value": "C",
+        "text": "Type 1"
+      },
+      {
+        "value": "D",
+        "text": "Type 2"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 63,
+      "domain": null,
+      "correct_raw": "D"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f49dfae72149935d131e0a14ef2dcce3",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_df3d40e5479c12a5749143d2cd958e19",
+    "md5": "df3d40e5479c12a5749143d2cd958e19",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "lifecycle_version_control",
+    "classification_score": 4,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 that contains a data pipeline named Pipeline1 and a lakehouse named Lakehouse1.You have a deployment pipeline named deployPipeline1 that deploys Workspace1 to Workspace2.You restructure Workspace1 by adding a folder named Folder1 and moving Pipeline1 to Folder1.You use deployPipeline1 to deploy Workspace1 to Workspace2.What occurs to Workspace2?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Folder1 is created, Pipeline1 moves to Folder1, and Lakehouse1 is deployed."
+      },
+      {
+        "value": "B",
+        "text": "Only Pipeline1 and Lakehouse1 are deployed."
+      },
+      {
+        "value": "C",
+        "text": "Folder1 is created, and Pipeline1 and Lakehouse1 move to Folder1."
+      },
+      {
+        "value": "D",
+        "text": "Only Folder1 is created and Pipeline1 moves to Folder1."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "When you restructure Workspace1 by adding a new folder (Folder1) and moving Pipeline1 into it, deployPipeline1 will deploy the entire structure of Workspace1 to Workspace2, preserving the changes made in Workspace1. This includes:Folder1 will be created in Workspace2, mirroring the structure in Workspace1.Pipeline1 will be moved into Folder1 in Workspace2, maintaining the same folder structure.Lakehouse1 will be deployed to Workspace2 as it exists in Workspace1.",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 64,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "df3d40e5479c12a5749143d2cd958e19",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_72e8a32d385ff0f0eb1d02852ecf7ebd",
+    "md5": "72e8a32d385ff0f0eb1d02852ecf7ebd",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 that contains the following items:* A Microsoft Power Bl report named Report1* A Power Bl dashboard named Dashboard1* A semantic model named Modell* A lakehouse name Lakehouse1Your company requires that specific governance processes be implemented for the items. Which items can you endorse in Fabric?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Model1, Report1, and Dashboard1 only"
+      },
+      {
+        "value": "B",
+        "text": "Lakehouse1, Modell, Report1 and Dashboard1"
+      },
+      {
+        "value": "C",
+        "text": "Report1 and Dashboard1 only"
+      },
+      {
+        "value": "D",
+        "text": "Lakehouse1, Modell, and Dashboard1 only"
+      },
+      {
+        "value": "E",
+        "text": "Lakehouse1, Model1, and Report1 only"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 65,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "72e8a32d385ff0f0eb1d02852ecf7ebd",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_5e9a88b768e269bccf1dc747d320430d",
+    "md5": "5e9a88b768e269bccf1dc747d320430d",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 3,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You are building a data loading pattern by using a Fabric data pipeline. The source is an Azure SQL database that contains 25 tables. The destination is a lakehouse.In a warehouse, you create a control table named Control.Object as shown in the exhibit. (Click the Exhibit tab.) You need to build a data pipeline that will support the dynamic ingestion of the tables listed in the control table by using a single execution.Which three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_178_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_179_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_181_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 66,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "5e9a88b768e269bccf1dc747d320430d",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_7b2b18101fa579faa3ac3b92bcede105",
+    "md5": "7b2b18101fa579faa3ac3b92bcede105",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "monitor_optimize",
+    "node": "error_resolution",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "HOTSPOTYou have a Fabric workspace that contains an eventstream named EventStream1.You discover that an EventStream1 transformation fails.You need to find the following error information:The error details, including the occurrence timeThe total number of errorsWhat should you use? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_335_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_337_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_338_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 67,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "7b2b18101fa579faa3ac3b92bcede105",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f9525a37ba07d7c9e1e268533976ea40",
+    "md5": "f9525a37ba07d7c9e1e268533976ea40",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace named Workspace1 that contains a warehouse named Warehouse2. A team of data analysts has Viewer role access to Workspace1. You create a table by running the following statement.You need to ensure that the team can view only the first two characters and the last four characters of the Creditcard attribute.How should you complete the statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_342_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_344_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_345_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_347_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 68,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f9525a37ba07d7c9e1e268533976ea40",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_a7b3ca500ae53d09ff10b73152f24998",
+    "md5": "a7b3ca500ae53d09ff10b73152f24998",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "orchestration",
+    "classification_score": 7,
+    "classification_overridden": false,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric capacity.You need to orchestrate the following ingestion processes:* ProcessA: A Fabric Data Factory pipeline that copies CSV files from an Azure Data Lake Storage Gen2 account to a lakehouse when a new file is added to the storage account* The solution must ensure that the pipeline starts as soon as a file arrives.* ProcessB: Runs a notebook every day at 02:00 AM, and then runs a second notebook once the first notebook has completed successfully* The solution must ensure that the same runtime parameter values can be passed to both notebooks.* ProcessC: Runs a single notebook every 15 minutes and has no downstream tasks, conditions, or dependencies For each of the following statements, select Yes if the statement is true. Otherwise, select No.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "The first statement is Yes . Fabric Data Factory supports event-based pipeline execution , including storage events. A pipeline can therefore start when a new file arrives in supported Azure storage, which satisfies ProcessA ' s requirement to react immediately rather than rely on polling or a fixed schedule. Microsoft specifically documents pipeline event triggers for new files arriving in storage. Microsoft Learn The second statement is No . Fabric notebooks support direct scheduled execution through the Fabric Job Scheduler. The scheduler supports minute-based recurrence from every 1 to 720 minutes , so a standalone notebook can run every 15 minutes without being wrapped in a pipeline. Since ProcessC has no downstream activities or dependencies, a direct notebook schedule is the simpler design. Microsoft Learn The third statement is Yes . ProcessB requires orchestration between two notebooks. A Fabric pipeline can contain two Notebook activities , configure the second to execute only after successful completion of the first, and use pipeline parameters to supply consistent runtime values to both notebook activities. Fabric notebook activities explicitly support parameterized execution from pipelines. Microsoft Learn Study Guide reference: Ingest and transform data # orchestrate processes and schedules # Data Factory pipelines, triggers, notebook activities, dependencies, parameters, and notebook scheduling.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_189_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_190_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_191_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 69,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "a7b3ca500ae53d09ff10b73152f24998",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_5c8b0dc9726d201e299a70d1237f19d5",
+    "md5": "5c8b0dc9726d201e299a70d1237f19d5",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "HOTSPOTYou are processing streaming data from an external data provider.You have the following code segment.For each of the following statements, select Yes if the statement is true. Otherwise, select No.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "Litware from New York will be displayed at the top of the result set - Yes The data is sorted first by Location in descending order and then by UnitsSold in descending order. Since \" New York \" is alphabetically the last Location, it will appear first in the result set. Within \" New York \" , Litware has the highest UnitsSold (1000), so it will be displayed at the top.Fabrikam in Seattle will have value = 2 in the Rank column - NoThe row_rank_dense function assigns dense ranks based on UnitsSold within each location. In \" Seattle \" :Contoso has UnitsSold = 300 # Rank 1Litware has UnitsSold = 100 # Rank 2Fabrikam also has UnitsSold = 100, so it shares the same rank (2) as Litware.Litware in San Francisco will have the same value in the Rank column as Litware in New York - No The rank is calculated separately for each location. In \" San Francisco \" :Both Relecloud and Litware have UnitsSold = 500, so they share the same rank (1).In \" New York \" , Litware has the highest UnitsSold = 1000 # Rank 1.Since ranks are calculated independently for each location, Litware in San Francisco does not share the same rank as Litware in New York.",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_233_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_235_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_236_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_237_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 70,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "5c8b0dc9726d201e299a70d1237f19d5",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_6032041588554b945533539b87c3a0d1",
+    "md5": "6032041588554b945533539b87c3a0d1",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "workspace_settings",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Your company has a sales department that uses two Fabric workspaces named Workspace1 and Workspace2.The company decides to implement a domain strategy to organize the workspaces.You need to ensure that a user can perform the following tasks:Create a new domain for the sales department.Create two subdomains: one for the east region and one for the west region.Assign Workspace1 to the east region subdomain.Assign Workspace2 to the west region subdomain.The solution must follow the principle of least privilege.Which role should you assign to the user?",
+    "options": [
+      {
+        "value": "A",
+        "text": "domain contributor"
+      },
+      {
+        "value": "B",
+        "text": "domain admin"
+      },
+      {
+        "value": "C",
+        "text": "Fabric admin"
+      },
+      {
+        "value": "D",
+        "text": "workspace Admin"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "",
+    "assets": [],
+    "flags": [
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 71,
+      "domain": null,
+      "correct_raw": "C"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "6032041588554b945533539b87c3a0d1",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_0b74c4c5802944aec368bab2a30e8285",
+    "md5": "0b74c4c5802944aec368bab2a30e8285",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You have a Fabric workspace that contains an eventhouse named Eventhouse1.In Eventhouse1, you plan to create a table named DeviceStreamData in a KQL database. The table will contain data based on the following sample.You need to use a KQL query to develop the solution for Eventhouse 1.Which three code segments should you run in sequence? To answer, move the appropriate code segments from the list of code segments to the answer area and arrange them in the correct order.....",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_300_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_302_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_303_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_305_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_306_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_307_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 72,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "0b74c4c5802944aec368bab2a30e8285",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_38459008891ba09b2fb4e1b5e3cc17ef",
+    "md5": "38459008891ba09b2fb4e1b5e3cc17ef",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "streaming",
+    "classification_score": 14,
+    "classification_overridden": false,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a Fabric eventstream that ingests events from an Azure Event Hubs source named input1. You compute an aggregate by using a 60-second tumbling window.You need to ensure that the window meets the following requirements:* Provides updated results every five seconds.* Ensures that each update reflects a rolling, 60-second history of events.What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Replace the tumbling window with a hopping window that has a 60-second window size and a five- second hop."
+      },
+      {
+        "value": "B",
+        "text": "Change the tumbling window size to five seconds."
+      },
+      {
+        "value": "C",
+        "text": "Keep the 60-second tumbling window and add a filter that only emits rows when the event timestamp falls on a five-second boundary."
+      },
+      {
+        "value": "D",
+        "text": "Change the tumbling window size to 65 seconds to account for late-arriving events and increase the output frequency."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "A hopping window is the correct window type when an aggregation must cover a fixed historical duration while producing results at a shorter recurring interval. In this case, the required historical range is 60 seconds , while a new calculation must be produced every five seconds . Therefore, configuring a hopping window with a 60-second window size and five-second hop creates overlapping 60-second windows whose start points are five seconds apart. Each output consequently reflects the most recent 60-second period while being recalculated every five seconds.A tumbling window behaves differently. Tumbling windows divide the event stream into fixed, non- overlapping intervals . A 60-second tumbling window therefore does not provide a rolling result every five seconds. Reducing it to five seconds would increase output frequency but would calculate only five seconds of history.Microsoft ' s Eventstream SQL documentation demonstrates HoppingWindow specifically for rolling-window scenarios, such as evaluating a five-minute interval every minute. Microsoft Learn Filtering timestamps does not change the aggregation window semantics, and increasing the tumbling duration to 65 seconds does not increase output frequency.Study Guide reference: Ingest and transform data # Real-Time Intelligence # Eventstreams # windowed aggregation # tumbling and hopping windows.",
+    "assets": [],
+    "flags": [
+      "explanation_noise",
+      "duplicate_stem"
+    ],
+    "duplicate_of": "88b892b0a80b599b9bc99f041b1983cd",
+    "legacy": {
+      "id": 73,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "38459008891ba09b2fb4e1b5e3cc17ef",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f5982e6ca9ab8cb9ff9760f7cbd14882",
+    "md5": "f5982e6ca9ab8cb9ff9760f7cbd14882",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "analytics_solution",
+    "node": "security_governance",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You are implementing the following data entities in a Fabric environment:Entity1: Available in a lakehouse and contains data that will be used as a core organization entity Entity2: Available in a semantic model and contains data that meets organizational standards Entity3: Available in a Microsoft Power BI report and contains data that is ready for sharing and reuse Entity4: Available in a Power BI dashboard and contains approved data for executive-level decision making Your company requires that specific governance processes be implemented for the data.You need to apply endorsement badges to the entities based on each entity's use case.Which badge should you apply to each entity? To answer, drag the appropriate badges the correct entities.Each badge may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_89_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_90_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_91_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 74,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f5982e6ca9ab8cb9ff9760f7cbd14882",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  },
+  {
+    "id": "q_f67eec8f38fd57c44f03a205c36cd4a0",
+    "md5": "f67eec8f38fd57c44f03a205c36cd4a0",
+    "cert": "DP-700",
+    "exam_version": "DP-700 V15.35",
+    "domain": "ingest_transform",
+    "node": "batch_ingest_transform",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "interactive",
+    "gradeable": false,
+    "stem": "You plan to process the following three datasets by using Fabric:* Dataset1: This dataset will be added to Fabric and will have a unique primary key between the source and the destination. The unique primary key will be an integer and will start from 1 and have an increment of 1.* Dataset2: This dataset contains semi-structured data that uses bulk data transfer. The dataset must be handled in one process between the source and the destination. The data transformation process will include the use of custom visuals to understand and work with the dataset in development mode.* Dataset3. This dataset is in a takehouse. The data will be bulk loaded. The data transformation process will include row-based windowing functions during the loading process.You need to identify which type of item to use for the datasets. The solution must minimize development effort and use built-in functionality, when possible. What should you identify for each dataset? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "options": [],
+    "answer": [
+      "E"
+    ],
+    "explanation": "",
+    "assets": [
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_38_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_40_630280de24db5f91.jpg",
+      "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_41_630280de24db5f91.jpg"
+    ],
+    "flags": [
+      "has_images",
+      "needs_vision",
+      "interactive_item",
+      "explanation_noise"
+    ],
+    "duplicate_of": null,
+    "legacy": {
+      "id": 75,
+      "domain": null,
+      "correct_raw": "E"
+    },
+    "source": {
+      "kind": "freecram",
+      "ref": "f67eec8f38fd57c44f03a205c36cd4a0",
+      "file": "DP700_questions.json"
+    },
+    "verification": {
+      "status": "pending",
+      "source_url": null,
+      "note": null,
+      "checked_at": null
+    }
+  }
+]

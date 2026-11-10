@@ -12,12 +12,13 @@ enumerate formats ("may have interactive components").
 | `cert_meta.json` | **done** — three domains at 30–35%, skills transcribed from the study guide, sources and dates recorded |
 | `extractor.js` | **done and adapted** (see below) |
 | `raw/` | empty — no dump yet |
-| `dag.json` | **missing** — next research step |
-| `theory.md` | **missing** — anchors must match the DAG |
-| `bank.json` | **missing** — comes from ingest |
+| `dag.json` | **done** — 10 nodes across the three domains, every doc_url HTTP-verified |
+| `bank.json` | **done** — 75 items ingested, 47 gradeable, 0 unmapped |
+| `theory.md` | **missing** — anchors must match the 10 node ids |
+| `overrides.json` | **done** — 38 items classified by hand and written down |
 
-`validate` therefore fails with "missing dag / missing bank" — expected until the
-research and ingest steps run.
+`validate` now **PASSES**. Remaining work is verification (all 75 items are `pending`),
+theory, and gap questions for `monitor_optimize` — see `REVIEW.md`.
 
 ## What changed in `extractor.js` (vs the shared template)
 

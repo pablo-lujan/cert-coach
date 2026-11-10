@@ -1,0 +1,131 @@
+{
+  "schema": 2,
+  "cert": "DP-700",
+  "generated_at": "2026-11-10T00:00:00.000Z",
+  "note": "Written from the official DP-700 study guide (fetched 2026-11-10). Ten concept nodes across the three published domains; every doc_url was fetched and returned HTTP 200 before being attached. Do NOT copy DP-600's DAG: the emphasis here moved to orchestration, streaming and monitoring, and the semantic-model domain has no equivalent.",
+  "nodes": [
+    {
+      "id": "workspace_settings",
+      "domain": "analytics_solution",
+      "title": "Fabric, Spark, domain, OneLake and data-workflow workspace settings",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "A Fabric workspace is the unit that holds every item, and its settings decide capacity, Spark defaults, domains, OneLake behaviour and data-workflow limits. Configure the workspace before anything else, because every later task inherits those choices.",
+      "anchor": "workspace_settings",
+      "keywords": ["workspace setting", "workspace settings", "spark setting", "spark settings", "domain workspace", "onelake setting", "data workflow", "workspace", "capacity", "domain"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/get-started/workspaces"
+    },
+    {
+      "id": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "title": "Lifecycle management: version control, database projects and deployment pipelines",
+      "type": "derived_concept",
+      "deps": ["workspace_settings"],
+      "summary": "Moving items between workspaces is a lifecycle problem: Git integration versions the workspace, database projects (SQL database projects) give source-controlled schema, and deployment pipelines promote between stages. Choosing the wrong mechanism breaks either versioning or promotion.",
+      "anchor": "lifecycle_version_control",
+      "keywords": ["version control", "source control", "git integration", "database project", "deployment pipeline", "workspace folder", "git", "branch", "commit", "deployment", "lifecycle", "repository"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+    },
+    {
+      "id": "security_governance",
+      "domain": "analytics_solution",
+      "title": "Access control, masking, sensitivity labels and endorsement",
+      "type": "derived_concept",
+      "deps": ["workspace_settings"],
+      "summary": "Fabric security is layered: workspace roles, item-level sharing, then row/column/object/file-level controls inside the data, plus dynamic data masking, sensitivity labels from Purview, and endorsement. Each layer answers a different question, and exam items usually hinge on which layer can enforce what.",
+      "anchor": "security_governance",
+      "keywords": ["row level security", "row-level security", "column level", "column-level", "object level", "file level", "dynamic data masking", "data masking", "sensitivity label", "workspace role", "item level", "access control", "rls", "masking", "mask", "label", "endorse", "certify", "permission", "role", "share", "purview"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/security/security-overview"
+    },
+    {
+      "id": "orchestration",
+      "domain": "analytics_solution",
+      "title": "Orchestration: pipeline versus notebook, schedules, triggers, parameters",
+      "type": "derived_concept",
+      "deps": ["workspace_settings"],
+      "summary": "Orchestration is choosing the control plane: a data pipeline when you need scheduling, retries, and visible activity runs; a notebook when the work is code-shaped; and both together via parameters and dynamic expressions. Schedules and event-based triggers are the two ways work starts.",
+      "anchor": "orchestration",
+      "keywords": ["data pipeline", "pipeline parameter", "event based trigger", "event-based trigger", "dynamic expression", "scheduled trigger", "tumbling", "orchestration", "schedule", "trigger", "notebook", "parameter", "foreach", "until", "activity"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview"
+    },
+    {
+      "id": "loading_patterns",
+      "domain": "ingest_transform",
+      "title": "Loading patterns: full and incremental loads, dimensional preparation, streaming loads",
+      "type": "derived_concept",
+      "deps": ["workspace_settings"],
+      "summary": "How data lands decides everything downstream: full versus incremental (watermark/CDC), preparing data for a dimensional model, and the pattern used for streaming ingestion. Incremental loading requires a reliable watermark and idempotent writes.",
+      "anchor": "loading_patterns",
+      "keywords": ["incremental load", "full load", "watermark", "dimensional model", "slowly changing dimension", "staging table", "upsert", "merge", "incremental", "scd", "dimension", "fact"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview"
+    },
+    {
+      "id": "batch_ingest_transform",
+      "domain": "ingest_transform",
+      "title": "Batch ingestion and transformation with pipelines, dataflows, notebooks, PySpark, SQL and KQL",
+      "type": "derived_concept",
+      "deps": ["loading_patterns"],
+      "summary": "For batch work the choice is the tool: Copy activity or pipeline, dataflow, notebook with PySpark/SQL, or T-SQL in the warehouse; plus shortcuts and mirroring to avoid copying at all. Transformation questions usually turn on which engine can do the operation and where the data has to live afterwards.",
+      "anchor": "batch_ingest_transform",
+      "keywords": ["copy activity", "copy data", "shortcut", "mirroring", "dataflow", "pyspark", "spark sql", "t sql", "tsql", "denormalize", "group by", "duplicate", "late arriving", "spark", "warehouse", "lakehouse", "transform", "ingest", "sql"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts"
+    },
+    {
+      "id": "streaming",
+      "domain": "ingest_transform",
+      "title": "Streaming ingestion with eventstreams, Spark structured streaming and KQL",
+      "type": "derived_concept",
+      "deps": ["loading_patterns"],
+      "summary": "Real-time work has three engines: eventstreams for low-code routing, Spark structured streaming for code-shaped pipelines, and KQL/eventhouse for query-time processing. Windowing (tumbling, hopping, sliding, session) is defined differently in each, which is where most items bite.",
+      "anchor": "streaming",
+      "keywords": ["eventstream", "event stream", "structured streaming", "tumbling window", "hopping window", "sliding window", "session window", "eventhouse", "real time", "streaming", "window", "kql", "kusto"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview"
+    },
+    {
+      "id": "monitoring",
+      "domain": "monitor_optimize",
+      "title": "Monitoring ingestion, transformation, refresh and alerts",
+      "type": "derived_concept",
+      "deps": ["orchestration"],
+      "summary": "Monitoring answers 'did it run, and how long did it take': pipeline run history, activity runs, dataflow and notebook runs, semantic model refresh, and eventhouse metrics, wired to alerts so failure reaches a human.",
+      "anchor": "monitoring",
+      "keywords": ["monitor", "monitoring", "alert", "refresh", "run history", "activity run", "metrics", "log analytics", "notification", "notified"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs"
+    },
+    {
+      "id": "error_resolution",
+      "domain": "monitor_optimize",
+      "title": "Diagnosing pipeline, dataflow, notebook, eventhouse, eventstream and T-SQL errors",
+      "type": "derived_concept",
+      "deps": ["monitoring"],
+      "summary": "Resolving errors is a reading skill: the item gives you a symptom and asks for the cause or the fix. Distinguish where the error surfaced (pipeline activity, dataflow mapping, notebook cell, eventstream destination, T-SQL statement) from what caused it.",
+      "anchor": "error_resolution",
+      "keywords": ["error message", "failed run", "troubleshoot", "resolve", "exception", "error", "failed", "fail", "debug", "retry"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs"
+    },
+    {
+      "id": "performance_optimization",
+      "domain": "monitor_optimize",
+      "title": "Optimising lakehouse tables, pipelines, warehouse, eventstreams and Spark",
+      "type": "derived_concept",
+      "deps": ["batch_ingest_transform", "streaming"],
+      "summary": "Optimisation is a trade-off between layout and work: V-Order and compaction for lakehouse tables, partitioning and file sizing, query insights and statistics for the warehouse, and Spark shuffle/broadcast tuning. Every answer is 'reduce the work the engine has to do'.",
+      "anchor": "performance_optimization",
+      "keywords": ["v order", "v-order", "z order", "compaction", "optimize", "optimization", "partition", "broadcast", "shuffle", "query insights", "caching", "small files", "performance", "latency", "bottleneck", "tune"],
+      "doc_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order"
+    }
+  ],
+  "research_checked": "2026-11-10",
+  "doc_urls_checked": [
+    "https://learn.microsoft.com/en-us/fabric/get-started/workspaces",
+    "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+    "https://learn.microsoft.com/en-us/fabric/security/security-overview",
+    "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+    "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview",
+    "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+    "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+    "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs",
+    "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+    "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order"
+  ]
+}
