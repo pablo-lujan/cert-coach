@@ -126,22 +126,34 @@ Progress notes, honestly:
 
 ---
 
-## Examprepper blocks automated browsers — use the console, not Playwright
+## Examprepper — what the site actually is (probed 2026-11-10)
 
-Verified 2026-11-10: an automated (Playwright-driven) Chrome gets **"Failed to verify your
-browser — Code 21"** and only ~120 characters of text, on every question URL. That is bot
-protection refusing a DevTools-driven session. Evading it is unreliable and against the site's
-terms, so the extractor is meant to be **pasted into your own Chrome console**, where the session
-is already trusted and no automation is involved.
+Automated browsers are blocked (**"Failed to verify your browser — Code 21"**; the probe window
+only ever received ~120 characters). The extractor therefore runs as a **pasted console script**
+in a real, already-signed-in Chrome. A DOM probe settled the real structure, which differed from
+both earlier guesses:
 
-Because the DOM has therefore never been inspected, the extractor's selectors are informed guesses.
-Two files exist to close that loop:
-
-| File | Purpose |
+| Assumption | Reality |
 |---|---|
-| `engine/examprepper-probe.js` | ~40 lines. Reads one question page and prints **one JSON line** (`EPPROBE {...}`) describing the real DOM: answer markers, container classes, button labels, links, counts. Copies it to the clipboard. Changes nothing. |
-| `engine/examprepper-extractor.js` | The extractor itself: iframe/popup reveal handling, Next-following traversal, resumable, census + keyless warnings. |
+| `/exam/34/106` = question 106 | **page 106** — the third segment is a page number |
+| one question per URL | **five questions per page**, paginated by buttons (`1 2 3 4 5`, `Next`, `Last`) |
+| one reveal per page | **one "Show Answer" button per question**, answers absent from the DOM until clicked |
+| options are inputs/classes | options are **plain text lines** (`A. …`), no radios, no option classes |
+| exam 34 = SAP-C03 | **exam 34 = SAP-C02** (from the page title) |
 
-**Order of operations:** run the probe first, send the `EPPROBE` line back, then the extractor's
-selectors get pinned to the real markup before a long run is attempted. Running the extractor
-blind risks a 300-question crawl that silently produces questions without keys.
+`engine/examprepper-extractor.js` (v3) is built to that shape:
+
+- walks **pages** `PAGE_FROM … PAGE_TO` (`PAGE_TO = null` walks until two empty pages in a row)
+- loads each page in a **hidden same-origin iframe**, clicks every **Show Answer**, waits, then reads
+  the iframe DOM — because clicking a parsed document does nothing (the v1/v2 trap)
+- parses each `.chakra-accordion__item`: stem, `A. …` options, `Correct Answer: X`, `Explanation: …`
+- logs one line per page — `p1: items=5 revealed=5 parsed=5 · first answer=B` — so a page that
+  reveals or parses nothing is visible immediately instead of at the end
+- keeps `perPage` diagnostics, lists keyless items, and has a **Stop & save** button
+
+**Run it on two pages first** (`PAGE_TO = 2`, which is the shipped default). If the log shows
+`items=5 revealed=5 parsed=5`, set `PAGE_TO = null` for the full crawl. If it shows `parsed=0`,
+the log plus the item text tells us exactly which selector to change.
+
+`engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
+JSON line describing the DOM without changing anything.
