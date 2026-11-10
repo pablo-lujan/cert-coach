@@ -73,3 +73,33 @@ hand-written DP-700 overrides are).
 
 They were left out because they do not feed either of the two courses in this repo
 (`SAPC03` and `AWSCORE`). Add them when there is a reason.
+
+---
+
+# Second source: examprepper.co
+
+`engine/examprepper-extractor.js` is a **separate** extractor for examprepper.co, because that
+site is shaped differently from freecram:
+
+| | freecram (`engine/extractor.js`) | examprepper (`engine/examprepper-extractor.js`) |
+|---|---|---|
+| Shape | paginated list page (`Page: N / M`) | **one question per URL** |
+| URL | `/exam/...-<n>.html` | `/exam/<examId>/<questionNo>[/<discussionPage>]` |
+| Unit to walk | pages | question numbers `1 … N` |
+| Answers | in the HTML (`.correct-answer`) | may render only after a **Show Answer / Reveal Solution** click |
+
+Run it the same way: sign in, open any question of the exam, paste the file into the console.
+It **probes before extracting** and prints what it found (`answerVisible`, reveal buttons, total
+questions, image count). If the markup differs from what it expects, it says so instead of
+downloading an empty bank — paste that probe line back and the selectors get adjusted.
+
+**Known limits, up front:**
+
+- **Answers may not be in the fetched HTML.** If the site renders them on click, a plain
+  `fetch` cannot see them. The probe reports this; the fallback is to walk ids with the live page
+  open (slower, and the script says so rather than pretending it worked).
+- **The total question count must be discoverable** from the page text ("Question 12 of 355") or
+  from `MAX_QUESTIONS` in the config block. Without one of those it stops.
+- **Same free/paid split applies**: whatever the account can open is what you get.
+- **Examprepper is not an official source.** Every item it produces arrives `pending` and must be
+  verified against official documentation before it can be graded.
