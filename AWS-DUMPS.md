@@ -93,13 +93,33 @@ It **probes before extracting** and prints what it found (`answerVisible`, revea
 questions, image count). If the markup differs from what it expects, it says so instead of
 downloading an empty bank — paste that probe line back and the selectors get adjusted.
 
-**Known limits, up front:**
+### How the reveal and the traversal work (v2)
 
-- **Answers may not be in the fetched HTML.** If the site renders them on click, a plain
-  `fetch` cannot see them. The probe reports this; the fallback is to walk ids with the live page
-  open (slower, and the script says so rather than pretending it worked).
-- **The total question count must be discoverable** from the page text ("Question 12 of 355") or
-  from `MAX_QUESTIONS` in the config block. Without one of those it stops.
-- **Same free/paid split applies**: whatever the account can open is what you get.
-- **Examprepper is not an official source.** Every item it produces arrives `pending` and must be
-  verified against official documentation before it can be graded.
+v1 handled the "Show Answer" click only on the page you had open, then used `fetch` + `DOMParser`
+for everything else. **A DOMParser document is inert** — clicking a node inside it runs nothing —
+so if examprepper renders answers on click, v1 would have written a bank of questions with no
+keys and still called it a success. v2 fixes both problems:
+
+| Strategy | Used when | What it does |
+|---|---|---|
+| **iframe** (default) | first attempt for every question | loads the question same-origin in a hidden iframe, **clicks the reveal button inside that iframe**, polls until the answer markers appear, then reads the iframe DOM |
+| **popup** | CSP blocked the iframe (`X-Frame-Options` / `frame-ancestors`) | same flow in a real window, closed afterwards |
+| **fetch** | last resort | fastest, but only accepted if the answer is already in the HTML; otherwise the result is discarded rather than saved without a key |
+
+`MODE = "auto"` tries iframe → popup → fetch **and never accepts a keyless result** if a later
+strategy produced one.
+
+**Traversal does not need a printed total.** It follows the site's own "Next" control when one is
+present, otherwise it walks question numbers upward and stops after **4 consecutive failures**
+(end of exam, or rate limiting). `START_AT` resumes a long run, `MAX_QUESTIONS` caps it, and the
+**"Stop & save what we have"** button writes out everything captured so far — so a 300-question
+exam can be collected in several sittings.
+
+Progress notes, honestly:
+
+- Each item is logged as `ok · options=4 · answer=B · clicked "Show Answer"`, so a run that
+  reveals nothing is visible line by line rather than at the end.
+- Items that came back **without an answer key are listed in `skipped` and counted in
+  `census.withoutAnswer`**; they stay study-only.
+- Everything still arrives `pending` and must be verified against official documentation before
+  it can be graded.

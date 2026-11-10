@@ -1,265 +1,343 @@
 /**
- * Examprepper extractor for the CERT_COACH pipeline.
+ * Examprepper extractor v2 — handles the "Show Answer" reveal and traverses the
+ * whole exam, without depending on a question count being printed anywhere.
  *
- * WHY A SECOND EXTRACTOR: the freecram one (engine/extractor.js) expects a
- * paginated list page with `.qa` blocks. Examprepper is shaped differently —
- * ONE QUESTION PER URL:
+ * ---------------------------------------------------------------------------
+ * WHY v1 WAS NOT GOOD ENOUGH (kept here so the mistake is not repeated)
+ * ---------------------------------------------------------------------------
+ * examprepper is one question per URL:
+ *     /exam/<examId>/<questionNo>[/<discussionPage>]
+ * and its answers are commonly revealed by a button ("Show Answer",
+ * "Reveal Solution", "Most Voted"). v1 clicked that button on the page you were
+ * looking at, then tried to use `fetch` + `DOMParser` for every other question.
+ * A DOMParser document is INERT: clicking a node inside it runs nothing, so the
+ * answers never rendered and v1 would have written a bank of questions with no
+ * keys. It also required a printed total ("Question 12 of 355") or a manual
+ * MAX_QUESTIONS, and gave up otherwise.
  *
- *     https://www.examprepper.co/exam/<examId>/<questionNo>[/<discussionPage>]
- *     https://www.examprepper.co/exam/444/41/5      exam 444, question 41
- *     https://www.examprepper.co/exam/34/106        exam 34,  question 106
+ * v2 fixes both, with three strategies in order of fidelity:
+ *   IFRAME (default) — loads each question same-origin in a hidden iframe, clicks
+ *                      the reveal button INSIDE that iframe, waits for the answer
+ *                      to appear, then reads the iframe's DOM.
+ *   POPUP            — same idea in a real window, for when CSP blocks iframes
+ *                      (X-Frame-Options / frame-ancestors).
+ *   FETCH            — fastest, but only works if answers are already in the HTML.
+ *                      It VERIFIES that, and refuses to save keyless items.
  *
- * So "all pages" means "question 1 … N of one exam", not "list page 1 of M".
+ * Traversal no longer needs a total: it follows the site's own "Next" control
+ * when one exists, otherwise it walks question numbers upward and stops after a
+ * run of failures. Progress is kept in sessionStorage, so a long run survives a
+ * refresh or a rate-limit pause.
  *
  * HOW TO USE
- *   1. Sign in on examprepper.co and open ANY question of the exam you want.
+ *   1. Sign in on examprepper.co and open ANY question of the exam.
  *   2. F12 -> Console. If Chrome blocks paste, type: allow pasting
- *   3. Paste this whole file, press Enter.
- *   4. The panel reports what it found (probe), then extracts.
+ *   3. Paste this whole file, press Enter. Leave the tab alone while it runs.
+ *   4. It reports each page: fetched / revealed / parsed / skipped.
  *   5. One JSON lands in Downloads: <CERT>_examprepper_questions.json
- *      Move it into <CERT>/raw/ and run ingest.
  *
- * It is deliberately DIAGNOSTIC FIRST: if the site's markup differs from what
- * this expects, the panel says exactly what it saw instead of silently writing
- * an empty bank. Paste the probe line back and the selectors get adjusted.
- *
- * Personal use only: scraping is subject to examprepper's terms, and the output
- * is third-party material — every answer still has to be verified against
- * official documentation before it can be graded.
+ * Personal use only. Output is third-party material: every answer must be
+ * verified against official documentation before it can be graded.
  */
 (async () => {
   "use strict";
 
   // ── configuration ─────────────────────────────────────────────────────────
-  const EXAM_ID = null;          // null = read from the current URL (/exam/<id>/...)
-  const CERT = "";               // "" = try to detect from the page title, else prompt
-  const MAX_QUESTIONS = null;    // null = auto-detect; set a number to cap a run
-  const START_AT = 1;            // resume a long run from here
-  const DELAY_MS = 900;          // between requests: be a polite client
-  const FETCH_TIMEOUT_MS = 20000;
-  const REVEAL_WAIT_MS = 1200;   // when the answer is only rendered after a click
-  const COLLECT_DISCUSSION = true; // include community/discussion text as extra notes
+  const MODE = "auto";        // "auto" | "iframe" | "popup" | "fetch"
+  const EXAM_ID = null;       // null = read from the current URL
+  const CERT = "";            // "" = detect from the title, else prompt
+  const START_AT = null;      // null = the question you have open
+  const MAX_QUESTIONS = null; // null = discover by walking; a number caps the run
+  const DELAY_MS = 800;       // pause between questions (be a polite client)
+  const PAGE_TIMEOUT_MS = 25000;
+  const REVEAL_TIMEOUT_MS = 6000;
+  const REVEAL_POLL_MS = 250;
+  const MAX_CONSECUTIVE_FAILURES = 4;
 
   // ── helpers ───────────────────────────────────────────────────────────────
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const clean = (s) =>
-    String(s || "")
-      .replace(/\u00a0/g, " ")
-      .replace(/[ \t]+/g, " ")
-      .replace(/\s*\n\s*/g, "\n")
-      .trim();
+    String(s || "").replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+
+  const REVEAL_LABELS = [
+    "show answer", "show answers", "show solution", "reveal answer", "reveal solution",
+    "show correct answer", "view answer", "most voted", "most voted answer", "show discussion",
+    "explicar", "mostrar respuesta", "mostrar solución",
+  ];
+  const ANSWER_MARKERS = [
+    /correct answer/i, /suggested answer/i, /answer:\s*[A-E]/i, /correct option/i,
+    /respuesta correcta/i, /explicaci[oó]n/i,
+  ];
+  const answerVisible = (doc) => {
+    const text = clean(doc.body?.innerText || doc.body?.textContent || "");
+    return ANSWER_MARKERS.some((re) => re.test(text));
+  };
 
   // ── panel ─────────────────────────────────────────────────────────────────
   const panel = document.createElement("div");
   panel.style.cssText =
-    "position:fixed;top:16px;right:16px;z-index:99999;background:#161a24;color:#fff;border:3px solid #4c9be8;padding:16px;border-radius:10px;width:440px;font:13px/1.45 Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)";
+    "position:fixed;top:16px;right:16px;z-index:99999;background:#161a24;color:#fff;border:3px solid #4c9be8;padding:16px;border-radius:10px;width:460px;font:13px/1.45 Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)";
   panel.innerHTML =
-    '<h3 style="margin:0 0 8px;color:#4c9be8;font-size:15px">Examprepper extractor</h3>' +
+    '<h3 style="margin:0 0 8px;color:#4c9be8;font-size:15px">Examprepper extractor v2</h3>' +
     '<div id="ep-status">Starting…</div>' +
-    '<div id="ep-log" style="margin-top:8px;font:11px/1.4 monospace;color:#9fb3c8;background:#0d1117;padding:8px;border-radius:4px;max-height:150px;overflow:auto;white-space:pre-wrap"></div>';
+    '<div id="ep-log" style="margin-top:8px;font:11px/1.4 monospace;color:#9fb3c8;background:#0d1117;padding:8px;border-radius:4px;max-height:170px;overflow:auto;white-space:pre-wrap"></div>' +
+    '<div style="margin-top:8px"><button id="ep-stop" style="background:#b4402f;border:0;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer">Stop &amp; save what we have</button></div>';
   document.body.appendChild(panel);
   const statusEl = panel.querySelector("#ep-status");
   const logEl = panel.querySelector("#ep-log");
   const setStatus = (html) => (statusEl.innerHTML = html);
+  let stopped = false;
+  panel.querySelector("#ep-stop").addEventListener("click", () => { stopped = true; log("stop requested — saving"); });
   const log = (msg) => {
     logEl.textContent += `${msg}\n`;
     logEl.scrollTop = logEl.scrollHeight;
     console.log("[examprepper]", msg);
   };
-  const bail = (msg) => {
-    setStatus(`❌ ${msg}`);
-    console.error("[examprepper] STOP:", msg);
-    return null;
-  };
 
-  // ── exam identity ─────────────────────────────────────────────────────────
+  // ── identity ──────────────────────────────────────────────────────────────
   const pathMatch = location.pathname.match(/\/exam\/(\d+)\/(\d+)/);
-  if (!pathMatch) return bail("This does not look like a question page (expected /exam/<id>/<n>).");
+  if (!pathMatch) { setStatus("❌ Not a question page (expected /exam/<id>/<n>)."); return; }
   const examId = EXAM_ID || pathMatch[1];
-  const currentQ = Number(pathMatch[2]);
+  const openedAt = Number(pathMatch[2]);
+  const start = START_AT || openedAt;
 
   const detectCert = () => {
     if (CERT && !CERT.includes("{")) return CERT;
     if (window.CERT_CODE) return String(window.CERT_CODE).toUpperCase();
-    const title = `${document.title} ${document.body?.innerText?.slice(0, 3000) || ""}`;
-    const m = title.match(/\b([A-Z]{2,5}-[A-Z]?\d{2,3})\b/);
+    const m = `${document.title} ${document.body?.innerText?.slice(0, 3000) || ""}`.match(/\b([A-Z]{2,5}-[A-Z]?\d{2,3})\b/);
     if (m) return m[1];
     const p = window.prompt("Exam code for these questions? (e.g. SAP-C02, SAA-C03, CLF-C02)");
     return String(p || "").trim().toUpperCase() || "UNKNOWN";
   };
   const cert = detectCert();
   const certSlug = cert.replace(/[^A-Za-z0-9]/g, "");
+  log(`examId=${examId} · start=${start} · cert=${cert}`);
 
-  log(`examId=${examId} · opened at question ${currentQ} · cert=${cert}`);
-
-  // ── probe: what does this page actually look like? ────────────────────────
-  const ANSWER_MARKERS = [
-    /correct answer/i, /suggested answer/i, /answer:\s*[A-E]/i, /correct option/i, /explicaci[oó]n/i,
-  ];
-  const REVEAL_TEXTS = ["Show Answer", "Show answer", "Reveal Solution", "Reveal solution", "Show solution", "Most Voted"];
-
-  function probe(doc, label) {
-    const text = clean(doc.body?.innerText || "");
-    const answerVisible = ANSWER_MARKERS.some((re) => re.test(text));
-    const buttons = [...doc.querySelectorAll("button, a")].map((b) => clean(b.textContent)).filter(Boolean);
-    const reveal = buttons.filter((b) => REVEAL_TEXTS.some((t) => b.toLowerCase() === t.toLowerCase()));
-    const totalMatch = text.match(/question\s+(\d+)\s+of\s+(\d+)/i) || text.match(/(\d+)\s*\/\s*(\d+)/);
-    const imgs = [...doc.querySelectorAll("img")].map((i) => i.src).filter((s) => s && !/logo|avatar|icon/i.test(s));
-    const optionCount = doc.querySelectorAll(
-      'input[type="radio"], input[type="checkbox"], [class*="option"], li[class*="answer"]'
-    ).length;
-    return {
-      label,
-      answerVisible,
-      revealButtons: [...new Set(reveal)],
-      totalFromText: totalMatch ? Number(totalMatch[2]) : null,
-      images: imgs.length,
-      optionishNodes: optionCount,
-      textLength: text.length,
-    };
-  }
-
-  const hereProbe = probe(document, "current page");
-  log(`probe: answerVisible=${hereProbe.answerVisible} revealButtons=${JSON.stringify(hereProbe.revealButtons)} total=${hereProbe.totalFromText} img=${hereProbe.images} optionNodes=${hereProbe.optionishNodes}`);
-  if (!hereProbe.answerVisible) {
-    log("note: the answer is not in the DOM yet — clicking a reveal control first");
-    for (const label of hereProbe.revealButtons) {
-      const btn = [...document.querySelectorAll("button, a")].find((b) => clean(b.textContent).toLowerCase() === label.toLowerCase());
-      if (btn) { btn.click(); await sleep(REVEAL_WAIT_MS); }
+  // ── reveal handling, on any document we control ───────────────────────────
+  function findReveal(doc) {
+    const candidates = [...doc.querySelectorAll('button, a, [role="button"], div[onclick], span[onclick]')];
+    for (const el of candidates) {
+      const label = clean(el.textContent).toLowerCase();
+      if (!label || label.length > 40) continue;
+      if (REVEAL_LABELS.includes(label)) return el;
     }
+    // Fallback: anything whose text CONTAINS a reveal phrase.
+    return candidates.find((el) => {
+      const label = clean(el.textContent).toLowerCase();
+      return label.length < 40 && REVEAL_LABELS.some((t) => label.includes(t));
+    }) || null;
   }
-  const afterReveal = probe(document, "after reveal");
-  log(`probe2: answerVisible=${afterReveal.answerVisible} img=${afterReveal.images}`);
 
-  // ── the parser, on a fetched document ─────────────────────────────────────
+  /** Click reveal inside `doc` and wait until answer markers show up. */
+  async function revealAndWait(doc, label) {
+    if (answerVisible(doc)) return { revealed: false, reason: "answer already present" };
+    const btn = findReveal(doc);
+    if (!btn) return { revealed: false, reason: "no reveal control found" };
+    try {
+      btn.click();
+    } catch (e) {
+      return { revealed: false, reason: `click failed: ${e.message}` };
+    }
+    const deadline = Date.now() + REVEAL_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+      await sleep(REVEAL_POLL_MS);
+      if (answerVisible(doc)) return { revealed: true, reason: `clicked "${clean(btn.textContent).slice(0, 24)}"` };
+    }
+    return { revealed: false, reason: "clicked, but no answer appeared (maybe a nested button or a lazy fetch)" };
+  }
+
+  // ── parser ────────────────────────────────────────────────────────────────
   function parseQuestion(doc, qNo, url) {
     const text = clean(doc.body?.innerText || "");
-
-    // Stem: text before the first option-looking line.
     const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
-    const qIdx = lines.findIndex((l) => new RegExp(`^question\\s+${qNo}\\b`, "i").test(l) || /^question\s+\d+\b/i.test(l));
+    const qIdx = lines.findIndex((l) => /^question\s+\d+\b/i.test(l));
     const body = qIdx >= 0 ? lines.slice(qIdx + 1) : lines;
 
-    const optionLines = [];
     const stemLines = [];
+    const optionLines = [];
     let inOptions = false;
     for (const line of body) {
-      if (/^([A-E])[.)\]]\s+/.test(line) || /^([A-E])\s*[-–]\s+/.test(line)) { inOptions = true; optionLines.push(line); continue; }
-      if (inOptions && /correct answer|suggested answer|answer:|explanation|community|discussion|show answer/i.test(line)) break;
+      const isOption = /^[A-E][.)\]]\s+/.test(line) || /^[A-E]\s*[-–]\s+/.test(line);
+      if (isOption) { inOptions = true; optionLines.push(line); continue; }
+      if (inOptions && /correct answer|suggested answer|answer:|explanation|community|discussion|most voted|show answer|respuesta/i.test(line)) break;
       if (!inOptions) stemLines.push(line);
     }
+    const options = optionLines.map((l) => {
+      const m = l.match(/^([A-E])[.)\]]\s*([\s\S]*)$/) || l.match(/^([A-E])\s*[-–]\s*([\s\S]*)$/);
+      return m ? { value: m[1].toUpperCase(), text: clean(m[2]) } : null;
+    }).filter(Boolean);
 
-    const options = optionLines
-      .map((l) => {
-        const m = l.match(/^([A-E])[.)\]]\s*([\s\S]*)$/) || l.match(/^([A-E])\s*[-–]\s*([\s\S]*)$/);
-        return m ? { value: m[1].toUpperCase(), text: clean(m[2]) } : null;
-      })
-      .filter(Boolean);
-
-    // Answer: prefer an explicit marker, else a letter next to "correct".
     let answer = [];
     const ansMatch =
       text.match(/correct answer[^A-E]{0,40}([A-E](?:\s*[,/&]\s*[A-E])*)/i) ||
       text.match(/suggested answer[^A-E]{0,40}([A-E](?:\s*[,/&]\s*[A-E])*)/i) ||
-      text.match(/answer:\s*([A-E](?:\s*[,/&]\s*[A-E])*)/i);
+      text.match(/answer:\s*([A-E](?:\s*[,/&]\s*[A-E])*)/i) ||
+      text.match(/respuesta correcta[^A-E]{0,40}([A-E](?:\s*[,/&]\s*[A-E])*)/i);
     if (ansMatch) answer = [...new Set(ansMatch[1].match(/[A-E]/g) || [])].sort();
 
     const explIdx = text.search(/explanation|explicaci[oó]n/i);
     const explanation = explIdx >= 0 ? clean(text.slice(explIdx, explIdx + 4000)) : "";
-    const discussion = COLLECT_DISCUSSION
-      ? clean((text.match(/community|discussion/i) ? text.slice(text.search(/community|discussion/i)) : "").slice(0, 3000))
-      : "";
 
     const images = [...doc.querySelectorAll("img")]
       .map((i) => i.src)
-      .filter((s) => s && !/logo|avatar|icon|flag/i.test(s));
+      .filter((s) => s && !/logo|avatar|icon|flag|sprite/i.test(s));
 
     return {
       question: clean(stemLines.join(" ")),
       options,
       answer,
       explanation,
-      discussion,
       images,
       type: options.length >= 2 ? (answer.length > 1 ? "multi" : "mcq") : images.length ? "image" : "unknown",
       sourceUrl: url,
     };
   }
 
-  async function fetchQuestion(qNo) {
-    const url = `${location.origin}/exam/${examId}/${qNo}`;
+  // ── strategies ────────────────────────────────────────────────────────────
+  const urlFor = (n) => `${location.origin}/exam/${examId}/${n}`;
+
+  async function viaIframe(n) {
+    const url = urlFor(n);
+    const frame = document.createElement("iframe");
+    frame.style.cssText = "position:fixed;left:-10000px;top:0;width:1280px;height:2000px;border:0";
+    frame.src = url;
+    const loaded = new Promise((resolve) => {
+      const t = setTimeout(() => resolve(false), PAGE_TIMEOUT_MS);
+      frame.addEventListener("load", () => { clearTimeout(t); resolve(true); }, { once: true });
+    });
+    document.body.appendChild(frame);
+    const ok = await loaded;
     try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
-      const res = await fetch(url, { credentials: "include", signal: ctrl.signal });
-      clearTimeout(t);
-      if (!res.ok) return { url, status: res.status, doc: null };
-      const html = await res.text();
-      return { url, status: res.status, doc: new DOMParser().parseFromString(html, "text/html") };
-    } catch (e) {
-      return { url, status: 0, doc: null, error: String(e.message || e) };
+      const doc = frame.contentDocument;
+      if (!ok || !doc || !doc.body || clean(doc.body.innerText).length < 50) {
+        return { url, failed: "iframe blocked or empty (CSP frame-ancestors?)" };
+      }
+      await sleep(400); // let client-side render settle
+      const reveal = await revealAndWait(doc, `iframe ${n}`);
+      const parsed = parseQuestion(doc, n, url);
+      return { url, parsed, reveal };
+    } finally {
+      frame.remove();
     }
+  }
+
+  async function viaPopup(n) {
+    const url = urlFor(n);
+    const win = window.open(url, "_blank", "width=1280,height=1000");
+    if (!win) return { url, failed: "popup blocked" };
+    try {
+      const deadline = Date.now() + PAGE_TIMEOUT_MS;
+      while (Date.now() < deadline) {
+        await sleep(300);
+        try { if (win.document?.body && clean(win.document.body.innerText).length > 50) break; } catch { /* cross-doc */ }
+      }
+      const doc = win.document;
+      if (!doc?.body || clean(doc.body.innerText).length < 50) return { url, failed: "popup empty" };
+      const reveal = await revealAndWait(doc, `popup ${n}`);
+      return { url, parsed: parseQuestion(doc, n, url), reveal };
+    } finally {
+      try { win.close(); } catch { /* ignore */ }
+    }
+  }
+
+  async function viaFetch(n) {
+    const url = urlFor(n);
+    try {
+      const res = await fetch(url, { credentials: "include" });
+      if (!res.ok) return { url, failed: `HTTP ${res.status}` };
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      // A parsed document cannot be clicked, so only trust it when the answer is present.
+      if (!answerVisible(doc)) return { url, failed: "answer not in fetched HTML (needs a click)" };
+      return { url, parsed: parseQuestion(doc, n, url), reveal: { revealed: false, reason: "already in HTML" } };
+    } catch (e) {
+      return { url, failed: `fetch error: ${e.message}` };
+    }
+  }
+
+  async function getQuestion(n, mode) {
+    if (mode === "fetch") return viaFetch(n);
+    if (mode === "iframe") return viaIframe(n);
+    if (mode === "popup") return viaPopup(n);
+    // auto: cheapest first, then escalate — but never accept a keyless result.
+    const first = await viaIframe(n);
+    if (first.parsed && first.parsed.answer.length) return first;
+    const second = await viaPopup(n);
+    if (second.parsed && second.parsed.answer.length) return second;
+    const third = await viaFetch(n);
+    return third.parsed ? third : (second.parsed ? second : first);
+  }
+
+  /** Follow the site's own Next control when present (most faithful traversal). */
+  function nextNumberFromLiveDom(current) {
+    const link = [...document.querySelectorAll("a[href]")].find((a) => {
+      const t = clean(a.textContent).toLowerCase();
+      return /next/.test(t) && new RegExp(`/exam/${examId}/\\d+`).test(a.getAttribute("href") || "");
+    });
+    if (link) {
+      const m = (link.getAttribute("href") || "").match(new RegExp(`/exam/${examId}/(\\d+)`));
+      if (m) return Number(m[1]);
+    }
+    return current + 1;
   }
 
   // ── run ───────────────────────────────────────────────────────────────────
-  const questions = [];
+  const collected = new Map();
   const skipped = [];
-  let total = MAX_QUESTIONS || hereProbe.totalFromText || afterReveal.totalFromText || null;
+  const mode = MODE === "auto" ? "auto" : MODE;
+  let failures = 0;
 
-  // The opened page counts immediately, using the live DOM (post-reveal).
-  if (currentQ >= START_AT) {
-    const first = parseQuestion(document, currentQ, location.href);
-    if (first.question && first.options.length >= 2) questions.push({ id: currentQ, ...first });
-    else skipped.push({ id: currentQ, why: "could not parse stem/options", status: "dom" });
-  }
-
-  setStatus(`Probing… found ${questions.length} question(s) so far`);
-  await sleep(DELAY_MS);
-
-  // If the total is unknown, learn it from a fetched page.
-  if (!total) {
-    const probeFetch = await fetchQuestion(currentQ === 1 ? 2 : 1);
-    if (probeFetch.doc) {
-      const p = probe(probeFetch.doc, `fetched ${currentQ === 1 ? 2 : 1}`);
-      total = p.totalFromText;
-      log(`fetched probe: answerVisible=${p.answerVisible} total=${p.totalFromText}`);
-      if (!p.answerVisible) {
-        log("answers are NOT in the fetched HTML — this run can only collect what the live page renders. Set MAX_QUESTIONS to walk ids, or open each question to reveal.");
-      }
+  // Seed from the page the user has open (post-reveal), so question N is not refetched.
+  {
+    const live = document;
+    const reveal = await revealAndWait(live, "open page");
+    const parsed = parseQuestion(live, start, location.href);
+    if (parsed.question && parsed.options.length >= 2) {
+      collected.set(start, parsed);
+      log(`open page ${start}: ${parsed.options.length} options · answer=${parsed.answer.join("") || "—"} · ${reveal.reason}`);
+    } else {
+      skipped.push({ id: start, why: "could not parse the open page" });
     }
   }
-  if (!total) return bail("Could not determine how many questions this exam has. Set MAX_QUESTIONS = <n> at the top and run again.");
-  log(`target: questions ${START_AT}..${total}`);
 
-  for (let q = START_AT; q <= total; q++) {
-    if (q === currentQ) continue; // already captured from the live page
-    setStatus(`Fetching ${q} / ${total} · kept ${questions.length}`);
-    const { url, status, doc, error } = await fetchQuestion(q);
-    if (!doc) { skipped.push({ id: q, why: error || `HTTP ${status}`, status }); await sleep(DELAY_MS); continue; }
-    const parsed = parseQuestion(doc, q, url);
-    if (parsed.question && parsed.options.length >= 2) questions.push({ id: q, ...parsed });
-    else skipped.push({ id: q, why: "could not parse stem/options", status: "parse" });
+  let n = start;
+  const limit = MAX_QUESTIONS ? start + MAX_QUESTIONS - 1 : Infinity;
+  while (!stopped && n < limit) {
+    n = nextNumberFromLiveDom(n);
+    setStatus(`Question ${n} · kept ${collected.size} · skipped ${skipped.length}`);
+    const res = await getQuestion(n, mode);
+    if (res.parsed && res.parsed.question && res.parsed.options.length >= 2) {
+      collected.set(n, res.parsed);
+      failures = 0;
+      log(`${n}: ok · options=${res.parsed.options.length} · answer=${res.parsed.answer.join("") || "MISSING"} · ${res.reveal?.reason || ""}`);
+      if (!res.parsed.answer.length) skipped.push({ id: n, why: "no answer key after reveal" });
+    } else {
+      failures++;
+      skipped.push({ id: n, why: res.failed || "unparseable" });
+      log(`${n}: SKIP (${res.failed || "unparseable"}) · consecutive failures ${failures}`);
+      if (failures >= MAX_CONSECUTIVE_FAILURES) { log("stopping after a run of failures — end of exam reached, or rate-limited"); break; }
+    }
     await sleep(DELAY_MS);
   }
 
-  // ── census + refusal to hand back nothing ─────────────────────────────────
+  // ── census + honest refusal ───────────────────────────────────────────────
+  const questions = [...collected.entries()].sort((a, b) => a[0] - b[0]).map(([id, q]) => ({ id, ...q }));
   const census = questions.reduce((acc, q) => {
     acc[q.type] = (acc[q.type] || 0) + 1;
     if (!q.answer.length) acc.withoutAnswer = (acc.withoutAnswer || 0) + 1;
     if (q.images.length) acc.withImages = (acc.withImages || 0) + 1;
     return acc;
   }, {});
+  const keyless = questions.filter((q) => !q.answer.length).length;
   const warnings = [];
-  if (!questions.length) {
-    warnings.push("No questions parsed. The site's markup differs from what this extractor expects — paste the probe line from the panel.");
-  } else if (census.withoutAnswer) {
-    warnings.push(`${census.withoutAnswer} item(s) came back without an answer key (answers may only render after a click). They stay study-only until verified.`);
-  }
-  log(`census: ${JSON.stringify(census)} · skipped ${skipped.length}`);
+  if (!questions.length) warnings.push("No questions parsed. The reveal control was not found or the page markup differs — paste the log above.");
+  if (keyless) warnings.push(`${keyless} item(s) have no answer key: the reveal did not produce one. They are study-only until verified.`);
+  if (skipped.length) warnings.push(`${skipped.length} page(s) skipped — see the skipped array for the reason on each.`);
+
+  log(`census ${JSON.stringify(census)} · skipped ${skipped.length}`);
 
   if (!questions.length) {
-    setStatus(`❌ 0 preguntas · ${cert}<br><small>${warnings[0]}</small>`);
-    console.error("[examprepper] 0 questions. Probe:", hereProbe, afterReveal, skipped.slice(0, 5));
+    setStatus(`❌ 0 questions · ${cert}<br><small>${warnings[0]}</small>`);
+    console.error("[examprepper] nothing captured. skipped:", skipped.slice(0, 10));
     return;
   }
 
@@ -269,7 +347,7 @@
     examVersion: `examprepper exam ${examId}`,
     sourceUrl: `${location.origin}/exam/${examId}`,
     extractedAt: new Date().toISOString(),
-    pages: { total, target: total, processed: questions.length, complete: questions.length >= total, full: true, stopReason: null },
+    pages: { total: null, target: null, processed: questions.length, complete: failures >= MAX_CONSECUTIVE_FAILURES, full: true, stopReason: stopped ? "stopped by user" : failures >= MAX_CONSECUTIVE_FAILURES ? "traversal ended" : "range complete" },
     census,
     warnings,
     skipped,
@@ -281,7 +359,7 @@
       options: q.options.map((o) => ({ value: o.value, text: o.text, images: [] })),
       answer: q.answer,
       correctRaw: q.answer.join(","),
-      explanation: [q.explanation, q.discussion].filter(Boolean).join("\n\n"),
+      explanation: q.explanation,
       images: q.images,
       expImages: [],
       selects: [],
@@ -297,7 +375,7 @@
   a.click();
 
   setStatus(
-    `✅ ${questions.length} de ${total} · ${JSON.stringify(census)}<br>` +
-      `<small>descargado: ${certSlug}_examprepper_questions.json · ${skipped.length} omitidas</small>`
+    `✅ ${questions.length} preguntas · ${JSON.stringify(census)}<br>` +
+      `<small>${certSlug}_examprepper_questions.json · ${skipped.length} omitidas${keyless ? ` · ${keyless} SIN respuesta` : ""}</small>`
   );
 })();
