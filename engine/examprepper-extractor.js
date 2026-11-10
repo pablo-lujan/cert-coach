@@ -1,5 +1,5 @@
 /**
- * Examprepper extractor v4 — NO iframes, NO second probe. It drives the page you
+ * Examprepper extractor v5 — NO iframes, NO second probe. It drives the page you
  * are already on and reports, per question, exactly what it parsed.
  *
  * WHY v3 FAILED (from the real run):
@@ -24,13 +24,13 @@
  *   1. Open page 1 of the exam while signed in, e.g. /exam/34/1
  *   2. F12 -> Console, paste this file, Enter
  *   3. Leave the tab alone. It walks pages, clicking Next, and downloads one JSON.
- *   4. Smoke default is 3 pages. Set MAX_PAGES = null for the whole exam.
+ *   4. Walks the whole exam by default. Set MAX_PAGES = 3 for a smoke test.
  */
 (async () => {
   "use strict";
 
   // ── configuration ─────────────────────────────────────────────────────────
-  const MAX_PAGES = 3;          // ← smoke test. null = walk until Next stops advancing.
+  const MAX_PAGES = null;       // null = whole exam (106 pages). Set 3 for a smoke test.
   const DELAY_MS = 600;         // between pages
   const REVEAL_WAIT_MS = 1200;  // after clicking Show Answer
   const NAV_TIMEOUT_MS = 20000; // waiting for the next page to render
@@ -46,7 +46,7 @@
   panel.style.cssText =
     "position:fixed;top:16px;right:16px;z-index:99999;background:#161a24;color:#fff;border:3px solid #4c9be8;padding:16px;border-radius:10px;width:480px;font:13px/1.45 Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5)";
   panel.innerHTML =
-    '<h3 style="margin:0 0 8px;color:#4c9be8;font-size:15px">Examprepper extractor v4</h3>' +
+    '<h3 style="margin:0 0 8px;color:#4c9be8;font-size:15px">Examprepper extractor v5</h3>' +
     '<div id="ep-status">Starting…</div>' +
     '<div id="ep-log" style="margin-top:8px;font:11px/1.4 monospace;color:#9fb3c8;background:#0d1117;padding:8px;border-radius:4px;max-height:190px;overflow:auto;white-space:pre-wrap"></div>' +
     '<div style="margin-top:8px"><button id="ep-stop" style="background:#b4402f;border:0;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer">Stop &amp; save</button></div>';
@@ -231,6 +231,10 @@
       if (ok) {
         parsed.push({ question, options, answer, explanation: textParsed.explanation, type: options.length >= 2 ? (answer.length > 1 ? "multi" : "mcq") : "unknown", page: pageNo });
         log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"}${answer.length ? "" : ' raw="' + short(raw, 80) + '"'}`);
+        if (!answer.length) {
+          // Keep the evidence: the downloaded JSON then explains its own misses.
+          debug.push({ page: pageNo, q: i + 1, why: "no answer found", text: clean(raw).slice(0, 1800) });
+        }
       } else {
         log(`p${pageNo} q${i + 1}: FAILED opts=${options.length} raw="${short(raw, 90)}"`);
       }
@@ -267,6 +271,7 @@
   // ── run ───────────────────────────────────────────────────────────────────
   const questions = [];
   const perPage = [];
+  const debug = [];       // full text of items we could not read an answer from
   let pages = 0;
 
   while (!stopped) {
@@ -277,6 +282,10 @@
     questions.push(...res.parsed);
     pages++;
 
+    if (!res.itemCount) {
+      log("stopping: no questions on this page (login bounce or end of exam)");
+      break;
+    }
     if (MAX_PAGES != null && pages >= MAX_PAGES) { log(`stopping after ${MAX_PAGES} page(s) (smoke test)`); break; }
     if (stopped) break;
 
@@ -311,6 +320,7 @@
     perPage,
     census,
     warnings,
+    debug,
     questions: questions.map((q, i) => ({
       id: i + 1,
       md5: null,
