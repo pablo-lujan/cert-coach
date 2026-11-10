@@ -478,6 +478,9 @@ stats.needsVision = bank.filter((q) => (q.flags || []).includes("needs_vision"))
 stats.ocr = bank.filter((q) => (q.flags || []).includes("ocr_suspect")).length;
 stats.verified = bank.filter((q) => ["confirmed", "corrected"].includes(q.verification?.status)).length;
 stats.pending = bank.filter((q) => q.verification?.status === "pending").length;
+// Recompute this too: the in-loop counter increments before overrides are applied,
+// so it reported 12 unmapped while the finished bank had none.
+stats.unmapped = bank.filter((q) => !q.node).length;
 stats.unverifiable = bank.filter((q) => q.verification?.status === "unverifiable").length;
 
 const byDomain = {};

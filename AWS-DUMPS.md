@@ -193,3 +193,22 @@ unmapped items make `validate` fail. Park incoming dumps in `<CERT>/incoming/` u
 
 `engine/examprepper-probe.js` remains useful for any *new* site shape: it prints one `EPPROBE`
 JSON line describing the DOM without changing anything.
+
+
+---
+
+## Where each AWS dump ended up (2026-11-10)
+
+| Dump | Items | Destination | State |
+|---|---|---|---|
+| `SAPC02/raw/SAPC02_questions.json` (freecram, site keys) | 459 | copied to `SAPC03/raw/SAPC02_continuing_items.json` and ingested | **15 excluded** by the official C02→C03 comparison page, **444 pending**, 0 unmapped |
+| `SAPC02/raw/SAPC02_examprepper_questions (5).json` (community votes) | 530 | **parked** | 258 of its items are absent from the freecram dump; usable later as vote-keyed coverage, needs `stabilize_ids.mjs` first |
+| `SAAC03/raw/SAAC03_questions.json` | 490 | `SAAC03/` (new workspace) | 490 pending, 0 unmapped, validate PASS |
+| `CLFC02/raw/CLFC02_questions.json` | 460 | `CLFC02/` (new workspace) | 460 pending, 0 unmapped, validate PASS |
+
+**The SAP-C02 filter is evidence-based, not guesswork.** `docs.aws.amazon.com/.../sap-03-comparison.md` lists
+three deleted skills (application upgrade path, delegating to AWS, migration-tool security) and the services
+dropped from the in-scope list (all AWS IoT, End User Computing, Media Services, CodeGuru, Lightsail, Managed
+Blockchain, Pinpoint, SES, Amplify, App Runner, Batch, CodeArtifact, Data Exchange, Device Farm, License
+Manager, Proton, Service Catalog, Wavelength). Exclusions live in `SAPC03/overrides.json` as
+`{"<md5>": {"exclude": true, "why": "..."}}`, so they are reversible and auditable.
