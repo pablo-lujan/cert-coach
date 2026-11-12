@@ -71,7 +71,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Fabric warehouse that contains the following data.The data has the following characteristics:* Each customer is assigned a unique CustomerlD value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null.You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerlD value. The solution must minimize query processing time and resources.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.",
+    "stem": "You have a Fabric warehouse that contains the following data.The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null.You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources.How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.",
     "options": [],
     "answer": [],
     "explanation": "The goal is to denormalize the data into a customer dimension with one row per distinct CustomerID, minimizing query processing time and resources. Since each customer is associated with a single SalesRegion and a single CustomerAddress, and all foreign key values are non-null, a left outer join is appropriate to ensure all customers from the Customer table are included, even if there are any unexpected missing addresses (though the problem states each customer has a single address). However, given the non-null foreign key constraint, an inner join could also work, but left outer join is safer and aligns with denormalization to ensure completeness.The join condition should link the Customer table (C) with the CustomerAddress table (CA) using CustomerID, as this ensures each customer ' s address data is included.The join with SalesRegion (SR) on SalesRegionID is already included in the query, and since each customer has a single SalesRegion, it fits the denormalization requirement.The where CA.AddressType = ' Main Office ' filter ensures only the main office address is included, which is a valid constraint for a customer dimension.Thus, the completed T-SQL statement would effectively denormalize the data while minimizing resource use by leveraging the existing relationships and constraints.",
@@ -85,7 +85,6 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "ocr_suspect",
       "explanation_noise"
     ],
     "duplicate_of": null,
@@ -192,7 +191,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant tha1 contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:REFRESH TABLE customerDoes this meet the goal?",
+    "stem": "You have a Fabric tenant that contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:REFRESH TABLE customerDoes this meet the goal?",
     "options": [
       {
         "value": "A",
@@ -314,7 +313,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named userl@fabrikam.com.You have a Fabric workspace named Workspace1 that contains a semantic model named Model! and a report named Report 1. User1@fabrikam.com has access to Report1.You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio.You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio.How should you complete the URL? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named userl@fabrikam.com.You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1.You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio.You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio.How should you complete the URL? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -1084,7 +1083,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have an Azure Data Lake Storage Gen2 account named storage! that contains a Parquet file named sales.parquet.You have a Fabric tenant that contains a workspace named Workspace1.Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer.How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet.You have a Fabric tenant that contains a workspace named Workspace1.Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer.How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "Step 1 - Read the Parquet file into a DataFramedf = spark.read.parquet( \" abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet \" ) This correctly loads the Parquet data into Spark.Step 2 - Write into the Lakehouse as a managed tableIf we want the result to be registered as a Lakehouse table and automatically appear in Lakehouse Explorer, we must:Write the data in delta format (because Fabric Lakehouse tables are Delta tables).Save the table under the tables folder, not files.So the correct code is:df.write.mode( \" overwrite \" ).format( \" delta \" ).saveAsTable( \" tables/sales \" ) Final Answer:Format: deltaSaveAsTable Path: tables/salesReferences:Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection:First dropdown # deltaSecond dropdown # tables/sales",
@@ -1785,7 +1784,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant tha1 contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:EXPLAIN TABLE customerDoes this meet the goal?",
+    "stem": "You have a Fabric tenant that contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer.When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table.You need to identify whether maintenance tasks were performed on Customer.Solution: You run the following Spark SQL statement:EXPLAIN TABLE customerDoes this meet the goal?",
     "options": [
       {
         "value": "A",
@@ -2119,7 +2118,7 @@
     "classification_overridden": true,
     "type": "multi",
     "gradeable": true,
-    "stem": "You have a Fabric workspace that contains a DirectQuery semantic model. The model queries a data source that has 500 million rows.You have a Microsoft Power Bl report named Report1 that uses the model. Report! contains visuals on multiple pages.You need to reduce the query execution time for the visuals on all the pages.What are two features that you can use? Each correct answer presents a complete solution.NOTE: Each correct answer is worth one point.",
+    "stem": "You have a Fabric workspace that contains a DirectQuery semantic model. The model queries a data source that has 500 million rows.You have a Microsoft Power Bl report named Report1 that uses the model. Report1 contains visuals on multiple pages.You need to reduce the query execution time for the visuals on all the pages.What are two features that you can use? Each correct answer presents a complete solution.NOTE: Each correct answer is worth one point.",
     "options": [
       {
         "value": "A",
@@ -3261,7 +3260,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage \" !. Workspace1 contains a lakehouse named Lakehouse1.You need to create a shortcut to storage! in Lakehouse1.Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage \" !. Workspace1 contains a lakehouse named Lakehouse1.You need to create a shortcut to storage1 in Lakehouse1.Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "When creating a shortcut to an Azure Data Lake Storage Gen2 account in a lakehouse, you should use the abfss (Azure Blob File System Secure) connection string and the dfs (Data Lake File System) endpoint. The abfss is used for secure access to Azure Data Lake Storage, and the dfs endpoint indicates that the Data Lake Storage Gen2 capabilities are to be used.",
@@ -3724,7 +3723,7 @@
     "classification_overridden": true,
     "type": "multi",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a semantic model named Model1. Model1 uses Import mode. Model1 contains a table named Orders. Orders has 100 million rows and the following fields.You need to reduce the memory used by Model! and the time it takes to refresh the model. Which two actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+    "stem": "You have a Fabric tenant that contains a semantic model named Model1. Model1 uses Import mode. Model1 contains a table named Orders. Orders has 100 million rows and the following fields.You need to reduce the memory used by Model1 and the time it takes to refresh the model. Which two actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
     "options": [
       {
         "value": "A",
@@ -4303,7 +4302,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Microsoft Power B1 semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million lows and a datetime column named OrderDateTimp.You discover that refreshing Table! takes longer than expected.You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Microsoft Power B1 semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million lows and a datetime column named OrderDateTimp.You discover that refreshing Table1 takes longer than expected.You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -4763,7 +4762,7 @@
     "classification_overridden": true,
     "type": "multi",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse named Warehousel that contains a table named Table! Tablel contains customer data.You need to implement row-level security (RLS) for Tablel. The solution must ensure that users can see only their respective data.Which two objects should you create? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric warehouse named Warehousel that contains a table named Table1 Tablel contains customer data.You need to implement row-level security (RLS) for Tablel. The solution must ensure that users can see only their respective data.Which two objects should you create? Each correct answer presents part of the solution.NOTE: Each correct selection is worth one point.",
     "options": [
       {
         "value": "A",
@@ -5028,7 +5027,7 @@
     "classification_overridden": false,
     "type": "multi",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a semantic model named Modell. Model! contains a fact table with millions of rows of shipment data.You need to enable partitioning to improve the query performance and manageability of Modell. Which two tools can you use to achieve the goal? Each correct answer presents a complete solution. NOTE: Each correct answer is worth one point.",
+    "stem": "You have a Fabric tenant that contains a semantic model named Modell. Model1 contains a fact table with millions of rows of shipment data.You need to enable partitioning to improve the query performance and manageability of Modell. Which two tools can you use to achieve the goal? Each correct answer presents a complete solution. NOTE: Each correct answer is worth one point.",
     "options": [
       {
         "value": "A",
@@ -6414,7 +6413,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You are designing a Fabric semantic model named Model! for a financial analytics workspace. Modell includes a DAX measure named Measure1 that returns total sales.You have a table named Currency that contains a column named Format. The Format column defines currency formatting strings for each record as follows: $8,880.00, ta,880.00, or yv.sve.ee.You have a report that uses the Currency column to identify which symbol and format string to display. In the report Measure1 must appear with two decimal places and the appropriate currency symbol based on the selected value in the Currency column.You create the following DAX formula.FORMAT = SELECTEDVALUE( ' Currency ' [Format])You need to ensure that Measure1 appears correctly in visuals. The solution must minimize logic duplication.What should you do?",
+    "stem": "You are designing a Fabric semantic model named Model1 for a financial analytics workspace. Modell includes a DAX measure named Measure1 that returns total sales.You have a table named Currency that contains a column named Format. The Format column defines currency formatting strings for each record as follows: $8,880.00, ta,880.00, or yv.sve.ee.You have a report that uses the Currency column to identify which symbol and format string to display. In the report Measure1 must appear with two decimal places and the appropriate currency symbol based on the selected value in the Currency column.You create the following DAX formula.FORMAT = SELECTEDVALUE( ' Currency ' [Format])You need to ensure that Measure1 appears correctly in visuals. The solution must minimize logic duplication.What should you do?",
     "options": [
       {
         "value": "A",
@@ -6733,7 +6732,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains three columns named OrderQty, ProductID and SalesOrderlD. SalesOrderDetail contains one row per combination of SalesOrderlD and ProductID.You need to calculate the proportion of the total quantity of each sales order represented by each product within the sales order.Which T-SQL statement should you run?",
+    "stem": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains three columns named OrderQty, ProductID and SalesOrderID. SalesOrderDetail contains one row per combination of SalesOrderID and ProductID.You need to calculate the proportion of the total quantity of each sales order represented by each product within the sales order.Which T-SQL statement should you run?",
     "options": [
       {
         "value": "A",
@@ -6767,7 +6766,6 @@
       "needs_vision",
       "image_options",
       "interactive_item",
-      "ocr_suspect",
       "explanation_noise",
       "reconstructed_from_vision"
     ],

@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { makeRepairer } from "../core/text-repair.mjs";
 
 const root = process.cwd();
 const cert = (process.argv[2] || "").toUpperCase();
@@ -254,6 +255,13 @@ const bank = [];
 const protectedAnswers = [];
 const stats = { total: 0, gradeable: 0, mcq: 0, multi: 0, interactive: 0, broken: 0, unmapped: 0, duplicates: 0, ocr: 0, prefixed: 0, emptyOptionText: 0, needsVision: 0, verified: 0 };
 
+// Repair structural damage from the extraction (fused SQL, OCR glyph swaps)
+// before anything is normalized. The repairer takes its vocabulary from this
+// very dump, so a substitution only happens when the corpus already spells the
+// corrected word elsewhere.
+const repairer = makeRepairer(source.arr.flatMap((q) => [q.question, q.explanation, ...(q.options || []).map((o) => o.text)]));
+const textRepairs = [];
+
 for (const q of source.arr) {
   stats.total++;
   const md5 = String(q.md5 || "").trim();
@@ -270,7 +278,7 @@ for (const q of source.arr) {
     explanation: htmlAsset.explanation,
   };
 
-  let stem = squash(q.question);
+  let stem = squash(repairer.one(q.question, { tableToo: true }));
   const options = [];
   for (const o of q.options || []) {
     if (!o || (!o.text && !o.value)) continue;
@@ -535,6 +543,7 @@ const report = {
   extractor_pages: source.payloadMeta?.pages || null,
   ...stats,
   excluded: excludedMd5s.size,
+  text_repairs: (() => { const c = {}; for (const f of repairer.fixes) c[`${f.from} → ${f.to}`] = (c[`${f.from} → ${f.to}`] || 0) + 1; return c; })(),
   answer_protected: protectedAnswers,
   removed_verified: removedVerified,
   diff,

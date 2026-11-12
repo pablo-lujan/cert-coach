@@ -65,30 +65,97 @@ function repair(text, { tableToo }) {
   return { text: s, changed: s !== before };
 }
 
+/* ── OCR repair, vocabulary-driven ────────────────────────────────────────────
+ * A dump can misread a glyph: DATABRICKSDA carries `customerjiame` where every
+ * other mention says `customer_name` ("n" read as "ji"). The repair is not a
+ * guess — it is only applied when the corrected token ALREADY EXISTS elsewhere in
+ * the same corpus, so the document supplies its own dictionary. Anything without
+ * that backing is left exactly as it was. */
+// Two OCR confusions seen in real dumps:
+//   customer_name  -> customerjiame   ("_n" read as "ji")
+//   Workspace1     -> Workspace!      ("1" read as "!")
+// Every candidate is accepted ONLY if the corrected token already exists elsewhere
+// in the same corpus, so the document supplies its own dictionary.
+const OCR_SUBS = [
+  [/ji/g, "_n"],          // customerjiame -> customer_name
+  [/ji/g, "n"],           // …if the corpus spells it without the underscore
+  [/!/g, "1"],            // Workspace! -> Workspace1, Tenant! -> Tenant1
+  [/1/g, "t"],            // tha1 -> that
+  [/1/g, "l"],            // (rare) 1 used for l
+  [/l(?=[A-Z])/g, "I"],   // CustomerlD -> CustomerID
+];
+function buildVocab(texts) {
+  const v = new Set();
+  for (const t of texts) for (const tok of String(t || "").match(/[A-Za-z_][A-Za-z0-9_]*/g) || []) v.add(tok);
+  return v;
+}
+function oneSubAway(tok, vocab) {
+  if (tok.length < 5 || vocab.has(tok)) return null;
+  const lower = [...vocab].filter((w) => w.length === tok.length);
+  let found = null, count = 0;
+  for (const w of lower) {
+    let diff = 0;
+    for (let i = 0; i < w.length && diff < 2; i++) if (w[i] !== tok[i]) diff++;
+    if (diff === 1) { found = w; count++; }
+    if (count > 1) return null; // ambiguous: never guess
+  }
+  return found;
+}
+function ocrRepair(text, vocab, stats) {
+  return String(text || "").replace(/[A-Za-z_][A-Za-z0-9_]*/g, (tok) => {
+    // takehouse -> lakehouse: one letter off a word the corpus already uses.
+    const near = /[a-z]{4,}/.test(tok) ? oneSubAway(tok, vocab) : null;
+    if (near && !/1|!/.test(tok)) { stats.push({ from: tok, to: near }); return near; }
+    if (!/ji|l[A-Z]|!|1/.test(tok)) return tok;
+    for (const [re, rep] of OCR_SUBS) {
+      const cand = tok.replace(re, rep);
+      if (cand !== tok && vocab.has(cand)) {
+        stats.push({ from: tok, to: cand });
+        return cand;
+      }
+    }
+    return tok;
+  });
+}
+
 const dump = JSON.parse(fs.readFileSync(file, "utf8"));
 const questions = Array.isArray(dump) ? dump : dump.questions || [];
 let changedStems = 0, changedOptions = 0, changedExpl = 0;
 const samples = [];
+
+const allTexts = [];
+for (const q of questions) {
+  allTexts.push(q.question, q.explanation);
+  for (const o of q.options || []) allTexts.push(o.text);
+}
+const vocab = buildVocab(allTexts);
+const ocrFixes = [];
 
 for (const q of questions) {
   const rawStem = String(q.question || "");
   // A stem gets the table rule only when it shows the pattern at least twice,
   // so an isolated "…v2X" style token is not rewritten on a hunch.
   const tableToo = count(rawStem, /([a-z]{2,})(\d{1,6})([A-Z])/g) >= 1;
-  const rs = repair(rawStem, { tableToo });
+  const ocrStem = ocrRepair(rawStem, vocab, ocrFixes);
+  if (ocrStem !== rawStem) { if (!dry) q.question = ocrStem; }
+  const rs = repair(ocrStem, { tableToo });
   if (rs.changed) {
     if (samples.length < 3) samples.push({ field: "stem", before: rawStem.slice(0, 120), after: rs.text.slice(0, 120) });
     if (!dry) q.question = rs.text;
     changedStems++;
   }
   (q.options || []).forEach((o) => {
-    const ro = repair(o.text, { tableToo: false });
+    const ocrOpt = ocrRepair(o.text, vocab, ocrFixes);
+    if (ocrOpt !== o.text) { if (!dry) o.text = ocrOpt; }
+    const ro = repair(ocrOpt, { tableToo: false });
     if (ro.changed) {
       if (!dry) o.text = ro.text;
       changedOptions++;
     }
   });
-  const re2 = repair(q.explanation, { tableToo: false });
+  const ocrExpl = ocrRepair(q.explanation, vocab, ocrFixes);
+  if (ocrExpl !== q.explanation) { if (!dry) q.explanation = ocrExpl; }
+  const re2 = repair(ocrExpl, { tableToo: false });
   if (re2.changed) {
     if (!dry) q.explanation = re2.text;
     changedExpl++;
@@ -96,4 +163,6 @@ for (const q of questions) {
 }
 
 if (!dry) fs.writeFileSync(file, JSON.stringify(dump, null, 2) + "\n", "utf8");
-console.log(JSON.stringify({ file, dry, questions: questions.length, changedStems, changedOptions, changedExpl, samples }, null, 1));
+const ocrSummary = {};
+for (const f of ocrFixes) ocrSummary[`${f.from} → ${f.to}`] = (ocrSummary[`${f.from} → ${f.to}`] || 0) + 1;
+console.log(JSON.stringify({ file, dry, questions: questions.length, ocrFixes: ocrSummary, changedStems, changedOptions, changedExpl, samples }, null, 1));

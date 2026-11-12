@@ -1521,11 +1521,11 @@
       },
       {
         "value": "C",
-        "text": "SELECT customerjiame, (order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id;"
+        "text": "SELECT customer_name, (order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id;"
       },
       {
         "value": "D",
-        "text": "SELECT customerjiame, count(order_id) FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customerjiame;"
+        "text": "SELECT customer_name, count(order_id) FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customer_name;"
       }
     ],
     "answer": [

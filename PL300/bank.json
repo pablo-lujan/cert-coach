@@ -1133,7 +1133,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You use Power Query Editor to create a query named Products. Products returns the results shown in the following table.You need to shape the data to display a single combination of ProductCategory and ProductID on each row.How should you configure the ProductlDList column? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You use Power Query Editor to create a query named Products. Products returns the results shown in the following table.You need to shape the data to display a single combination of ProductCategory and ProductID on each row.How should you configure the ProductIDList column? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "The required outcome is to shape the data to display a single combination of ProductCategory and ProductID on each row. The completed mapping shown in the answer area is correct. A visual, measure, or model relationship cannot repair the incoming tabular shape; those features operate after the query result has already been loaded. Power Query should resolve this requirement before the data enters the semantic model. The chosen transformation preserves the required rows and grain while converting the source layout into an analysis-ready table. The current skills outline describes this competency as \" Convert semi-structured data to a table \" . This keeps the query output reproducible at refresh and leaves the semantic model with the grain and schema required by the report.Microsoft Learn reference: https://learn.microsoft.com/en-us/power-query/best-practices | PL-300 objective: \" Convert semi-structured data to a table \" | Study guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
@@ -1147,7 +1147,6 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "ocr_suspect",
       "explanation_noise"
     ],
     "duplicate_of": null,
@@ -10246,7 +10245,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "Vou have a Microsoft Power BI Desktop report named Report! that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1.You need to simplify the connection to the data source for User1.Which type of file should you create?",
+    "stem": "Vou have a Microsoft Power BI Desktop report named Report1 that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1.You need to simplify the connection to the data source for User1.Which type of file should you create?",
     "options": [
       {
         "value": "A",
@@ -10969,7 +10968,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You plan to create a Power BI semantic model named Model1 that will contain data from an Azure SQL database. Model! will have the following tables.You create DimDate and DimProduct by using Import storage mode.You need to configure the storage mode for each remaining table. The solution must meet the following requirements:; The data in FactSales must be available within five minutes of being available in the source data.; The query response time for reports connected to the model must be minimized.Which storage mode should you configure for each table? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+    "stem": "You plan to create a Power BI semantic model named Model1 that will contain data from an Azure SQL database. Model1 will have the following tables.You create DimDate and DimProduct by using Import storage mode.You need to configure the storage mode for each remaining table. The solution must meet the following requirements:; The data in FactSales must be available within five minutes of being available in the source data.; The query response time for reports connected to the model must be minimized.Which storage mode should you configure for each table? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "Storage mode is a model design choice. An Import table cannot be switched back to DirectQuery in place; it must be reconnected or re-added using DirectQuery when the source and model support that mode. The key constraint is to configure the storage mode for each remaining table. The retained answer-area mapping contains the correct selections. The relevant current PL-300 study-guide bullet is \" Choose between DirectLake, DirectQuery, and Import \" . Storage mode cannot always be toggled in place; reconnecting the table in the required mode is different from changing a display or refresh setting. The chosen mode therefore satisfies both source behavior and report freshness without introducing a second unnecessary model.Microsoft Learn reference: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage- mode | PL-300 objective: \" Choose between DirectLake, DirectQuery, and Import \" | Study guide:https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300",
@@ -11229,7 +11228,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Microsoft Power BI semantic model that contains three tables named Orders, Date, and City.There is a one-to-many relationship between Date and Orders and between City and Orders.The model contains two row-level security (RLS) roles named Role1 and Role2. Role! contains the following filter.City[State Province) - \" Kentucky \"Role2 contains the following filter,Date[Calendar Year] = 2020If a user is a member of both Role1 and Role2. what data will they see in a report that uses the model?",
+    "stem": "You have a Microsoft Power BI semantic model that contains three tables named Orders, Date, and City.There is a one-to-many relationship between Date and Orders and between City and Orders.The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter.City[State Province) - \" Kentucky \"Role2 contains the following filter,Date[Calendar Year] = 2020If a user is a member of both Role1 and Role2. what data will they see in a report that uses the model?",
     "options": [
       {
         "value": "A",
@@ -17610,7 +17609,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You are creating a report in Power BI Desktop. You load a data extract that includes a free text field named coll. You need to analyze the frequency distribution of the string lengths in col1. The solution must not affect the size of the model. What should you do?",
+    "stem": "You are creating a report in Power BI Desktop. You load a data extract that includes a free text field named coll. You need to analyze the frequency distribution of the string lengths in coll. The solution must not affect the size of the model. What should you do?",
     "options": [
       {
         "value": "A",
