@@ -624,8 +624,48 @@ function renderPath() {
   row.append(tb);
   go.append(row);
   if (locked) go.append(el("p", "note", "The test is a rehearsal. Until most of the bank has been seen it measures very little, so it stays shut — same rule as the desktop coach."));
+  // Progress travels with the person, not the file. A new build keeps the same
+  // storage key, but a file opened from a different path or a different browser
+  // starts empty, so give them a way to carry it across.
+  const exportBtn = el("button", "ghost", "Save my progress…"); exportBtn.type = "button";
+  exportBtn.style.marginLeft = "auto";
+  exportBtn.addEventListener("click", () => {
+    const payload = { schema: 1, cert: DATA.cert, key: KEY, exportedAt: new Date().toISOString(), items: S.items, probe: S.probe, runs: S.runs };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = DATA.cert.replace(/[^A-Za-z0-9]/g, "") + "-progress.json";
+    a.click();
+  });
+  const importBtn = el("button", "ghost", "Load progress…"); importBtn.type = "button";
+  const fileInput = document.createElement("input");
+  fileInput.type = "file"; fileInput.accept = "application/json,.json"; fileInput.style.display = "none";
+  fileInput.addEventListener("change", () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const incoming = JSON.parse(String(rd.result || "{}"));
+        if (!incoming || typeof incoming.items !== "object") throw new Error("not a progress file");
+        let merged = 0, kept = 0;
+        for (const [id, it] of Object.entries(incoming.items)) {
+          if (!byId.has(id)) { kept++; continue; }          // question no longer in this build
+          const cur = S.items[id];
+          // Keep whichever record has more attempts; never lose a session.
+          if (!cur || (it.attempts || 0) > (cur.attempts || 0)) { S.items[id] = it; merged++; }
+        }
+        if (!S.probe?.done && incoming.probe?.done) S.probe = incoming.probe;
+        save(); renderPath();
+        alert("Loaded " + merged + " question record(s)." + (kept ? " " + kept + " referred to questions that are not in this build and were skipped." : ""));
+      } catch (e) {
+        alert("That file could not be read as a progress export: " + (e.message || e));
+      }
+    };
+    rd.readAsText(f);
+  });
+  row.append(exportBtn, importBtn, fileInput);
   const reset = el("button", "ghost", "Reset my progress"); reset.type = "button";
-  reset.style.marginLeft = "auto";
   reset.addEventListener("click", () => { if (confirm("Clear everything this file remembers on this browser?")) { S = { items: {}, probe: { done: false, answered: 0, at: null }, runs: [] }; save(); renderPath(); } });
   row.append(reset);
   m.append(go);
@@ -896,7 +936,9 @@ $("#foot").innerHTML =
   (DATA.dropped ? ", and " + DATA.dropped + " were left out because they depend on an exhibit image this file does not carry" : "") + ".<br>" +
   "<b>The answers and the theory are inside this file.</b> Anyone can read them with a text editor, so treat it as a study coach and calibration tool, not a proctored exam.<br>" +
   "Readiness is blueprint-weighted accuracy over the questions you have attempted (domains you have not touched are excluded and the rest renormalised), and coverage is attempted ÷ total. " +
-  "Your progress lives in this browser's local storage — nothing leaves the machine. Microsoft's " + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
+  "Your progress lives in this browser's local storage — nothing leaves the machine. A newer build of this file reads the same storage " +
+  "when it is opened from the same place in the same browser; if you switch browser, or the file moves to a different path, use " +
+  "<b>Save my progress…</b> and <b>Load progress…</b> on the Path tab to carry it across. Microsoft's " + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
 renderPath();
 </script>
 </body>
