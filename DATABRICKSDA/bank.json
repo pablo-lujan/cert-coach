@@ -10,7 +10,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A BI analyst is building an analytical data model in Databricks using Delta Lake tables. The source system contains transactional sales data that changes frequently. The analyst chooses to apply the Data Vault 2.0 methodology to manage historical changes while ensuring scalability and auditability across multiple business domains.Which component is used to capture the many-to-many relationship between hubs in a Data Vault v2 model?",
+    "stem": "A BI analyst is building an analytical data model in Databricks using Delta Lake tables. The source system contains transactional sales data that changes frequently. The analyst chooses to apply the Data Vault 2.0 methodology to manage historical changes while ensuring scalability and auditability across multiple business domains. Which component is used to capture the many-to-many relationship between hubs in a Data Vault v2 model?",
     "options": [
       {
         "value": "A",
@@ -75,7 +75,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst is using Databricks Unity Catalog. The datasets are tagged by sensitivity, and confidential data is marked with the tag key confidential. The data analyst needs to quickly find all tables tagged as confidential to review their access permissions in the Databricks workspace search bar.Which search key text should the data analyst use to find these tables?",
+    "stem": "A data analyst is using Databricks Unity Catalog. The datasets are tagged by sensitivity, and confidential data is marked with the tag key confidential. The data analyst needs to quickly find all tables tagged as confidential to review their access permissions in the Databricks workspace search bar. Which search key text should the data analyst use to find these tables?",
     "options": [
       {
         "value": "A",
@@ -542,7 +542,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": false,
-    "stem": "A data analyst has been asked to use the below table sales_table to get the percentage rank of products within region by the sales:The result of the query should look like this:Which of the following queries will accomplish this task?A)B)C)D)",
+    "stem": "A data analyst has been asked to use the below table sales_table to get the percentage rank of products within region by the sales: The result of the query should look like this: Which of the following queries will accomplish this task?A)B)C)D)",
     "options": [
       {
         "value": "A",
@@ -615,7 +615,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and their query returns the following result:Which of the following queries did the analyst run to obtain the above result?",
+    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and their query returns the following result: Which of the following queries did the analyst run to obtain the above result?",
     "options": [],
     "answer": [],
     "explanation": "The result set provided shows a combination of grouping by two columns (group_1 and group_2) with subtotals for each level of grouping and a grand total. This pattern is typical of a GROUP BY ... WITH ROLLUP operation in SQL, which provides subtotal rows and a grand total row in the result set.Considering the query options:A) Option A: GROUP BY group_1, group_2 INCLUDING NULL - This is not a standard SQL clause and would not result in subtotals and a grand total.B) Option B: GROUP BY group_1, group_2 WITH ROLLUP - This would create subtotals for each unique group_1, each combination of group_1 and group_2, and a grand total, which matches the result set provided.C) Option C: GROUP BY group_1, group 2 - This is a simple GROUP BY and would not include subtotals or a grand total.D) Option D: GROUP BY group_1, group_2, (group_1, group_2) - This syntax is not standard and would likely result in an error or be interpreted as a simple GROUP BY, not providing the subtotals and grand total.E) Option E: GROUP BY group_1, group_2 WITH CUBE - The WITH CUBE operation produces subtotals for all combinations of the selected columns and a grand total, which is more than what is shown in the result set.The correct answer is Option B, which uses WITH ROLLUP to generate the subtotals for each level of grouping as well as a grand total. This matches the result set where we have subtotals for each group_1, each combination of group_1 and group_2, and the grand total where both group_1 and group_2 are NULL.",
@@ -802,7 +802,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
+    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result: Which query did the analyst execute in order to get this result?",
     "options": [],
     "answer": [],
     "explanation": "Option D is correct because the table has zero real null values, but the result contains null values representing subtotal and grand-total rows. That behavior is produced by WITH CUBE, which creates aggregations for combinations of grouping columns, including (group_1, group_2), (group_1), (group_2), and the grand total ().The Databricks SQL documentation states that GROUP BY supports advanced aggregations through CUBE, and that CUBE is shorthand for grouping sets. Option A only returns detailed groups. Options B and C use invalid syntax in Databricks SQL. Reference: Databricks GROUP BY clause documentation.",
@@ -858,7 +858,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst is troubleshooting a query in Databricks SQL that fails when processing large datasets and complex join operations. Logs indicate that the job consistently aborts due to resource constraint errors on the cluster.Which Query Profile metric should the analyst use to identify the operator that is causing resource overuse?",
+    "stem": "A data analyst is troubleshooting a query in Databricks SQL that fails when processing large datasets and complex join operations. Logs indicate that the job consistently aborts due to resource constraint errors on the cluster. Which Query Profile metric should the analyst use to identify the operator that is causing resource overuse?",
     "options": [
       {
         "value": "A",
@@ -923,7 +923,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst runs the following command:INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers;What is the result of running this command?",
+    "stem": "A data analyst runs the following command:INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers; What is the result of running this command?",
     "options": [
       {
         "value": "A",
@@ -997,7 +997,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run.Which of the following changes can the data analyst make to reduce the start-up time for the endpoint while managing costs?",
+    "stem": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run. Which of the following changes can the data analyst make to reduce the start-up time for the endpoint while managing costs?",
     "options": [
       {
         "value": "A",
@@ -1131,7 +1131,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": false,
-    "stem": "A Data Analyst is working on employees_df and needs to add a new column where a 10% tax is calculated on the salary. Additionally, the DataFrame contains the column age, which is not needed.Which code fragment adds the tax column and removes the age column?",
+    "stem": "A Data Analyst is working on employees_df and needs to add a new column where a 10% tax is calculated on the salary. Additionally, the DataFrame contains the column age, which is not needed. Which code fragment adds the tax column and removes the age column?",
     "options": [
       {
         "value": "A",
@@ -1261,7 +1261,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst created and is the owner of the managed table my_ table. They now want to change ownership of the table to a single other user using Data Explorer.Which of the following approaches can the analyst use to complete the task?",
+    "stem": "A data analyst created and is the owner of the managed table my_ table. They now want to change ownership of the table to a single other user using Data Explorer. Which of the following approaches can the analyst use to complete the task?",
     "options": [
       {
         "value": "A",
@@ -1330,7 +1330,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has produced a visualization. A stakeholder has viewed the visualization and is complaining that the visualization is difficult to interpret. After looking at the visualization, the analyst determines that the scale of the y-axis must be changed.Where are the controls for changing the scale of the y-axis in Databricks SQL?",
+    "stem": "A data analyst has produced a visualization. A stakeholder has viewed the visualization and is complaining that the visualization is difficult to interpret. After looking at the visualization, the analyst determines that the scale of the y-axis must be changed. Where are the controls for changing the scale of the y-axis in Databricks SQL?",
     "options": [
       {
         "value": "A",
@@ -1395,7 +1395,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has opened the SQL Editor page and written a new SQL statement. The data analyst now wants to save that statement to easily refer back to it later and add it to a dashboard. The results of the SQL statement must be able to be displayed as a counter, table, or data visualization.Which approach should the data analyst use to accomplish this task?",
+    "stem": "A data analyst has opened the SQL Editor page and written a new SQL statement. The data analyst now wants to save that statement to easily refer back to it later and add it to a dashboard. The results of the SQL statement must be able to be displayed as a counter, table, or data visualization. Which approach should the data analyst use to accomplish this task?",
     "options": [
       {
         "value": "A",
@@ -1594,7 +1594,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer has been using a Databricks SQL dashboard to monitor the cleanliness of the input data to a data analytics dashboard for a retail use case. The job has a Databricks SQL query that returns the number of store-level records where sales is equal to zero. The data engineer wants their entire team to be notified via a messaging webhook whenever this value is greater than 0.Which of the following approaches can the data engineer use to notify their entire team via a messaging webhook whenever the number of stores with $0 in sales is greater than zero?",
+    "stem": "A data engineer has been using a Databricks SQL dashboard to monitor the cleanliness of the input data to a data analytics dashboard for a retail use case. The job has a Databricks SQL query that returns the number of store-level records where sales is equal to zero. The data engineer wants their entire team to be notified via a messaging webhook whenever this value is greater than 0. Which of the following approaches can the data engineer use to notify their entire team via a messaging webhook whenever the number of stores with $0 in sales is greater than zero?",
     "options": [
       {
         "value": "A",
@@ -1663,7 +1663,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer is maintaining a data pipeline. Upon data ingestion, the data engineer notices that the source data is starting to have a lower level of quality. The data engineer would like to automate the process of monitoring the quality level.Which of the following tools can the data engineer use to solve this problem?",
+    "stem": "A data engineer is maintaining a data pipeline. Upon data ingestion, the data engineer notices that the source data is starting to have a lower level of quality. The data engineer would like to automate the process of monitoring the quality level. Which of the following tools can the data engineer use to solve this problem?",
     "options": [
       {
         "value": "A",
@@ -1732,7 +1732,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has developed a query that runs against a Delta table. They want help from the data engineering team to implement a series of tests to ensure the data returned by the query is clean. However, the data engineering team uses Python for its tests rather than SQL.Which of the following operations could the data engineering team use to run the query and operate with the results in PySpark?",
+    "stem": "A data analyst has developed a query that runs against a Delta table. They want help from the data engineering team to implement a series of tests to ensure the data returned by the query is clean. However, the data engineering team uses Python for its tests rather than SQL. Which of the following operations could the data engineering team use to run the query and operate with the results in PySpark?",
     "options": [
       {
         "value": "A",
@@ -1801,7 +1801,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A managed table and an unmanaged external table were both created in Databricks SQL, and data was ingested into each table. Later, both tables were dropped.What is the status of data for each of those tables?",
+    "stem": "A managed table and an unmanaged external table were both created in Databricks SQL, and data was ingested into each table. Later, both tables were dropped. What is the status of data for each of those tables?",
     "options": [
       {
         "value": "A",
@@ -1996,7 +1996,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use.Which of the following terms is used to describe this data augmentation?",
+    "stem": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use. Which of the following terms is used to describe this data augmentation?",
     "options": [
       {
         "value": "A",
@@ -2070,7 +2070,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "In a healthcare provider organization using Delta Lake to store electronic health records, a data analyst needs to analyze a snapshot of the patient_records table from two weeks ago before some recent data corrections were applied.What approach should the Data Engineer take to allow the analyst to query that specific prior version?",
+    "stem": "In a healthcare provider organization using Delta Lake to store electronic health records, a data analyst needs to analyze a snapshot of the patient_records table from two weeks ago before some recent data corrections were applied. What approach should the Data Engineer take to allow the analyst to query that specific prior version?",
     "options": [
       {
         "value": "A",
@@ -2204,7 +2204,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer needs to use a Delta table as part of a data pipeline, but they do not know if they have the appropriate permissions.In which of the following locations can the data engineer review their permissions on the table?",
+    "stem": "A data engineer needs to use a Delta table as part of a data pipeline, but they do not know if they have the appropriate permissions. In which of the following locations can the data engineer review their permissions on the table?",
     "options": [
       {
         "value": "A",
@@ -2273,7 +2273,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": false,
-    "stem": "A data analyst has come across a column in a table that contains personally identifiable information (PII). The data analyst should not have access to this type of PII data.How should the data analyst proceed?",
+    "stem": "A data analyst has come across a column in a table that contains personally identifiable information (PII). The data analyst should not have access to this type of PII data. How should the data analyst proceed?",
     "options": [
       {
         "value": "A",
@@ -2338,7 +2338,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "Delta Lake stores table data as a series of data files, but it also stores a lot of other information.Which of the following is stored alongside data files when using Delta Lake?",
+    "stem": "Delta Lake stores table data as a series of data files, but it also stores a lot of other information. Which of the following is stored alongside data files when using Delta Lake?",
     "options": [
       {
         "value": "A",
@@ -2407,7 +2407,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has created a Query in Databricks SQL, and now wants to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard.Which step will the data analyst need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
+    "stem": "A data analyst has created a Query in Databricks SQL, and now wants to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard. Which step will the data analyst need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
     "options": [
       {
         "value": "A",
@@ -2472,7 +2472,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
+    "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result: Which query did the analyst execute in order to get this result?",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -2529,7 +2529,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has created a Delta table sales that is used by the entire data analysis team. They want help from the data engineering team to implement a series of tests to ensure the data is clean. However, the data engineering team uses Python for its tests rather than SQL.Which command could the data engineering team use to access sales in PySpark?",
+    "stem": "A data analyst has created a Delta table sales that is used by the entire data analysis team. They want help from the data engineering team to implement a series of tests to ensure the data is clean. However, the data engineering team uses Python for its tests rather than SQL. Which command could the data engineering team use to access sales in PySpark?",
     "options": [
       {
         "value": "A",
@@ -2663,7 +2663,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has created a Query in Databricks SQL, and now they want to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard.Which of the following steps will they need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
+    "stem": "A data analyst has created a Query in Databricks SQL, and now they want to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard. Which of the following steps will they need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
     "options": [
       {
         "value": "A",
@@ -2732,7 +2732,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer wants to schedule their Databricks SQL dashboard to refresh once per day, but they only want the associated SQL endpoint to be running when it is necessary.Which of the following approaches can the data engineer use to minimize the total running time of the SQL endpoint used in the refresh schedule of their dashboard?",
+    "stem": "A data engineer wants to schedule their Databricks SQL dashboard to refresh once per day, but they only want the associated SQL endpoint to be running when it is necessary. Which of the following approaches can the data engineer use to minimize the total running time of the SQL endpoint used in the refresh schedule of their dashboard?",
     "options": [
       {
         "value": "A",
@@ -2858,7 +2858,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production.They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard.Which of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?",
+    "stem": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production. They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard. Which of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?",
     "options": [
       {
         "value": "A",
@@ -2927,7 +2927,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute SQL queries.On which of the following pages can the analyst write and execute SQL queries?",
+    "stem": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute SQL queries. On which of the following pages can the analyst write and execute SQL queries?",
     "options": [
       {
         "value": "A",
@@ -3195,7 +3195,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data organization has a team of engineers developing data pipelines following the medallion architecture using Delta Live Tables. While the data analysis team working on a project is using gold-layer tables from these pipelines, they need to perform some additional processing of these tables prior to performing their analysis.Which of the following terms is used to describe this type of work?",
+    "stem": "A data organization has a team of engineers developing data pipelines following the medallion architecture using Delta Live Tables. While the data analysis team working on a project is using gold-layer tables from these pipelines, they need to perform some additional processing of these tables prior to performing their analysis. Which of the following terms is used to describe this type of work?",
     "options": [
       {
         "value": "A",
@@ -3264,7 +3264,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": false,
-    "stem": "A data analyst wants to generate insights from large, complex datasets. The analyst needs to quickly understand the meaning of various data columns, ask questions in natural language, and receive AI-driven recommendations for optimizing data queries and workflows.Which Databricks component is primarily responsible for enabling these capabilities?",
+    "stem": "A data analyst wants to generate insights from large, complex datasets. The analyst needs to quickly understand the meaning of various data columns, ask questions in natural language, and receive AI-driven recommendations for optimizing data queries and workflows. Which Databricks component is primarily responsible for enabling these capabilities?",
     "options": [
       {
         "value": "A",
@@ -3329,7 +3329,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer is working with a nested array column products in table transactions. They want to expand the table so each unique item in products for each row has its own row where the transaction_id column is duplicated as necessary.They are using the following incomplete command:Which of the following lines of code can they use to fill in the blank in the above code block so that it successfully completes the task?",
+    "stem": "A data engineer is working with a nested array column products in table transactions. They want to expand the table so each unique item in products for each row has its own row where the transaction_id column is duplicated as necessary. They are using the following incomplete command: Which of the following lines of code can they use to fill in the blank in the above code block so that it successfully completes the task?",
     "options": [
       {
         "value": "A",
@@ -3402,7 +3402,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has written and saved a series of queries that reveal trends that need to be monitored by several stakeholders.Which tool should the data analyst use to share the results of all of the queries to be viewed at once?",
+    "stem": "A data analyst has written and saved a series of queries that reveal trends that need to be monitored by several stakeholders. Which tool should the data analyst use to share the results of all of the queries to be viewed at once?",
     "options": [
       {
         "value": "A",
@@ -3467,7 +3467,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst has created a user-defined function using the following line of code:CREATE FUNCTION price(spend DOUBLE, units DOUBLE)RETURNS DOUBLERETURN spend / units;Which of the following code blocks can be used to apply this function to the customer_spend and customer_units columns of the table customer_summary to create column customer_price?",
+    "stem": "A data analyst has created a user-defined function using the following line of code:CREATE FUNCTION price(spend DOUBLE, units DOUBLE)RETURNS DOUBLERETURN spend / units; Which of the following code blocks can be used to apply this function to the customer_spend and customer_units columns of the table customer_summary to create column customer_price?",
     "options": [
       {
         "value": "A",
@@ -3882,7 +3882,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data engineer is running code in a Databricks Repo that is cloned from a central Git repository. A colleague informs them that changes have been made and synced to the central Git repository. The data engineer now needs to sync their Databricks Repo to get the changes from the central Git repository.Which of the following Git operations does the data engineer need to run to accomplish this task?",
+    "stem": "A data engineer is running code in a Databricks Repo that is cloned from a central Git repository. A colleague informs them that changes have been made and synced to the central Git repository. The data engineer now needs to sync their Databricks Repo to get the changes from the central Git repository. Which of the following Git operations does the data engineer need to run to accomplish this task?",
     "options": [
       {
         "value": "A",

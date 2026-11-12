@@ -43,6 +43,50 @@ export function splitTableCells(s) {
   return String(s || "").replace(/([a-z]{2,})(\d{1,6})([A-Z])/g, "$1 $2 $3");
 }
 
+/**
+ * Restore the space at a sentence boundary: `SQL.Which` → `SQL. Which`.
+ *
+ * Only fires when the punctuation is followed by a word that starts Upper+lower
+ * (`Which`), so it cannot touch:
+ *   · URLs and emails (`docs.aws.amazon.com`, `a@b.com`) — masked first
+ *   · domain names and filenames (`Amazon.com`, `report.csv`) — lowercase follows
+ *   · acronym+code (`AWS.S3`, `U.S.A`) — no lowercase after the uppercase
+ *   · numbers (`3.14`, `1,000`) — a digit follows, not a letter
+ */
+const MASK = [/https?:\/\/[^\s)"]+/g, /www\.[^\s)"]+/g, /[\w.+-]+@[\w.-]+/g];
+const EXT = /^(csv|json|pbix|pbip|xlsx?|txt|html?|sql|py|ipynb|md|zip|parquet|delta|tmdl|csvx|docx?|pptx?|png|jpe?g|gif|svg|pdf)$/i;
+
+export function splitSentenceBoundaries(s) {
+  let text = String(s || "");
+  const held = [];
+  for (const re of MASK) {
+    text = text.replace(re, (m) => {
+      held.push(m);
+      return `\u0000${held.length - 1}\u0000`;
+    });
+  }
+  // `.`/`?`/`!` before a new sentence
+  // The preceding character may be UPPERCASE too: `SQL.Which` ends an acronym.
+  // `AWS.S3` / `U.S.A` still survive because what FOLLOWS must be `Upper+lower`.
+  text = text.replace(/([A-Za-z0-9)\]])[.!?](?=[A-Z][a-z])/g, (m) => `${m} `);
+  // `:`/`,`/`;` glued to the next sentence (`following:In`, `Policy:Which`).
+  // Deliberately narrow: the word must be a plain capitalised word with no
+  // internal capitals and not a file extension. That protects the things this
+  // rule would otherwise destroy:
+  //     backup:DeleteRecoveryPoint   (an IAM action, internal capitals)
+  //     arn:aws:iam::123456789012:role/x   (ARN, lowercase follows)
+  //     s3:GetObject                 (same shape as the IAM action)
+  text = text.replace(/([a-z]{3,})([:,;])(?=[A-Z][a-z]+)/g, (m, head, punct) => {
+    const after = text.slice(text.indexOf(m) + m.length);
+    const word = (after.match(/^[A-Za-z]+/) || [""])[0];
+    // A plain sentence word is Capitalised with no internal capitals. That single
+    // test is what separates "Which" from "DeleteRecoveryPoint" (an IAM action).
+    if (!/^[A-Z][a-z]+$/.test(word)) return m;
+    return EXT.test(word) ? m : `${head}${punct} `;
+  });
+  return text.replace(/\u0000(\d+)\u0000/g, (_, i) => held[Number(i)]);
+}
+
 export function buildVocab(texts) {
   const v = new Set();
   for (const t of texts) for (const tok of String(t || "").match(/[A-Za-z_][A-Za-z0-9_]*/g) || []) v.add(tok);
@@ -61,6 +105,7 @@ const OCR_SUBS = [
 export function makeRepairer(texts) {
   const vocab = buildVocab(texts);
   const fixes = [];
+  let sentenceFixes = 0;
 
   const ocr = (tok) => {
     // Only tokens that CARRY a known OCR artifact are candidates. A generic
@@ -84,7 +129,9 @@ export function makeRepairer(texts) {
 
   /** Repair one string. `tableToo` enables the flattened-table rule. */
   const one = (text, { tableToo = false } = {}) => {
-    let s = String(text || "");
+    const before = String(text || "");
+    let s = splitSentenceBoundaries(before);
+    if (s !== before) sentenceFixes++;
     // Order matters: `customerjiameFROM` is ONE token, so the SQL keyword has to
     // be split off before the OCR pass can recognise `customerjiame`.
     if (looksLikeSql(s)) s = splitSqlKeywords(s);
@@ -93,7 +140,7 @@ export function makeRepairer(texts) {
     return s;
   };
 
-  return { one, fixes, vocab };
+  return { one, fixes, vocab, sentenceFixes: () => sentenceFixes };
 }
 
 /** Convenience for a whole dump: { questions: [...] } or a bare array. */

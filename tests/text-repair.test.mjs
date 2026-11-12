@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeRepairer, repairDump, splitSqlKeywords } from "../engine/core/text-repair.mjs";
+import { makeRepairer, repairDump, splitSqlKeywords, splitSentenceBoundaries } from "../engine/core/text-repair.mjs";
 
 const repairer = (corpus) => makeRepairer(corpus);
 
@@ -65,4 +65,28 @@ test("repairDump --dry reports without writing", () => {
   const before = dump.questions[0].question;
   repairDump(dump, { dry: true });
   assert.equal(dump.questions[0].question, before);
+});
+
+test("sentences: a fused sentence boundary gets its space back", () => {
+  assert.equal(splitSentenceBoundaries("rather than SQL.Which connector?"), "rather than SQL. Which connector?");
+  assert.equal(splitSentenceBoundaries("Requirements:Parallel processing is needed"), "Requirements: Parallel processing is needed");
+});
+
+test("sentences: URLs, domains, filenames, decimals and acronyms survive", () => {
+  const keep = [
+    "See https://docs.aws.amazon.com/x.Then continue",
+    "Amazon.com stays",
+    "The file report.csv stays",
+    "Version 3.14 stays",
+    "Initials U.S.A remain",
+    "Acronym AWS.S3 intact",
+    "Prices 1,000 stay",
+  ];
+  for (const t of keep) assert.equal(splitSentenceBoundaries(t), t, `${t} must not change`);
+});
+
+test("sentences: IAM actions and ARNs are never split", () => {
+  for (const t of ["denying backup:DeleteRecoveryPoint to all", "allow s3:GetObject on the bucket", "arn:aws:iam::123456789012:role/x"]) {
+    assert.equal(splitSentenceBoundaries(t), t, `${t} must not change`);
+  }
 });

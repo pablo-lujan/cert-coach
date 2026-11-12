@@ -450,6 +450,21 @@ for (const q of source.arr) {
     }
     if (prior.verification?.status === "unverifiable") item.gradeable = false;
   }
+  // ── quality gate: an item nobody could answer correctly must not be graded ──
+  // validate's invariant is "gradeable type ⇒ gradeable OR unverifiable", so the
+  // honest way to retire a broken question is to mark it unverifiable and say why
+  // — not to leave it gradable with a broken option list.
+  if (ambiguous || truncated) {
+    item.verification = {
+      ...(item.verification || {}),
+      status: "unverifiable",
+      reason: ambiguous ? "two options share the same text" : "an option ends in ':' — its content was lost",
+      previous_status: item.verification?.status ?? null,
+      checked_at: new Date().toISOString().slice(0, 10),
+    };
+    item.gradeable = false;
+    item.flags = [...new Set([...(item.flags || []), "retired_broken_item"])];
+  }
   if (md5) seenMd5.set(md5, item.id);
   bank.push(item);
   if (gradeable) stats.gradeable++;
@@ -562,6 +577,7 @@ const report = {
   extractor_pages: source.payloadMeta?.pages || null,
   ...stats,
   excluded: excludedMd5s.size,
+  sentence_boundaries_fixed: repairer.sentenceFixes ? repairer.sentenceFixes() : 0,
   text_repairs: (() => { const c = {}; for (const f of repairer.fixes) c[`${f.from} → ${f.to}`] = (c[`${f.from} → ${f.to}`] || 0) + 1; return c; })(),
   answer_protected: protectedAnswers,
   removed_verified: removedVerified,
