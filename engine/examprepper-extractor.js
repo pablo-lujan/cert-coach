@@ -358,6 +358,29 @@
     return clicked;
   }
 
+  /**
+   * Comments arrive after the reveal (the thread is fetched, not server-rendered).
+   * Poll until the page shows "N points" markers or until the budget runs out, so a
+   * slow thread is captured instead of stored as an empty discussion.
+   */
+  async function waitForThreads(win, budgetMs = 6000) {
+    const deadline = Date.now() + budgetMs;
+    let saw = 0;
+    while (Date.now() < deadline) {
+      let text = "";
+      try { text = win.document.body?.innerText || ""; } catch { return saw; }
+      const markers = (text.match(/\b\d+\s+points?\b/g) || []).length;
+      if (markers > 0) {
+        // give the thread one more beat to finish rendering, then stop
+        await sleep(400);
+        return markers;
+      }
+      saw = markers;
+      await sleep(300);
+    }
+    return saw;
+  }
+
   function parsePage(win, pageNo) {
     const doc = win.document;
     const items = itemsIn(doc);
@@ -548,6 +571,10 @@
         if (!res.ok) { log(`page ${page}: giving up after retries (${res.why}) — saving everything`); break; }
 
         const revealed = await revealAllIn(workerWin);
+    // The discussion is fetched after the reveal, so a fixed short wait captures
+    // an empty thread. Page 16 of the Databricks exam stored a question with ZERO
+    // comments for exactly this reason.
+    await waitForThreads(workerWin);
         const parsed = parsePage(workerWin, page);
         const pageItems = itemsIn(workerWin.document).length;
         perPage.push({ page, items: pageItems, revealed, parsed: parsed.length });
