@@ -312,7 +312,23 @@ for (const q of source.arr) {
   else if (options.length >= 2 || assets.images.length || /drop|drag|select|hotspot|answer area|code block/i.test(stem)) type = "interactive";
   const imageItem = assets.images.length > 0 || options.some((o) => o.placeholder);
 
-  const gradeable = type === "mcq" || type === "multi";
+  // An interactive item (hotspot / drag-drop / build-list) has no A–D answer.
+  // Dumps still ship a stray letter for them — DP700 had 27 items whose "answer"
+  // pointed at option "E" while the item had no options at all. An answer that
+  // cannot be selected is not information; drop it rather than let it look real.
+  const finalAnswer = type === "interactive" ? [] : answer;
+  const finalOptions = type === "interactive" ? options.filter((o) => (o.text || "").trim()) : options;
+
+  // Two options with identical text make a question unanswerable: SAP-C03's
+  // cross-account S3 item lists the same "set the bucket policy to the following:"
+  // for B and C because the policy body was lost. Never grade that.
+  const normalised = finalOptions.map((o) => (o.text || "").trim().toLowerCase()).filter(Boolean);
+  const ambiguous = new Set(normalised).size < normalised.length;
+
+  // An option ending in ":" promised content that is not there.
+  const truncated = finalOptions.some((o) => /(:|following:)\s*$/i.test((o.text || "").trim()));
+
+  const gradeable = (type === "mcq" || type === "multi") && !ambiguous && !truncated;
   const explanation = ovEntry && typeof ovEntry === "object" && ovEntry.explanation != null
     ? String(ovEntry.explanation)
     : cleanExplanation(q.explanation || assets.explanation || "");
@@ -321,6 +337,9 @@ for (const q of source.arr) {
   if (imageItem) flags.push("needs_vision");
   if (options.some((o) => o.placeholder)) flags.push("image_options");
   if (type === "interactive") flags.push("interactive_item");
+  if (answer.length && type === "interactive") flags.push("answer_dropped_interactive");
+  if (ambiguous) flags.push("ambiguous_options");
+  if (truncated) flags.push("truncated_option");
   if (type === "broken") flags.push("no_key");
   if (answer.length > 1) flags.push("multi_select");
   if (OCR_SUSPECT.test(stem)) flags.push("ocr_suspect");
@@ -351,8 +370,8 @@ for (const q of source.arr) {
     type,
     gradeable,
     stem,
-    options,
-    answer,
+    options: finalOptions,
+    answer: finalAnswer,
     explanation,
     assets: assets.images || [],
     flags,

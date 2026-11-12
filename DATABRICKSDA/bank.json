@@ -616,36 +616,8 @@
     "type": "interactive",
     "gradeable": false,
     "stem": "A data analyst is processing a complex aggregation on a table with zero null values and their query returns the following result:Which of the following queries did the analyst run to obtain the above result?",
-    "options": [
-      {
-        "value": "A",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "B",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "C",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "D",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "E",
-        "text": "",
-        "placeholder": true
-      }
-    ],
-    "answer": [
-      "B"
-    ],
+    "options": [],
+    "answer": [],
     "explanation": "The result set provided shows a combination of grouping by two columns (group_1 and group_2) with subtotals for each level of grouping and a grand total. This pattern is typical of a GROUP BY ... WITH ROLLUP operation in SQL, which provides subtotal rows and a grand total row in the result set.Considering the query options:A) Option A: GROUP BY group_1, group_2 INCLUDING NULL - This is not a standard SQL clause and would not result in subtotals and a grand total.B) Option B: GROUP BY group_1, group_2 WITH ROLLUP - This would create subtotals for each unique group_1, each combination of group_1 and group_2, and a grand total, which matches the result set provided.C) Option C: GROUP BY group_1, group 2 - This is a simple GROUP BY and would not include subtotals or a grand total.D) Option D: GROUP BY group_1, group_2, (group_1, group_2) - This syntax is not standard and would likely result in an error or be interpreted as a simple GROUP BY, not providing the subtotals and grand total.E) Option E: GROUP BY group_1, group_2 WITH CUBE - The WITH CUBE operation produces subtotals for all combinations of the selected columns and a grand total, which is more than what is shown in the result set.The correct answer is Option B, which uses WITH ROLLUP to generate the subtotals for each level of grouping as well as a grand total. This matches the result set where we have subtotals for each group_1, each combination of group_1 and group_2, and the grand total where both group_1 and group_2 are NULL.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_23.jpg",
@@ -659,6 +631,7 @@
       "needs_vision",
       "image_options",
       "interactive_item",
+      "answer_dropped_interactive",
       "explanation_noise"
     ],
     "duplicate_of": null,
@@ -830,31 +803,8 @@
     "type": "interactive",
     "gradeable": false,
     "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
-    "options": [
-      {
-        "value": "A",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "B",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "C",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "D",
-        "text": "",
-        "placeholder": true
-      }
-    ],
-    "answer": [
-      "D"
-    ],
+    "options": [],
+    "answer": [],
     "explanation": "Option D is correct because the table has zero real null values, but the result contains null values representing subtotal and grand-total rows. That behavior is produced by WITH CUBE, which creates aggregations for combinations of grouping columns, including (group_1, group_2), (group_1), (group_2), and the grand total ().The Databricks SQL documentation states that GROUP BY supports advanced aggregations through CUBE, and that CUBE is shorthand for grouping sets. Option A only returns detailed groups. Options B and C use invalid syntax in Databricks SQL. Reference: Databricks GROUP BY clause documentation.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_86_710442f9cfa2991f.jpg",
@@ -867,6 +817,7 @@
       "needs_vision",
       "image_options",
       "interactive_item",
+      "answer_dropped_interactive",
       "explanation_noise"
     ],
     "duplicate_of": null,
@@ -2522,31 +2473,8 @@
     "type": "interactive",
     "gradeable": false,
     "stem": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
-    "options": [
-      {
-        "value": "A",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "B",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "C",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "D",
-        "text": "",
-        "placeholder": true
-      }
-    ],
-    "answer": [
-      "D"
-    ],
+    "options": [],
+    "answer": [],
     "explanation": "",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_29.jpg",
@@ -2559,6 +2487,7 @@
       "needs_vision",
       "image_options",
       "interactive_item",
+      "answer_dropped_interactive",
       "explanation_noise",
       "duplicate_stem"
     ],
@@ -2873,36 +2802,8 @@
     "type": "interactive",
     "gradeable": false,
     "stem": "A data analyst runs the following command:SELECT age, country FROM my_table WHERE age > = 75 AND country = ' canada ' ;Which of the following tables represents the output of the above command?",
-    "options": [
-      {
-        "value": "A",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "B",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "C",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "D",
-        "text": "",
-        "placeholder": true
-      },
-      {
-        "value": "E",
-        "text": "",
-        "placeholder": true
-      }
-    ],
-    "answer": [
-      "E"
-    ],
+    "options": [],
+    "answer": [],
     "explanation": "The SQL query provided is designed to filter out records from \"my_table\" where the age is 75 or above and the country is Canada. Since I can't view the content of the links provided directly, I need to rely on the image attached to this question for context. Based on that, Option E (the image attached) represents a table with columns \"age\" and \"country\", showing records where age is 75 or above and country is Canada. References:The answer can be inferred from understanding SQL queries and their outputs as per Databricks documentation: Databricks SQL",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_43_710442f9cfa2991f.jpg",
@@ -2916,6 +2817,7 @@
       "needs_vision",
       "image_options",
       "interactive_item",
+      "answer_dropped_interactive",
       "explanation_noise"
     ],
     "duplicate_of": null,
