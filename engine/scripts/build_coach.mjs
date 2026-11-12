@@ -182,6 +182,7 @@ td.num{font-variant-numeric:tabular-nums}
 .opt.wrong{border-color:var(--bad);background:#fdeeeb}
 .opt .k{font-weight:800;color:var(--ink3);min-width:16px}
 .opt .x{flex:1;white-space:pre-wrap}
+.opt .x.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
 .verdict{font-weight:800;margin:14px 0 6px}
 .verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
 .expl{color:var(--ink2);white-space:pre-wrap}
@@ -507,7 +508,10 @@ function optionButton(o, selected, onClick, locked, verdict) {
   b.type = "button";
   if (selected) b.classList.add("sel");
   if (verdict) { if (verdict.right.includes(o.v)) b.classList.add("right"); else if (selected) b.classList.add("wrong"); }
-  b.append(el("span", "k", o.v), el("span", "x", o.x));
+  const otext = el("span", "x", o.x);
+  // Tight on purpose: "With a savings plan" is English, not SQL.
+  if (/^\s*(SELECT\s+[\s\S]*\bFROM\b|WITH\s+\w+\s+AS\s*\(|CREATE\s+(TABLE|VIEW|INDEX|SCHEMA|ROLE|USER)\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\b|ALTER\s+TABLE\b)/i.test(o.x || "")) otext.classList.add("code");
+  b.append(el("span", "k", o.v), otext);
   b.disabled = !!locked;
   if (!locked && onClick) b.addEventListener("click", onClick);
   return b;

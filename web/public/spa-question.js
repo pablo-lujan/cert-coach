@@ -47,6 +47,9 @@ function renderOptions(q, readOnly) {
     key.textContent = opt.value;
     const text = document.createElement("span");
     text.textContent = opt.text || "(image option)";
+    // SQL and code fragments need their own spacing and a monospace face; with the
+    // proportional UI font a query reads as prose and the keywords vanish.
+    if (/^\s*(SELECT\s+[\s\S]*\bFROM\b|WITH\s+\w+\s+AS\s*\(|CREATE\s+(TABLE|VIEW|INDEX|SCHEMA|ROLE|USER)\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\b|ALTER\s+TABLE\b)/i.test(opt.text || "")) text.className = "is-code";
     b.append(key, text);
     b.addEventListener("click", () => toggleOption(opt.value));
     el.options.append(b);

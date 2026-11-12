@@ -555,3 +555,7 @@ pre.diagram.mermaid-error { border-color: #e7b7bd; color: #8d2f3b; }
 .app[data-ui-chat="off"][data-layout="command"] .layout { grid-template-columns: minmax(0,1fr); }
 .app[data-ui-logs="off"] .side-nav button[data-tab="logs"],
 .app[data-ui-logs="off"] .nav button[data-tab="logs"] { display: none; }
+
+/* SQL / code-shaped option text: keep its own spacing and use a mono face */
+.option .is-code { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; }
+.option { white-space: pre-wrap; }

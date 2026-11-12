@@ -1509,23 +1509,23 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A data analyst wants the following output:customer_namenumber_of_ordersJohn Doe388Zhang San234Which statement will produce this output?",
+    "stem": "A data analyst wants the following output:customer_namenumber_of_ordersJohn Doe 388 Zhang San 234 Which statement will produce this output?",
     "options": [
       {
         "value": "A",
-        "text": "SELECT customer_name, count(order_id) AS number_of_ordersFROM customersJOIN ordersON customers.customer_id = orders.customer_idGROUP BY customer_name;"
+        "text": "SELECT customer_name, count(order_id) AS number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customer_name;"
       },
       {
         "value": "B",
-        "text": "SELECT customer_name, count(order_id) number_of_ordersFROM customersJOIN ordersON customers.customer_id = orders.customer_id USE customer_name;"
+        "text": "SELECT customer_name, count(order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id USE customer_name;"
       },
       {
         "value": "C",
-        "text": "SELECT customerjiame, (order_id) number_of_ordersFROM customersJOIN ordersON customers.customer_id = orders.customer_id;"
+        "text": "SELECT customerjiame, (order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id;"
       },
       {
         "value": "D",
-        "text": "SELECT customerjiame, count(order_id)FROM customersJOIN ordersON customers.customer_id = orders.customer_id GROUP BY customerjiame;"
+        "text": "SELECT customerjiame, count(order_id) FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customerjiame;"
       }
     ],
     "answer": [
@@ -2872,7 +2872,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "A data analyst runs the following command:SELECT age, countryFROM my_tableWHERE age > = 75 AND country = ' canada ' ;Which of the following tables represents the output of the above command?",
+    "stem": "A data analyst runs the following command:SELECT age, country FROM my_table WHERE age > = 75 AND country = ' canada ' ;Which of the following tables represents the output of the above command?",
     "options": [
       {
         "value": "A",
