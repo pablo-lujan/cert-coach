@@ -36,10 +36,13 @@
 
   // ── configuration ─────────────────────────────────────────────────────────
   const MAX_PAGES = null;          // null = whole exam. 3 = smoke test.
-  const PAGE_DELAY_MS = 4000;      // pause between pages
+  const PAGE_DELAY_MS = 4000;      // pause between pages (grows after a 429, decays on success)
+  const PAGE_DELAY_MAX_MS = 20000;
+  const PACING_GROWTH = 1.6;       // applied after every 429
+  const PACING_DECAY = 0.85;       // applied after 3 clean pages in a row
   const REVEAL_WAIT_MS = 1200;     // after the last Show Answer click
   const LOAD_TIMEOUT_MS = 35000;   // waiting for a page to render questions
-  const COOLDOWN_MS = 30000;       // first 429 wait
+  const COOLDOWN_MS = 45000;       // first 429 wait (30s was not enough: page 16 needed two)
   const COOLDOWN_FACTOR = 1.8;
   const COOLDOWN_MAX_MS = 300000;
   const MAX_RETRIES = 6;
@@ -76,9 +79,28 @@
   if (!m) { setStatus("❌ Open an exam page first, e.g. /exam/34/1"); return; }
   const examId = m[1];
   const startPage = Number(m[2] || 1);
+  /**
+   * Map the page onto a workspace folder. Exam codes appear in the title for AWS
+   * and Microsoft exams ("... SAP-C02"), but Databricks pages only say
+   * "Databricks Certified Data Analyst Associate" — that produced cert=UNKNOWN and
+   * the download was named UNKNOWN_examprepper_questions.json. Databricks titles
+   * are matched explicitly; the folder name (not the exam code) is what the rest of
+   * this repo keys on.
+   */
+  const CERT_PATTERNS = [
+    [/solutions architect[^]*professional[^]*sap-c03/i, "SAPC03"],
+    [/solutions architect[^]*professional[^]*sap-c02/i, "SAPC02"],
+    [/solutions architect[^]*associate[^]*saa-c03/i, "SAAC03"],
+    [/cloud practitioner[^]*clf-c02/i, "CLFC02"],
+    [/data analyst[^]*associate/i, "DATABRICKSDA"],
+    [/data engineer[^]*associate/i, "DATABRICKSDE"],
+    [/databricks/i, "DATABRICKSDA"],
+  ];
   const detectCert = () => {
     if (CERT && !CERT.includes("{")) return CERT;
     if (window.CERT_CODE) return String(window.CERT_CODE).toUpperCase();
+    const hay = `${document.title} ${document.body?.innerText?.slice(0, 400) || ""}`;
+    for (const [re, code] of CERT_PATTERNS) if (re.test(hay)) return code;
     const hit = document.title.match(/\b([A-Z]{2,5}-[A-Z]?\d{2,3})\b/);
     return hit ? hit[1] : "UNKNOWN";
   };
@@ -92,6 +114,10 @@
   const debug = [];
   let pages = 0;
   let consecutiveEmpty = 0;
+  let pageDelay = PAGE_DELAY_MS;   // grows after a 429, decays after clean pages
+  let cleanStreak = 0;
+  let expectedPerPage = 0;         // the fullest page seen so far
+  let partialRetries = 0;
 
   const saveState = (nextPage) => {
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ cert, examId, questions, perPage, debug, nextPage, savedAt: new Date().toISOString() })); }
@@ -343,7 +369,16 @@
       const options = domOpts.length >= 2 ? domOpts : tp.options;
       const valid = new Set(options.map((o) => o.value));
       const picked = pickAnswer(votesFromText(clean(raw)), valid);
-      const rawAnswer = picked.answer.length ? picked.answer : (answerFromDom(el).length ? answerFromDom(el) : tp.answer);
+      // If the thread HAS votes but they do not agree, that is the answer: "no key".
+      // Falling back to prose in that case is what produced `ans=X [0% of 1]` —
+      // a letter scraped out of a sentence, presented as if a person had chosen it.
+      // Prose parsing is only allowed when nobody voted at all.
+      const hasVotes = picked.total > 0;
+      const rawAnswer = picked.answer.length
+        ? picked.answer
+        : hasVotes
+          ? []
+          : (answerFromDom(el).length ? answerFromDom(el) : tp.answer);
       const question = tp.question || clean(raw).slice(0, 500);
       const images = imagesIn(el);
       const bodyText = clean(String(raw).split(/\[-\]/)[0]);
@@ -362,7 +397,7 @@
         const conf = picked.total ? `${Math.round(picked.agreement * 100)}% of ${picked.total}` : "no votes";
         log(`p${pageNo} q${i + 1}: opts=${options.length} ans=${answer.join("") || "-"} [${conf}]${dropped.length ? ` (dropped ${dropped.join("")})` : ""}`);
         if (dropped.length) debug.push({ page: pageNo, q: i + 1, why: `answer letter(s) ${dropped.join("")} not among options ${[...validLetters].join("")}`, text: clean(raw).slice(0, 1800) });
-        if (!answer.length) debug.push({ page: pageNo, q: i + 1, why: "no answer found", text: clean(raw).slice(0, 1800) });
+        if (!answer.length) debug.push({ page: pageNo, q: i + 1, why: hasVotes ? `votes too weak (${JSON.stringify(picked.votes)})` : "no votes and no key in prose", text: clean(raw).slice(0, 1800) });
       } else if (itype) {
         // HOTSPOT / DRAG DROP / BUILD LIST: genuine questions with no A–D options.
         // They cannot be graded here, but they are study material — and they must
@@ -499,7 +534,13 @@
           if (res.why === "login") { log(`page ${page}: login detour, retrying in 10s`); await countdown(10000, "⏳ Login detour"); continue; }
           if (stopped) break;
           const wait = Math.min(Math.round(COOLDOWN_MS * Math.pow(COOLDOWN_FACTOR, attempt)), COOLDOWN_MAX_MS);
-          log(`page ${page}: ${res.why === "429" ? "RATE LIMITED (429)" : res.why} — cooling down ${Math.round(wait / 1000)}s (${attempt + 1}/${MAX_RETRIES})`);
+          // Waiting is only half the fix: the limiter counts requests per window,
+          // so the next pages must also be spaced further apart or the same wall
+          // reappears five pages later (which is exactly what happened at pages 6,
+          // 11 and 16 of this run).
+          pageDelay = Math.min(PAGE_DELAY_MAX_MS, Math.round(pageDelay * PACING_GROWTH));
+          cleanStreak = 0;
+          log(`page ${page}: ${res.why === "429" ? "RATE LIMITED (429)" : res.why} — cooling down ${Math.round(wait / 1000)}s (${attempt + 1}/${MAX_RETRIES}) · pacing now ${pageDelay}ms`);
           await countdown(wait, `⏳ ${res.why === "429" ? "Rate limited (429)" : res.why} on page ${page}`);
           if (stopped) break;
         }
@@ -508,7 +549,29 @@
 
         const revealed = await revealAllIn(workerWin);
         const parsed = parsePage(workerWin, page);
-        perPage.push({ page, items: itemsIn(workerWin.document).length, revealed, parsed: parsed.length });
+        const pageItems = itemsIn(workerWin.document).length;
+        perPage.push({ page, items: pageItems, revealed, parsed: parsed.length });
+        expectedPerPage = Math.max(expectedPerPage, pageItems);
+        cleanStreak++;
+        if (cleanStreak >= 3 && pageDelay > PAGE_DELAY_MS) {
+          pageDelay = Math.max(PAGE_DELAY_MS, Math.round(pageDelay * PACING_DECAY));
+          cleanStreak = 0;
+          log(`pacing eased to ${pageDelay}ms`);
+        }
+        // A page that renders 1 item where every previous page rendered 5 was cut
+        // short by the limiter, not finished. Accepting it silently loses questions
+        // (page 16 of the Databricks run yielded 1 of 5 and the crawl moved on).
+        if (parsed.length && expectedPerPage >= 3 && parsed.length < expectedPerPage && partialRetries < 2 && !stopped) {
+          partialRetries++;
+          pageDelay = Math.min(PAGE_DELAY_MAX_MS, Math.round(pageDelay * PACING_GROWTH));
+          log(`page ${page}: only ${parsed.length} of ~${expectedPerPage} items rendered — treating as throttled, retrying (${partialRetries}/2) · pacing now ${pageDelay}ms`);
+          // undo what this page contributed, then wait and redo it
+          perPage.pop();
+          consecutiveEmpty = 0;
+          await countdown(COOLDOWN_MS, `⏳ Partial page ${page}`);
+          continue;
+        }
+        partialRetries = 0;
         questions.push(...parsed);
         pages++;
         saveState(page);
@@ -520,7 +583,7 @@
         consecutiveEmpty = parsed.length ? 0 : consecutiveEmpty + 1;
         if (consecutiveEmpty >= 2) { log("stopping: two consecutive pages produced nothing"); break; }
         if (MAX_PAGES != null && pages >= MAX_PAGES) { log(`stopping after ${MAX_PAGES} page(s) (smoke test)`); break; }
-        await sleep(PAGE_DELAY_MS);
+        await sleep(pageDelay);
       }
     } catch (e) {
       log(`ERROR: ${e && e.message ? e.message : e} — saving`);

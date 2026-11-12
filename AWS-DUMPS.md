@@ -212,3 +212,23 @@ dropped from the in-scope list (all AWS IoT, End User Computing, Media Services,
 Blockchain, Pinpoint, SES, Amplify, App Runner, Batch, CodeArtifact, Data Exchange, Device Farm, License
 Manager, Proton, Service Catalog, Wavelength). Exclusions live in `SAPC03/overrides.json` as
 `{"<md5>": {"exclude": true, "why": "..."}}`, so they are reversible and auditable.
+
+
+---
+
+## Examprepper v13 — what the Databricks run taught (exam 166, 68 questions)
+
+That run exposed three problems the SAP-C02 run had not:
+
+| Symptom in the log | Cause | Fix |
+|---|---|---|
+| `cert=UNKNOWN` and a file named `UNKNOWN_examprepper_questions.json` | only AWS/Microsoft titles carry an exam code; the Databricks title is prose | `CERT_PATTERNS` maps the title onto the **workspace folder** (`DATABRICKSDA`, `DATABRICKSDE`), with the exam-code fallback kept |
+| 429 at pages 6, 11 and 16 — a steady drumbeat | waiting 30s fixed the page but not the *rate* | cooldown base **45s**, and after every 429 the page delay grows **×1.6** (cap 20s); after three clean pages it decays ×0.85 back toward 4s |
+| page 16 rendered **1 of 5** items and the crawl moved on | a partially rendered page looks like a finished page | if a page yields fewer items than the fullest page so far, it is treated as throttled: undo it, cool down, retry (max 2×), then accept |
+| `ans=B [0% of 1]` | votes existed but were too weak, so the answer fell back to **prose** — a letter scraped out of a sentence, labelled like a vote | prose parsing is now only allowed when **nobody voted**; a weak thread yields no key, and `debug` records the tally |
+
+### Reading a keyless flood
+
+After the last fix, `ans=-` is common on this exam because most Databricks questions have exactly one
+commenter. That is the honest state: one stranger is not a key. Those items stay study-only until they are
+verified against Databricks documentation, like every other pending item in this repo.
