@@ -58,10 +58,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+      "note": "Doc table 'Who is the intended user?' for Gold: \"Business analysts and BI developers / Data scientists and ML engineers / Executives and decision makers / Operational teams\", and \"Analysts with access to data in gold should be able to find domain-specific data and answer questions.\" Answer B (Gold) holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -123,10 +125,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/admin/sql/serverless",
+      "note": "Databricks SQL is the product that provides SQL editing with visualizations (\"write queries... and create visualizations\" in the SQL editor doc) and serverless compute (\"Serverless SQL warehouses run on Databricks-managed infrastructure\"), and dashboards are built on Databricks SQL. Answer E holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -204,7 +208,7 @@
     "classification_score": 9,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "After running DESCRIBE EXTENDED accounts.customers;, the following was returned: Now, a data analyst runs the following command: DROP accounts.customers; Which of the following describes the result of running this command?",
     "options": [
       {
@@ -253,10 +257,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/tables/managed",
+      "note": "The DESCRIBE EXTENDED output that shows managed vs external is missing from the item. Docs: for managed tables \"Databricks deletes the data files in cloud storage after the recovery period expires (default 7 days)... For external tables, you must manually delete the files\". Answer E describes the external-table case and D the managed case; without the exhibit it cannot be settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -529,7 +535,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "The stakeholders.customers table has 15 columns and 3,000 rows of data. The following command is run: After running SELECT * FROM stakeholders.eur_customers, 15 rows are returned. After the command executes completely, the user logs out of Databricks. After logging back in two days later, what is the status of the stakeholders.eur_customers view?",
     "options": [
       {
@@ -578,10 +584,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-view",
+      "note": "The CREATE ... VIEW statement itself is missing from the item (code block not captured), so the outcome cannot be settled. Docs: \"TEMPORARY views are visible only to the session that created them and are dropped when the session ends\", while a persistent view survives. Both outcomes are documented; the item's answer depends on the missing command.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -773,10 +781,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/sql/user/sql-editor/",
+      "note": "Doc: \"The Databricks UI includes a SQL editor that you can use to write queries, collaborate with colleagues, find available data, and create visualizations.\" and \"To open the SQL editor in the Databricks UI, click SQL Editor in the sidebar.\" -> the SQL Editor page is where queries are written and run. Answer E holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -838,10 +848,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-dml-insert-into",
+      "note": "Doc: \"If you specify INTO all rows inserted are additive to the existing rows.\" plus the worked example \"Insert using a TABLE clause\" (INSERT INTO students TABLE visiting_students appends both rows). Duplicates are not removed -> answer C holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -854,7 +866,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "In which of the following situations should a data analyst use higher-order functions?",
     "options": [
       {
@@ -903,10 +915,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+      "note": "The higher-order/lambda function reference page could not be retrieved from the aws path (404). The claim (custom logic over array data) is consistent with Spark semantics but was not confirmed against a live official page.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1114,7 +1128,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Which of the following describes how Databricks SQL should be used in relation to other business intelligence (BI) tools like Tableau, Power BI, and looker?",
     "options": [
       {
@@ -1163,10 +1177,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/",
+      "note": "Docs do not frame Databricks SQL as 'complementary' to Tableau/Power BI/Looker; that positioning is not documented, so neither B nor E can be settled from official sources.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1309,7 +1325,7 @@
     "classification_score": 4,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Which of the following statements about a refresh schedule is incorrect?",
     "options": [
       {
@@ -1358,10 +1374,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/user/queries/schedule-query",
+      "note": "Current docs contradict two options: a scheduled query DOES run on a SQL warehouse (\"A SQL warehouse to power the query... By default, the SQL warehouse used for ad hoc query execution is also used for a scheduled job\"), and any user who can edit the query can add a schedule (no admin requirement documented). Option wording also refers to the legacy 'Query Editor'. Not settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1569,7 +1587,7 @@
     "classification_score": 4,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "A data analyst has been asked to configure an alert for a query that returns the income in the accounts_receivable table for a date range. The date range is configurable using a Date query parameter. The Alert does not work. Which of the following describes why the Alert does not work?",
     "options": [
       {
@@ -1618,10 +1636,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/user/alerts/",
+      "note": "The current alerts documentation does not state that query parameters are unsupported; it describes the newest alert type, where \"an existing saved SQL query cannot be reused when creating an alert\". The restriction the item describes belongs to legacy alerts and cannot be confirmed today.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1683,10 +1703,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/partner-connect",
+      "note": "Doc: \"Partner Connect simplifies integration by provisioning the required Databricks resources on your behalf... These resources might include: Databricks SQL warehouse (formerly Databricks SQL endpoint)\", and names Fivetran among the cloud-based partner solutions. Answer D holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1894,7 +1916,7 @@
     "classification_score": 4,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "In which of the following situations will the mean value and median value of variable be meaningfully different?",
     "options": [
       {
@@ -1943,10 +1965,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+      "note": "Mean vs median divergence under extreme outliers is a statistical property; the function reference did not state it and no dedicated page was retrieved, so it remains unconfirmed against official documentation.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1959,7 +1983,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use. Which of the following terms is used to describe this data augmentation?",
     "options": [
       {
@@ -2008,10 +2032,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+      "note": "'Data enhancement' is not a term used in Databricks documentation; the medallion page speaks of enriching gold data but does not name the activity, so the option cannot be confirmed or refuted.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2760,7 +2786,7 @@
     "classification_score": 8,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run. Which of the following changes can the data analyst make to reduce the start-up time for the endpoint while managing costs?",
     "options": [
       {
@@ -2809,10 +2835,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/admin/sql/serverless",
+      "note": "Docs describe serverless SQL warehouses (managed infrastructure, no public IPs, limitations) but state no startup-time guarantee or comparison against classic warehouses, so the 'reduces start-up time' claim cannot be confirmed from documentation.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3362,10 +3390,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/lakehouse/medallion",
+      "note": "Doc section 'Control costs by adjusting the frequency of data ingestion': continuous incremental ingestion shows Cost = Higher, Latency = Lower, versus triggered/batch showing Lower cost. A one-minute micro-batch pipeline is the high-frequency case -> answer A (compute could be costly) holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3854,10 +3884,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-create-table-using",
+      "note": "Doc: \"EXTERNAL ... When creating an external table you must also provide a LOCATION clause.\" and \"Specifying a location makes the table an external table.\" Example: \"CREATE TABLE student USING CSV LOCATION '/path/to/csv_files';\". Answer E (object storage path to LOCATION) holds.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4175,7 +4207,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production. They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard. Which of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?",
     "options": [
       {
@@ -4224,10 +4256,12 @@
       "file": "DATABRICKSDA_examprepper_questions.json, DATABRICKSDA_questions.json, generated_gap1.json, generated_gap2.json, generated_starter.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://docs.databricks.com/aws/en/dashboards/",
+      "note": "The dashboard text-widget page could not be retrieved (404 on /dashboards/text-widgets). The stored thread is itself split between markdown-based text boxes (C) and text boxes added in editing mode (D), and no official page was found to settle which widget the product provides.",
+      "confidence": "medium",
+      "checked_at": "2026-11-12T12:48:55.704Z",
+      "pass": "docs-first-pass"
     }
   },
   {

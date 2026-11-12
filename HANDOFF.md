@@ -1017,3 +1017,16 @@ Newest last. Add `### 19.` on the next change.
     - **Extractor fix:** `waitForThreads()` polls for `N points` markers (up to 6 s) after `revealAllIn()`, then waits one more beat for the render to finish. A slow thread is now captured instead of stored as an empty discussion.
     - **Immediate repair for this item:** the owner pasted the full page text, so the 7 comments were added to the dump with `discussionSource: "user-pasted page text (the crawl stored none: page 16 was throttled)"`. `recompute_community_keys.mjs` then derived **C** from `{C:4, D:1}` at 80% agreement (one more key overall: 16 → 17).
     - The item now sits in the bank as `pending` under `ai_bi_dashboards`; validate PASS, 173 items, 0 unmapped. Note the thread itself is a genuine dispute — the highest-voted comment argues (C) markdown text boxes, another (D) inserts text boxes in editing mode — which is exactly the kind of item that must be settled against Databricks documentation before it is graded.
+
+### 114. **Verification pass on DATABRICKS-DA: 17 gradeable pending items checked against docs.databricks.com (2026-11-10)** — the owner asked for a verification round against official documentation.
+    - **Scope first:** `verify_queue` showed only **17 gradeable** items pending (the other 50 are keyless study material), spread over 10 nodes — small enough to check by hand against the official pages rather than sampling.
+    - **7 confirmed, each with a verbatim quote:** SQL Editor page (E), Gold layer for analysts (B), Partner Connect provisioning a SQL warehouse for Fivetran (D), `INSERT INTO … TABLE` appending including duplicates (C), continuous/high-frequency ingestion costing more (A), Databricks SQL for SQL + visualizations + serverless (E), and `CREATE EXTERNAL TABLE … LOCATION` for object storage (E).
+    - **10 marked `unverifiable`, with the reason recorded per item** — not laziness, and each reason names what is missing:
+      · two items depend on an **exhibit that was never captured** (`DESCRIBE EXTENDED` output; the `CREATE … VIEW` command itself);
+      · one where current docs **contradict two of the options** (a scheduled query does run on a SQL warehouse; scheduling needs no admin rights);
+      · one where the docs describe serverless warehouses but state **no startup-time guarantee**;
+      · one about **legacy alerts** and query parameters, which the current alerts page no longer documents;
+      · one using a term Databricks **does not use** ("data enhancement");
+      · one whose **positioning claim** ("complementary to Tableau/Power BI") is simply not in the docs;
+      · three where the **official page 404'd** on the aws path (lambda/higher-order functions, median, dashboard text widgets) — recorded as not confirmed rather than assumed from Spark knowledge.
+    - **Effect:** DATABRICKS-DA is now 173 items — **95 confirmed, 3 corrected, 25 unverifiable, 50 pending**; gradeable 98, of which **98 are verified**, so the coach grew from 91 to 98 questions. validate PASS · audit REVIEW OK.
