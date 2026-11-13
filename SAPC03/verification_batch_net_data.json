@@ -1,0 +1,70 @@
+[
+  {
+    "target": "node:network_arch",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+    "note": "reviewed all 51 items"
+  },
+  {
+    "target": "node:data_storage_db",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/storage-services.html",
+    "note": "reviewed all 41 items"
+  },
+  {
+    "target": "q_6982616c42819de4106b05ec5831e3bd",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcEndpoint.html",
+    "note": "Dump key was C. The symptom 'service names resolving to public IP addresses' is a DNS-resolution problem, not a security-group problem. An interface endpoint only gets a private DNS name (and the regional service name only resolves to the endpoint's private IP) when the VPC attributes enableDnsHostnames and enableDnsSupport are true. B enables the VPC DNS attributes; C (endpoint security group) would fix a connection refusal, not a resolution to public IPs."
+  },
+  {
+    "target": "q_1b55d15c6e312a81b91e6cd232b7fa9f",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "note": "Dump key was A. CloudFront RTMP is deprecated and CloudFront only fronts HTTP/HTTPS origins, so it cannot carry the game clients' custom TCP protocol. Global Accelerator supports TCP and UDP listeners, provides low-latency anycast entry, and (with EC2 endpoints) preserves the client source IP address, satisfying 'client IP available to the server software'. ALB (C) is HTTP-only; D is irrelevant."
+  },
+  {
+    "target": "q_14a83885ec199706fec78b0fb3ea723f",
+    "status": "corrected",
+    "corrected_answer": ["B", "C"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+    "note": "Dump key was A,C. A is wrong: an S3 gateway endpoint cannot be reached across a VPC peering connection (AWS: you cannot extend endpoint connections outside a VPC over VPN/peering/transit gateway/Direct Connect). For the eu-central-1 app to reach the us-west-1 bucket privately, use an S3 interface endpoint reachable over inter-Region peering (B). C (DynamoDB gateway endpoints in both Regions) is correct for the local global-table replicas."
+  },
+  {
+    "target": "q_ff948aeb6000ee0e60caa892699b9a55",
+    "status": "corrected",
+    "corrected_answer": ["B", "C", "E"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/agents.html",
+    "note": "Dump key was B,D,F. SCT's Snowball migration installs the data extraction agent in the on-premises data center (C), not 'in the company's VPC' with a 'data migration agent' (D is wrong). Initial 50 TB goes over a Snowball Edge import job (B). Ongoing daily changes are then synced with a full-load + change-data-capture DMS task (E, not CDC-only — F, which would skip the initial load)."
+  },
+  {
+    "target": "q_7d76cdc7d167dade3a9105bd3b41dcb6",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dlm-lifecyclepolicy.html",
+    "note": "Dump key was A. S3 Cross-Region Replication copies S3 objects, not EBS snapshots, so 'AWS Backup + S3 CRR' is incoherent. Amazon Data Lifecycle Manager cross-Region copy policies copy EBS snapshots to up to 3 additional Regions automatically (no custom code), the lowest-overhead way to keep snapshots in at least two additional Regions."
+  },
+  {
+    "target": "q_a6603d088340b0041343b26f2eb85eb5",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/Redis-Global-Datastore.html",
+    "note": "Dump key was D. ElastiCache for Memcached has no global datastore (Global Datastore is a Redis-only feature), so D is factually wrong. A decouples product data (RDS + cross-Region read replica for DR) from session data (DynamoDB global table, which replicates across Regions for DR) — the correct, valid combination."
+  },
+  {
+    "target": "q_461fd328962ef4f0297aa85cc4e10db6",
+    "status": "corrected",
+    "corrected_answer": ["C"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb-for-redis.html",
+    "note": "Dump key was A. The requirements — microsecond reads, single-digit-ms writes, writes accepted in <1 minute after a primary-node failure, durable data for a downstream pipeline, and LEAST operational overhead — point to Amazon MemoryDB for Redis (Multi-AZ), the fully managed durable in-memory store. A (self-managed Redis on EC2) adds operational overhead and makes sub-minute failover hard to guarantee; B (RDS) cannot meet microsecond read latency."
+  }
+]

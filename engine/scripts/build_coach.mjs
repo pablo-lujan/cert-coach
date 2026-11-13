@@ -123,6 +123,7 @@ for (const n of nodes) {
 const payload = {
   cert: meta.code || cert,
   title: meta.title || cert,
+  vendor: meta.vendor || "",
   exam: { minutes: Number(exam.minutes) || 100, pass: Number(exam.passing_score) || null, scale: Number(exam.score_scale) || null, size: examSize },
   domains,
   nodes,
@@ -510,7 +511,7 @@ function optionButton(o, selected, onClick, locked, verdict) {
   if (verdict) { if (verdict.right.includes(o.v)) b.classList.add("right"); else if (selected) b.classList.add("wrong"); }
   const otext = el("span", "x", o.x);
   // Tight on purpose: "With a savings plan" is English, not SQL.
-  if (/^\s*(SELECT\s+[\s\S]*\bFROM\b|WITH\s+\w+\s+AS\s*\(|CREATE\s+(TABLE|VIEW|INDEX|SCHEMA|ROLE|USER)\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\b|ALTER\s+TABLE\b)/i.test(o.x || "")) otext.classList.add("code");
+  if (/^\\s*(SELECT\\s+[\\s\\S]*\\bFROM\\b|WITH\\s+\\w+\\s+AS\\s*\\(|CREATE\\s+(TABLE|VIEW|INDEX|SCHEMA|ROLE|USER)\\b|INSERT\\s+INTO\\b|UPDATE\\s+\\w+\\s+SET\\b|DELETE\\s+FROM\\b|ALTER\\s+TABLE\\b)/i.test(o.x || "")) otext.classList.add("code");
   b.append(el("span", "k", o.v), otext);
   b.disabled = !!locked;
   if (!locked && onClick) b.addEventListener("click", onClick);
@@ -938,7 +939,7 @@ $("#foot").innerHTML =
   "Readiness is blueprint-weighted accuracy over the questions you have attempted (domains you have not touched are excluded and the rest renormalised), and coverage is attempted ÷ total. " +
   "Your progress lives in this browser's local storage — nothing leaves the machine. A newer build of this file reads the same storage " +
   "when it is opened from the same place in the same browser; if you switch browser, or the file moves to a different path, use " +
-  "<b>Save my progress…</b> and <b>Load progress…</b> on the Path tab to carry it across. Microsoft's " + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
+  "<b>Save my progress…</b> and <b>Load progress…</b> on the Path tab to carry it across. " + (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
 renderPath();
 </script>
 </body>
@@ -947,6 +948,16 @@ renderPath();
 
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, `${cert}-coach.html`);
+// Guard: the whole page is a JS template literal. A single-escaped regex (\s instead
+// of \\s) is silently eaten at build time and yields a blank coach. Parse the emitted
+// script before writing so that class of bug fails the build instead of shipping.
+{
+  const open = html.indexOf("<script>");
+  const close = html.lastIndexOf("</script>");
+  if (open < 0 || close < 0) throw new Error("build_coach: no <script> block found");
+  try { new Function(html.slice(open + 8, close)); }
+  catch (e) { throw new Error("build_coach: generated script has a syntax error -> " + e.message); }
+}
 fs.writeFileSync(outFile, html, "utf8");
 const kb = Math.round(fs.statSync(outFile).size / 1024);
 console.log(`items: ${items.length} (dropped ${dropped}) · nodes: ${nodes.length} · theory sections: ${Object.keys(sections).length}`);

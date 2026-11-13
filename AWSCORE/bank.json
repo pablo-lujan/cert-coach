@@ -32,7 +32,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Availability Zones are multiple, isolated locations within a Region, so spreading across them survives a single-location failure. (B) multiple Regions is the heavier answer for whole-Region disasters, not a single data center. (C) edge locations are CloudFront caches that deliver content, not places to run your servers. (D) Local Zones bring compute closer to users but are not the standard fault-isolation unit.",
+    "explanation": "Answer: (B) Across multiple Availability Zones in the Region\n\nThe tell: \"survive the failure of a single data center ... within one AWS Region\" → an AZ is the fault-isolation unit inside a Region, so spreading copies across AZs survives one building going down.\n\nWhy the others are wrong:\n  (A) edge locations — CDN caches that deliver content, not where you run servers.\n  (C) multiple Regions — the heavier answer for a whole-Region disaster, not one data center.\n  (D) Local Zones — extend a Region into a metro; not the standard fault-isolation unit.\n\nRule to remember: one data center/building fails → multiple AZs; an entire Region fails → multiple Regions.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -95,7 +95,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The six advantages are led by 'trade fixed expense for variable expense — pay only when you consume.' (B) describes Reserved Instances/Savings Plans, which are discount instruments on top of the base shift, not the shift itself. (C) is false — pay-as-you-go continues for as long as you consume. (D) confuses pricing with the shared responsibility model; you still configure your own security.",
+    "explanation": "Answer: (C) Trade fixed upfront expense for variable expense you pay only as you consume\n\nThe tell: \"choosing between buying servers and using AWS ... shift to cloud\" → the core economic shift is turning capital expense into usage-based operating expense.\n\nWhy the others are wrong:\n  (A) remove security configuration — false; you still own security “in” the cloud.\n  (B) three-year server commitment — that is a discount (RI/Savings Plan) on top of the shift, not the shift itself.\n  (D) stop being charged after year one — false; pay-as-you-go continues as long as you consume.\n\nRule to remember: “buy hardware vs rent cloud” → trade fixed (capex) for variable (opex), pay only for what you use.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -158,7 +158,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "CloudFront 'delivers your content through a worldwide network of data centers called edge locations.' (B) Availability Zones are isolated locations within a Region where you run production resources. (C) Local Zones extend a Region into a metro area to place compute/storage closer to users — not a CDN cache. (D) Wavelength Zones put compute at 5G carrier networks for ultra-low latency.",
+    "explanation": "Answer: (A) Edge locations\n\nThe tell: \"worldwide network of data centers that caches copies of web content close to viewers\" → this is the CloudFront CDN cache footprint.\n\nWhy the others are wrong:\n  (B) Local Zones — AWS-owned metro compute/storage, not a content cache.\n  (C) Wavelength Zones — compute embedded in 5G carrier networks.\n  (D) Availability Zones — isolated locations inside a Region where you run production resources.\n\nRule to remember: “cache content near viewers” → edge locations (CloudFront).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -221,7 +221,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The Framework names six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. (B) lists service categories, not pillars. (C) and (D) mix in design qualities (availability, scalability, elasticity, monitoring) that are outcomes or concerns, not the six named pillars. Sustainability is the sixth pillar, a common miss.",
+    "explanation": "Answer: (B) Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability\n\nThe tell: \"exactly the six pillars of the Well-Architected Framework\" → the six named pillars, no more and no fewer.\n\nWhy the others are wrong:\n  (A) mixes outcomes (availability, scalability, durability) with compliance — not pillars.\n  (C) lists design qualities (elasticity, governance, monitoring) that are concerns, not pillars.\n  (D) lists service categories (compute, storage, database) — not pillars.\n\nRule to remember: memorize the six — sustainability is the commonly forgotten sixth.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -284,7 +284,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The Framework exists to help you understand 'the pros and cons of decisions' — pillars are balanced, not ranked. (B) and (C) wrongly promote a single pillar to an absolute rule. (D) is wrong because trade-offs are normal and expected; the task is to choose the option that best satisfies the stated requirement while accepting the trade.",
+    "explanation": "Answer: (C) As a trade-off between pillars (cost vs reliability) to weigh against the requirement\n\nThe tell: \"one is cheaper, the other is more resilient ... how does the framework frame this\" → pillars are balanced, not ranked, so you weigh the trade against the stated need.\n\nWhy the others are wrong:\n  (A) reliability always wins — no pillar is an absolute; that is not how the framework ranks.\n  (B) cost always wins — same error in the other direction.\n  (D) reject both — trade-offs are normal and expected, not a sign of bad architecture.\n\nRule to remember: Well-Architected = choose the trade-off that best fits the requirement; no single pillar outranks the rest.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -347,7 +347,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The WA Tool 'provides a consistent process for you to review and measure your architecture using the AWS Well-Architected Framework.' (B) Trusted Advisor inspects your live environment and recommends ways to save money, improve availability/performance, or close security gaps — operational advice, not a pillar-by-pillar design review. (C) Config evaluates whether resource configurations match rules. (D) Systems Manager is for operations and automation tasks.",
+    "explanation": "Answer: (A) AWS Well-Architected Tool\n\nThe tell: \"consistent process to review and measure your architecture against the Well-Architected Framework\" → that is literally what the WA Tool does, and it is free.\n\nWhy the others are wrong:\n  (B) AWS Config — evaluates whether resource configurations match rules.\n  (C) Trusted Advisor — operational recommendations on your live environment, not a pillar-by-pillar design review.\n  (D) Systems Manager — operations and automation tasks.\n\nRule to remember: “review/measure against the Framework” → Well-Architected Tool; “live best-practice checks” → Trusted Advisor.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -410,7 +410,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Customers 'are responsible for management of the guest operating system (including updates and security patches).' (B), (C), and (D) are all 'security OF the cloud' — AWS operates the host OS, virtualization layer, hardware, and physical facilities. The split is: guest OS and above = yours; host/hypervisor/facilities and below = AWS's.",
+    "explanation": "Answer: (D) Patching the guest operating system\n\nThe tell: \"the customer's responsibility ... for an EC2 instance\" → for EC2 the customer owns everything from the guest OS upward.\n\nWhy the others are wrong:\n  (A) physical data-center security — AWS (“security of the cloud”).\n  (B) the hypervisor layer — AWS.\n  (C) the hardware running AWS services — AWS.\n\nRule to remember: EC2 → guest OS, apps, data and security groups are yours; host OS, hypervisor, hardware and facilities are AWS's.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -473,7 +473,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "For abstracted services, 'AWS operates the infrastructure layer, the operating system, and platforms,' and 'Customers are responsible for managing their data (including encryption options), classifying their assets, and using IAM tools to apply the appropriate permissions.' (B), (C), and (D) are all AWS's responsibility for S3/DynamoDB — the customer's share shrinks to data and access control.",
+    "explanation": "Answer: (C) Managing their data, classifying assets, and setting IAM permissions\n\nThe tell: \"fully managed, abstracted service like Amazon S3 ... what does the customer still own\" → with abstracted services the customer's share shrinks to data and access control.\n\nWhy the others are wrong:\n  (A) managing the platform layer — AWS.\n  (B) patching the operating system — AWS.\n  (D) operating the infrastructure layer — AWS.\n\nRule to remember: for S3/DynamoDB the customer still owns data, classification and IAM — everything below that is AWS's.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -536,7 +536,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Artifact 'provides on-demand downloads of AWS security and compliance documents,' including ISO, PCI, and SOC reports. (B) Trusted Advisor recommends cost/availability/security fixes. (C) CloudTrail records API activity for auditing your own usage. (D) Config tracks whether your resource configurations meet rules — none of these is the compliance-report portal.",
+    "explanation": "Answer: (B) AWS Artifact\n\nThe tell: \"auditor needs evidence that AWS meets ISO and PCI ... download these compliance reports\" → Artifact is the on-demand compliance-report portal.\n\nWhy the others are wrong:\n  (A) AWS Trusted Advisor — cost/availability/security recommendations.\n  (C) AWS Config — tracks whether your resource configurations meet rules.\n  (D) AWS CloudTrail — records API activity for auditing your own usage.\n\nRule to remember: compliance reports and agreements (ISO, PCI, SOC) → AWS Artifact.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -599,7 +599,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "EBS volumes attach to an EC2 instance and are used 'the same way you would use a local hard drive.' (B) S3 is object storage accessed over HTTP, not an attachable volume. (C) EFS is a shared network file system, not block storage for one instance. (D) DynamoDB is a NoSQL database, not storage for an instance.",
+    "explanation": "Answer: (B) Amazon EBS\n\nThe tell: \"block-level volumes you attach to a single EC2 instance like a local hard drive\" → block storage attached to one instance is EBS.\n\nWhy the others are wrong:\n  (A) Amazon EFS — shared NFS file system for many instances.\n  (C) Amazon DynamoDB — a NoSQL database, not an attachable volume.\n  (D) Amazon S3 — object storage over HTTP, not a disk.\n\nRule to remember: block + attached to one instance → EBS; shared file across many → EFS.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -662,7 +662,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Route 53 is 'a highly available and scalable Domain Name System (DNS) web service.' (B) CloudFront caches and delivers content from edge locations — it is not DNS. (C) WAF filters malicious web requests. (D) ELB distributes traffic across multiple instances once DNS has already directed the client.",
+    "explanation": "Answer: (B) Amazon Route 53\n\nThe tell: \"resolves domain names like example.com to the IP addresses\" → that is DNS.\n\nWhy the others are wrong:\n  (A) AWS WAF — filters malicious web requests.\n  (C) Elastic Load Balancing — distributes traffic after DNS has already pointed the client.\n  (D) Amazon CloudFront — caches and delivers content, not name resolution.\n\nRule to remember: domain name → IP address → Route 53 (DNS).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -725,7 +725,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Lambda 'is a serverless compute service... you can run code without provisioning or managing servers.' (B) EC2 gives you virtual servers you manage yourself. (C) ECS runs containers but you still reason about the underlying capacity. (D) Outposts extends AWS hardware to your own data center — the opposite of serverless.",
+    "explanation": "Answer: (A) AWS Lambda\n\nThe tell: \"runs your code without you provisioning or managing servers\" → serverless functions.\n\nWhy the others are wrong:\n  (B) Amazon EC2 — virtual servers you manage yourself.\n  (C) Amazon ECS — runs containers but you still reason about underlying capacity.\n  (D) AWS Outposts — AWS hardware in your own data center, the opposite of serverless.\n\nRule to remember: “no servers to manage”, code triggered by events → Lambda.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -788,7 +788,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Savings Plans commit to 'a consistent amount of usage, in USD per hour, for a term of 1 or 3 years.' (B) Reserved Instances commit to a specific instance configuration including type and Region. (C) On-Demand is pay-by-the-second with no commitment. (D) Spot is spare capacity with no commitment that can be interrupted.",
+    "explanation": "Answer: (B) Savings Plans\n\nThe tell: \"consistent amount of usage in USD per hour for 1 or 3 years, regardless of instance family, size, or Region\" → a dollar-per-hour commitment that is flexible across families and Regions is a Savings Plan.\n\nWhy the others are wrong:\n  (A) Reserved Instances — commit to a specific instance configuration, including type and Region.\n  (C) Spot Instances — interruptible spare capacity, no commitment.\n  (D) On-Demand Instances — pay by the second, no commitment.\n\nRule to remember: flexible $/hour commitment across family/Region → Savings Plans; a specific instance lock-in → Reserved Instances.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -851,7 +851,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Spot Instances 'request unused EC2 instances' and are 'a cost-effective choice if you can be flexible... and if they can be interrupted.' (B) Reserved Instances and (C) Savings Plans are 1–3 year commitments, not interruptible spare capacity. (D) Dedicated Hosts give you a physical server for compliance/licensing, not a discount pool.",
+    "explanation": "Answer: (A) Spot Instances\n\nThe tell: \"unused EC2 capacity at a significant discount but can be interrupted\" → that is the definition of Spot.\n\nWhy the others are wrong:\n  (B) Reserved Instances — 1-3 year commitment.\n  (C) Dedicated Hosts — a physical server for compliance/licensing, not a discount pool.\n  (D) Savings Plans — a commitment, not interruptible spare capacity.\n\nRule to remember: interruptible + cheapest → Spot Instances.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -914,7 +914,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "DTO is 'data transfer from a service within an AWS Region... to the internet' — the egress that dominates surprise bills. (B) ingress into AWS is free ('there is no charge'). (C) DTAZ is traffic between AZs within one Region. (D) DTIR is traffic between Regions — both are separate categories from egress to the public internet.",
+    "explanation": "Answer: (C) Data transfer out to the internet (DTO)\n\nThe tell: \"data leaves an AWS Region to the public internet\" → egress to the internet, which is the billed category.\n\nWhy the others are wrong:\n  (A) Data ingress — inbound into AWS is free.\n  (B) Data transfer between AZs (DTAZ) — a separate charge inside one Region.\n  (D) Data transfer between Regions (DTIR) — a separate charge, not internet egress.\n\nRule to remember: internet egress is billed; ingress is free; inter-AZ and inter-Region are their own categories.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -977,7 +977,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "You begin with 'a single sign-in identity that has complete access to all AWS services and resources... called the AWS account root user,' and AWS recommends not using it for everyday tasks. (B) IAM users are identities you create with limited permissions. (C) roles are assumable with temporary credentials. (D) groups are collections of users, not a sign-in identity.",
+    "explanation": "Answer: (B) The AWS account root user\n\nThe tell: \"exists from the moment you create an AWS account\" + \"complete access\" + \"use only for tasks that require it\" → only the root user is created with the account and cannot be permission-restricted.\n\nWhy the others are wrong:\n  (A) IAM role — assumable for temporary credentials, not a standing sign-in identity.\n  (C) IAM user — created later by an administrator, with permissions limited by policy.\n  (D) IAM group — a collection of users used to assign permissions; it cannot sign in.\n\nRule to remember: root only for root-only tasks (close the account, change the support plan, create the Organization); everything else → an IAM identity.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1040,7 +1040,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A role 'does not have standard long-term credentials such as a password or access keys... when you assume a role, it provides you with temporary security credentials.' (B) IAM users hold long-term credentials. (C) the root user holds long-term credentials with complete access. (D) a group has no credentials at all — it only organizes users.",
+    "explanation": "Answer: (C) An IAM role\n\nThe tell: \"no long-term password or access keys ... issues temporary security credentials when assumed\" → that is an IAM role.\n\nWhy the others are wrong:\n  (A) IAM user — holds long-term credentials (password / access keys).\n  (B) The root user — long-term credentials with complete access.\n  (D) IAM group — has no credentials at all; it only organizes users.\n\nRule to remember: “temporary credentials / assume” → role; “long-term credentials” → IAM user.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1103,7 +1103,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The Organizations guide states accounts are 'natural boundaries for permission, security, costs, and workloads,' and that multi-account is 'a recommended best-practice.' (B) is false — every account has its own root user. (C) contradicts the recommendation; blast-radius isolation is the point. (D) is false — accounts are isolated and do not auto-replicate resources.",
+    "explanation": "Answer: (B) AWS accounts are natural boundaries for permission, security, costs, and workloads\n\nThe tell: \"why a multi-account environment as you scale\" → isolation of blast radius and of cost/security boundaries.\n\nWhy the others are wrong:\n  (A) accounts auto-replicate resources — false; accounts are isolated.\n  (C) a single account is always more secure — false; one account widens the blast radius.\n  (D) all accounts share one root user — false; every account has its own root user.\n\nRule to remember: multi-account = isolation of permissions, security and costs per workload.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1166,7 +1166,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Global Accelerator gives static anycast IPs and carries traffic over the AWS global network to the nearest healthy endpoint — a network-path improvement, not a cache or a name resolution. CloudFront (B) caches content but does not give a fixed anycast IP for arbitrary TCP/UDP traffic. Route 53 (C) is DNS: it resolves names but does not itself carry the traffic on the backbone. Local Zones (D) place compute near a metro, unrelated to global routing.",
+    "explanation": "Answer: (C) AWS Global Accelerator\n\nThe tell: \"fixed entry point (static IP addresses)\" + \"carried over the AWS backbone to the nearest healthy regional endpoint\" → Global Accelerator.\n\nWhy the others are wrong:\n  (A) Local Zones — place compute in a nearby metro; unrelated to global routing.\n  (B) Route 53 — resolves names but does not itself carry traffic on the backbone, and does not give a fixed anycast IP.\n  (D) CloudFront — caches content at edge locations; not a fixed anycast IP for arbitrary TCP/UDP.\n\nRule to remember: static anycast IPs + backbone routing → Global Accelerator; caching → CloudFront; name→IP → Route 53.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1229,7 +1229,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Local Zones place AWS resources close to large population centers — the 'metro' placement. Wavelength (B) is for 5G carrier networks (the mobile edge), not a general metro. Outposts (C) is hardware in your own building, not an AWS-owned metro location. Global Accelerator (D) routes connections; it does not place compute anywhere.",
+    "explanation": "Answer: (D) AWS Local Zones\n\nThe tell: \"close to end users in a large city, using AWS-owned infrastructure in that metro\" → a Local Zone.\n\nWhy the others are wrong:\n  (A) Global Accelerator — routes connections over the backbone; it does not place compute.\n  (B) AWS Outposts — AWS hardware in your own data center.\n  (C) AWS Wavelength — compute in 5G carrier networks, not a general metro.\n\nRule to remember: AWS-owned metro placement → Local Zones; 5G edge → Wavelength; your building → Outposts.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1292,7 +1292,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Outposts extends AWS infrastructure to customer premises and AWS operates it — the on-premises option. Local Zones (B) and Wavelength (C) are AWS-owned locations, not your building. Snowball Edge (D) is a data-transfer device, not a place you run AWS workloads; note Snowball Edge is also no longer available to new customers.",
+    "explanation": "Answer: (D) AWS Outposts\n\nThe tell: \"run AWS services inside its own data center ... hardware AWS owns and operates\" → Outposts extends AWS into your premises.\n\nWhy the others are wrong:\n  (A) AWS Wavelength — compute at 5G carrier networks, not your data center.\n  (B) AWS Snowball Edge — a device to move data offline, not a place to run workloads.\n  (C) AWS Local Zones — AWS-owned metro locations, not your building.\n\nRule to remember: AWS compute inside YOUR data center → Outposts.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1355,7 +1355,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Security groups are stateful: once inbound traffic is allowed, the return traffic for that connection is allowed automatically, so no outbound rule is needed. B encodes the stateless mental model (that is how a network ACL, not a security group, behaves). C is wrong twice — it drags in the default security group (irrelevant here) and treats 'allow outbound' as the reason. D is wrong because numbering-and-order is how NACL rules work; security groups have no rule numbering.",
+    "explanation": "Answer: (A) Yes — security groups are stateful, so response traffic is automatically allowed\n\nThe tell: \"inbound 443 allowed, no outbound rules ... is the response allowed\" → a security group is stateful, so return traffic for an allowed connection is allowed automatically.\n\nWhy the others are wrong:\n  (B) No — that is the stateless model, which describes a network ACL, not a security group.\n  (C) No — security groups have no numbered rule order; numbering is an NACL concept.\n  (D) Only because of the default group — wrong reason; it is statefulness, not a default rule.\n\nRule to remember: security group = stateful (return traffic auto-allowed, no rule numbers); NACL = stateless with numbered, ordered rules.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1418,7 +1418,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "A NAT gateway lets resources in private subnets initiate connections to the internet while refusing unsolicited inbound requests — exactly the stated requirement. B is wrong because an internet gateway provides inbound reachability too (and instances would need public IPs), defeating the 'no inbound' requirement. C is wrong because peering only connects two VPCs; it does not provide internet access. D is wrong because a security group alone cannot route a private subnet to the internet — you need a route plus the NAT device.",
+    "explanation": "Answer: (A) A NAT gateway in a public subnet, because it lets private instances reach out while blocking unsolicited inbound connections.\n\nThe tell: \"must download software updates from the internet, but nothing on the internet should be able to initiate a connection\" → outbound-only internet access for a private subnet is exactly what a NAT gateway provides.\n\nWhy the others are wrong:\n  (B) VPC peering — connects two VPCs; it does not provide internet access.\n  (C) Internet gateway — gives two-way access and requires public IPs, defeating the no-inbound requirement.\n  (D) Security group — alone cannot route a private subnet to the internet; you need a route plus the NAT device.\n\nRule to remember: Outbound-only internet from a private subnet → NAT gateway in a public subnet; two-way internet → internet gateway.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1481,7 +1481,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Gateway VPC endpoints exist only for Amazon S3 and DynamoDB and are added via a route table; everything else is reached through interface endpoints (AWS PrivateLink). B, C and D all encode the misconception that gateway endpoints are generic: SQS/SNS, Lambda, and API Gateway are reached through interface endpoints, and D's 'every service' claim is the opposite of the documented limit.",
+    "explanation": "Answer: (B) Amazon S3 and Amazon DynamoDB.\n\nThe tell: \"gateway VPC endpoint (route-table based, no elastic network interface)\" → gateway endpoints exist only for S3 and DynamoDB.\n\nWhy the others are wrong:\n  (A) SQS and SNS — reached via interface endpoints, not gateway.\n  (C) Any AWS service — false; gateway endpoints support only S3 and DynamoDB.\n  (D) Lambda and API Gateway — interface endpoints.\n\nRule to remember: Gateway VPC endpoints = S3 and DynamoDB only; every other AWS service is reached through an interface endpoint (AWS PrivateLink).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1544,7 +1544,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Only the Application Load Balancer works at the application layer (OSI layer 7) and can route on the URL path and host. B is wrong on the fact — a Network Load Balancer works at layer 4 (TCP/UDP), not layer 7, so it cannot route on URL paths. C is wrong because a Gateway Load Balancer fronts third-party virtual appliances, not path-based routing. D is wrong because the Classic Load Balancer is the previous generation and does not support path-based routing.",
+    "explanation": "Answer: (B) An Application Load Balancer, because it operates at OSI layer 7 and can route on request content such as the URL path.\n\nThe tell: \"route HTTP requests... based on the URL path\" → layer-7 content-based routing is an Application Load Balancer.\n\nWhy the others are wrong:\n  (A) Classic Load Balancer — previous generation; no path-based routing.\n  (C) Network Load Balancer — layer 4 (TCP/UDP), cannot route on URL paths.\n  (D) Gateway Load Balancer — fronts third-party virtual appliances, not path-based routing.\n\nRule to remember: Path/host-based routing = layer 7 = ALB; layer 4 (TCP/UDP) = NLB; virtual appliances = GWLB.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1607,7 +1607,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Memory optimized (R) instances are designed for workloads that process large datasets in memory, which is exactly an in-memory database. B confuses the bottleneck: more vCPUs (compute optimized) do not help a memory-bound workload. C is wrong because storage optimized (I) instances target high local-disk IOPS/NVMe, not large RAM. D is wrong because general purpose is a balanced default, not tuned for memory-heavy workloads, and 'always cheapest' is false.",
+    "explanation": "Answer: (B) Memory optimized (R family), because it is designed for workloads that process large datasets in memory.\n\nThe tell: \"keeps a multi-gigabyte dataset entirely in RAM... limited by memory size\" → the bottleneck is memory, so pick the memory-optimized family.\n\nWhy the others are wrong:\n  (A) Compute optimized — more vCPUs do not help a memory-bound workload.\n  (C) Storage optimized — targets high local-disk IOPS/NVMe, not large RAM.\n  (D) General purpose — balanced default, not memory-tuned; \"always the cheapest\" is false.\n\nRule to remember: Match the EC2 family to the bottleneck: memory → R, vCPU → C, disk IOPS → I, balanced → M.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1670,7 +1670,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Lambda is a serverless compute service that runs code in response to events (like an S3 upload) with no servers to provision or manage. B is wrong because it is the server-based, poll-based alternative the developer explicitly wants to avoid. C is wrong because ECS on EC2 still requires you to run and manage a cluster of hosts. D is wrong because Elastic Beanstalk still provisions and runs servers for you — it is a platform, not serverless.",
+    "explanation": "Answer: (A) AWS Lambda, which runs code in response to events without provisioning or managing servers.\n\nThe tell: \"run whenever a new object is uploaded... does not want to provision, patch, or manage any servers\" → event-driven serverless is Lambda.\n\nWhy the others are wrong:\n  (B) ECS on EC2 — server-based, poll-based; still a cluster of hosts to run.\n  (C) Elastic Beanstalk — still provisions and runs servers; a platform, not serverless.\n  (D) Auto Scaling EC2 — servers that poll the bucket, the very thing to avoid.\n\nRule to remember: Event-driven + no servers = Lambda; anything EC2/ECS/Beanstalk still leaves servers for you to manage.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1733,7 +1733,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "EFS is a shared, POSIX-compliant file system that speaks NFS and can be mounted by many instances at once — matching the requirement. B is wrong because EBS is block storage attached to one instance in one AZ; it is not a shared, multi-instance file system. C is wrong because S3 is object storage reached over an HTTPS API, not a filesystem you mount with POSIX/NFS semantics. D is wrong because instance store is ephemeral local disk tied to one instance, not shared.",
+    "explanation": "Answer: (D) Amazon EFS, a shared file system that supports the NFS protocol and is accessible from multiple instances.\n\nThe tell: \"mount the same shared file system over NFS with POSIX permissions... across multiple Availability Zones\" → EFS.\n\nWhy the others are wrong:\n  (A) EBS — block volume attached to a single instance in one AZ.\n  (B) Instance store — ephemeral local NVMe tied to one instance.\n  (C) S3 — object store over an HTTPS API, not a POSIX/NFS-mountable file system.\n\nRule to remember: Shared NFS/POSIX file system across instances = EFS; single-instance block = EBS; object = S3.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1796,7 +1796,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "HDD-backed volumes (st1) are optimized for large streaming workloads where throughput is the dominant performance attribute — exactly a warehouse streaming big files. B is wrong because general purpose SSDs are tuned for IOPS on transactional, small-I/O work, not for maximizing streaming throughput. C is wrong because provisioned IOPS SSDs (io2) optimize IOPS and latency, not raw sequential throughput, and 'higher IOPS = higher throughput' is a false equivalence. D is wrong because sc1 (cold HDD) is for *infrequently accessed* data; st1 is the throughput choice for frequently accessed streaming data.",
+    "explanation": "Answer: (A) Throughput Optimized HDD (st1), because HDD volumes are optimized for large streaming workloads where throughput dominates.\n\nThe tell: \"streams large sequential files... high throughput in MiB/s, not high IOPS\" → throughput-optimized HDD (st1).\n\nWhy the others are wrong:\n  (B) General Purpose SSD — tuned for IOPS on transactional small I/O, not max streaming throughput.\n  (C) Provisioned IOPS SSD — optimizes IOPS/latency; \"higher IOPS = higher throughput\" is a false equivalence.\n  (D) Cold HDD — for infrequently accessed data; st1 is the choice for frequent streaming.\n\nRule to remember: Streaming throughput → st1; transactional IOPS → gp3/io2; infrequent cold data → sc1.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1859,7 +1859,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "S3 Glacier Deep Archive is for data that rarely needs to be accessed, with retrieval times measured in hours — matching a compliance archive. B is wrong because S3 Standard is for frequently accessed data and would be the most expensive choice for an archive. C is wrong because Standard-IA is for data accessed about once a month that still needs millisecond retrieval — it is 'infrequent', not 'never'. D is wrong because Glacier Instant Retrieval is the archive class for data that still needs millisecond access; the question explicitly tolerates hours, so Deep Archive is correct.",
+    "explanation": "Answer: (A) S3 Glacier Deep Archive, which archives data that rarely needs access and is not available for real-time reads.\n\nThe tell: \"almost never read and can tolerate retrieval times of hours\" → Deep Archive.\n\nWhy the others are wrong:\n  (B) Standard-IA — infrequent but millisecond retrieval, not \"never\".\n  (C) Glacier Instant Retrieval — still needs millisecond access, not hours.\n  (D) Standard — frequent access; the most expensive choice for an archive.\n\nRule to remember: Hours-long retrieval tolerance → Deep Archive; milliseconds → Standard-IA/Instant Retrieval; frequent access → Standard.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1922,7 +1922,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A Multi-AZ DB instance deployment keeps a synchronous standby in another AZ that provides automatic failover and, by design, does not serve reads. B is wrong because a read replica is for read scaling and requires manual promotion — it does not provide automatic failover. C inverts the key fact: the Multi-AZ standby does *not* serve read traffic. D is wrong because read replicas replicate asynchronously (including cross-Region), so they do not give synchronous failover.",
+    "explanation": "Answer: (B) A Multi-AZ DB instance deployment, whose standby provides failover support but does not serve read traffic.\n\nThe tell: \"fail over automatically to a standby... must not serve read traffic\" → Multi-AZ deployment.\n\nWhy the others are wrong:\n  (A) Read replica — read scaling with manual promotion, not automatic failover.\n  (C) Multi-AZ (serves reads) — backwards: the Multi-AZ standby does not serve read traffic.\n  (D) Cross-Region read replica — asynchronous replication, no synchronous failover.\n\nRule to remember: Automatic failover with a standby that does not serve reads = Multi-AZ; read scaling = read replica (manual promotion).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1985,7 +1985,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A GSI is an index whose partition key (and sort key) can differ from the table's, which is exactly what lets you query by EmailAddress. B is wrong because an LSI keeps the *same* partition key as the table and can only change the sort key. C is wrong because a second table splits your data and still does not give an EmailAddress key. D is wrong because DAX is an in-memory cache for reads — it does not add query capabilities or new keys.",
+    "explanation": "Answer: (C) A global secondary index (GSI), because it can use a partition key different from the table's.\n\nThe tell: \"query items by EmailAddress, which is a different attribute\" → need a different partition key, so a GSI.\n\nWhy the others are wrong:\n  (A) Second table — splits your data and still gives no EmailAddress key.\n  (B) Local secondary index — keeps the same partition key, only changes the sort key.\n  (D) DAX — an in-memory read cache; it adds no query capabilities or keys.\n\nRule to remember: Query on a different attribute = GSI (different partition key); same partition key + different sort key = LSI.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2048,7 +2048,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Redshift is a fully managed, petabyte-scale data warehouse built for columnar, SQL-based analytics over billions of rows. B is wrong because DynamoDB is a key-value store; it scales in item count but is not built for complex multi-table SQL joins. C is wrong because ElastiCache is an in-memory cache, not a durable analytics warehouse. D is wrong because RDS is a transactional (OLTP) relational engine sized to a single database, not a petabyte-scale columnar analytics platform.",
+    "explanation": "Answer: (A) Amazon Redshift, a fully managed, petabyte-scale data warehouse.\n\nThe tell: \"petabyte-scale, columnar, SQL analytics engine... complex SQL joins\" → Redshift.\n\nWhy the others are wrong:\n  (B) ElastiCache — an in-memory cache, not a durable analytics warehouse.\n  (C) DynamoDB — a key-value store, not built for complex multi-table joins.\n  (D) RDS — transactional (OLTP) relational engine, not a petabyte columnar platform.\n\nRule to remember: Petabyte columnar SQL analytics → Redshift; OLTP relational → RDS; key-value → DynamoDB; cache → ElastiCache.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2111,7 +2111,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "An IAM role has no long-term credentials — when the instance assumes it, AWS delivers rotating temporary credentials, so nothing static is stored on the host. B is wrong because it embeds long-term IAM user keys on the instance, exactly what the requirement forbids. C is wrong because the root user must never be used for routine application access. D is wrong because an IAM group is a container for users — you cannot attach a group to an EC2 instance.",
+    "explanation": "Answer: (D) An IAM role attached to the instance, which provides temporary credentials and no long-term keys.\n\nThe tell: \"must not store any static access keys on the instance\" → IAM role with rotating temporary credentials.\n\nWhy the others are wrong:\n  (A) IAM group — a container for users; you cannot attach a group to an instance.\n  (B) IAM user keys — long-term keys on the instance, exactly what is forbidden.\n  (C) Root user — must never be used for routine application access.\n\nRule to remember: No long-term keys on EC2 → attach an IAM role (temporary, rotating credentials).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2174,7 +2174,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "A resource-based policy (like an S3 bucket policy) grants permissions to the principal named in the policy, and that principal may be in another account — the standard way a resource owner grants cross-account access. B is wrong because the bucket owner cannot attach an identity-based policy to a user in a *different* account. C is wrong because permissions boundaries limit the maximum permissions an *identity* can receive; they are not attached to buckets. D is wrong because an SCP only *restricts* permissions across an organization — it never grants access.",
+    "explanation": "Answer: (A) A resource-based policy (bucket policy), because it grants permissions to a principal specified in the policy, which can be in another account.\n\nThe tell: \"grant an IAM user in a different AWS account... name that external principal\" → resource-based policy on the bucket.\n\nWhy the others are wrong:\n  (B) Service control policy — only restricts permissions across an organization, never grants.\n  (C) Identity-based policy — attaches to a user in your own account, not to an external user.\n  (D) Permissions boundary — limits an identity's maximum permissions; not attached to buckets.\n\nRule to remember: Cross-account access = resource-based policy on the resource naming the external principal.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2237,7 +2237,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The user pool answers 'who is this user?' (sign-up/sign-in and JWTs); the identity pool answers 'what AWS resources may this user reach?' by exchanging the token for temporary AWS credentials. B is wrong because an identity pool does not store or authenticate users — it only brokers credentials from a trusted token. C is wrong because a user pool authenticates and issues JWTs, not AWS credentials. D is wrong because creating an IAM user per app user is the exact anti-pattern Cognito exists to eliminate.",
+    "explanation": "Answer: (B) A user pool for authentication, then an identity pool to exchange the user's token for temporary AWS credentials.\n\nThe tell: \"sign up and sign in... then obtain temporary AWS credentials\" → user pool (auth) + identity pool (credentials).\n\nWhy the others are wrong:\n  (A) User pool only — issues JWTs, not AWS credentials.\n  (C) Identity pool only — does not store or authenticate users; only brokers credentials from a trusted token.\n  (D) IAM user per app user — the exact anti-pattern Cognito eliminates.\n\nRule to remember: Cognito user pool = authentication; identity pool = exchange the token for temporary AWS credentials.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2300,7 +2300,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Athena queries data in place in S3 with standard SQL and is serverless with pay-per-query pricing — no load step, no cluster. Redshift (B) is a warehouse you load the data into first, which is heavier than needed here. EMR (C) is a Hadoop/Spark cluster, not ad-hoc SQL over S3. Quick Sight (D) visualizes data; it does not run the queries.",
+    "explanation": "Answer: (D) Amazon Athena, which analyzes data directly in S3 using standard SQL.\n\nThe tell: \"run standard SQL against files already stored in S3... no servers to manage... paying only for the queries\" → Athena.\n\nWhy the others are wrong:\n  (A) QuickSight — builds dashboards; it does not run the queries.\n  (B) EMR — a Hadoop/Spark cluster, not ad-hoc SQL over S3.\n  (C) Redshift — a warehouse you load data into first, heavier than needed.\n\nRule to remember: Serverless SQL directly over S3 = Athena; load-into warehouse = Redshift; cluster = EMR; visualization = QuickSight.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2363,7 +2363,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "SageMaker AI is the build/train/deploy service for your own models. Bedrock (B) is the opposite path — consume foundation models you did not train. Glue (C) prepares data for analytics; it does not train models. Amazon Quick (D) is the BI/analytics surface, not a model-training platform.",
+    "explanation": "Answer: (B) Amazon SageMaker AI, for building, training, and deploying ML models.\n\nThe tell: \"train and deploy its own custom machine-learning model\" → SageMaker AI.\n\nWhy the others are wrong:\n  (A) Amazon Quick — the BI/analytics surface, not a model-training platform.\n  (C) AWS Glue — serverless ETL and data catalog; does not train models.\n  (D) Amazon Bedrock — consumes ready foundation models, not models you train.\n\nRule to remember: Build/train/deploy your own model = SageMaker AI; consume foundation models = Bedrock.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2426,7 +2426,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "EMR is the managed cluster platform for big-data frameworks (Hadoop and Spark) — you get and tune the cluster. Glue (B) is serverless ETL: Spark runs for you with no cluster to manage, which is not what 'tune it yourself' wants. Athena (C) queries S3 in place, and Redshift (D) warehouses data — neither is a Hadoop/Spark cluster.",
+    "explanation": "Answer: (D) Amazon EMR, a managed cluster platform for Hadoop and Spark.\n\nThe tell: \"managed cluster platform for Hadoop and Spark that it can tune itself\" → EMR.\n\nWhy the others are wrong:\n  (A) Athena — interactive SQL queries over S3, not a cluster.\n  (B) Redshift — a data warehouse for analytical SQL.\n  (C) Glue — serverless ETL; Spark runs with no cluster to manage, the opposite of \"tune it yourself\".\n\nRule to remember: Managed Hadoop/Spark cluster you tune = EMR; serverless Spark = Glue.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2489,7 +2489,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "S3 File Gateway presents S3 as an NFS/SMB file share with transparent local caching — a continuing hybrid connection. DataSync (B) is a transfer job, not a mounted share with caching. Snowball Edge (C) is offline physical transfer. DMS (D) migrates databases, not file shares.",
+    "explanation": "Answer: (C) AWS Storage Gateway (S3 File Gateway), a file interface to S3 with transparent local caching.\n\nThe tell: \"keep using NFS/SMB file shares while its data lives in S3... cached locally\" → S3 File Gateway.\n\nWhy the others are wrong:\n  (A) DataSync — an online transfer job, not a mounted share with caching.\n  (B) DMS — migrates databases, not file shares.\n  (D) Snowball Edge — a physical device for offline transfer.\n\nRule to remember: NFS/SMB to S3 with local caching = Storage Gateway (File Gateway); online transfer = DataSync; offline = Snow.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2552,7 +2552,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "SCT converts the schema from one engine to another; a heterogeneous move uses it alongside DMS. DMS (B) migrates the data (and ongoing changes) but is not the schema converter. DataSync (C) moves files, not database schemas. Transform MGN (D) migrates servers, not database schemas.",
+    "explanation": "Answer: (D) AWS Schema Conversion Tool (SCT), which converts your schema between database engines.\n\nThe tell: \"converts the existing database schema from one engine to another\" → SCT.\n\nWhy the others are wrong:\n  (A) Transform MGN — migrates whole servers, not database schemas.\n  (B) DataSync — transfers files and objects, not schemas.\n  (C) DMS — migrates the data, not the schema converter.\n\nRule to remember: Heterogeneous DB migration = SCT (convert schema) + DMS (move data).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2615,7 +2615,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Snow devices physically transport data into S3 without the internet — the offline path when the network is too slow. DataSync (B) is online, so it inherits the slow network. Storage Gateway (C) is ongoing hybrid access, not a one-time bulk move. Transform MGN (D) migrates servers, not bulk datasets. Note: this line is being retired — Snowcone was discontinued in 2024 and Snowball Edge is no longer available to new customers; AWS now points them to Data Transfer Terminal for physical transfers.",
+    "explanation": "Answer: (A) Ship an AWS Snow device (a Snowball Edge appliance) to move the data offline.\n\nThe tell: \"network too slow to finish the transfer in months... physical-device approach... without the internet\" → Snow device.\n\nWhy the others are wrong:\n  (B) Storage Gateway — ongoing hybrid cache, not a one-time bulk move.\n  (C) DataSync — sends data over the network, so it inherits the slow link.\n  (D) Transform MGN — replicates servers, not bulk datasets.\n\nRule to remember: Slow network + huge data = ship a Snow device; online transfer = DataSync.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2678,7 +2678,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The DR whitepaper splits on blast radius: loss of one physical data center is handled by a highly available (multi-AZ) design, while a Region-level disaster needs a multi-Region strategy. B over-provisions — a Region-wide strategy is far heavier than a data-center loss needs. C is the core misconception: AZs are separate data centers but still inside one Region, so they do not survive a Region-wide outage. D is wrong because single-AZ backup and restore cannot meet the 'no manual failover' requirement for even a data-center loss.",
+    "explanation": "Answer: (D) Multi-AZ redundancy for the data-center loss; a multi-Region DR strategy (pilot light, warm standby, or multi-site) for the Region loss.\n\nThe tell: \"survive the loss of one physical data center... survive the loss of an entire AWS Region\" → match each blast radius to its scope.\n\nWhy the others are wrong:\n  (A) Multi-Region for both — over-provisions; a data-center loss only needs multi-AZ.\n  (B) Multi-AZ for both — AZs are separate data centers but inside one Region, so they do not survive a Region-wide outage.\n  (C) Single AZ + backup/restore — cannot meet \"no manual failover\" even for a data-center loss.\n\nRule to remember: One data center (AZ) down = multi-AZ; a whole Region down = multi-Region DR.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2741,7 +2741,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The whitepaper states the distinction explicitly: pilot light needs additional action first, warm standby serves immediately at reduced capacity. B confuses pilot light with a database read replica. C is wrong — warm standby is explicitly scaled down, not full capacity (running full-on in two Regions is hot standby / multi-site). D collapses active/passive strategies into active/active, which serves traffic from every Region.",
+    "explanation": "Answer: (D) Pilot light cannot serve traffic until servers are turned on and scaled up; warm standby is already running and can serve traffic at reduced capacity immediately.\n\nThe tell: \"Both... keep a scaled-down copy... deciding difference\" → warm standby is already running and serves immediately; pilot light must be turned on first.\n\nWhy the others are wrong:\n  (A) No difference / active-active — collapses active/passive strategies; both are scaled-down, not active/active.\n  (B) Warm standby full capacity — wrong; warm standby is explicitly scaled down.\n  (C) Pilot light reads only — confuses pilot light with a database read replica.\n\nRule to remember: Pilot light = off until failover (turn on + scale); warm standby = running scaled-down and serves immediately.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2804,7 +2804,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "RPO is about data — the point in time you can restore to (5 minutes is the tolerable data loss); RTO is about downtime — how long you can be unavailable (1 hour). B swaps the two, the classic mistake. C and D both collapse the pair into a single metric, but the two are independent targets measured on different axes (data lost vs time down).",
+    "explanation": "Answer: (A) RPO = 5 minutes (acceptable data loss); RTO = 1 hour (acceptable downtime).\n\nThe tell: \"lose at most 5 minutes of data\" and \"back online within 1 hour\" → data loss maps to RPO, downtime maps to RTO.\n\nWhy the others are wrong:\n  (B) RTO/RPO swapped — reverses the two definitions.\n  (C) Both RPO — collapses two distinct metrics into one.\n  (D) Both RTO — collapses two distinct metrics into one.\n\nRule to remember: RPO = tolerable data loss (how far back you can restore); RTO = tolerable downtime (how long you can be down). Map \"data lost\" → RPO, \"time down\" → RTO.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2867,7 +2867,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "FIFO queues deliver exactly-once and in order, matching both requirements. B is wrong: standard queues are at-least-once and may deliver duplicates out of order. C is wrong on the fact — FIFO queues have a per-second throughput limit (unlike standard queues). D encodes two mistakes: a DLQ captures messages that failed after retries, it does not deduplicate, and a standard queue still does not preserve order.",
+    "explanation": "Answer: (D) A FIFO queue, because it provides exactly-once processing and preserves message order.\n\nThe tell: \"never process a duplicate message and must handle orders in the order they were placed\" → exactly-once + ordering = FIFO queue.\n\nWhy the others are wrong:\n  (A) Standard + DLQ — a DLQ captures failed messages after retries; it does not deduplicate, and standard queues don't preserve order.\n  (B) FIFO, unlimited TPS — false: FIFO queues have a throughput limit, not unlimited TPS.\n  (C) Standard, auto-dedup — false: standard queues are at-least-once and may deliver duplicates out of order.\n\nRule to remember: Standard SQS = at-least-once, high throughput, no order guarantee; FIFO SQS = exactly-once + ordered, but limited throughput. Need dedup + ordering → FIFO.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2930,7 +2930,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "SNS fan-out replicates one published message to every subscribed endpoint, so three queues each get their own copy. B is the central misconception: a queue is point-to-point — competing consumers split the messages, so the three systems would each get only some orders, not all. C is wrong because an EventBridge pipe is single-source to single-target, not one-to-many. D technically works but is the anti-pattern — the producer becomes tightly coupled to three consumers instead of one topic.",
+    "explanation": "Answer: (D) Publish to an Amazon SNS topic that has all three SQS queues subscribed, so one message is fanned out to each.\n\nThe tell: \"one order-placed event must reach three independent systems... each with its own queue\" → one message to many queues = SNS fan-out.\n\nWhy the others are wrong:\n  (A) Single queue, three pollers — a queue is point-to-point; competing consumers split the messages, so each gets only some orders, not a copy.\n  (B) Producer to three queues — works but couples the producer to each consumer (anti-pattern); a topic decouples them.\n  (C) EventBridge pipe to one queue — single source to single target, not one-to-many.\n\nRule to remember: One message to many independent consumers = publish to an SNS topic with each queue subscribed; a plain queue is point-to-point, not broadcast.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -2993,7 +2993,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "EventBridge is a bus: many sources in, many targets out, with rules that select and route (and transform) per event. B is the common near-miss — SNS is a topic that fans one publisher's message to subscribers, not a many-source router with per-event rule matching. C is wrong because SQS is a single queue, not a routing layer with rules. D is wrong because Step Functions orchestrates a known sequence of steps, not content-based routing of arbitrary events.",
+    "explanation": "Answer: (B) Amazon EventBridge, an event bus that routes events from many sources to many targets using rules.\n\nThe tell: \"many AWS services... to many targets, where content-based rules decide which target\" → a bus with rules = EventBridge.\n\nWhy the others are wrong:\n  (A) SNS filters by content — SNS fans one publisher's message to subscribers, not a many-source router with per-event rules.\n  (C) SQS buffer — a single queue, not a routing layer with rules.\n  (D) Step Functions workflow — orchestrates a known sequence, not content-based routing of arbitrary events.\n\nRule to remember: Many sources → many targets with content-based rules = EventBridge (event bus); SNS = one publisher fanning out to many subscribers.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3056,7 +3056,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Only customer managed keys give you control over rotation and full auditability. B fails the requirement: AWS managed keys auto-rotate yearly but you cannot change that schedule — compliance here demands your control, not AWS's. C is wrong because AWS owned keys are invisible to you (no policy changes, no audit of their use). D is a factual error — customer managed keys do carry a monthly fee plus per-use charges; the free options are the AWS managed/owned keys.",
+    "explanation": "Answer: (D) A customer managed key, which you can rotate on your schedule and audit in CloudTrail.\n\nThe tell: \"control when encryption keys rotate and to audit every key use\" → rotation control + audit = customer managed key.\n\nWhy the others are wrong:\n  (A) Customer managed, no fee — false: customer managed keys carry a monthly fee (plus per-use); they're not free.\n  (B) AWS managed, auto-rotate — AWS rotates yearly, but you can't change the schedule, so you lack control.\n  (C) AWS owned, free/transparent — AWS owned keys are invisible to you: no audit, no policy control.\n\nRule to remember: Rotation control + audit → customer managed key; AWS managed = auto-rotate only; AWS owned = invisible to you.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3119,7 +3119,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Envelope encryption is the point: bulk data is encrypted with a data key, and that data key is wrapped under a KMS key (the root key) that stays inside KMS. B is the misconception that KMS encrypts arbitrary bulk data directly — it protects keys and never exports them in plaintext. C is backwards: KMS never stores plaintext keys, and the KMS key does not leave the service. D confuses at-rest key management with in-transit encryption, which TLS handles.",
+    "explanation": "Answer: (C) KMS protects the keys that protect your data: a data key encrypts the data, and that data key is itself encrypted under a KMS key that never leaves KMS unencrypted.\n\nThe tell: \"Why does AWS KMS exist? Choose the mechanism it provides\" → KMS's job is envelope encryption, not encrypting data directly.\n\nWhy the others are wrong:\n  (A) Stores plaintext keys in S3 — false: KMS never stores plaintext keys.\n  (B) Encrypts data directly — false: KMS protects keys and never exports them in plaintext; bulk data uses data keys.\n  (D) Replaces TLS — false: TLS handles in-transit; KMS is at-rest key management.\n\nRule to remember: KMS = envelope encryption: data is encrypted with a data key, and that data key is wrapped under a KMS key that never leaves KMS unencrypted. KMS protects keys, it doesn't bulk-encrypt data.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3182,7 +3182,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "GuardDuty is a threat detection service: it watches and reports findings for you to act on — detective. B (WAF blocks), C (security group drops), and D (Shield mitigates) are all preventive: they stop or absorb the traffic before it reaches the application. The misconception being tested is treating 'security service' as 'blocking service' — detection alerts, it does not enforce.",
+    "explanation": "Answer: (B) Amazon GuardDuty, which monitors logs and data sources and generates findings for suspicious activity.\n\nThe tell: \"detective control — it finds and reports a problem rather than blocking it\" → finds/reports = GuardDuty (detective); the others block/mitigate (preventive).\n\nWhy the others are wrong:\n  (A) Security group drops — preventive: blocks traffic, doesn't report.\n  (C) WAF blocks — preventive: blocks requests, doesn't report.\n  (D) Shield mitigates — preventive: absorbs DDoS, doesn't report.\n\nRule to remember: Detective = monitors and reports (GuardDuty); preventive = blocks/mitigates before impact (SG, WAF, Shield). Detection alerts, it doesn't enforce.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3245,7 +3245,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Replatform ('lift and reshape') introduces a small cloud optimization — moving a self-managed database to RDS — without changing the engine or the app. B misses the key: rehost would keep you managing SQL Server on EC2 with no optimization, so 'no code change' is not what decides; it is whether you hand the engine to AWS. C overstates it — refactor means changing the architecture or engine (e.g., SQL Server to Aurora PostgreSQL). D is wrong because repurchase means buying a SaaS replacement, not using a managed AWS service.",
+    "explanation": "Answer: (A) Replatform — move to Amazon RDS for SQL Server, a small optimization that keeps the engine while AWS manages it.\n\nThe tell: \"keep SQL Server, and offload engine maintenance\" → keep engine + hand management to AWS = replatform.\n\nWhy the others are wrong:\n  (B) Repurchase, different product — repurchase means buying a SaaS replacement, not adopting a managed AWS service.\n  (C) Rehost, no code change — rehost keeps you managing SQL Server on EC2 (no optimization), so \"no code change\" isn't the decider.\n  (D) Refactor, re-architect — refactor changes the architecture/engine; here the engine is unchanged.\n\nRule to remember: Keep engine, move to managed service = replatform; lift as-is to EC2 = rehost; change architecture/engine = refactor; buy SaaS = repurchase.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3308,7 +3308,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Each tool is specialized: MGN block-replicates whole servers, DMS migrates databases (and keeps replicating ongoing changes), DataSync transfers files and objects. B and C scramble the mappings — DataSync does not migrate a running database engine, MGN does not migrate a database's logical data, and DMS does not lift whole servers or bulk files. D over-generalizes: DMS is for data stores (relational, NoSQL, warehouse), not servers or arbitrary files.",
+    "explanation": "Answer: (C) MGN for servers, DMS for the database, DataSync for the files.\n\nThe tell: \"running servers, a relational database with ongoing writes, and a large set of files\" → servers = MGN, database = DMS, files = DataSync.\n\nWhy the others are wrong:\n  (A) DataSync/DMS/MGN swapped — DataSync moves files, DMS moves databases, MGN lifts servers; all three are misassigned.\n  (B) MGN/DMS/DataSync swapped — MGN lifts servers (not a DB), DMS migrates databases (not files), DataSync moves files (not servers).\n  (D) DMS for all three — DMS migrates data stores only, not whole servers or bulk files.\n\nRule to remember: MGN = whole servers (block-level); DMS = databases (with ongoing replication); DataSync = files/objects. Map the tool to the asset type.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3371,7 +3371,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "AWS documents rehosting as a fast first step: after migration you can replatform or refactor, so 'lift and shift, then optimize' is an accepted, staged path. B is the misconception that modernization must precede migration. C invents a restriction that does not exist — MGN migrates servers regardless of application state. D is wrong because rehosted workloads remain fully changeable in AWS, which is the entire point of optimizing afterward.",
+    "explanation": "Answer: (D) Rehosting moves servers quickly as-is; once running in AWS they can be replatformed or refactored, making rehost a first step toward modernization.\n\nThe tell: \"move 500 servers fast with minimal disruption and modernize gradually\" → rehost first (fast, as-is), then optimize later = staged modernization.\n\nWhy the others are wrong:\n  (A) Can never be changed — false: rehosted servers remain fully changeable in AWS.\n  (B) Not legitimate — false: AWS documents rehost-then-optimize as an accepted path.\n  (C) Only stateless web servers — invented restriction: MGN migrates servers regardless of app state.\n\nRule to remember: Rehost (\"lift and shift\") is a legitimate fast first step; modernization can happen after migration, not only before.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3434,7 +3434,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Drift is the documented term for a resource changed outside CloudFormation; you detect it and bring the resource back in sync. B is false — users can always edit resources directly in the underlying service. C is wrong: CloudFormation does not auto-revert out-of-band edits; it only reports the drift. D overstates it — drift does not fail the stack and does not require recreation; you reconcile the resource or the template.",
+    "explanation": "Answer: (C) Drift — a change made outside CloudFormation; detect it and reconcile the resource back to (or update) the template.\n\nThe tell: \"operator edits a security group directly in the EC2 console... template now disagrees with the live resource\" → change made outside CloudFormation = drift.\n\nWhy the others are wrong:\n  (A) Rollback, auto-reverts — false: CloudFormation doesn't auto-revert console edits; it reports drift.\n  (B) Impossible state — false: you can always edit resources directly.\n  (D) Stack failure, delete/recreate — overstates it: drift doesn't fail the stack; you reconcile, not recreate.\n\nRule to remember: Out-of-band change to a CloudFormation resource = drift; detect and reconcile. CloudFormation reports, it doesn't auto-revert.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3497,7 +3497,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Only a trace correlates one request across services, showing each hop and its latency. B is wrong because a metric is an aggregate number (e.g., average latency) with no per-request path. C is wrong because logs are per-service, uncorrelated records — you cannot follow one request across them without a trace/request ID. D is wrong because an alarm only signals a threshold breach; it shows no path at all.",
+    "explanation": "Answer: (A) A trace (AWS X-Ray), which records one request's journey and its calls to downstream services.\n\nThe tell: \"end-to-end path of one request across several microservices, including the latency of each hop\" → one request's correlated journey = a trace.\n\nWhy the others are wrong:\n  (B) Metric — an aggregate number (e.g., average latency), no per-request path.\n  (C) Log — per-service, uncorrelated records; can't follow one request across them.\n  (D) Alarm — only signals a threshold breach; shows no path.\n\nRule to remember: Trace = one request across services with per-hop latency (X-Ray); metrics = aggregates; logs = per-service records; alarms = threshold signals.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3560,7 +3560,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "CUR is the comprehensive line-item dataset (published to S3, queryable via Athena), Cost Explorer is the interactive analysis with a forecast, and Budgets alerts at thresholds (and can trigger actions). B swaps the first two — Cost Explorer visualizes, it is not the raw record. C and D misassign Budgets, CUR, and Anomaly Detection; Anomaly Detection flags unusual spend with machine learning, which is different from a fixed budget threshold.",
+    "explanation": "Answer: (C) CUR for raw line items, Cost Explorer for trends and forecast, Budgets for threshold alerts.\n\nThe tell: \"queryable line-item record, an interactive trend and forecast, and a threshold alert\" → CUR = line items, Cost Explorer = trends/forecast, Budgets = alerts.\n\nWhy the others are wrong:\n  (A) Cost Explorer/CUR swapped — Cost Explorer visualizes, it isn't the raw line-item record.\n  (B) CUR/Cost Explorer swapped; Anomaly Detection — Anomaly Detection flags unusual spend with ML, not a fixed budget threshold.\n  (D) Budgets/CUR/Cost Explorer misassigned — Budgets alerts, CUR is the record, Cost Explorer forecasts.\n\nRule to remember: CUR = raw line-item dataset (query via Athena); Cost Explorer = interactive trend + forecast; Budgets = threshold alerts; Anomaly Detection = ML unusual-spend detection.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3623,7 +3623,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Config evaluates resources against rules and flags noncompliant ones — detection against your own definitions. Trusted Advisor (B) gives best-practice recommendations (cost, security, availability), not rule-based compliance evaluation. Compute Optimizer (C) recommends rightsizing, not rule compliance. Health Dashboard (D) reports AWS-side health events, not your resources' compliance.",
+    "explanation": "Answer: (B) AWS Config, which evaluates configuration settings against your rules and flags noncompliance.\n\nThe tell: \"continuously evaluates whether resource configurations violate rules you define, and flags resources as noncompliant\" → rule-based compliance evaluation = AWS Config.\n\nWhy the others are wrong:\n  (A) Compute Optimizer — recommends rightsizing, not rule compliance.\n  (C) Health Dashboard — reports AWS-side health events, not your resources' compliance.\n  (D) Trusted Advisor — best-practice recommendations, not rule-based compliance evaluation.\n\nRule to remember: AWS Config = evaluates configs against your rules and flags noncompliance; Trusted Advisor = best-practice recommendations, not rule evaluation.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3686,7 +3686,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Control Tower builds a governed multi-account landing zone and applies guardrails across accounts. Service Catalog (B) curates a product catalogue for self-service — it is one thing Control Tower orchestrates, not the multi-account governance layer itself. Config (C) evaluates resource rules, not account provisioning. Marketplace (D) sells third-party software.",
+    "explanation": "Answer: (B) AWS Control Tower, which sets up and governs a multi-account landing zone with guardrails.\n\nThe tell: \"standardize account provisioning and apply guardrails across a multi-account environment\" → multi-account governance + guardrails = Control Tower.\n\nWhy the others are wrong:\n  (A) AWS Config — evaluates resource rules, not account provisioning.\n  (C) Service Catalog — product catalogue for self-service; one thing Control Tower orchestrates, not the governance layer.\n  (D) Marketplace — sells third-party software.\n\nRule to remember: Multi-account governance + guardrails = Control Tower (landing zone); Service Catalog = approved product catalogue; Config = rule evaluation.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3749,7 +3749,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "FIS runs fault-injection (chaos) experiments so you can observe how the system behaves under failure. Health Dashboard (B) reports AWS-side events; it does not inject faults. Trusted Advisor (C) recommends availability improvements but does not test them. Compute Optimizer (D) recommends resource sizing, unrelated to failure testing.",
+    "explanation": "Answer: (B) AWS Fault Injection Service, which runs chaos-engineering fault-injection experiments.\n\nThe tell: \"deliberately inject failures... to observe how it responds and improve resiliency\" → fault injection / chaos engineering = AWS FIS.\n\nWhy the others are wrong:\n  (A) Trusted Advisor — recommends availability improvements but doesn't test them.\n  (C) Compute Optimizer — recommends resource sizing, unrelated to failure testing.\n  (D) Health Dashboard — reports AWS-side events; it doesn't inject faults.\n\nRule to remember: Deliberately inject failures to test resiliency = AWS Fault Injection Service (chaos engineering); advisors/recommenders don't test.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3812,7 +3812,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "AD Connector proxies authentication to your existing on-premises AD, so no directory data is copied into AWS. AWS Managed Microsoft AD (B) runs a real AD in AWS (it stores directory data in the cloud). Simple AD (C) is a standalone cloud directory, not a link to your on-premises AD. IAM Identity Center (D) is workforce SSO, not a directory service.",
+    "explanation": "Answer: (D) AD Connector, a proxy that forwards sign-in requests to your on-premises Active Directory.\n\nThe tell: \"use its existing on-premises Active Directory... without storing a copy of the directory in AWS\" → proxy to on-prem AD, no copy = AD Connector.\n\nWhy the others are wrong:\n  (A) Managed Microsoft AD — runs a real AD in AWS, storing directory data in the cloud.\n  (B) IAM Identity Center — workforce SSO, not a directory service.\n  (C) Simple AD — standalone cloud directory, not a link to on-premises AD.\n\nRule to remember: Use on-prem AD without copying it into AWS = AD Connector (proxy); Managed Microsoft AD = a full AD running in AWS.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3875,7 +3875,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Verified Permissions makes app-level authorization decisions with Cedar, assuming the principal is already authenticated elsewhere. The user pool (B) authenticates and issues JWTs — the step already done. IAM Identity Center (C) is workforce SSO, and RAM (D) shares resources across accounts — neither makes per-request app authorization decisions.",
+    "explanation": "Answer: (D) Amazon Verified Permissions, fine-grained authorization with the Cedar policy language.\n\nThe tell: \"already authenticated... fine-grained, policy-based decisions about whether a principal may perform a specific action\" → post-auth authorization decisions = Verified Permissions.\n\nWhy the others are wrong:\n  (A) RAM — shares resources across accounts, not per-request app authorization.\n  (B) IAM Identity Center — workforce SSO, not per-request authorization.\n  (C) Cognito user pool — authenticates and issues tokens (the step already done).\n\nRule to remember: Auth already done + need policy-based authorization decisions = Verified Permissions (Cedar); Cognito user pools = authentication/identity.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3938,7 +3938,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "RAM shares a resource with an organization or OU without enumerating account IDs, and the resource appears in each consuming account's console. A resource-based policy (B) can also share, but you must name each principal and the resource is not visible as native in the other console. IAM Identity Center (C) manages workforce sign-in and access, and Directory Service (D) manages directories — neither shares resources.",
+    "explanation": "Answer: (C) AWS RAM, which shares resources across accounts, including whole organizations and OUs.\n\nThe tell: \"share a subnet... with every account in your organization, without listing each account ID, and have it appear natively in each account's console\" → share across an org/OU = RAM.\n\nWhy the others are wrong:\n  (A) IAM Identity Center — manages workforce sign-in/access, not resource sharing.\n  (B) Directory Service — manages directories, not resource sharing.\n  (D) Resource-based policy — can share, but you must name each principal, and the resource isn't native in the other console.\n\nRule to remember: Share a resource across an org/OU without enumerating account IDs = AWS RAM; resource-based policies need explicit principals.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,

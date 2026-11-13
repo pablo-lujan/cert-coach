@@ -1,0 +1,203 @@
+[
+ {
+  "target": "q_4521dae498b431b340c042f2edfea924",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. The gateway doc: the gateway is what the service uses to query or refresh data it cannot reach over the internet. Dashboard cache frequency is a service-side rendering/caching sett"
+ },
+ {
+  "target": "q_4b0875f2ecce73f7970105e90b65128e",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to A per the note. Import stores a snapshot in memory, so removing columns that are not needed reduces the snapshot without adding work to report queries. Unpivoting changes shape and does not remove"
+ },
+ {
+  "target": "q_e694e0206cf0d5c98177c54cc2e88f1f",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. The roles doc: Members can add users to a workspace with lower permissions but cannot change existing users roles. Contributor and Viewer cannot add members, Admin is broader than "
+ },
+ {
+  "target": "q_92309fb513dfec8c0687a24a8b967120",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. The RLS doc: USERNAME() returns DOMAIN\\User in Power BI Desktop but the UPN in the service, whereas USERPRINCIPALNAME() returns the UPN in both. Comparing an Email Address column t"
+ },
+ {
+  "target": "q_6aef090f15a49a679f39dd6ef1ebf523",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to A per the note. The relationships doc: only one active filter path can exist between two tables, and \"using only active relationships means that role-playing dimension tables should be duplicated "
+ },
+ {
+  "target": "q_d9ea7d1587b14b894847fc80b15d540b",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to A per the note. The doc example is exactly this pattern (ShippingDate instead of OrderDate): USERELATIONSHIP activates an inactive relationship for the calculation, so analysis by each date key is"
+ },
+ {
+  "target": "q_e57f429cbe5b3d7fe728fe18f88caa03",
+  "status": "corrected",
+  "corrected_answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to C per the note. CALCULATE evaluates an expression in a modified filter context, so wrapping AVERAGE and filtering the Department column to Sales is the correct way to average only that department."
+ },
+ {
+  "target": "q_836898e8e6c9a5ce9d966fa4517b06a4",
+  "status": "corrected",
+  "corrected_answer": [
+   "B",
+   "E"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B,E per the note. Performance Analyzer logs, per visual, the duration of these categories: DAX query (time between the visual sending the query and the model returning results), Direct query, Visual"
+ },
+ {
+  "target": "q_72ec4d902811f83807880b86482caa2b",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/dax/datesbetween-function-dax",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. DATESBETWEEN('Date'[Date], MAX('Date'[Date])-30, MAX('Date'[Date])) returns the last 30 days' dates; CALCULATE(SUM(...)) sums Sales over that trailing window (A). DATESMTD is month"
+ },
+ {
+  "target": "q_46f05a455dd975bef2a242ddcbcd87e0",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-tiles",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. The dashboard tiles doc: \"A tile is a snapshot of your data... If the original visualization used to create the tile changes, the tile does not change. For example, if you pinned a"
+ },
+ {
+  "target": "q_72c814d0164129070ffc43d09a54c634",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. CALCULATE modifies the filter context and, when the column is already filtered, the new filter overwrites the existing one. The measure forces Year = 2023 for every row, so each ye"
+ },
+ {
+  "target": "q_e92082757d00c6fd3c834943cbddd473",
+  "status": "corrected",
+  "corrected_answer": [
+   "C"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to C per the note. The doc describes the paginated report visual for pixel-perfect, print-ready layouts. A paginated report is the artefact that is optimised for printing and can render to Excel, Wor"
+ },
+ {
+  "target": "q_195e4920c46fdaf77ddf873a60303249",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. The accessibility article: \"You can use DAX measures and conditional formatting to create dynamic alt text\", so screen readers call out values specific to the data being viewed. A "
+ },
+ {
+  "target": "q_b28c857bed1a6a00f9a78d92cb5a8dcb",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. The doc: conditional formatting is available for web URLs in tables and matrices, which lets a column display a friendly name while the stored URL is what opens. Data categories la"
+ },
+ {
+  "target": "q_ea2c691b2b3f61346b16bc6941d13b25",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. The export doc lists exactly three designer options: allow summarized data, allow summarized and underlying, or allow no data. They are set in Power BI Desktop under File > Options"
+ },
+ {
+  "target": "q_3edff4638216406ab0fdcb02468ecf64",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to A per the note. The RLS doc workflow: define roles in Desktop, publish, then add members to roles in the Power BI service. Members are only restricted once they are assigned to the role, so adding"
+ },
+ {
+  "target": "q_56494ec73c1afc7442b33a6d9b27cf18",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. An on-premises SSAS cube is not reachable from the service over the internet, so an on-premises data gateway is required for the service to query it. A subscription or a scheduled "
+ },
+ {
+  "target": "q_ddf8dedf202be079bac222488d824171",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to A per the note. The information-protection doc: sensitivity labels are how content is categorized and protected, and governance experiences use them to identify labeled and unlabeled assets. Label"
+ },
+ {
+  "target": "q_4a077b89813e8558239972e721ff8a49",
+  "status": "corrected",
+  "corrected_answer": [
+   "D"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-export-data",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to D per the note. Same doc: \"Dont allow end users to export any data from the service or Report Server\" is a per-report export setting. Setting it on report1 blocks export from that report only, whi"
+ },
+ {
+  "target": "q_3c32bac1d25c26ea35819f97fb23606a",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces",
+  "note": "Answer field was corrupted (it disagreed with this item's own doc-verified note and the dump key). Restored to B per the note. Same doc: the Member role can add members or others with lower permissions (and cannot change roles), which satisfies \"Sales can invite other users\" with least privilege. Admin wou"
+ }
+]

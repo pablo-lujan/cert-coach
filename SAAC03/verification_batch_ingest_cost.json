@@ -1,0 +1,55 @@
+[
+  {
+    "target": "node:data_ingestion",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "note": "Reviewed all 26 items in data_ingestion. 25 confirmed as correct; 1 corrected (q_2142678cda8f8008ee4c8bd2736e13ed C->A). Covers Kinesis Data Streams/Firehose, Managed Flink, DynamoDB Streams + exports, DataSync, Snowball, Glue/EMR/Athena/Redshift Spectrum/QuickSight, Timestream, Lake Formation, and S3 event notifications."
+  },
+  {
+    "target": "node:cost_storage",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "note": "Reviewed all 43 items in cost_storage. 42 confirmed as correct; 1 unverifiable (q_e0c064bb573953ab5af5777a0782448f, stem/options mismatch). Covers S3 lifecycle & storage classes, Intelligent-Tiering, Glacier Instant/Flexible/Deep Archive, Object Lock, AWS Backup + vault lock, Storage Gateway File/Volume/Tape, EFS lifecycle, KMS key material import/SSE-C, EBS encryption via AWS Config, and DataSync archiving."
+  },
+  {
+    "target": "node:cost_compute",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "note": "Reviewed all 17 items in cost_compute. 16 confirmed as correct; 1 corrected (q_fd05fe4b6bbb34fb75ac29f38a2ee628 C->A). Covers RDS Reserved Instances, EC2 Instance vs Compute Savings Plans, Spot vs On-Demand, Compute Optimizer (EBS), Performance Insights, AWS Budgets/Cost Explorer, Instance Scheduler, and AWS Auto Scaling."
+  },
+  {
+    "target": "node:cost_network",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html",
+    "note": "Reviewed all 5 items in cost_network. 5 confirmed as correct; 0 exceptions. Covers DataSync cross-Region EFS two-way sync, tag-based cost allocation (user-defined tags activated in the Organizations management account), Cost Explorer cost allocation reports, DataSync manifest-driven filtering + EventBridge/SNS notifications, and S3 Multi-Region Access Point with cross-Region replication."
+  },
+  {
+    "target": "node:cost_db",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+    "note": "Reviewed all 1 item in cost_db. 1 confirmed as correct; 0 exceptions. Aurora Serverless v2 scales to zero when idle, making it the most cost-effective choice for intermittent dev/test PostgreSQL environments."
+  },
+  {
+    "target": "q_2142678cda8f8008ee4c8bd2736e13ed",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html",
+    "note": "Dump key C is wrong. Option C says 'Use Amazon Redshift Spectrum to analyze data stored in Amazon Redshift', but Redshift Spectrum queries data in Amazon S3 (external tables), NOT data stored in Redshift tables (per the official docs: 'query and retrieve ... data from files in Amazon S3 without having to load the data into Amazon Redshift tables'). The correct answer is A: Redshift query editor v2 to analyze data stored in Redshift, Athena to analyze data in S3, and QuickSight to visualize both and build BI reports."
+  },
+  {
+    "target": "q_e0c064bb573953ab5af5777a0782448f",
+    "status": "unverifiable",
+    "confidence": "medium",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+    "note": "Stem and options do not match, so the item cannot be graded. The stem asks 'which approach should the company take to allow the application to interact with Amazon S3' (the correct approach is to attach an IAM role to the EC2 instance), but all four options are unrelated storage-class/lifecycle choices (S3 Glacier Instant Retrieval + lifecycle, S3 Standard + lifecycle, EBS + Data Lifecycle Manager, EFS lifecycle). No option answers the security-best-practices question asked."
+  },
+  {
+    "target": "q_fd05fe4b6bbb34fb75ac29f38a2ee628",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "note": "Dump key C is wrong because it launches Spot Instances for surge capacity, but Spot Instances 'can be interrupted' (official EC2 docs), violating the stated requirement that the processes cannot be interrupted. The correct answer is A: cover the known baseline load with Reserved Instances via an Auto Scaling group (Min/Desired = baseline), and let the ASG scale out on On-Demand Instances for occasional surges — non-interruptible and cost-effective. B is self-contradictory (Min=Max=Desired prevents scale-out), and D is wrong (Lambda has a 15-minute execution limit, unsuitable for long-running processes)."
+  }
+]

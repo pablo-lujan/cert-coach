@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_ba517f8194f3b844ba1418a4831dd378",
+    "explanation": "Converting the CSV files to Apache Parquet is the right call because Parquet is a columnar, compressed format that sharply reduces both storage size and the amount of data scanned when every row and column is read, which is what the processing requires. AWS Glue is the serverless, managed ETL service built for transforming millions of small files at scale, whereas a per-file Lambda invocation for several million files a day would be far costlier and operationally heavier. The competing Lambda option also only converts each file one at a time, and simply compressing the CSV files does not deliver Parquet's query-time savings."
+  },
+  {
+    "id": "q_10041203a9e2cd63cb6ae87e649918eb",
+    "explanation": "AWS Database Migration Service performs the actual data movement from the on-premises MySQL, SQL Server, and Oracle databases into RDS with minimal downtime, which is the core of the migration. AWS Schema Conversion Tool analyzes the source schemas, stored procedures, and custom code and converts or flags what must change for the target engine. AWS DataSync is a file and object transfer service, not a database migration tool, and Migration Evaluator and Application Migration Service assess or rehost servers rather than converting database schemas."
+  },
+  {
+    "id": "q_10c91d5c6b3c120ecb4fd140f07ac4d3",
+    "explanation": "Migration Evaluator's agentless collector is designed to gather VM inventory and performance data over SNMP without installing any software on the VMs, and it automatically imports that discovery data into AWS Migration Hub while Migration Evaluator itself produces the TCO report. The competing Application Migration Service and Strategy Recommendations option does not generate a TCO, and configuring Migration Hub to generate the TCO is incorrect because TCO reporting is Migration Evaluator's function, not Migration Hub's."
+  },
+  {
+    "id": "q_1120e07e23748c15d42dc4694e853d05",
+    "explanation": "The AWS Application Discovery Service agent installed on each VM is what collects the detailed per-instance metrics the company needs: CPU, memory, and disk utilization, the list of running processes, and network connections used to map server-to-server communication. Agentless discovery only gathers VM inventory and configuration from the hypervisor and does not capture process-level or network connection data. The CloudWatch agent can publish metrics but does not inventory running processes or map network dependencies between servers."
+  },
+  {
+    "id": "q_7cbf9c4562c328778dcdeef017f32931",
+    "explanation": "Deploying the Application Migration Service agentless appliance to vCenter avoids installing software on any individual VM, which would otherwise require an approved change request for each of the hundreds of VMs, while still continuously replicating them for fast cutover over the 10 Gbps Direct Connect. Moving the shared Windows folder to Amazon FSx for Windows File Server provides a native SMB file share that matches what Windows VMs already use. The competing VM Import/Export option pairs with Amazon EFS, but EFS is an NFS filesystem and is not the right target for a Windows SMB shared folder."
+  },
+  {
+    "id": "q_8adf294b857a744651d430eec4379690",
+    "explanation": "Migration Evaluator's Collector inventories the on-premises environment and its Quick Insights report is the purpose-built way to produce a total cost of ownership estimate for a planned AWS migration, including the EKS and RDS targets. The competing Cloud Economics Center option offers the Cloud Value Framework, which is a high-level business-value narrative rather than a workload-specific TCO calculation. DMS assessment reports and Pricing Calculator estimates are narrower and do not provide the single TCO view the question requires."
+  },
+  {
+    "id": "q_e7f1ba6e33b90f87b4092a7774181614",
+    "explanation": "For a 60 TB database on a low-bandwidth link, shipping a Snowball Edge device is far faster than a month-long internet transfer, and loading the data through its S3-compatible interface then running AWS DMS with S3 as the source moves the data into Aurora MySQL. The competing Snowball option is wrong because AWS Application Migration Service rehosts servers by replicating them, it does not migrate database data into Aurora, and DMS is the correct service for that transfer."
+  },
+  {
+    "id": "q_7f325be2c598fd27f0e8238903ca7e08",
+    "explanation": "A cross-Region read replica keeps the RDS MySQL database continuously replicated with only seconds of lag, meeting the 30-second RPO, while AWS Elastic Disaster Recovery continuously replicates the EC2 instances at the block level so they can be recovered quickly. Running only minimum capacity in the DR Region keeps costs low, and Route 53 failover plus scaling up the Auto Scaling group achieves the 10-minute RTO. The competing Aurora global database option requires migrating off RDS MySQL and runs the DR Auto Scaling group at full capacity, which defeats the cost-effectiveness requirement."
+  },
+  {
+    "id": "q_f27beba0ab7f93df6f84b8cbc204d5e7",
+    "explanation": "A cross-Region read replica keeps the secondary database continuously in sync and can be promoted to primary within the 15-minute RTO, with a Lambda function automating that promotion during failover. A Route 53 failover routing policy automatically switches the application's DNS to the secondary endpoint when the primary is unhealthy. The competing restore-from-backup approaches only copy data every 2 hours and must rebuild the database from a snapshot, which satisfies the RPO but takes longer than the 15-minute RTO allows."
+  },
+  {
+    "id": "q_94d768c9664cf8c8be7545c8c9d353df",
+    "explanation": "CloudFormation's resource import feature is the least-effort path to bring an existing, manually created VPC under stack management: you write a template that strictly matches the current resources and configuration, then import them into a new stack from the console. The competing SAM CLI import and stack set options are not the standard mechanism for this, and using the AWS CDK works but adds tooling overhead compared with a direct console import."
+  },
+  {
+    "id": "q_75f2e7ff5107395461969c47b57206a1",
+    "explanation": "CodeDeploy canary deployment shifts a small percentage of traffic to the new Lambda version first, exposing only a subset of users, and then rolls out to the rest after a monitoring window, with the ability to stop and automatically roll back if something fails. An all-at-once deployment sends every user to the new version immediately, and blue/green switches the whole environment at once rather than giving a gradual subset. Linear deployment advances in fixed equal increments rather than holding a small subset first."
+  },
+  {
+    "id": "q_e2dff9f3dcac487034c1e3e6864e086d",
+    "explanation": "Activating Amazon Inspector and enabling Lambda standard scanning plus Lambda code scanning, then starting automated CVE scans, provides both the vulnerability detection on the packages and layers and the code scans for data leaks. Tagging only the functions that should be skipped with the key InspectorCodeExclusion and value LambdaCodeScanning limits code scans to the selected subset. The competing GuardDuty Lambda Protection option detects runtime threats rather than CVEs, and the Lambda Monitor setting is not the mechanism that enables Inspector code scanning."
+  },
+  {
+    "id": "q_e5035125b5b3fe74e75a1763f2c5388d",
+    "explanation": "CloudFormation cannot delete an S3 bucket that still contains objects, so a Lambda-backed custom resource that empties the bucket, sequenced after the bucket with a DependsOn attribute, lets the stack deletion complete. A DeletionPolicy of Delete still leaves the objects in place and the deletion will keep failing, while Snapshot is not a valid deletion policy for S3 buckets. Moving to EFS is an unnecessary architecture change."
+  },
+  {
+    "id": "q_f42189bb83790b4fef666d69f0c3d88d",
+    "explanation": "CodeDeploy blue/green deployments provision a parallel replacement fleet and shift traffic behind the Application Load Balancer, giving near-zero-downtime patch rollouts and a fast rollback by shifting traffic back to the previous environment. In-place deployment updates the live instances, which causes downtime and offers no clean rollback path. CloudFormation-only and OpsWorks pipelines also lack CodeDeploy's traffic-shift and rollback mechanism that the CISO's requirements demand."
+  },
+  {
+    "id": "q_8cd40aea7d0cd61a4a2c84970cb3ffb0",
+    "explanation": "ReadProvisionedThroughputExceeded means consumers are exhausting a shard's read capacity, so increasing the number of shards raises total read throughput, and enhanced fan-out gives each registered consumer its own dedicated 2 MB/s pipe instead of sharing the shard limit. Adding retry with exponential backoff lets consumers recover gracefully from the transient throttling errors. Reducing shards lowers capacity further, dynamic partitioning is about routing records on the write side, and KPL polling is producer-side tuning that does not fix consumer throttling."
+  },
+  {
+    "id": "q_bb706c1a13a0496b38968d4c47dcf64b",
+    "explanation": "Installing the SSM Agent on existing instances through the company's own orchestration tool, migrating the self-managed databases to RDS with KMS encryption, and using Patch Manager with a patch baseline and Maintenance Window fixes outdated operating systems and unsupported database versions while AWS Config continues to audit compliance. The competing option only upgrades the OS and encrypts EBS volumes but leaves the unsupported self-managed relational databases in place, so it does not address all three findings."
+  },
+  {
+    "id": "q_c1aab35380be953fc43c030db94c20d8",
+    "explanation": "The AWS Config managed rule for encrypted volumes with automatic remediation, backed by an SSM Automation runbook that creates encrypted copies of the volumes, retrofits the existing unencrypted EBS volumes automatically. Enabling EBS encryption by default at the account level ensures every new volume is encrypted, which is the correct preventive control. The competing options rely on an SCP or a KMS key policy to deny unencrypted volume creation, but EBS encryption cannot be blocked that way, so the account-level default is the proper guardrail."
+  },
+  {
+    "id": "q_f96191d63d6541e10759933c244c40b3",
+    "explanation": "AWS Backup's scheduled daily backup plan copies the EC2 instance and EBS volume backups to a vault in the secondary Region and can restore both the volumes and the instance configuration, meeting the one-day RPO and RTO with minimal staff effort. The competing multi-volume snapshot approach requires the team to build and maintain SSM runbooks and handle the cross-Region snapshot copy manually. Amazon DLM focuses on EBS snapshot lifecycle and does not restore EC2 instance configuration the way AWS Backup does."
+  }
+]

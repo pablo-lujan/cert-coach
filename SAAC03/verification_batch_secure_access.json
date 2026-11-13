@@ -1,0 +1,30 @@
+[
+  {
+    "target": "node:secure_access",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "note": "Reviewed every one of the 63 items in secure_access (IAM/permissions boundaries/SCPs, IAM Identity Center, cross-account roles, STS, KMS, S3 bucket policies, VPC endpoints, AWS Organizations, AWS Config, CloudTrail, Service Catalog, Control Tower, IAM Roles Anywhere, IRSA). 60 dump keys are correct as-is. Three exceptions follow (1 corrected, 2 unverifiable); item-level entries override this node-level confirmation."
+  },
+  {
+    "target": "q_f2552ff3d5e151cc8b3093b8090c31ec",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+    "note": "Key 'C' is wrong. Building an Amazon S3 File Gateway plus a self-managed SFTP server on EC2 is high operational overhead and is the wrong tool for giving globally distributed employees console-style access to an S3 bucket. The stem states the employees are ALREADY enrolled in AWS IAM Identity Center, so the least-overhead solution is D: put employees in an Identity Center group, attach an S3 access policy/permission set, and let them reach the bucket through the AWS access portal. A (presigned-URL help desk) and B (Transfer Family SFTP + Secrets Manager) are also higher overhead."
+  },
+  {
+    "target": "q_666b99c49c6eb4628185bf0a8e49d2bd",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html",
+    "note": "The dump is truncated: the stem says the administrator's IAM role 'has the following IAM policy attached:' but no policy JSON follows before 'What is the cause of the unsuccessful request?'. The cause of the 403 depends entirely on that policy's Effect/Action/Condition, so the item cannot be graded from the dump text alone. (Options D hint the policy carries an IpAddress/NotIpAddress condition with the documentation example CIDRs 192.0.2.0/24 and 203.0.113.0/24, which would make D plausible — but the policy text must be present to grade, so it stays unverifiable rather than confirmed.)"
+  },
+  {
+    "target": "q_18374dfb70febe339d00fb731644337e",
+    "status": "unverifiable",
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html",
+    "note": "No option matches the correct solution, so the dump key 'C' cannot be trusted and no single option letter is a valid correction. The requirement (UI pods get DynamoDB only; data-service pods get S3 only) is met with IRSA: two IAM roles, each annotated onto its matching Kubernetes service account. Option A uses IRSA but REVERSES the mapping (UI->S3, data->DynamoDB). Option B maps correctly but 'attaches' the policies directly to the service accounts, which is not how IRSA grants access. Option C attaches BOTH policies to the EC2 instance profile and relies on K8s RBAC, which cannot restrict AWS API access per pod. Option D attaches IAM policies directly to pods, which is not possible."
+  }
+]

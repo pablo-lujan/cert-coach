@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_d8195dd780c92b20745d2677c49dfaa5",
+    "explanation": "AWS Organizations with all features enabled provides a single payer account for consolidated billing and lets you build an OU hierarchy, invite existing accounts, and create new accounts under one management plane. Service control policies are then the lowest-effort way to centrally restrict IAM permissions across every sub-account. Consolidating everything into one account (option B) destroys the account-level isolation the business units need and offers no equivalent centralized governance."
+  },
+  {
+    "id": "q_f24cffa86bdcbd2ec1b9ecc3b10e89ba",
+    "explanation": "You cannot encrypt an EBS volume in place, so the correct move is to snapshot each volume and recreate it as an encrypted volume, then swap it in. AWS Organizations plus Control Tower with the strongly recommended preventive guardrails centrally blocks unencrypted volume creation and enforces the compliance posture across all accounts; mandatory controls alone do not include that encryption enforcement. Encrypting in place by script (option B) is not a supported operation."
+  },
+  {
+    "id": "q_f6a544ec75ef2399bd5ce007cca7c637",
+    "explanation": "CloudTrail Lake stores activity in an event data store that you query with SQL, and a delegated administrator can create an organization-level data store that is automatically applied to every account. This gives one central, SQL-queryable location for account activity. CloudWatch Logs Insights (option A) uses its own query language rather than SQL, and per-account trails or data stores do not provide the same single, centralized view."
+  },
+  {
+    "id": "q_75113c07545a5cd9eba92ef06c22d50f",
+    "explanation": "A Compute Savings Plan bought at the management (payer) account level applies across the whole organization and covers EC2, Fargate, and Lambda with flexibility across instance families, Regions, and compute services, which suits unpredictable, fluctuating usage. Reserved Instances and EC2 Instance Savings Plans only cover EC2, so they leave the Fargate and Lambda spend untouched and are less flexible."
+  },
+  {
+    "id": "q_a685d009750af32a97723cd2232d4638",
+    "explanation": "An EC2 Instance Savings Plan delivers a lower rate than On-Demand for the always-on, year-round gaming instances. Spot Instances are the cheapest option for the analytics workload because it is fault-tolerant and can be interrupted and resumed without impact. On-Demand for the always-on app (option A) costs more than a Savings Plan, and Service Catalog does not provide any discount."
+  },
+  {
+    "id": "q_b98103a0f292a0f40ef30a29bf0a481c",
+    "explanation": "All Upfront payment earns the largest discount on both commitments, and re-purchasing the Reserved Instances at a 3-year term covers the known, steady EC2 base while a 3-year Compute Savings Plan in the management account covers the remaining compute including the new serverless workload. No Upfront options (option C) trade away the maximum discount even though the company is clearly committing for three years."
+  },
+  {
+    "id": "q_d2fdc83b7350266856dc25009425594a",
+    "explanation": "Scheduled jobs have tight SLAs and must keep running even during failures, so they need guaranteed capacity: On-Demand Instances with Capacity Reservations spread across three Availability Zones. The user jobs have no SLA and can tolerate delays, so Spot Instances are the cheapest fit, and this combination avoids any long-term commitment. A Savings Plan (option D) is a term commitment, which the requirement explicitly rules out, and running the SLA-critical jobs on Spot would risk interruption."
+  },
+  {
+    "id": "q_fd46a849d18afef048b8164c38983782",
+    "explanation": "Primary and core nodes must stay on On-Demand because losing them to Spot interruption would jeopardize the cluster and its data, while task nodes can run on Spot in an instance fleet to absorb the bulk of the cost. Terminating the entire cluster after the six-hour window eliminates idle charges, and Compute Savings Plans lower the On-Demand rate. Running all nodes on Spot (option D) risks losing primary and core nodes, and terminating only task nodes leaves the rest of the cluster running and billing for the other 18 hours."
+  },
+  {
+    "id": "q_bdee324afdbdd20ec760753b1dccd03f",
+    "explanation": "S3 Transfer Acceleration routes uploads through CloudFront edge locations over AWS's optimized network paths, which substantially speeds up transfers from geographically distributed end-user devices to a single bucket in eu-north-1. Cross-Region Replication (option A) only copies data between buckets after the upload has already landed, so it does nothing to accelerate the initial device-to-S3 transfer."
+  },
+  {
+    "id": "q_74f734f0ba3c1b84b33796cb1e7f4afc",
+    "explanation": "A Lambda function triggered by S3 events can split the central Cost and Usage Report into per-account prefixes, and a bucket policy that grants each account access only to its own prefix enforces the isolation with a single shared report. This is far less operational overhead than having every member account create and manage its own CUR and S3 bucket (option D). RAM (option B) is for sharing AWS resources, not for scoping S3 data access per account."
+  },
+  {
+    "id": "q_7b497a3ce4536fcae432e5a61ca969c9",
+    "explanation": "AWS Cost Anomaly Detection is purpose-built to compare current usage against a recent baseline and send an alert when a service such as EC2 exceeds that average by a chosen percentage. A Budgets alert (option D) compares spend against a fixed budget amount you set, not against a rolling 30-day average, so it does not implement the requirement as directly."
+  },
+  {
+    "id": "q_8b0b40c738fe561c63c4fe0994f2ba1f",
+    "explanation": "Cost allocation tags are activated once in the management account, and a single central Cost and Usage Report delivered to one S3 bucket can be queried with Athena and visualized in QuickSight, giving every business unit a sliced view with minimal duplication. Distributing CURs to each member account and using CloudWatch dashboards (option A) adds operational overhead and uses the wrong visualization tool, since CloudWatch is for operational metrics, not cost reporting."
+  },
+  {
+    "id": "q_a18d5076ff3fd4dee1f73073f557ce99",
+    "explanation": "Cost Anomaly Detection with a monitor type of AWS services detects when a specific service's cost rises above its expected pattern, which is exactly what flags a forgotten test resource and its effect on the bill. A Linked account monitor (option B) only flags account-level anomalies and would not pinpoint which service or resource is driving the increase."
+  },
+  {
+    "id": "q_a2fb75c0dd57bc1a8f4578624869877f",
+    "explanation": "Creating a management account and inviting all 25 accounts into an Organizations structure enables consolidated billing for the finance team, and a single IAM role in that management account with billing-view permissions is more efficient than a role in each account. An SCP that denies resource creation in non-US Regions applied to an OU enforces the geography rule across every development account. An allow-style SCP (option D) does not work because SCPs are deny-only and cannot grant permissions."
+  },
+  {
+    "id": "q_b116cc642020fe0704351907a6f5a48a",
+    "explanation": "Activating the BusinessUnit cost allocation tag once in the management account, delivering a single CUR to S3, and reporting through Athena and QuickSight is the lowest-overhead way to both allocate and visualize cost by business unit. Per-account CURs (option A) duplicate the reporting pipeline across every account, and CloudWatch dashboards are not a cost-visualization tool."
+  },
+  {
+    "id": "q_c5eafe191377256b784e9bbeda7afe9f",
+    "explanation": "A single AWS Organizations structure in the parent account consolidates all LOB accounts under one payer for a single invoice with per-account cost breakdown, and an SCP applied to the LOB accounts is the mechanism that restricts which services and features they can use. Consolidated billing alone (option A) produces one invoice but offers no SCP-based governance, and service quotas (option C) limit quantities, not which services are permitted."
+  },
+  {
+    "id": "q_05ad9b0eec24db3b57253f893421c2cb",
+    "explanation": "Aurora Serverless v2 automatically scales database capacity up during traffic spikes and down to near zero during the long idle periods, so the company only pays for the capacity actually consumed. A Compute Savings Plan then reduces the cost of the Lambda and Fargate compute. Read replicas and reserved DB instances (option A) add fixed capacity that helps reads but is wasted during idle periods, and the workload is write-heavy."
+  },
+  {
+    "id": "q_ae404354b88a8f7c67023e84b0b9d86b",
+    "explanation": "S3 Intelligent-Tiering automatically moves objects between access tiers as access patterns change, which is ideal for a bucket with unpredictable access and avoids the overhead of guessing the right class. The replication bucket is a redundant copy, so One Zone-IA is an acceptable lower-cost class there, and Glacier Deep Archive after 90 days gives the cheapest archival storage. Standard-IA (option D) costs more than One Zone-IA and waits until day 180 to reach the cheapest tier, holding data in a pricier class longer."
+  }
+]

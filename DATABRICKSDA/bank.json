@@ -36,7 +36,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Selected Answer: B Data analysts are primarily focused on deriving insights and making data-driven decisions. The Gold layer, with its highly processed and refined data, is most suitable for their needs. It provides them with reliable, business-ready data that can be used for in-depth analysis, reporting, and visualization.",
+    "explanation": "Answer: (B) Gold\n\nThe tell: \"layers of the medallion architecture is most commonly used by data analysts\" → analysts consume refined, business-ready data, and Gold is the curated, aggregated, reporting-ready layer.\n\nWhy the others are wrong:\n  (A) None used — false; analysts do work from the lakehouse layers.\n  (C) All used equally — false; Gold is the analyst-facing layer, not equal use across layers.\n  (D) Silver — cleaned/validated but not aggregated into business-ready form.\n  (E) Bronze — raw ingested data, furthest from analyst consumption.\n\nRule to remember: Medallion: Bronze = raw, Silver = cleaned/validated, Gold = aggregated/business-ready for analysts and dashboards.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -103,7 +103,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Selected Answer: E Answer provided is correct",
+    "explanation": "Answer: (E) Databricks SQL\n\nThe tell: \"SQL queries and data visualizations … serverless … dashboard\" → Databricks SQL is the one service that offers serverless SQL warehouses, a SQL editor, and dashboards together.\n\nWhy the others are wrong:\n  (A) Delta Lake — storage/table format, not a query-and-dashboard service.\n  (B) Databricks Notebooks — code environment, not serverless-SQL/dashboard focused.\n  (C) Tableau — third-party BI, not a Databricks Lakehouse Platform service.\n  (D) Databricks Machine Learning — ML workloads, not SQL analytics/dashboards.\n\nRule to remember: Databricks SQL = the lakehouse service for SQL queries + serverless SQL warehouses + dashboards.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -759,7 +759,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Selected Answer: E E is correct -- SQL Editor. I'm following along with the Databricks modules in the Data Analysis with Databricks SQL free training.",
+    "explanation": "Answer: (E) SQL Editor page\n\nThe tell: \"write and execute SQL queries\" → SQL is authored and run in the SQL Editor page.\n\nWhy the others are wrong:\n  (A) Data page — browse data assets, not author SQL.\n  (B) Dashboards page — display saved query results/visualizations.\n  (C) Queries page — list/manage saved queries, not write them.\n  (D) Alerts page — configure alert notifications, not write SQL.\n\nRule to remember: Author/execute SQL in the SQL Editor; the Queries page lists saved queries and Dashboards display them.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -826,7 +826,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Selected Answer: C Try the following code, you will see that it runs without a problem: DROP TABLE IF EXISTS test; CREATE TABLE test (id INT, name VARCHAR(64)); INSERT INTO test VALUES (1, 'Person1'), (2, 'Person2'); -- SELECT * FROM test; DROP TABLE IF EXISTS test2; CREATE TABLE test2 (id INT, name VARCHAR(64)); INSERT INTO test2 VALUES (3, 'Person3'), (4, 'Person4'); -- SELECT * FROM test2; INSERT INTO test TABLE test2; SELECT * FROM test",
+    "explanation": "Answer: (C) The suppliers table now contains both the data it had before the command was run and the data from the new_suppliers table, including any duplicate data.\n\nThe tell: \"INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers\" → `INSERT INTO target TABLE source` is valid Databricks SQL that appends all source rows to the target, and INSERT INTO does not check for duplicates.\n\nWhy the others are wrong:\n  (A) Deletes duplicates — INSERT INTO never deduplicates.\n  (B) Fails / written incorrectly — `INSERT INTO … TABLE …` is documented, valid syntax.\n  (D) Swaps contents — the source table is unchanged; only the target gains rows.\n  (E) Only new data — INSERT INTO appends; it does not replace existing rows.\n\nRule to remember: `INSERT INTO` appends (existing rows stay, duplicates preserved); `INSERT OVERWRITE` replaces.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1681,7 +1681,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Selected Answer: D No cluster is needed. Instead, SQL Endpoints are used. The step to connect Fivetran using Partner Connect is given in this link: https://docs.databricks.com/en/partner-connect/walkthrough-fivetran.html",
+    "explanation": "Answer: (D) Use Partner Connect's automated workflow to establish a SQL warehouse (formerly known as a SQL endpoint) for Fivetran to interact with\n\nThe tell: \"connect Databricks to Fivetran\" → Partner Connect's Fivetran walkthrough provisions a SQL warehouse (SQL endpoint), not a cluster.\n\nWhy the others are wrong:\n  (A) Workflows → SQL warehouse — Partner Connect is the connector path, not Workflows.\n  (B) DLT → cluster — Delta Live Tables builds pipelines, not partner connections.\n  (C) Partner Connect → cluster — no cluster is created; a SQL warehouse is used.\n  (E) Workflows → cluster — wrong tool and wrong compute resource.\n\nRule to remember: Fivetran connects via Partner Connect, which sets up a SQL warehouse (SQL endpoint) — no cluster needed.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3368,7 +3368,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Selected Answer: A Solution with DLT will be able to handle real time data,only the increment will be refreshed on dashboard",
+    "explanation": "Answer: (A) The required compute resources could be costly\n\nThe tell: \"updated within one minute or less\" → near-real-time refresh means frequent/continuous compute, so the caution to flag is cost.\n\nWhy the others are wrong:\n  (B) Gold not clean — Gold is business-ready; cleanliness is not the issue.\n  (C) Streaming not appropriate — streaming gold tables can feed dashboards.\n  (D) Cluster not fault tolerant — Structured Streaming is fault tolerant.\n  (E) Cannot refresh that quickly — dashboards can refresh within a minute, but it costs compute.\n\nRule to remember: Latency vs. cost trade-off — sub-minute dashboard freshness is achievable but requires near-constant compute, so flag cost.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -3862,7 +3862,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Selected Answer: E Create an external table while specifying the object storage path to LOCATION. While creating the external table we need to specify the location outside the managed storage location wherein data is stored. Below syntax is used to create external table assuming here cloud-based object storage as AWS S3. CREATE TABLE table1 LOCATION 's3://<bucket_path>/<table_directory>",
+    "explanation": "Answer: (E) Create an external table while specifying the object storage path to LOCATION\n\nThe tell: \"ingest data directly from cloud-based object storage\" → an external table points at an external path via the LOCATION clause (e.g., s3://…).\n\nWhy the others are wrong:\n  (A) DBFS path to FROM — wrong keyword and wrong path abstraction.\n  (B) DBFS path to PATH — PATH is not the clause; and it is object storage, not DBFS.\n  (C) Not possible — external tables exist precisely to read data in place.\n  (D) Object storage to FROM — LOCATION is the correct clause, not FROM.\n\nRule to remember: External tables use `CREATE TABLE … LOCATION '<object-store path>'` to read data in place from cloud storage.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -4297,7 +4297,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Option C is correct. In Data Vault modeling, hubs represent core business entities, satellites store descriptive and historical attributes, and links represent relationships between hubs. A many-to-many relationship between business entities is therefore captured by a Link Table. The Databricks Data Analyst Associate Exam Guide includes Data Vault schemas as part of data modeling with Databricks SQL, and Databricks' Data Vault guidance explains that links represent relationships between hub entities. References: Databricks Data Analyst Associate Exam Guide and Databricks Data Vault guidance.",
+    "explanation": "Answer: (C) Link Table\n\nThe tell: \"many-to-many relationship between hubs\" → links represent relationships between hubs, so a many-to-many hub relationship is captured by a Link table.\n\nWhy the others are wrong:\n  (A) Hub Table — core business entity key, not a relationship.\n  (B) Satellite Table — descriptive/historical attributes of a hub or link.\n  (D) Reference Table — shared reference/dimension data, not relationships.\n\nRule to remember: Data Vault 2.0 — Hubs = entities, Links = relationships (incl. many-to-many), Satellites = attributes/history.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4362,7 +4362,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because the tag key is confidential, and Databricks workspace search uses the syntax tag: < tag_key > to search by tag key. Therefore, the correct search text is tag:confidential. Option A uses a Boolean-style syntax that is not the documented Databricks tag search syntax. Option B uses an equals sign, and Option D is not valid workspace search syntax.Official documentation extract used: Databricks states that to search by tag key alone, use the syntax tag: < tag_key > .",
+    "explanation": "Answer: (C) tag:confidential\n\nThe tell: \"tag key confidential … workspace search bar\" → Databricks workspace search uses the syntax `tag:<tag_key>`.\n\nWhy the others are wrong:\n  (A) confidential:true — Boolean-style, not the documented tag syntax.\n  (B) tag=confidential — equals sign is not the tag search syntax.\n  (D) search tag = ' confidential ' — not valid workspace search syntax.\n\nRule to remember: To search by tag key in Databricks workspace search, use `tag:<tag_key>` (e.g., `tag:confidential`).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4431,7 +4431,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Option A is correct. Silver tables are cleaned, validated, and enriched versions of data, often still retaining detailed records. Gold tables are typically business-ready, analytics-focused, and more likely to contain aggregations, dimensional models, and reporting-ready metrics. Official Databricks extract: Silver is associated with \"Data cleaning and validation,\" while Gold is associated with \"Dimensional modeling and aggregation.\" Databricks also states that Gold data is often highly aggregated and tailored for analytics and reporting.",
+    "explanation": "Answer: (A) Gold tables are more likely to contain aggregations than Silver tables.\n\nThe tell: \"relationship between Gold tables and Silver tables\" → Silver is cleaned/validated detail; Gold is aggregated, dimensional, reporting-ready.\n\nWhy the others are wrong:\n  (B) More valuable — subjective, not the defining structural difference.\n  (C) Less refined — backwards; Gold is more refined, not less.\n  (D) More data — aggregations usually reduce row volume.\n  (E) More truthful — truthfulness is not the differentiator; both should be accurate.\n\nRule to remember: Silver = clean & validated detail; Gold = aggregated/dimensional, analytics-ready.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4500,7 +4500,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The Visualization Editor in Databricks SQL allows users to create and customize various types of charts and visualizations from the query results. Users can change the visualization type, select the data fields, adjust the colors, format the data labels, and modify the tooltips. However, there is no option to add borders to the visualizations in the Visualization Editor. Borders are not a supported feature of the new chart visualizations in Databricks1. Therefore, the statement that borders can be added is incorrect. References:* New chart visualizations in Databricks | Databricks on AWS",
+    "explanation": "Answer: (D) Borders can be added.\n\nThe tell: \"incorrect\" → the Visualization Editor supports scale, data labels, colors, and tooltips, but there is no borders option.\n\nWhy the others are wrong:\n  (A) Scale changed — CORRECT: scale can be changed, so it is a true statement.\n  (B) Data labels formatted — CORRECT: labels can be formatted, a true statement.\n  (C) Colors changed — CORRECT: colors can be changed, a true statement.\n  (E) Tooltips formatted — CORRECT: tooltips can be formatted, a true statement.\n\nRule to remember: The Visualization Editor has no \"borders\" feature — that is the giveaway on \"which is incorrect\" questions.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -4566,7 +4566,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Option C is correct. Different visualization types are used to communicate different insights. For example, a bar chart may compare categories, a line chart may show change over time, and a table may show detailed records. Databricks dashboard documentation confirms that dashboard visualizations can select datasets, choose visualization types, and define x-axis and y-axis fields. The official exam guide also includes identifying the effective visualization type to communicate insights clearly. Option A is false because dashboard visualizations can be configured independently. Option B is false because categorical data is commonly shown with bar charts, not line charts. Option D is false because bar charts and histograms serve different analytical purposes. References: Databricks dashboard visualization documentation and Data Analyst Associate Exam Guide.",
+    "explanation": "Answer: (C) Different visualizations can be used to tell different stories about the data.\n\nThe tell: \"which statement … is true\" → different chart types exist to convey different insights; C is the only true statement.\n\nWhy the others are wrong:\n  (A) Same data — false; dashboard visualizations can use different datasets.\n  (B) Line for categorical — false; bar charts are preferred for categorical data.\n  (D) Bar vs histogram — false; they serve different analytical purposes.\n\nRule to remember: Match the visualization type to the insight (bar = compare categories, line = trend over time, histogram = distribution).",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -4632,7 +4632,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Databricks SQL uses SQL warehouses as its compute resource. A SQL warehouse is a dedicated compute engine designed specifically for executing SQL queries and powering dashboards within the Databricks workspace. According to Databricks official documentation, SQL warehouses are optimized for fast, scalable query execution, whereas clusters are used primarily for data engineering and machine learning workloads.",
+    "explanation": "Answer: (C) SQL warehouses\n\nThe tell: \"compute resource for Databricks SQL\" → Databricks SQL runs queries on SQL warehouses, the dedicated SQL compute engine.\n\nWhy the others are wrong:\n  (A) Single-node clusters — clusters are for data engineering/ML, not SQL compute.\n  (B) Downstream BI tools — these consume results, not provide compute.\n  (D) Standard clusters — same as clusters; not the SQL compute resource.\n\nRule to remember: SQL warehouses (formerly SQL endpoints) are the compute for Databricks SQL; clusters serve engineering/ML.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -4702,7 +4702,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Option E is correct. The Depends On field is used to define task dependencies in a Databricks job, so a downstream task waits for an upstream task according to the dependency rules. The standard use case is when one task must complete successfully before the next task starts. Official Databricks extract: \"You can control the execution order of tasks by specifying dependencies between them,\" and Databricks runs upstream tasks before downstream tasks.",
+    "explanation": "Answer: (E) When another task needs to successfully complete before the new task begins.\n\nThe tell: \"Depends On field\" → it defines execution-order dependency: the upstream task completes successfully, then the downstream task runs.\n\nWhy the others are wrong:\n  (A) Replaced by new — not what dependencies express.\n  (B) Fail first — dependency is on success, not failure.\n  (C) Same libraries — libraries are not expressed via Depends On.\n  (D) Less compute — not a dependency concern.\n\nRule to remember: `Depends On` = \"run after this task succeeds\" (upstream → downstream ordering).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4767,7 +4767,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Option A is correct. Classic enterprise data warehouses commonly use proprietary storage formats, while the Databricks lakehouse is built around open table formats such as Delta Lake and Iceberg. Databricks documentation states that Delta Lake is open source and that the Databricks platform uses no proprietary data formats to avoid vendor lock-in. Schema enforcement and ACID transactions are important Delta Lake capabilities, but they are not the best differentiator \"over classic enterprise data warehouse solutions,\" because enterprise warehouses also typically provide managed reliability and transactional behavior. The unique lakehouse advantage here is open-source/open-format interoperability. References: Databricks Delta Lake and lakehouse architecture documentation.",
+    "explanation": "Answer: (A) Open-source formats\n\nThe tell: \"over classic enterprise data warehouse solutions\" → the differentiator is open, non-proprietary formats (Delta Lake/Iceberg) that avoid vendor lock-in.\n\nWhy the others are wrong:\n  (B) Schema enforcement — warehouses also enforce schema, so it is not the differentiator.\n  (C) ACID transactions — warehouses also provide transactional guarantees.\n  (D) Generic optimizations — vague; warehouses optimize too, and it is not the open-format advantage.\n\nRule to remember: The lakehouse's key edge over classic warehouses = open-source/open table formats (no proprietary lock-in).",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -4963,7 +4963,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "In Databricks, to determine the owner of a managed table, you can utilize the Catalog Explorer feature. The steps are as follows:* Access Catalog Explorer:* In your Databricks workspace, click on the Catalog icon in the sidebar to open Catalog Explorer.* Navigate to the Table:* Within Catalog Explorer, browse through the catalog and schema to locate the specific managed table whose ownership you wish to verify.* View Table Details:* Click on the table name to open its details page.* Identify the Owner:* On the table ' s details page, review the Owner field, which displays the principal (user, service principal, or group) that owns the table.This method provides a straightforward way to ascertain the ownership of managed tables within the Databricks environment. Understanding table ownership is essential for managing permissions and ensuring proper access control.Reference: Manage Unity Catalog object ownership",
+    "explanation": "Answer: (A) Review the Owner field in the table page using Catalog Explorer\n\nThe tell: \"determine the owner of a managed table\" → in Catalog Explorer, open the table's details page and read the Owner field.\n\nWhy the others are wrong:\n  (B) Database page / Data Explorer — wrong page and wrong tool.\n  (C) Schema page / Data Explorer — Owner is on the table page, not the schema page.\n  (D) SQL Editor — ownership is shown in Catalog Explorer, not the SQL editor.\n\nRule to remember: Table ownership lives in Catalog Explorer → table details → Owner field.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5029,7 +5029,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Databricks Partner Connect is designed to simplify and streamline the integration between Databricks and its technology partners. It provides a unified interface within the Databricks platform that facilitates the discovery and connection to a variety of data, analytics, and AI tools. By automating the configuration of necessary resources such as clusters, tokens, and connection files, Partner Connect enables seamless, bi- directional data flow between Databricks and partner solutions. This integration enhances the overall functionality of the Databricks Lakehouse by allowing users to easily incorporate external tools and services into their workflows, thereby expanding the platform ' s capabilities and fostering a more cohesive data ecosystem.Reference: Discover Databricks Partner Connect",
+    "explanation": "Answer: (B) it allows multi-directional connection between Databricks and Databricks partners easier.\n\nThe tell: \"describes Partner Connect\" → it streamlines bi-directional integration between Databricks and partner tools.\n\nWhy the others are wrong:\n  (A) Free use — Partner Connect is not about free partner tools.\n  (C) Exposes via partners — direction is wrong; it connects partners to Databricks.\n  (D) Runs on SQL warehouse — Partner Connect is not a runtime for partner tools.\n\nRule to remember: Partner Connect = one-click, automated setup of (often bi-directional) integrations with partner tools.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5151,7 +5151,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because the issue is a resource constraint failure, and the analyst needs to identify which operator is consuming excessive memory. In Query Profile, Memory peak shows memory usage at the operator level and helps identify the operator causing resource overuse. Time spent helps identify slow operators, shuffle read size helps analyze data movement, and bytes spilled to disk indicates spill behavior, but the most direct metric for resource overuse due to memory pressure is memory peak.Official documentation extract used: Databricks Query Profile graph view shows metrics such as \"Time spent, Memory peak, and Rows.\"",
+    "explanation": "Answer: (C) Memory peak per operator\n\nThe tell: \"resource constraint errors\" → memory pressure; Query Profile's per-operator \"Memory peak\" shows which operator used the most memory.\n\nWhy the others are wrong:\n  (A) Time spent — finds slow operators, not memory overuse.\n  (B) Shuffle read size — shows data movement, not peak resource use.\n  (D) Bytes spilled to disk — shows spill (an effect), not the operator's peak memory directly.\n\nRule to remember: Query Profile per-operator metrics — Time spent = slow, Memory peak = memory/resource overuse, Shuffle read = data movement.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5220,7 +5220,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The command INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers is not a valid syntax for inserting data into a table in Databricks SQL. According to the documentation12, the correct syntax for inserting data into a table is either:* INSERT { OVERWRITE | INTO } [ TABLE ] table_name [ PARTITION clause ] [ ( column_name [,...] ) | BY NAME ] query* INSERT INTO [ TABLE ] table_name REPLACE WHERE predicate queryThe command in the question is missing the OVERWRITE or INTO keyword, and the query part that specifies the source of the data to be inserted. The TABLE keyword is optional and can be omitted.The PARTITION clause and the column list are also optional and depend on the table schema and the data source. Therefore, the command in the question will fail with a syntax error.INSERT | Databricks on AWSINSERT - Azure Databricks - Databricks SQL | Microsoft Learn",
+    "explanation": "Answer: (C) The suppliers table now contains both the data it had before the command was run and the data from the new suppliers table, including any duplicate data.\n\nThe tell: \"INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers\" → `INSERT INTO target TABLE source` is valid Databricks SQL that appends all source rows to the target; duplicates are not removed.\n\nWhy the others are wrong:\n  (A) Deletes duplicates — INSERT INTO never deduplicates.\n  (B) Fails / written incorrectly — `INSERT INTO … TABLE …` is documented, valid syntax.\n  (D) Swaps data — the source is unchanged; only the target gains rows.\n  (E) Only new data — INSERT INTO appends, it does not replace.\n\nRule to remember: `INSERT INTO` appends and keeps duplicates; use `INSERT OVERWRITE` (or dedupe the source) to replace/remove.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5295,7 +5295,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "A Serverless SQL endpoint is a type of SQL endpoint that does not require a dedicated cluster to run queries.Instead, it uses a shared pool of resources that can scale up and down automatically based on the demand.This means that a Serverless SQL endpoint can start up much faster than a SQL endpoint that uses a cluster, and it can also save costs by only paying for the resources that are used. A Serverless SQL endpoint is suitable for ad-hoc queries and exploratory analysis, but it may not offer the same level of performance and isolation as a SQL endpoint that uses a cluster. Therefore, a data analyst should consider the trade-offs between speed, cost, and quality when choosing between a Serverless SQL endpoint and a SQL endpoint that uses a cluster. References: Databricks SQL endpoints, Serverless SQL endpoints, SQL endpoint clusters",
+    "explanation": "Answer: (E) Use a Serverless SQL endpoint\n\nThe tell: \"too long to start up … while managing costs\" → serverless SQL warehouses start faster (shared resource pool) and cost only for the compute used.\n\nWhy the others are wrong:\n  (A) Reduce cluster size — may cut cost but does not meaningfully cut start-up time.\n  (B) Increase cluster size — more cost, and does not fix slow start-up.\n  (C) Turn off Auto stop — keeps it warm (faster) but raises cost, so it does not \"manage\" cost.\n  (D) Increase min scaling — keeps more capacity warm, raising cost.\n\nRule to remember: Serverless SQL = fast start + pay-as-you-go; classic SQL warehouses trade that for more control/performance isolation.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5361,7 +5361,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Option B is correct. A data analyst commonly uses Databricks SQL for analytics-focused transformations, aggregation, joining, filtering, and preparation of datasets for reporting or dashboarding. Analysis-specific ETL on Gold-layer tables is a \"last-mile\" analytics task: the Gold layer is already curated for business use, and the analyst performs additional project-specific refinement. The official Databricks exam guide includes creating views, performing aggregate operations, combining tables with joins, filtering, sorting, and using dashboards as Data Analyst Associate skills. It also states that Gold-layer data drives downstream analytics and dashboards. Options A, C, and D are primarily streaming engineering, machine learning, and MLOps activities, not common Databricks SQL analytics applications. References: Databricks Certified Data Analyst Associate Exam Guide and medallion architecture documentation.",
+    "explanation": "Answer: (B) Performing analysis-specific ETL on gold-layer tables\n\nThe tell: \"common analytics application … in Databricks SQL\" → analysts do SQL transformations/aggregations on curated (Gold) data for reports and dashboards.\n\nWhy the others are wrong:\n  (A) Streaming latency — streaming engineering, not SQL analytics.\n  (C) Auto time-series models — machine learning, not Databricks SQL analytics.\n  (D) Monitor ML — MLOps, not analyst SQL work.\n\nRule to remember: Databricks SQL = analyst \"last-mile\" ETL/aggregation on Gold-layer data; ML/streaming/MLOps live elsewhere.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5492,7 +5492,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because Delta Lake is the open-source storage layer that provides reliability and structure for data lakes. Delta Lake brings ACID transactions, scalable metadata handling, and batch/streaming support to data lake storage, which are core capabilities behind the lakehouse architecture. MLflow is for machine learning lifecycle management, Apache Spark is a distributed processing engine, and Databricks SQL is a Databricks product for SQL analytics, not the open-source storage project described.Official documentation extract used: Databricks states that Delta Lake is \"open source software\" and provides\"ACID transactions and scalable metadata handling.\"",
+    "explanation": "Answer: (C) Delta Lake\n\nThe tell: \"open-source project … data lakehouse … reliability … governance\" → Delta Lake adds ACID transactions, scalable metadata, and governance to the data lake.\n\nWhy the others are wrong:\n  (A) MLflow — ML lifecycle management, not the lakehouse storage layer.\n  (B) Apache Spark — distributed processing engine, not the storage/governance layer.\n  (D) Databricks SQL — a product, not the open-source storage project.\n\nRule to remember: Delta Lake (open source) turns a data lake into a lakehouse via ACID + metadata + governance.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5561,7 +5561,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The Owner field in the table page shows the current owner of the table and allows the owner to change it to another user or group. To change the ownership of the table, the owner can click on the Owner field and select the new owner from the drop-down list. This will transfer the ownership of the table to the selected user or group and remove the previous owner from the list of table access control entries1. The other options are incorrect because:* A. Removing the owner's account from the Owner field will not change the ownership of the table, but will make the table ownerless2.* B. Selecting All Users from the Owner field will not change the ownership of the table, but will grant all users access to the table3.* D. Selecting the Admins group from the Owner field will not change the ownership of the table, but will grant the Admins group access to the table3.* E. Removing all access from the Owner field will not change the ownership of the table, but will revoke all access to the table4. References:* 1: Change table ownership* 2: Ownerless tables* 3: Table access control* 4: Revoke access to a table",
+    "explanation": "Answer: (C) Edit the Owner field in the table page by selecting the new owner's account\n\nThe tell: \"change ownership … to a single other user\" → edit the Owner field and select that specific user's account.\n\nWhy the others are wrong:\n  (A) Remove own account — makes the table ownerless, does not assign a new owner.\n  (B) All Users — grants access to all users, not ownership to one user.\n  (D) Admins group — grants access to admins, not the single target owner.\n  (E) Remove all access — revokes access, does not transfer ownership.\n\nRule to remember: To transfer a table, edit Owner and pick the new principal; access edits are not ownership changes.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5627,7 +5627,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because axis settings are configured in the visualization editor, specifically under the Y-axis settings. The Query Editor is for writing SQL, not configuring chart axes. User Settings do not control individual chart scales. Dashboard editing may contain visualizations, but the specific control is in the visualization editor's Y Axis configuration.Official documentation extract used: Databricks chart options state that to configure formatting for the X axis or Y axis, click the corresponding axis tab, and the Y-axis supports scale and range controls.",
+    "explanation": "Answer: (C) Visualization Editor # Y Axis\n\nThe tell: \"changing the scale of the y-axis\" → axis scale/range is configured in the Visualization Editor under the Y Axis tab.\n\nWhy the others are wrong:\n  (A) Query Editor — writes SQL, not chart axis configuration.\n  (B) Dashboard Editor — dashboard layout, not per-chart axis settings.\n  (D) User Settings — global user settings, not chart scaling.\n\nRule to remember: Chart axes (scale/range) are set in the Visualization Editor's Y Axis / X Axis tabs.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5692,7 +5692,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because Databricks SQL Editor is used to create and save SQL queries. A saved query can later be opened, reused, shared, visualized, and added to a dashboard. A dashboard is not the saved SQL statement itself; it is a reporting object that can contain query results and visualizations. Query History stores past executions, but it is not the correct object for saving a reusable SQL statement.Official documentation extract used: Databricks states that the SQL editor can be used to \"author queries\" and\"create visualizations.\" It also states that the Save button \"saves your query,\" and query results can be added to a dashboard.",
+    "explanation": "Answer: (C) Save the SQL statement as a Query\n\nThe tell: \"save that statement … add it to a dashboard … displayed as a counter, table, or data visualization\" → you save SQL as a Query, then add that query's visualization to a dashboard.\n\nWhy the others are wrong:\n  (A) Dashboard — a container of queries/visualizations, not the saved SQL itself.\n  (B) Notebook — notebooks hold code but are not the dashboard-addable query object.\n  (D) Query History — a log of past runs, not a saved reusable statement.\n\nRule to remember: Save SQL → Query; attach Queries → Dashboards. Query History is only a run log.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5757,7 +5757,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "To get the number of orders per customer, you need to join the customers and orders tables on the customer_id, count the order_id, and group the results by customer_name. The correct SQL syntax, as outlined in Databricks SQL documentation, is to use GROUP BY on the selected customer field and use COUNT for aggregation. Only option A does this correctly, while the other options contain syntax errors or incorrect field names.",
+    "explanation": "Answer: (A) SELECT customer_name, count(order_id) AS number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customer_name;\n\nThe tell: \"number_of_orders\" (a count per customer) -> aggregate count(order_id) grouped by customer_name and alias the output column.\n\nWhy the others are wrong:\n  (B) USE keyword - grouping uses GROUP BY, not USE.\n  (C) missing COUNT - (order_id) returns raw order ids, not a count.\n  (D) no alias - counts fine but the column is not named number_of_orders.\n\nRule to remember: A per-group aggregate needs GROUP BY on the non-aggregated columns plus an alias for the aggregate.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5826,7 +5826,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Data Explorer is a user interface that allows you to discover and manage data, schemas, tables, models, and permissions in Databricks SQL. You can use Data Explorer to view schema details, preview sample data, and see table and model details and properties. Administrators can view and change owners, and admins and data object owners can grant and revoke permissions1. References: Discover and manage data using Data Explorer",
+    "explanation": "Answer: (B) It can be used to view metadata and data, as well as view/change permissions.\n\nThe tell: \"benefit ... provided by Data Explorer\" -> Data Explorer (Catalog Explorer) is the UI for browsing objects, previewing data, and viewing/changing permissions.\n\nWhy the others are wrong:\n  (A) UPDATE queries - running DML is not Data Explorer's job.\n  (C) dashboards - dashboards are built in the Dashboard UI, not Data Explorer.\n  (D) shareable visualizations - that is the dashboarding capability.\n  (E) third-party BI tools - BI connections are not Data Explorer's role.\n\nRule to remember: Data Explorer = browse schemas/tables, preview data, and manage owners/permissions.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5896,7 +5896,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Option D is correct. Databricks SQL alerts run a query on a schedule, evaluate a condition, and notify destinations when the condition is met. Since the requirement is notification through a messaging webhook, the alert should use a webhook alert destination. Official Databricks extract: alerts \"run queries on a schedule and notify you when a condition that you define is met.\" Databricks notification documentation also states that admins can configure alternate notification destinations using webhooks.",
+    "explanation": "Answer: (D) They can set up an Alert with a new webhook alert destination.\n\nThe tell: \"notified via a messaging webhook\" -> the alert destination must be a webhook, not email, a template, or none.\n\nWhy the others are wrong:\n  (A) custom template - templates format the message, not the channel.\n  (B) email destination - sends email, not a messaging webhook.\n  (C) one-time notifications - about frequency, not the channel.\n  (E) without notifications - no one gets alerted.\n\nRule to remember: The alert destination decides the channel (webhook vs email); match it to the required channel.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5965,7 +5965,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Option D is correct. Delta Live Tables / Lakeflow Declarative Pipelines supports expectations, which are rules used to validate data as it flows through ETL pipelines. These expectations provide automated visibility into data quality and can be configured to fail updates or drop invalid records. Unity Catalog governs data, Data Explorer/Catalog Explorer helps browse data, Delta Lake provides reliable table storage, and Auto Loader ingests files incrementally, but the pipeline-level automated data quality monitoring tool is Delta Live Tables expectations. Official Databricks extract: expectations \"validate data as it flows through ETL pipelines\" and provide \"data quality metrics.\"",
+    "explanation": "Answer: (D) Delta Live Tables\n\nThe tell: \"automate the process of monitoring the quality level\" -> Delta Live Tables expectations validate data as it flows and expose data-quality metrics.\n\nWhy the others are wrong:\n  (A) Unity Catalog - governs access and metadata, not quality.\n  (B) Data Explorer - browses objects, does not monitor quality.\n  (C) Delta Lake - storage/ACID, not a monitoring tool.\n  (E) Auto Loader - incremental ingestion, not quality monitoring.\n\nRule to remember: For automated pipeline data-quality rules, use Delta Live Tables expectations.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6034,7 +6034,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Option C is correct because the requirement is to run the SQL query and then operate on the results in PySpark. spark.sql(...) executes SQL text and returns a Spark DataFrame that can be used in PySpark tests.spark.table(...) can load a table directly, but it does not run an arbitrary SQL query. Option A is SQL text by itself, not a PySpark operation. Official Databricks documentation states that a SparkSession can be used to execute SQL over tables, and Databricks notebook documentation specifically references using SQL inside Python with a spark.sql command.",
+    "explanation": "Answer: (C) spark.sql\n\nThe tell: \"run the query and operate with the results in PySpark\" -> spark.sql executes the SQL text and returns a DataFrame to work with in PySpark.\n\nWhy the others are wrong:\n  (A) SELECT * FROM sales - raw SQL text, not a PySpark call.\n  (B) spark.delta.table - not a valid PySpark API for this.\n  (D) no way to share - false; spark.sql bridges SQL and DataFrames.\n  (E) spark.table - loads a table directly but does not run arbitrary SQL.\n\nRule to remember: Run SQL inside PySpark with spark.sql(\"...\"); spark.table(\"name\") only loads a named table.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6099,7 +6099,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Option B is correct. In Databricks, when a managed table is dropped, Databricks removes the table and its associated managed storage location. For an external table, Databricks removes only the table metadata; the underlying external data files are not deleted. Therefore, dropping both tables deletes the managed table's data but leaves the external table's data untouched. Official Databricks documentation states that DROP TABLE\"deletes the table and removes the directory associated with the table from the file system if the table is not an EXTERNAL table,\" and for external tables, Unity Catalog \"removes the table metadata but does not delete the underlying data files.\"",
+    "explanation": "Answer: (B) The data in the managed table were deleted, and the data in the unmanaged external table were left untouched.\n\nThe tell: \"managed table and an unmanaged external table ... dropped\" -> DROP removes managed data but only metadata for external tables, leaving the external files.\n\nWhy the others are wrong:\n  (A) both deleted - external files survive a DROP.\n  (C) external deleted - external data is not removed on DROP.\n  (D) both left untouched - managed data IS removed on DROP.\n\nRule to remember: Dropping a managed table deletes its data; dropping an external table only removes metadata.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6164,7 +6164,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Option D is correct. ACID-compliant transactions improve reliability and data quality because writes are consistent and atomic rather than leaving partially written or corrupted states. Open formats and SQL access are important lakehouse capabilities, but the feature most directly tied to improved data quality over a traditional data lake is ACID transactions. Official Databricks extract: Delta Lake extends Parquet with a transaction log for \"ACID transactions,\" and Databricks states that Delta Lake adds ACID transactions and schema evolution for reliable, high-quality data.",
+    "explanation": "Answer: (D) A data lakehouse supports ACID-compliant transactions.\n\nThe tell: \"improved data quality over a traditional data lake\" -> ACID transactions make writes atomic and consistent, avoiding partial or corrupt states.\n\nWhy the others are wrong:\n  (A) open formats - portability, not quality.\n  (B) SQL queries - an access method, not quality.\n  (C) structured+unstructured storage - storage breadth, not quality.\n\nRule to remember: ACID transactions are the lakehouse feature that directly buys data quality/reliability.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6229,7 +6229,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Databricks SQL offers a unified platform where computations, data storage, and analytical tools coexist seamlessly. This integration allows business intelligence (BI) analytics projects to be executed more efficiently, as users can perform data processing and analysis without the need to transfer data between disparate systems. By consolidating these components, Databricks SQL streamlines workflows, reduces latency, and enhances data governance. While third-party BI tools may offer advanced dashboarding capabilities, simultaneous multi-user support, and automated alerting systems, they often require integration with separate data processing platforms, which can introduce complexity and potential inefficiencies.Reference: Databricks AI & BI: Transform Data into Actionable Insights",
+    "explanation": "Answer: (A) Computations, data, and analytical tools on the same platform\n\nThe tell: \"instead of using third-party BI tools\" -> the differentiator is compute, data, and analytics living on one platform, avoiding data movement between systems.\n\nWhy the others are wrong:\n  (B) advanced dashboarding - third-party BI tools also offer this.\n  (C) multi-user support - not unique to Databricks SQL.\n  (D) automated alerting - third-party tools have this too.\n\nRule to remember: Databricks SQL's edge over external BI is the unified platform (compute + storage + analytics).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6298,7 +6298,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Data enhancement is the process of adding or enriching data with additional information to improve its quality, accuracy, and usefulness. Data enhancement can be used to augment existing data sources with new data sources, such as external datasets, synthetic data, or machine learning models. Data enhancement can help data analysts to gain deeper insights, discover new patterns, and solve complex problems. Data enhancement is one of the applications of generative AI, which can leverage machine learning to generate synthetic data for better models or safer data sharing1.In the context of the question, the data analyst is working with gold-layer tables, which are curated business- level tables that are typically organized in consumption-ready project-specific databases234. The gold-layer tables are the final layer of data transformations and data quality rules in the medallion lakehouse architecture, which is a data design pattern used to logically organize data in a lakehouse2. The stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use. This means that the analyst can use the additional dataset to enhance the existing gold-layer tables with more information, such as new features, attributes, or metrics. This data augmentation can help the analyst to complete the ad-hoc project more effectively and efficiently.What is the medallion lakehouse architecture? - DatabricksData Warehousing Modeling Techniques and Their Implementation on the Databricks Lakehouse Platform | Databricks Blog What is the medallion lakehouse architecture? - Azure Databricks What is a Medallion Architecture? - Databricks Synthetic Data for Better Machine Learning | Databricks Blog",
+    "explanation": "Answer: (D) Last-mile ETL\n\nThe tell: \"augment the gold-layer tables already in use\" for an ad-hoc project -> the analyst's own final processing/enrichment on top of engineered gold tables is last-mile ETL.\n\nWhy the others are wrong:\n  (A) Data testing - verifying data, not augmenting it.\n  (B) Ad-hoc improvements - not the Databricks term.\n  (C) Last-mile - incomplete; the full term is last-mile ETL.\n  (E) Data enhancement - enrichment concept, but the named term for analyst-side post-gold processing is last-mile ETL.\n\nRule to remember: Last-mile ETL = additional processing analysts do on gold-layer tables for their use case.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -6369,7 +6369,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Option B is correct. Delta Lake supports time travel, which allows users to query previous table versions by timestamp or version number. The version can be obtained from table history and queried using VERSION AS OF. Restoring the table would change the current table state for everyone, which is not necessary when the analyst only needs to analyze a historical snapshot. VACUUM would remove old data files and can prevent time travel. Official Databricks extract: time travel supports \"querying previous table versions,\" and the syntax includes SELECT * FROM people10m VERSION AS OF 123. Databricks also states that the version can be obtained from DESCRIBE HISTORY. Note: the two-week snapshot is queryable only if the required log and data files are still retained.",
+    "explanation": "Answer: (B) Identify the version number corresponding to two weeks ago from the Delta transaction log, share that version number with the analyst to query using VERSION AS OF syntax, or export that version to a new Delta table for the analyst to query.\n\nThe tell: \"snapshot ... from two weeks ago ... query that specific prior version\" -> Delta time travel: read the version from history and query with VERSION AS OF (or export it) without changing current state.\n\nWhy the others are wrong:\n  (A) truncate + reload - destructive and loses the current table.\n  (C) RESTORE - rewrites the live table to that version for everyone.\n  (D) VACUUM - removes old data files, destroying the history you need.\n\nRule to remember: Read an old Delta version without disturbing current state via time travel (VERSION AS OF); RESTORE mutates the table.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6508,7 +6508,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Option E is correct. In the current Databricks UI, Data Explorer is known as Catalog Explorer. It is the location used to browse catalogs, schemas, tables, and views, review object metadata, and request or inspect access-related information. DBFS, Jobs, Dashboards, and Repos are not the table-permission review location.Official Databricks extract: users can navigate the catalog tree, open an object's page, and request additional privileges from Catalog Explorer.",
+    "explanation": "Answer: (E) Data Explorer\n\nThe tell: \"review their permissions on the table\" -> Data Explorer (Catalog Explorer) is where you open a table's page and inspect or request permissions.\n\nWhy the others are wrong:\n  (A) Databricks Filesystem - stores files, not permissions.\n  (B) Jobs - schedules workloads, not permissions.\n  (C) Dashboards - visualization surface, not permissions.\n  (D) Repos - Git repositories, not table permissions.\n\nRule to remember: Object permissions live in Data/Catalog Explorer.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6643,7 +6643,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Delta Lake is a storage layer that enhances data lakes with features like ACID transactions, schema enforcement, and time travel. While it stores table data as Parquet files, Delta Lake also keeps a transaction log (stored in the _delta_log directory) that contains detailed table metadata.This metadata includes:* Table schema* Partitioning information* Data file paths* Transactional operations like inserts, updates, and deletes* Commit history and version controlThis metadata is critical for supporting Delta Lake's advanced capabilities such as time travel and efficient query execution. Delta Lake does not store data summary visualizations or owner account information directly alongside the data files.Reference: Delta Lake Table Features - Databricks Documentation",
+    "explanation": "Answer: (C) Table metadata\n\nThe tell: \"stored alongside data files when using Delta Lake\" -> the _delta_log transaction log stores table metadata (schema, partitioning, file paths, commit history).\n\nWhy the others are wrong:\n  (A) None of these - false; metadata IS stored.\n  (B) metadata + visualizations + owner info - visualizations and owner info are not in Delta storage.\n  (D) data summary visualizations - Delta does not store visualizations.\n  (E) owner account information - not stored alongside data files.\n\nRule to remember: Delta Lake = Parquet data files + a transaction log holding table metadata.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -6709,7 +6709,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Databricks SQL allows you to create multiple visualizations from a single query result. These visualizations can be customized independently and each can be added to a dashboard. This feature is explicitly supported and recommended in Databricks' documentation on dashboards and visualization workflows, enabling flexible reporting without duplicating queries.",
+    "explanation": "Answer: (B) Add two separate visualizations to the dashboard based on the same Query.\n\nThe tell: \"create two data visualizations from that Query ... same Dashboard\" -> one query can drive multiple independent visualizations, each added to the dashboard.\n\nWhy the others are wrong:\n  (A) copy the Query - unnecessary duplication.\n  (C) single visualization - you can add more than one.\n  (D) alter Query for two result sets - not required.\n\nRule to remember: Multiple visualizations can share one saved query.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6831,7 +6831,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Option B is correct because spark.table( \" sales \" ) returns the named table as a Spark DataFrame, which the data engineering team can then test using PySpark. SELECT * FROM sales is SQL text, not a PySpark command by itself. spark.sql( \" sales \" ) is invalid because spark.sql expects a SQL statement, not just a table name. spark.delta.table is not the standard PySpark API for loading a table. Official Databricks extract:DataFrameReader.table \"returns the specified table as a DataFrame,\" and Databricks also lists spark.table as a Spark operation that returns a DataFrame.",
+    "explanation": "Answer: (B) spark.table(\"sales\")\n\nThe tell: \"access sales in PySpark\" -> spark.table() returns the named table as a DataFrame for PySpark testing.\n\nWhy the others are wrong:\n  (A) SELECT * FROM sales - SQL text, not a PySpark command.\n  (C) spark.sql(\"sales\") - expects a SQL statement, not a bare table name.\n  (D) spark.delta.table - not the standard API to load a table.\n\nRule to remember: spark.table(\"name\") loads a table into a DataFrame; spark.sql() needs full SQL text.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6970,7 +6970,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A data analyst can create multiple visualizations from the same query in Databricks SQL by clicking the + button next to the Results tab and selecting Visualization. Each visualization can have a different type, name, and configuration. To add a visualization to a dashboard, the data analyst can click the vertical ellipsis button beneath the visualization, select + Add to Dashboard, and choose an existing or new dashboard. The data analyst can repeat this process for each visualization they want to add to the same dashboard. References: Visualization in Databricks SQL, Visualize queries and create a dashboard in Databricks SQL",
+    "explanation": "Answer: (B) They will need to add two separate visualizations to the dashboard based on the same Query.\n\nThe tell: \"two data visualizations from that Query ... same Dashboard\" -> one query can back two independent visualizations added to one dashboard.\n\nWhy the others are wrong:\n  (A) alter Query two result sets - not required.\n  (C) two separate dashboards - both can go on the same dashboard.\n  (D) single visualization - you can add two.\n  (E) copy the Query - duplication is unnecessary.\n\nRule to remember: Multiple visualizations can share one saved query.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -7040,7 +7040,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Option C is correct because Auto Stop is specifically designed to stop a SQL warehouse when it has been idle for a configured number of minutes. This minimizes total warehouse running time after the scheduled dashboard refresh completes. Reducing cluster size may reduce hourly cost but does not stop the warehouse.Serverless can help with management, but the feature directly matching \"only running when necessary\" is Auto Stop. Official Databricks extract: \"Auto Stop determines whether the warehouse stops if it's idle for the specified number of minutes.\" Databricks also notes that idle SQL warehouses continue to accumulate charges until stopped.",
+    "explanation": "Answer: (C) They can turn on the Auto Stop feature for the SQL endpoint.\n\nThe tell: \"only want the SQL endpoint running when necessary\" -> Auto Stop shuts the warehouse down after idle minutes, minimizing run time.\n\nWhy the others are wrong:\n  (A) match endpoints - irrelevant to run time.\n  (B) serverless - simplifies management, does not stop it.\n  (D) reduce cluster size - cuts cost per hour but does not stop it.\n  (E) not included query endpoint - does not address stopping.\n\nRule to remember: Auto Stop (idle timeout) is the control for minimizing SQL warehouse running time.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -7166,7 +7166,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Markdown-based text boxes are useful as labels on a dashboard. They allow the data analyst to add text to a dashboard using the %md magic command in a notebook cell and then select the dashboard icon in the cell actions menu. The text can be formatted using markdown syntax and can include headings, lists, links, images, and more. The text boxes can be resized and moved around on the dashboard using the float layout option. References: Dashboards in notebooks, How to add text to a dashboard in Databricks",
+    "explanation": "Answer: (C) Markdown-based text boxes\n\nThe tell: \"designate the sections using text\" -> markdown text boxes add formatted labels and headings to a dashboard.\n\nWhy the others are wrong:\n  (A) separate endpoints - compute, not labels.\n  (B) separate queries - data, not section labels.\n  (D) direct text in editing mode - not how text is added.\n  (E) color palettes - styling, not text labels.\n\nRule to remember: Use markdown text boxes to label or section a dashboard.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -7236,7 +7236,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "The SQL Editor page is where the analyst can write and execute SQL queries in Databricks SQL. The SQL Editor page has a query pane where the analyst can type or paste SQL statements, and a results pane where the analyst can view the query results in a table or a chart. The analyst can also browse data objects, edit multiple queries, execute a single query or multiple queries, terminate a query, save a query, download a query result, and more from the SQL Editor page. References: Create a query in SQL editor",
+    "explanation": "Answer: (E) SQL Editor page\n\nThe tell: \"where ... they can write and execute SQL queries\" -> the SQL Editor is the page with a query pane and results pane for writing and running SQL.\n\nWhy the others are wrong:\n  (A) Data page - browsing objects, not writing SQL.\n  (B) Dashboards page - visualizations, not raw SQL editing.\n  (C) Queries page - lists saved queries, not the editor itself.\n  (D) Alerts page - alert configuration, not query authoring.\n\nRule to remember: Write and run SQL on the SQL Editor page.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -7306,7 +7306,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "Option E is correct. A major benefit of open source technologies and open data formats is avoiding vendor lock-in. Databricks supports open formats and interfaces so data can be used across tools and systems rather than being locked into a proprietary platform. Cloud integrations, governance, and workload scalability are Databricks benefits, but the specific benefit of embracing open source is avoiding vendor lock-in. Official Databricks extract: \"Using open data formats and interfaces helps to avoid\" vendor lock-in, and Databricks states that no proprietary data formats are used because Delta Lake and Iceberg are open source.",
+    "explanation": "Answer: (E) Avoiding vendor lock-in\n\nThe tell: \"embracing open source technologies\" -> open formats and interfaces keep data portable across tools, avoiding lock-in.\n\nWhy the others are wrong:\n  (A) cloud-specific integrations - opposite of open/portable.\n  (B) simplified governance - not the open-source benefit.\n  (C) scale storage - scaling is not about openness.\n  (D) scale workloads - scaling is not about openness.\n\nRule to remember: Open source/open formats = no vendor lock-in.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -7436,7 +7436,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Option B is correct. The statement explicitly sets the schema/database location to dbfs:/accounting/data. In Databricks SQL, CREATE SCHEMA supports a LOCATION schema_directory, and the documentation explains that the schema directory is the filesystem path where the schema is created. Because the user supplied LOCATION ' dbfs:/accounting/data ' , Databricks uses that path instead of the default warehouse directory. Option D would apply only when no custom location is supplied. References: Databricks CREATE SCHEMA documentation.",
+    "explanation": "Answer: (B) dbfs:/accounting/data\n\nThe tell: \"LOCATION 'dbfs:/accounting/data'\" -> CREATE SCHEMA's LOCATION sets the exact directory, overriding the default warehouse path.\n\nWhy the others are wrong:\n  (A) /accounting/data/accounting.db - appends a db subpath not specified.\n  (C) /accounting/data.db - appends .db not specified.\n  (D) /user/hive/warehouse/accounting.db - the default path, used only when no LOCATION is given.\n\nRule to remember: An explicit LOCATION on CREATE SCHEMA wins over the default warehouse directory.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -7506,7 +7506,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Last-mile ETL is the term used to describe the additional processing of data that is done by data analysts or data scientists after the data has been ingested, transformed, and stored in the lakehouse by data engineers.Last-mile ETL typically involves tasks such as data cleansing, data enrichment, data aggregation, data filtering, or data sampling that are specific to the analysis or machine learning use case. Last-mile ETL can be done using Databricks SQL, Databricks notebooks, or Databricks Machine Learning. References: Databricks - Last-mile ETL, Databricks - Data Analysis with Databricks SQL",
+    "explanation": "Answer: (D) Last-mile ETL\n\nThe tell: \"additional processing of these [gold] tables prior to analysis\" -> analyst-side final processing on gold tables is last-mile ETL.\n\nWhy the others are wrong:\n  (A) Data blending - combining sources, not the post-gold processing term.\n  (B) Last-mile - incomplete term.\n  (C) Data testing - validating data, not processing.\n  (E) Data enhancement - enrichment concept, but the named term is last-mile ETL.\n\nRule to remember: Last-mile ETL = the analyst's own processing on top of gold-layer tables.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -7640,7 +7640,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The explode function is used to transform a DataFrame column of arrays or maps into multiple rows, duplicating the other column's values. In this context, it will be used to expand the nested array column products in the transactions table so that each unique item in products for each row has its own row and the transaction_id column is duplicated as necessary. References: Databricks Documentation I also noticed that you sent me an image along with your message. The image shows a snippet of SQL code that is incomplete. It begins with \"SELECT\" indicating a query to retrieve data. \"transaction_id,\" suggests that transaction_id is one of the columns being selected. There are blanks indicated by underscores where certain parts of the SQL command should be, including what appears to be an alias for a column and part of the FROM clause. The query ends with \"FROM transactions;\" indicating data is being selected from a'transactions' table.If you are interested in learning more about Databricks Data Analyst Associate certification, you can check out the following resources:* Databricks Certified Data Analyst Associate: This is the official page for the certification exam, where you can find the exam guide, registration details, and preparation tips.* Data Analysis With Databricks SQL: This is a self-paced course that covers the topics and skills required for the certification exam. You can access it for free on Databricks Academy.* Tips for the Databricks Certified Data Analyst Associate Certification: This is a blog post that provides some useful advice and study tips for passing the certification exam.* Databricks Certified Data Analyst Associate Certification: This is another blog post that gives an overview of the certification exam and its benefits.",
+    "explanation": "Answer: (B) explode(produces)\n\nThe tell: \"expand the table so each unique item ... has its own row\" -> explode() turns array elements into multiple rows, duplicating the other columns.\n\nWhy the others are wrong:\n  (A) array distinct - dedups inside an array, does not expand rows.\n  (C) reduce - aggregates an array to a single value.\n  (D) array - constructs an array, does not expand rows.\n  (E) flatten - merges nested arrays into one array, not one row per element.\n\nRule to remember: explode() = one row per array element; flatten() = merge nested arrays into a single array.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_93_710442f9cfa2991f.jpg"
     ],
@@ -7709,7 +7709,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C because a dashboard is designed to collect multiple visualizations and query outputs in one shared reporting interface. A SQL warehouse provides compute for running SQL queries, but it is not a sharing/reporting interface. Query History only shows past query executions. A visualization tab belongs to one query result, while a dashboard can display multiple results together for stakeholders.Official documentation extract used: Databricks states that dashboards are used to \"build data visualizations and share reports with your team.\"",
+    "explanation": "Answer: (C) A dashboard\n\nThe tell: \"share the results of all of the queries ... viewed at once\" -> a dashboard collects many query visualizations into one shared view.\n\nWhy the others are wrong:\n  (A) SQL warehouse - compute, not a sharing surface.\n  (B) Query History page - past executions, not a shared report.\n  (D) visualization tab - belongs to one query, not all at once.\n\nRule to remember: Dashboards = many query results in one shared interface.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -7779,7 +7779,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "A user-defined function (UDF) is a function defined by a user, allowing custom logic to be reused in the user environment1. To apply a UDF to a table, the syntax is SELECT udf_name(column_name) AS alias FROM table_name2. Therefore, option E is the correct way to use the UDF price to create a new column customer_price based on the existing columns customer_spend and customer_units from the table customer_summary. References:* What are user-defined functions (UDFs)?* User-defined scalar functions - SQLV",
+    "explanation": "Answer: (E) SELECT price(customer_spend, customer_units) AS customer_price FROM customer_summary\n\nThe tell: \"apply this function to ... columns ... to create column customer_price\" -> call the UDF with the two columns and alias the result.\n\nWhy the others are wrong:\n  (A) SELECT PRICE customer_spend... - wrong call syntax, missing parentheses and arguments.\n  (B) SELECT price FROM customer_summary - no columns passed, no alias.\n  (C) function(price(...)) - spurious function() wrapper.\n  (D) double(price(...)) - spurious double() wrapper.\n\nRule to remember: Invoke a scalar UDF as udf(arg1, arg2) AS alias.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -8054,7 +8054,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The gold layer of the medallion architecture contains data that is highly refined and aggregated, and powers analytics, machine learning, and production applications. Data analysts typically use the gold layer to access data that has been transformed into knowledge, rather than just information. The gold layer represents the final stage of data quality and optimization in the lakehouse. References: What is the medallion lakehouse architecture?",
+    "explanation": "Answer: (D) Silver\n\nThe tell: \"layer ... most commonly used by data analysts\" -> Databricks medallion docs place data analysts on the Silver layer (validated, detailed data for in-depth analysis).\n\nWhy the others are wrong:\n  (A) none of these - false.\n  (B) Gold - Gold targets business analysts/BI, not data analysts.\n  (C) all equally - not true; analysts favor Silver.\n  (E) Bronze - raw, not for analyst access.\n\nRule to remember: Medallion intended users - Silver = data analysts/data scientists; Gold = BI/business users.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -8199,7 +8199,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Option C is correct. To retrieve changes from a remote central Git repository into a local Databricks Git folder/Repo, the correct Git operation is Pull. Push sends local commits to the remote repository. Commit records local changes. Clone creates a new local copy. Merge combines branches but is not the operation described here. Official Databricks extract: \"To pull changes from the remote Git repository, click Pull.\"",
+    "explanation": "Answer: (C) Pull\n\nThe tell: \"sync their Databricks Repo to get the changes from the central Git repository\" → retrieving remote changes into the local repo is a pull. Databricks docs: \"To pull changes from the remote Git repository, click Pull.\"\n\nWhy the others are wrong:\n  (A) Merge — combines branches, not fetch remote changes\n  (B) Push — sends local commits to the remote (wrong direction)\n  (D) Commit — records local changes\n  (E) Clone — creates a fresh copy, not updates existing\n\nRule to remember: remote → local is pull; local → remote is push.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -8264,7 +8264,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "In Databricks SQL, when creating a dashboard that includes multiple data visualizations and counters, it is imperative that each visualization and counter is based on a query. The process involves the following steps:* Develop Queries:* For each desired visualization or counter, write a SQL query that retrieves the necessary data.* Create Visualizations and Counters:* After executing each query, utilize the results to create corresponding visualizations or counters.Databricks SQL offers a variety of visualization types to represent data effectively.* Assemble the Dashboard:* Add the created visualizations and counters to your dashboard, arranging them as needed to convey the desired insights.By ensuring that all components of the dashboard are derived from queries, you maintain consistency, accuracy, and the ability to refresh data as needed. This approach also facilitates easier maintenance and updates to the dashboard elements.Reference: Visualization in Databricks SQL",
+    "explanation": "Answer: (A) All data visualizations and counters must be created using Queries.\n\nThe tell: \"What must be completed before adding the data visualizations and counters to the dashboard\" → every visualization and counter is built from a query, so the queries must be created first.\n\nWhy the others are wrong:\n  (B) SQL warehouse on — needed to run queries, not the step that produces visuals\n  (C) Markdown tile — optional, never a prerequisite\n  (D) Owner match — ownership is not required\n\nRule to remember: in Databricks SQL, visualizations and counters are created from query results before being added to a dashboard.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -8330,7 +8330,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A Genie space (current docs call it a Genie Agent) is the domain-specific environment where the data team configures trusted data, sample queries, and instructions that power business-user answers. Genie Code is the developer-facing coding assistant; a catalog grant alone gives no natural-language layer.",
+    "explanation": "Answer: (C) A Genie space holding trusted datasets, sample queries, and instructions.\n\nThe tell: \"ask questions in natural language ... without those users writing SQL or knowing table names\" → a Genie space supplies the natural-language layer over trusted datasets, sample queries, and instructions.\n\nWhy the others are wrong:\n  (A) Genie Code — developer coding assistant, not business Q&A\n  (B) AI/BI dashboard — scheduled refresh, no natural-language Q&A\n  (D) Catalog grant — permissions only, no NL layer\n\nRule to remember: business natural-language Q&A = Genie space; developer code assistant = Genie Code.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8393,7 +8393,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Genie quality is tuned by adding metrics, business rules, and verified answers so the trusted environment computes the metric the same way every time. Warehouse size and table privileges do not change how a metric is defined.",
+    "explanation": "Answer: (A) Add the metric definition and business rules to the space's trusted configuration.\n\nThe tell: \"computes one key metric wrongly every time the question is asked\" → a consistently wrong metric is a definition problem, fixed by adding the metric definition and business rules to the trusted configuration.\n\nWhy the others are wrong:\n  (B) Warehouse size — compute capacity, not correctness\n  (C) CAN MANAGE grant — permissions, not metric definition\n  (D) Rephrase — does not fix the wrong definition\n\nRule to remember: same question, same wrong number = missing/wrong metric definition → fix trusted config.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8456,7 +8456,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Verified answers pin a known-correct response to a specific question, so the same question returns the same trusted result. Row filters restrict rows; they do not fix an answer's correctness.",
+    "explanation": "Answer: (D) Adding a verified answer that pins a known-good response to that question.\n\nThe tell: \"stops a specific trusted question from ever being answered incorrectly again\" → a verified answer pins a known-correct response to that exact question.\n\nWhy the others are wrong:\n  (A) Warehouse size — capacity, not correctness\n  (B) Sampling frequency — data freshness, not correctness\n  (C) Row filters — restrict rows, not fix answer\n\nRule to remember: pin a correct answer = verified answer; restrict visible rows = row filters.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8519,7 +8519,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Genie answers are grounded in the organization's data and governed through Unity Catalog, so the user's own privileges (with row filters and column masks) decide what the answer can reveal. Instructions shape phrasing, not permissions.",
+    "explanation": "Answer: (B) Unity Catalog privileges plus any row filters and column masks on the underlying data.\n\nThe tell: \"only ever expose data that the asking user is permitted to see\" → the user's own Unity Catalog privileges, plus row filters and column masks, govern which rows and columns the answer reveals.\n\nWhy the others are wrong:\n  (A) Instructions — shape phrasing, not permissions\n  (C) Verification status — answer correctness, not permissions\n  (D) Warehouse access mode — not row/column-level control\n\nRule to remember: Genie visibility = Unity Catalog privileges + row filters + column masks.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8582,7 +8582,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Genie Code is the AI coding and data assistant for developers and technical practitioners inside the workspace. Genie One is the business-user surface for asking data questions.",
+    "explanation": "Answer: (A) Genie Code.\n\nThe tell: \"AI assistant inside notebooks and pipelines to write and explain transformation code\" → the developer-facing coding assistant is Genie Code.\n\nWhy the others are wrong:\n  (B) Genie One — business-user data interface\n  (C) Genie space — business natural-language Q&A\n  (D) AI/BI dashboard — visualizations\n\nRule to remember: code assistant = Genie Code; business Q&A = Genie One / Genie space.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8645,7 +8645,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Genie One is the simplified interface for business users to discover and interact with data assets. Lakeflow pipelines and Unity Catalog are engineering and governance products, not a natural-language front door.",
+    "explanation": "Answer: (C) Genie One.\n\nThe tell: \"single simplified interface where business users browse data assets and ask questions in natural language\" → Genie One is that business-user front door.\n\nWhy the others are wrong:\n  (A) Genie Code — developer coding assistant\n  (B) Lakeflow pipelines — data engineering\n  (D) Unity Catalog — governance/metadata\n\nRule to remember: business natural-language front door = Genie One.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8708,7 +8708,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Databricks recommends starting with the most managed layer and dropping down only if requirements demand it. Managed connectors add source-specific auth, CDC, retries, and schema evolution on top of Lakeflow pipelines.",
+    "explanation": "Answer: (D) A fully managed connector.\n\nThe tell: \"least ongoing engineering effort\" + \"layers of the ingestion stack\" → start at the most managed layer, which is a fully managed connector.\n\nWhy the others are wrong:\n  (A) Hand-written parser — most engineering effort\n  (B) Auto Loader file drop — more ongoing work than a connector\n  (C) COPY INTO nightly — manual schedule, less managed\n\nRule to remember: start most-managed; drop down only when requirements demand it.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8771,7 +8771,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Auto Loader exposes a Structured Streaming source called cloudFiles; given a directory path it processes new files as they arrive, optionally also processing files already present.",
+    "explanation": "Answer: (B) The cloudFiles source.\n\nThe tell: \"Structured Streaming source [Auto Loader provides] to process new files incrementally as they arrive\" → the cloudFiles source.\n\nWhy the others are wrong:\n  (A) COPY INTO — batch SQL, not a streaming source\n  (C) File source + glob — standard Spark, not Auto Loader's incremental source\n  (D) Volume trigger — not a source\n\nRule to remember: Auto Loader's incremental Structured Streaming source = cloudFiles.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8834,7 +8834,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "As files are discovered, their metadata is persisted in a scalable key-value store (RocksDB) in the checkpoint location, which is what gives exactly-once processing and lets a failed stream resume where it left off.",
+    "explanation": "Answer: (A) File metadata in a scalable RocksDB key-value store.\n\nThe tell: \"persist in the checkpoint location so that each file is processed exactly once\" → discovered-file metadata in a RocksDB key-value store gives exactly-once processing and resume.\n\nWhy the others are wrong:\n  (B) Full file copy — too costly, not what the checkpoint stores\n  (C) Lineage graph — governance metadata, not processing state\n  (D) Delta table of checksums — not the mechanism\n\nRule to remember: Auto Loader checkpoint = RocksDB file metadata → exactly-once.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8897,7 +8897,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "File notification mode sets up cloud file-notification services so Auto Loader avoids directory listing altogether, cutting discovery cost. Directory listing mode is the default but scales cost with directories, not files.",
+    "explanation": "Answer: (C) File notification mode, which uses file events instead of listing.\n\nThe tell: \"avoid paying for repeated directory listings\" → file notification mode uses cloud file events instead of listing, cutting discovery cost.\n\nWhy the others are wrong:\n  (A) Directory listing mode — the costly default\n  (B) Schema inference — reduces schema reads, not listing cost\n  (D) Triggered pipelines — run less often, still list\n\nRule to remember: avoid listing cost at scale = file notification mode.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -8960,7 +8960,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "For sharing with a non-Databricks recipient, the provider either generates a long-lived bearer token and delivers it securely, or uses Open ID Connect federation so the recipient exchanges its own IdP tokens for short-lived Databricks OAuth tokens.",
+    "explanation": "Answer: (B) With a bearer token the provider issues, or OIDC federation.\n\nThe tell: \"does not use Databricks\" → non-Databricks recipients authenticate with a provider-issued bearer token or OIDC federation.\n\nWhy the others are wrong:\n  (A) Provider's PAT — not shared to recipients\n  (C) Metastore ID — identifier, not a credential\n  (D) SSH key pair — not a Databricks sharing mechanism\n\nRule to remember: non-Databricks recipient auth = bearer token or OIDC federation.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9023,7 +9023,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Notebook, volume, model, and metric-view sharing are available only in Databricks-to-Databricks sharing. Tables, views, and streaming tables remain shareable to non-Databricks recipients.",
+    "explanation": "Answer: (A) A Unity Catalog volume.\n\nThe tell: \"Databricks-to-Databricks protocol but NOT with a non-Databricks recipient\" → volume sharing is Databricks-to-Databricks only.\n\nWhy the others are wrong:\n  (B) Delta table — shareable to non-Databricks\n  (C) View over Delta table — shareable to non-Databricks\n  (D) Streaming table — shareable to non-Databricks\n\nRule to remember: volumes (and notebooks/models/metric views) are D2D-only; tables/views/streaming tables share to any recipient.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9086,7 +9086,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Recipients access shared data assets in read-only form, and providers can revoke recipient access on demand at several granularities (specific shares, IP addresses, tokens, or deleting the recipient).",
+    "explanation": "Answer: (D) Read-only, and the provider can revoke access on demand.\n\nThe tell: \"What level of access ... and what control does the provider retain\" → recipients get read-only access; the provider revokes on demand.\n\nWhy the others are wrong:\n  (A) Read-write — recipients get read-only\n  (B) Cannot be revoked — provider can revoke\n  (C) Read-write / delete tables — wrong on both counts\n\nRule to remember: shared data is read-only; the provider can revoke on demand.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9149,7 +9149,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The sharing platform is also the basis for Databricks Marketplace, an open forum for exchanging data products, and for Clean Rooms. Partner Connect integrates third-party tools; it does not exchange data products.",
+    "explanation": "Answer: (C) Databricks Marketplace.\n\nThe tell: \"open forum for exchanging data products ... built on the same sharing platform as data sharing\" → Databricks Marketplace.\n\nWhy the others are wrong:\n  (A) Unity Catalog — governance/metadata\n  (B) Lakeflow Connect — connectivity\n  (D) Partner Connect — third-party tool integration\n\nRule to remember: data-product exchange = Databricks Marketplace (Clean Rooms too).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9212,7 +9212,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "When published, dashboards can be shared with anyone registered to your Databricks account, even if they don't have access to the workspace. That is the point of publishing rather than sharing the draft.",
+    "explanation": "Answer: (B) Yes - a published dashboard can be shared with anyone registered to the account, even without workspace access.\n\nThe tell: \"registered to the Databricks account but has no access to the workspace\" → published dashboards can be shared with account-registered users even without workspace access.\n\nWhy the others are wrong:\n  (A) No — publishing exists precisely to avoid that requirement\n  (C) Git folder — not a publishing/share mechanism\n  (D) CAN MANAGE on tables — not required to view a published dashboard\n\nRule to remember: published dashboard → share with anyone registered to the account, no workspace access needed.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9275,7 +9275,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Dashboards support global, page-level, and widget-level filters. A global filter applies across the whole dashboard; widget-level and cross-filtering act only on selected visuals.",
+    "explanation": "Answer: (D) A global filter.\n\nThe tell: \"constrain every visualization on every page\" → a global filter applies across the whole dashboard.\n\nWhy the others are wrong:\n  (A) Widget-level filter — per-visualization only\n  (B) Parameter + single dataset — not dashboard-wide filtering\n  (C) Cross-filter — acts only on selected visuals\n\nRule to remember: whole dashboard = global filter; page = page-level; visual = widget-level.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9338,7 +9338,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Published dashboards support automated refresh schedules plus email or Slack subscriptions, which deliver the dashboard to recipients. A one-time alert fires once; an embed still requires someone to open the page.",
+    "explanation": "Answer: (A) A refresh schedule with an email subscription.\n\nThe tell: \"delivered to their inbox each morning without signing in\" → a refresh schedule plus an email subscription delivers the dashboard to recipients.\n\nWhy the others are wrong:\n  (B) One-time alert — fires once, not recurring\n  (C) Git hook — code sync, not delivery\n  (D) iframe embed — still requires someone to open the page\n\nRule to remember: recurring inbox delivery = refresh schedule + email subscription.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9401,7 +9401,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A dashboard is built on datasets, which are defined from tables, views, or custom queries. Visualizations and filters operate on those datasets.",
+    "explanation": "Answer: (C) A dataset.\n\nThe tell: \"tables, views, or custom queries that power an AI/BI dashboard's visualizations\" → those are defined as a dataset.\n\nWhy the others are wrong:\n  (A) Genie space — NL Q&A, not the visual data source\n  (B) Widget-level filter — filters data, not defines it\n  (D) Dashboard theme — styling\n\nRule to remember: dashboard visuals are built on datasets (tables/views/custom queries).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9464,7 +9464,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Catalyst still plans the query; Photon takes over at the execution layer with a native C++ runtime that processes data in columnar batches, avoiding JVM garbage collection and JIT warm-up.",
+    "explanation": "Answer: (C) It replaces the JVM-based Spark SQL execution engine with a native C++ runtime that processes columnar batches.\n\nThe tell: \"How does Photon accelerate query execution\" → Photon takes over execution with a native C++ runtime over columnar batches, avoiding JVM GC and JIT warm-up.\n\nWhy the others are wrong:\n  (A) Catalyst rewrite — Catalyst still plans; Photon executes\n  (B) Result-set cache — Photon is not result caching\n  (D) Add worker nodes — not Photon's mechanism\n\nRule to remember: Photon = native C++ execution engine (columnar batches); Catalyst still plans.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9527,7 +9527,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Photon gives the greatest benefit to longer-running queries over large datasets. Queries finishing in under two seconds are dominated by planning and scheduling overhead, so execution gains are not measurable.",
+    "explanation": "Answer: (B) Each query completes in under two seconds.\n\nThe tell: \"no meaningful improvement\" → sub-two-second queries are dominated by planning/scheduling overhead, so Photon's execution gains are not measurable.\n\nWhy the others are wrong:\n  (A) Hash joins — Photon benefits these\n  (C) Delta writes — supported\n  (D) Parquet scans — supported and benefited\n\nRule to remember: Photon pays off on long-running queries over large data, not sub-2s queries.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9590,7 +9590,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Photon supports stateless streaming only; stateful streaming is not supported. It also does not support UDFs, RDD APIs, or Dataset APIs, and falls back transparently to the Spark runtime when it meets one.",
+    "explanation": "Answer: (D) Stateful streaming.\n\nThe tell: \"Which workload does Photon NOT support\" → Photon supports stateless streaming only; stateful streaming is not supported.\n\nWhy the others are wrong:\n  (A) Stateless streaming — supported\n  (B) DataFrame Python — supported\n  (C) SQL aggregations — supported\n\nRule to remember: Photon = stateless streaming only (also no UDFs/RDD/Dataset APIs).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9653,7 +9653,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "For SQL warehouses and serverless compute, the query profile's Execution Details view shows the percentage of task time spent in Photon, and distinguishes Photon operators (purple) from standard operators (grey).",
+    "explanation": "Answer: (A) The Execution Details view in the query profile.\n\nThe tell: \"what percentage of a query's task time ran on Photon\" → the query profile's Execution Details view shows that percentage.\n\nWhy the others are wrong:\n  (B) Query History summary — list of runs, not task-time detail\n  (C) Dataset editor — dashboard data source\n  (D) Lineage tab — data lineage\n\nRule to remember: Photon task-time % = query profile → Execution Details.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9716,7 +9716,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Databricks SQL is a cloud data warehouse on lakehouse architecture: ANSI SQL (with Delta extensions) over Delta data, no data movement.",
+    "explanation": "Answer: (B) a cloud data warehouse built on lakehouse architecture that runs ANSI SQL on Delta data\n\nThe tell: \"Databricks SQL is best described as\" → a cloud data warehouse on lakehouse architecture running ANSI SQL over Delta data, with no data movement.\n\nWhy the others are wrong:\n  (A) In-memory BI tool — too narrow, not a warehouse\n  (C) Spark cluster manager — that is cluster management, not Databricks SQL\n  (D) NoSQL document store — Databricks SQL is relational over Delta\n\nRule to remember: Databricks SQL = ANSI SQL cloud data warehouse on Delta/lakehouse.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9779,7 +9779,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Tables are Delta: Parquet files plus the _delta_log, which provides ACID, schema enforcement, and time travel.",
+    "explanation": "Answer: (C) as Parquet data files plus a _delta_log transaction log\n\nThe tell: \"How is a Databricks table physically stored?\" → Delta tables are stored as Parquet data files plus a _delta_log directory holding the transaction log.\n\nWhy the others are wrong:\n  (A) CSV files — Delta uses Parquet, not CSV.\n  (B) JSON documents — JSON is not Delta's storage format.\n  (D) SQL Server data files — Delta lives on object storage, not SQL Server.\n\nRule to remember: A Delta table = Parquet data + _delta_log; the log provides ACID, schema enforcement, and time travel.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9842,7 +9842,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Serverless SQL warehouses start in seconds and are fully managed - recommended for production dashboards and ad-hoc SQL.",
+    "explanation": "Answer: (C) serverless\n\nThe tell: \"starts in seconds and is fully managed\" → serverless SQL warehouses start in seconds and are fully managed — the recommended choice for production dashboards and ad-hoc SQL.\n\nWhy the others are wrong:\n  (A) classic — not the fully managed, seconds-to-start option.\n  (B) pro — a classic-type SKU, not the serverless option.\n  (D) an all-purpose cluster — general compute, slower to start, not a SQL warehouse.\n\nRule to remember: serverless SQL warehouse = starts in seconds + fully managed — the default for production SQL dashboards.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9905,7 +9905,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Certified data is marked trusted after review; prefer the certified asset over an uncertified copy of the same data.",
+    "explanation": "Answer: (C) certified\n\nThe tell: \"reviewed and trusted\" → the Unity Catalog \"certified\" marker flags a dataset as reviewed and trusted, so you prefer it over an uncertified copy of the same data.\n\nWhy the others are wrong:\n  (A) a tag — labels metadata but doesn't mean reviewed/trusted.\n  (B) an owner — ownership is not a trust/review status.\n  (D) lineage — shows provenance, not a trust review.\n\nRule to remember: \"certified\" in Unity Catalog = reviewed + trusted; prefer the certified asset over an uncertified copy.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -9968,7 +9968,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A window function with ROW_NUMBER() per customer, filtered to row 1, deterministically keeps one row and lets you choose which.",
+    "explanation": "Answer: (B) ROW_NUMBER() OVER (PARTITION BY customer ORDER BY updated) filtered to 1\n\nThe tell: \"keeps one deterministic row per customer\" → a window ROW_NUMBER() partitioned per customer, filtered to row 1, keeps exactly one row per customer and lets you choose which via the ORDER BY.\n\nWhy the others are wrong:\n  (A) SELECT DISTINCT — dedupes only identical rows, not near-duplicate customers.\n  (C) GROUP BY customer — aggregates away the non-grouped columns' detail.\n  (D) LIMIT 1 — returns one row total, not one per customer.\n\nRule to remember: dedupe to one row per key with ROW_NUMBER() OVER (PARTITION BY key ORDER BY ...) then filter to row_number = 1.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10031,7 +10031,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Auto Loader incrementally and idempotently ingests only new files (checkpoint), unlike a one-shot COPY INTO.",
+    "explanation": "Answer: (B) Auto Loader (cloudFiles)\n\nThe tell: \"New files continuously land... only new files must load on each run\" → Auto Loader incrementally and idempotently ingests only new files (via a checkpoint), unlike a one-shot load.\n\nWhy the others are wrong:\n  (A) COPY INTO as a one-time load — one-shot, not built for continuous incremental runs.\n  (C) a UI upload — manual, doesn't watch a path for new files.\n  (D) Delta Sharing — shares data, doesn't ingest files.\n\nRule to remember: continuous \"only new files\" ingestion = Auto Loader (checkpointed, idempotent); COPY INTO is one-shot.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10094,7 +10094,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Delta Sharing is the open protocol to share live Delta data without copying; the recipient queries it in place.",
+    "explanation": "Answer: (B) Delta Sharing\n\nThe tell: \"let another organization query your live Delta data without copying it\" → Delta Sharing is the open protocol to share live Delta data in place; the recipient queries it without a copy.\n\nWhy the others are wrong:\n  (A) Auto Loader — ingests files, doesn't share across organizations.\n  (C) a Marketplace upload — publishes a copy rather than live in-place querying.\n  (D) a DBFS export — copies data out, not live sharing.\n\nRule to remember: cross-org, no-copy, live querying = Delta Sharing.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10157,7 +10157,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "UNION removes duplicate rows; UNION ALL keeps all rows and is cheaper.",
+    "explanation": "Answer: (C) UNION removes duplicates; UNION ALL keeps them\n\nThe tell: \"Which statement about UNION and UNION ALL is correct?\" → UNION removes duplicate rows from the combined result; UNION ALL keeps all rows.\n\nWhy the others are wrong:\n  (A) UNION keeps duplicates; UNION ALL removes them — reversed.\n  (B) UNION ALL removes duplicates — UNION ALL keeps duplicates.\n  (D) both remove duplicates — only UNION removes duplicates.\n\nRule to remember: UNION = distinct union (dedupes, more work); UNION ALL = all rows (cheaper).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10220,7 +10220,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "CREATE OR REPLACE TABLE recreates the table (empty) but retains privileges and history, unlike DROP + CREATE.",
+    "explanation": "Answer: (B) CREATE OR REPLACE TABLE\n\nThe tell: \"recreate a table while retaining existing privileges and history\" → CREATE OR REPLACE TABLE recreates the table but retains privileges and history, unlike DROP + CREATE.\n\nWhy the others are wrong:\n  (A) DROP TABLE then CREATE TABLE — loses privileges and history.\n  (C) ALTER TABLE RENAME TO — renames, doesn't recreate the table.\n  (D) TRUNCATE TABLE — empties rows but keeps the schema; doesn't recreate.\n\nRule to remember: replace a table's definition without losing grants/history → CREATE OR REPLACE TABLE.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10283,7 +10283,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Delta time travel queries the table as of a version or timestamp using the Delta log.",
+    "explanation": "Answer: (B) Delta time travel (VERSION/TIMESTAMP AS OF)\n\nThe tell: \"a table's contents as they were three updates ago\" → Delta time travel queries the table AS OF a version or timestamp using the Delta log.\n\nWhy the others are wrong:\n  (A) VACUUM — deletes old files and can break time travel rather than enable it.\n  (C) Liquid Clustering — physical data layout, not version history.\n  (D) Photon — a query engine, not version history.\n\nRule to remember: query past state = Delta time travel (VERSION AS OF / TIMESTAMP AS OF), which needs retained log files.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10346,7 +10346,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A materialized view stores precomputed results, ideal for frequent complex queries over mostly static data.",
+    "explanation": "Answer: (B) a materialized view\n\nThe tell: \"frequent, complex queries against mostly static data\" → a materialized view stores precomputed results, ideal for frequent complex queries over mostly static data.\n\nWhy the others are wrong:\n  (A) a standard view — recomputes the query each time; no precomputation.\n  (C) a streaming table — for continuously arriving data, not static data.\n  (D) a temporary view — session-scoped, not persisted or precomputed.\n\nRule to remember: mostly static data + frequent complex queries = materialized view (precomputed results).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10409,7 +10409,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Query profile shows the plan, operator timings, and rows; query history just lists runs.",
+    "explanation": "Answer: (B) Query profile\n\nThe tell: \"shows the execution plan and the bottleneck operator\" → the query profile shows the plan, operator timings, and rows; query history just lists runs.\n\nWhy the others are wrong:\n  (A) Query history — lists past queries, no operator-level plan.\n  (C) Catalog Explorer — browses schema/data, not query plans.\n  (D) Genie — natural-language Q&A, not query profiling.\n\nRule to remember: find the slow operator = Query profile (plan + timings); Query history = just the run list.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10472,7 +10472,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Photon is the vectorized native query engine that speeds up scans, joins, and aggregations; it is not a storage mode.",
+    "explanation": "Answer: (B) Photon\n\nThe tell: \"vectorized, native (C++) execution\" → Photon is the vectorized, native query engine that accelerates SQL scans, joins, and aggregations.\n\nWhy the others are wrong:\n  (A) Delta — a storage format, not an execution engine.\n  (C) Liquid Clustering — a physical clustering method.\n  (D) Unity Catalog — governance/metadata, not an execution engine.\n\nRule to remember: Photon = vectorized native engine; Delta = storage; Liquid Clustering = layout; Unity Catalog = governance.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10535,7 +10535,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Liquid Clustering incrementally clusters by chosen columns and adapts as data grows, improving file skipping without fixed partitions.",
+    "explanation": "Answer: (C) Liquid Clustering\n\nThe tell: \"better file skipping without a fixed partition scheme\" → Liquid Clustering incrementally clusters by chosen columns and adapts as data grows, improving file skipping without fixed partitions.\n\nWhy the others are wrong:\n  (A) VACUUM — reclaims old files, doesn't cluster.\n  (B) OPTIMIZE ZORDER — one-shot clustering, not adaptive/incremental.\n  (D) query caching — reuses results, doesn't change layout.\n\nRule to remember: adaptive clustering without fixed partitions = Liquid Clustering (vs one-shot ZORDER).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10598,7 +10598,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A parameter filters data only if it is wired into the query (dataset WHERE); otherwise it just changes a label.",
+    "explanation": "Answer: (B) the dataset's WHERE clause\n\nThe tell: \"to actually filter the data\" → a parameter filters rows only when it is wired into the query's WHERE clause; otherwise it just changes a label or title.\n\nWhy the others are wrong:\n  (A) only the chart title — changes a label, not the data.\n  (C) a text box — static text, no filtering.\n  (D) the page name — navigation label, not a filter.\n\nRule to remember: a dashboard parameter filters data only when it feeds the dataset's WHERE clause.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10661,7 +10661,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "'Can Run' lets viewers use the dashboard and filters without viewing SQL or editing; 'Can Edit' allows changes.",
+    "explanation": "Answer: (B) view the dashboard and use filters but not see the SQL\n\nThe tell: \"share a dashboard 'Can Run' with a group\" → Can Run lets viewers use the dashboard and its filters without seeing the SQL or editing; Can Edit allows changes.\n\nWhy the others are wrong:\n  (A) edit the queries — requires Can Edit/Manage.\n  (C) drop the underlying tables — needs data-level privileges, not dashboard run.\n  (D) change permissions — needs Manage/owner, not Can Run.\n\nRule to remember: dashboard permission ladder — Can Run = view + interact (no SQL), Can Edit = modify, Manage = permissions.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10724,7 +10724,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A Genie Agent is configured with datasets, instructions, and sample questions, backed by a SQL warehouse.",
+    "explanation": "Answer: (B) datasets, instructions, and sample questions backed by a SQL warehouse\n\nThe tell: \"Before Genie can answer natural-language questions\" → a Genie Agent is configured with datasets, instructions, and sample questions, backed by a SQL warehouse.\n\nWhy the others are wrong:\n  (A) only a model name — insufficient; needs data, instructions, and samples.\n  (C) a notebook — not the Genie Agent setup requirement.\n  (D) a Delta share — data sharing, not Genie configuration.\n\nRule to remember: Genie Agent = datasets + instructions + sample questions + SQL warehouse.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10787,7 +10787,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Genie answers are grounded in Unity Catalog; users only get data they have SELECT on.",
+    "explanation": "Answer: (B) via Unity Catalog permissions (a user without SELECT gets no data)\n\nThe tell: \"How does Genie enforce access to data?\" → Genie answers are grounded in Unity Catalog; users only get data they have SELECT on.\n\nWhy the others are wrong:\n  (A) it ignores permissions — Genie does not bypass permissions.\n  (C) only via dashboard sharing — enforcement is Unity Catalog, not dashboard sharing.\n  (D) via row counts — row counts are not an access-control mechanism.\n\nRule to remember: Genie inherits Unity Catalog access control — no SELECT, no data.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10850,7 +10850,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Verified/curated answers, trusted assets, metrics, and business rules raise Genie accuracy for frequent questions.",
+    "explanation": "Answer: (B) add verified answers / trusted assets and business rules\n\nThe tell: \"frequently inaccurate for a key question\" → curated/verified answers, trusted assets, metrics, and business rules raise Genie accuracy.\n\nWhy the others are wrong:\n  (A) delete the table — removes data, doesn't fix accuracy.\n  (C) use a bigger chart — visualization size is irrelevant to accuracy.\n  (D) disable Unity Catalog — disables governance, not an accuracy fix.\n\nRule to remember: improve Genie accuracy with verified answers + trusted assets + business rules.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10913,7 +10913,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A star schema (denormalised dimensions around a fact) is the default for analytic performance.",
+    "explanation": "Answer: (B) star\n\nThe tell: \"default choice for analytic performance\" → a star schema (denormalized dimensions around a fact) is the default for analytic performance.\n\nWhy the others are wrong:\n  (A) snowflake — normalized dimensions mean more joins, not the performance default.\n  (C) Data Vault — for agile warehousing/history, not the analytic default.\n  (D) flat — a wide single table, not the default dimensional model.\n\nRule to remember: analytic default = star schema (fact + denormalized dimensions); snowflake normalizes the dimensions.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -10976,7 +10976,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Bronze = raw, silver = cleansed detail, gold = business-level aggregates served to BI.",
+    "explanation": "Answer: (C) gold\n\nThe tell: \"business-level aggregates served to BI\" → gold holds business-level aggregates served to BI; bronze = raw, silver = cleansed detail.\n\nWhy the others are wrong:\n  (A) bronze — raw ingested data.\n  (B) silver — cleansed/validated detail.\n  (D) landing — the initial ingestion staging area.\n\nRule to remember: medallion layers — bronze (raw) → silver (cleansed detail) → gold (business aggregates for BI).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -11039,7 +11039,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "An external table points at a location you own; DROP removes only metadata. A managed table's DROP deletes the data.",
+    "explanation": "Answer: (B) removes only the metadata, keeping the data\n\nThe tell: \"Dropping an external table\" → an external table points at a location you own, so DROP removes only the metadata and the data files stay.\n\nWhy the others are wrong:\n  (A) deletes its data files — that is a managed table's DROP behavior.\n  (C) drops the whole catalog — DROP TABLE affects only the table.\n  (D) revokes SELECT for everyone — dropping doesn't change other privileges.\n\nRule to remember: external table DROP = metadata only (data stays); managed table DROP = deletes data too.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -11102,7 +11102,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Column masks hide or transform column values per user; row filters hide rows.",
+    "explanation": "Answer: (B) a column mask\n\nThe tell: \"hide specific column values (PII) from some users while keeping the table queryable\" → column masks hide or transform column values per user; row filters hide whole rows.\n\nWhy the others are wrong:\n  (A) a row filter — hides whole rows, not column values.\n  (C) VACUUM — removes old files, not an access-control feature.\n  (D) Photon — a query engine, not a masking feature.\n\nRule to remember: mask column values (PII) = column mask; hide rows = row filter.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -11165,7 +11165,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "SELECT grants read/query access; USE CATALOG and USE SCHEMA are also required to reach it.",
+    "explanation": "Answer: (B) SELECT\n\nThe tell: \"privilege must a user have to query a table\" → SELECT grants read/query access; USE CATALOG and USE SCHEMA are also required to reach it.\n\nWhy the others are wrong:\n  (A) MODIFY — write access, not read.\n  (C) CREATE — creating objects, not querying.\n  (D) USE CATALOG only — needed to reach the table but doesn't grant query access.\n\nRule to remember: query a UC table = SELECT (plus USE CATALOG + USE SCHEMA to navigate to it).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,

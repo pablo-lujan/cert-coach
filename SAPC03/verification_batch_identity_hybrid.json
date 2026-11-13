@@ -1,0 +1,54 @@
+[
+  {
+    "target": "node:identity_security",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+    "note": "Reviewed all 41 items (IAM roles/policies, SCPs, RCPs, permissions boundaries, AWS Organizations/OUs, IAM Identity Center SSO, SAML/OIDC federation, STS session tags/ABAC, S3 access points/Access Grants/bucket policies/Block Public Access, KMS, Cognito, AD Connector/Managed AD, Client VPN, Secrets Manager, cross-account roles). Dump keys agree with official docs except the 4 exceptions listed below."
+  },
+  {
+    "target": "node:hybrid_integration",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "note": "Reviewed all 34 items (Direct Connect + DX gateway/transit VIF/MACsec, Site-to-Site VPN, Transit Gateway, VPC sharing/RAM, DataSync, Storage Gateway, Snowball/S3 Transfer Acceleration, Route 53 Resolver/private hosted zones, FSx, Application Migration Service, Elastic Disaster Recovery/CloudEndure, Cloud WAN, DMS). Dump keys agree with official docs except the 1 exception listed below."
+  },
+  {
+    "target": "q_1f6ad146d90fa25ba7189cc1f8c96e8b",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants.html",
+    "note": "Dump key was C (S3 access points). Correct answer is A (S3 Access Grants). The question is explicitly about the S3 bucket policy 20 KB quota being reached, an existing IAM Identity Center instance with user groups, and least operational overhead. S3 Access Grants is purpose-built for exactly this: it maps corporate-directory (IAM Identity Center) users/groups to bucket/prefix/object-level permissions and issues temporary credentials, bypassing bucket-policy size limits. Access points (C) add per-access-point policies but do not integrate with IAM Identity Center groups and require clients to discover the right access point."
+  },
+  {
+    "target": "q_1fab99f6756ac172f8efc5b3fa21f446",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+    "note": "Dump key was D (separate OUs + SCP deny). Correct answer is B (ABAC via STS session tag + deny in the assumed role's IAM policy with StringNotEquals on resource tag vs aws:PrincipalTag/DevelopmentUnit). All dev units share ONE production account, so per-unit OUs are impossible (an account belongs to one OU at a time). An SCP 'allow' (A) grants nothing. C wrongly claims STS can assign IAM policies during SAML federation. The deny-when-tag-mismatch pattern is the canonical ABAC guardrail."
+  },
+  {
+    "target": "q_75bdbc6143f514f2799a3a054693549b",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html",
+    "note": "Dump key was D (cross-account role in the production account assumed from the production account), which is nonsensical and grants nothing toward the central bucket. Correct answer is A: create a cross-account role in the central account and have production assume it when copying logs. Because the upload is performed by the central account's own role, the objects are owned by the central account, satisfying the explicit requirement that the central account also has read access. A bucket policy (B) alone leaves objects owned by the writer (production) under the legacy Object-Writer ownership model, so the central account would not reliably gain read access."
+  },
+  {
+    "target": "q_663400b5bcce82b2008f33c4483127cb",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html",
+    "note": "Dump key was B (share the Site-to-Site VPN connection via RAM). Site-to-Site VPN connections are not a RAM-shareable resource type. Correct answer is D: use AWS RAM to share the subnets of the central VPC (VPC sharing) so the new account's resources run in the shared subnet and inherit the central VPC's existing Site-to-Site VPN connectivity. This avoids provisioning a second VPN and is the most cost-effective option."
+  },
+  {
+    "target": "q_b9a91fd3d6c7b9bb0b59670fa09aec28",
+    "status": "corrected",
+    "corrected_answer": ["B", "D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html",
+    "note": "Dump key was C+E (deploy a VPC to EACH account + Transit Gateway with VPN). For <50 Mbps and a single VPC requirement the most cost-effective design is: B (Site-to-Site VPN, cheap vs Direct Connect at this bandwidth) + D (one shared-services VPC whose subnets are shared to all teams via AWS RAM). Provisioning a VPC per account (C) duplicates cost, and Transit Gateway (E) adds hourly/attachment charges that are unnecessary for one VPC. This matches the canonical 'Most Voted BD' resolution of this SAP-C02 question (identical scenario)."
+  }
+]

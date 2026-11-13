@@ -32,7 +32,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Workspace monitoring is the only option that stores pipeline and activity-level execution logs in an eventhouse so they can be queried with KQL and turned into custom reports. The new Monitoring hub surfaces run history, execution relationships, and alerts in the UI; the legacy Monitoring hub browses/filters/reruns runs and exports data; pipeline run alerts only send notifications on pipeline or activity events. None of those persist a KQL-queryable eventhouse.",
+    "explanation": "Answer: (A) Workspace monitoring\n\nThe tell: \"keep pipeline and activity-level execution logs in an eventhouse so the team can query them with KQL\" → only Workspace monitoring persists execution logs to a KQL-queryable eventhouse.\n\nWhy the others are wrong:\n  (B) Pipeline run alerts — only sends notifications, no eventhouse log storage\n  (C) The legacy Monitoring hub — browses/filters/reruns runs and exports data, not an eventhouse\n  (D) The new Monitoring hub — surfaces run history and alerts in the UI, not an eventhouse\n\nRule to remember: Eventhouse + KQL pipeline logs = Workspace monitoring; the Monitoring hubs are UI, not log stores.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -95,7 +95,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Query insights retains historical query data and actionable insights for 30 days. 24 hours and 7 days are the short time-range filters offered in the Monitor (Query Activity) UI for the recent-query grid, and 90 days overstates the window — none of those is the query insights retention figure.",
+    "explanation": "Answer: (B) 30 days\n\nThe tell: \"analyze query performance trends over the past month\" → query insights retains historical query data and actionable insights for 30 days.\n\nWhy the others are wrong:\n  (A) 24 hours — a Monitor UI filter for recent queries, not the retention window\n  (C) 7 days — another short-range filter, not the retention figure\n  (D) 90 days — overstates the 30-day query insights window\n\nRule to remember: Fabric query insights retention = 30 days.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -158,7 +158,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "exec_requests_history returns information about each completed SQL request/query, so it is the right view for per-request CPU time and query text. long_running_queries aggregates queries by execution time and frequently_run_queries aggregates by run frequency — neither lists every completed request. sys.dm_exec_requests shows only currently running requests, not completed history.",
+    "explanation": "Answer: (C) queryinsights.exec_requests_history\n\nThe tell: \"each completed SQL request … rank them by allocated CPU time and read their query text\" → exec_requests_history lists every completed request with its CPU time and query text.\n\nWhy the others are wrong:\n  (A) queryinsights.long_running_queries — aggregates by execution time, not per-request rows\n  (B) sys.dm_exec_requests — only currently running requests, no completed history\n  (D) queryinsights.frequently_run_queries — aggregates by run frequency, not per-request rows\n\nRule to remember: Completed-request detail = exec_requests_history; live-only = sys.dm_exec_requests.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -221,7 +221,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Failure notifications are sent only when a scheduled pipeline run fails; an on-demand (manual) run that fails does not trigger them. That is the gap between the configured notification and the observed silence. The other options invent requirements: a Data Activator alert is a separate richer channel, notifications go to the users/groups you add rather than only admins, and there is no two-failure threshold.",
+    "explanation": "Answer: (D) Notifications are sent only for scheduled runs, not on-demand runs\n\nThe tell: \"starts the pipeline manually with Run … fails, and no one receives an email\" → failure notifications fire for scheduled runs only, so an on-demand run stays silent.\n\nWhy the others are wrong:\n  (A) Notifications fire only after two consecutive failures — no such threshold exists\n  (B) Notifications require a Data Activator alert rule — that is a separate, richer channel\n  (C) Notifications are delivered only to workspace admins — they go to the users/groups you add\n\nRule to remember: Pipeline failure emails = scheduled runs only; manual on-demand runs don't trigger them.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -284,7 +284,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The Data insights tab shows per-node metrics — including backlogged input events, runtime errors, and deserialization errors — for the node you select on the canvas. Runtime logs is the other eventstream monitoring experience, but it shows detailed log entries with severity levels, not these metrics. The Monitor hub Job runs page tracks item job executions, and workspace monitoring stores pipeline/activity logs in an eventhouse; neither exposes per-node stream metrics.",
+    "explanation": "Answer: (A) Data insights\n\nThe tell: \"per-node metrics such as backlogged input events, runtime errors, and deserialization errors\" → the Data insights tab shows per-node metrics for the node selected on the canvas.\n\nWhy the others are wrong:\n  (B) Workspace monitoring — stores pipeline/activity logs, not stream-node metrics\n  (C) Runtime logs — detailed log entries with severity levels, not these metrics\n  (D) The Monitor hub Job runs page — tracks item job executions, not stream nodes\n\nRule to remember: Per-node eventstream metrics live on the Data insights tab; Runtime logs is the detailed-log companion.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -347,7 +347,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The Job runs page lists one row per job run for every job-producing item type — including semantic models — with a color-coded Last run status (In progress, Succeeded, Failed, Canceled), so a single scan confirms whether each scheduled refresh succeeded. Alerts manages notification recipients, Capacity and cost shows consumption, and Applications covers application telemetry; none of those shows the per-item refresh status list.",
+    "explanation": "Answer: (B) Job runs\n\nThe tell: \"confirm at a glance whether each scheduled refresh succeeded … all in one list\" → the Job runs page lists one row per job run with a color-coded Last run status.\n\nWhy the others are wrong:\n  (A) Capacity and cost — shows consumption, not refresh status\n  (C) Applications — application telemetry, not item run status\n  (D) Alerts — manages notification recipients, not run status\n\nRule to remember: One-list refresh status = Monitor hub Job runs page.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -410,7 +410,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The activity timeout defaults to 12 hours and can be set up to a maximum of seven days. The distractors swap in the wrong default (1 hour) or the wrong ceiling (24 hours); the only combination the page states is 12 hours default with a 7-day maximum.",
+    "explanation": "Answer: (A) 12 hours by default; maximum 7 days\n\nThe tell: \"how long can the activity run before it times out, and what is the maximum timeout\" → the activity timeout defaults to 12 hours and can be raised to a 7-day maximum.\n\nWhy the others are wrong:\n  (B) 1 hour by default; maximum 7 days — wrong default\n  (C) 1 hour by default; maximum 24 hours — wrong default and wrong ceiling\n  (D) 12 hours by default; maximum 24 hours — wrong ceiling\n\nRule to remember: Fabric activity timeout = 12 h default, 7-day maximum.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -473,7 +473,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The retry count defaults to 1 and the retry interval defaults to 30 seconds, so an activity that fails is retried once after a 30-second wait. The distractors inflate the count to 3 or the interval to 60 seconds; the documented defaults are 1 and 30 seconds.",
+    "explanation": "Answer: (B) 1 retry after 30 seconds\n\nThe tell: \"enable the retry option … accept all default values\" → the retry defaults are 1 retry after a 30-second wait.\n\nWhy the others are wrong:\n  (A) 3 retries after 60 seconds — inflates both the count and the interval\n  (C) 1 retry after 60 seconds — wrong interval\n  (D) 3 retries after 30 seconds — wrong retry count\n\nRule to remember: Activity retry defaults = 1 attempt, 30-second interval.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -536,7 +536,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Retry targets transient failures — network timeouts, temporary service unavailability, intermittent connection issues — where the same attempt may succeed moments later. A logic error fails deterministically and retrying just fails again; incompatible rows are handled by copy fault tolerance (skip/log), not retry; expired credentials remain expired and need a credential fix, not a re-attempt.",
+    "explanation": "Answer: (C) Transient failures such as network timeouts or temporary service unavailability\n\nThe tell: \"occasionally fails because of a temporary network timeout\" → retry targets transient failures where a re-attempt may succeed.\n\nWhy the others are wrong:\n  (A) Rows whose schema does not match the destination — handled by copy fault tolerance, not retry\n  (B) Expired or invalid connection credentials — need a credential fix, not a re-attempt\n  (D) Deterministic logic errors in the activity's own code — fail the same way on every retry\n\nRule to remember: Retry = transient/self-healing failures; bad data = fault tolerance; bad code or credentials = fix, don't retry.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -599,7 +599,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Fault tolerance lets the copy continue by skipping incompatible rows (and optionally logging them), so the valid data loads and the run completes. Retries re-run the same operation and hit the same incompatible rows; deactivating the activity means nothing copies; a longer timeout does not change that the rows are incompatible. This is the retry-vs-fault-tolerance split: retry absorbs transient failures, fault tolerance skips/logs bad data so the run continues.",
+    "explanation": "Answer: (D) Fault tolerance to skip the incompatible rows\n\nThe tell: \"valid rows to load and the run to finish, with the bad rows logged\" → fault tolerance skips (and optionally logs) incompatible rows so the run completes.\n\nWhy the others are wrong:\n  (A) Retries on the Copy activity — re-runs the same op and hits the same rows\n  (B) Deactivate the Copy activity — nothing copies at all\n  (C) A longer activity timeout — extra time does not fix incompatible rows\n\nRule to remember: Incompatible rows = fault tolerance (skip/log); transient failure = retry.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -662,7 +662,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "An inactive activity never actually executes; its Mark activity as setting controls which branch fires. Marked Failed, it triggers the UponFailure or UponCompletion branch. Marked Succeeded would fire UponSuccess/UponCompletion, and marked Skipped would fire UponSkip — the distractors map to the wrong mark. The activity does not run, so it cannot itself fail.",
+    "explanation": "Answer: (A) The UponFailure or UponCompletion branch\n\nThe tell: \"inactive state, and its Mark activity as setting is Failed\" → an inactive activity never runs; its Mark-as setting decides which branch fires, and Failed triggers UponFailure or UponCompletion.\n\nWhy the others are wrong:\n  (B) The UponSuccess or UponCompletion branch — that is the Mark-as-Succeeded behavior\n  (C) The UponSkip branch — that is the Mark-as-Skipped behavior\n  (D) The activity still runs and then fails — an inactive activity does not execute\n\nRule to remember: Inactive + Mark-as-Failed → UponFailure/UponCompletion (no actual run).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -725,7 +725,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "V-Order is disabled by default for newly created Spark workspaces (spark.sql.parquet.vorder.default=false) to favor write performance for ingestion and transformation pipelines. Option B confuses the Spark default with the warehouse, where V-Order is on by default; C invents a Delta-only default; D is wrong because V-Order can be enabled in Spark at the session, table, or write level.",
+    "explanation": "Answer: (A) No — V-Order is disabled by default in new Spark workspaces\n\nThe tell: \"new … workspace … default settings … without setting any V-Order configuration\" → new Spark workspaces default V-Order to off (spark.sql.parquet.vorder.default=false).\n\nWhy the others are wrong:\n  (B) No — V-Order can only be applied in warehouses, never in Spark — it can be enabled in Spark at session/table/write level\n  (C) Yes — V-Order is enabled by default in all Fabric workspaces — Spark workspaces default to off\n  (D) Yes — V-Order is enabled by default only for Delta tables — there is no Delta-only default\n\nRule to remember: Warehouse = V-Order on by default; new Spark workspace = V-Order off by default.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -788,7 +788,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Unlike Spark, where V-Order is a reversible session/table/write setting, disabling V-Order on a warehouse is permanent — it cannot be re-enabled. Options B, C, and D invent restrictions: there is no maintenance-window re-enable, compaction is a separate automatic background process unaffected by V-Order, and a warehouse with V-Order disabled still supports reads and writes.",
+    "explanation": "Answer: (B) Once disabled on that warehouse, V-Order cannot be re-enabled\n\nThe tell: \"disable V-Order to reduce write overhead. What limitation must they accept?\" → unlike Spark, disabling V-Order on a warehouse is permanent.\n\nWhy the others are wrong:\n  (A) Disabling V-Order makes the warehouse read-only — reads and writes still work\n  (C) V-Order can be re-enabled only during a maintenance window — no such window exists\n  (D) Disabling V-Order also disables automatic data compaction — compaction is separate and unaffected\n\nRule to remember: Warehouse V-Order off = permanent; Spark V-Order is a reversible setting.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -851,7 +851,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "V-Order reorganizes the Parquet layout to speed read-heavy workloads at a write cost — writes can take about 15% longer on average. Options B and D get the direction backwards (writes do not speed up), and C ignores the write overhead entirely. The ~15% figure is the documented average, and it is why write-heavy staging workloads keep V-Order off.",
+    "explanation": "Answer: (C) Reads improve significantly, but writes take about 15% longer on average\n\nThe tell: \"interactive dashboard queries with many repeated scans\" → V-Order optimizes read-heavy workloads at a write cost of ~15% longer writes.\n\nWhy the others are wrong:\n  (A) Writes speed up about 15%, and reads slow down — direction reversed\n  (B) Writes speed up, and reads are unaffected — V-Order speeds reads, not writes\n  (D) Reads and writes both speed up — writes get slower, not faster\n\nRule to remember: V-Order = faster reads, ~15% slower writes; keep it off for write-heavy staging.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -914,7 +914,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "project selects the columns to keep and drops every other input column, so it prunes the wide table down to the three needed columns. extend keeps all input columns and adds or overwrites one calculated column — it never removes columns. summarize aggregates rows into groups, and where filters rows, not columns.",
+    "explanation": "Answer: (D) project\n\nThe tell: \"keep only those three columns and drop all others\" → project selects the columns to keep and drops every other input column.\n\nWhy the others are wrong:\n  (A) extend — keeps all input columns and adds/overwrites one calculated column\n  (B) summarize — aggregates rows into groups, does not prune columns\n  (C) where — filters rows, not columns\n\nRule to remember: KQL column pruning = project; row filtering = where; add-a-column = extend.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -977,7 +977,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Many small row-level INSERT/UPDATE/DELETE statements each generate a new Parquet file, producing large numbers of small files and fragmented row groups; batching the writes avoids this. Option B is backwards — COPY INTO with files in the recommended size range is the good practice, not the cause. Disabling V-Order does not fragment row groups, and CTAS is itself a recommended batch method rather than something to replace with small inserts.",
+    "explanation": "Answer: (A) Many small INSERT/UPDATE/DELETE transactions; batch the writes\n\nThe tell: \"thousands of small Parquet files with fragmented row groups\" → many small row-level DML statements each write a new Parquet file; batching the writes prevents fragmentation.\n\nWhy the others are wrong:\n  (B) Using CTAS for large loads; split loads into many small inserts — CTAS is a recommended batch method, and small inserts cause (not fix) fragmentation\n  (C) Bulk loading with COPY INTO; switch to row-by-row inserts — COPY INTO is the good practice; row-by-row inserts are the cause\n  (D) Disabling V-Order on the warehouse; re-enable V-Order — V-Order does not fragment row groups\n\nRule to remember: Many tiny DML = many small files; batch writes (or use CTAS/COPY INTO).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -1092,7 +1092,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) Disable V-Order.\n\nThe tell: \"write-intensive … staging tables … read once, dropped, then recreated … minimize the load time\" → V-Order slows writes (~15% longer), so disabling it speeds up loads on tables read only once.\n\nWhy the others are wrong:\n  (B) Create statistics — improves query/read performance, not load speed\n  (C) Enable V-Order — adds write overhead, the opposite of the goal\n  (D) Drop statistics — statistics do not affect load time\n\nRule to remember: Write-heavy, read-once staging → disable V-Order; read-heavy analytics → enable it.",
     "assets": [
       "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_168_630280de24db5f91.jpg"
     ],
@@ -1337,7 +1337,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "",
+    "explanation": "Answer: (C) Create a security predicate.\n\nThe tell: \"view only specific rows … What should you do first?\" → row-level security starts with a security predicate (a function that returns TRUE for the rows a user may see); a security policy then binds it to the table.\n\nWhy the others are wrong:\n  (A) Grant User1 the SELECT permission for Table1 — grants table access but does not restrict rows\n  (B) Create a security policy — binds a predicate to a table, so it comes after the predicate exists\n  (D) Create a function — too generic; the required object is specifically a security predicate\n\nRule to remember: RLS order = security predicate first, then a security policy that applies it.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1403,7 +1403,7 @@
       "B",
       "C"
     ],
-    "explanation": "",
+    "explanation": "Answers: (B) Assign WorkspaceA to Capl.; (C) From Tenant setting, set Users can synchronize workspace items with their Git repositories to Enabled\n\nThe tell: \"configured for source control\" → Git integration needs the workspace on a Fabric capacity plus the tenant switch \"Users can synchronize workspace items with their Git repositories\" enabled.\n\nWhy the others are wrong:\n  (A) Users can sync workspace items with GitHub repositories — a separate switch needed only for GitHub repos, not the general Git prerequisite\n  (D) Configure WorkspaceA to use a Premium Per User (PPU) license — source control needs a Fabric capacity, not a PPU license\n\nRule to remember: Fabric Git = capacity-assigned workspace + the \"synchronize … with their Git repositories\" tenant switch (the GitHub switch is separate).",
     "assets": [],
     "flags": [
       "multi_select",
@@ -1522,7 +1522,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "",
+    "explanation": "Answer: (C) Move the %%configure code to a cell 1.\n\nThe tell: \"Cell 3: Contains %%configure code … pipeline fails before any business logic runs\" → %%configure must be in the first code cell or the Spark session cannot restart and the pipeline run fails.\n\nWhy the others are wrong:\n  (A) Move the %%configure code to cell 6 — still not the first cell\n  (B) Move the designated parameters cell to cell 1 — the parameters cell is fine where it is; %%configure is the problem\n  (D) Pass all the values directly from the notebook activity — unrelated to the %%configure placement failure\n\nRule to remember: %%configure must be the first code cell in a Fabric notebook.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -1592,7 +1592,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "To compute the standard deviation of the temperature from the thermal sensor data, you would use the Aggregate transform operator in Eventstream1. The Aggregate operator allows you to apply functions like sum, average, count, and statistical functions like standard deviation across a group of rows or events. This operator is ideal for operations that require summarizing or computing statistics over a dataset, such as calculating the standard deviation.",
+    "explanation": "Answer: (B) Group by\n\nThe tell: \"include the standard deviation of the temperature\" → standard deviation is a statistical aggregation, and the Aggregate operator is limited to Sum/Min/Max/Average, while Group by provides the fuller set of aggregation options over a time window.\n\nWhy the others are wrong:\n  (A) Expand — flattens array values into rows, no calculations\n  (C) Union — merges streams with shared fields, no calculations\n  (D) Aggregate — only Sum/Min/Max/Average, so it cannot compute standard deviation\n\nRule to remember: Fabric eventstream Aggregate = Sum/Min/Max/Average; statistical functions like standard deviation need Group by.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1649,7 +1649,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) No\n\nThe tell: \"specify key vault URL and the name of a linked service\" → Fabric's notebookutils.credentials.getSecret(akvName, secret) takes the key vault URL plus the secret name and has no linked-service parameter, so the stated call cannot retrieve the secret.\n\nWhy the others are wrong:\n  (B) Yes — getSecret needs the secret name as its second argument, not a linked-service name (linked services belong to the legacy Synapse mssparkutils API)\n\nRule to remember: getSecret(akvName, secretName) — vault URL/name + secret name; no linked service in Fabric.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1845,7 +1845,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The input JSON contains the configuration details and parameters passed to the Copy data activity during execution, including the dynamically generated SQL query.Viewing the input JSON for the failed pipeline run provides direct insight into what query was executed at the time of failure.",
+    "explanation": "Answer: (B) From Monitoring hub, select the latest failed run of Pipeline1, and then view the input JSON.\n\nThe tell: \"identify which SQL query was executed when the pipeline failed\" → the input JSON of the failed run holds the Copy activity's configuration and parameters, including the dynamically generated SQL query.\n\nWhy the others are wrong:\n  (A) …view the output JSON — shows the run's output/result, not the resolved input query\n  (C) …Microsoft.Fabric.ItemReadFailed — a read event, not the executed query text\n  (D) …Microsoft.Fabric.ItemUpdateFailed — an update event, not the executed query text\n\nRule to remember: Resolved query a run used = input JSON; what the run produced = output JSON.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1910,7 +1910,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "To implement Row-Level Security (RLS) in a Fabric warehouse, you need to use a function that defines the security logic for filtering the rows of data based on the user ' s identity or role. This function can be used in conjunction with a security policy to control access to specific rows in a table.In the case of sales representatives, the function would define the filtering criteria (e.g., based on a column such as SalesRepID or SalesRepName), ensuring that each representative can only see their respective data.",
+    "explanation": "Answer: (D) FUNCTION\n\nThe tell: \"implement row-level security (RLS)\" → RLS uses a security predicate, which is a function that filters rows based on the user's identity or role.\n\nWhy the others are wrong:\n  (A) STORED PROCEDURE — executes logic, does not filter rows per user\n  (B) CONSTRAINT — enforces integrity rules, not per-user row filtering\n  (C) SCHEMA — a container for objects, not a row filter\n\nRule to remember: RLS predicate = a function (e.g., filtering on SalesRepID), bound to the table by a security policy.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1975,7 +1975,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "",
+    "explanation": "Answer: (B) For Dataflow1, set Update method to Replace.\n\nThe tell: \"always performs a full data load … minimize how long it takes\" → setting the Dataflow Gen2 Update method to Replace truncates and reloads the table (a full load) in one pass.\n\nWhy the others are wrong:\n  (A) To Pipeline1, add an activity to invoke a SQL script — a SQL script does not control the dataflow's load method\n  (C) To Dataflow1, add a data preview — only previews rows, does not change load behavior\n  (D) Change the pipeline templates — templates are unrelated to the dataflow update method\n\nRule to remember: Dataflow Gen2 full load = Update method Replace; incremental = Append.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2093,7 +2093,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The correct configuration is high concurrency mode . High concurrency enables multiple compatible Fabric notebooks to share the resources of an existing Spark application rather than requiring a separate Spark application for every notebook. This improves Spark resource utilization and substantially reduces session startup overhead.Critically, sharing the Spark application does not mean that notebook execution state is merged. Microsoft Fabric assigns each workload its own REPL core within the shared Spark application. Each REPL core maintains isolated execution state, which prevents local variables or code execution in one notebook from overwriting the execution state of another notebook. This directly satisfies the requirement for both resource sharing and notebook-level isolation. Microsoft Learn For notebooks to share a high-concurrency session, Microsoft specifies compatibility requirements such as the same user boundary, default lakehouse, Spark compute configuration, and appropriate library configuration.Microsoft LearnAutoscaling changes the number of executors allocated according to workload demand but does not provide notebook session sharing. The native execution engine is intended to improve Spark execution performance rather than enable concurrent notebook isolation. Per-notebook environment configuration likewise does not provide the required shared Spark session architecture.Study Guide reference: Monitor and optimize an analytics solution # Configure and optimize Spark # high concurrency sessions # Spark resource utilization and workload isolation.",
+    "explanation": "Answer: (B) Enable high concurrency mode.\n\nThe tell: \"share Spark cluster resources across notebooks … variables and code execution … remain isolated\" → high concurrency lets notebooks share one Spark application while each gets its own REPL core with isolated state.\n\nWhy the others are wrong:\n  (A) Enable autoscaling for the Spark pool — scales executors, does not share sessions across notebooks\n  (C) Enable the native execution engine — improves execution performance, not session sharing\n  (D) Modify the environment settings for each notebook — does not create a shared Spark session\n\nRule to remember: High concurrency = shared Spark app + per-notebook REPL cores (shared resources, isolated state).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2220,7 +2220,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) Dataflow Gen2\n\nThe tell: \"data stored in Microsoft Dataverse\" → Dataverse isn't a mirrorable source and isn't a storage location a shortcut can point at, so you extract and load it with Dataflow Gen2's Dataverse connector.\n\nWhy the others are wrong:\n  (A) Dataflow Gen2 — CORRECT\n  (B) mirroring — continuously replicates a supported source database; Dataverse is not a mirroring source\n  (C) a shortcut — points at files/tables already in OneLake or an external store (ADLS/S3), not at Dataverse tables\n  (D) a data pipeline — orchestrates and copies data but has no Dataverse extraction/transform engine\n\nRule to remember: Dataverse → Fabric = Dataflow Gen2 (or Link to Dataverse); mirroring and shortcuts are for databases and storage, not Dataverse.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2285,7 +2285,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "VACUUM is used to clean up storage by removing files no longer in use by a Delta table. It removes old and unreferenced files from Delta tables. For example, to remove files older than 7 days:VACUUM delta.`/path_to_table` RETAIN 7 HOURS;",
+    "explanation": "Answer: (A) VACUUM\n\nThe tell: \"remove files that are older than seven days and are no longer in use\" → VACUUM deletes stale, unreferenced Delta files, and its retention threshold controls how old a file must be.\n\nWhy the others are wrong:\n  (A) VACUUM — CORRECT\n  (B) COMPUTE — collects statistics on a table; it does not delete files\n  (C) OPTIMIZE — compacts many small files into fewer larger ones; it does not remove old files\n  (D) CLONE — copies a table to a new location; it does not clean up storage\n\nRule to remember: Old/unreferenced file cleanup = VACUUM; small-file compaction = OPTIMIZE.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2350,7 +2350,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "",
+    "explanation": "Answer: (B) customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\")\n\nThe tell: \"load the filtered data into USCustomers\" and \"minimize the number of scripts\" → saveAsTable registers a managed Delta table in one call; save() only writes files to a path.\n\nWhy the others are wrong:\n  (B) customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\") — CORRECT\n  (A) parquet + append + save — parquet is not Delta and save() never registers a table, so USCustomers is not created as a table\n  (C) delta + overwrite + save(\"Tables/USCustomers\") — writes Delta files but skips table registration\n  (D) parquet + append + saveAsTable — parquet format is not the lakehouse's Delta table format\n\nRule to remember: One-call creation of a queryable Fabric lakehouse table = format(\"delta\") + saveAsTable; save() to a path just writes files.",
     "assets": [
       "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_239_630280de24db5f91.jpg"
     ],
@@ -2423,7 +2423,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "sys.dm_exec_sessions provides real-time information about all active sessions, including the user, session ID, and status of the session. You can filter on session status to see users actively running queries.",
+    "explanation": "Answer: (E) sys.dm_exec_sessions\n\nThe tell: \"identify the names of users that are actively running queries\" → sys.dm_exec_sessions exposes login_name (the user) plus status, so you can filter to running sessions.\n\nWhy the others are wrong:\n  (E) sys.dm_exec_sessions — CORRECT\n  (A) sys.dm_exec_connections — connection/network details only; it has no login name for the user\n  (B) sys.dm_exec_requests — current requests, but no user-name column (you'd have to join to sessions)\n  (C) queryinsights.long_running_queries — historical long-running insight, not who is running right now\n  (D) queryinsights.frequently_run_queries — aggregated frequent-query stats, not current active users\n\nRule to remember: The user behind a live query is in sys.dm_exec_sessions (login_name), not in sys.dm_exec_requests.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2488,7 +2488,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "",
+    "explanation": "Answer: (C) Create a new branch from the hotfix commit, switch the Git connection of Workspace1 to the new branch, and then sync from the source control pane.\n\nThe tell: \"deploy only the hotfix, while keeping the main branch history intact\" → branch from the hotfix commit and point the workspace at that branch; main stays untouched.\n\nWhy the others are wrong:\n  (C) Create a new branch ... sync — CORRECT\n  (A) reset main to the hotfix commit — rewrites shared history and drops the newer commit, disrupting other developers\n  (B) disconnect/reconnect/sync — just re-binds to the same main, which still contains the unapproved commit\n  (D) Undo to roll back — reverts workspace items to a previous version; it doesn't release a specific commit\n\nRule to remember: Ship one commit from a shared branch without disturbing others = branch from that commit and point the workspace's Git connection at it.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2618,7 +2618,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "An eventstream is the best solution for ingesting data from Azure Event Hub into Fabric, while applying filtering logic such as retaining only the events that have a Neighbourhood value of \" Chelsea. \" Eventstreams in Microsoft Fabric are designed for handling real-time data streams and can apply transformation logic directly on incoming events. In this case, the eventstream can filter events based on the Neighbourhood field before storing the retained events in a Fabric lakehouse.Eventstreams are well-suited for stream processing, such as this case where you need to filter out only specific data (events with a Neighbourhood of \" Chelsea \" ) before storing it in the lakehouse.",
+    "explanation": "Answer: (B) an eventstream\n\nThe tell: \"retain events that have a Neighbourhood value of Chelsea, and then store the retained events in a Fabric lakehouse\" → an eventstream ingests the Event Hub, applies a filter, and lands the rows in the lakehouse.\n\nWhy the others are wrong:\n  (B) an eventstream — CORRECT\n  (A) a KQL queryset — queries an existing KQL database; it doesn't ingest/filter Event Hub streams into a lakehouse\n  (C) a streaming dataset — a Power BI streaming artifact for dashboards, not an ingestion path into a lakehouse\n  (D) Apache Spark Structured Streaming — works but needs code and upkeep versus the no-code eventstream\n\nRule to remember: Ingest + filter a real-time stream into OneLake = Eventstream (native Event Hub source, filter, lakehouse destination).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2683,7 +2683,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "To consolidate the underlying Parquet files in Table1 and improve query performance by optimizing the data layout, you should use the OPTIMIZE command in Delta Lake. The OPTIMIZE command coalesces smaller files into larger ones and reorganizes the data for more efficient reads. This is particularly useful when working with large datasets in Delta tables, as it helps reduce the number of files and improves performance for subsequent queries or operations like MERGE.",
+    "explanation": "Answer: (C) OPTIMIZE\n\nThe tell: \"consolidate the underlying Parquet files in Table1\" → OPTIMIZE compacts many small files into fewer larger ones.\n\nWhy the others are wrong:\n  (C) OPTIMIZE — CORRECT\n  (A) VACUUM — removes stale/unreferenced files; it does not merge live files\n  (B) BROADCAST — a join hint that ships a small table to workers; unrelated to file layout\n  (D) CACHE — keeps a DataFrame in memory; it doesn't change the stored Parquet files\n\nRule to remember: Many small files hurting reads = OPTIMIZE; stale file cleanup = VACUUM.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2852,7 +2852,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "",
+    "explanation": "Answer: (D) From Power Query, define the RangeStart and RangeEnd parameters and filter table rows by using the parameters.\n\nThe tell: \"refresh only new and changed data during scheduled refreshes\" → that is incremental refresh, driven by the RangeStart/RangeEnd parameters filtering rows.\n\nWhy the others are wrong:\n  (D) RangeStart/RangeEnd parameters + filter — CORRECT\n  (A) manually partition monthly — physical partitioning alone doesn't scope a refresh to changed rows\n  (B) change storage mode to Import — Import mode itself doesn't make refresh incremental\n  (C) Large semantic model storage format — is about model size on a capacity, not incremental refresh\n\nRule to remember: Incremental refresh = RangeStart/RangeEnd parameters + a date filter on the table, plus the policy in the semantic model.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2913,7 +2913,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A deployment pipeline in Fabric is designed to automate the process of deploying assets (such as reports, datasets, eventhouses, and other objects) between environments like Dev, Test, and Prod. Since you need to deploy an eventhouse as part of the deployment process, a deployment pipeline is the appropriate tool to move this asset through the different stages of your environment.",
+    "explanation": "Answer: (B) a deployment pipeline\n\nThe tell: \"deploy an eventhouse as part of the deployment process\" across Dev/Test/Prod → Fabric's own deployment pipelines move supported items (including eventhouses) between workspaces.\n\nWhy the others are wrong:\n  (B) a deployment pipeline — CORRECT\n  (A) GitHub Actions — external CI; it doesn't move a Fabric eventhouse between Fabric workspaces the built-in way\n  (C) an Azure DevOps pipeline — external orchestration, not the in-product mechanism for promoting Fabric items\n\nRule to remember: Moving Fabric items (reports, semantic models, warehouses, eventhouses) across workspaces = Fabric deployment pipelines, not external CI systems.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -3088,7 +3088,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) Enable change data capture (CDC) for DB1.\n\nThe tell: \"stream record changes from DB1 into a lakehouse\" but \"events are NOT being propagated\" → the eventstream's Azure SQL CDC source needs CDC enabled on the database.\n\nWhy the others are wrong:\n  (A) Enable change data capture (CDC) for DB1 — CORRECT\n  (B) Enable Extended Events — lightweight diagnostic capture, not a source of change data for streaming\n  (C) Create a read-only replica — a copy for offloading reads, not a change-capture mechanism\n  (D) Create an Azure Stream Analytics job — another streaming service; it still can't see changes unless CDC is on\n\nRule to remember: Fabric eventstream streaming from Azure SQL requires CDC enabled on the source database.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3153,7 +3153,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) From Workspace settings, connect a Log Analytics workspace.\n\nThe tell: \"logs and metrics ... collected automatically\" and \"minimize administrative effort\" → workspace monitoring is a settings toggle that streams logs/metrics to Azure Log Analytics.\n\nWhy the others are wrong:\n  (A) connect a Log Analytics workspace — CORRECT\n  (B) add an eventhouse — a Kusto real-time store; it isn't the automatic monitoring sink\n  (C) connect an Azure Data Lake Storage Gen2 account — a data storage target, not a monitoring/telemetry collector\n  (D) create a lakehouse and an eventstream — a DIY telemetry pipeline that needs building and upkeep\n\nRule to remember: Automatic workspace monitoring = connect Log Analytics in Workspace settings; the other options are building your own pipeline.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3218,7 +3218,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The correct answer is D because Microsoft Fabric Data Factory imposes a documented limit of 120 activities per pipeline , and that limit includes activities nested inside container activities. Pipeline1 contains 150 activities, so it exceeds the supported pipeline definition limit and therefore fails validation. Microsoft Learn Splitting the workflow into two pipelines keeps each pipeline below the 120-activity limit. The first pipeline can orchestrate the initial portion of the workflow and then use an Invoke Pipeline activity to start the second pipeline. This preserves the logical execution flow while requiring comparatively little redesign.Option A does not solve the problem. The 120-activity restriction is a Data Factory service limit rather than a Fabric capacity sizing issue. Increasing capacity therefore cannot increase the maximum supported number of activities in a pipeline.Option B is also incorrect because the activity limit explicitly includes inner activities for containers . Placing additional activities inside a ForEach container does not provide a mechanism for bypassing the 120-activity definition limit. Option C only changes runtime concurrency; it does not reduce the number of defined activities or correct validation.Therefore, the appropriate architecture is to divide the orchestration across multiple pipelines and chain them .Study Guide reference: Monitor and optimize an analytics solution # Data Factory pipeline limits # orchestration design # Invoke Pipeline activity.",
+    "explanation": "Answer: (D) Split Pipeline1 into two pipelines and configure an Invoke Pipeline activity in the first pipeline to call the second pipeline.\n\nThe tell: \"ensure that Pipeline1 runs successfully\" with a pipeline that exceeds the limit → Fabric caps a pipeline at 120 activities (nested activities included), so split the work and chain pipelines.\n\nWhy the others are wrong:\n  (D) Split into two + Invoke Pipeline — CORRECT\n  (A) increase the capacity — the 120-activity limit is a service definition limit, not a capacity size issue\n  (B) reduce to 120 + ForEach — inner activities of a container still count toward 120, so ForEach doesn't dodge the limit\n  (C) configure parallel activity execution — changes runtime concurrency, not the number of defined activities\n\nRule to remember: A pipeline definition is limited to 120 activities including nested ones — split into chained pipelines via Invoke Pipeline.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3283,7 +3283,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "",
+    "explanation": "Answer: (D) tumbling\n\nThe tell: \"non-overlapping and contiguous time intervals ... Each event must belong to exactly one window\" → tumbling windows are fixed-size, back-to-back, non-overlapping buckets.\n\nWhy the others are wrong:\n  (D) tumbling — CORRECT\n  (A) hopping — windows advance by a hop smaller than the size, so they overlap\n  (B) sliding — a continuously sliding (overlapping) window, not fixed non-overlapping intervals\n  (C) session — groups events separated by idle gaps into variable-length windows\n\nRule to remember: Fixed-size, non-overlapping, one-event-one-window = tumbling; overlap/repeat = hopping or sliding.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3651,7 +3651,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "To efficiently ingest large data files (500 GB each) into Lakehouse1 with high throughput and trigger the process when a new file is added, a Data pipeline is the most suitable solution. Data pipelines in Fabric are ideal for orchestrating data movement and can be configured to automatically trigger based on file arrivals or other events. This solution meets both requirements: ingesting the data without transformations (since you just need to copy the data) and triggering the process when new files are added.",
+    "explanation": "Answer: (A) Data pipeline\n\nThe tell: \"ingest ... without applying any transformations ... highest throughput\" and \"trigger ... when a new file is added\" → a data pipeline's Copy activity with an event trigger gives fast raw copy with no transforms.\n\nWhy the others are wrong:\n  (A) Data pipeline — CORRECT\n  (B) Environment — a Spark runtime/config container, not an ingestion item\n  (C) KQL queryset — queries KQL databases; it isn't a file-ingestion mechanism\n  (D) Dataflow Gen2 — a transform-first tool (Power Query); you don't need transforms, and pipelines copy raw data at higher throughput\n\nRule to remember: Raw, no-transform, high-throughput file copy triggered by file arrival = Data pipeline; transforms needed = Dataflow Gen2.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3896,7 +3896,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The correct answer is C . Azure SQL Database mirroring continuously replicates supported source tables into OneLake as Delta tables , providing a near-real-time analytics-ready copy. Power BI can then use those mirrored Delta tables without repeatedly querying the operational Azure SQL database. Microsoft explicitly confirms that Power BI reports over mirrored Azure SQL data support Direct Lake because the mirrored tables are stored as V-Ordered Delta tables. Microsoft Learn Direct Lake is optimized for interactive analytics over Delta tables in OneLake. Instead of importing another physical copy into a Power BI semantic model or issuing every report query back to DB1, Direct Lake loads required columns directly from OneLake into the VertiPaq engine. This provides interactive report performance while keeping analytical query pressure off the operational database. Microsoft Learn Option B is inferior because DirectQuery sends queries to the underlying data source or SQL endpoint during report interaction and therefore introduces additional query latency and potential workload pressure. Options A and D introduce another extraction/import layer and require refresh operations, unnecessarily duplicating data that is already replicated into OneLake.Study Guide reference: Implement and manage an analytics solution # OneLake and Mirroring # Direct Lake semantic models # optimize analytical access to operational data.",
+    "explanation": "Answer: (C) Use a semantic model in Direct Lake storage mode that is connected to the Fabric mirrored lakehouse.\n\nThe tell: \"access updated data ... interactively\" and \"minimize the load on DB1\" → Direct Lake reads the near-real-time mirrored Delta tables straight from OneLake, keeping reports fresh without querying the operational DB.\n\nWhy the others are wrong:\n  (C) Direct Lake over the mirrored lakehouse — CORRECT\n  (A) dataflow → dataset — adds an extra extract/import hop and refresh lag on top of already-replicated data\n  (B) DirectQuery to DB1 — every report interaction queries the source, adding load and latency on DB1\n  (D) Import mode — snapshots the data and needs refreshes; it doesn't give updated-as-available access\n\nRule to remember: Mirrored source + interactive, low-load reporting = Direct Lake over the mirrored OneLake Delta tables.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4013,7 +4013,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "",
+    "explanation": "Answer: (B) Replace the tumbling window with a hopping window that has a 60-second window size and a five-second hop.\n\nThe tell: \"updated results every five seconds\" plus \"rolling, 60-second history\" → a hopping window emits on every hop (5s) while each window still covers 60s.\n\nWhy the others are wrong:\n  (B) hopping window, 60s size + 5s hop — CORRECT\n  (A) tumbling 65s — still non-overlapping and emits only once per 65s window, not every 5s\n  (C) keep tumbling + filter — a timestamp filter doesn't change window semantics or produce more frequent results\n  (D) tumbling 5s — emits every 5s but only aggregates 5 seconds of history, not 60\n\nRule to remember: \"Every X seconds, look back Y seconds\" = hopping window (size Y, hop X); tumbling cannot give rolling history.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4090,7 +4090,7 @@
     "answer": [
       "G"
     ],
-    "explanation": "To identify in which workspace a specific item runs in Monitoring hub, you should view the Location column. This column indicates the workspace where the item is executed. Since you have multiple workspaces and need to track the execution of items across them, the Location column will show you the exact workspace associated with each item or job execution.",
+    "explanation": "Answer: (G) Location\n\nThe tell: \"identify in which workspace a specific item runs\" → Monitoring hub's Location column names the workspace where the item executed.\n\nWhy the others are wrong:\n  (G) Location — CORRECT\n  (A) Start time — when the run began, not where\n  (B) Capacity — the compute capacity backing the run, not the workspace\n  (C) Activity name — what ran, not which workspace it belongs to\n  (D) Submitter — who triggered it\n  (E) Item type — the artifact category (notebook, pipeline, ...), not its workspace\n  (F) Job type — the kind of job, not its location\n\nRule to remember: In Monitoring hub, \"where did this run?\" is answered by the Location column.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4155,7 +4155,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "When using the Copy data activity in a data pipeline to move data from Snowflake to a Fabric warehouse, the process often involves intermediate staging to handle data efficiently, especially for large datasets or cross- cloud data transfers.Staging involves temporarily storing data in an intermediate location (e.g., Blob storage or Azure Data Lake) before loading it into the target destination.For cross-cloud data transfers (e.g., from Snowflake to Fabric), enabling staging ensures data is processed and stored temporarily in an efficient format for transfer.Staging is especially useful when dealing with large datasets, ensuring the process is optimized and avoids memory limitations.",
+    "explanation": "Answer: (C) Enable staging\n\nThe tell: \"copy data from a Snowflake data source to a Fabric warehouse\" → Snowflake copies via COPY INTO through a staging area; enabling staging routes the data through that stage for efficient, high-throughput transfer.\n\nWhy the others are wrong:\n  (C) Enable staging — CORRECT\n  (A) Degree of copy parallelism — tunes parallel threads; not the Snowflake-specific requirement\n  (B) Fault tolerance — skips/logs incompatible rows; not what enables the Snowflake copy path\n  (D) Enable logging — records copy logs; doesn't affect how Snowflake data is moved\n\nRule to remember: Copy to/from Snowflake = enable staging (workspace or external) so the COPY INTO mechanism is used.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4341,7 +4341,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "To allow Job1 in Workspace1 to access an Azure SQL database (Source1) with public internet access disabled, you need to create a managed private endpoint. A managed private endpoint is a secure, private connection that enables services like Fabric (or other Azure services) to access resources such as databases, storage accounts, or other services within a virtual network (VNet) without requiring public internet access.This approach maintains the security and integrity of your data while enabling access to the Azure SQL database.",
+    "explanation": "Answer: (B) a managed private endpoint\n\nThe tell: \"Azure SQL ... has public internet access disabled\" → a managed private endpoint connects the Fabric Spark job to the database over the private network.\n\nWhy the others are wrong:\n  (B) a managed private endpoint — CORRECT\n  (A) an on-premises data gateway — bridges on-premises sources, not Azure VNet-private resources\n  (C) an integration runtime — the compute engine for copy; by itself it doesn't open private access to a locked Azure SQL\n  (D) a data management gateway — a legacy on-premises gateway for older scenarios, not Azure private-link access\n\nRule to remember: Reach an Azure service with public access turned off from Fabric = managed private endpoint.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4587,7 +4587,7 @@
       "C",
       "F"
     ],
-    "explanation": "In a star schema, the DimProduct table serves as a dimension table that contains descriptive attributes about products. It will provide context for the FactSales table, which contains transactional data. The following columns should be included in the DimProduct table:ProductName: The ProductName is an important descriptive attribute of the product, which is needed for analysis and reporting in a dimensional model.ProductColor: ProductColor is another descriptive attribute of the product. In a star schema, it makes sense to include attributes like color in the dimension table to help categorize products in the analysis.ProductID: ProductID is the primary key for the DimProduct table, which will be used to join the FactSales table to the product dimension. It ' s essential for uniquely identifying each product in the model.",
+    "explanation": "Answers: (B) ProductName; (C) ProductColor; (F) ProductID\n\nThe tell: \"two tables named FactSales and DimProduct ... track changes in DimProduct\" → DimProduct is a dimension, so it holds the product key plus descriptive attributes (name, color); measures and transaction keys stay in the fact.\n\nWhy the others are wrong:\n  (B) ProductName — CORRECT\n  (C) ProductColor — CORRECT\n  (F) ProductID — CORRECT\n  (A) Date — a time attribute that belongs in a date dimension (or the fact), not the product dimension\n  (D) TransactionID — the fact grain (business key of a sale), not a product attribute\n  (E) SalesAmount — a measure to be aggregated, so it lives in FactSales, not DimProduct\n\nRule to remember: Dimension = key + descriptive attributes; fact = foreign keys + measures. Put product descriptors (name/color) and its key in DimProduct.",
     "assets": [
       "https://www.freecram.com/uploads/imgs/DP-700%20V15.35/img_149_630280de24db5f91.jpg"
     ],
@@ -4713,7 +4713,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "",
+    "explanation": "Answer: (A) Query activity\n\nThe tell: \"isolate all the queries ... during the last 60 minutes ... username ... and the query statements\" → Query activity's query-runs list shows each query's text and submitter (user) with submit time.\n\nWhy the others are wrong:\n  (A) Query activity — CORRECT\n  (B) views from the queryinsights schema — provide long-running/frequently-run aggregates, not the full per-query list with statements\n  (C) the sys.dm_exec_requests dynamic management view — only current requests; no user name or historical statement list for the last hour\n  (D) the Microsoft Fabric Capacity Metrics app — capacity/usage telemetry, not per-query statements and users\n\nRule to remember: Historical query list with user + statement text = Query activity (now \"Monitor\"); queryinsights/DMVs are for insights or live-only views.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4905,7 +4905,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "",
+    "explanation": "Answer: (D) Type 2\n\nThe tell: \"ValidFrom, ValidTo ... analysis of historical sales data by customer location at the time of each sale\" → Type 2 adds a new row per change with validity dates, preserving full history.\n\nWhy the others are wrong:\n  (D) Type 2 — CORRECT\n  (A) Type 3 — keeps only current plus one previous value in extra columns, not full history\n  (B) Type 0 — retains original values and ignores changes; no history of new locations\n  (C) Type 1 — overwrites in place, so past locations are lost\n\nRule to remember: Full change history with ValidFrom/ValidTo (or start/end dates) = SCD Type 2.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4970,7 +4970,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "When you restructure Workspace1 by adding a new folder (Folder1) and moving Pipeline1 into it, deployPipeline1 will deploy the entire structure of Workspace1 to Workspace2, preserving the changes made in Workspace1. This includes:Folder1 will be created in Workspace2, mirroring the structure in Workspace1.Pipeline1 will be moved into Folder1 in Workspace2, maintaining the same folder structure.Lakehouse1 will be deployed to Workspace2 as it exists in Workspace1.",
+    "explanation": "Answer: (A) Folder1 is created, Pipeline1 moves to Folder1, and Lakehouse1 is deployed.\n\nThe tell: \"restructure Workspace1 by adding a folder ... and moving Pipeline1 to Folder1\" → the deployment pipeline reproduces the new folder structure and moves the item into it; the lakehouse still deploys in place.\n\nWhy the others are wrong:\n  (A) Folder1 created, Pipeline1 moves, Lakehouse1 deployed — CORRECT\n  (B) Only Pipeline1 and Lakehouse1 are deployed — ignores the folder that was created and the move\n  (C) Folder1 created and Pipeline1 and Lakehouse1 move to Folder1 — the lakehouse was not moved, only Pipeline1 was\n  (D) Only Folder1 is created and Pipeline1 moves to Folder1 — leaves out Lakehouse1, which is still part of the workspace\n\nRule to remember: Deployment pipelines mirror workspace structure, including folders and where items sit inside them.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5039,7 +5039,7 @@
     "answer": [
       "E"
     ],
-    "explanation": "",
+    "explanation": "Answer: (E) Lakehouse1, Model1, and Report1 only\n\nThe tell: \"governance processes ... endorse in Fabric\" → promotion/certification applies to all Fabric and Power BI items except Power BI dashboards, so Dashboard1 is the one item you cannot endorse.\n\nWhy the others are wrong:\n  (E) Lakehouse1, Model1, and Report1 only — CORRECT\n  (A) Model1, Report1, and Dashboard1 only — includes Dashboard1 (not endorsable) and drops the endorsable Lakehouse1\n  (B) Lakehouse1, Model1, Report1, and Dashboard1 — includes Dashboard1, which cannot be endorsed\n  (C) Report1 and Dashboard1 only — misses the endorsable lakehouse and semantic model, and includes the dashboard\n  (D) Lakehouse1, Model1, and Dashboard1 only — includes Dashboard1 and drops the endorsable report\n\nRule to remember: Endorsement (promote/certify) covers all Fabric/Power BI items except Power BI dashboards.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5371,7 +5371,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "",
+    "explanation": "Answer: (C) Fabric admin\n\nThe tell: \"Create a new domain\" → only a Fabric admin can create a top-level domain, so that single requirement forces the least-privilege answer to be Fabric admin.\n\nWhy the others are wrong:\n  (C) Fabric admin — CORRECT\n  (A) domain contributor — a workspace admin who can assign their own workspace to a domain; cannot create domains or subdomains\n  (B) domain admin — can create subdomains and assign workspaces but cannot create or delete a top-level domain\n  (D) workspace Admin — manages a workspace's items/access; has no domain-creation rights\n\nRule to remember: Creating a domain requires Fabric admin; domain admins only manage subdomains and workspace assignment within an existing domain.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5491,7 +5491,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "A hopping window is the correct window type when an aggregation must cover a fixed historical duration while producing results at a shorter recurring interval. In this case, the required historical range is 60 seconds , while a new calculation must be produced every five seconds . Therefore, configuring a hopping window with a 60-second window size and five-second hop creates overlapping 60-second windows whose start points are five seconds apart. Each output consequently reflects the most recent 60-second period while being recalculated every five seconds.A tumbling window behaves differently. Tumbling windows divide the event stream into fixed, non- overlapping intervals . A 60-second tumbling window therefore does not provide a rolling result every five seconds. Reducing it to five seconds would increase output frequency but would calculate only five seconds of history.Microsoft ' s Eventstream SQL documentation demonstrates HoppingWindow specifically for rolling-window scenarios, such as evaluating a five-minute interval every minute. Microsoft Learn Filtering timestamps does not change the aggregation window semantics, and increasing the tumbling duration to 65 seconds does not increase output frequency.Study Guide reference: Ingest and transform data # Real-Time Intelligence # Eventstreams # windowed aggregation # tumbling and hopping windows.",
+    "explanation": "Answer: (A) Replace the tumbling window with a hopping window that has a 60-second window size and a five-second hop.\n\nThe tell: \"updated results every five seconds\" plus \"rolling, 60-second history\" → hopping emits on every hop (5s) while keeping a 60s lookback.\n\nWhy the others are wrong:\n  (A) hopping window, 60s size + 5s hop — CORRECT\n  (B) tumbling 5s — outputs every 5s but only covers 5 seconds of history, not 60\n  (C) keep tumbling + filter — filtering timestamps doesn't add intermediate outputs or rolling history\n  (D) tumbling 65s — still one output per non-overlapping window, and not every 5s\n\nRule to remember: Rolling window with frequent updates = hopping (size = lookback, hop = emit interval).",
     "assets": [],
     "flags": [
       "explanation_noise",

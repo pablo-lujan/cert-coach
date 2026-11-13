@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_33149ed0dcbb3cd3c04dc0420a515724",
+    "explanation": "VPC endpoints give the instances private access to Systems Manager and Amazon S3 without any internet path, and deleting the NAT gateway removes the only outbound internet route, so the instances are fully isolated from the internet. VPC peering then provides private cross-account connectivity to the patch source repository in the core account. A network ACL that blocks only inbound port 80 (option A) does nothing to stop internet egress and provides no private access to Systems Manager or S3."
+  },
+  {
+    "id": "q_343c0ff2f3f2c03795a4c4df67d5136d",
+    "explanation": "To reach a Neptune cluster that lives in a VPC, the Lambda functions must themselves be placed inside that VPC. Two valid designs satisfy both Neptune and DynamoDB access: private subnets with a NAT gateway so the functions can reach DynamoDB's public endpoint, or isolated subnets with a DynamoDB VPC endpoint for private access. Lambda outside the VPC (options A and C) cannot reach Neptune because Lambda has no stable IP range to whitelist and Neptune offers no VPC endpoint, while Lambda in public subnets (option E) still gets no public IP and therefore cannot reach the public DynamoDB endpoint."
+  },
+  {
+    "id": "q_702cb2462cd041f37a6c7e5aa074f5db",
+    "explanation": "DRS needs a staging VPC with private subnets (so replication servers and recovered instances are not internet-accessible) plus a virtual private gateway for the private connection, and NAT gateways so the replication servers can reach the DRS, EC2, and S3 service endpoints for control-plane traffic. A Direct Connect connection with a Direct Connect gateway provides a dedicated private path, and selecting 'Use private IP for data replication' routes the actual replication traffic over that private connection instead of the public internet. Site-to-Site VPN (option A) still tunnels over the public internet, public subnets with an internet gateway (option B) expose the environment to the internet, and matching recovery-instance private IPs (option F) is a launch setting rather than a replication-routing setting."
+  },
+  {
+    "id": "q_88fe3d4798f2fc251411163e7ca85259",
+    "explanation": "CloudFormation reproduces the entire stack in the second Region from a single template, DynamoDB global tables provide automatic multi-Region multi-master replication of the database, and Route 53 latency-based routing sends each user to the lowest-latency Region. Recreating the infrastructure manually (option C) is error-prone and offers no DR automation, while replicating only S3 and DynamoDB data (option D) ignores the EC2 and ALB compute layer the architecture depends on."
+  },
+  {
+    "id": "q_9a133cc08ce4381621cccb30b5b96616",
+    "explanation": "IPv6 has no NAT; instead, an egress-only internet gateway lets instances in private subnets initiate outbound IPv6 connections while blocking all inbound IPv6 traffic, which is exactly the required one-way access. Associate an Amazon-provided IPv6 CIDR block and add a ::/0 route to the egress-only internet gateway in the private subnets' route tables. NAT gateways (options B and D) do not process IPv6 traffic, and routing ::/0 to the regular internet gateway (option A) would allow inbound access, failing the requirement."
+  },
+  {
+    "id": "q_b6bd7d5d1f0c48bef46fc876cda27155",
+    "explanation": "A NAT gateway in a public subnet provides the private application instances with a single outbound source IP, and assigning the one Elastic IP the company allow-listed makes all outbound traffic appear from that IP to the on-premises firewall. Monitoring the NAT gateway with a CloudWatch metric and using Lambda to recreate it in a different subnet with the same Elastic IP delivers automated failover. Three NAT gateways (option B) cannot share the single Elastic IP, and replacing the ALB with an NLB (option D) addresses inbound traffic but gives the private instances no outbound path to on-premises."
+  },
+  {
+    "id": "q_bac8322f89b4242a2d5e219e8d1b57a1",
+    "explanation": "Route 53 Resolver handles hybrid DNS: create one outbound endpoint in a VPC, define a forwarding rule for internal.company.com that points to the on-premises DNS server (reachable over Direct Connect), and associate that rule with all VPCs so every VPC resolves the domain privately. An inbound endpoint (option E) is for on-premises queries into AWS, not for AWS instances resolving an on-premises domain, and the rule must be associated with all workload VPCs, not only the VPC holding the endpoint (option C)."
+  },
+  {
+    "id": "q_c926da6cfdf823f382e9979cc9e9be60",
+    "explanation": "Global Accelerator provides static anycast IP addresses that route UDP game traffic over the AWS global backbone directly to the nearest healthy Region endpoint, minimizing latency and jitter for live sessions. Route 53 latency-based routing (option B) is DNS-based, so it adapts to network conditions more slowly and adds DNS resolution overhead. CloudFront and Lambda@Edge (options C and D) are HTTP-oriented edge services that cannot cache or proxy live, stateful UDP game sessions."
+  },
+  {
+    "id": "q_e2aa12b1e9f833e5df529a021c5992bd",
+    "explanation": "A VPC endpoint service (AWS PrivateLink) is how you expose your own service privately to other AWS consumers, and it must be fronted by a Network Load Balancer, which supports the required TCP traffic; the service is then reachable over the Direct Connect connection without touching the internet. An Application Load Balancer (option B) supports only HTTP/HTTPS and cannot back a PrivateLink endpoint service. NAT and internet gateways (options C and D) route traffic over the internet, violating the no-internet constraint."
+  },
+  {
+    "id": "q_0663e845e2bf7f3e694fb92f312ecdf1",
+    "explanation": "Storing files in S3 removes the servers to manage, and an S3 event can trigger an AWS Glue job to run the transformation immediately after each upload, replacing the 5-minute polling with event-driven processing. SQS then decouples the transformation from the messaging server for reliable completion notifications. EFS with a scheduled Glue job or cron (options B and D) still runs on a fixed timer with more management overhead, and EMR (option C) is a heavyweight cluster for a simple file transformation."
+  },
+  {
+    "id": "q_461fd328962ef4f0297aa85cc4e10db6",
+    "explanation": "Amazon MemoryDB for Redis is a durable in-memory database that delivers microsecond reads and single-digit-millisecond writes, and Multi-AZ mode automatically fails over to a replica well under a minute so writes resume quickly if the primary fails, with no management overhead. Self-managed Redis on EC2 (option A) meets the latency but forces the company to build and operate its own replication and failover, and an RDS/Aurora read replica (option B) is a disk-based relational store that cannot hit the required microsecond read latency."
+  },
+  {
+    "id": "q_60d6113226bd3f3221fa9f8144d409aa",
+    "explanation": "An in-memory database is memory-bound, so memory-optimized instances are the right family, and a cluster placement group colocates all nodes in a single low-latency, high-throughput network segment, minimizing the latency of node-to-node replication and request fan-out. A partition placement group (option C) spreads instances across isolated partitions, increasing inter-node latency, and a spread placement group (option D) maximizes fault isolation at the cost of the tight networking this workload needs. Compute-optimized instances (options A and D) are the wrong family for a memory-resident database."
+  },
+  {
+    "id": "q_7d76cdc7d167dade3a9105bd3b41dcb6",
+    "explanation": "Amazon Data Lifecycle Manager can schedule automatic cross-Region copies of EBS snapshots in a single policy, satisfying the two-additional-Region retention rule with no custom code or extra service. The competing AWS Backup option (A) is invalid because EBS snapshots cannot be replicated with S3 Cross-Region Replication, which only applies to S3 bucket objects. An EventBridge-triggered Lambda (option C) works but is custom infrastructure to build and maintain, and EC2 Image Builder (option D) produces AMIs rather than snapshot copies."
+  },
+  {
+    "id": "q_8ec8b4a2bb7792c90acd716d8c7b0157",
+    "explanation": "Default AWS-managed KMS keys cannot be shared across accounts, so the databases must be restored or re-encrypted with customer-managed KMS keys before their snapshots can be copied to another account. AWS Backup then supports cross-account backup vault sharing, so the central backup account can receive and store the copies in a WORM vault. Sharing the default KMS keys (option D) is impossible, and a Lambda that re-encrypts with the default key (option A) still leaves a key that cannot be shared."
+  },
+  {
+    "id": "q_97061bdc83127b6ed03569fd55fd622f",
+    "explanation": "EFS is a shared, multi-AZ file system that Fargate tasks can mount concurrently, so it cleanly replaces the on-disk application state that must be visible to all instances. S3 Standard-IA stores the images and videos at a lower cost while keeping them instantly retrievable, and a lifecycle rule that moves objects to Standard-IA after 30 days matches the steep traffic drop-off. EBS (option B) cannot be attached to multiple Fargate tasks, and S3 Glacier (option C) adds retrieval delays and costs that are unnecessary for media that is still occasionally accessed."
+  },
+  {
+    "id": "q_a6603d088340b0041343b26f2eb85eb5",
+    "explanation": "RDS is the right store for structured product data and its cross-Region read replica gives the required disaster recovery replication, while a DynamoDB global table is a multi-Region multi-master store that handles high-velocity session data with low latency. Two DynamoDB global tables (option B) force structured relational product data into a key-value model and add an unnecessary DAX cache, and ElastiCache for Memcached (option D) is ephemeral and does not support global datastores, so a regional failover would lose session data."
+  },
+  {
+    "id": "q_af8031176fddb651752dac8a12fcfba4",
+    "explanation": "ElastiCache for Redis is an in-memory store that can hold session data with sub-millisecond reads and writes, offloading the frequent session I/O from the relational RDS database and dramatically cutting latency. Multi-Attach EBS (option B) is limited to certain instance types within one AZ and still adds disk latency, while S3 (option D) is object storage with far higher per-request latency, and FSx for Windows (option A) is a Windows file server rather than a session cache for a Linux application."
+  },
+  {
+    "id": "q_b19bc0955968104880206b4f1c43527c",
+    "explanation": "Amazon EFS is a fully managed, POSIX-compliant file system that many EC2 instances across Availability Zones can mount simultaneously for shared read/write access, and Max I/O mode is designed for high-throughput, large-scale workloads like big data clusters. General Purpose mode (option B) optimizes for low latency rather than the high aggregate throughput this cluster needs. EBS Multi-Attach (option D) is restricted to a single AZ and a specific volume type, and Storage Gateway (option A) is for hybrid cloud file access rather than a high-throughput shared cluster filesystem."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "target": "node:pricing_models",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "note": "Reviewed all 17 pending items (Savings Plans vs Reserved Instances vs Spot vs On-Demand vs Dedicated Host, Compute Optimizer, EMR/EMRFS). 1 exception (q_f6008505f945bfac1ccda5a56c1f9511) corrected below."
+  },
+  {
+    "target": "q_f6008505f945bfac1ccda5a56c1f9511",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emrfs.html",
+    "note": "Key D is wrong. Critical cluster => master/core on On-Demand, task nodes on Spot in an instance fleet; because EMRFS keeps data in S3, the WHOLE cluster should be terminated when processing completes (not just the task nodes), otherwise the On-Demand master/core keep billing for the other ~18h/day. Correct answer B. Mirrors the duplicate q_fd46a849d18afef048b8164c38983782 whose option A (terminate the cluster) is the same action."
+  },
+  {
+    "target": "node:cost_allocation",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/cost-allocation-tags.html",
+    "note": "Reviewed all 17 pending items (CUR + cost allocation tags + cost categories, Cost Explorer/Cost Anomaly Detection/Budgets, Athena/QuickSight visualization, IAM/SCP cost controls). 2 exceptions corrected below."
+  },
+  {
+    "target": "q_e9e01ac2f024b7e193c0673e9df55a7c",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/cost-allocation-tags.html",
+    "note": "Key C is wrong. A user-defined cost allocation tag is activated once in the organization's management (payer) account, not in every member account; the CUR (generated from the management account) then carries the tag breakdown. Correct answer A. Mirrors q_b1c95f543a611c2d520a5efb0032da16 (same scenario, correct key A)."
+  },
+  {
+    "target": "q_a18d5076ff3fd4dee1f73073f557ce99",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/faqs/",
+    "note": "Key B is wrong. To identify which resources/services drive the increase, use an AWS Services monitor (per-service anomaly detection) rather than a Linked account monitor (only totals each account's spend). Per AWS FAQ, a services monitor 'monitors the individual spend for each service' so it pinpoints the offending service. Correct answer D."
+  },
+  {
+    "target": "node:network_cost",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+    "note": "Reviewed all 4 pending items (S3 Transfer Acceleration, cross-Region data arrival, CloudFront+CRR weather maps, Requester Pays). 1 exception (q_bdee324afdbdd20ec760753b1dccd03f) corrected below."
+  },
+  {
+    "target": "q_bdee324afdbdd20ec760753b1dccd03f",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+    "note": "Key B is wrong (and this item's stem is truncated — the question sentence is missing). It is a duplicate of q_b5db5621c4ed44bfe5bee2202bb3a94a (same options, full stem: lag from sa-east-1/ap-northeast-1 to the eu-north-1 bucket). An S3 gateway endpoint only gives private VPC access, it does not speed up cross-Region uploads; S3 Transfer Acceleration (D) is what improves the lag time."
+  },
+  {
+    "target": "node:storage_db_cost",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "note": "Reviewed all 13 pending items (S3 storage classes/lifecycle/Intelligent-Tiering/Object Lock, RDS Proxy + gp2 IOPS credits, Aurora Serverless v2, DynamoDB auto scaling, OpenSearch UltraWarm, Redshift Concurrency Scaling, AWS Backup/DLM, Glue/Parquet). No exceptions."
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "target": "node:storage_performance",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html",
+    "note": "Reviewed all 31 items in this node (EBS vs EFS vs FSx vs S3 vs instance store, EBS Multi-Attach/RAID striping, Provisioned IOPS vs gp3, EFS performance/throughput modes, EFS One Zone, FSx for Lustre/Windows/ONTAP/OpenZFS, S3 storage classes/lifecycle, S3 Transfer Acceleration, S3 Express One Zone, EBS snapshots + fast snapshot restore, EBS Elastic Volumes, RDS storage autoscaling). Every dump answer key matches the correct answer from official AWS documentation. No corrections required."
+  },
+  {
+    "target": "node:compute_performance",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html",
+    "note": "Reviewed all 30 items in this node (Lambda, ECS/EKS/Fargate/EC2, AWS Batch, Auto Scaling dynamic/scheduled/predictive, EventBridge Scheduler, placement groups + enhanced networking, EMR managed scaling, Spot allocation strategies, App2Container, Beanstalk traffic splitting, Redshift Serverless, Secrets Manager rotation). Every dump answer key matches the correct answer from official AWS documentation. The two predictive-vs-scheduled scaling items are correctly keyed to predictive scaling (AWS docs recommend predictive scaling for recurring batch workloads and for teams that cannot spend time manually analyzing load patterns). No corrections required."
+  },
+  {
+    "target": "node:db_performance",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+    "note": "Reviewed all 35 items in this node (RDS vs Aurora vs DynamoDB vs ElastiCache vs Redshift vs DocumentDB, read replicas, RDS Proxy, DAX, DynamoDB on-demand vs provisioned vs Standard-IA, DynamoDB Streams + global tables, Aurora Serverless, DMS + SCT, RDS Blue/Green, cross-Region snapshot DR, Multi-AZ). Every dump answer key matches the correct answer from official AWS documentation. No corrections required."
+  }
+]

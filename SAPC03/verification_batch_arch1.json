@@ -1,0 +1,410 @@
+[
+  {
+    "target": "q_fe1daa6e825052c827af6b141e4b0214",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "note": "Clients need a <10s response but processing takes 90s, so the queue must be decoupled (API Gateway service proxy -> SQS). SQS buffers work and the processor scales on queue depth; Lambda (A) would block on the 90s external calls."
+  },
+  {
+    "target": "q_7e82202466e6d158412be89c1e6ebc25",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+    "note": "In-place patching is the root cause: ASG relaunches from the old (unpatched) AMI. Fix is immutable patching - SSM produces patched AMIs, update launch template, instance refresh (D). A (OldestLaunchTemplate termination policy) does nothing to patch new instances. The stem says 'choose two' but only D is a genuine solution; the other options (A/B/C/E) don't patch anything."
+  },
+  {
+    "target": "q_b309c6a5b2794c98b9a468f710e22f35",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+    "note": "Windows ACLs + AD domain join + shared content across instances = Amazon FSx for Windows File Server (C). EFS is POSIX-only and cannot enforce Windows ACLs, so A/D are wrong; FSx for Lustre (B) is for HPC, not AD/ACL."
+  },
+  {
+    "target": "q_1ed4b88eed5a321a063c98fcad95bfe0",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+    "note": "Route 53 latency routing sends users to the lowest-latency (closest) Region; health checks + Evaluate Target Health give failover to the other Region (D)."
+  },
+  {
+    "target": "q_7ea7f6767c9176d4256b28bb9851b24c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "note": "A/E/F: SNS alert (A), EC2 without key pairs + CloudWatch Logs alarm on logins (E), and CloudTrail all regions with AwsConsoleSignIn alarm (F) together cover both console and instance-level manual access. SES (B), Athena (D), and key-pair-after-launch (C) do not give immediate detection."
+  },
+  {
+    "target": "q_a3d1f3f728af938b82d140f5c713c73b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+    "note": "Chained Lambda->Lambda calls make the caller wait; Step Functions orchestrates the invocations asynchronously (C) with the minimum application change."
+  },
+  {
+    "target": "q_af158a14e9788a2bed407471570105e6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html",
+    "note": "Elastic Beanstalk blue/green is completed with 'Swap Environment URLs' (B), which atomically swaps the CNAMEs."
+  },
+  {
+    "target": "q_6cc2f2ff8833c29f00c092885787eefa",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+    "note": "EventBridge delivers S3 events to Lambda with retry (re-run on failure), and a lifecycle expiration policy matches 'store up to 6 months' (D). A/C move to IA/Glacier instead of expiring; B (Step Functions) is heavier."
+  },
+  {
+    "target": "q_575f05f59c9faa06dbd692f8108a4ef7",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+    "note": "Workload is memory-optimized (r6g family) and ran at ~1/4 of r6g.16xlarge capacity, so r6g.4xlarge (1/4 the size) with min=3 is the cost-effective right-size (C). c6g/m6g change the family; r6g.8xlarge is only half-sized."
+  },
+  {
+    "target": "q_2609549bfb8da07410298e45897d9be0",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/",
+    "note": "The correct origin-protection pattern is a shared secret injected by CloudFront as a custom header and enforced by a WAF rule on the ALB (A). D is wrong: AWS Shield Advanced does not create security-group allow-list policies. B (WAF IP match of CloudFront ranges) and C (ALB cannot inspect headers itself) are incorrect."
+  },
+  {
+    "target": "q_57b701e67dd774d7389071f7595be42f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+    "note": "No source code but deployable JARs -> Elastic Beanstalk Tomcat with auto scaling + RDS for PostgreSQL is the least-operational-overhead lift-and-shift (B). EKS (A) and re-platforming to Lambda/DynamoDB (C) are higher effort."
+  },
+  {
+    "target": "q_47c73682048ba7dbf94c06efb8da6722",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html",
+    "note": "CloudFront field-level encryption uses an RSA key pair: public key uploaded to CloudFront, only the microservice holding the private key can decrypt (B). KMS symmetric keys (A/C) and Lambda@Edge (C/D) are not field-level encryption."
+  },
+  {
+    "target": "q_f57b2852f726352974946fd7b3a48d86",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+    "note": "EC2 web tier behind ALB + Aurora Serverless v2 (managed, auto-scaling, HA) is the least operational overhead (A). Self-managed SQL Server replication (C/D) and EKS (B/D) add overhead."
+  },
+  {
+    "target": "q_309ba5db7c62808f6c381fb2de9fa0d2",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+    "note": "AWS Health (Personal Health Dashboard) publishes account/service status events to EventBridge; an EventBridge rule -> SNS -> HTTPS endpoint feeds the existing app with the least overhead (B). A (retire the app and adopt OpsCenter) does not 'incorporate status into the application'; D cites the Service Health Dashboard which has no EventBridge integration."
+  },
+  {
+    "target": "q_f18687f212b43d2f07a419cf89f8577c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "note": "S3 static hosting + AppSync + SQS + Lambda + an SQS dead-letter queue to retain failed orders is the fully decoupled, serverless, low-cost design (C)."
+  },
+  {
+    "target": "q_08c791e223b74fe01440be862f59a2e8",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-examples.html#lambda-examples-http-301-302-response-generation",
+    "note": "Rewrite /path/ to /path/index.html in a Lambda@Edge origin-request trigger (D); the cache key stays the viewer's original URL so caching is preserved. Viewer-request (C) would change the cache key."
+  },
+  {
+    "target": "q_d416514ed8ba65184f43c27351248ddf",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "note": "An apex domain needs an A record, not a CNAME; AWS Global Accelerator provides static IPs for that A record and routes to the nearest Region endpoint (C)."
+  },
+  {
+    "target": "q_6edd169b14c04a2a2148204437340b9b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "note": "Near-real-time, durable, parallel ingest of a continuous stream -> Kinesis Data Streams with Kinesis clients, landing results in Redshift via EMR (B). Firehose (A) is for delivery, not analytics; S3/SQS (C) and API GW/SQS (D) miss real-time stream analytics."
+  },
+  {
+    "target": "q_df9fbcab17c29bad4f2a6b7e9c99166b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+    "note": "AWS Transfer Family SFTP with a VPC-hosted internet-facing endpoint keeps the same Elastic IP and security group, so customers connect unchanged (B). A 'publicly accessible' Transfer endpoint cannot take a customer EIP."
+  },
+  {
+    "target": "q_3bce5dcc856e868608bc5042baf81c20",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
+    "note": "WAF protects API Gateway (DoS/exploits); Inspector analyzes the legacy EC2 API for vulnerabilities; GuardDuty monitors for malicious access (C). GuardDuty 'blocks' (B/D) and WAF-on-EC2 (A) are not valid."
+  },
+  {
+    "target": "q_146dca7149c0716cd6d39ce80559fa14",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html",
+    "note": "ECS on Fargate across AZs + Aurora Multi-AZ is the least-overhead HA fix (C). Cross-Region replicas + manual failover (B) and active-active global DB (D) are overkill for single-Region HA."
+  },
+  {
+    "target": "q_4dcd7eeb614fce8725399b5152a06bbd",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "note": "SQS stores events durably and guarantees eventual processing (with a DLQ), decoupling the synchronous third-party calls (A). SNS (D) is push-based with no durable retry; Step Functions (B)/EventBridge (C) don't store and retry like SQS."
+  },
+  {
+    "target": "q_c34072e6f93b234b2c03158909607d86",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+    "note": "Provisioned concurrency fixes cold starts; RDS Reserved Instances cut cost on steady 12-month usage; AWS WAF on CloudFront blocks SQL injection/web exploits (D). Shield Advanced (A/C) is for DDoS, not SQL injection."
+  },
+  {
+    "target": "q_0e5fa5bd2b668ba97ccde12ab92efc3b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html",
+    "note": "IAM Access Analyzer generates least-privilege policies from CloudTrail activity - the least-effort way to rightsize hundreds of Lambda roles (B)."
+  },
+  {
+    "target": "q_0f3d0b857519a272956d6e9ba9e8a223",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "note": "SQS buffers unpredictable write bursts and a Lambda writes them to RDS without changing the data model or dropping submissions (B). Scaling the instance (A) can't absorb unbounded spikes; DynamoDB (C) changes the model; Memcached (D) doesn't help writes."
+  },
+  {
+    "target": "q_3b3db79bdee020639746eac393a64627",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mutual-tls.html",
+    "note": "API Gateway HTTP API supports mutual TLS with a CA bundle in S3, and Fargate targets scale on demand (A)."
+  },
+  {
+    "target": "q_15a2b7ba1e2ac00f69f2edaabc72f955",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+    "note": "An NLB with one Elastic IP per AZ gives fixed, allow-listable addresses; an A-alias record points my.service.com to the NLB (C)."
+  },
+  {
+    "target": "q_6c053b76fb715f582d28f3faff9c2a77",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+    "note": "Per-client request quotas are done with API Gateway usage plans + API keys, which are supported on REST APIs (A) - not on HTTP APIs (B)."
+  },
+  {
+    "target": "q_9d23a647a17e7b640d3826380a3ff288",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "note": "S3 + CloudFront serves the 5 GB package with low latency worldwide and low (cached) transfer cost (C). Requester Pays (D) pushes cost to users and adds no performance."
+  },
+  {
+    "target": "q_1ab75d6928ef794b2dfe9088f15039d9",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "note": "Lambda + API Gateway auto-scales to absorb sudden, varying load with the least operational overhead (A). EKS (B) and manual ASG + Route 53 updates (C/D) are heavier."
+  },
+  {
+    "target": "q_dcc22fd298163b141fa1c23b2377fcde",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html",
+    "note": "DynamoDB global table (A), CloudFormation parameterized template (B), and Route 53 latency routing (C) replicate the stack to a second Region with minimal overhead. Weighted 50/50 (D) and console documentation (E) are wrong."
+  },
+  {
+    "target": "q_2683904d4df03f2f3fa51f76f821edc1",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/integrations-aws-auto-scaling.html",
+    "note": "Baking the CodeDeploy agent into the AMI and associating the deployment group with the ASG (not instances) automates deployment to churning instances (D)."
+  },
+  {
+    "target": "q_b03365035b2e6eb6111079f04c96eeae",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.NamingRulesDataTypes.html",
+    "note": "Tenant ID in the partition key + per-tenant IAM policies conditioned on the key give strong row-level isolation with the least overhead (B); a table per tenant (A) and an account per tenant (C) don't scale operationally."
+  },
+  {
+    "target": "q_13b06fb8fd603e37f4ef878c5de170ee",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+    "note": "The single-EC2 custom MQTT broker is the overload bottleneck. AWS IoT Core is the managed MQTT broker for millions of devices: point iot.example.com at the Data-ATS endpoint and use an IoT rule to store data in DynamoDB (B). A keeps the custom broker and uses an ALB, which does not even speak MQTT/TCP."
+  },
+  {
+    "target": "q_eeb0e351d2aa35561f95b91af3c7d5d7",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html",
+    "note": "Amazon MQ is RabbitMQ-compatible (no app change), EC2 ASG+ALB for the web tier, EKS for the existing Kubernetes backend (A). SQS (D) is not a drop-in RabbitMQ replacement."
+  },
+  {
+    "target": "q_04c17dd2633128fb952146cb7e7adbd1",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "note": "DAX is the in-memory cache for DynamoDB (replacing self-hosted Redis), with an ASG behind an ALB and scheduled scaling before the quarterly content updates (D)."
+  },
+  {
+    "target": "q_e7a563e5d32547c2e91e56d8c3e897c8",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+    "note": "Event-driven web forms used a few times per quarter -> Aurora Serverless (scales to zero) + API Gateway + Lambda (D) minimizes idle infrastructure."
+  },
+  {
+    "target": "q_546d152f1b9c7b8642501786705abe65",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+    "note": "One API-keyed client is flooding PUTs and causing errors for everyone. The fix is per-client throttling via an API Gateway usage plan so the noisy client gets 429 and the app handles it gracefully (B). Adding client retry logic (A) increases load and does not address the noisy neighbor."
+  },
+  {
+    "target": "q_4df79431bfda984837cdc2f79cc69a09",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html",
+    "note": "A Lambda@Edge viewer-request function normalizes query strings (sort + lowercase) so equivalent URLs share a cache key, fixing the hit ratio (A)."
+  },
+  {
+    "target": "q_6019b25da64b5bc3bf917ef6ed3ff9b9",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+    "note": "S3 static hosting + S3 video bucket + S3 event -> SQS -> Lambda is the managed, decoupled architecture (C). Note: video categorization is done by Amazon Rekognition (Video); the option's 'SageMaker Ground Truth' naming is a transcription artifact - Ground Truth is for label datasets, not runtime categorization."
+  },
+  {
+    "target": "q_f316eaef3540006c8c3120ca66e37b30",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+    "note": "DynamoDB Streams captures every item change in near-real-time; Lambda -> Kinesis Data Streams -> Kinesis Data Analytics detects anomalies and SNS notifies (C). CloudTrail (B) only sees API calls, not item-level changes."
+  },
+  {
+    "target": "q_3d577d5fb54e45c321bbfc6ed330f407",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html",
+    "note": "PostgreSQL has native spatial (PostGIS) support and foreign-data wrappers; SCT+DMS migrate Oracle, Direct Connect links on-prem for foreign-table queries (D)."
+  },
+  {
+    "target": "q_e737126bcfde03e733f831a2f5ae6f2c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html",
+    "note": "Deploy Lambda + API Gateway to us-west-2 and use Route 53 failover routing between the two regional endpoints (D)."
+  },
+  {
+    "target": "q_ed21eca223416ceb9aff5b35099b8408",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+    "note": "High-throughput, low-latency between instances and no fault-tolerance need -> cluster placement group with enhanced networking (A)."
+  },
+  {
+    "target": "q_1c9ca790f3cbc369e7ec3be7382bfd29",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+    "note": "Fargate + shared EFS for frequently-updated static content + Aurora MySQL Serverless v2 with a reader instance for the read-heavy DB (D). Single EBS (A/C) can't be shared; Step Functions/Lambda as ALB targets (B/C) don't fit."
+  },
+  {
+    "target": "q_b85903ac72c5f554da48dbb73d0dc390",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-AMG.html",
+    "note": "Amazon Managed Grafana is the managed, highly-available way to keep existing dashboards (export/import) with the least maintenance (B)."
+  },
+  {
+    "target": "q_8745dd8d6b3f8cdd0be36f54548fa7f2",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+    "note": "Immutable patching is the fix: automate patching the AMI, update the launch configuration, and run an instance refresh (D). C (ELB health-check monitoring) does not prevent unpatched instances. The stem says 'choose two' but only D is a genuine solution; A/B/E are also non-solutions (a well-known flawed exam question)."
+  },
+  {
+    "target": "q_a4019e8642d98c6f1527af97ce684959",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
+    "note": "Exactly-once, in-order bid processing -> SQS FIFO queue with a consumer in an ASG (min=max=1) (C). Kinesis (A) and SNS (B) don't give ordered exactly-once per bid."
+  },
+  {
+    "target": "q_6cc7f4061b8121ce728cff5cac91b9ca",
+    "status": "confirmed",
+    "source_url": "https://aws.amazon.com/blogs/security/how-to-enhance-amazon-cloudfront-origin-security-with-aws-waf-and-aws-secrets-manager/",
+    "note": "Shared secret injected by CloudFront as a custom header, enforced by a WAF string-match rule on the ALB (A). Shield Advanced (D) does not manage security groups."
+  },
+  {
+    "target": "q_d4d0bfe4e8c35e82e0515733eb818ea5",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Performance.html",
+    "note": "Sale events are scheduled one-time events, so scheduled scaling (not predictive) is right; EventBridge + Lambda create a larger Aurora Replica before the event and fail over (D)."
+  },
+  {
+    "target": "q_9be9046d4ebe9787258afe1417d3eea2",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-automatic-scaling.html",
+    "note": "EMR automatic scaling on core/task nodes matches the variable workload while a Reserved Instance covers the always-on master node (A) - most cost-effective without slowing jobs."
+  },
+  {
+    "target": "q_cfe7d390c735273a01bce87776218044",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+    "note": "Lambda pulls from SQS and scales to zero when idle, and results go to S3 instead of a mounted EFS (A/B). Neptune (C), bigger instances (D), and Aurora (E) don't optimize this short, bursty crawl."
+  },
+  {
+    "target": "q_bc51c7e048b9382a6a352ea677a162be",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Service-Quota-Integration.html",
+    "note": "Fargate task count is a service quota published in the AWS/Usage namespace; alarm on metric/SERVICE_QUOTA(metric)*100 > 80 (B)."
+  },
+  {
+    "target": "q_54853e8a961e69c51fe051f9332ea3c0",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
+    "note": "WAF web ACL on CloudFront blocks attacks, and a CloudFront custom header + ALB conditional forwarding hides the origin so the ALB keeps serving during an attack (C/E). Two-Region (D) is not the cost-effective choice."
+  },
+  {
+    "target": "q_bcfbc2ab1fb0a4c29d46c2574483ee4d",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "note": "Kinesis Data Streams + Lambda offload ingestion from the API servers, and DynamoDB removes the write-latency ceiling of RDS (C/E). Read replicas (B) and resizing storage (A) don't fix writes."
+  },
+  {
+    "target": "q_46c7369af2e7280a85a9e7f1595266af",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token",
+    "note": "A Step Functions Task state with a callback pattern (task token) pauses indefinitely, resumes only when the external system returns the token, and exposes no long-lived credentials (B)."
+  },
+  {
+    "target": "q_717507a820df0dcd0ab7eebc17d44100",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "note": "Duplicate of q_6edd169b: Kinesis Data Streams for near-real-time, durable stream analytics, landing results in Redshift via EMR (B)."
+  },
+  {
+    "target": "q_ea14aff6554c245d379f2385af62c8b4",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html",
+    "note": "S3 upload -> S3 event -> SQS -> EC2 workers scaling on queue depth -> processed S3 bucket served by CloudFront (B) is the decoupled, scalable design."
+  },
+  {
+    "target": "q_4c1bb6cc8875eb5845d7612ce2650b5f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "note": "ELB + ASG (min 2) for EC2 (A), RDS Multi-AZ (D), and ElastiCache Redis replication group with Multi-AZ (F) give automatic recovery for all three tiers. Read replica in the same AZ (C) and ASG for ElastiCache (E) are wrong."
+  },
+  {
+    "target": "q_b6d2d9b767d20fac9f4cb9408feeabcf",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+    "note": "20-min CPU-intensive binary exceeds Lambda's 15-min limit; Fargate runs it in a container (no source change) and EventBridge schedules it every 4 hours (C). Batch (B) is heavier for a single short task; Spot (D) risks interruption."
+  },
+  {
+    "target": "q_0053c797aaa18a0d6a9fa71a4c8bb72b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "note": "Kinesis Data Streams + Lambda for real-time analysis + SNS for immediate notification (B)."
+  },
+  {
+    "target": "q_1b12e49bf36b7d6ade1c7875ee7b9468",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+    "note": "DynamoDB + Lambda (serverless, scales to zero between contests) + TTL to auto-expire entries when each contest ends (D) is the most cost-effective."
+  },
+  {
+    "target": "q_ec484d643acc43294a06b0e57c87c4ac",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-rule-actions.html",
+    "note": "Set rules to Count first, analyze WAF logs for false positives, then flip to Block - the safe rollout that doesn't harm legitimate traffic (A)."
+  },
+  {
+    "target": "q_fd9c08e8b9069a5d08908bec367ed4d9",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection.html",
+    "note": "GuardDuty Malware Protection scans newly uploaded S3 objects; an EventBridge rule matches the finding and a Lambda deletes the object and notifies via SNS (C). Macie (B) is for sensitive-data discovery, not malware."
+  },
+  {
+    "target": "q_e13161d60ebfb63b1f8077ff8232fc96",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token",
+    "note": "Step Functions task-token callback pauses the agent, SNS notifies the approver, and the workflow resumes/cancels when the token is returned (B) - fits 5-60 min human approval."
+  },
+  {
+    "target": "q_51befc623e6f58d9ba16f9b3085bd691",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/WhatIs.html",
+    "note": "ElastiCache Redis gives low-latency session storage with Multi-AZ availability (D); Memcached (A) has no persistence/HA, S3/RDS (B/C) are too slow for session state."
+  }
+]

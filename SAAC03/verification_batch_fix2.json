@@ -1,0 +1,22 @@
+[
+ {
+  "target": "q_d7cd027570b410e535e81588e598cfec",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/real-world-aws-well-architected/reliability.html",
+  "note": "Stem needs readable standbys AND automatic failover; RDS Multi-AZ DB cluster (2 standbys + reader endpoint) meets both, read replicas (C) give read offload but no automatic failover of the writer. Corrected C->B."
+ },
+ {
+  "target": "q_835aed97747d926437d78a5595109004",
+  "status": "corrected",
+  "corrected_answer": [
+   "A"
+  ],
+  "confidence": "high",
+  "source_url": "https://docs.aws.amazon.com/whitepapers/latest/real-world-aws-well-architected/reliability.html",
+  "note": "An ALB listener authenticates only via Cognito (authenticate-cognito) or OIDC (authenticate-oidc); AD Connector (D) is a directory proxy the ALB cannot use. The AD FS path is ALB -> Cognito user pool federated with AD FS. Corrected D->A."
+ }
+]

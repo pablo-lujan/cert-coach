@@ -69,6 +69,7 @@ const domains = (meta.domains || []).map((d) => ({
 const payload = {
   cert: meta.code || cert,
   title: meta.title || cert,
+  vendor: meta.vendor || "",
   exam: {
     minutes: Number(exam.minutes) || 100,
     pass: Number(exam.passing_score) || null,
@@ -190,7 +191,7 @@ function renderFooter() {
     (DATA.dropped ? ", and " + DATA.dropped + " items were left out because they depend on an exhibit image this file does not carry" : "") +
     ".<br><b>The answers are inside this file.</b> Anyone who opens it in a text editor can read them, so treat it as a practice " +
     "and calibration tool, not a proctored exam.<br>" +
-    "Scores below are a raw percentage of questions correct. Microsoft reports a <i>scaled</i> score (" +
+    "Scores below are a raw percentage of questions correct. " + (DATA.vendor ? DATA.vendor + " reports a <i>scaled</i> score (" : "The exam reports a <i>scaled</i> score (") +
     (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "n/a") + "), which cannot be reproduced from a raw percentage — " +
     "the 70% line here is a study target, not the official pass mark.";
 }
@@ -414,6 +415,15 @@ setMode("test");
 
 fs.mkdirSync(outDir, { recursive: true });
 const outFile = path.join(outDir, `${cert}-standalone.html`);
+// Guard: the page is a JS template literal; a single-escaped regex (\s vs \\s)
+// is silently eaten at build time and yields a blank page. Parse before writing.
+{
+  const open = html.indexOf("<script>");
+  const close = html.lastIndexOf("</script>");
+  if (open < 0 || close < 0) throw new Error("build_standalone: no <script> block found");
+  try { new Function(html.slice(open + 8, close)); }
+  catch (e) { throw new Error("build_standalone: generated script has a syntax error -> " + e.message); }
+}
 fs.writeFileSync(outFile, html, "utf8");
 const kb = Math.round(fs.statSync(outFile).size / 1024);
 console.log(`items: ${items.length} (dropped ${droppedMissingImages} needing a missing exhibit) of ${bank.length}`);

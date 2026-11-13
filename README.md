@@ -43,6 +43,30 @@ knowledge that the AWS Professional exams assume, so `SAPC03` can stay blueprint
 - **Next:** a vision pass for the 28 interactive DP-700 items, and re-extraction with a paid
   account for the pages the free half misses.
 
+### Question sources
+
+Where each workspace's questions came from. Counts are read from each `bank.json`
+`source.kind` (the live source of truth), not from prose. There is no separate "official"
+dump: official documentation is the *authority* that verifies every gradeable answer,
+not a question origin. "Generated" means questions authored in-house and then
+doc-checked against the official study guide.
+
+| Cert | Freecram (published key) | ExamPrepper (community-voted) | Generated (authored from official docs) | Other |
+|---|---:|---:|---:|---:|
+| AWS-CORE | 0 | 0 | 63 | 0 |
+| SAP-C03 | 0 | 0 | 123 | 444¹ |
+| SAA-C03 | 490 | 0 | 0 | 0 |
+| CLF-C02 | 460 | 0 | 0 | 0 |
+| Databricks DA | 60 | 67 | 46 | 0 |
+| DP-600 | 105 | 0 | 19 | 0 |
+| DP-700 | 75 | 0 | 16 | 0 |
+| PL-300 | 436 | 152 | 4 | 0 |
+
+¹ SAP-C03's 444 "other" items are the merged **SAP-C02 community dump** (freecram-style),
+ingested as `pending` on 2026-11-10. When an item appears in several dumps, the priority is
+`freecram > generated > examprepper > other`; a question is graded only after its answer is
+`confirmed`/`corrected` against the docs, whatever its origin.
+
 ## Quickstart
 
 ### For a colleague: no API key needed

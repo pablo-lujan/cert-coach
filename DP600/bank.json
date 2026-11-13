@@ -28,7 +28,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Requirements:Parallel processing # PySpark runs distributed across Spark clusters.Minimize duplication of data # OneLake shortcut + Spark queries avoid unnecessary copies.Time series analysis, anomaly detection, visualization # can be done in PySpark within Fabric Notebooks.pandas (C) is single-threaded and not efficient for billions of items.Power BI visuals (A) are good for visualization but not for transformation or large-scale anomaly detection.Correct: B.Reference: Use PySpark in Fabric notebooks",
+    "explanation": "Answer: (B) the PySpark library in a Fabric notebook\n\nThe tell: \"Use parallel processing\" → PySpark runs distributed across a Spark cluster, which can process one billion rows in parallel; pandas is single-node and Power BI only visualizes.\n\nWhy the others are wrong:\n  (A) Power BI report — visualizes and shares, but does not transform data or run anomaly detection at this scale.\n  (C) pandas — single-node and in-memory, so it cannot efficiently handle one billion rows in parallel.\n\nRule to remember: In Fabric, choose PySpark when a task needs distributed/parallel processing over very large data; choose Power BI for visualization and sharing only.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -205,7 +205,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "No, the REFRESH TABLE statement does not provide information on whether maintenance tasks were performed. It only updates the metadata of a table to reflect any changes on the data files. References = The use and effects of the REFRESH TABLE command are explained in the Spark SQL documentation.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → REFRESH TABLE only refreshes cached table metadata; it does not reveal the table's operation history.\n\nWhy the others are wrong:\n  (A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\n\nRule to remember: To see whether maintenance ran on a Delta table, use DESCRIBE HISTORY; REFRESH TABLE only refreshes metadata.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -270,7 +270,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The display function is the correct choice to make the data available in the Chart view within a Fabric notebook. This function is used to visualize Spark DataFrames in various formats including charts and graphs directly within the notebook environment. References = Further explanation of the display function can be found in the official documentation on Azure Synapse Analytics notebooks.",
+    "explanation": "Answer: (D) display\n\nThe tell: \"make the data available in the Chart view\" → display() renders a DataFrame as an interactive table and exposes the Chart view in a Fabric notebook.\n\nWhy the others are wrong:\n  (A) displayMTML — a typo for displayHTML, which renders HTML strings, not a Chart view.\n  (B) show — prints rows as text and does not open the Chart view.\n  (C) write — writes data to a sink; it does not visualize.\n\nRule to remember: In Fabric notebooks, call display(df) to explore a DataFrame interactively, including the Chart view.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -582,7 +582,7 @@
       "C",
       "E"
     ],
-    "explanation": "Least privilege for folder-only access: share the lakehouse item (grant Read on LH1) and add a OneLake data access role scoped to /Files/RegionA. A workspace Viewer role would grant ReadAll/DefaultReader access to the whole lakehouse, which is broader than required.",
+    "explanation": "Answers: (C) item permissions on LH1; (E) OneLake data access controls\n\nThe tell: \"access only the files in RegionA\" + \"least privilege\" → share the lakehouse item (C) and scope a OneLake data access role to /Files/RegionA (E); workspace roles and SQL endpoint security cannot limit access to one folder.\n\nWhy the others are wrong:\n  (A) workspace role — grants access across the whole workspace, broader than one folder.\n  (B) column-level security — limits columns, not folder/file scope.\n  (D) row-level security — limits rows in SQL results, not OneLake files.\n\nRule to remember: For folder-scoped OneLake access, combine lakehouse item permissions with a OneLake data access role on that folder.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -714,7 +714,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Comprehensive Detailed ExplanationRequirementTenant: Fabric tenant Tenant1Data target: Lakehouse1Data source: CSV file in an Azure Storage account (outside of Fabric)Requirement: Minimize development effortStep 1: Understand optionsA). Dataflow Gen2Used for ETL (transformations, cleansing, ingestion).More effort because you need to build Power Query transformations.Not minimal effort for simply exposing a file.B). ShortcutFabric supports creating shortcuts to external data sources (OneLake, ADLS Gen2, Azure Blob, Dataverse, etc.).Shortcut directly exposes external files/tables inside the lakehouse without copying or moving data.This is the lowest-effort solution to access external CSV.C). Copy jobPipelines have a copy activity to physically copy data into Fabric.Requires setup and execution. More development effort than a shortcut.D). PipelineUsed for orchestrating complex ETL workflows.Overhead for this scenario.Step 2: Correct AnswerSince the goal is simply to access a CSV in external storage with minimal development effort, the right solution is:B). a shortcutReferencesShortcuts in Microsoft Fabric OneLakeDataflow Gen2 overview",
+    "explanation": "Answer: (B) a shortcut\n\nThe tell: \"minimize development effort\" for a CSV in external Azure Storage → a shortcut exposes the external file in the lakehouse without copying data or building ETL.\n\nWhy the others are wrong:\n  (A) Dataflow Gen2 — builds Power Query ETL, more effort than exposing a file.\n  (C) copy job — physically copies data and needs setup and execution.\n  (D) pipeline — orchestrates work, overkill for simply accessing a file.\n\nRule to remember: To reference external storage inside Fabric with the least effort and no data copy, use a OneLake shortcut.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -779,7 +779,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The Python code and output shown in the exhibit display a histogram, which is a representation of the distribution of data. This kind of analysis is descriptive analytics, which is used to describe or summarize the features of a dataset. Descriptive analytics answers the question of \" what has happened \" by providing insight into past data through tools such as mean, median, mode, standard deviation, and graphical representations like histograms.References: Descriptive analytics and the use of histograms as a way to visualize data distribution are basic concepts in data analysis, often covered in introductory analytics and Python programming resources.",
+    "explanation": "Answer: (B) descriptive\n\nThe tell: the code/output shown is a histogram → a histogram summarizes a dataset's distribution, which is descriptive analytics (\"what happened\").\n\nWhy the others are wrong:\n  (A) predictive — forecasts future outcomes.\n  (C) prescriptive — recommends actions to take.\n  (D) diagnostic — explains why something happened.\n\nRule to remember: Histograms and summary statistics are descriptive analytics.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_371_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_372_9cb65f6c51edfe3b.jpg"
@@ -976,7 +976,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "In Microsoft Fabric, semantic models (formerly datasets) can be managed using external tools like Tabular Editor. To push or publish changes directly to a Fabric workspace from Tabular Editor, the workspace must support XMLA endpoint connectivity with read-write access.Explanation of Each OptionA). For Workspace1, enable Git integration.Git integration allows source control and versioning of items in a Fabric workspace. It is intended for lifecycle management of artifacts and does not provide the connectivity required for Tabular Editor to publish semantic model changes.B). For Workspace1, create a managed private endpoint.A managed private endpoint provides secure connectivity between Fabric and external data sources. It is not related to the ability to publish semantic models through XMLA.C). For Model1, enable external sharing.External sharing governs who can access the model outside the organization. This does not affect publishing workflows from developer tools.D). For Capacity1, set XMLA Endpoint to Read Write.This is the correct choice. The XMLA endpoint provides a programmatic connection point for external tools like Tabular Editor. By default, the XMLA endpoint is enabled only in read-only mode. Changing the setting to Read Write allows developers to push changes, update metadata, and deploy semantic models directly from Tabular Editor into the Fabric workspace.SummaryTo publish changes to a Fabric semantic model using Tabular Editor, the XMLA endpoint of the assigned capacity must be set to Read Write. Without this configuration, Tabular Editor can only connect in read-only mode and cannot deploy updates.ReferencesUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft FabricTabular Editor and XMLA endpoint",
+    "explanation": "Answer: (D) For Capacity1, set XMLA Endpoint to Read Write.\n\nThe tell: \"publish changes to Model1 directly from Tabular Editor\" → Tabular Editor connects through the XMLA endpoint, which must be set to Read Write (not read-only) to deploy changes.\n\nWhy the others are wrong:\n  (A) Git integration — version-controls items but does not open the XMLA endpoint.\n  (B) managed private endpoint — connects to external data sources, not XMLA.\n  (C) external sharing — controls who can access, not publishing.\n\nRule to remember: External tools like Tabular Editor publish to a semantic model only when the capacity's XMLA endpoint is Read Write.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1219,7 +1219,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The command:DESCRIBE DETAIL CustomerReturns metadata about the Delta table, such as format, schema, partitioning, size, number of files, and creation/modification timestamps.However, it does not provide information about whether maintenance tasks (such as OPTIMIZE, VACUUM, or Z-Ordering) were performed on the table.To check maintenance history, you would typically use:DESCRIBE HISTORY Customerwhich shows operations executed on the table (e.g., OPTIMIZE, VACUUM, MERGE).Since DESCRIBE DETAIL does not satisfy the requirement, the solution does not meet the goal.Reference:DESCRIBE DETAIL in Delta LakeDESCRIBE HISTORY in Delta Lake",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → DESCRIBE DETAIL returns table metadata (schema, size, files), not the operation history where OPTIMIZE/VACUUM appear.\n\nWhy the others are wrong:\n  (A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\n\nRule to remember: Use DESCRIBE HISTORY to see operations run on a Delta table; DESCRIBE DETAIL only shows metadata.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1284,7 +1284,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Comprehensive Detailed ExplanationStep 1: Default permissions when sharing a warehouse in FabricWhen you share a Fabric warehouse (DW1) with a user and assign them default permissions, the user:Gets Build permission by default.Build permission allows the user to:Use the default dataset automatically created for the warehouse.Build reports and dashboards against that dataset.It does not grant direct query permissions to the underlying tables or files.Step 2: Analyze the optionsA). Build reports by using the default dataset. #Correct. Sharing a warehouse gives Build permission on the warehouse's default dataset.User1 can create Power BI reports but cannot directly query the warehouse via SQL.B). Read the underlying Parquet files from OneLake.Incorrect. Access to underlying OneLake files requires Direct Lake storage access or shortcut permissions, not provided by default sharing.C). Connect to DW1 via the TDS endpoint.Incorrect. The TDS endpoint is supported by semantic models, not warehouses.D). Read data from the tables in DW1.Incorrect. Default permissions do not allow table-level SQL access. They allow using the dataset for reporting.Step 3: Correct AnswerThe only capability User1 has by default is:A). Build reports by using the default dataset.ReferencesFabric warehouses - permissionsBuild permission in Power BI",
+    "explanation": "Answer: (A) Build reports by using the default dataset.\n\nThe tell: \"assign User1 the default permissions for DW1\" → default warehouse sharing grants Read plus Build (the Build checkbox is on by default), so User1 can build reports on the default semantic model.\n\nWhy the others are wrong:\n  (B) OneLake Parquet — requires ReadAll, an extra permission.\n  (C) TDS endpoint — the TDS/XMLA endpoint belongs to the default semantic model; it is not the warehouse's data connection.\n  (D) read tables — requires ReadData or a T-SQL GRANT, not granted by default.\n\nRule to remember: Sharing a Fabric warehouse with default settings gives Build on the default semantic model; reading tables (ReadData) and OneLake files (ReadAll) are extra options.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1411,7 +1411,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "To ensure all rows appear in the Python visual within a Power BI report, option C, adding a unique field to each row, is the correct solution. This will prevent automatic grouping by unique values and allow for all instances of data to be represented in the visual. References = For more on Power BI Python visuals and how they handle data, please refer to the Power BI documentation.",
+    "explanation": "Answer: (C) Add a unique field to each row.\n\nThe tell: \"rows... grouped automatically and duplicate rows are NOT displayed\" → a Power BI Python visual aggregates on identical rows; adding a unique field to each row stops the grouping.\n\nWhy the others are wrong:\n  (A) reference by index — changes how columns are addressed, not grouping.\n  (B) Sort Column By — changes sort order, not row aggregation.\n  (D) Summarize By — changes the aggregation type, not whether rows are kept.\n\nRule to remember: To make all rows appear in a Power BI Python visual, add a column that makes each row unique.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -1481,7 +1481,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Requirement: \"The number of rows added to the Orders table during refreshes must be minimized.\" The Orders table has a sequential OrderID.To minimize refresh size, you must only import new rows, not the entire table.This requires retrieving the maximum OrderID currently loaded, then only loading rows with a greater OrderID.So, the correct solution is to use a pipeline (ADF) with a dataflow to retrieve the maximum OrderID.The answer: C. an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderID column in the destination lakehouse",
+    "explanation": "Answer: (C) an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse\n\nThe tell: \"rows added to the Orders table during refreshes must be minimized\" → an incremental refresh loads only rows above the current maximum OrderID, so retrieve the maximum, and a dataflow (not a stored procedure) works against the lakehouse.\n\nWhy the others are wrong:\n  (A) dataflow, minimum — minimum is the wrong value; you need the maximum already loaded.\n  (B) stored procedure, maximum — a stored procedure activity cannot query a lakehouse.\n  (D) stored procedure, minimum — wrong value and wrong activity type.\n\nRule to remember: For incremental loads, fetch the maximum already-loaded key, then load only rows greater than it.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1546,7 +1546,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "To enable scale-out for a semantic model, you should first set Large dataset storage format to On (C) at the semantic model level. This configuration is necessary to handle larger datasets effectively in a scaled-out environment. References = Guidance on configuring large dataset storage formats for scale-out is available in the Power BI documentation.",
+    "explanation": "Answer: (C) At the semantic model level, set Large dataset storage format to On.\n\nThe tell: \"enable scale-out for a semantic model\" → query scale-out requires the Large dataset (semantic model) storage format to be enabled first.\n\nWhy the others are wrong:\n  (A) set to Off — disables the format, preventing scale-out.\n  (B) Create/use Metrics — unrelated tenant setting.\n  (D) Data Activator — unrelated alerting feature.\n\nRule to remember: Large semantic model storage format must be On before you can enable scale-out.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1611,7 +1611,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The requirement is to copy data from CSV files in Azure Storage into a Fabric Lakehouse, and it must support Power Query M formula language.Dataflow activity in Fabric pipelines allows you to use Power Query Online, which is based on the M formula language.Notebook uses Spark (Python, PySpark, Scala, SQL), not M.Copy data activity moves data but does not support Power Query M transformations.Script is for T-SQL or stored procedure execution, not M.Therefore, the correct activity is Dataflow.Reference: Dataflows in Microsoft Fabric",
+    "explanation": "Answer: (A) Dataflow\n\nThe tell: \"must support Power Query M formula language expressions\" → the Dataflow activity runs Power Query, which is based on the M formula language.\n\nWhy the others are wrong:\n  (B) Notebook — runs Spark/Python/Scala/SQL, not M.\n  (C) Copy data — moves data without M transformations.\n  (D) Script — runs scripts, not Power Query M.\n\nRule to remember: When a pipeline activity must support Power Query M, choose Dataflow.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1676,7 +1676,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Import mode caches the data inside the semantic model, so reports render fast and queries hit the in-memory copy with no source round-trip - the lowest latency with the fullest DAX flexibility. DirectQuery and Direct Lake query the source or Delta live; Composite mixes modes and is unnecessary for a single-mode requirement.",
+    "explanation": "Answer: (C) Import\n\nThe tell: \"fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations\" → Import caches data in-memory, giving the fastest queries and full DAX flexibility.\n\nWhy the others are wrong:\n  (A) Composite Mode — mixes modes, unnecessary for a single-mode requirement.\n  (B) Direct Lake — near-import speed but depends on OneLake Delta tables.\n  (D) DirectQuery — round-trips to the source, higher latency.\n\nRule to remember: For maximum query speed and DAX flexibility without a real-time freshness requirement, choose Import mode.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1741,7 +1741,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "After deployment the paginated report keeps its original binding to the Development semantic model. Configure a data source rule on the paginated report so the Test copy re-binds to the Test workspace's semantic model. A rule on the semantic model does not change the report's connection.",
+    "explanation": "Answer: (C) Configure a data source rule for the paginated report.\n\nThe tell: \"paginated report in Test still returns data from the semantic model in Development\" → a data source rule on the paginated report re-binds its connection to the Test workspace's semantic model after deployment.\n\nWhy the others are wrong:\n  (A) selective deployment — controls which items deploy, not bindings.\n  (B) rule on semantic model — changes the model's source, not the report's binding.\n  (D) reassign workspace — does not fix the report's data source.\n\nRule to remember: Fix stale bindings after pipeline deployment with a data source rule on the reporting item, not on the model.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1798,7 +1798,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "No, the EXPLAIN TABLE statement does not identify whether maintenance tasks were performed on a table.It shows the execution plan for a query. References = The usage and output of the EXPLAIN command can be found in the Spark SQL documentation.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → EXPLAIN TABLE shows a query's execution plan, not the table's maintenance history.\n\nWhy the others are wrong:\n  (A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\n\nRule to remember: Maintenance history lives in DESCRIBE HISTORY, not in EXPLAIN.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1863,7 +1863,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "To express each product's quantity as a share of its order total, the window function must PARTITION BY SalesOrderID so the denominator is that order's total, not the whole table. ORDER BY only controls row ordering; PARTITION BY ProductID would divide by per-product totals.",
+    "explanation": "Answer: (A) PARTITION BY SalesOrderID\n\nThe tell: \"percentage of the total order quantity represented by each product in the same sales order\" → the window must PARTITION BY SalesOrderID so each product's denominator is its own order's total.\n\nWhy the others are wrong:\n  (B) ORDER BY ProductID — only orders rows, no per-order grouping.\n  (C) ORDER BY SalesOrderID — ordering does not compute per-order totals.\n  (D) PARTITION BY ProductID — divides by per-product totals instead.\n\nRule to remember: For \"share of each group's total\", PARTITION BY the group key in the window function.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_99_9cb65f6c51edfe3b.jpg"
     ],
@@ -1939,7 +1939,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Scenario:Semantic model contains a measure: TotalSalesAmount.This measure returns sales revenue translated into a selected currency.Requirement: Format the result using the correct currency symbol dynamically.Analysis:Dynamic format string in DAX is specifically designed for applying formats (like currency symbols) dynamically based on slicers or calculation context.WINDOW function # used for windowing calculations, not formatting.Linguistic schema # used for Q & A natural language, not for formatting.Field parameter # used to swap fields/measures dynamically, not for formatting.A). A dynamic format string",
+    "explanation": "Answer: (A) A dynamic format string\n\nThe tell: \"formatted to use the correct currency symbol\" → a dynamic format string applies the right currency format based on the selected currency.\n\nWhy the others are wrong:\n  (B) WINDOW — windowing calculations, not formatting.\n  (C) linguistic schema — Q&A natural language, not formatting.\n  (D) field parameter — swaps fields, not currency formatting.\n\nRule to remember: Use a dynamic format string to vary a measure's format (e.g., currency symbol) by context.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2009,7 +2009,7 @@
       "A",
       "E"
     ],
-    "explanation": "The PoC is planned to be completed using a Fabric trial capacity, which implies that users involved in the PoC should be able to try paid features. However, this should be limited to specific security groups involved in the PoC to prevent the entire organization from accessing these features before the trial is proven successful (A). The ability for users to create Fabric items should also be enabled for specific security groups to ensure that only the relevant team members participating in the PoC can create items in the Fabric environment (E).",
+    "explanation": "Answers: (A) Enable the Users can try Microsoft Fabric paid features option for specific security groups; (E) Enable the Users can create Fabric items option for specific security groups.\n\nThe tell: \"prepare the tenant for the PoC\" (trial capacity, controlled group) → scope both the paid-features trial and Fabric item creation to the PoC's security groups, not the whole org.\n\nWhy the others are wrong:\n  (B) guest users — grants external access, not PoC trial features.\n  (C) exclude specific groups — blocks the PoC users, opposite of intent.\n  (D) entire organization — too broad, defeats a controlled PoC.\n\nRule to remember: For a controlled trial, scope trial/paid features and item creation to the participating security groups.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -2075,7 +2075,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "When using Power BI Project (.pbip) with Git integration:The .pbip project separates model metadata (schema, measures, relationships, etc.) from actual data values.The localSettings.json file stores machine-specific and environment-specific settings, including data source credentials and local configurations. These should not be checked into version control to avoid exposing sensitive information or environment-specific configs.Other options:unappliedChanges.json # tracks unsaved changes, not data values.model.bim # defines the semantic model schema (measures, relationships, metadata) and must be included in version control.cache.abf # stores Analysis Services cache data, not part of source control.Therefore, the correct file to exclude is localSettings.json.Reference:Power BI Projects and Git integrationlocalSettings.json in PBIP projects",
+    "explanation": "Answer: (D) localSettings.json\n\nThe tell: \"prevent the data values from the data sources from being pushed\" → localSettings.json holds local/credential settings, including data source connection data, and should be git-ignored.\n\nWhy the others are wrong:\n  (A) unappliedChanges.json — tracks unsaved changes, not data values.\n  (B) model.bim — the model schema/metadata, which must be versioned.\n  (C) cache.abf — Analysis Services cache, not source-controlled.\n\nRule to remember: In a Power BI Project (.pbip), git-ignore localSettings.json to keep data source values out of the repo.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2138,20 +2138,25 @@
       }
     ],
     "answer": [
-      "C",
-      "D"
+      "A",
+      "B"
     ],
-    "explanation": "User-defined aggregations (A) and query caching (C) are two features that can help reduce query execution time. User-defined aggregations allow precalculation of large datasets, and query caching stores the results of queries temporarily to speed up future queries. References = Microsoft Power BI documentation on performance optimization offers in-depth knowledge on these features.",
+    "explanation": "Answers: (A) user-defined aggregations; (B) automatic aggregation\n\nThe tell: \"DirectQuery semantic model ... 500 million rows ... reduce the query execution time for the visuals\" → aggregations pre-summarize the source so visuals read a small aggregate instead of scanning 500M rows, and both aggregation types work on DirectQuery.\n\nWhy the others are wrong:\n  (C) query caching — Import-only; not applicable to a DirectQuery model.\n  (D) OneLake integration — requires an Import model; DirectQuery tables can't be exported.\n\nRule to remember: query caching and OneLake integration are Import-only; for DirectQuery, cut query time with user-defined or automatic aggregations.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 34,
       "domain": "semantic_models",
-      "correct_raw": "C,D"
+      "correct_raw": "C,D",
+      "answer_before_verification": [
+        "C",
+        "D"
+      ]
     },
     "source": {
       "kind": "freecram",
@@ -2166,12 +2171,12 @@
       "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
     },
     "verification": {
-      "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/aggregations-advanced",
-      "note": "Medium-confidence docs pass: reviewed against the official behavior; answer confirmed.",
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/power-bi-query-caching",
+      "note": "Key C,D is wrong for a DirectQuery model. Query caching is available only for Import semantic models (not DirectQuery), and OneLake integration requires Import models (DirectQuery tables can't be exported). For DirectQuery, the features that cut query time are user-defined aggregations (A) and automatic aggregations (B), both supported on DirectQuery. Corrected to A,B.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:34:51.876Z",
-      "pass": "medium-pass"
+      "checked_at": "2026-11-12T17:36:10.263Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2269,7 +2274,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Based on the duration breakdown provided, the major contributor to the rendering duration is categorized as \" Other, \" which is significantly higher than DAX Query and Visual display times. This suggests that the issue is less likely with the DAX calculation or visual rendering times and more likely related to model performance or the complexity of the visual. However, of the options provided, optimizing the DAX query can be a crucial step, even if \" Other \" factors are dominant. Using DAX Studio, you can analyze and optimize the DAX queries that power your visuals for performance improvements. Here's how you might proceed:Open DAX Studio and connect it to your Power BI report.Capture the DAX query generated by the Orders By Date visual.Use the Performance Analyzer feature within DAX Studio to analyze the query.Look for inefficiencies or long-running operations.Optimize the DAX query by simplifying measures, removing unnecessary calculations, or improving iterator functions.Test the optimized query to ensure it reduces the overall duration.References: The use of DAX Studio for query optimization is a common best practice for improving Power BI report performance as outlined in the Power BI documentation.",
+    "explanation": "Answer: (D) Reduce the number of visuals in Report1.\n\nThe tell: the duration breakdown is dominated by \"Other\" → \"Other\" is time visuals spend queued/waiting on a crowded page, so the greatest reduction comes from removing visuals.\n\nWhy the others are wrong:\n  (A) change visual type — the slowness is page crowding, not the chart type.\n  (B) automatic page refresh — refreshes data and adds load, it does not help.\n  (C) DAX Studio — DAX query time is already small; \"Other\" dominates.\n\nRule to remember: When Performance Analyzer shows \"Other\" dominating, reduce the number of visuals, not the DAX.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_60_9cb65f6c51edfe3b.jpg"
     ],
@@ -2345,7 +2350,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "To create a diagram that contains only the Sales table and related tables, you should use the Model view (C) in Microsoft Power BI Desktop. This view allows you to visualize and manage the relationships between tables within your semantic model. References = Microsoft Power BI Desktop documentation outlines the functionalities available in Model view for managing semantic models.",
+    "explanation": "Answer: (C) Model view\n\nThe tell: \"create a diagram of the model... only the Sales table and related tables\" → Model view shows the tables and relationships so you can focus a diagram on Sales and its related tables.\n\nWhy the others are wrong:\n  (A) data categories — categorize columns, not diagram relationships.\n  (B) Data view — shows table rows, not a relationship diagram.\n  (D) DAX query view — writes DAX queries, not diagrams.\n\nRule to remember: Model view in Power BI Desktop is where you diagram table relationships.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2590,7 +2595,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A Fabric data agent answers plain-English questions grounded in a semantic model and is reusable outside a single report via its API. Copilot in Power BI is scoped to the report canvas; Dataflow Gen2 and pipelines move or transform data rather than answer questions.",
+    "explanation": "Answer: (B) A Fabric data agent\n\nThe tell: \"answers grounded in Model1\" + \"reusable outside a single Power BI report\" → a Fabric data agent answers plain-English questions over a semantic model and is consumable via its API.\n\nWhy the others are wrong:\n  (A) Copilot in Power BI — scoped to the report canvas, not reusable outside it.\n  (C) Dataflow Gen2 — moves/transforms data, does not answer questions.\n  (D) Fabric pipeline — orchestrates data work, not Q&A.\n\nRule to remember: For reusable plain-English Q&A over a semantic model, use a Fabric data agent.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2655,7 +2660,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "sys.dm_exec_requests lists currently executing requests in the Fabric Warehouse, so it surfaces the query that has been running for 45 minutes. The sys.dm_pdw_* DMVs belong to Synapse dedicated SQL pools, not Fabric Warehouse.",
+    "explanation": "Answer: (A) sys.dm_exec_requests\n\nThe tell: \"identify what is preventing the report query from completing\" → sys.dm_exec_requests lists currently running requests in a Fabric warehouse, surfacing the query stuck for 45 minutes.\n\nWhy the others are wrong:\n  (B) exec_connections — lists connections, not running requests.\n  (C) exec_sessions — lists sessions, not the running request.\n  (D) pdw_exec_requests — Synapse dedicated SQL pool DMV, not Fabric warehouse.\n\nRule to remember: In Fabric warehouse, use sys.dm_exec_requests to inspect running queries.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2720,7 +2725,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The correct code to populate the results DataFrame with minimal data shuffling is Option A. Using the broadcast function in PySpark is a way to minimize data movement by broadcasting the smaller DataFrame (customers) to each node in the cluster. This is ideal when one DataFrame is much smaller than the other, as in this case with customers. References = You can refer to the official Apache Spark documentation for more details on joins and the broadcast hint.",
+    "explanation": "Answer: (A) transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)\n\nThe tell: \"minimize data shuffling\" → broadcasting the smaller customers DataFrame to every node avoids a shuffle-based join.\n\nWhy the others are wrong:\n  (B) .distinct() — adds an unnecessary dedup pass and does not reduce shuffle.\n  (C) plain join — may shuffle data, ignoring the broadcast hint.\n  (D) crossJoin — builds a Cartesian product then filters, far more work.\n\nRule to remember: Use F.broadcast(small_df) in a join to avoid shuffling when one side is small.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_216_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_218_9cb65f6c51edfe3b.jpg",
@@ -2866,7 +2871,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "The Table.Max function should be used in a Power Query step to identify the maximum values for the numeric columns. This function is designed to calculate the maximum value across each column in a table, which suits the requirement of finding maximum values for numeric columns. References = For detailed information on Power Query functions, including Table.Max, please refer to Power Query M function reference.",
+    "explanation": "Answer: (D) Table.Profile\n\nThe tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step.\n\nWhy the others are wrong:\n  (A) Table.MaxN — returns the top N rows, not per-column maximums.\n  (B) Table.Max — returns one column's max value, not all numeric columns.\n  (C) Table.Range — returns a slice of rows, not statistics.\n\nRule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2941,7 +2946,7 @@
       "D",
       "E"
     ],
-    "explanation": "To meet the requirements, developers should have Admin access to the deployment pipeline (B), Contributor access to the Development and Test workspaces (E), and Viewer access to the Production workspace (D).This setup ensures they can perform necessary actions in development and test environments without having the ability to affect production. References = The Power BI documentation on workspace access levels and deployment pipelines provides guidelines on assigning appropriate permissions.",
+    "explanation": "Answers: (A) Build permission to the production semantic models; (D) Viewer access to the Production workspace; (E) Contributor access to the Development and Test workspaces\n\nThe tell: \"Prevent the developers from deploying items to the workspace for Production\" + \"principle of least privilege\" → write access belongs only on Dev/Test; Production is view + build only.\n\nWhy the others are wrong:\n  (B) Admin access to the deployment pipeline — a pipeline-management role (share/edit/delete, assign workspaces), not workspace access, and more than least privilege needs.\n  (C) Viewer access to the Development and Test workspaces — Viewer can't deploy; they need Contributor to push items into those stages.\n  (F) Contributor access to the Production workspace — would let them deploy to Production, breaking the requirement.\n\nRule to remember: To deploy via a pipeline a user needs Contributor (or higher) on the source and target workspaces; \"see but don't change\" in production = Viewer role + Build permission on the semantic model.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -2999,7 +3004,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The df.explain() method does not meet the goal of evaluating data to calculate statistical functions. It is used to display the physical plan that Spark will execute. References = The correct usage of the explain() function can be found in the PySpark documentation.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → these are summary statistics, which df.explain() does not compute.\n\nWhy the others are wrong:\n  (A) Yes — df.explain() prints the query's physical/logical execution plan, not column statistics.\n\nRule to remember: df.summary()/df.describe() compute statistics; df.explain() and df.show() only reveal plan/rows.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3068,7 +3073,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "A possible cause for the failure is that query folding is NOT occurring (D). Query folding helps optimize refresh by pushing down the query logic to the source system, reducing the amount of data processed and transferred, hence conserving resources. References = The Power BI documentation on incremental refresh and query folding provides detailed information on this topic.",
+    "explanation": "Answer: (D) Query folding is NOT occurring.\n\nThe tell: \"refresh fails after running out of resources\" → when folding doesn't happen, incremental refresh pulls the whole table and partitions it in memory, exhausting resources.\n\nWhy the others are wrong:\n  (A) Query folding is occurring. — folding is what prevents the blow-up, so it can't be the cause.\n  (B) Only refresh complete days is selected. — narrows the data and reduces load; it wouldn't exhaust resources.\n  (C) XMLA Endpoint is set to Read Only. — affects write access via XMLA, not refresh resource usage.\n  (E) The data type of the column used to partition the data has changed. — breaks the partition filter (a different error), it doesn't explain resource exhaustion.\n\nRule to remember: Incremental refresh depends on query folding; a non-folding source forces a full in-memory load.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3199,7 +3204,7 @@
       "B",
       "E"
     ],
-    "explanation": "To view column information like the one shown in the exhibit in Power Query, you need to select the options that enable profiling and display quality and distribution details. These are: A. Enable column profile - This option turns on profiling for each column, showing statistics such as distinct and unique values. B. Show column quality details - It displays the column quality bar on top of each column showing the percentage of valid, error, and empty values. E. Show column value distribution - It enables the histogram display of value distribution for each column, which visualizes how often each value occurs.References: These features and their descriptions are typically found in the Power Query documentation, under the section for data profiling and quality features.",
+    "explanation": "Answers: (A) Enable column profile; (B) Show column quality details; (E) Show column value distribution\n\nThe tell: \"view column information as shown in the following exhibit\" → requires the three data-profiling toggles (profile, quality, distribution).\n\nWhy the others are wrong:\n  (C) Show column profile in details pane — shows only the selected column's stats pane, not the quality and distribution views.\n  (D) Enable details pane — turning on the pane alone doesn't surface quality/distribution metrics.\n\nRule to remember: Power Query profiling = three switches: column quality, column profile, column distribution.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_536_9cb65f6c51edfe3b.jpg"
     ],
@@ -3343,7 +3348,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Tabular Editor is an advanced tool for editing Tabular models outside of Power BI Desktop that allows you to script out changes and apply them across multiple columns or tables. To accomplish the task programmatically, you would:Open the model in Tabular Editor.Create an Advanced Script using C# to iterate over all tables and their respective columns.Within the script, check if the column name ends with ' Key ' .For columns that meet the condition, set the properties accordingly: IsHidden = true, IsNullable = false, SummarizeBy = None, IsAvailableInMDX = false.Additionally, mark the column as a key column.Save the changes and deploy them back to the Fabric tenant.References: The ability to batch-edit properties using scripts in Tabular Editor is well-documented in the tool ' s official documentation and user community resources.",
+    "explanation": "Answer: (B) Tabular Editor\n\nThe tell: \"programmatically change each column that ends in the word Key\" → bulk, scripted model edits = Tabular Editor's C# scripting over TMSL.\n\nWhy the others are wrong:\n  (A) Microsoft Power BI Desktop — manual UI, no bulk scripted property changes.\n  (C) ALM Toolkit — compares/deploys model differences, doesn't edit column properties.\n  (D) DAX Studio — queries/benchmarks DAX, doesn't write model metadata.\n\nRule to remember: Programmatic/scripted semantic-model changes = Tabular Editor (via XMLA/TMSL).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3408,7 +3413,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Power BI Premium Per User (PPU) already supports XMLA read/write. You don't need to upgrade to Premium capacity.The workspace itself does not get a managed identity; rather, App1 (Azure App Service) can be configured with a managed identity.Once App1 has a managed identity, you grant it access to the Power BI model in the workspace via XMLA endpoint.Modifying the XMLA endpoint setting is not sufficient; authentication must come from the service (App1)..Reference: Service principals and managed identities for Power BI XMLA",
+    "explanation": "Answer: (B) Add a managed identity to App1.\n\nThe tell: \"use a service account to access the model\" → the identity is attached to the app, then granted access to the model via the XMLA endpoint.\n\nWhy the others are wrong:\n  (A) Add a managed identity to the workspace. — workspaces don't host managed identities; the app does.\n  (C) Upgrade the workspace to Premium capacity. — PPU already supports XMLA read/write.\n  (D) Modify the XMLA Endpoint setting. — alone provides no identity; authentication must come from the service principal.\n\nRule to remember: For service-principal/automation access to XMLA, attach a managed identity to the calling app and grant it access — never to the workspace.",
     "assets": [],
     "flags": [
       "ocr_suspect",
@@ -3474,7 +3479,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "CTAS creates a new table from the results of a query, automatically inheriting the column types of the source tables. It is the simplest and most efficient way to create a point-in-time (PIT) table.INSERT INTO requires a table to already exist.CREATE MATERIALIZED VIEW keeps results up to date but is heavier and not required for PIT.CLONE creates a shallow copy of an existing table, but we are joining two tables, so clone is not applicable.Correct: A.Reference: CTAS in Fabric data warehouse",
+    "explanation": "Answer: (A) CREATE TABLE AS SELECT (CTAS)\n\nThe tell: \"minimize the number of operations required to create the new table\" → CTAS creates and populates in one statement and inherits the source column types.\n\nWhy the others are wrong:\n  (B) INSERT INTO — requires the table to already exist (an extra CREATE step).\n  (C) CREATE MATERIALIZED VIEW AS SELECT — keeps results continuously updated, heavier than a one-shot PIT table.\n  (D) CREATE TABLE AS CLONE OF — clones a single existing table's metadata; it can't join two tables.\n\nRule to remember: In a Fabric warehouse, CTAS is the one-step \"new table from a query\" (it also inherits column types).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3539,7 +3544,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Comprehensive Detailed ExplanationThe question asks: Which syntax should you use in a Fabric notebook to access the Research division data for Productline1?Key Background from the CaseIn Productline1ws, a lakehouse named Lakehouse1 is created.In Lakehouse1, a shortcut is created to storage1, named ResearchProduct.Storage1 contains the Research division data for Productline1 in Delta format.Requirement: All data in lakehouses must be presented as managed tables in Lakehouse explorer.Analyzing the Syntax OptionsOption A:spark.sql( \" SELECT * FROM Lakehouse1.ResearchProduct \" )This syntax directly queries the ResearchProduct shortcut within Lakehouse1 using Spark SQL.Since the shortcut points to Delta data, Spark can directly query it.This is the correct way to retrieve Productline1 data from Lakehouse1.Option B:spark.sql( \" SELECT * FROM Lakehouse1.productline1.ResearchProduct \" )This introduces an extra schema-like path (productline1) that is not part of the shortcut name.Incorrect, because the shortcut was created as ResearchProduct inside Lakehouse1, not under another schema.Option C:external_table( ' Tables/ResearchProduct ' )external_table is not the correct way to access a Lakehouse shortcut.Shortcuts in Lakehouses appear as tables and can be queried using Spark SQL directly.Option D:spark.sql( \" SELECT * FROM Lakehouse1.productline1.ResearchProduct \" )Same issue as Option B, includes a schema path that does not exist.Correct ChoiceSince the shortcut to ResearchProduct was created inside Lakehouse1, and Spark SQL can query it directly, the correct syntax is:spark.sql( \" SELECT * FROM Lakehouse1.ResearchProduct \" )That matches Option A.ReferencesMicrosoft Fabric Lakehouse - ShortcutsQuery data in a lakehouse using Spark SQLDelta format support in Microsoft Fabric",
+    "explanation": "Answer: (A) spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")\n\nThe tell: \"All data in lakehouses must be presented as managed tables in Lakehouse explorer\" → the shortcut is exposed as a table, read as lakehouse.table in Spark SQL.\n\nWhy the others are wrong:\n  (B) spark.read.format(\"delta\").load(\"Files/ResearchProduct\") — the Files/ path is for unmanaged files, not the managed-table/shortcut surface.\n  (C) spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\") — inserts a nonexistent productline1 schema level.\n  (D) external_table('Tables/ResearchProduct') — external_table is a SQL-endpoint function, not notebook Spark SQL, and the path is wrong.\n\nRule to remember: In a lakehouse, a shortcut appears as a table under the lakehouse and is read as lakehouse.table in Spark SQL.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_43_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_44_9cb65f6c51edfe3b.jpg",
@@ -3622,7 +3627,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "User1 must be able to:Create a new domain.Create two subdomains.Assign Workspace1 to subdomain1.Assign Workspace2 to subdomain2.Key Role Definitions in Fabric:Domain admin: Can manage domain settings, add/remove workspaces, manage contributors.Domain contributor: Can contribute to an existing domain but cannot create a domain.Workspace admin: Only controls permissions/settings inside a workspace, not domains.Fabric admin: Tenant-wide admin, broader than required.Requirement: Follow least privilege.To create a new domain # Requires Domain admin.To assign workspaces to subdomains # Domain admin rights are sufficient.Fabric admin is excessive and breaks least privilege.",
+    "explanation": "Answer: (A) Domain admin\n\nThe tell: \"Create a new domain. Create two subdomains ... Assign Workspace1 to subdomain1\" → domain creation, subdomains, and workspace assignment all require Domain admin.\n\nWhy the others are wrong:\n  (B) Domain contributor — works inside an existing domain; can't create domains/subdomains.\n  (C) Workspace Admin — controls one workspace's permissions, not domains.\n  (D) Fabric admin — tenant-wide power; violates least privilege.\n\nRule to remember: Domains are managed by Domain admins (create, subdomains, assign workspaces); Domain contributors can only act within an existing domain.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3748,7 +3753,7 @@
       "A",
       "D"
     ],
-    "explanation": "To reduce memory usage and refresh time, splitting the OrderDateTime into separate date and time columns (A) can help optimize the model because date/time data types can be more memory-intensive than separate date and time columns. Moreover, replacing TotalSalesAmount with a measure (D) instead of a calculated column ensures that the calculation is performed at query time, which can reduce the size of the model as the value is not stored but calculated on the fly. References = The best practices for optimizing Power BI models are detailed in the Power BI documentation, which recommends using measures for calculations that don ' t need to be stored and adjusting data types to improve performance.",
+    "explanation": "Answers: (A) Split OrderDateTime into separate date and time columns; (D) Replace TotalSalesAmount with a measure.\n\nThe tell: \"reduce the memory used by Model1 and the time it takes to refresh\" → store less and cut cardinality, not store more.\n\nWhy the others are wrong:\n  (B) Replace TotalQuantity with a calculated column. — calculated columns are stored, so they add memory, not reduce it.\n  (C) Convert Quantity into the Text data type. — text costs more memory than numeric and breaks aggregation.\n\nRule to remember: To slim an Import model, prefer measures over calculated columns and reduce column cardinality (e.g., split date/time); don't store more or switch to text.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_303_9cb65f6c51edfe3b.jpg"
     ],
@@ -3822,7 +3827,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Query folding pushes filter and transform steps to the source database. A filter can only fold when it comes before any step that breaks folding, so move the filter steps before the transformations. This stops Query1 from loading all rows before filtering.",
+    "explanation": "Answer: (B) Move the filter steps before the transformation steps in Query1.\n\nThe tell: \"loads all the data before applying the transformations\" → a non-foldable step sits before the filter, blocking pushdown.\n\nWhy the others are wrong:\n  (A) Replace DB1 with a Microsoft SQL Server database. — Azure SQL already folds; the DB type isn't the blocker.\n  (C) Enable incremental refresh for Query1. — controls refresh windows, not whether filters fold.\n  (D) Remove unused columns from Query1. — reduces width, but the filter still won't push down.\n\nRule to remember: Query folding requires foldable steps first; put filters before any step that breaks folding.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4200,7 +4205,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The lakehouse SQL analytics endpoint is read-only: it can query managed Delta tables but not update them, and Spark external (non-Delta) tables are not exposed through the endpoint. Shortcut tables can only be read, not written. So the supported operation is reading the managed table.",
+    "explanation": "Answer: (A) Read Table3.\n\nThe tell: \"connect to Lakehouse1 by using its SQL endpoint\" → the lakehouse SQL analytics endpoint is read-only and only exposes managed Delta tables.\n\nWhy the others are wrong:\n  (B) Update the data in Table3. — the SQL analytics endpoint is read-only.\n  (C) Read Table2. — Spark external (non-Delta) tables aren't exposed through the endpoint.\n  (D) Update the data in Table1. — shortcut tables can be read, not written, and the endpoint is read-only.\n\nRule to remember: Lakehouse SQL endpoint = read-only queries over managed Delta tables (shortcuts readable; Spark external tables invisible).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4453,7 +4458,7 @@
       "B",
       "D"
     ],
-    "explanation": "When creating a OneLake shortcut to Amazon S3, authentication uses the standard AWS access key ID + secret access key pair.SAS token is for Azure Storage, not AWS.Certificate thumbprint is not used for S3.Access ID is incorrect naming; the correct term is access key ID.nd D.Reference: Create shortcuts to Amazon S3 in OneLake",
+    "explanation": "Answers: (B) the secret access key; (D) the access key ID\n\nThe tell: \"create a OneLake shortcut to bucket1\" (Amazon S3) → AWS authentication uses the access-key pair.\n\nWhy the others are wrong:\n  (A) the shared access signature (SAS) token — SAS is for Azure Storage, not S3.\n  (C) the access ID — wrong name; AWS calls it the access key ID.\n  (E) the certificate thumbprint — not used for S3 shortcut authentication.\n\nRule to remember: S3 shortcut authentication = AWS access key ID + secret access key.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -4639,7 +4644,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Wrap the prior-year calculation in a variable and RETURN it: VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD(...)) evaluates once per query, then DIVIDE reuses it. The other options either repeat the CALCULATE, or store only the shifted date range instead of the measure result.",
+    "explanation": "Answer: (C) VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH)) RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)\n\nThe tell: \"evaluated only once per query\" → capture the repeated CALCULATE in a variable and reuse it.\n\nWhy the others are wrong:\n  (A) VAR SalesPriorYear = [Sales] — stores current sales, not the prior-year value, so the growth math is wrong.\n  (B) Two inline CALCULATEs — repeats the prior-year calculation twice (no variable).\n  (D) VAR SalesPriorYear = PARALLELPERIOD(...) — stores a shifted table, not the measure result, so it can't be divided.\n\nRule to remember: DAX variables evaluate once and cache their value — wrap a repeated expression in VAR to reuse it.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_162_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_163_9cb65f6c51edfe3b.jpg",
@@ -4722,7 +4727,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "To meet the technical requirement that data loading activities must ensure the raw and cleansed data is updated completely before populating the dimensional model, you would need a mechanism that allows for ordered execution. A pipeline in Microsoft Fabric with dependencies set between activities can ensure that activities are executed in a specific sequence. Once set up, the pipeline can be scheduled to run at the required intervals (hourly or daily depending on the data source).",
+    "explanation": "Answer: (A) Create a pipeline that has dependencies between activities and schedule the pipeline.\n\nThe tell: \"executed in the appropriate sequence\" → ordered, dependent activities = a Fabric pipeline.\n\nWhy the others are wrong:\n  (B) Create and schedule a Spark job definition. — runs one job; no activity-level ordering across loads.\n  (C) Create a dataflow that has multiple steps and schedule the dataflow. — steps run in a single transform flow, not orchestrated stage dependencies.\n  (D) Create and schedule a Spark notebook. — a single notebook; no built-in dependency orchestration.\n\nRule to remember: Sequenced, scheduled multi-activity data movement = a Fabric pipeline with activity dependencies.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4792,7 +4797,7 @@
       "A",
       "D"
     ],
-    "explanation": "To implement row-level security (RLS) in a Fabric Warehouse (like in Azure Synapse or SQL Server):You must define a predicate function (usually an inline table-valued function) that filters rows for each user # Function.Then you bind that function to the table using a Security Policy # Security Policy.A Database Role is used for group-based access control but not specifically for implementing RLS.Stored procedures and constraints are not used for RLS.nd DReference: Row-Level Security (RLS) in Synapse/Fabric SQL",
+    "explanation": "Answers: (A) SECURITY POLICY; (D) FUNCTION\n\nThe tell: \"users can see only their respective data\" → RLS needs a predicate FUNCTION bound to the table by a SECURITY POLICY.\n\nWhy the others are wrong:\n  (B) STORED PROCEDURE — executes logic on demand, not row filtering.\n  (C) DATABASE ROLE — groups principals for access, but isn't the RLS filter itself.\n  (E) CONSTRAINT — enforces data integrity, not per-user row visibility.\n\nRule to remember: Fabric warehouse RLS = inline table-valued FUNCTION (predicate) + SECURITY POLICY that binds it to the table.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -4858,7 +4863,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A field parameter exposes a parameter table of fields and measures, so users can switch whether the chart shows Quantity by Product Name or by Order Date without building multiple visuals or a calculation group - the lowest-effort solution.",
+    "explanation": "Answer: (C) a field parameter\n\nThe tell: \"select whether to display Quantity by Product Name or Quantity by Order Date ... minimize development effort\" → a field parameter exposes a switchable field list.\n\nWhy the others are wrong:\n  (A) a dynamic format string — changes how values are formatted, not which field is shown.\n  (B) a calculation group — swaps measure logic/format, not the dimension on the axis.\n  (D) a measure — a single calculation; it doesn't let users switch the chart's field.\n\nRule to remember: \"Let the user pick which column/measure a visual uses\" = field parameter.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4987,7 +4992,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "You need to recommend which type of Fabric capacity SKU meets the data analytics requirements for the Research division.Requirement: \"The Research division workspaces must use a dedicated, on-demand capacity that has per- minute billing.\" Fabric capacity SKUs:F (Fabric) = dedicated Fabric capacity, available on pay-as-you-go with per-minute billing.P (Premium) and EM are Power BI capacities (not Fabric-native).A refers to Azure Analysis Services capacity.The only correct option is F SKU.",
+    "explanation": "Answer: (B) F\n\nThe tell: \"dedicated, on-demand capacity that has per-minute billing\" → Fabric's F SKU (pay-as-you-go, per-minute billing).\n\nWhy the others are wrong:\n  (A) EM — Power BI Embedded capacity, not the Fabric-native per-minute SKU.\n  (C) P — Premium capacity (reserved), not the Fabric SKU.\n  (D) A — Azure Analysis Services capacity tier.\n\nRule to remember: Fabric capacity = F SKU; P/EM are Power BI capacities, A is Azure Analysis Services.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5057,7 +5062,7 @@
       "B",
       "E"
     ],
-    "explanation": "Tabular Editor and SSMS manage partitions on a semantic model over the XMLA endpoint (TMSL). DAX Studio queries and benchmarks but does not author partitions; the Power BI service and Desktop do not expose partition management.",
+    "explanation": "Answers: (B) Tabular Editor; (E) Microsoft SQL Server Management Studio (SSMS)\n\nThe tell: \"enable partitioning to improve the query performance and manageability\" → partition authoring happens over the XMLA endpoint via TMSL.\n\nWhy the others are wrong:\n  (A) DAX Studio — queries and benchmarks, doesn't author partitions.\n  (C) the Microsoft Power BI service — no partition-management UI.\n  (D) Microsoft Power BI Desktop — no partition-authoring UI either.\n\nRule to remember: Manage semantic-model partitions via XMLA (TMSL) using Tabular Editor or SSMS.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -5115,7 +5120,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The issue is that USERNAME() is returning blank in Fabric because it needs the user principal name (UPN) from Microsoft Entra ID.Simply creating a role in the model does not fix the problem of the identity not being surfaced.To solve this, you need to ensure that the Entra UPN is synced correctly (via Entra Connect attribute mappings) and use the right function (USERPRINCIPALNAME() in modern models).Therefore, just creating a role does not meet the goal.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"the query returns a blank result\" and the solution is to \"create a role in the model\" → a role doesn't surface the user's UPN.\n\nWhy the others are wrong:\n  (A) Yes — RLS roles control who sees which rows; they don't make USERNAME() return the UPN. The fix is Entra UPN sync (and USERPRINCIPALNAME() in modern models).\n\nRule to remember: A blank USERNAME() under dynamic RLS is an identity/UPN problem (Entra sync, USERPRINCIPALNAME()), not a missing role.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5172,7 +5177,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Yes, the df.summary() method does meet the goal. This method is used to compute specified statistics for numeric and string columns. By default, it provides statistics such as count, mean, stddev, min, and max.References = The PySpark API documentation details the summary() function and the statistics it provides.",
+    "explanation": "Answer: (A) Yes\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" + \"df.summary()\" → summary() returns count/mean/stddev/min/max (and quartiles) for numeric and string columns.\n\nWhy the others are wrong:\n  (B) No — df.summary() is exactly the built-in that produces those statistics.\n\nRule to remember: df.summary() (or df.describe()) = built-in statistics; df.explain()/df.show() don't compute stats.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5238,7 +5243,7 @@
       "A",
       "C"
     ],
-    "explanation": "Requirements:Revert to previous versions of Model1.Identify differences between saved versions.Publish from Power BI Desktop.Edit item definition files with Visual Studio Code.Analysis:To meet version control and difference tracking requirements, you must use Git integration in the Fabric workspace.To enable editing with VS Code, you must use PBIP format (Power BI Project), which saves report/model as a folder with definition JSON files (not PBIX).PBIX is a single binary file, not suitable for Git versioning or editing definition files.\" Enable users to edit in service \" is irrelevant.). Enable Git integration for Workspace1.C). Save Model1 in Power BI Desktop as a PBIP file.",
+    "explanation": "Answers: (A) Enable Git integration for Workspace1; (C) Save Model1 in Power BI Desktop as a PBIP file.\n\nThe tell: \"revert to previous versions\" + \"edit item definition files by using VS Code\" → Git versioning plus text-based PBIP definition files.\n\nWhy the others are wrong:\n  (B) Save Model1 ... as a PBIX file. — PBIX is a single binary; not diffable or editable in VS Code.\n  (D) Enable users to edit data models in the Power BI service. — service editing gives no Git versioning and no VS Code.\n\nRule to remember: For source control of a semantic model, use Git integration + PBIP (a folder of definition files), not PBIX.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -5304,7 +5309,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "To identify surrogate key columns with the \" Summarize By \" property set to a value other than \" None, \" the Best Practice Analyzer in Tabular Editor is the most efficient tool. The Best Practice Analyzer can analyze the entire model and provide a report on all columns that do not meet a specified best practice, such as having the\" Summarize By \" property set correctly for surrogate key columns. Here ' s how you would proceed:Open your Power BI model in Tabular Editor.Go to the Advanced Scripting window.Write or use an existing script that checks the \" Summarize By \" property of each column.Execute the script to get a report on the surrogate key columns that do not have their \" Summarize By \" property set to \" None \" .You can then review and adjust the properties of the columns directly within the Tabular Editor.References: The functionality of the Best Practice Analyzer in Tabular Editor is documented in the community and learning resources for Power BI.",
+    "explanation": "Answer: (D) Best Practice Analyzer in Tabular Editor\n\nThe tell: \"identify any surrogate key columns ... Summarize By ... other than None ... minimize effort\" → a bulk, automated scan = Best Practice Analyzer rules.\n\nWhy the others are wrong:\n  (A) DAX Formatter in DAX Studio — formats DAX text, doesn't audit model metadata.\n  (B) Model view in Power BI Desktop — manual, column-by-column inspection.\n  (C) Model explorer in Power BI Desktop — lists objects but doesn't run best-practice checks.\n\nRule to remember: Bulk property audits across a model = Tabular Editor's Best Practice Analyzer (scriptable).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5367,7 +5372,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "You should set Repeat for the schedule to Weekly (C). This allows you to specify the pipeline to run on specific days of the week, in this case, every four hours on Mondays and Fridays. References = Scheduling options for data pipelines are available in the Azure Data Factory documentation, which includes details on configuring recurring triggers.",
+    "explanation": "Answer: (C) Weekly\n\nThe tell: \"every four hours on Mondays and Fridays\" → day-of-week selection plus an interval lives under Weekly.\n\nWhy the others are wrong:\n  (A) Daily — runs every day, not just Monday and Friday.\n  (B) By the minute — minute-level interval with no day-of-week scoping.\n  (D) Hourly — hourly interval every day; can't be restricted to Mon/Fri.\n\nRule to remember: In pipeline scheduling, \"specific days of the week + a recurring interval\" = Weekly repeat.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5730,7 +5735,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The df.show() method also does not meet the goal. It is used to show the contents of the DataFrame, not to compute statistical functions. References = The usage of the show() function is documented in the PySpark API documentation.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" + \"df.show()\" → show() prints rows, not statistics.\n\nWhy the others are wrong:\n  (A) Yes — df.show() displays a sample of the DataFrame, not aggregate statistics.\n\nRule to remember: df.show() = preview rows; use df.summary()/df.describe() for statistics.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5796,7 +5801,7 @@
       "C",
       "D"
     ],
-    "explanation": "The two languages you can use to perform model scoring in a Fabric notebook using the predict function are Spark SQL (option C) and PySpark (option D). These are both part of the Apache Spark ecosystem and are supported for machine learning tasks in a Fabric environment. References = You can find more information about model scoring and supported languages in the context of Fabric notebooks in the official documentation on Azure Synapse Analytics.",
+    "explanation": "Answers: (C) Spark SQL; (D) PySpark\n\nThe tell: \"use the model to generate predictions by using the predict function in a Fabric notebook\" → PREDICT runs in the Spark engine, so the languages are PySpark and Spark SQL.\n\nWhy the others are wrong:\n  (A) T-SQL — runs in the warehouse/lakehouse SQL endpoint, not the notebook Spark predict path.\n  (B) DAX — belongs to semantic models, not notebook model scoring.\n\nRule to remember: Model scoring with PREDICT in Fabric = PySpark or Spark SQL (the Spark languages).",
     "assets": [],
     "flags": [
       "multi_select",
@@ -5870,7 +5875,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A full outer join returns every row from both tables - the union of both sides. A left or right outer keeps only one side's unmatched rows; an inner join keeps only matching rows; anti joins keep only non-matching rows.",
+    "explanation": "Answer: (B) full outer\n\nThe tell: \"returns all the rows that are present in both tables\" → the union of both sides = full outer join.\n\nWhy the others are wrong:\n  (A) left outer — all left rows + matches from the right.\n  (C) right outer — all right rows + matches from the left.\n  (D) left anti — left rows with no match in the right.\n  (E) right anti — right rows with no match in the left.\n  (F) inner — only rows that match in both tables.\n\nRule to remember: \"All rows from both tables\" = full outer join.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -6001,7 +6006,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "To validate the data seen by the HR manager, you should use the ' Test as role ' feature in Power BI service.This allows you to see the data exactly as it would appear for the HR role, considering the dynamic RLS setup. Here is how you would proceed:Navigate to the Power BI service and locate Model1.Access the dataset settings for Model1.Find the security/RLS settings where you configured the roles.Use the ' Test as role ' feature to simulate the report viewing experience as the HR role.Review the data and the filters applied to ensure that the RLS is functioning correctly.If discrepancies are found, adjust the RLS expressions or the role membership as needed.References: The ' Test as role ' feature and its use for validating RLS in Power BI is covered in the Power BI documentation available on Microsoft ' s official documentation.",
+    "explanation": "Answer: (C) Select Test as role to view the report as the HR manager.\n\nThe tell: \"HR managers only see the data of the department to which they are assigned\" → the filter is dynamic and depends on who the user is, so you must test as that specific user, not just as the role.\n\nWhy the others are wrong:\n  (A) Desktop report — Power BI Desktop can't reproduce the service-side dynamic RLS membership the manager experiences.\n  (B) HR role only — testing as the role ignores the user identity dynamic RLS evaluates, so it won't show the manager's filtered view.\n  (D) Manual filter — filtering to one department just recreates a slice; it doesn't validate what the manager actually sees.\n\nRule to remember: For dynamic RLS, validate with Test as role as the specific user; role-only testing misses user-dependent filters.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6188,7 +6193,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "XMLA endpoint connectivity (read/write) requires the workspace to be in Fabric (Premium) capacity.A Pro workspace does not support XMLA connections.Therefore, to enable XMLA for Model1, you must change the License mode from Pro to Premium/Fabric.Reference: XMLA endpoints in Power BI/Fabric",
+    "explanation": "Answer: (B) License mode\n\nThe tell: \"Workspace1 uses Pro license mode ... ensure that Model1 supports XMLA connections\" → XMLA read/write requires Fabric (Premium) capacity, so the workspace license mode must change.\n\nWhy the others are wrong:\n  (A) Cache for Shortcuts — a shortcut caching feature, unrelated to XMLA connectivity.\n  (C) Strict access control — governs data connection access, not XMLA endpoint availability.\n  (D) Edit data models — a service setting that lets users edit models, not enable XMLA.\n\nRule to remember: XMLA endpoint connectivity is gated by capacity/license mode (Premium/Fabric), not by per-model or access settings.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6438,7 +6443,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A dynamic format string is a DAX expression (here SELECTEDVALUE('Currency'[Format])) attached to the measure's format-string property, so Measure1 picks up the symbol and format per selected Currency value without duplicating logic across visuals.",
+    "explanation": "Answer: (B) Create a dynamic format string for Measure1 that references the FORMAT measure.\n\nThe tell: \"must appear ... based on the selected value in the Currency column ... minimize logic duplication\" → a dynamic format string evaluates per cell against the filter context, so one measure supplies every symbol/format.\n\nWhy the others are wrong:\n  (A) Static Currency format — a fixed Currency format can't change symbol/format per selected Currency value.\n  (C) Copy the expression — copying the DAX into each measure duplicates logic instead of minimizing it.\n  (D) Country/Region category — a data category controls display/behavior, not dynamic currency formatting.\n\nRule to remember: When formatting must change with a selection, attach a dynamic format string (DAX) to the measure; static formats can't vary per value.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6495,7 +6500,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "There is no USEROBJECT() function in DAX. The correct functions available are USERNAME() and USERPRINCIPALNAME().USERPRINCIPALNAME() is the one that returns the UPN directly.Since the solution refers to a non-existent function (USEROBJECT()), it cannot solve the problem.Correct approach: Update the measure to use USERPRINCIPALNAME(), not USEROBJECT().",
+    "explanation": "Answer: (B) No\n\nThe tell: \"update the measure to use the USEROBJECT() function ... ensure that the measure returns the UPN\" → USEROBJECT() is not a real DAX function, so this change cannot fix the blank result.\n\nWhy the others are wrong:\n  (A) Yes — there is no USEROBJECT() function in DAX; USERPRINCIPALNAME() is what returns the UPN, so the solution doesn't meet the goal.\n\nRule to remember: DAX identity functions are USERNAME() (domain\\user) and USERPRINCIPALNAME() (UPN); any other USER... name is a distractor.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6560,7 +6565,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Incremental refresh requires two Power Query date/time parameters (RangeStart and RangeEnd) to define the rolling refresh window - you create them first. Large semantic model storage format and Premium capacity are not prerequisites for incremental refresh.",
+    "explanation": "Answer: (D) Create parameters in Power Query.\n\nThe tell: \"enable incremental refresh for the Sales table ... first\" → incremental refresh is defined against two date/time parameters (RangeStart/RangeEnd), so they must exist before you can configure it.\n\nWhy the others are wrong:\n  (A) Dataflow Gen2 — automates data prep but isn't a prerequisite step for enabling incremental refresh on a table.\n  (B) Large model format — a storage-format setting, not required for incremental refresh.\n  (C) PPU workspace — incremental refresh doesn't require Premium Per User.\n\nRule to remember: Incremental refresh prerequisites = two Power Query datetime parameters (RangeStart/RangeEnd) plus a date filter on them; create the parameters first.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6626,7 +6631,7 @@
       "A",
       "D"
     ],
-    "explanation": "Finance department users can create and edit items in Workspace1 #The correct role is Contributor.To minimize effort, assign this role to the Microsoft Entra group (Group1) instead of assigning it to each user individually.So answer A is correct, not B.Workspace1 can securely access storagel (Azure Storage) to read and write data # To connect a Fabric workspace to external resources securely, you use a Workspace identity (a managed identity for the workspace).This allows Fabric items to authenticate to Azure Storage without embedding credentials.So answer D is correct.You are the only admin of Workspace1 #By default, the workspace creator (you) is the admin. You do not need to explicitly reassign the admin role to yourself (so C is unnecessary).Minimize administrative effort #Assigning Contributor role to the group (A) is minimal effort compared to assigning it individually to each user (B).Final Answer:A). Assign the Contributor role to Group1D). Create a workspace identityReferences:Workspace roles in Microsoft FabricWorkspace identity for secure data access",
+    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\n\nThe tell: \"finance department users can create and edit items ... securely access storage1 ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\n\nWhy the others are wrong:\n  (B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n  (C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\n\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -6692,7 +6697,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Upon Success: downstream runs only if the first activity succeeds.Upon Failure: downstream runs only if the first activity fails.Upon Skip: downstream runs if the activity was skipped.Upon Completion: downstream runs regardless of whether the first activity succeeded or failed.Since we want the second activity to run even if the first fails, the correct answer is Upon Completion.Reference: Pipeline activity dependencies in Fabric Data Factory",
+    "explanation": "Answer: (A) Upon Completion\n\nThe tell: \"a failure of the first activity will NOT block the second activity\" → only Upon Completion runs the downstream activity regardless of success or failure.\n\nWhy the others are wrong:\n  (B) Upon Success — runs downstream only if the first succeeds, so a failure blocks it.\n  (C) Upon Skip — runs downstream only if the first was skipped, not on failure.\n  (D) Upon Failure — runs downstream only if the first fails (opposite of the intent).\n\nRule to remember: Pipeline conditional paths — Success: only on success; Failure: only on failure; Skip: only on skip; Completion: always.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6757,7 +6762,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Comprehensive Detailed ExplanationWe need to calculate the proportion of the total quantity of each sales order represented by each product within the sales order.Step 1: Analyze the requirementTable: SalesOrderDetailColumns: OrderQty, ProductID, SalesOrderIDEach row = one product in a sales order.Requirement: For each SalesOrderID, calculate what percentage each product contributes to the total order quantity.This means we must:Calculate the total order quantity per SalesOrderID.Divide each product's OrderQty by that total.Express it as a percentage.Step 2: Evaluate the optionsA). Uses OVER(ORDER BY ProductID)Wrong: ORDER BY does not segment data, it only defines sequence. We need grouping by sales order.B). Uses OVER(PARTITION BY ProductID)Wrong: This would calculate percentages per product across all sales orders, not per sales order.C). Uses OVER(PARTITION BY SalesOrderID)Correct: This computes the total OrderQty per SalesOrderID and divides each product's quantity by that total.Exactly what the requirement asks.D). Uses OVER(ORDER BY SalesOrderID)Wrong: Again, ORDER BY just sequences rows, does not group them.Step 3: Correct QuerySELECTSalesOrderID,ProductID,OrderQty,CAST(1. * OrderQty / SUM(OrderQty)OVER(PARTITION BY SalesOrderID) * 100 AS DECIMAL(5,2))AS PercentByProductIDFROM Sales.SalesOrderDetail;Why Option C is CorrectPARTITION BY SalesOrderID ensures the denominator is the total quantity for the current order.This produces the correct percentage breakdown of each product inside its sales order.ReferencesT-SQL Window FunctionsAggregate Functions with PARTITION BYMicrosoft Fabric Warehouse T-SQL Support",
+    "explanation": "Answer: (C) SUM(OrderQty) OVER (PARTITION BY SalesOrderID)\n\nThe tell: \"proportion of the total quantity of each sales order ... within the sales order\" → the denominator must be each order's total, so partition (group) by SalesOrderID.\n\nWhy the others are wrong:\n  (A) ORDER BY ProductID — a running total ordered by product, not a per-order total; no grouping.\n  (B) PARTITION BY ProductID — totals per product across all orders, not per sales order.\n  (D) ORDER BY SalesOrderID — a running total by order, not the fixed per-order denominator.\n\nRule to remember: A \"proportion within X\" needs SUM(...) OVER (PARTITION BY X); ORDER BY makes a running total, PARTITION BY a different key makes the wrong denominator.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_429_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_430_9cb65f6c51edfe3b.jpg",
@@ -6840,7 +6845,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "OneLake is one logical tenant-wide lake built on ADLS Gen2. Workspaces and items are containers; every Fabric engine reads the same physical data.",
+    "explanation": "Answer: (B) The data is stored in one tenant-wide OneLake logical lake built on ADLS Gen2; workspaces are containers.\n\nThe tell: \"where the physical data is stored\" → OneLake is a single logical data lake per tenant, physically on ADLS Gen2, with workspaces as organizing containers.\n\nWhy the others are wrong:\n  (A) Per-workspace lakes — workspaces don't each get their own OneLake instance or storage account.\n  (C) SQL endpoint only — the SQL analytics endpoint is a serving layer; physical data lives in OneLake.\n  (D) Model cache only — the semantic model cache isn't the physical store for tenant data.\n\nRule to remember: OneLake = one tenant-wide logical lake on ADLS Gen2; workspaces/items are containers, and every engine reads the same physical data.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -6905,7 +6910,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Lakehouse and Warehouse tables are Delta tables: columnar Parquet files plus the _delta_log transaction log, which supplies ACID transactions, schema enforcement, time travel, and metadata.",
+    "explanation": "Answer: (B) Parquet files plus a _delta_log transaction log.\n\nThe tell: \"How are Fabric lakehouse and warehouse tables physically stored\" → both are Delta tables: columnar Parquet data files plus a _delta_log directory for ACID/versioning.\n\nWhy the others are wrong:\n  (A) CSV + SQL log — CSV isn't the physical format; Delta uses Parquet.\n  (C) JSON + VertiPaq — JSON isn't the table format; VertiPaq is a semantic-model in-memory store.\n  (D) SQL Server files + XMLA — warehouse data isn't classic SQL Server files; XMLA is a protocol, not a log.\n\nRule to remember: Lakehouse and Warehouse tables = Delta (Parquet + _delta_log), giving ACID, schema enforcement, time travel, and metadata.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -6970,7 +6975,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Bronze is raw ingestion, Silver is cleaned and conformed detail, and Gold is business-level aggregates and serving tables. The cleansed detail layer is Silver.",
+    "explanation": "Answer: (B) Silver.\n\nThe tell: \"cleansed, conformed, deduplicated, and typed detail data\" → that is the Silver layer's definition.\n\nWhy the others are wrong:\n  (A) Bronze — raw, unprocessed ingestion.\n  (C) Gold — business-level aggregates and serving tables, not detail.\n  (D) Landing — a staging/ingestion area, not a medallion quality layer.\n\nRule to remember: Bronze = raw, Silver = cleaned/conformed detail, Gold = business-ready aggregates.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7035,7 +7040,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "An Eventhouse stores streaming and telemetry data in KQL databases. KQL is optimized for time-series and log analysis using operators such as summarize, where, bin, and prev.",
+    "explanation": "Answer: (B) Eventhouse with a KQL database.\n\nThe tell: \"time-series and log analytics with KQL\" → Eventhouse hosts KQL databases, the engine built for streaming/telemetry and log/time-series analysis.\n\nWhy the others are wrong:\n  (A) Warehouse T-SQL — relational engine, not KQL-based time-series/log analytics.\n  (C) Dataflow Gen2 — Power Query ETL, not a KQL analytics store.\n  (D) Power BI DAX — reporting/semantic layer, not KQL time-series analytics.\n\nRule to remember: KQL → Eventhouse/KQL database; T-SQL → Warehouse; Power Query → Dataflow Gen2; DAX → semantic model.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7100,7 +7105,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Direct Lake on OneLake reads Delta Parquet column segments directly into VertiPaq at query time. It has no import refresh and no SQL translation.",
+    "explanation": "Answer: (C) It loads Delta Parquet column segments into VertiPaq at query time without import.\n\nThe tell: \"Direct Lake on OneLake\" → reads Delta Parquet column segments straight into VertiPaq memory at query time; no import and no SQL translation.\n\nWhy the others are wrong:\n  (A) Import copy — Direct Lake has no scheduled import refresh.\n  (B) SQL translation — DAX isn't translated to SQL; that's the SQL-analytics-endpoint variant's behavior.\n  (D) Composite aggregation — Direct Lake doesn't require an imported aggregation table.\n\nRule to remember: Direct Lake on OneLake = Delta Parquet → VertiPaq at query time, with no import refresh and no DirectQuery/SQL translation.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7165,7 +7170,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Direct Lake on OneLake is DirectLakeOnly: when data cannot be served in Direct Lake, the query fails. DirectQuery fallback belongs to the Direct Lake on SQL analytics endpoint variant and is controlled by DirectLakeBehavior.",
+    "explanation": "Answer: (B) It runs in DirectLakeOnly mode and fails rather than falling back.\n\nThe tell: \"fallback for Direct Lake on OneLake\" → the OneLake variant is DirectLakeOnly: when it can't serve Direct Lake, the query fails; there is no fallback.\n\nWhy the others are wrong:\n  (A) DirectQuery fallback — that fallback belongs to the SQL analytics endpoint variant, not OneLake.\n  (C) Always Import — Direct Lake never falls back to Import mode.\n  (D) Premium-only fallback — fallback isn't controlled by capacity SKU.\n\nRule to remember: Direct Lake on OneLake = DirectLakeOnly (fails on guardrail breach); Direct Lake on SQL analytics endpoint = DirectQuery fallback via DirectLakeBehavior.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7230,7 +7235,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A bridge table provides explicit control over a many-to-many model, avoiding the ambiguous paths and unexpected totals that a direct many-to-many relationship can create.",
+    "explanation": "Answer: (B) A bridge table with one-to-many relationships.\n\nThe tell: \"explicit many-to-many relationship with controlled filtering\" → a bridge (factless) table with 1-to-many links gives explicit, controlled filtering without ambiguous paths.\n\nWhy the others are wrong:\n  (A) Bidirectional fact-fact — a direct many-to-many between fact tables creates ambiguous paths and unexpected totals.\n  (C) Inactive + USERELATIONSHIP — that activates an existing relationship; it doesn't model many-to-many.\n  (D) Calculated column — adds a column but doesn't create the many-to-many structure.\n\nRule to remember: Model explicit many-to-many with a bridge table (1-to-many on each side); avoid direct fact-to-fact many-to-many relationships.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7295,7 +7300,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Dual is a behavior, not a third physical copy. A Dual table can act as Import or DirectQuery depending on the query, which is common in composite models.",
+    "explanation": "Answer: (B) A table that can act as Import or DirectQuery depending on the query.\n\nThe tell: \"Dual table in a composite model\" → Dual is a behavior: the table is served as Import or DirectQuery depending on what the query needs.\n\nWhy the others are wrong:\n  (A) Stored twice — Dual isn't a physical copy in both modes.\n  (C) Direct Lake only — Dual is about Import/DirectQuery, not Direct Lake.\n  (D) No storage mode — Dual is a real storage-mode setting, not a calculated table.\n\nRule to remember: Composite model storage modes — Import (cached), DirectQuery (live), Dual (acts as either per query); Dual is a behavior, not a second copy.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7360,7 +7365,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Sensitivity labels classify and can protect/encrypt content. Promoted and Certified are endorsement levels that signal trust; neither is a security boundary.",
+    "explanation": "Answer: (C) Sensitivity labels classify and can protect content; endorsement signals trust.\n\nThe tell: \"distinguishes sensitivity labels from endorsement\" → labels classify/protect; endorsement (Promoted/Certified) signals trust, not security.\n\nWhy the others are wrong:\n  (A) Certification grants access — certification is a trust signal, not an access grant.\n  (B) Promotion encrypts — promotion is endorsement, not encryption at rest/in transit.\n  (D) Endorsement is RLS — endorsement is not a row-level security feature.\n\nRule to remember: Sensitivity labels = classification + protection; endorsement (Promoted/Certified) = trust signal only; neither is a security boundary.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7425,7 +7430,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Lineage is item-level: it shows upstream sources and downstream dependents across Fabric items. It is not row-level and is not a security or data-quality check.",
+    "explanation": "Answer: (B) Item-level upstream sources and downstream dependents.\n\nThe tell: \"What does Fabric lineage show\" → lineage tracks item-to-item data flow: upstream sources and downstream dependents.\n\nWhy the others are wrong:\n  (A) Row values — lineage isn't row-level data or refresh timestamps.\n  (C) Report visuals only — lineage spans items, not just report pages/visuals.\n  (D) Permissions — lineage shows data flow, not role assignments.\n\nRule to remember: Lineage = item-level data-flow map (upstream sources → downstream dependents); not row-level data or permissions.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7490,7 +7495,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "The OneLake catalog is a discovery surface, not a security boundary. Finding an item does not grant access; workspace roles, item permissions, and OneLake security still apply.",
+    "explanation": "Answer: (C) The item is discoverable, but access still depends on permissions.\n\nThe tell: \"finds a lakehouse in the OneLake catalog ... guaranteed\" → the catalog only guarantees discoverability; access is still governed by permissions.\n\nWhy the others are wrong:\n  (A) Read every table — discovery doesn't grant read access.\n  (B) Admin role — finding an item doesn't confer the workspace Admin role.\n  (D) Certified/trusted — discoverability doesn't mean the item is certified.\n\nRule to remember: OneLake catalog is a discovery surface, not a security boundary; access is always permission-based.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7555,7 +7560,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Direct Lake on the SQL analytics endpoint supports DirectQuery fallback and DirectLakeBehavior. Direct Lake on OneLake is DirectLakeOnly and does not fall back.",
+    "explanation": "Answer: (B) Direct Lake on the SQL analytics endpoint, using the lakehouse SQL endpoint.\n\nThe tell: \"Which Direct Lake variant supports DirectQuery fallback\" → only the SQL analytics endpoint variant falls back to DirectQuery (via DirectLakeBehavior).\n\nWhy the others are wrong:\n  (A) OneLake — OneLake Direct Lake is DirectLakeOnly and doesn't fall back.\n  (C) Import model — an imported semantic model isn't Direct Lake at all.\n  (D) Dataflow staging — dataflows stage data; they aren't a Direct Lake variant.\n\nRule to remember: DirectQuery fallback exists only for Direct Lake on the SQL analytics endpoint; Direct Lake on OneLake is DirectLakeOnly.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7620,7 +7625,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "A KQL database stores data in its own format; OneLake availability publishes it to OneLake as Delta so other engines (Spark, T-SQL, semantic models, Direct Lake) can read it. A shortcut points at existing storage and does not convert KQL data to Delta, Build permission is authorization rather than format, and a scheduled export is a manual workaround instead of the feature.",
+    "explanation": "Answer: (D) Turn on OneLake availability for the KQL database so its data is published to OneLake in Delta Lake format.\n\nThe tell: \"Spark notebooks and a Direct Lake semantic model to read that same data\" → enabling OneLake availability publishes KQL data as Delta to OneLake so other engines can read it.\n\nWhy the others are wrong:\n  (A) Shortcut converts to Delta — a shortcut points at existing storage; it doesn't convert KQL data to Delta.\n  (B) Build permission — authorization for the model, not a format/availability mechanism.\n  (C) Scheduled export — a manual workaround; OneLake availability is the built-in feature.\n\nRule to remember: To let Spark/semantic models read KQL data, turn on OneLake availability (publishes as Delta); shortcuts point at existing storage, they don't convert formats.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7683,7 +7688,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "For Import-mode tables, OneLake integration writes the data to Delta tables in OneLake with no migration effort, which lets lakehouses, shortcuts, SQL, and notebooks read it. The storage mode is unchanged: the model still answers queries from its Import copy. No pipeline or conversion is involved.",
+    "explanation": "Answer: (C) It automatically writes the Import table data to Delta tables in OneLake while the model keeps querying its own copy.\n\nThe tell: \"Import storage mode ... OneLake integration\" → it mirrors Import tables to Delta in OneLake automatically; storage mode stays Import.\n\nWhy the others are wrong:\n  (A) DirectQuery only — OneLake integration also applies to Import-mode tables.\n  (B) Pipeline required — no pipeline needed; the write to OneLake is automatic.\n  (D) Converts to Direct Lake — storage mode is unchanged; the model keeps its Import copy.\n\nRule to remember: OneLake integration writes Import-mode data to Delta in OneLake without changing storage mode (no pipeline, no conversion).",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7746,7 +7751,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A Direct Lake refresh performs framing: it reads the latest Delta metadata and updates file references, which usually takes seconds. Copying rows is what an Import refresh does. Direct Lake models still need framing when new files or schema changes appear, so 'never needs a refresh' is also wrong.",
+    "explanation": "Answer: (B) Only metadata: it frames the model and re-points it at the newest Delta files in OneLake.\n\nThe tell: \"refresh of a Direct Lake semantic model actually copy\" → Direct Lake refresh is framing: metadata only, re-pointing to the latest Delta files.\n\nWhy the others are wrong:\n  (A) Nothing at all — Direct Lake still needs framing when files or schema change.\n  (C) All rows — row copying is Import refresh, not Direct Lake.\n  (D) Rows to SQL cache — Direct Lake doesn't copy rows into the SQL endpoint cache.\n\nRule to remember: Direct Lake refresh = framing (metadata + file re-pointing, seconds); Import refresh = row copy.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7809,7 +7814,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Direct Lake on OneLake behaves like Import under a guardrail breach: the refresh fails and queries are blocked until the Delta tables fit. Falling back to DirectQuery is the Direct Lake on SQL analytics endpoint behaviour, where the refresh succeeds with a warning. There is no automatic SKU upgrade and no silent row sampling.",
+    "explanation": "Answer: (D) The refresh fails and the model cannot be queried until the Delta tables are optimized to fall within the limits.\n\nThe tell: \"exceeds a guardrail ... F2 ... Direct Lake on OneLake\" → OneLake Direct Lake behaves like Import: a guardrail breach fails the refresh and blocks queries until optimized.\n\nWhy the others are wrong:\n  (A) DirectQuery fallback — that's the SQL analytics endpoint behavior, not OneLake.\n  (B) Auto SKU upgrade — capacity is never upgraded automatically.\n  (C) Subset of rows — no silent row sampling occurs.\n\nRule to remember: Direct Lake on OneLake guardrail breach = refresh fails + queries blocked (like Import); the SQL-endpoint variant falls back with a warning instead.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7872,7 +7877,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "A .pbit is exported from File > Export > Power BI template and carries the report definition, model definition, and queries without data, which is why it is smaller than a .pbix. The connection stub is a .pbids, and the diffable folder of text files is a .pbip project.",
+    "explanation": "Answer: (C) It contains report pages, the data model definition, and query definitions, but no data, so it is smaller than a .pbix.\n\nThe tell: \".pbit file\" → a Power BI template holds report + model + query definitions without data, so it's smaller than .pbix.\n\nWhy the others are wrong:\n  (A) Single connection stub — that's a .pbids, not a .pbit.\n  (B) Diffable text folder — that's a .pbip project, not a .pbit.\n  (D) Full data copy — .pbit contains no data (unlike .pbix).\n\nRule to remember: .pbit = template (definition, no data) · .pbix = full report + data · .pbids = one data-source connection stub · .pbip = diffable source-control project.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7935,7 +7940,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "A .pbids standardises Get Data for one data source only; specifying more than one is an error. It carries no authentication and no table or schema information, so opening it prompts for credentials and then shows the Navigator. It may optionally specify the connection mode (Import or DirectQuery); if not, the user chooses.",
+    "explanation": "Answer: (B) Connection information for exactly one data source, with no credentials and no table or schema selection.\n\nThe tell: \".pbids file define\" → a Power BI data source file holds connection info for a single source, with no credentials and no table/schema selection.\n\nWhy the others are wrong:\n  (A) Tables/schema preselected — .pbids carries no table or schema selection; the Navigator still appears.\n  (C) Several sources — .pbids supports exactly one data source.\n  (D) Stored credentials — it stores no credentials; users still sign in.\n\nRule to remember: .pbids = one data source, no credentials, no table selection; it may set Import/DirectQuery mode, else the user chooses.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,
@@ -7998,7 +8003,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Build permission allows a user to create new content on a semantic model, export underlying data, and reach it through the XMLA endpoint. Read access lets her view existing reports but not build on the model. The Admin role is far more than required, and a .pbit carries no data, so it cannot substitute for access.",
+    "explanation": "Answer: (D) Build permission on the semantic model.\n\nThe tell: \"already view reports ... now build her own reports on that model\" → viewing needs Read; creating new content on a model needs Build permission.\n\nWhy the others are wrong:\n  (A) Read suffices — Read lets you view but not build new reports on the model.\n  (B) Admin role — far more than needed; Build is the precise permission.\n  (C) .pbit copy — a template carries no data/access, so it can't substitute for permission.\n\nRule to remember: Read = view existing content; Build = create new content, export underlying data, and reach the model via XMLA.",
     "assets": [],
     "flags": [],
     "duplicate_of": null,

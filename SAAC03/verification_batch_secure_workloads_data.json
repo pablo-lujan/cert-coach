@@ -1,0 +1,38 @@
+[
+  {
+    "target": "node:secure_workloads",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.md",
+    "note": "Reviewed every one of the 33 items in secure_workloads (Secrets Manager/Parameter Store rotation, KMS/ACM at-rest & in-transit encryption, security groups vs NACL, SSM Session Manager + interface endpoints, RDS Proxy, Firewall Manager SG auditing, Inspector + Patch Manager, Config + Backup Audit Manager, WAF geo/rate rules, Macie + Athena, EBS/ALB/Aurora encryption). All keys agree with official AWS docs except the two exceptions listed after the node entries."
+  },
+  {
+    "target": "node:data_security",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.md",
+    "note": "Reviewed every one of the 21 items in data_security (cross-account S3 bucket policies, CloudFront OAC/signed URLs/geographic restrictions, SSE-KMS vs SSE-C vs SSE-S3, KMS key rotation & usage audit trail, S3 Object Lock compliance/governance mode, S3 Replication Time Control, RDS/Aurora snapshot-encrypt-restore, DynamoDB TTL deletion, S3 access points, Macie PII discovery, CloudHSM-backed KMS custom key stores). All keys agree with official AWS docs except the one exception listed after the node entries."
+  },
+  {
+    "target": "q_0772ad3a6381ab3947b352bb0c9b96c5",
+    "status": "corrected",
+    "corrected_answer": ["B", "D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html",
+    "note": "Key [B,C] is wrong. AWS Secrets Manager has no gateway VPC endpoint (only an interface endpoint), so option A is impossible. 'Add routes to the endpoints' (C) applies only to gateway endpoints (S3/DynamoDB), which is inconsistent with the interface endpoints selected in B — interface endpoints use private DNS + security groups, not route-table entries. Correct pair: B (interface VPC endpoints for both S3 and Secrets Manager; S3 also supports interface endpoints) + D (associate the App1 security group with the interface endpoints and add a self-referencing inbound rule to restrict endpoint use to the application instances). E is invalid because gateway endpoints do not support security groups."
+  },
+  {
+    "target": "q_854927b14d2eb5b2c0cf0357925c0d91",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "medium",
+    "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-security-groups.html",
+    "note": "Key C (AWS Shield Advanced) is wrong: Shield Advanced provides DDoS protection, not access control, so it does not prevent unauthorized access attempts. Option A is invalid because AWS WAF cannot be attached to a Network Load Balancer (WAF supports ALB, CloudFront, API Gateway, AppSync, Cognito, App Runner — not NLB). NLB does support security groups (added Aug 2023) to allow only trusted IP addresses, which is option B — the correct mechanism (the 'recreate' wording is imprecise; a security group can be attached to an existing NLB). Option D is a large architectural change, not 'minimal'."
+  },
+  {
+    "target": "q_653476a80fa7b84702212d7c4df66b5a",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingClientSideEncryption.html",
+    "note": "Key C (SSE-KMS) is wrong. The requirement is to encrypt data BEFORE sending it to Amazon S3, which is client-side encryption. Server-side encryption (SSE-KMS, SSE-S3, SSE-C) encrypts only after S3 has received the object, so the object is not protected during transit. Correct answer D: client-side encryption with a key stored in AWS KMS (the Amazon S3 Encryption Client encrypts objects locally before the PutObject upload)."
+  }
+]

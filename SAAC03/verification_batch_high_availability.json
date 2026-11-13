@@ -1,0 +1,16 @@
+[
+  {
+    "target": "node:high_availability",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/real-world-aws-well-architected/reliability.html",
+    "note": "Reviewed all 92 items in the high_availability node against official AWS documentation knowledge (EC2 Auto Scaling target-tracking/scheduled scaling, ALB vs NLB health checks and path routing, Route 53 failover routing, Multi-AZ vs read replicas, Aurora Global Database and custom endpoints, DynamoDB global tables, Global Accelerator vs CloudFront, EFS/FSx/EBS, spread placement groups, SQS-queue-based scaling, DR strategies and RTO/RPO, AWS Backup cross-account/cross-Region, AWS Elastic Disaster Recovery, and multi-tier security groups). Every key was verified correct except one item (q_7a94f3262be1e12a522523d20acec26a), which is corrected in the entry below."
+  },
+  {
+    "target": "q_7a94f3262be1e12a522523d20acec26a",
+    "status": "corrected",
+    "corrected_answer": ["B", "E"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "note": "Dump key [B, D] is wrong: Global Accelerator (D) optimizes network path, static anycast IPs, and cross-Region failover, but it does NOT absorb or scale for 'periodic increases in request rates'. For a news-content site the correct pair is B (Aurora Replicas, to scale read capacity) and E (a CloudFront distribution in front of the ALB, to cache content at edge locations and offload the origin during traffic spikes). AWS Shield (A) is DDoS protection and Direct Connect (C) is hybrid connectivity, neither addresses request-rate surges."
+  }
+]

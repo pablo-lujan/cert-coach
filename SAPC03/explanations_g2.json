@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_7ea7f6767c9176d4256b28bb9851b24c",
+    "explanation": "CloudTrail records AwsConsoleSignIn events in every enabled Region, so turning it on across all Regions and alarming on that event via CloudWatch is how manual console access to the account is detected; CloudWatch alarms publish to SNS, which notifies the security team immediately. Launching instances without key pairs removes the manual SSH path, and a CloudWatch alarm on instance login logs detects any interactive sign-in to the instances. SES is not a CloudWatch alarm action, and CloudTrail in only the primary Region with Athena would miss sign-ins elsewhere."
+  },
+  {
+    "id": "q_8754b285ab2637ad92fd02aff091db69",
+    "explanation": "A standard Global Accelerator provides two static anycast IP addresses and routes each client to the geographically closest healthy endpoint group, satisfying both the static-IP and closest-Region requirements. A custom routing accelerator requires clients to specify destination port mappings and does not provide simple closest-Region load balancing, while CloudFront exposes a changing range of edge IPs rather than a small stable set of addresses."
+  },
+  {
+    "id": "q_940ae260450edfb68c9c48ce5656a144",
+    "explanation": "Auto Scaling groups scale the EC2 backend horizontally to absorb seasonal spikes, and DynamoDB auto scaling automatically raises and lowers provisioned read/write capacity in response to utilization, so the whole stack scales without application changes. Migrating the backend to Lambda or adding an SQS write path requires rewriting application logic, which is substantially more development effort than enabling auto scaling."
+  },
+  {
+    "id": "q_cfe7d390c735273a01bce87776218044",
+    "explanation": "An SQS-triggered Lambda function runs and bills only while messages are present, eliminating the cost of idle EC2 instances that sit waiting between infrequent URL additions. S3 is the natural, low-cost destination for Lambda output and is far cheaper and simpler than keeping an EFS volume mounted across a fleet."
+  },
+  {
+    "id": "q_d4d0bfe4e8c35e82e0515733eb818ea5",
+    "explanation": "Scheduled scaling policies are the right mechanism for one-time events at known times because they add capacity at the planned moment instead of waiting for load to build as predictive scaling does. Aurora PostgreSQL Multi-AZ provides a fast-failover cluster, and creating a larger Aurora Replica ahead of the event and failing over to it is the standard way to expand read capacity for the sale."
+  },
+  {
+    "id": "q_dcc22fd298163b141fa1c23b2377fcde",
+    "explanation": "DynamoDB global tables use streams to replicate writes across Regions, so enabling DynamoDB Streams on the table and adding the second Region creates the multi-Region table, with a one-time data copy seeding it. A CloudFormation template recreates identical infrastructure in the second Region with minimal administrative overhead. Latency-based routing in Route 53 sends each user to the closest healthy ALB, improving access time and providing failover; weighted 50/50 routing would instead send half of users to a distant Region."
+  },
+  {
+    "id": "q_e70258e41be6f80825cc8105bc543812",
+    "explanation": "ALB access logs record every request along with the client IP, so enabling them and querying them with Athena lets the Lambda function find when each allowed IP last appeared, with low cost since the logs sit in S3 and Athena is pay-per-query. VPC flow logs are more expensive at scale and describe network flows rather than application requests, while CloudTrail logs API calls, not end-user traffic to the application."
+  },
+  {
+    "id": "q_ea14aff6554c245d379f2385af62c8b4",
+    "explanation": "An S3 bucket is the natural store for uploaded images, and its event notification to SQS decouples upload from processing. A fleet of EC2 workers pulls from the queue and writes processed images back to S3, CloudWatch queue-depth metrics drive scaling, and CloudFront serves the processed images from the S3 origin. Shared EBS or EFS volumes and SNS-based pull models do not scale or decouple as cleanly."
+  },
+  {
+    "id": "q_f18687f212b43d2f07a419cf89f8577c",
+    "explanation": "AppSync provides a managed database API layer, SQS decouples order intake from processing, and Lambda runs the business logic without servers to manage, keeping operational cost low. An SQS dead-letter queue retains messages that fail processing, which is the mechanism that preserves failed orders. Elastic Beanstalk, Lightsail, and ECS each carry more ongoing operational overhead than this serverless stack."
+  },
+  {
+    "id": "q_371ad3c7fde81bc7eb62cb069c03c196",
+    "explanation": "CloudEndure Disaster Recovery continuously replicates block-level data from the on-premises VMs into a staging area in AWS, achieving a five-minute RPO and enabling fast launch of EC2 instances from replicated EBS volumes with minimal ongoing management. Replication can then be reversed for fallback to on-premises after recovery. Storage Gateway, DataSync, and backup-based EBS restores provide file-level or snapshot recovery that cannot hit the same RPO with so little operational overhead."
+  },
+  {
+    "id": "q_56a6a56f6a953086ac8a8c1bc9be621d",
+    "explanation": "AWS Application Migration Service automatically replicates the VMware VMs and converts them to EC2 instances without manually recreating operating systems and software, and it uses the 10 Gbps Direct Connect for fast transfer. DataSync copies the 10 TB NFS data to EFS over the same Direct Connect. Manually rebuilding VMs or shipping Snowball devices would take considerably longer."
+  },
+  {
+    "id": "q_56ac3d637dc54ea10a7aeb9433abc457",
+    "explanation": "With a transit VIF, the Direct Connect gateway associates with a transit gateway instead of a virtual private gateway, and routing works only if both directions are advertised: the on-premises prefixes over the transit VIF and the VPC prefixes back toward on-premises. MACsec attributes and a 10 Gbps upgrade are unrelated to establishing transit VIF routing."
+  },
+  {
+    "id": "q_5c2448f6b32dac8bffd0c047517a9e55",
+    "explanation": "Elastic Disaster Recovery provides continuous block-level replication with native failover and fallback for the hundreds of Windows servers. DataSync replicates the common share into FSx for Windows File Server, which supports the SMB protocol so recovered servers can mount it directly. Storage Gateway backups and CloudFormation restores cannot meet a fifteen-minute RTO with native fallback."
+  },
+  {
+    "id": "q_7c6661ab3ba6e2981318b5cd9ee8486c",
+    "explanation": "A DataSync agent deployed as a Hyper-V VM reads the on-premises NFS server, applies bandwidth limits and a schedule for non-business hours, and copies directly to S3 Glacier Deep Archive for the lowest storage cost, after which the local data can be deleted. Deep Archive standard retrieval completes in about twelve hours, well within the one-week requirement. Tape Gateway and EC2-hosted agents add cost or complexity without benefit."
+  },
+  {
+    "id": "q_b1b74fe494a7d03c8c538d359d0ffd66",
+    "explanation": "At under 50 Mbps of total traffic, a Site-to-Site VPN is the most cost-effective connection because Direct Connect is built for dedicated high-bandwidth links at much greater cost. Provisioning a single VPC via CloudFormation in a shared services account and sharing its subnets through Resource Access Manager avoids rebuilding the same VPC in every account."
+  },
+  {
+    "id": "q_b9a91fd3d6c7b9bb0b59670fa09aec28",
+    "explanation": "At under 50 Mbps of total traffic, a Site-to-Site VPN is far more cost-effective than Direct Connect, which is intended for dedicated high-bandwidth connectivity. Provisioning one VPC in a shared services account and sharing its subnets through Resource Access Manager avoids the overhead of duplicating the VPC in each team account."
+  },
+  {
+    "id": "q_caa16568d2e2d1a942fc3592270bb248",
+    "explanation": "S3 Multi-Region Access Points provide a single global endpoint that automatically routes requests to the closest Region, improving performance and reliability. Connecting on-premises to that endpoint via AWS PrivateLink over Direct Connect keeps the data path private and low-latency with no public internet exposure. Cross-Region Replication and a Site-to-Site VPN do not by themselves deliver closest-Region routing or private access to a global endpoint."
+  },
+  {
+    "id": "q_1b55d15c6e312a81b91e6cd232b7fa9f",
+    "explanation": "AWS Global Accelerator provides static anycast IPs and carries game traffic over the AWS backbone to the closest Region while preserving the original client source IP for EC2 endpoints, which the server software requires and which works with a custom TCP protocol. CloudFront RTMP and ALB X-Forwarded-For headers do not preserve the source IP for custom TCP traffic, and Direct Connect is for hybrid connectivity rather than global client routing."
+  }
+]

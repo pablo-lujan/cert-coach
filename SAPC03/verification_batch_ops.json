@@ -1,0 +1,68 @@
+[
+  {
+    "target": "node:operational_automation",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html",
+    "note": "Reviewed all 8 items (Config+SSM Patch Manager, Config EBS-encryption remediation, Kinesis fan-out, CloudTrail org trail, Config drift, backup/DR, Session Manager, Inspector AMI scanning). 6 keys verified correct against official docs; 2 corrected below."
+  },
+  {
+    "target": "q_8cd40aea7d0cd61a4a2c84970cb3ffb0",
+    "status": "corrected",
+    "corrected_answer": ["A", "B", "E"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction-to-enhanced-consumers.html",
+    "note": "Dump key A,B,C is wrong. C ('reshard to REDUCE shards') lowers total read throughput and worsens throttling. To fix ReadProvisionedThroughputExceeded the correct three are: A (reshard to INCREASE shards for more aggregate throughput), B (enhanced fan-out gives each registered consumer its own 2 MB/s per shard, independent of the shared 5-reads/sec limit), and E (error retry with exponential backoff in consumer logic). D (KPL polling frequency) and F (dynamic partitioning) are producer-side and do not address consumer throttling."
+  },
+  {
+    "target": "q_f96191d63d6541e10759933c244c40b3",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-ec2.html",
+    "note": "Dump key B is wrong. The requirement is to back up 'EC2 instances and their configuration' (not just volumes) with limited staff. Amazon DLM (B) manages EBS volume snapshots only, does not capture EC2 instance configuration, and does not itself 'restore' volumes. AWS Backup (D) backs up whole EC2 instances (configuration + volumes), supports scheduled backup plans, cross-Region copy to a vault, and restore — the managed, low-overhead fit."
+  },
+  {
+    "target": "node:cicd_devsecops",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+    "note": "Reviewed all 8 items (CodeDeploy blue/green + canary, Inspector Lambda code scanning + exclusion tags, CloudFormation S3 stack-delete, Inspector in CodePipeline, GitHub webhooks + Jenkins, golden-AMI/CodeCommit/EC2 Image Builder). All 8 keys verified correct; no exceptions."
+  },
+  {
+    "target": "node:disaster_recovery",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html",
+    "note": "Reviewed all 7 items (RPO/RTO warm-standby vs pilot-light vs backup, cross-Region read replicas, Aurora global database, Elastic Disaster Recovery, DynamoDB global tables + S3 CRR, AWS Backup for ECS/Aurora/DynamoDB). All 7 keys verified correct; no exceptions."
+  },
+  {
+    "target": "node:ai_ml_integration",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+    "note": "Reviewed all 6 items (Bedrock AgentCore Runtime + Knowledge Bases + AgentCore Identity workload identity / OAuth client-credentials vs authorization-code / token vault, Bedrock model invocation logging to S3, S3 multipart upload + SageMaker async inference, SageMaker AI managed Nova customization). All 6 keys verified correct against docs.aws.amazon.com/bedrock-agentcore and bedrock docs; no exceptions."
+  },
+  {
+    "target": "node:iac",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+    "note": "Reviewed all 6 items (DeletionPolicy Retain, CloudFormation change sets + blue/green, stack policy Update:Delete/Update:Replace, resource import of existing VPC, StackSets for multi-account/multi-Region). 5 keys verified correct; 1 corrected below."
+  },
+  {
+    "target": "q_94d768c9664cf8c8be7545c8c9d353df",
+    "status": "corrected",
+    "corrected_answer": ["C"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import.html",
+    "note": "Dump key A is wrong (this item is a duplicate of q_d066330d184ba45745688025d9b6b71e with shuffled options). Correct answer is C: create a CloudFormation template that provisions the EXISTING VPC resources/config and import them into a new stack via CloudFormation resource import. A (SAM CLI import) is invalid — SAM cannot import a VPC and the template should describe the existing resources, not 'create' a new one; B (StackSet import) is unsupported; D (CDK) is valid but more effort than console import."
+  },
+  {
+    "target": "node:observability",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+    "note": "Reviewed all 2 items (RDS Enhanced Monitoring + Performance Insights + CloudWatch alarms; CloudWatch Logs metric filter with user/client dimensions for unique-user KPIs). Both keys verified correct; no exceptions."
+  },
+  {
+    "target": "node:business_continuity",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "note": "Reviewed all 2 items (DAX 3-node cluster with reads via DAX + writes direct to DynamoDB; Aurora global database with write forwarding for multi-Region read/write). Both keys verified correct; no exceptions."
+  }
+]

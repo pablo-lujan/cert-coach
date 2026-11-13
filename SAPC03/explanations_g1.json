@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_0053c797aaa18a0d6a9fa71a4c8bb72b",
+    "explanation": "Amazon Kinesis Data Streams is the native real-time streaming service, and an AWS Lambda function can consume it through an event source mapping to analyze each record with no servers to manage, while Amazon SNS pushes an immediate notification to the operations team. Amazon MSK requires running and maintaining a Kafka cluster and has no built-in mechanism to trigger a Fargate task, and Kinesis Data Firehose is a near-real-time delivery service meant to load data into destinations rather than feed a Lambda-based analyzer."
+  },
+  {
+    "id": "q_04c17dd2633128fb952146cb7e7adbd1",
+    "explanation": "DAX is an in-memory accelerator purpose-built for DynamoDB that serves reads with microsecond latency while keeping the DynamoDB API, so it is the natural replacement for the self-hosted cache. An Auto Scaling group behind an Application Load Balancer provides high availability and elastic capacity, and scheduled scaling proactively adds instances before the known content-update windows. CloudFront cannot use an Auto Scaling group directly as its origin (an ALB is the correct origin), and ElastiCache for Memcached requires application-level cache logic rather than the transparent DynamoDB-native DAX."
+  },
+  {
+    "id": "q_05baf4fd6ef9b131889de96ecd12187d",
+    "explanation": "An API Gateway usage plan attached to an API key and the Production stage enforces throttling (rate) and quota (usage) limits natively, which is the purpose-built, most cost-effective way to cap cost and usage for a third-party consumer without touching the Lambda code. A WAF rate-based rule is a per-IP attack-mitigation control and adds WAF cost, routing through SQS would require reworking the Lambda functions, and provisioned concurrency reserves compute and increases cost rather than limiting consumption."
+  },
+  {
+    "id": "q_158b4e1492499679de86d9fcfe18a960",
+    "explanation": "AWS DMS replatforms the PostgreSQL database to Aurora PostgreSQL, whose read replicas auto scale to absorb the read load that saturated the database. Hosting the frontend static assets on S3 behind CloudFront removes load from the origin and scales without servers, and rehosting the Java application in Elastic Beanstalk gives managed auto scaling with minimal operational effort. Refactoring into containers on Fargate requires re-architecting the code, while rehosting the web tier on EC2 or the database on a larger EC2 instance reintroduces manual infrastructure management and does not solve the read-scaling problem."
+  },
+  {
+    "id": "q_16aa818c50e3e68e97208b376a5e8319",
+    "explanation": "An SQS queue decouples order intake from processing, and AWS Lambda scales out automatically as the queue depth grows, giving a loosely coupled, highly available design that absorbs marketing-driven spikes with minimal latency and no server management. Kinesis Data Streams requires EC2 consumers that the team must provision and scale, an EC2-hosted database is a single point of failure and tightly coupled, and Step Functions is an orchestration service rather than a scalable buffer for sporadic traffic."
+  },
+  {
+    "id": "q_1c9ca790f3cbc369e7ec3be7382bfd29",
+    "explanation": "ECS on Fargate with an EFS file system mounted by every container lets all tasks share one copy of the frequently updated static content instead of copying it to each EBS volume, and it scales automatically via Application Auto Scaling. Aurora MySQL Serverless v2 with a reader instance scales read capacity up and down to handle the peak-time read load. A single EBS volume cannot be shared across Fargate tasks, Lambda cannot mount EBS, and Step Functions is the wrong compute model for a request-serving web application."
+  },
+  {
+    "id": "q_1dd69dc0a6a84e0496e7cd8be175c13b",
+    "explanation": "Adding a second public subnet in a different Availability Zone makes the website tier multi-AZ, placing Tomcat in an Auto Scaling group with multiple EC2 instances behind an Application Load Balancer removes the single instance as a point of failure, and migrating MySQL to Aurora with one replica gives a managed, fault-tolerant database that also serves reads. NAT gateways are irrelevant to a public-facing website, an extra VPC peering connection adds nothing to reliability, and moving Tomcat into the database VPC does not address the single-instance bottleneck."
+  },
+  {
+    "id": "q_21c5d02e92e109d8afb6ab2a93ffd980",
+    "explanation": "Aurora MySQL stores six copies of data across three Availability Zones with automatic, fast failover, providing higher reliability than RDS Multi-AZ, and an ElastiCache for Redis replication group keeps sessions durable and multi-AZ with automatic failover, unlike Memcached which is not replicated. DocumentDB and Neptune are not drop-in replacements for MySQL or session stores, and Kinesis Data Firehose is a data delivery stream, not a session cache."
+  },
+  {
+    "id": "q_25cfcb95309dac146509400ebf323d48",
+    "explanation": "Packaging all 103 applications as Docker images and running them together on one small ECS cluster behind a shared Application Load Balancer consolidates the compute into a single, densely packed fleet, which yields the lowest infrastructure cost. Running each application on its own EC2 instance or in its own Elastic Beanstalk environment pays for 103 separate hosts, which is far more expensive than sharing a cluster."
+  },
+  {
+    "id": "q_2772fdba49e30393c4774ea664c0d07e",
+    "explanation": "S3 Storage Lens provides a free default dashboard that already aggregates bucket and encryption metrics, including the percentage of encrypted objects, across accounts and Regions with no code or infrastructure to build. A custom Lambda plus Athena pipeline or an EventBridge-driven metric collector introduces ongoing operational overhead, and separate per-Region dashboards merged into QuickSight are unnecessary because the default dashboard is already organization-wide and cross-Region."
+  },
+  {
+    "id": "q_3fe086ef8dfa90deae197910bf641901",
+    "explanation": "For an RTO of 24 hours and RPO of 8 hours, a backup-and-restore strategy is sufficient and the most cost-effective: replicate the ECR image to a second Region, take RDS snapshots every 8 hours and copy them cross-Region, then on failure redeploy with CloudFormation and restore the latest snapshot. Pilot light and warm standby configurations with continuous cross-Region replication cost more while delivering far lower RTO/RPO than the stated SLA requires."
+  },
+  {
+    "id": "q_483e5afee9d94e2848bbfb2e1cbef682",
+    "explanation": "The Windows Web Application Migration Assistant migrates .NET applications to AWS without requiring code changes, and Elastic Beanstalk then manages the underlying infrastructure, patching, and scaling so the company does not operate servers. Migrating to EC2 still leaves the company managing instances, and refactoring or containerizing the applications demands code changes and greater effort, which violates the stated constraints."
+  },
+  {
+    "id": "q_4d7f567289e6e6308354f583ae119b28",
+    "explanation": "An Aurora global database replicates storage across Regions with an RPO typically under one second, and with the solution already launched in the target Region in an active-passive configuration, failover can complete within the five-minute RTO. Aurora Serverless v1 does not support Aurora global databases, so the database must be converted to provisioned Aurora MySQL, and a runbook-only deployment would exceed the five-minute recovery target."
+  },
+  {
+    "id": "q_50b489b76d132ab8e5f5beb767f17bbc",
+    "explanation": "Adding a second public subnet in another Availability Zone makes the website multi-AZ, an Auto Scaling group with multiple EC2 instances behind an Application Load Balancer removes the single Tomcat instance as a point of failure, and migrating MySQL to Aurora with one replica provides a managed, highly available database that can also absorb read traffic. NAT gateways serve private subnets and do not help a public-facing website, extra peering does not improve reliability, and relocating Tomcat does not address the single-instance bottleneck."
+  },
+  {
+    "id": "q_54853e8a961e69c51fe051f9332ea3c0",
+    "explanation": "An AWS WAF web ACL blocks malicious requests at the edge, and a CloudFront distribution in front of the ALB absorbs DDoS traffic and hides the origin; the custom header check on the ALB ensures it only serves requests that came through CloudFront, preventing attackers from bypassing the shield and hitting the ALB directly. ElastiCache and DAX improve performance but do not stop attacks, and a multi-Region deployment is costly and does not prevent attacks or interruptions."
+  },
+  {
+    "id": "q_57b701e67dd774d7389071f7595be42f",
+    "explanation": "AWS Elastic Beanstalk is a managed platform that can deploy the Tomcat application from its JAR files and auto scale it across Availability Zones, and Amazon RDS for PostgreSQL is a managed database, giving the least operational overhead for the month-end traffic spikes. EKS requires operating Kubernetes, refactoring to Python and Lambda requires source-code access the company does not have, and hand-built EC2 plus EFS plus Step Functions means managing the infrastructure directly."
+  },
+  {
+    "id": "q_605fbe059150a20373e7fe2eb5a87d27",
+    "explanation": "DynamoDB Accelerator (DAX) serves the repeatedly looked-up hot keys from an in-memory cache and keeps the DynamoDB API, drastically cutting read-capacity consumption, and provisioned capacity mode with auto scaling is cheaper than on-demand for this predictable load with bursts. Savings Plans do not apply to DynamoDB, and a general ElastiCache cluster would require application-level caching logic rather than the transparent, DynamoDB-native DAX."
+  },
+  {
+    "id": "q_6cc2f2ff8833c29f00c092885787eefa",
+    "explanation": "Amazon EventBridge routes the S3 upload event to a Lambda function for resizing and supports replaying archived events, giving the required ability to rerun failed processing jobs, while resizing in place and expiring objects after six months keeps storage to a single minimal copy. S3 Event Notifications and SQS lack a simple event-replay mechanism, and the other options retain duplicate originals or move data to other storage classes instead of deleting it at the six-month mark."
+  }
+]

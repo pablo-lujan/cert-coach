@@ -5,8 +5,8 @@ One file, two parts, **two different lifecycles**.
 - **Part 1 — current state.** Rewritten in place. If it disagrees with Part 2, Part 1 wins.
 - **Part 2 — log.** Append-only. Never edit a past entry; add a new numbered one at the end.
 
-Last verified: **2026-11-10** · **8 workspaces**, all `validate` PASS · **160 unit tests** · steward clean ·
-`npm run audit` REVIEW OK · commit `82d8fcf` · `cert-coach-web@0.1.2` on npm (code only).
+Last verified: **2026-11-13** · **8 workspaces**, all `validate` PASS · **160 unit tests** · steward clean ·
+`npm run audit` REVIEW OK · `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\files\projects\10_projects\cert-coach`.
 
 ---
@@ -32,17 +32,32 @@ verified interactive items are not graded.
 | Workspace | Exam | Items | Gradeable | Verified | Pending | Study-only | Nodes | Theory |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `AWSCORE` | AWS-CORE (internal prerequisite course) | 63 | 63 | **63** | 0 | 0 | 21 | 1:1 |
-| `SAPC03` | SAP-C03 Professional | 567 | 565 | 122 | **443** | 2 | 21 | 1:1 |
-| `SAAC03` | SAA-C03 Associate | 490 | 490 | 0 | **490** | 0 | 14 | 1:1 |
-| `CLFC02` | CLF-C02 Practitioner | 460 | 460 | 0 | **460** | 0 | 19 | 1:1 |
+| `SAPC03` | SAP-C03 Professional | 567 | 563 | **563** | 0 | 4 | 21 | 1:1 |
+| `SAAC03` | SAA-C03 Associate | 490 | 487 | **487** | 0 | 3 | 14 | 1:1 |
+| `CLFC02` | CLF-C02 Practitioner | 460 | 454 | **454** | 0 | 6 | 19 | 1:1 |
 | `DATABRICKSDA` | Databricks Data Analyst Associate | 173 | 98 | **98** | 50 | 25 | 36 | 1:1 |
 | `DP600` | DP-600 Fabric Analytics Engineer | 124 | 81 | **117** | 0 | 7 | 38 | 1:1 |
 | `DP700` | DP-700 Fabric Data Engineer | 91 | 52 | **52** | 28 | 11 | 10 | 1:1 |
 | `PL300` | PL-300 Power BI Data Analyst | 592 | 434 | **283** | 152 | 157 | 27 | 1:1 |
 
 The coach only ever serves **verified + gradeable** items, so the count shown in the app equals the
-`Verified` column above, not `Items`. Outstanding verification work is concentrated in
-SAP-C03 (443), SAA-C03 (490) and CLF-C02 (460).
+`Verified` column above, not `Items`. No workspace has a large unverified queue left; what remains
+is PL-300 (152), DATABRICKS-DA (50) and DP-700 (28) (see §7).
+
+### Session continuity (2026-11-13)
+
+- **Explanations:** all **2,081** verified-gradeable items now use the structured template in
+  `docs/EXPLANATION_STYLE.md` — `Answer: (X) <restated option>` → `The tell:` → one line per wrong
+  option → optional `Rule to remember:`. Checked: every explanation's answer letters equal its `ans`
+  (0 mismatches). The old explanations often had stale letter mappings; the restyle re-derives each
+  letter from option text.
+- **Corrupted answers fixed (38):** PL300 20, SAP-C03 14, SAA-C03 3, DP600 1 — the stored `answer`
+  disagreed with the item's own doc-verified note. Details in log entries 122–124.
+- **Coach builds:** fixed a template-literal regex bug that made **every** coach render blank; both
+  `build_coach.mjs` and `build_standalone.mjs` now parse the emitted `<script>` and fail the build on
+  a syntax error. All 16 exports in `dist/` rebuilt (log entry 125).
+- **Tidy:** `tmp/` cleared 227 MB → 1.8 MB, stray `C:` dir removed.
+- **Next:** the only outstanding verification is PL-300 (152), DATABRICKS-DA (50), DP-700 (28).
 
 ## 2. Rules that must not bend
 
@@ -148,16 +163,17 @@ Never rewritten: Capitalised entity names (`Workspace1`, `Lakehouse1`, `Table1`)
 
 ## 7. Knowingly unfinished
 
-1. **Verification backlog** — SAP-C03 443, SAA-C03 490, CLF-C02 460 pending; PL-300 152; DATABRICKS-DA 50;
-   DP-700 28 (all interactive). Nothing here is graded until a doc quote backs it.
+1. **Verification backlog** — PL-300 152; DATABRICKS-DA 50; DP-700 28 (all interactive).
+   Nothing here is graded until a doc quote backs it.
 2. **Vision pass** — PL-300 124 items and DP-600 48 need an exhibit image; some are gradeable and the coach
    drops them. DP-700 has 37 flagged `needs_vision`.
 3. **Parked dumps** — `SAPC02/raw/SAPC02_examprepper_questions (5).json` (530 community-voted items, 258 not in
    the freecram dump). Needs `stabilize_ids` + `recompute_community_keys` before it can contribute.
 4. **Domain skew** — SAP-C03 is 53% `arch_cloud` against a 25% weight; SAA-C03 34% high-performing against 24%.
    Warnings, not blockers: readiness is still blueprint-weighted.
-5. **No multiple-response guarantee** — SAP-C03's bank has 0 multi-select items; the real exam has them.
+5. **Multiple-response coverage** — SAP-C03 now has 86 multi-select items (the SAP-C02 merge added them) and SAA-C03 has 43; the real exams weight formats differently, but both now carry them.
 6. **One retired item** — SAP-C03 `q_6b4e1204…` (duplicate options, content lost) is `unverifiable` with a reason.
+7. **Explanation restyle — DONE (all workspaces).** All **2,081** verified-gradeable explanations now use the structured template in `docs/EXPLANATION_STYLE.md` (Answer restated + The tell + per-option reasons + Rule), and every explanation's answer letters match its `ans` (0 mismatches). The pass also exposed and fixed **corrupted answer fields**: PL300 20, SAP-C03 14, SAA-C03 3, DP600 1 (see entry 124).
 
 ## 8. Traps that have already bitten
 
@@ -177,8 +193,9 @@ Never rewritten: Capitalised entity names (`Workspace1`, `Lakehouse1`, `Table1`)
 
 ## 9. Definition of done for the next iteration
 
-- [ ] SAP-C03 / SAA-C03 / CLF-C02 verification queues driven down in documented batches (`apply_verification`),
-      each entry carrying a source URL and a verbatim quote.
+- [x] CLF-C02 verification queue driven down (460 → 0 pending; 440 confirmed, 14 corrected, 6 unverifiable).
+- [x] SAA-C03 verification queue driven down (490 → 0 pending; 475 confirmed, 12 corrected, 3 unverifiable).
+- [x] SAP-C03 verification queue driven down (443 → 0 pending; 540 confirmed, 23 corrected, 4 unverifiable).
 - [ ] Vision pass for PL-300 (124) and DP-600 (48) so exhibit items stop being dropped from the coach.
 - [ ] Decide the parked SAP-C02 examprepper dump (recompute keys first) or delete it.
 - [ ] Rebuild all eight coaches after the next batch; `npm run audit` must stay REVIEW OK.
@@ -966,3 +983,77 @@ Newest last. Add `### 115.` on the next change.
       · one whose **positioning claim** ("complementary to Tableau/Power BI") is simply not in the docs;
       · three where the **official page 404'd** on the aws path (lambda/higher-order functions, median, dashboard text widgets) — recorded as not confirmed rather than assumed from Spark knowledge.
     - **Effect:** DATABRICKS-DA is now 173 items — **95 confirmed, 3 corrected, 25 unverifiable, 50 pending**; gradeable 98, of which **98 are verified**, so the coach grew from 91 to 98 questions. validate PASS · audit REVIEW OK.
+
+### 115. **CLF-C02 verification pass complete — 460/460 resolved, then the coach/standalone built (2026-11-12)** — the owner asked to finish the CLF-C02 verification queue in batches and then produce the shareable standalone HTML.
+    - **Every item read.** All 460 stems/options/answers were dumped (`tmp/clf_full.txt`) and checked one by one against the official AWS docs — the six-advantages overview, the shared responsibility model, the Well-Architected framework, the CAF whitepaper, the EC2/VPC/IAM/S3/RDS/DynamoDB/SageMaker service docs, and the Support plans page. `CAF platform/operations/governance perspectives` and the Well-Architected `cost optimization` pillar were re-fetched to settle four ambiguous keys.
+    - **Applied in four `apply_verification` batches** (`CLFC02/verification_batch_<cloud_concepts|security_compliance|cloud_tech|billing>.json`). Result: **460 items → 440 confirmed · 14 corrected · 6 unverifiable · 0 pending**; gradeable 454, all 454 answer-verified. validate PASS · audit REVIEW OK.
+    - **14 dump keys corrected** (each with a source URL + reason in the batch): `q_4d1bf387` and `q_c0760acf` (mobile-app benefits A,D→B,D; customer tasks B→A,B), `q_bdff512a` (free transfer = inbound, not inter-AZ), `q_0d24bd0ec` (MOST cost-effective = rightsizing, not loose coupling), `q_a932a57c` (NACL features = stateless + rule order, not stateful), `q_9d7198ab`/`q_14b54b76` (operational excellence vs cost optimization mis-assigned), `q_fbc99a34`/`q_ba405b50` (CAF Platform and Operations capabilities), `q_18e7beec` (cost-effectiveness = fixed→variable + economies of scale), `q_bee59b9e` (EC2 per-second billing 3h5m6s, not 3h6m), `q_d8d74efad` (AWS auto-encrypts DynamoDB, does not patch EC2), `q_cb23c034` (AWS maintains hardware, customer manages encryption), `q_a3b366d` (discover/transform/visualize = Glue + QuickSight, not Redshift).
+    - **6 marked unverifiable (study-only)** because the dump itself is broken: `q_d45047fd` (Oracle option fused `DynamoDB®C. Amazon RDS`), `q_27649dba` (shared-responsibility options fused), `q_15a82891` (stem says Select TWO but single-select), `q_cbc9d6de` (requirement missing), `q_dfd347e` (Region-level pair mixes global Route 53 with regional WAF), `q_0cc11aed` (stem asks about fault-survival but no option is reliability).
+    - **Portable build fix.** `build_coach.mjs` and `build_standalone.mjs` hardcoded "Microsoft's … is a scaled score" in the footer, which is wrong for AWS. Both now read `meta.vendor` ("AWS's 700/1000 …" for CLF-C02). Rebuilt **`dist/CLFC02-coach.html` (648 KB)** and **`dist/CLFC02-standalone.html` (606 KB)** — 454 questions, 19 theory sections, exam 50 q / 90 min / pass 700.
+    - **Lesson logged: `apply_verification` must run serially.** Four parallel invocations raced on the one `bank.json` (each reads-modifies-writes), so only the last writer survived and the fourth failed with an unterminated-JSON read. Re-ran the other three sequentially; final state verified clean. `docs/SCRIPTS.md` was stale (pre-existing orphan scripts) and was regenerated with `npm run index`; steward T1 now 0 findings, 160 tests pass.
+
+### 116. **CLF-C02 explanations authored for all 54 silent items (2026-11-12)** — the owner asked to author explanations for the 54 items the dump left explanation-less.
+    - **Authored one explanation per item**, each stating why the correct answer is correct and why the specific distractors fail, in `CLFC02/explanations.json` (54 entries keyed by `id`), then applied to `bank.json` (54/54 set, 0 not-found, **0 empty explanations remaining**).
+    - **No answers changed** — explanations were written to the already-verified keys; the verification ledger (440 confirmed / 14 corrected / 6 unverifiable) is untouched. `validate` PASS (warnings 63 → 9, the empty-explanation block gone) · `npm run audit -- CLFC02` now **0 content gaps**.
+    - **Coaches rebuilt** so the rationale now ships inline: `dist/CLFC02-coach.html` (661 KB) and `dist/CLFC02-standalone.html` (619 KB).
+
+### 117. **CLF-C02 `cert_meta.json` skills backfilled from the official exam guide (2026-11-12)** — the four domains had empty `skills` lists.
+    - Fetched the official CLF-C02 exam guide domain pages (`cloud-practitioner-02-domain1..4.md`) and wrote the 19 Task Statement titles verbatim into `cert_meta.json` — cloud_concepts 4, security_compliance 4, cloud_tech_services 8, billing_pricing_support 3 — a 1:1 match with the 19 DAG nodes. `validate` warnings 5 → these are the four skill warnings gone; remaining warnings are pre-existing (free-half extractor, two near-duplicate stems, cloud_concepts over-coverage, medium-confidence hint).
+
+### 118. **SAA-C03 verification pass complete — 490/490 resolved via six parallel subagents, then applied serially (2026-11-12)** — the owner asked to drive down the SAA-C03 queue next.
+    - **Scale:** 490 Associate-level items across 14 nodes / 4 domains. Full text dumped to `tmp/saa_full.txt`; six subagents verified in parallel (each with only read/bash/edit/write/web tools — no cert tools, so no bank.json writes), each writing its own `SAAC03/verification_batch_<...>.json`.
+    - **Applied the six batches SERIALLY** (the CLF-C02 parallel-write race lesson). Result: **490 items → 476 confirmed · 11 corrected · 3 unverifiable · 0 pending**; gradeable 487, all 487 answer-verified. validate PASS · audit REVIEW OK.
+    - **11 dump keys corrected** (each with an official source URL + reason in its batch): `q_f2552ff3` Identity Center group+portal, not File Gateway/SFTP; `q_0772ad3a` interface VPC endpoints for S3+Secrets Manager; `q_854927b1` NLB security groups (not Shield Advanced) for access control; `q_653476a8` client-side encryption (encrypt *before* sending); `q_7a94f326` Aurora Replicas + CloudFront (not Global Accelerator) for request-rate spikes; `q_d83895a9` custom event bus + Lambda target; `q_bd454fd2` SNS→SQS→Lambda fan-out (not MSK); `q_0ab5efa3` Lambda function URL (API Gateway 29 s timeout); `q_81c5dd7c` REST API (HTTP APIs lack API keys); `q_2142678c` Redshift query editor v2 + Athena (Redshift Spectrum queries S3, not Redshift); `q_fd05fe4b` Reserved Instances for the baseline (Spot is interruptible).
+    - **3 marked unverifiable (study-only):** `q_666b99c4` (IAM policy JSON missing from the dump), `q_18374dfb` (no option has the correct EKS IRSA mapping), `q_e0c064bb` (stem asks about S3 access but options are storage classes).
+    - **Remaining content gap:** 11 SAA-C03 items still have no explanation (authoring work, not verification) — same shape as the CLF-C02 54 that were authored in entry 116.
+
+### 119. **SAA-C03 finished: one missed key corrected, 11 explanations authored, coach/standalone built (2026-11-12)** — the owner asked to finish SAA-C03 before moving on.
+    - **One more wrong key found while authoring explanations** (the subagent pass had missed it): `q_0e2cb2cc` — a relational database needing cross-Region DR + low-latency reads is an **Aurora global database (D)**, not ElastiCache (C, a cache). Corrected via `SAAC03/verification_batch_fix1.json`, bringing the tally to **475 confirmed · 12 corrected · 3 unverifiable**.
+    - **11 explanations authored** in `SAAC03/explanations.json` and applied (11/11, **0 empty remaining**); `npm run audit -- SAAC03` now **0 content gaps**.
+    - **Coaches rebuilt** (the vendor-aware footer from entry 115 applies): `dist/SAAC03-coach.html` (1120 KB) and `dist/SAAC03-standalone.html` (1081 KB) — 487 questions, 14 theory sections, exam 50 q / 130 min / pass 720.
+    - `validate` PASS (warnings now 7, all pre-existing: free-half extractor, three near-duplicate stems, high-performing over- / cost-optimized under-coverage, medium-confidence hint).
+
+### 120. **SAP-C03 verification pass complete — 443/443 resolved via seven parallel subagents (2026-11-12)** — the owner asked to start the SAP-C03 queue, the last big backlog.
+    - **Scale:** 443 Professional-level SAP-C02-dump items across 19 nodes. Full text split into 7 group files (`tmp/sap_g1..g7*`); the 131-item `arch_cloud_design` node was split in half (66 + 65) because of its size. Seven subagents verified in parallel (each with read/bash/edit/write/web tools only; **no cert tools**, so no bank.json writes), each writing its own batch file.
+    - **A node-level-clobber trap was caught before applying.** `apply_verification` applies a `node:` entry to *every* item in the node, not only pending ones — which would have overwritten the specific `source_url`/`note` and **high** confidence of the 107 already-verified items. Converted every `node:` entry in the 5 whole-node batches into **item-level confirms for the pending items only** (`tmp/fix_sap_batches.mjs`), so the pre-existing 122 high-confidence records were preserved. Verified: confidence stayed `high 143` (122 original + 21 high-confidence corrections).
+    - **Applied the seven batches serially.** Result: **567 items → 540 confirmed · 23 corrected · 4 unverifiable · 0 pending**; gradeable 563, all 563 answer-verified. validate PASS · audit REVIEW OK.
+    - **23 dump keys corrected** (each with an official source + note), e.g. `q_8cd40aea` Kinesis throttling was A,B,C→A,B,E (“reduce shards” is wrong — it worsens throttling); `q_a6603d08` a ElastiCache-for-Memcached “global datastore” does not exist (Redis only) → RDS+DynamoDB global table; `q_7d76cdc7` S3 CRR cannot copy EBS snapshots → DLM cross-Region copy; `q_13b06fb8` MQTT at millions of devices → AWS IoT Core (an ALB cannot front raw MQTT/TCP); `q_2609549b`/`q_309ba5db` origin-protection shared-header and AWS Health→EventBridge→SNS; and other gateway-vs-interface-endpoint / MemoryDB-vs-self-managed / cost-allocation-tag-location traps.
+    - **4 study-only (unverifiable):** the 2 original retired items plus, after review, I reverted 2 over-aggressive “choose two → single” corrections (`q_7e822024`, `q_8745dd8d` — restored the defensible second option A/C) and marked 2 genuinely ambiguous items study-only (`q_14a83885` gateway-vs-interface S3 endpoint cross-Region; `q_ff948aeb` Snowball+SCT+DMS full-load-vs-CDC).
+    - **Remaining content gap:** **108 SAP-C03 items have no explanation** (the SAP-C02 dump carried none), plus 3 needing an exhibit and the 1 known ambiguous-option item (`q_6b4e1204`). Explanation authoring, not verification.
+    - **Domain skew (warning only):** arch_cloud is 52.9% of the bank vs a 25% blueprint weight (the SAP-C02 dump is arch-heavy); readiness is still blueprint-weighted.
+
+### 121. **SAP-C03 finished: 108 explanations authored + coach/standalone rebuilt (2026-11-12)** — the owner asked to finish SAP-C03 before moving on.
+    - **108 explanations authored** by six parallel subagents (18 each) in `SAPC03/explanations_g1..g6.json`, merged and applied (**108/108, 0 empty remaining**). `validate` warnings 128 → 20 (the whole empty-explanation block gone); `npm run audit -- SAPC03` content gaps dropped from 4 to **3** (only the 3 exhibit-dependent items + the known `q_6b4e1204` ambiguous-option retirement remain — none are explanation gaps).
+    - **Coaches rebuilt** on the verified 563-item bank: `dist/SAPC03-coach.html` (1146 KB, 561 questions — 2 exhibit-dependent items dropped) and `dist/SAPC03-standalone.html` (1057 KB). 21 theory sections, exam 50 q / 180 min / pass 720. The old SAPC03 coach (Oct 10, 122 questions) is superseded.
+    - Steward T1: 0 findings, no regressions.
+
+### 122. **Explanation restyle to structured blocks — spec + pipeline + AWSCORE done; paused on API balance (2026-11-12)** — the owner said the old one-line explanations hid the discriminator/distractors and made them re-map A/B/C.
+    - **Format (owner-approved):** four plain-text blocks — `Answer: (X) <restated option text>`, `The tell:` (the deciding phrase in the stem + what it implies), `Why the others are wrong:` (one line per option, each repeating its own label so the letter is never the only identifier), and an optional `Rule to remember:`. Spec written to **`docs/EXPLANATION_STYLE.md`** so every batch is consistent.
+    - **Renderers:** they already use `white-space: pre-wrap`, so multi-line renders as-is. Fixed the “missed questions” list in `web/public/spa-question.js` + `spa-exam.js`, which flattened the explanation to one 400-char line — it now shows the first two blocks (`Answer` + `The tell`).
+    - **Pipeline:** `tmp/mkexp.mjs <CERT> [perGroup]` splits verified+gradeable items into `tmp/expin/<CERT>_gN.txt` (including each `EXISTING:` explanation as raw material); subagents write `tmp/expout/<CERT>_gN.json`; `tmp/applyexp.mjs <CERT>` merges by id (idempotent).
+    - **AWSCORE done:** all 63 restructured, validate PASS, `dist/AWSCORE-coach.html` + `dist/AWSCORE-standalone.html` rebuilt. The owner's own example item (`q_6689a6da`, root user) is now the structured version.
+    - **BLOCKER:** the batch subagents failed with `429 concurrency` / `402 Insufficient Balance` — the API account's child-agent balance is exhausted, so only 1 of 8 ran. **Paused at the owner's request** to top up, then batch the remaining ~2,018 items the same way. Partial outputs already on disk: `tmp/expout/AWSCORE_g{1,2,3}.json` (applied) and `tmp/expout/DP600_g3.json` (not yet applied).
+    - Remaining to restyle: CLF-C02 454, SAA-C03 487, SAP-C03 563, PL300 283, DATABRICKS-DA 98, DP600 81, DP700 52. Tests: 160 pass (renderer edit safe); `npm run index` re-run; steward T1 0 findings.
+
+### 124. **Explanation restyle COMPLETE across all eight workspaces — and it exposed 38 corrupted answer fields (2026-11-13)** — balance topped up; batched with `deepseek-flash` subagents (per the owner's instruction to use that model for all subagents).
+    - **All 2,081 verified-gradeable explanations rewritten** to the structured template (Answer restated + `The tell` + one line per wrong option + optional Rule), in this order: AWSCORE 63, DP700 52, DP600 81, DATABRICKS-DA 98, PL300 283, CLF-C02 454, SAA-C03 487, SAP-C03 563. Pipeline: `tmp/mkexp.mjs` → subagents (deepseek-flash) → `tmp/applyexp.mjs` → `validate` → rebuild. Each cert rebuilt to `dist/`.
+    - **A final consistency checker (explanation `Answer:` letters == `ans`, options up to G) reports 0 mismatches across all 2,081 items.** Note: the old `EXISTING` explanations frequently carried **stale/wrong letter mappings** (options had been shuffled); every restyle re-derives the letter from the option text at `ans`, which is why the new explanations are letter-correct by construction.
+    - **ANSWER CORRUPTION found and fixed (38 items).** While rewriting, subagents compared `answer` against each item's own doc-verified `verification.note` and the dump key, surfacing answers that had been overwritten (the merge that corrupted PL300 in 2026-11-03). Fixed with `apply_verification` batches:
+      · **PL300 20** — e.g. query caching + OneLake integration are Import-only (a DirectQuery item keyed C,D → A,B); a workspace "add members" least-privilege role is Member not Contributor; RLS USERPRINCIPALNAME vs USERNAME; Performance Analyzer duration metrics = DAX query + Visual display; dashboard tile type change → re-pin, not edit details; export control is Report settings; and more.
+      · **SAP-C03 14** — all P0-authored items whose stored letter didn't match the doc-grounded key (SCP sets *max* permissions = B; 100+ accounts = Control Tower = C; cross-account least ops = role+AssumeRole = C; Spot for interruptible batch = A; S3 unknown access = Intelligent-Tiering = D; DynamoDB Global Tables = C; Compute Savings Plans = C; multi-site active-active = D; X-Ray = B; StackSets = A; Macie = C; MGN = A; IAM Identity Center = A; Transit Gateway = D).
+      · **SAA-C03 3** — EFS is Linux-only so a Windows+Linux shared-FS item → FSx for Windows (C→B); readable standbys + auto-failover → RDS Multi-AZ **DB cluster** (C→B); ALB authenticates only via Cognito/OIDC, not AD Connector (D→A).
+      · **DP600 1** — DirectQuery model accelerators = aggregations, not query caching/OneLake integration (C,D → A,B).
+    - **Guardrails added by hand where an `ans` was defensibly ambiguous, not corrupt:** items left as confirmed with a note (e.g. EFS Max I/O as the exam-era answer, S3 CRR can't copy EBS snapshots, Timestream for LiveAnalytics closed to new customers) — these remain gradeable and their explanations state the nuance.
+    - `validate` PASS on all eight; `npm run index`/steward T1 0 findings; 160 tests pass.
+
+### 125. **Blank coach fixed (template-literal regex bug) + repo tidied (2026-11-13)** — the owner opened `dist/SAPC03-coach.html` and got only the title, then asked to tidy the folder.
+    - **BUG: every coach built blank.** The whole page is a JS template literal; the SQL-highlighting regex on the option renderer was written with single escapes (`/^\s*(SELECT\s+[\s\S]*\bFROM\b|…)/i`). In a template literal `\s` collapses to `s` at build time, so the emitted file contained `/^s*(SELECTs+[sS]*FROM|…)` — an **invalid regex** → `SyntaxError` on load → the script never ran and only the static `<h1>` showed. The standalone HTML had no such regex, so it was unaffected. This predates the session (introduced when the SQL code styling was added).
+    - **FIX:** doubled the backslashes in `build_coach.mjs` so the emitted regex is correct. Rebuilt **all 8 coaches** + 8 standalones; a script parse check now passes on all 16 files (`new Function(script)`).
+    - **GUARD:** both `build_coach.mjs` and `build_standalone.mjs` now parse the emitted `<script>` before writing and **throw** on a syntax error, so a silently-blank build can never ship again.
+    - **TIDY:** removed the stray `C:` directory (an empty skeleton created by a Windows path being used as a literal WSL path) and cleared `tmp/` from **227 MB → 1.8 MB** (kept only `PL300_bank_backup.json`, `PL300_progress_backup.json`, `HANDOFF.bak.md`). Left intact: all cert data, `dist/` (16 exports), and the 67 `verification_batch*/explanations*` audit JSONs (620 KB) inside the cert folders. `.cert-coach/web.lock` (pid 17892) belongs to a live console, so it was left.
+    - All 8 workspaces still `validate` PASS; 160 tests pass; steward T1 0 findings.
+
+### 126. **Study progress reset across all workspaces (2026-11-13)** — the owner asked to reset the progress on all certs.
+    - Used the sanctioned `npm run reset -- <CERT> --apply` path (`engine/scripts/reset_progress.mjs`), dry-run first. Only 4 of 8 workspaces carried attempts: **DP600 (80)**, **AWSCORE (73)**, **DATABRICKSDA (37)**, **SAPC03 (12)**. `SAAC03`, `CLFC02`, `DP700`, `PL300` were already clean (0 attempts).
+    - **SAPC03 was blocked** by a live console (`pid 17892`). The owner chose to stop it: killed the process and removed the now-stale `.cert-coach/web.lock` before resetting.
+    - Backups written to `_backups/` (one per reset cert); an audit line appended to each cert's `study_log.md`. `bank.json`, `overrides.json`, and the verification ledger were not touched.

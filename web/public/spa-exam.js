@@ -389,7 +389,10 @@ function renderExamResults(s) {
     if (a.explanation) {
       const why = document.createElement("div");
       why.className = "mock-row muted";
-      why.textContent = a.explanation.replace(/\s+/g, " ").slice(0, 400);
+      // Structured explanations are multi-line; in this compact list show only
+      // the first two blocks (Answer + The tell) rather than flattening them.
+      const brief = String(a.explanation).split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 2).join(" · ");
+      why.textContent = brief.length > 260 ? brief.slice(0, 257) + "…" : brief;
       body.append(why);
     }
   }

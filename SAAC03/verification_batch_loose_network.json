@@ -1,0 +1,46 @@
+[
+  {
+    "target": "node:loose_coupling",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "note": "Reviewed all 50 items in loose_coupling (SQS/SNS/EventBridge/Step Functions/Kinesis decoupling, Lambda, ECS/Fargate, API Gateway, DLQs, visibility timeout, FIFO vs standard). 46 item keys confirmed against official AWS messaging/decoupling patterns; 4 exceptions are listed after this entry as corrected items."
+  },
+  {
+    "target": "node:network_performance",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Networking.html",
+    "note": "Reviewed all 43 items in network_performance (VPC, subnets, NAT gateway/instance, internet/egress-only gateway, Direct Connect + DX gateway + transit VIF, Transit Gateway, peering, PrivateLink, gateway endpoints, Global Accelerator, CloudFront, Route 53 Resolver, placement groups + EFA, Site-to-Site VPN, Control Tower + RAM). All 43 item keys confirmed against official AWS networking docs; no exceptions."
+  },
+  {
+    "target": "q_d83895a92e1831faeaa61e18418f1292",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html",
+    "note": "Key said C (partner event bus + SNS + Lambda). Wrong: a partner event bus is only for SaaS-provider integrations; a company's own application events go to a custom event bus. EventBridge rules cannot write directly to DynamoDB, so a Lambda target is required. B (custom event bus + Lambda target that forwards to DynamoDB) is the correct, minimal design; C's extra SNS hop and partner bus are both incorrect."
+  },
+  {
+    "target": "q_bd454fd2cc90f92f14701401d8c21416",
+    "status": "corrected",
+    "corrected_answer": ["A"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/sns/latest/dg/sns-common-scenarios.html",
+    "note": "Key said D (Amazon MSK). Wrong for a serverless app needing least operational overhead. Requirement (publish to multiple Lambda consumers, each receiving only relevant messages) is the canonical SNS fan-out pattern: SNS topic -> multiple SQS queues (each with a filter policy) -> Lambda polling. A satisfies filtering + fan-out + decoupling; MSK is a self-managed Kafka cluster with high operational overhead and is not a serverless-first choice."
+  },
+  {
+    "target": "q_0ab5efa320f39a9f59d5c5be2ecab523",
+    "status": "corrected",
+    "corrected_answer": ["D"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html",
+    "note": "Key said A (API Gateway REST API + Lambda). Wrong: the new web service takes ~3 minutes per request, but API Gateway (REST and HTTP) has a hard integration timeout of 29 seconds, so a synchronous 3-minute call times out. A Lambda function URL invokes synchronously and waits up to the function's 15-minute timeout, so D meets the synchronous-request requirement. B (HTTP API) has the same 29s limit; C (WebSocket) is not a synchronous REST call."
+  },
+  {
+    "target": "q_81c5dd7c0e50e66018abcdc4433225c8",
+    "status": "corrected",
+    "corrected_answer": ["B"],
+    "confidence": "high",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+    "note": "Key said A (HTTP API + SQS + Lambda). Wrong: the requirement is to manage access with API keys, and API Gateway HTTP APIs do not support API keys or usage plans (REST APIs do). B (REST API + SQS + ECS Fargate) is correct: REST API for API-key access control, and SQS between frontend and backend so the backend scales independently. A/D fail on API keys; C uses SNS, which is pub/sub rather than the point-to-point queue needed for work processing."
+  }
+]

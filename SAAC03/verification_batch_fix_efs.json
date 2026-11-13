@@ -1,0 +1,12 @@
+[
+ {
+  "target": "q_fdb0fade1001992182e244e008ea5eca",
+  "status": "corrected",
+  "corrected_answer": [
+   "B"
+  ],
+  "confidence": "high",
+  "source_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+  "note": "Key C (EFS Max I/O) is wrong: Amazon EFS is NFSv4 and Linux-only, so Windows EC2 instances cannot mount it. The workload runs on both Windows and Linux instances needing the same shared files, so FSx for Windows File Server (SSD) is required (SMB for Windows, mountable from Linux). Corrected to B."
+ }
+]

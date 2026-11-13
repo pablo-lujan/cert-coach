@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q_ddb68fa9fbdbb3184817bef861537800",
+    "explanation": "Amazon EFS is a POSIX-compliant, fully managed shared file system that can be mounted read/write by Linux instances across multiple Availability Zones, and its Max I/O performance mode provides the highest aggregate throughput and IOPS for large-scale parallel workloads such as big data analytics, trading a small increase in latency for that throughput. The General Purpose mode in option B is optimized for latency-sensitive workloads and does not scale throughput as high, so it is the wrong fit for a high-throughput cluster. EBS in option A is also wrong because a single EBS volume cannot be attached to many instances across AZs in this way."
+  },
+  {
+    "id": "q_01dc884961a9e9064f1dec9ad6db9bf1",
+    "explanation": "When a member account accepts an invitation to join an organization, AWS automatically creates an OrganizationAccountAccessRole in each member account with a trust policy that lets the management account assume it, so the architect only needs to grant the management account permission to assume that role. Option A places the role in the management account, which is the wrong direction: the role must live in the member account and be assumed by the management account, not the other way around."
+  },
+  {
+    "id": "q_0a5a8c11acaa133e436adecb524a09d9",
+    "explanation": "AWS Directory Service for Microsoft Active Directory (AWS Managed Microsoft AD) is a full managed Active Directory that supports trust relationships and multi-factor authentication, while Simple AD is a lightweight Samba-based directory that does not support MFA. Using a managed Amazon WorkSpaces desktop to perform domain security configuration tasks satisfies the managed-services preference, whereas launching a self-managed EC2 instance for that administration adds operational overhead."
+  },
+  {
+    "id": "q_0c7e3bac7afb73b0e58fbf6a7fbb1a51",
+    "explanation": "The awsvpc network mode gives each ECS task its own elastic network interface, which allows security groups to be attached directly to tasks and is required for task-level network isolation, and IAM roles for tasks grant least-privilege credentials without embedding them in the container. Option C applies security groups and IAM roles at the EC2 instance level, which is broader than task-level least privilege and cannot provide per-task permissions the way task roles and task security groups can."
+  },
+  {
+    "id": "q_1871202696270576d376f3012baea569",
+    "explanation": "The security team needs read-only access to every member account, so the architect should create a dedicated read-only IAM role in each member account and establish a trust relationship that lets the security account assume that role. Using the OrganizationAccountAccessRole itself, as in options A and B, would grant full AdministratorAccess, which violates the read-only requirement."
+  },
+  {
+    "id": "q_1e892b972b47b0c3e8d70757ec1f30b9",
+    "explanation": "An IAM user is created in the management account, and least-privilege cross-account roles are created in each member account with trust policies that allow that user to assume them, which is the standard way to delegate cross-account administration. Option A is wrong because IAM groups are account-local: you cannot add an IAM user from the management account to an IAM group that exists in a member account."
+  },
+  {
+    "id": "q_1fab99f6756ac172f8efc5b3fa21f446",
+    "explanation": "The developers assume an IAM role via SAML federation, and the role's IAM policy should carry a deny statement with a StringNotEquals condition comparing the resource's DevelopmentUnit tag to aws:PrincipalTag/DevelopmentUnit, so each developer can act only on resources tagged with their own unit. Option A tries to enforce this with an SCP, but SCPs are guardrails that filter permissions account-wide and do not grant or refine per-resource access, and an allow-only SCP cannot produce the needed per-tag restriction."
+  },
+  {
+    "id": "q_51f1b2cc2a4b9ed789ff2f77f92f963b",
+    "explanation": "Centralized billing and management is achieved by creating a management account, deploying AWS Organizations, and inviting the existing accounts, while identity federation with temporary credentials comes from AWS IAM Identity Center connected to Azure Active Directory and permission sets attached to groups and accounts. Option D instead configures IAM with AWS Managed Microsoft AD in each account, which provides directory-based authentication but not the centralized, temporary-credential federation the company asked for."
+  },
+  {
+    "id": "q_7aeb96c133fc321215de2a36fee4c7bb",
+    "explanation": "A custom IAM Identity Center permission set that limits access to an S3 prefix keyed on ${aws:PrincipalTag/userName} gives each data scientist access only to their own path, and CloudTrail S3 data events delivered to S3 and queried with Athena provide per-document access reporting. Option C grants a broad read and write role to the whole bucket without per-user path isolation, so it fails the requirement that users access only their own work."
+  },
+  {
+    "id": "q_9133094a6c0e4f1c55eb6deb13102015",
+    "explanation": "AWS Client VPN is the service for giving remote users secure, authenticated VPN access to a VPC, and it can integrate with AD DS through an AD Connector directory, with MFA enabled on that directory for VPN authentication. Option A uses a Site-to-Site VPN connection, which is meant for linking an on-premises network to a VPC, not for individual remote users, and a WorkSpaces client is not a VPN client."
+  },
+  {
+    "id": "q_9cdacb9e6770456ff3f3ce5c3fb55044",
+    "explanation": "For SAML federation to work, the IAM role trust policy must name the SAML provider as its principal, the IdP must emit assertions that map users or groups to the correct IAM roles, and the portal must call STS AssumeRoleWithSAML passing the SAML provider ARN, the role ARN, and the assertion. Option C is a distractor because SAML federation is driven by roles and the IdP, not by IAM user permission policies, and an IAM user's policy has no role in allowing SAML federation for that user."
+  },
+  {
+    "id": "q_db0ee6fdd6c5ca626442b204bf5b3258",
+    "explanation": "An API Gateway Lambda authorizer can validate OAuth tokens issued by a third-party identity provider, and requiring it on all routes lets the web app simply pass the token in the Authorization header. Options A and C point to AWS IAM Identity Center, which is for AWS-managed SSO users rather than arbitrary third-party OAuth tokens, so it does not fit the company's existing token-based identity provider."
+  },
+  {
+    "id": "q_e2b6ec936f911944e724160fa795b23f",
+    "explanation": "A deny-unless-MFA policy only works when the principal's credentials actually carry MFA context, which is obtained by calling STS GetSessionToken with the MFA device and then using the returned temporary credentials, so the policy is attached to the group and the temporary credentials are placed in a CLI profile. Option D sends the long-lived access keys directly, but those keys have no MFA context, so the deny-unless-MFA condition would block every request rather than enforce MFA."
+  },
+  {
+    "id": "q_e3230fc28307dc058ec2c5d7249860cb",
+    "explanation": "Because the project account is deliberately outside the AWS organization, an IAM policy with conditions restricting instance type to t3.small and region to us-east-2 is attached to the roles and groups the developers use. Option A uses an SCP, but SCPs are an AWS Organizations feature and cannot be applied to an account that is not part of an organization."
+  },
+  {
+    "id": "q_f406e71855a391926d22257def1756bb",
+    "explanation": "The standard cross-account CloudWatch Logs pattern is a Kinesis Data Stream in the central logging account, a per-log-group subscription filter in each member account that writes to that stream under an IAM role granting CloudWatch Logs permission, and a Lambda function in the central account that normalizes and forwards the logs. Options C and F use SQS, which is not the right scalable streaming ingestion path for high-volume log data, and option A normalizes in the member accounts instead of centrally."
+  },
+  {
+    "id": "q_3f8df8d5d68e8a66737e59a36b4ed591",
+    "explanation": "AWS Secrets Manager stores credentials with separate secrets for QA and production, supports automatic rotation for RDS databases, and lets the Lambda function reference the secret by environment variable without embedding credentials in code. Option B uses Parameter Store, which does not provide built-in automatic password rotation, and option D uses S3, which is not a secrets store and offers no rotation."
+  },
+  {
+    "id": "q_43f4e152b475e623cdd8820911197cae",
+    "explanation": "Secrets Manager stores the production credentials as a secret encrypted with a customer-managed KMS key, supports automatic rotation, and allows fine-grained permission control so the Lambda execution role can read the secret while the key and secret are restricted to the IT security team. Option B relies on Parameter Store SecureString, which has no automatic rotation, and option A stores credentials in Lambda environment variables, which cannot be restricted so that only the IT security team holds the key while the function still runs."
+  },
+  {
+    "id": "q_5ae76a8d5320e732764ebe8d176163fa",
+    "explanation": "An organization trail created in the management account and deployed to all accounts in the organization centrally captures every account's API activity in all Regions into a single new S3 bucket with versioning, MFA delete, and encryption, giving the least operational overhead. Option A creates a trail per member account, which multiplies the management burden, and option B uses an existing bucket and a trail that is not applied across the whole organization."
+  }
+]
