@@ -165,10 +165,11 @@ Operator scripts, not part of the study loop. All deterministic — none calls a
 | Script | What it does |
 |---|---|
 | `engine/scripts/reset_progress.mjs <CERT>` | Zero a cert's attempts. Dry run by default; `--apply` writes, backs up to `_backups/`, and refuses while a console holds that cert (`npm run reset -- DP600`). |
-| `engine/scripts/apply_vision.mjs <CERT>` | Apply a reviewed `vision_pass.json` to `bank.json`, turning image-only items into gradeable ones. |
-| `engine/scripts/download_assets.mjs <CERT>` | Cache exhibit images locally for a vision pass. |
-| `engine/scripts/make_contact_sheets.py` | Build image contact sheets so exhibits can be reviewed quickly. |
+| `engine/tools/dump-repair/apply_vision.mjs <CERT>` | Apply a reviewed `vision_pass.json` to `bank.json`, turning image-only items into gradeable ones. |
+| `engine/tools/dump-repair/download_assets.mjs <CERT>` | Cache exhibit images locally for a vision pass. |
+| `engine/tools/make_contact_sheets.py` | Build image contact sheets so exhibits can be reviewed quickly. |
 | `engine/scripts/scripts_index.mjs` | Regenerate `docs/SCRIPTS.md`; `--check` fails when it is stale (`npm run index`). |
+| `engine/scripts/audit_material.mjs` | Read-only material review (`npm run audit`). `--write-status` refreshes the generated STATUS tables in `AGENTS.md` and each `<CERT>/CONTEXT.md`; `--check-status` fails when one is stale — the same check steward runs as `docs-drift`. |
 | `engine/scripts/steward.mjs` | Tier-1 checks. `--fast` runs in `npm test`; `npm run steward` is the full set; `--seed` freezes the baseline; `--selftest` proves the detectors fire. |
 
 ### Add or switch a certification
@@ -273,13 +274,17 @@ Console behaviour you should expect:
 
 ## Share it: one-file coaches
 
-Two generators produce a single HTML file a colleague can double-click — no Node, no server, no
+One generator produces a single HTML file a colleague can double-click — no Node, no server, no
 network, no account. Progress lives in that browser's `localStorage`.
 
 ```powershell
-node engine/scripts/build_coach.mjs DP700        # full coach  -> dist/DP700-coach.html
-node engine/scripts/build_standalone.mjs DP700   # test+drill  -> dist/DP700-standalone.html
+node engine/scripts/build_coach.mjs DP700        # -> dist/DP700-coach.html
 ```
+
+That script is only a **packer**: it reads the cert's data and assembles it with the page assets in
+`export/coach/` (`shell.html`, `app.css`, `app.js`). The client is a real file, not a string inside a
+JavaScript template literal, and `tests/coach-export.test.mjs` builds the page and actually answers a
+question in it.
 
 The **coach** carries four tabs: Path (probe → readiness/coverage/retention → weakest topics),
 Practice (real spaced repetition), Theory (every section with its official source), and Test
@@ -320,9 +325,18 @@ what is missing.
   prompts/                 researcher, mermaid-maker, svg-maker
 engine/                    the pure cert engine (no pi/web coupling)
   core/cert-core.mjs       shared selection/grading/readiness (TUI + web)
-  scripts/                 ingest, validate, verify, gap-queue, theory, bundle, export
+  core/text-repair.mjs     pure repairs for text a scraper destroyed
+  scripts/                 runtime + pipeline: ingest, validate, verify, gap-queue,
+                           theory, coach export, steward, audit, script index
+  tools/dump-repair/       one-shot repairs of a damaged dump (SQL text, ids, examprepper)
+  tools/authoring/         one-shot bank edits (review marks, shuffles, override consolidation)
+  tools/                   misc (OpenRouter config, contact sheets, private export)
   extractor.js             browser extractor template ({{CERT}} injected by cert_setup)
   run-script.mjs           cert_run runner (no pi dependency)
+export/coach/              the single-file coach page, as real files (not a string literal)
+  shell.html               the page skeleton; build_coach.mjs fills five placeholders
+  app.css                  the stylesheet
+  app.js + app-views.js    the client: logic/state, then the five views and boot
 server/                    web console server (server-owned StudyLoop, SSE, auth)
 public/                    study SPA (Study, Path, Dashboard, Theory, Logs, chat)
   app.js                   wiring: boot, fetch, submit/next, events, listeners
@@ -477,9 +491,8 @@ node engine/scripts/build_theory.mjs DP600
 node engine/scripts/verify_queue.mjs DP600
 node engine/scripts/apply_verification.mjs DP600 DP600/verification_pass1.json
 
-# the shareable one-file builds
-node engine/scripts/build_coach.mjs DP700
-node engine/scripts/build_standalone.mjs DP700
+# the shareable one-file build
+node engine/scripts/build_coach.mjs DP700        # assets live in export/coach/
 
 # cert-specific research/verification tooling (kept with its workspace)
 node SAPC03/merge_research.mjs          # fold research into theory + bank

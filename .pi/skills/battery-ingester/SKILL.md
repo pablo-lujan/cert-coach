@@ -10,7 +10,7 @@ Read the **certification-coach** skill §1.4–§1.6 and §8.
 ## Pipeline
 
 1. **Extract (user-run, browser):** `<CERT>/extractor.js` → one `<CERT>_questions.json` in `raw/`. 
-1b. **Single-file HTML simulators:** `node engine/scripts/import_embedded_bank.mjs <CERT> <file.html>`
+1b. **Single-file HTML simulators:** `node engine/tools/dump-repair/import_embedded_bank.mjs <CERT> <file.html>`
    - these carry `{"bank":[...]}` inside a `<script>` tag with base64 exhibits;
    - writes exhibits to `<CERT>/vision_assets/<item id>/NN.png` and a plain-text stem;
    - items with no answer key are emitted without `answer` (study-only, never graded);

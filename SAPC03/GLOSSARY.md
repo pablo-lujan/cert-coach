@@ -64,7 +64,7 @@ style). Left column is the code; middle is what it means; right is the exam doma
 | `cert_meta.json` | The official blueprint: domains, weights, exam facts |
 | `dag.json` | The 21 concept nodes and their dependencies (machine names above) |
 | `theory.md` | Deep theory — 21 sections, one per node, each citing an official AWS page |
-| `bank.json` | 111 questions with verified answers (the drill bank) |
+| `bank.json` | 567 questions (563 verified), the drill bank |
 | `progress.json` | Your attempts, boxes, due dates — **owned by the coach, never hand-edited** |
 | `study_log.md` | Append-only record of every question asked and answered |
 | `STUDY_PATH.md` | The ordered route: prerequisites → the five roots → breadth by weight |

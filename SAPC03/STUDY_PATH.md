@@ -69,6 +69,27 @@ your first probe missed.
 **Done when:** coverage ≥ 80% of the gradeable bank *and* blueprint-weighted accuracy
 ≥ 85%, with no node below 60%.
 
+### Video for this phase — the Udemy course, used per node
+
+`UDEMY-PLAN.md` carries the dated schedule and the three integration rules.
+**The node→lecture table is generated, not copied:** open `research/udemy-mapping.md`
+§ *Coverage by node* — it lists, for every node, its lecture numbers, its total minutes and
+a coverage verdict, and lists the 21 SAP-C03 additions the course does not teach
+(`responsible_ai` and `network_cost` have no lecture at all).
+
+Three consequences, in weight order:
+
+- **Domain 3 (15 %) is 32 minutes of video for four nodes** — finish it from `theory.md` and
+  the bank, do not wait for the course.
+- **`ai_ml_integration` reads "covered" and is not** — Bedrock is 3 min (174), SageMaker 3
+  (182). AgentCore, Knowledge Bases, RAG and Guardrails: docs only.
+- **Domain 2's `responsible_ai` has no lecture.** R5 in Phase 1 is the whole teaching, and
+  Guardrails / AgentCore Identity come from the AWS docs.
+
+**Rule:** a lecture is done only when that node's items have been answered. The course is
+written for SAP-C02; where it and an official doc disagree, the doc wins.
+
+
 ---
 
 ## Labs (Phase 0 and Phase 1)

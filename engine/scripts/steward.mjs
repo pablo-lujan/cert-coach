@@ -85,6 +85,46 @@ const CHECKS = {
     return out;
   },
 
+  /**
+   * Documentation must match the data and the tree.
+   *  · a generated STATUS block that disagrees with bank/dag is a **regression**:
+   *    a lying count is worse than a stale tree, and prose drifts silently;
+   *  · a path named in a doc that no longer exists is a **note** (README rot).
+   */
+  "docs-drift"() {
+    const out = [];
+    try {
+      execFileSync(process.execPath, [path.join(HERE, "audit_material.mjs"), "--check-status"], { cwd: ROOT, stdio: "pipe" });
+    } catch {
+      out.push({
+        id: "docs-drift",
+        file: "AGENTS.md",
+        message: "generated STATUS block is stale (run: node engine/scripts/audit_material.mjs --write-status)",
+        severity: "regression",
+      });
+    }
+    const docs = ["README.md", "HANDOFF.md", "AGENTS.md"];
+    for (const dir of ["docs", ".pi/skills"]) {
+      const abs = path.join(ROOT, dir);
+      if (!fs.existsSync(abs)) continue;
+      for (const name of fs.readdirSync(abs, { withFileTypes: true })) {
+        const rel = name.isDirectory() ? `${dir}/${name.name}/SKILL.md` : name.name.endsWith(".md") ? `${dir}/${name.name}` : null;
+        if (rel && fs.existsSync(path.join(ROOT, rel))) docs.push(rel);
+      }
+    }
+    // Only paths that promise a real file: no wildcards, no placeholders.
+    const PATH_RE = /`((?:engine|web|tests|docs|sim|steward|\.pi)\/[^`\s)]+?\.(?:mjs|js|ts|md|json|ps1|py|html|css))`/g;
+    for (const rel of new Set(docs)) {
+      const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const m of src.matchAll(PATH_RE)) {
+        const p = m[1];
+        if (/[*…<>{}]/.test(p) || fs.existsSync(path.join(ROOT, p))) continue;
+        out.push({ id: "docs-drift", file: rel, message: `names a path that does not exist: ${p}`, severity: "note" });
+      }
+    }
+    return out;
+  },
+
   /** Every non-test script states its purpose in the header. */
   purpose(files) {
     const out = [];
@@ -164,8 +204,8 @@ function runChecks({ onlyFast = false } = {}) {
     try { corpus[rel] = fs.readFileSync(path.join(ROOT, rel), "utf8"); } catch { /* unreadable */ }
   }
   const order = onlyFast
-    ? ["index", "paths", "secrets"]
-    : ["index", "paths", "secrets", "purpose", "size", "fn-size", "orphan", "spawn"];
+    ? ["index", "paths", "secrets", "docs-drift"]
+    : ["index", "paths", "secrets", "docs-drift", "purpose", "size", "fn-size", "orphan", "spawn"];
   const findings = [];
   const executed = [];
   for (const id of order) {
@@ -300,5 +340,5 @@ if (atTriage) {
   for (const [k, d] of Object.entries(disp)) if (d === "accepted") console.log(`    - ${k}`);
 }
 
-console.log(`\nNot checked: ${["exec-class", "docs-drift", "t2-rubric", "t3-architecture"].join(", ")} (see docs/STEWARD.md)`);
+console.log(`\nNot checked: ${["exec-class", "t2-rubric", "t3-architecture"].join(", ")} (see docs/STEWARD.md)`);
 process.exit(regressions.length ? 1 : 0);

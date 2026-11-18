@@ -12,7 +12,7 @@
   },
   "scripts": {
     "start": "node web/server/main.mjs",
-    "test": "node --test tests/core.test.mjs tests/server.test.mjs tests/web.test.mjs tests/chat.test.mjs tests/provider-key.test.mjs tests/mock.test.mjs tests/exam.test.mjs tests/retention.test.mjs tests/pool-exhaustion.test.mjs tests/sim.test.mjs tests/spa.test.mjs tests/spa-store.test.mjs tests/spa-interactive.test.mjs tests/spa-render.test.mjs tests/ingest.test.mjs tests/validate.test.mjs tests/extractor.test.mjs tests/examprepper-parse.test.mjs tests/text-repair.test.mjs && node engine/scripts/steward.mjs --fast",
+    "test": "node --test tests/core.test.mjs tests/server.test.mjs tests/web.test.mjs tests/chat.test.mjs tests/provider-key.test.mjs tests/mock.test.mjs tests/exam.test.mjs tests/retention.test.mjs tests/pool-exhaustion.test.mjs tests/sim.test.mjs tests/spa.test.mjs tests/spa-store.test.mjs tests/spa-interactive.test.mjs tests/spa-render.test.mjs tests/coach-export.test.mjs tests/ingest.test.mjs tests/validate.test.mjs tests/extractor.test.mjs tests/examprepper-parse.test.mjs tests/text-repair.test.mjs tests/udemy-extractor.test.mjs && node engine/scripts/steward.mjs --fast",
     "pack:check": "npm pack --dry-run",
     "test:e2e:chrome": "node tests/e2e-chrome.mjs",
     "test:package": "node tests/package-smoke.mjs",
@@ -25,7 +25,8 @@
     "reset": "node engine/scripts/reset_progress.mjs",
     "index": "node engine/scripts/scripts_index.mjs",
     "sim:b": "node sim/run.mjs --persona b --cert DATABRICKSDA --seeds 60 --questions 50 --sessions 2",
-    "audit": "node engine/scripts/audit_material.mjs"
+    "audit": "node engine/scripts/audit_material.mjs",
+    "status": "node engine/scripts/audit_material.mjs --write-status"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "^1.0.3",
@@ -36,6 +37,7 @@
   "files": [
     "web/bin/",
     "engine/",
+    "export/",
     "web/server/",
     "web/public/",
     "web/prompts/",

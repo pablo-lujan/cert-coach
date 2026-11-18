@@ -22,7 +22,7 @@ Anything that reads like taste is out of scope until Tier 2.
 | Tier | Nature | Oracle | Runs | Blocks |
 |---|---|---|---|---|
 | **T1** (this spec) | deterministic checks | the code itself | every `npm test` | **yes** |
-| T2 | rubric-judged prose | versioned `steward/rubric.md` | weekly / pre-release | no |
+| T2 | rubric-judged prose | a versioned T2 rubric (planned, not built) | weekly / pre-release | no |
 | T3 | architectural | you | milestone | no |
 
 The ratio matters: make as much as possible a rule with a threshold, so the
@@ -47,7 +47,7 @@ Every check produces `{id, file, line?, message, severity, fix}`. Severity is
 | `spawn` | scripts under `engine/` must not spawn a model | regression if they do | keeps the deterministic core auditable |
 | `paths` | no absolute machine paths in shipped files | regression | breaks the colleague's install |
 | `secrets` | no `sk-…`-shaped strings outside config | regression | leak prevention |
-| `docs-drift` | documented file tree matches reality | note | README rot |
+| `docs-drift` | generated STATUS blocks match bank/dag (regression) · paths named in docs exist (note) | blocks on a stale count | prose drifts silently |
 
 Tests are exempt from `purpose` only. Nothing is exempt from `secrets` or `paths`.
 
@@ -75,7 +75,7 @@ these N checks"*, or it is indistinguishable from "I did not look".
 
 ## 5. Canaries (agreed 2026-10-26)
 
-`steward/canaries.json` lists planted, clearly-marked defects (a dead export, an
+A `canaries.json` (planned) would list planted, clearly-marked defects (a dead export, an
 over-long function, a doc-code mismatch). After each run the steward asserts each
 canary **was** flagged.
 
@@ -118,8 +118,8 @@ ledger, the canaries, or this spec.
 
 | Piece | State |
 |---|---|
-| `engine/scripts/steward.mjs` | **done** — 8 checks: `index`, `paths`, `secrets`, `purpose`, `size`, `fn-size`, `orphan`, `spawn` |
-| `--fast` subset in `npm test` | **done** — `index`, `paths`, `secrets` (cheap and unambiguous) |
+| `engine/scripts/steward.mjs` | **done** — 9 checks: `index`, `paths`, `secrets`, `docs-drift`, `purpose`, `size`, `fn-size`, `orphan`, `spawn` |
+| `--fast` subset in `npm test` | **done** — `index`, `paths`, `secrets`, `docs-drift` (cheap and unambiguous) |
 | `npm run steward` | **done** — full T1 |
 | `--seed` baseline | **done** — `steward/baseline.json`, 51 findings / 40 keys |
 | Ledger + dispositions | **read** only — `steward/ledger.jsonl` is honoured; no writer yet |

@@ -1,0 +1,320 @@
+/* ── cert-coach single-file app ────────────────────────────────────────
+ * First of two inlined halves (see app-views.js for the views). Inlined verbatim by
+ * engine/scripts/build_coach.mjs, after the DATA block it reads. Kept as a real
+ * file so it can be linted and driven by a DOM test (tests/coach-export.test.mjs)
+ * instead of hiding inside a template literal.
+ */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, cls, txt) => { const n = document.createElement(t); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const KEY = "cc_" + DATA.cert + "_coach_v1";
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
+const DAY = 86400000;
+const domName = (id) => DATA.domains.find((d) => d.id === id)?.name || id;
+const domOf = (id) => DATA.domains.find((d) => d.id === id);
+const nodeOf = (id) => DATA.nodes.find((n) => n.id === id);
+const byId = new Map(DATA.items.map((q) => [q.id, q]));
+const withOrder = (it) => Object.assign({}, it, { o: shuffle(it.o) });
+
+/* ── state ─────────────────────────────────────────────────────────── */
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.items) return raw;
+  } catch {}
+  return { items: {}, probe: { done: false, answered: 0, at: null }, runs: [] };
+}
+let S = load();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const rec = (id) => S.items[id] || (S.items[id] = { box: 0, attempts: 0, correct: 0, wrong: 0, due: null, last: null, seen: null });
+const INTERVALS = { 0: 1, 1: 1, 2: 3, 3: 14 };
+
+const ORDERED = ["build-list", "drag-drop", "dropdown", "active-screen"];
+function grade(it, sel) {
+  if (ORDERED.includes(it.t)) {
+    return sel.length === it.a.length && sel.every((v, i) => v === it.a[i]);
+  }
+  const a = sel.slice().sort(), k = it.a.slice().sort();
+  return a.length === k.length && a.every((v, i) => v === k[i]);
+}
+const isInteractive = (it) => ORDERED.includes(it.t) || it.t === "hot-area";
+/** Initial selection for a question instance (build-list starts shuffled). */
+function initialSel(it) {
+  if (it.t === "build-list") return shuffle(it.o.map((o) => o.v));
+  if (it.t === "dropdown") return it.bl ? new Array(it.bl.length).fill("") : [""];
+  if (it.t === "drag-drop") return it.o.map(() => "");
+  return []; // hot-area, active-screen
+}
+/** Human label for an answer value (build-list answers are keys like "A"). */
+function labelFor(it, v) {
+  const hit = it.o.find((o) => o.v === v)
+    || (it.bl || []).flat().find((o) => o.v === v)
+    || (it.tg || []).find((o) => o.v === v);
+  return hit ? (hit.x || hit.v) : v;
+}
+function answerText(it) { return (it.a || []).map((v) => labelFor(it, v)).join(", "); }
+function isComplete(it, sel) {
+  if (it.t === "build-list") return sel.length === it.o.length && sel.length > 0;
+  if (it.t === "hot-area") return sel.length === 1;
+  if (it.t === "active-screen") return sel.length > 0;
+  return sel.length > 0 && sel.every((v) => v);
+}
+/** Render the answer area for any type. setSel receives the new selection. */
+function renderAnswerArea(card, it, sel, setSel, locked, verdict) {
+  const safeSvg = (raw) => String(raw || "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")   // drop inline handlers
+    .replace(/javascript:/gi, "");
+  if (!isInteractive(it)) {
+    it.o.forEach((o) => card.append(optionButton(o, sel.includes(o.v), () => {
+      if (locked) return;
+      let next;
+      if (it.t === "multi") { next = sel.slice(); const i = next.indexOf(o.v); if (i >= 0) next.splice(i, 1); else next.push(o.v); }
+      else next = [o.v];
+      setSel(next);
+    }, locked, verdict)));
+    return;
+  }
+  if (it.t === "dropdown") {
+    const wrap = el("div", "stem");
+    const stem = it.s || "";
+    const blanks = it.bl || [it.o];
+    const re = /\[(\d+)\]/g;
+    let last = 0, m, bi = 0;
+    const frag = document.createDocumentFragment();
+    const addSelect = (choices, value, idx) => {
+      const s2 = document.createElement("select");
+      s2.className = "sel";
+      const blank = document.createElement("option");
+      blank.value = ""; blank.textContent = "— select —";
+      s2.append(blank);
+      choices.forEach((c) => { const o = document.createElement("option"); o.value = c.v; o.textContent = c.x || c.v; s2.append(o); });
+      if (value) s2.value = value;
+      s2.disabled = !!locked;
+      s2.addEventListener("change", () => { const next = sel.slice(); next[idx] = s2.value; setSel(next); });
+      frag.append(s2);
+    };
+    while ((m = re.exec(stem)) !== null) {
+      if (m.index > last) frag.append(document.createTextNode(stem.slice(last, m.index)));
+      addSelect(blanks[bi] || [], sel[bi] || "", bi);
+      bi++; last = m.index + m[0].length;
+    }
+    if (!bi) { // no [n] placeholders: one menu at the end
+      frag.append(document.createTextNode(stem));
+      addSelect(blanks[0] || [], sel[0] || "", 0);
+    } else if (last < stem.length) {
+      frag.append(document.createTextNode(stem.slice(last)));
+    }
+    wrap.append(frag);
+    card.append(wrap);
+    return;
+  }
+  if (it.t === "build-list") {
+    const list = el("div", "blist");
+    sel.forEach((v, i) => {
+      const row = el("div", "brow");
+      const label = it.o.find((o) => o.v === v);
+      row.append(el("span", "grip", String(i + 1)), el("span", "x", label ? label.x : v));
+      const up = el("button", "mv", "▲"); up.type = "button"; up.disabled = locked || i === 0;
+      up.addEventListener("click", () => { const n = sel.slice(); [n[i - 1], n[i]] = [n[i], n[i - 1]]; setSel(n); });
+      const dn = el("button", "mv", "▼"); dn.type = "button"; dn.disabled = locked || i === sel.length - 1;
+      dn.addEventListener("click", () => { const n = sel.slice(); [n[i + 1], n[i]] = [n[i], n[i + 1]]; setSel(n); });
+      row.append(up, dn);
+      list.append(row);
+    });
+    card.append(list);
+    if (!locked) card.append(el("p", "note", "Put the steps in the correct order with the arrows."));
+    return;
+  }
+  if (it.t === "drag-drop") {
+    const list = el("div", "blist");
+    it.o.forEach((row, i) => {
+      const line = el("div", "brow");
+      line.append(el("span", "x", row.x));
+      const s2 = document.createElement("select");
+      s2.className = "sel";
+      const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— match —"; s2.append(blank);
+      (it.tg || []).forEach((t2) => { const o = document.createElement("option"); o.value = t2.v; o.textContent = t2.x || t2.v; s2.append(o); });
+      if (sel[i]) s2.value = sel[i];
+      s2.disabled = !!locked;
+      s2.addEventListener("change", () => { const next = sel.slice(); next[i] = s2.value; setSel(next); });
+      line.append(s2);
+      list.append(line);
+    });
+    card.append(list);
+    return;
+  }
+  if (it.t === "hot-area" || it.t === "active-screen") {
+    const frame = el("div", "svg-frame");
+    frame.innerHTML = safeSvg(it.svg);
+    card.append(frame);
+    const areas = it.t === "hot-area" ? "[data-area]" : "[data-action]";
+    const nodes = [...frame.querySelectorAll(areas)];
+    const paint = () => {
+      nodes.forEach((n) => {
+        const id = n.getAttribute("data-area") || n.getAttribute("data-action");
+        n.classList.toggle("picked", sel.includes(id));
+        if (it.t === "active-screen" && sel.includes(id)) {
+          const idx = sel.indexOf(id) + 1;
+          n.setAttribute("data-step", String(idx));
+        } else n.removeAttribute("data-step");
+      });
+      const old = card.querySelector(".seq"); if (old) old.remove();
+      if (it.t === "active-screen" && sel.length) {
+        const seq = el("p", "note seq", "Order: " + sel.map((v, i) => (i + 1) + ". " + v).join("  →  "));
+        card.append(seq);
+      }
+    };
+    nodes.forEach((n) => {
+      n.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (locked) return;
+        const id = n.getAttribute("data-area") || n.getAttribute("data-action");
+        if (it.t === "hot-area") { setSel([id]); return; }
+        const next = sel.slice(); const i = next.indexOf(id);
+        if (i >= 0) next.splice(i, 1); else next.push(id);
+        setSel(next);
+      });
+    });
+    paint();
+    if (!locked) card.append(el("p", "note", it.t === "hot-area" ? "Click the correct area of the diagram." : "Click the controls in the order you would use them."));
+    return;
+  }
+}
+// Retention: a re-test counts only when it comes back after >= RETAIN_DAYS.
+// Same-session repeats measure short-term recall, not retention.
+const RETAIN_DAYS = 3;
+function record(it, ok) {
+  const r = rec(it.id);
+  const gapDays = r.seen ? (Date.now() - r.seen) / 86400000 : null;
+  if (gapDays != null && gapDays >= RETAIN_DAYS) {
+    r.delayed = (r.delayed || 0) + 1;
+    if (ok) r.delayedCorrect = (r.delayedCorrect || 0) + 1;
+  }
+  r.attempts++;
+  if (ok) { r.correct++; r.box = Math.min(3, (r.box || 0) + 1); }
+  else { r.wrong++; r.box = 1; }
+  r.last = ok;
+  r.seen = Date.now();
+  const days = ok && r.box === 3 ? 30 : INTERVALS[r.box] || 1;
+  r.due = new Date(Date.now() + days * DAY).toISOString();
+  save();
+}
+
+/* ── metrics: blueprint-weighted accuracy + coverage ───────────────── */
+function metrics() {
+  const per = DATA.domains.map((d) => {
+    const items = DATA.items.filter((q) => q.d === d.id);
+    const seen = items.filter((q) => (S.items[q.id]?.attempts || 0) > 0);
+    const right = seen.filter((q) => S.items[q.id]?.last === true);
+    return { id: d.id, name: d.name, w: d.w, total: items.length, seen: seen.length, right: right.length,
+             accuracy: seen.length ? right.length / seen.length : null,
+             coverage: items.length ? seen.length / items.length : 0, items };
+  });
+  const totalSeen = DATA.items.filter((q) => (S.items[q.id]?.attempts || 0) > 0).length;
+  const coverage = DATA.items.length ? totalSeen / DATA.items.length : 0;
+  // weighted accuracy: only domains with attempts contribute, renormalised
+  const present = per.filter((p) => p.accuracy != null);
+  const wsum = present.reduce((a, p) => a + p.w, 0);
+  const readiness = wsum ? present.reduce((a, p) => a + p.w * p.accuracy, 0) / wsum : 0;
+  let rtChecks = 0, rtCorrect = 0;
+  for (const q of DATA.items) {
+    const r = S.items[q.id];
+    if (!r || !r.delayed) continue;
+    rtChecks += r.delayed;
+    rtCorrect += r.delayedCorrect || 0;
+  }
+  const retention = { checks: rtChecks, correct: rtCorrect, rate: rtChecks ? rtCorrect / rtChecks : null, days: RETAIN_DAYS };
+
+  const weakNodes = DATA.nodes.map((n) => {
+    const its = DATA.items.filter((q) => q.n === n.id);
+    const seen = its.filter((q) => (S.items[q.id]?.attempts || 0) > 0);
+    const right = seen.filter((q) => S.items[q.id]?.last === true);
+    return { id: n.id, title: n.t, domain: n.d, total: its.length, seen: seen.length,
+             accuracy: seen.length ? right.length / seen.length : null };
+  }).filter((n) => n.seen > 0 && n.accuracy < 0.7).sort((a, b) => a.accuracy - b.accuracy);
+  return { per, totalSeen, coverage, readiness, weakNodes, retention };
+}
+
+/* ── minimal markdown → HTML (headings, bold, code, links, lists, tables) ── */
+function md(src) {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  const out = [];
+  const lines = String(src || "").split("\n");
+  let list = null, tbl = null;
+  const closeList = () => { if (list) { out.push("<ul>" + list.join("") + "</ul>"); list = null; } };
+  const closeTbl = () => { if (tbl) { out.push("<table>" + tbl.join("") + "</table>"); tbl = null; } };
+  for (const line of lines) {
+    const l = line.trim();
+    if (!l) { closeList(); closeTbl(); continue; }
+    if (/^\|/.test(l)) {
+      if (/^\|[\s:|-]+\|$/.test(l)) continue; // separator row
+      const cells = l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      if (!tbl) { tbl = []; tbl.push("<tr>" + cells.map((c) => "<th>" + inline(c) + "</th>").join("") + "</tr>"); }
+      else tbl.push("<tr>" + cells.map((c) => "<td>" + inline(c) + "</td>").join("") + "</tr>");
+      continue;
+    }
+    closeTbl();
+    if (/^[-*]\s+/.test(l)) { if (!list) list = []; list.push("<li>" + inline(l.replace(/^[-*]\s+/, "")) + "</li>"); continue; }
+    closeList();
+    if (/^####\s+/.test(l)) { out.push("<h4>" + inline(l.replace(/^#+\s+/, "")) + "</h4>"); continue; }
+    if (/^###\s+/.test(l)) { out.push("<h3>" + inline(l.replace(/^#+\s+/, "")) + "</h3>"); continue; }
+    if (/^>\s?/.test(l)) { out.push("<blockquote>" + inline(l.replace(/^>\s?/, "")) + "</blockquote>"); continue; }
+    out.push("<p>" + inline(l) + "</p>");
+  }
+  closeList(); closeTbl();
+  return out.join("\n");
+}
+
+/* ── shared bits ───────────────────────────────────────────────────── */
+function optionButton(o, selected, onClick, locked, verdict) {
+  const b = el("button", "opt");
+  b.type = "button";
+  if (selected) b.classList.add("sel");
+  if (verdict) { if (verdict.right.includes(o.v)) b.classList.add("right"); else if (selected) b.classList.add("wrong"); }
+  const otext = el("span", "x", o.x);
+  // Tight on purpose: "With a savings plan" is English, not SQL.
+  if (/^\s*(SELECT\s+[\s\S]*\bFROM\b|WITH\s+\w+\s+AS\s*\(|CREATE\s+(TABLE|VIEW|INDEX|SCHEMA|ROLE|USER)\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\b|ALTER\s+TABLE\b)/i.test(o.x || "")) otext.classList.add("code");
+  b.append(el("span", "k", o.v), otext);
+  b.disabled = !!locked;
+  if (!locked && onClick) b.addEventListener("click", onClick);
+  return b;
+}
+function statBox(label, value, hint, cls) {
+  const d = el("div", "stat");
+  d.append(el("div", "k", label), el("div", "v" + (cls ? " " + cls : ""), value));
+  if (hint) d.append(el("div", "h", hint));
+  return d;
+}
+/** "Why the exam asks this" — the blueprint section and its weight. */
+function whyLine(nodeId) {
+  const b = DATA.blueprint[nodeId];
+  if (!b) return null;
+  const p = el("p", "note");
+  p.append(el("b", null, "Why the exam asks this: "));
+  p.append(document.createTextNode(b.section + " is " + b.weight + " of the scored content, and this topic is one of the tasks it tests."));
+  return p;
+}
+
+/** "You last saw this N days ago and got it wrong" — the learner's own history. */
+function historyLine(itemId) {
+  const r = S.items[itemId];
+  if (!r || !r.seen) return null;
+  const days = Math.max(0, Math.round((Date.now() - r.seen) / 86400000));
+  const p = el("p", "note");
+  p.textContent = days === 0 ? "You worked on this earlier today." :
+    "You last saw this " + days + " day" + (days === 1 ? "" : "s") + " ago — " + (r.last ? "you got it right." : "you got it wrong.");
+  return p;
+}
+
+function progressBar(ratio, ok) {
+  const b = el("div", "bar"), i = el("i", ok ? "ok" : null);
+  i.style.width = Math.min(100, Math.round(ratio * 100)) + "%";
+  b.append(i);
+  return b;
+}

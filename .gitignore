@@ -23,3 +23,14 @@ cert-coach-*.zip
 
 # generated artifacts (standalone builds, bundles)
 dist/
+
+# local repair backups and one-off archives — never committed
+*.bak-*
+backups/
+
+# licensed course material (Udemy Business, employer licence): personal study only.
+# The generated node map (research/udemy-mapping.md) IS tracked; the per-lecture payloads are not.
+SAPC03/research/udemy/
+
+# one-off probe scripts at repo root
+probe_cf.mjs

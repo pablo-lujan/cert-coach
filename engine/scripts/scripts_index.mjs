@@ -72,7 +72,7 @@ export function purposeOf(source) {
 }
 
 export function execClassOf(rel, source) {
-  if (rel.startsWith("web/public/")) return "ui";
+  if (rel.startsWith("web/public/") || rel.startsWith("export/coach/")) return "ui";
   if (rel.startsWith(".pi/extensions/")) return "agent-tool";
   if (/spawn\(|RpcProcess|chat\.mjs|provider-key|rpc\.mjs/.test(source)) return "llm-backed";
   return "deterministic";

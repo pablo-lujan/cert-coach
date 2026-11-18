@@ -68,7 +68,6 @@ node tmp/applyexp.mjs <CERT>
 # 4. verify + rebuild the shareable files
 node engine/scripts/validate.mjs <CERT>
 node engine/scripts/build_coach.mjs <CERT> dist
-node engine/scripts/build_standalone.mjs <CERT> dist
 ```
 
 `tmp/expin/*.txt` includes each item's current `EXISTING:` explanation so the
