@@ -55,9 +55,11 @@ Server creates:
 
 ```text
 <CERT>/raw/
-<CERT>/extractor.js
 <CERT>/cert_meta.json      # skeleton, marked draft
 ```
+
+No extractor is written into the workspace: there is one freecram extractor for the whole repo
+(`engine/freecram-extractor.js`), and it detects the exam code from the page.
 
 Nothing is selectable until a bank and verified answers exist.
 

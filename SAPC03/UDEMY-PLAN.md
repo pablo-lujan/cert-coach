@@ -23,7 +23,8 @@ Two facts decide how this course gets used, and neither is a matter of opinion:
 | `research/udemy/curriculum.json` | 220 items: section, number, id, type, seconds, title, Udemy's per-lecture AI summary (197 of 198 — item 174 Bedrock has none) | **captured** 2026-11-16 from the public landing page |
 | `research/udemy/outline.md` | the same, readable, grouped by section | **captured** |
 | `research/udemy-mapping.md` | every lecture assigned to one of the 21 blueprint nodes; minutes per node; the 21 C03 additions with no lecture | **generated**, title-level inference |
-| `research/udemy/transcripts/NNN-*.md` | lecture text from Udemy captions + article bodies | **not yet — needs one paste in his signed-in browser** |
+| `research/udemy/transcripts/NNN-*.md` | lecture text from Udemy captions + article bodies | **closed** — this tenant exposes no caption track; use the slides instead (next row) |
+| `research/slides/` | the course's **slide deck**, extracted 2026-11-19 (834 slides): per-slide PNG renders (the diagrams), `index.json`, `slides-text.md`, a searchable `deck.html` | **captured** from `raw/…Slides v39.pdf`; git-fenced, licensed |
 
 ### The extraction route that works, and the one that does not
 
@@ -249,3 +250,39 @@ the AWS docs, which `theory.md` already cites per node.
 
 **Video budget: ~19 h at 1.25×** (A spine + B's two deep blocks), not 66.8 h. The difference is ~48 hours,
 which is the room the bank (563 items), the mocks and a possible retake actually need.
+
+---
+
+## 8. The slide deck arrived (2026-11-19) — §6's "download once by hand" is done
+
+`raw/AWS Certified Solutions Architect Professional Slides v39.pdf`, **834 slides**, is the deck of this
+same course (A). It closes the gap §6 left open: the platform exposes no captions, but **the deck carries
+the course in text, per slide**, with every diagram drawn on it.
+
+Extracted by `engine/tools/authoring/slides_extract.mjs` into `SAPC03/research/slides/`:
+
+| Artefact | Holds |
+|---|---|
+| `images/slide-NNNN.png` | **834 faithful 1440×810 renders** — the diagrams, arrows and colours intact |
+| `index.json` | per slide: page, section, kind, node, title, text, image |
+| `slides-text.md` | the whole deck as text, grouped by the 21 nodes |
+| `deck.html` | the study deck: node-ordered, full-text search, slide image + text per card |
+| `../slides-mapping.md` *(tracked)* | counts only: slides per node, kinds per node, section table |
+
+**Measured, not inherited:**
+
+- **The deck is the SAP-C02 edition.** 0 occurrences of "C03"; no AgentCore; no post-quantum KMS. §3's
+  verdict is unchanged: the course is the right guide for the C02-shaped half of the blueprint and
+  **silent on the SAP-C03 additions**, which still come from the docs. This is the answer to "is the
+  course a correct guide?" — yes, for the half it was written for; the delta table is §3's.
+- **`Exam Preparation` (p769–832) is the course's own sample set** — 10 exam-style questions, each with
+  an architecture diagram, four option slides and the worked answer. Read it as practice; it is **not**
+  graded and **not** added to the bank (licence + no doc quote).
+- **One correction to §3:** slide 727 *is* "Amazon Bedrock — Knowledge Bases (RAG)". It is a diagram
+  label with no teaching attached, so `ai_ml_integration` is still 3 slides of Bedrock — but the
+  sentence "Knowledge Bases, RAG … get none" is too strong at slide level.
+
+**How it changes the daily shape:** the deck is a *reading* path through the same material, so a node can
+be primed from `deck.html` in minutes before its items, and watched later or not at all. It does **not**
+change Rule 1 — a node is done when its items are answered, never when its slides are read. Cap the deck
+the same way as the video: ≤90 min/day, always paired with the node's items.

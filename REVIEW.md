@@ -108,7 +108,7 @@ Grouped by area:
 | Requirement | State |
 |---|---|
 | Databricks / AWS workspaces | 🟢 Databricks DA **fully ready 2026-10-26**: dump ingested, verified, and gap-filled — 106 items, 91 gradeable, all answer-verified, 0 pending, all 36 nodes used; AWS SAP-C03 bootstrapped, dump not ingested |
-| Dump extractor | ❌ `engine/extractor.js` is **Freecram-specific** (freecram.net, Microsoft exam pages) |
+| Dump extractor | 🟠 `engine/freecram-extractor.js` is **Freecram-specific** (freecram, Microsoft *and* AWS exam pages; it auto-detects the code and covers the AWS codes that the old per-cert copies mislabelled) |
 | Official study guides for Databricks/AWS | 🟠 researcher skill is generic (`web_fetch` the study guide) but no per-vendor source list |
 | Dump formats | 🟠 `ingest` handles JSON/Freecram HTML; Databricks/AWS dumps come from different sites/formats and aren't mapped |
 | Community blueprint re-checks | 🟠 done per-cert manually; not a reusable vendor source map |

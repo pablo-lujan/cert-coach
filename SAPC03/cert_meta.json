@@ -1,118 +1,121 @@
 {
-  "schema": 2,
-  "code": "SAP-C03",
-  "folder": "SAPC03",
-  "title": "AWS Certified Solutions Architect – Professional",
-  "vendor": "AWS",
-  "study_guide_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
-  "exam_page_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
-  "verified_at": "2026-11-18",
-  "exam": {
-    "minutes": 180,
-    "question_count": 75,
-    "scored_question_count": 65,
-    "unscored_question_count": 10,
-    "passing_score": 720,
-    "score_scale": 1000,
-    "cost_usd": 300,
-    "validity_years": 3,
-    "formats": [
-      "multiple-choice",
-      "multiple-response"
-    ],
-    "notes": "180 minutes, 75 delivered (65 scored + 10 unscored, unidentified). Pass 720/1000 (SAP-C02 was 750). Compensatory scoring; no penalty for guessing; unanswered = incorrect. Multiple choice = 1 of 4; multiple response = 2+ of 5+, all required."
-  },
-  "lifecycle": {
-    "current_version": "SAP-C03",
-    "in_use_since": "2026-11-17",
-    "previous_version": "SAP-C02",
-    "previous_last_test_day": "2026-11-16",
-    "source": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
-    "checked": "2026-11-18",
-    "note": "Owner chose SAP-C03. C02 retires 2026-11-16. C03 restructures to five domains and lowers the pass mark to 720."
-  },
-  "readiness": {
-    "minAccuracy": 0.85,
-    "minCoverage": 0.5
-  },
-  "domains": [
-    {
-      "id": "arch_cloud",
-      "name": "Architecture Design and Implementation Built for the Cloud",
-      "weight_min": 0.25,
-      "weight_max": 0.25,
-      "skills": [
-        "Design architectures built for the cloud (event-driven, serverless, containers, multi-tenant)",
-        "Integrate AI/ML services (Bedrock, SageMaker AI, agent architectures, RAG)",
-        "Design hybrid cloud integration patterns (DX, VPN, Transit Gateway, Outposts, EKS/ECS Anywhere)",
-        "Design network architectures (multi-VPC, IPv6 dual-stack, global routing)",
-        "Design data, storage, and database architectures (data lake/lakehouse, analytics, caching)"
-      ],
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md"
-    },
-    {
-      "id": "security_gov",
-      "name": "Security, Compliance, and Governance",
-      "weight_min": 0.25,
-      "weight_max": 0.25,
-      "skills": [
-        "Design identity security (federation, Cognito, least-privilege, data perimeters, IAM Roles Anywhere)",
-        "Encryption and key management (KMS, ACM, CloudHSM, post-quantum ML-DSA/ML-KEM)",
-        "Multi-account governance (Organizations, Control Tower, SCPs/RCPs, centralized logging)",
-        "Compliance (data residency, AWS Artifact, audit trails, threat modeling)",
-        "Security and responsible AI controls (Bedrock Guardrails, AgentCore Identity, human oversight)"
-      ],
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md"
-    },
-    {
-      "id": "cost_optimized",
-      "name": "Cost-Optimized Architecture Design",
-      "weight_min": 0.15,
-      "weight_max": 0.15,
-      "skills": [
-        "Design based on pricing models (Savings Plans, RI, Spot, Graviton, rightsizing)",
-        "Optimize data transfer and network costs (CloudFront, PrivateLink, cross-Region inference)",
-        "Cost allocation and visibility (tagging, Cost Explorer, chargeback/showback, budgets)",
-        "Optimize storage and database costs (Intelligent-Tiering, gp3, Aurora serverless, Backup retention)"
-      ],
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md"
-    },
-    {
-      "id": "resilience_migration",
-      "name": "Resilience, Migration, and Business Continuity",
-      "weight_min": 0.15,
-      "weight_max": 0.15,
-      "skills": [
-        "Migration strategies (rehost, replatform, refactor, strangler fig, mainframe modernization)",
-        "Disaster recovery (RTO/RPO, Elastic DR, Resilience Hub, multi-Region, multi-cluster)",
-        "Business continuity and resiliency (Backup governance, FIS, S3 Object Lock, chaos engineering)"
-      ],
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.md"
-    },
-    {
-      "id": "ops_automation",
-      "name": "Operational Excellence and Automation",
-      "weight_min": 0.2,
-      "weight_max": 0.2,
-      "skills": [
-        "Infrastructure as code (CloudFormation, CDK, StackSets, policy as code, secrets)",
-        "CI/CD and DevSecOps (CodePipeline, security scanning, Bedrock Evaluations, blue/green)",
-        "Observability (CloudWatch, X-Ray, OpenTelemetry, Container Insights, synthetics, SLOs)",
-        "Operational automation and resilient systems (circuit breakers, runbooks, auto scaling, self-healing)"
-      ],
-      "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md"
-    }
+ "schema": 2,
+ "code": "SAP-C03",
+ "folder": "SAPC03",
+ "title": "AWS Certified Solutions Architect – Professional",
+ "vendor": "AWS",
+ "study_guide_url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
+ "exam_page_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+ "verified_at": "2026-11-19",
+ "exam": {
+  "minutes": 180,
+  "question_count": 75,
+  "scored_question_count": 65,
+  "unscored_question_count": 10,
+  "passing_score": 720,
+  "score_scale": 1000,
+  "cost_usd": 300,
+  "validity_years": 3,
+  "formats": [
+   "multiple-choice",
+   "multiple-response"
   ],
-  "notes": "SAP-C03 guide (first fetched 2026-11-04; re-verified against the live guide 2026-11-18): FIVE domains 25/25/15/15/20 (C02 had four 26/29/25/20). Pass 720/1000 (was 750). 65 scored + 10 unscored of 75 delivered, 180 min, $300, 3-year validity. 21 tasks. Heavy new AI/ML content (Bedrock, SageMaker AI, AgentCore, Guardrails, RAG, responsible AI). Out of scope: OS internals, AI/ML training/fine-tuning, security forensics, app code development.",
-  "research": {
-    "official_checked": "2026-11-18",
-    "exam_page_checked": "2026-11-18",
-    "blueprint_change": "SAP-C02 (4 domains) -> SAP-C03 (5 domains). New: Security/Governance and Ops/Automation split out; AI/ML (Bedrock/SageMaker/AgentCore/RAG/responsible-AI) added across domains. IoT, EUC, and Media Services removed from scope. See sap-03-comparison.html.",
-    "sources": [
-      "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
-      "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html",
-      "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
-    ],
-    "notes": "DAG rebuilt to the 21 C03 tasks; 20 starter questions re-mapped mechanically (needs a content review pass). Thin bank: readiness minCoverage 0.5."
+  "notes": "180 minutes, 75 delivered (65 scored + 10 unscored, unidentified). Pass 720/1000 (SAP-C02 was 750). Compensatory scoring; no penalty for guessing; unanswered = incorrect. Multiple choice = 1 of 4; multiple response = 2+ of 5+, all required."
+ },
+ "lifecycle": {
+  "current_version": "SAP-C03",
+  "in_use_since": "2026-11-17",
+  "previous_version": "SAP-C02",
+  "previous_last_test_day": "2026-11-16",
+  "source": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+  "checked": "2026-11-19",
+  "note": "Owner chose SAP-C03. C02 retires 2026-11-16. C03 restructures to five domains and lowers the pass mark to 720."
+ },
+ "readiness": {
+  "minAccuracy": 0.85,
+  "minCoverage": 0.5
+ },
+ "domains": [
+  {
+   "id": "arch_cloud",
+   "name": "Architecture Design and Implementation Built for the Cloud",
+   "weight_min": 0.25,
+   "weight_max": 0.25,
+   "skills": [
+    "Design architectures built for the cloud (event-driven, serverless, containers, multi-tenant)",
+    "Integrate AI/ML services (Bedrock, SageMaker AI, agent architectures, RAG)",
+    "Design hybrid cloud integration patterns (DX, VPN, Transit Gateway, Outposts, EKS/ECS Anywhere)",
+    "Design network architectures (multi-VPC, IPv6 dual-stack, global routing)",
+    "Design data, storage, and database architectures (data lake/lakehouse, analytics, caching)"
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.md"
+  },
+  {
+   "id": "security_gov",
+   "name": "Security, Compliance, and Governance",
+   "weight_min": 0.25,
+   "weight_max": 0.25,
+   "skills": [
+    "Design identity security (federation, Cognito, least-privilege, data perimeters, IAM Roles Anywhere)",
+    "Encryption and key management (KMS, ACM, CloudHSM, post-quantum ML-DSA/ML-KEM)",
+    "Multi-account governance (Organizations, Control Tower, SCPs/RCPs, centralized logging)",
+    "Compliance (data residency, AWS Artifact, audit trails, threat modeling)",
+    "Security and responsible AI controls (Bedrock Guardrails, AgentCore Identity, human oversight)"
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.md"
+  },
+  {
+   "id": "cost_optimized",
+   "name": "Cost-Optimized Architecture Design",
+   "weight_min": 0.15,
+   "weight_max": 0.15,
+   "skills": [
+    "Design based on pricing models (Savings Plans, RI, Spot, Graviton, rightsizing)",
+    "Optimize data transfer and network costs (CloudFront, PrivateLink, cross-Region inference)",
+    "Cost allocation and visibility (tagging, Cost Explorer, chargeback/showback, budgets)",
+    "Optimize storage and database costs (Intelligent-Tiering, gp3, Aurora serverless, Backup retention)"
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.md"
+  },
+  {
+   "id": "resilience_migration",
+   "name": "Resilience, Migration, and Business Continuity",
+   "weight_min": 0.15,
+   "weight_max": 0.15,
+   "skills": [
+    "Migration strategies (rehost, replatform, refactor, strangler fig, mainframe modernization)",
+    "Disaster recovery (RTO/RPO, Elastic DR, Resilience Hub, multi-Region, multi-cluster)",
+    "Business continuity and resiliency (Backup governance, FIS, S3 Object Lock, chaos engineering)"
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.md"
+  },
+  {
+   "id": "ops_automation",
+   "name": "Operational Excellence and Automation",
+   "weight_min": 0.2,
+   "weight_max": 0.2,
+   "skills": [
+    "Infrastructure as code (CloudFormation, CDK, StackSets, policy as code, secrets)",
+    "CI/CD and DevSecOps (CodePipeline, security scanning, Bedrock Evaluations, blue/green)",
+    "Observability (CloudWatch, X-Ray, OpenTelemetry, Container Insights, synthetics, SLOs)",
+    "Operational automation and resilient systems (circuit breakers, runbooks, auto scaling, self-healing)"
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.md"
   }
+ ],
+ "notes": "SAP-C03 guide (first fetched 2026-11-04; re-verified against the live guide 2026-11-18 and again 2026-11-19 (weights 25/25/15/15/20 confirmed in two places in the guide PDF; nothing changed)): FIVE domains 25/25/15/15/20 (C02 had four 26/29/25/20). Pass 720/1000 (was 750). 65 scored + 10 unscored of 75 delivered, 180 min, $300, 3-year validity. 21 tasks. Heavy new AI/ML content (Bedrock, SageMaker AI, AgentCore, Guardrails, RAG, responsible AI). Out of scope: OS internals, AI/ML training/fine-tuning, security forensics, app code development.",
+ "research": {
+  "official_checked": "2026-11-19",
+  "exam_page_checked": "2026-11-19",
+  "blueprint_change": "SAP-C02 (4 domains) -> SAP-C03 (5 domains). New: Security/Governance and Ops/Automation split out; AI/ML (Bedrock/SageMaker/AgentCore/RAG/responsible-AI) added across domains. IoT, EUC, and Media Services removed from scope. See sap-03-comparison.html.",
+  "sources": [
+   "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html",
+   "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html",
+   "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
+  ],
+  "notes": "DAG rebuilt to the 21 C03 tasks; 20 starter questions re-mapped mechanically (needs a content review pass). Thin bank: readiness minCoverage 0.5. Weights re-verified 2026-11-19 against the live guide PDF (unchanged).",
+  "weights_checked": "2026-11-19",
+  "weights_source": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.pdf",
+  "weights_note": "Re-read from the live SAP-C03 exam guide PDF (298,413 bytes) on 2026-11-19. The guide states the weightings twice and both agree with cert_meta.domains: Domain 1 Architecture 25% of scored content, Domain 2 Security/Compliance/Governance 25%, Domain 3 Cost-Optimized 15%, Domain 4 Resilience/Migration/Business Continuity 15%, Domain 5 Operational Excellence and Automation 20%. The side-by-side C02->C03 table gives the same five figures. NOTHING WAS CHANGED: the stored weights are already the documented ones. A bank whose domain SHARE differs from these weights is a statement about the questions on hand, not about the exam."
+ }
 }

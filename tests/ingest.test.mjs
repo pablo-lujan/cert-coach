@@ -166,6 +166,42 @@ test("ingest: preserves the verification ledger on re-ingest", () => {
   assert.equal(after.verification.source_url, "https://example.com/doc");
 });
 
+test("ingest: a dump's explanation must not overwrite a curated one on a verified item", () => {
+  // Real incident (2026-11-19): merging the SAP-C02 dump replaced 455 of SAP-C03's 563 curated,
+  // doc-checked explanations with raw freecram prose ("Correct Answer: B … Vote an answer …"),
+  // because the prior explanation was kept only when the incoming item had none. A count was
+  // reported; the text was gone.
+  const { root, dir } = makeWorkspace();
+  ingest(root);
+  const bank = bankOf(dir);
+  const q = bank.find((x) => x.md5 === MD5.mcq);
+  // The dump fixture does carry an explanation ("Because B."), which is what makes this a regression.
+  assert.ok(q.explanation, "fixture dump supplied an explanation");
+  const CURATED = "Answer: (B) beta. The tell: alpha is the distractor. Why the others are wrong: (A) alpha, (C) gamma.";
+  q.explanation = CURATED;
+  q.verification = { status: "confirmed", source_url: "https://example.com/doc", note: "checked" };
+  fs.writeFileSync(path.join(dir, "bank.json"), JSON.stringify(bank, null, 2) + "\n");
+
+  ingest(root);
+
+  const after = itemFrom(dir, MD5.mcq);
+  assert.equal(after.explanation, CURATED, "the curated explanation survives the rebuild");
+  assert.ok((after.flags || []).includes("explanation_protected"), "the item is flagged");
+  const rep = readJson(path.join(dir, "ingest_report.json"));
+  assert.ok(
+    rep.explanation_protected.some((e) => e.id === after.id),
+    "the protection is reported, not silent"
+  );
+
+  // And an UNVERIFIED item may still take the dump's explanation — the guard is about settled text.
+  const other = bank.find((x) => x.md5 === MD5.multi);
+  other.explanation = "curated but unverified";
+  other.verification = { status: "pending" };
+  fs.writeFileSync(path.join(dir, "bank.json"), JSON.stringify(bank, null, 2) + "\n");
+  ingest(root);
+  assert.equal(itemFrom(dir, MD5.multi).explanation, "curated but unverified", "prior text still wins when present");
+});
+
 test("ingest: applies overrides (node / exclude / distinct)", () => {
   const { root, dir } = makeWorkspace({
     overrides: {

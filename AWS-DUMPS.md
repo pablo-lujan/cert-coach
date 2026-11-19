@@ -1,28 +1,38 @@
 # AWS question dumps — which extractor feeds which course
 
-Three extractor-only folders exist so AWS dumps can be collected without inventing
-workspaces for exams we have not researched yet:
+**There is one extractor per dump site, not one per cert.**
 
-| Folder | Exam | Extractor code | Output file | Feeds |
-|---|---|---|---|---|
-| `SAPC02/` | AWS Solutions Architect – Professional (SAP-C02) | `SAP-C02` | `SAPC02_questions.json` | **`SAPC03/raw/`** — Pro-level scenarios |
-| `SAAC03/` | AWS Solutions Architect – Associate (SAA-C03) | `SAA-C03` | `SAAC03_questions.json` | **`AWSCORE/raw/`** — the prerequisite layer |
-| `CLFC02/` | AWS Cloud Practitioner (CLF-C02) | `CLF-C02` | `CLFC02_questions.json` | **`AWSCORE/raw/`** — fundamentals |
+| Extractor | Site | Output file | Feeds |
+|---|---|---|---|
+| `engine/freecram-extractor.js` | freecram | `<CERT>_questions.json` (code auto-detected) | any workspace: the file goes in `<CERT>/raw/` |
+| `engine/examprepper-extractor.js` | examprepper.co | one JSON per exam | any workspace: the file goes in `<CERT>/raw/` |
 
-None of these folders has a `cert_meta.json`, so `resolveCert` ignores them: they are
-**not** study workspaces, they are collection points. The coach will never offer them in
-the cert picker.
+The freecram extractor used to be copied into each cert folder with the exam code injected
+(`<CERT>/extractor.js`). Those copies froze at creation time and drifted into four versions, and
+`SAPC03/extractor.js` was still injecting `SAPC02` long after the workspace became SAP-C03. **The
+per-cert copies were removed 2026-11-19**; `web/server/http.mjs` and the pi `cert_setup` tool no
+longer write one. The central extractor reads the exam code off the page — `SAP-C03`, `SAA-C03` and
+`CLF-C02` included, which the old detector could not match at all — and prints what it detected.
+
+`SAPC03/`, `SAAC03/` and `CLFC02/` are **real workspaces with a `cert_meta.json`**, not collection
+folders, so `resolveCert` offers them in the cert picker. `SAPC02/` was deleted 2026-11-13.
 
 ## How to run one
 
 1. Open the exam's **question page** on the dump site and sign in with the free account.
 2. F12 → Console. If Chrome blocks paste, type `allow pasting` first.
-3. Paste the whole of `<FOLDER>/extractor.js` and press Enter.
+3. Paste the whole of `engine/freecram-extractor.js` and press Enter. Nothing to edit: it prints the
+   exam code it detected (set `window.CERT_CODE` and re-paste if it guessed wrong).
 4. The panel reports pages processed, questions parsed **and a census by item type**.
    - **0 questions → it now refuses to write a file** and prints why. That is deliberate:
      the old version produced a valid-looking JSON with an empty `questions` array, which
      was only discovered hours later.
-5. The JSON lands in Downloads. Move it into the folder's `raw/`.
+   - Every await is bounded (captcha fetch, captcha image, OCR, the POST, and the page as a whole).
+     A bad captcha response used to hang the run forever with the parsed questions trapped in the
+     closure; it now stops, names the cause, and **downloads the partial bank anyway**.
+   - `window.freecram.dump()` / `.save()` / `.load()` / `.clear()` rescue the run: every page
+     checkpoints to `localStorage` under `freecram-capture:<CERT>`.
+5. The JSON lands in Downloads. Move it into `<CERT>/raw/`.
 
 ## Then, to actually use it
 
@@ -81,7 +91,7 @@ They were left out because they do not feed either of the two courses in this re
 `engine/examprepper-extractor.js` is a **separate** extractor for examprepper.co, because that
 site is shaped differently from freecram:
 
-| | freecram (`engine/extractor.js`) | examprepper (`engine/examprepper-extractor.js`) |
+| | freecram (`engine/freecram-extractor.js`) | examprepper (`engine/examprepper-extractor.js`) |
 |---|---|---|
 | Shape | paginated list page (`Page: N / M`) | **one question per URL** |
 | URL | `/exam/...-<n>.html` | `/exam/<examId>/<questionNo>[/<discussionPage>]` |

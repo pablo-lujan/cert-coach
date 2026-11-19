@@ -55,15 +55,23 @@ Write `<CERT>/cert_meta.json` using the schema in §8. Show the user a compact t
 
 If the vendor publishes no weights, say so and assign equal weights explicitly; never silently invent numbers.
 
-### 1.4 Scaffold and generate the extractor
+### 1.4 Scaffold the workspace
 
-Run `cert_setup({cert:"<CODE>"})`. It creates `<CERT>/raw/` and writes `<CERT>/extractor.js` with the exam code injected. This requires the extension to be loaded (`pi --extension ./cert-coach.ts`, or installed as a package).
+Run `cert_setup({cert:"<CODE>"})`. It creates `<CERT>/raw/` and reports what already exists. This
+requires the extension to be loaded (`pi --extension ./cert-coach.ts`, or installed as a package).
+
+**It does not write an extractor into the workspace, and you must not create one.** There is a single
+freecram extractor for the whole repo, `engine/freecram-extractor.js`, exactly like the single
+`engine/examprepper-extractor.js`. A per-cert copy used to be templated in here; it froze at creation
+time, the copies drifted into four versions, and `SAPC03/extractor.js` was still injecting `SAPC02`
+after the workspace became SAP-C03.
 
 Tell the user exactly:
 
 1. Open the exam page on the source site and sign in with the free account.
 2. F12 → Console. If Chrome blocks paste, type `allow pasting` first.
-3. Paste `<CERT>/extractor.js` and press Enter.
+3. Paste `engine/freecram-extractor.js` and press Enter. Nothing to edit — it prints the exam code it
+   detected (tell them to set `window.CERT_CODE` and re-paste if it guessed wrong).
 4. Wait for the panel to say complete. One JSON file lands in Downloads.
 5. Put it in `<CERT>/raw/` (or tell me and I will move it from Downloads).
 
@@ -71,7 +79,10 @@ Then **stop and wait**. Do not proceed on a guessed bank.
 
 If the user already has a dump, skip the extractor and have them put the files in `<CERT>/raw/`.
 
-The extractor defaults to the **free half** (`MAX_PAGES = null`). The output records `pages.total` vs `pages.processed`; the validator warns when the bank does not cover the full exam. Set `MAX_PAGES` only if the account actually exposes more pages.
+The extractor defaults to the **free half** (`MAX_PAGES = null`). The output records `pages.total` vs
+`pages.processed`; the validator warns when the bank does not cover the full exam. Set `MAX_PAGES` only
+if the account actually exposes more pages. If a run stalls, tell them `window.freecram.dump()` saves
+what has been parsed so far and `window.freecram.load()` restores the per-page checkpoint.
 
 ### 1.5 Ingest and validate
 

@@ -187,7 +187,8 @@ node web/bin/cert-coach-web.mjs --cert AWSSAA --workspace . --pi pi
 or use the certification selector in the web header to switch to any existing
 workspace. Switching stops the old loop/chat, releases the old lock, starts the
 new cert, and reloads the page. The header **+ New** button scaffolds a new
-workspace (creates `<CERT>/raw/` and `<CERT>/extractor.js`); the workspace appears
+workspace (creates `<CERT>/raw/`, and points you at the shared `engine/freecram-extractor.js`
+rather than writing a per-cert copy); the workspace appears
 in the selector once it has a `cert_meta.json`. Research and ingest still happen
 through the agent / TUI (see *Add or switch a certification*).
 

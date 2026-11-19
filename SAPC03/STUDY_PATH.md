@@ -89,6 +89,18 @@ Three consequences, in weight order:
 **Rule:** a lecture is done only when that node's items have been answered. The course is
 written for SAP-C02; where it and an official doc disagree, the doc wins.
 
+### Read the same course instead of watching it — the slide deck (added 2026-11-19)
+
+The course's **834-slide deck is extracted** into `research/slides/` (git-fenced, licensed, personal
+study only). `research/slides/deck.html` is a node-ordered deck — every slide's image **and** its text,
+full-text search — and `research/slides-mapping.md` gives slides per node beside the lecture map.
+
+Use it as the **cheap primer for a node before its items**: open `deck.html`, filter to the node's
+slides, read them, then answer the node's bank items. That is the same material as the video at a
+fraction of the time, and it is the half of § *Video for this phase* that the 21 SAP-C03 additions still
+need the docs for. **Rule 1 is unchanged: a node is done when its items are answered, not when its slides
+are read.**
+
 
 ---
 

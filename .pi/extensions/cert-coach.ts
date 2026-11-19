@@ -241,7 +241,7 @@ const setupTool = defineTool({
   name: "cert_setup",
   label: "Cert setup",
   description:
-    "Scaffold a certification workspace and print the onboarding checklist. Deterministic: creates <CERT>/raw, writes the extractor with the exam code injected, and reports what already exists. It does NOT invent cert_meta/dag/theory; those require the research phase.",
+    "Scaffold a certification workspace and print the onboarding checklist. Deterministic: creates <CERT>/raw and reports what already exists, including whether the shared engine/freecram-extractor.js is present (there is no per-cert extractor copy). It does NOT invent cert_meta/dag/theory; those require the research phase.",
   promptSnippet: "Scaffold or inspect a certification workspace",
   parameters: Type.Object({
     cert: Type.Optional(Type.String({ description: "Exam code, e.g. DP-600 or DP600" })),
@@ -250,25 +250,18 @@ const setupTool = defineTool({
     const typed = String(params.cert || "").trim().toUpperCase();
     const code = normCode(typed);
     if (!code) fail("Pass cert, e.g. cert_setup({cert:'DP-600'}).");
-    // Exam code for the extractor. Preserve a dash the caller typed, otherwise
-    // insert one where the pattern is unambiguous. The old rule only handled
-    // "letters + 3 digits" (DP-600), so AWS codes with a letter-suffixed edition
-    // (SAP-C02, CLF-C02, SAA-C03) were injected as SAPC02 / CLFC02 / SAAC03.
-    const examCode = typed.includes("-")
-      ? typed.replace(/\s+/g, "")
-      : code.replace(/^([A-Z]{2,4})(\d{3})$/, "$1-$2");
     const dir = path.join(ctx.cwd, code);
     fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
 
-    const template = exists(path.join(PACKAGE_ROOT, "engine/extractor.js"))
-      ? path.join(PACKAGE_ROOT, "engine/extractor.js")
-      : path.join(ctx.cwd, "engine/extractor.js");
-    let extractorWritten = false;
-    if (exists(template)) {
-      const src = fs.readFileSync(template, "utf8").replace(/\{\{CERT\}\}/g, examCode);
-      fs.writeFileSync(path.join(dir, "extractor.js"), src, "utf8");
-      extractorWritten = true;
-    }
+    // There is ONE freecram extractor, at engine/freecram-extractor.js, like the one examprepper
+    // extractor. This tool used to template it into the workspace with the exam code injected; the
+    // copy then froze and drifted — 8 copies reached 4 versions and SAPC03/extractor.js still said
+    // "SAPC02" after the workspace became SAP-C03. The central extractor auto-detects the exam code
+    // from the page, so nothing needs injecting. Do not reintroduce the copy.
+    const extractorPath = exists(path.join(PACKAGE_ROOT, "engine/freecram-extractor.js"))
+      ? path.join(PACKAGE_ROOT, "engine/freecram-extractor.js")
+      : path.join(ctx.cwd, "engine/freecram-extractor.js");
+    const extractorAvailable = exists(extractorPath);
 
     const state = {
       meta: exists(path.join(dir, "cert_meta.json")),
@@ -277,7 +270,7 @@ const setupTool = defineTool({
       progress: exists(path.join(dir, "progress.json")),
       theory: exists(path.join(dir, "theory.md")),
       raw_files: exists(path.join(dir, "raw")) ? fs.readdirSync(path.join(dir, "raw")).filter((f) => /\.(json|html?)$/i.test(f)) : [],
-      extractor: exists(path.join(dir, "extractor.js")),
+      extractor: extractorAvailable,
     };
 
     const lines = [
@@ -286,13 +279,17 @@ const setupTool = defineTool({
       `raw files: ${state.raw_files.length ? state.raw_files.join(", ") : "none"}`,
       "",
       state.meta ? "NEXT: verify cert_meta weights against the official study guide, then continue." : "NEXT 1: research the official study guide and write cert_meta.json (domains + weights + source + verified_at).",
-      state.raw_files.length ? "NEXT 2: run the ingester." : "NEXT 2: open freecram, sign in, paste <CERT>/extractor.js in the console, move the downloaded JSON to <CERT>/raw/.",
+      state.raw_files.length
+        ? "NEXT 2: run the ingester."
+        : extractorAvailable
+          ? `NEXT 2: open freecram, sign in, paste engine/freecram-extractor.js in the console (it detects the code), move the downloaded ${code}_questions.json to ${code}/raw/.`
+          : "NEXT 2: put a question dump in " + code + "/raw/.",
       "NEXT 3: run node engine/scripts/ingest.mjs " + code + " && node engine/scripts/validate.mjs " + code,
       state.theory ? "" : "NEXT 4: research and write theory.md (anchors must match dag.json), then build dag.json.",
       "THEN: read the certification-coach skill and start the probe.",
     ].filter(Boolean);
 
-    return result(lines.join("\n"), { cert: code, dir, state, extractorWritten });
+    return result(lines.join("\n"), { cert: code, dir, state, extractorAvailable });
   },
 });
 

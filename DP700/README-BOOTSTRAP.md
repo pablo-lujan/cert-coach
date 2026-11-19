@@ -46,14 +46,15 @@ re-extraction with a paid account for the other 16 pages.
 
 The closing log referenced an **undefined variable `complete`** (`%c${complete ? ...}`),
 which threw a `ReferenceError` at the end of every extraction — after the download, so it
-went unnoticed. It now reads `targetComplete`. Fixed in `engine/extractor.js` and in the
-already-generated extractors of every existing cert.
+went unnoticed. It now reads `targetComplete`. Fixed in the shared extractor, which at the
+time was templated per cert; there is now a single `engine/freecram-extractor.js`.
 
 ## How to run the extraction
 
 1. Sign in to the dump site with the free account, open the **DP-700 question page**
    (not a listing or search page).
-2. F12 → Console → `allow pasting` if Chrome blocks paste → paste `DP700/extractor.js`.
+2. F12 → Console → `allow pasting` if Chrome blocks paste → paste `engine/freecram-extractor.js`
+   (the single shared extractor; it detects the exam code and writes `DP700_questions.json`).
 3. The panel reports pages processed, questions parsed, and a census. If it says
    "0 preguntas", read the printed reason instead of assuming the exam is empty.
 4. The file lands in Downloads as `DP700_questions.json`; move it to `DP700/raw/`.

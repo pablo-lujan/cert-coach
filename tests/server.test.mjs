@@ -338,7 +338,7 @@ test("HTTP: answer 5 questions, next, assets, stale runId, stop/start", async ()
   }
 });
 
-test("HTTP: create a new cert workspace scaffolds raw + extractor", async () => {
+test("HTTP: create a new cert workspace scaffolds raw only — no per-cert extractor copy", async () => {
   const { root } = makeWorkspace();
   const loop = loopFor(root);
   await loop.start();
@@ -356,7 +356,12 @@ test("HTTP: create a new cert workspace scaffolds raw + extractor", async () => 
     assert.equal(body.ok, true);
     assert.equal(body.code, "AZ104");
     assert.ok(fs.existsSync(path.join(root, "AZ104", "raw")));
-    assert.ok(fs.existsSync(path.join(root, "AZ104", "extractor.js")));
+    // There is ONE freecram extractor (engine/freecram-extractor.js), shared like the examprepper
+    // one. A per-cert copy froze at creation time and drifted — 8 copies had reached 4 versions and
+    // the SAPC03 one still said SAPC02. So the scaffold must NOT write one, and the next-steps text
+    // must point at the central file.
+    assert.ok(!fs.existsSync(path.join(root, "AZ104", "extractor.js")));
+    assert.ok(body.next.some((line) => line.includes("engine/freecram-extractor.js")));
 
     // A scaffolded cert has no cert_meta yet, so it is not offered for switching.
     const certs = await (await fetch(base + "api/certs")).json();

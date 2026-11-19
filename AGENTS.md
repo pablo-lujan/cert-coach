@@ -78,8 +78,8 @@ Load the extension: `pi --extension ./.pi/extensions/cert-coach.ts`.
 | `DP700` | Microsoft Certified: Fabric Data Engineer Associate | 91 | 52 | **52** | 28 | 11 | 10 | 1:1 |
 | `PL300` | Microsoft Certified: Power BI Data Analyst Associate | 592 | 434 | **283** | 152 | 157 | 27 | 1:1 |
 | `SAAC03` | AWS Certified Solutions Architect – Associate | 490 | 487 | **487** | 0 | 3 | 14 | 1:1 |
-| `SAPC03` | AWS Certified Solutions Architect – Professional | 567 | 563 | **563** | 0 | 4 | 21 | 1:1 |
-| **total** | 8 workspaces | 2560 | 2232 | **2117** | 230 | 213 | 186 | |
+| `SAPC03` | AWS Certified Solutions Architect – Professional | 862 | 851 | **851** | 0 | 11 | 21 | 1:1 |
+| **total** | 8 workspaces | 2855 | 2520 | **2405** | 230 | 220 | 186 | |
 <!-- STATUS:END -->
 
 The table above is **generated** from `bank.json`/`dag.json`/`cert_meta.json` — if it disagrees with

@@ -253,6 +253,7 @@ const seenStem = new Map();
 const excludedMd5s = new Set();
 const bank = [];
 const protectedAnswers = [];
+const protectedExplanations = [];
 const stats = { total: 0, gradeable: 0, mcq: 0, multi: 0, interactive: 0, broken: 0, unmapped: 0, duplicates: 0, ocr: 0, prefixed: 0, emptyOptionText: 0, needsVision: 0, verified: 0 };
 
 // Repair structural damage from the extraction (fused SQL, OCR glyph swaps)
@@ -412,7 +413,23 @@ for (const q of source.arr) {
   if (prior) {
     if (prior.verification) item.verification = prior.verification;
     if (prior.vision) item.vision = prior.vision;
-    if (!item.explanation && prior.explanation) item.explanation = cleanExplanation(prior.explanation);
+    // An explanation the pipeline authored must survive a rebuild, exactly like an answer.
+    // The old rule kept the prior explanation only when the incoming item had none, so a dump that
+    // carried its own prose silently replaced the curated text: merging the SAP-C02 dump overwrote
+    // **455** of SAP-C03's 563 restyled explanations with raw freecram prose ("Correct Answer: B …
+    // Vote an answer …"), reported only as a count (2026-11-19).
+    //
+    // The rule is stricter than the answer guard on purpose: a dump's prose is reproducible from
+    // raw/, while authored text exists only in bank.json, so losing it is unrecoverable. The prior
+    // explanation therefore always wins when it exists, and a difference is reported — never silent.
+    const priorExplanation = prior.explanation ? cleanExplanation(prior.explanation) : null;
+    if (priorExplanation) {
+      if (item.explanation && priorExplanation !== item.explanation) {
+        protectedExplanations.push({ id: item.id, status: prior.verification?.status ?? null });
+        item.flags = [...new Set([...(item.flags || []), "explanation_protected"])];
+      }
+      item.explanation = priorExplanation;
+    }
     if (prior.classification_overridden) {
       item.node = prior.node;
       item.domain = prior.domain;
@@ -580,6 +597,7 @@ const report = {
   sentence_boundaries_fixed: repairer.sentenceFixes ? repairer.sentenceFixes() : 0,
   text_repairs: (() => { const c = {}; for (const f of repairer.fixes) c[`${f.from} → ${f.to}`] = (c[`${f.from} → ${f.to}`] || 0) + 1; return c; })(),
   answer_protected: protectedAnswers,
+  explanation_protected: protectedExplanations,
   removed_verified: removedVerified,
   diff,
   domain_breakdown: byDomain,

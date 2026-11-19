@@ -453,17 +453,13 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
             return sendJson(res, 409, { ok: false, error: `${code} already exists — switch to it instead.` });
           }
           fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
-          let extractorWritten = false;
-          try {
-            const tpl = path.join(path.resolve(HERE, "../.."), "engine", "extractor.js");
-            if (fs.existsSync(tpl)) {
-              const src = fs.readFileSync(tpl, "utf8").replace(/\{\{CERT\}\}/g, code.replace(/^([A-Z]{2,4})(\d{3})$/, "$1-$2"));
-              fs.writeFileSync(path.join(dir, "extractor.js"), src, "utf8");
-              extractorWritten = true;
-            }
-          } catch {
-            /* extractor is optional */
-          }
+          // No per-cert extractor copy. There is ONE freecram extractor
+          // (engine/freecram-extractor.js) and ONE examprepper extractor; a per-cert copy used to be
+          // templated in here and then froze — the SAPC03/ copy still carried INJECTED_CERT = "SAPC02"
+          // long after the workspace became SAP-C03, and the 8 copies had drifted into 4 versions.
+          // The central extractor auto-detects the exam code from the page, so a copy buys nothing.
+          const extractorPath = path.join(path.resolve(HERE, "../.."), "engine", "freecram-extractor.js");
+          const extractorAvailable = fs.existsSync(extractorPath);
           const raw = fs.existsSync(path.join(dir, "raw"))
             ? fs.readdirSync(path.join(dir, "raw")).filter((f) => /\.(json|html?)$/i.test(f))
             : [];
@@ -471,11 +467,11 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
             ok: true,
             code,
             dir,
-            state: { meta: false, dag: false, bank: false, progress: false, theory: false, extractor: extractorWritten, raw_files: raw },
+            state: { meta: false, dag: false, bank: false, progress: false, theory: false, extractor: extractorAvailable, raw_files: raw },
             next: [
               `Research the official ${code} study guide and write ${code}/cert_meta.json (domains + weights + sources).`,
-              extractorWritten
-                ? `Open the exam page, paste ${code}/extractor.js into the browser console, move the downloaded JSON to ${code}/raw/.`
+              extractorAvailable
+                ? `Open the exam page, paste engine/freecram-extractor.js into the browser console (it detects the code), move the downloaded ${code}_questions.json to ${code}/raw/.`
                 : `Put a question dump in ${code}/raw/.`,
               `Run node engine/scripts/ingest.mjs ${code} && node engine/scripts/validate.mjs ${code}.`,
               `Then ask the agent: "research ${code}" (or finish it in the TUI).`,
