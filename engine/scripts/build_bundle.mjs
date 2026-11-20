@@ -2,8 +2,8 @@
 /**
  * build_bundle.mjs — build the single-file distribution.
  *
- * One markdown file containing the protocol, the pi extension, the extractor
- * template, and the scripts. The recipient drops it in a project and tells the
+ * One markdown file containing the protocol, the pi extension, the shared
+ * dump extractors, and the scripts. The recipient drops it in a project and tells the
  * agent to unpack it. No folder tree to copy by hand.
  *
  * Usage: node engine/scripts/build_bundle.mjs [output]
@@ -44,7 +44,7 @@ const files = [
   "web/public/preview.js",
   "web/public/vendor/mermaid.min.js",
   "web/public/vendor/MERMAID_LICENSE",
-  "engine/extractor.js",
+  "engine/freecram-extractor.js",
   "engine/scripts/ingest.mjs",
   "engine/scripts/validate.mjs",
   "engine/scripts/build_theory.mjs",
@@ -86,7 +86,7 @@ out.push("1. Create each file in the `<<<CERT_COACH_FILE: ...>>>` section below,
 out.push("2. Do not summarize, reformat, or \"improve\" the code while writing it.");
 out.push("3. Run `node engine/scripts/validate.mjs <CERT>` if a workspace already exists. If not, read the certification-coach skill and execute §1 (Bootstrap).");
 out.push("4. Load the extension with `pi --extension ./.pi/extensions/cert-coach.ts` (or ask the user to).");
-out.push("5. `extractor.js` contains the literal placeholder `{{CERT}}`; `cert_setup` replaces it when scaffolding a cert. Do not replace it during unpack.");
+out.push("5. There is no per-cert `extractor.js` any more — the shared `engine/freecram-extractor.js` and `engine/examprepper-extractor.js` are pasted into a browser DevTools console, not imported. `cert_setup` writes no copy.");
 out.push("6. Install the Eero stack after unpacking:");
 out.push("");
 out.push("```bash");
