@@ -1,0 +1,46 @@
+# PL300 study log
+
+- 2026-10-22T14:11:11.650Z | practice | q_3a86ef81b913e7588a3e0589e975c2bd | visualize_analyze/report_interactions | MISS | c3 | 150s | box 1 | due 2026-10-23
+- 2026-10-22T14:11:20.841Z | practice | q_1f28e2d6bae97a18230db71e582a7363 | visualize_analyze/report_interactions | MISS | c2 | 4s | box 1 | due 2026-10-23
+- 2026-10-22T14:11:28.616Z | practice | q_00a13e8ef4fe34f52dc25d7c114af2a2 | model_data/calculated_columns_tables | MISS | c2 | 4s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:12.435Z | practice | q_6c3fc2d53aae56d1f6c5234b5ea6e82e | prepare_data/table_design_load | MISS | c2 | 14s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:17.342Z | practice | q_d702a660c73a76f5c4105d846bef948b | prepare_data/table_design_load | MISS | c3 | 4s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:19.212Z | practice | q_9e43265c64181b985d6fa3497c38de9d | visualize_analyze/? | MISS | c2 | 1s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:21.277Z | practice | q_d56913d35e537d9f0b9fc7188837e9e9 | model_data/relationships | OK | c2 | 1s | box 2 | due 2026-10-25
+- 2026-10-22T14:12:25.740Z | practice | q_00a13e8ef4fe34f52dc25d7c114af2a2 | model_data/calculated_columns_tables | MISS | c3 | 3s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:28.974Z | practice | q_4dd895dfa9558ec0bbfee4be7e218340 | model_data/calculated_columns_tables | OK | c3 | 2s | box 2 | due 2026-10-25
+- 2026-10-22T14:12:32.872Z | practice | q_4e15e5bb2f189047411741bbfa035986 | model_data/date_table | MISS | c2 | 3s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:35.871Z | practice | q_12794864ba4f8076382ec236353af26a | model_data/date_table | MISS | c2 | 2s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:38.616Z | practice | q_e46d69ab54713b3a89ae1c039c1d4a97 | model_data/model_performance | MISS | c2 | 2s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:40.873Z | practice | q_606d08106dff29819a399d39ee666b66 | model_data/model_performance | OK | c2 | 1s | box 2 | due 2026-10-25
+- 2026-10-22T14:12:42.682Z | practice | q_96a56248b24f0938544341644357387f | prepare_data/connectors_parameters | MISS | c2 | 1s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:44.627Z | practice | q_95869ba285431e04323023fa4001c5a5 | prepare_data/connectors_parameters | OK | c2 | 1s | box 2 | due 2026-10-25
+- 2026-10-22T14:12:46.528Z | practice | q_06d80087997286b44118be44591f6a5b | visualize_analyze/report_design | MISS | c2 | 1s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:48.836Z | practice | q_ee6e3302ee260e08635117075e2369da | visualize_analyze/report_design | MISS | c2 | 1s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:54.608Z | practice | q_c4871c46357fed47a80ba2f2f3cea0fc | prepare_data/data_profiling_cleaning | MISS | c2 | 5s | box 1 | due 2026-10-23
+- 2026-10-22T14:12:58.764Z | practice | q_5dba5c6b231496c9ca61b25210718a1f | prepare_data/data_profiling_cleaning | OK | c2 | 3s | box 2 | due 2026-10-25
+- 2026-10-22T14:13:02.390Z | practice | q_08859c83af0faff38c2a3dcfa1b95620 | visualize_analyze/visual_selection | MISS | c3 | 2s | box 1 | due 2026-10-23
+- 2026-10-22T14:13:05.602Z | practice | q_cc4322d242a8cb87534586bd1357350b | visualize_analyze/visual_selection | MISS | c3 | 2s | box 1 | due 2026-10-23
+- 2026-10-22T14:13:08.187Z | practice | q_06d80087997286b44118be44591f6a5b | visualize_analyze/report_design | MISS | c3 | 2s | box 1 | due 2026-10-23
+- 2026-10-22T14:13:15.336Z | practice | q_050be1290bd1edc9d31f2bbc45848d96 | model_data/dax_measures_calculate | OK | c3 | 6s | box 2 | due 2026-10-25
+- 2026-11-03T15:38:39.736Z | VERIFY | q_8433b9bddf335b4b61fce559b313cad7 | confirmed | https://learn.microsoft.com/en-us/training/modules/manage-semantic-model-lifecycle/2-reusable-assets
+- 2026-11-03T15:38:39.799Z | VERIFY | q_96275a8dff82bf4502db31b4278e4aae | confirmed | https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-excel-file-onedrive
+- 2026-11-03T15:38:39.848Z | VERIFY | q_8e8ff21cd0ded9d99fd5859522226717 | confirmed | https://learn.microsoft.com/en-us/power-query/connectors/odbc
+- 2026-11-03T15:38:39.908Z | VERIFY | q_e85cf7f702c1b03e7e9e8328764c82bf | confirmed | https://learn.microsoft.com/en-us/power-query/connectors/sharepoint-folder
+- 2026-11-03T15:38:39.959Z | VERIFY | q_b12943050c2c7c02b86f0467732707e6 | confirmed | https://learn.microsoft.com/en-us/training/modules/power-bi-tableau-optimize-performance/4-improve-visual
+- 2026-11-03T15:38:40.018Z | VERIFY | q_ddeac29eb96e3f5eb5f25bb65ddb6067 | confirmed | https://learn.microsoft.com/en-us/training/modules/power-bi-tableau-optimize-performance/4-improve-visual
+- 2026-11-03T15:38:40.104Z | VERIFY | q_c63625eaec376a53b22eb609ac635866 | confirmed | https://learn.microsoft.com/en-us/power-bi/consumer/end-user-comment
+- 2026-11-03T15:38:40.157Z | VERIFY | q_0a06cd4b6b20a1b13b2bd400e577887b | confirmed | https://learn.microsoft.com/en-us/training/modules/use-hierarchies-dax-first-data-model/exercise-hierarchy-data-model
+- 2026-11-03T15:38:55.452Z | VERIFY | q_488b50dc72200d5919b582527692d816 | corrected | https://learn.microsoft.com/en-us/power-bi/guidance/directquery-model-guidance
+- 2026-11-03T15:38:55.513Z | VERIFY | q_c97c48f04d1ceff50f434f63d9e4e60a | confirmed | https://learn.microsoft.com/en-us/power-query/power-query-query-parameters
+- 2026-11-03T15:38:55.563Z | VERIFY | q_842bf34140f7f1bf976fe8fb914fba72 | confirmed | https://learn.microsoft.com/en-us/power-bi/create-reports/service-q-and-a-create-featured-questions
+- 2026-11-03T15:38:55.607Z | VERIFY | q_89a6e2a34dc5d813ca79c0fdec65acd9 | confirmed | https://learn.microsoft.com/en-us/dax/intersect-function-dax
+- 2026-11-03T15:38:55.653Z | VERIFY | q_54e50a6a5f53d7b501eebc58b748a6d0 | confirmed | https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns
+- 2026-11-03T15:38:55.697Z | VERIFY | q_6ff3bed4107ffff825c6e3e0fc8c9795 | confirmed | https://learn.microsoft.com/en-us/dax/dateadd-function-dax
+- 2026-11-03T15:38:55.743Z | VERIFY | q_961b55785c73070737ecd5d0a24ec0eb | confirmed | https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-themes
+- 2026-11-03T15:38:55.791Z | VERIFY | q_f6e01fcd977b7c79b23bf5181ad0f545 | confirmed | https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-security-private-links-on-premises
+- 2026-11-03T15:39:05.871Z | VERIFY | q_aadfdc4fb8e1fe5360e4b3e170693940 | confirmed | https://learn.microsoft.com/en-us/power-bi/natural-language/q-and-a-data-sources
+- 2026-11-03T15:39:05.924Z | VERIFY | q_92c920e5bc620f7c67cbc2c4924e290a | confirmed | https://learn.microsoft.com/en-us/answers/questions/190097/system-argumentexception-in-power-bi
+- 2026-11-03T15:39:05.969Z | VERIFY | q_d31315509ac7d411d5751836084af3d0 | confirmed | https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-directquery
+- 2026-11-03T15:39:06.019Z | VERIFY | q_72ec4d902811f83807880b86482caa2b | confirmed | https://learn.microsoft.com/en-us/dax/datesbetween-function-dax
+- 2026-11-03T15:39:06.067Z | VERIFY | q_d1994564255596ef8b03518601b6c957 | confirmed | https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces

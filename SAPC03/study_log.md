@@ -1,0 +1,35 @@
+# SAPC03 study log
+
+- 2026-11-05T16:20:12.093Z | probe | q_29e12254fac84d4767b1f57324135bbc | resilience_migration/business_continuity | MISS | c1 | 122s | box 1 | due 2026-11-06
+- 2026-11-05T16:20:33.756Z | probe | q_ae57f479ed3fb632ad53e0b3c2c7132b | security_gov/responsible_ai | MISS | c3 | 19s | box 1 | due 2026-11-06
+- 2026-11-05T16:20:55.717Z | probe | q_36e7df299fcc6e3a7eb11513d51ba556 | arch_cloud/data_storage_db | MISS | c1 | 19s | box 1 | due 2026-11-06
+- 2026-11-05T16:21:22.908Z | probe | q_063a3cedacc3e83ece680e440f9e9001 | resilience_migration/migration_strategies | OK | c1 | 25s | box 2 | due 2026-11-06
+- 2026-11-05T16:22:02.901Z | probe | q_0e4b9ff2595f1752b8d033390a6fd07c | resilience_migration/disaster_recovery | OK | c1 | 38s | box 2 | due 2026-11-06
+- 2026-11-05T16:22:19.298Z | probe | q_778539adb383cb5e58668236f2480fa6 | arch_cloud/hybrid_integration | MISS | c1 | 14s | box 1 | due 2026-11-06
+- 2026-11-05T16:22:58.163Z | probe | q_540a90d1b2dff6d308d5b93b0b9dca20 | arch_cloud/network_arch | OK | c1 | 37s | box 2 | due 2026-11-06
+- 2026-11-05T16:23:29.689Z | probe | q_746814f1b560a3053e98d2f9ecc87be1 | cost_optimized/cost_allocation | MISS | c1 | 28s | box 1 | due 2026-11-06
+- 2026-11-05T16:25:33.497Z | probe | q_aef5619831441fc347c1b20ffc437187 | security_gov/responsible_ai | MISS | c1 | 120s | box 1 | due 2026-11-06
+- 2026-11-05T16:25:57.354Z | probe | q_0ecc04b764afe1e7340748ce237eee76 | security_gov/responsible_ai | OK | c2 | 22s | box 2 | due 2026-11-08
+- 2026-11-05T16:52:02.439Z | probe | q_28ba8c30b0ec63d405f0fdb76cef0168 | arch_cloud/arch_cloud_design | OK | c1 | 1560s | box 2 | due 2026-11-06
+- 2026-11-05T16:52:34.277Z | probe | q_b9b3664612d3edf1b2c6480c55ebd401 | ops_automation/observability | OK | c1 | 29s | box 2 | due 2026-11-06
+- 2026-11-05T16:58:23.676Z | probe | q_02d715f16999f556da00d8449fc0de9a | ops_automation/iac | OK | c1 | 347s | box 2 | due 2026-11-06
+- 2026-11-05T17:07:09.694Z | practice | q_de20158b106d40c8f16eb1b3a837a7ab | security_gov/identity_security | MISS | c1 | 173s | box 1 | due 2026-11-06
+- 2026-11-05T19:09:21.950Z | practice | q_aef5619831441fc347c1b20ffc437187 | security_gov/responsible_ai | OK | c2 | 1s | box 2 | due 2026-11-08
+- 2026-11-06T10:00:38.392Z | practice | q_43b038c33b4ebadfaaa1458a06259b4c | resilience_migration/migration_strategies | MISS | c2 | 17s | box 1 | due 2026-11-07
+- 2026-11-06T10:01:44.745Z | practice | q_342521e44fcffa762985292039309e66 | resilience_migration/migration_strategies | OK | c2 | 56s | box 2 | due 2026-11-09
+- 2026-11-06T12:14:55.628Z | practice | q_746814f1b560a3053e98d2f9ecc87be1 | cost_optimized/cost_allocation | MISS | c2 | 43s | box 1 | due 2026-11-07
+- 2026-11-09T17:20:44.614Z | practice | q_455fd49f612b4a0d65c17947cf921d99 | security_gov/multiaccount_governance | MISS | c3 | 1011s | box 1 | due 2026-11-10
+- 2026-11-12T17:56:08.969Z | practice | q_bd0824d19c06b9e7e20acbc25570aea9 | cost_optimized/storage_db_cost | MISS | c2 | 418s | box 1 | due 2026-11-13
+- 2026-11-12T17:59:38.155Z | practice | q_0b5cb9b6c82fc76006f30ac3f4812828 | cost_optimized/storage_db_cost | MISS | c2 | 96s | box 1 | due 2026-11-13
+- 2026-11-12T18:00:04.470Z | practice | q_598782de9a8ab996ffa632fe6d6b2d20 | arch_cloud/data_storage_db | OK | c2 | 23s | box 2 | due 2026-11-15
+- 2026-11-13T08:38:41.038Z | practice | q_ab040ebc223d1e559da271be976abfb2 | arch_cloud/data_storage_db | MISS | c3 | 85s | box 1 | due 2026-11-14
+- 2026-11-13T08:39:17.600Z | practice | q_7d76cdc7d167dade3a9105bd3b41dcb6 | arch_cloud/data_storage_db | MISS | c2 | 20s | box 1 | due 2026-11-14
+- 2026-11-13T09:24:42.666Z | practice | q_ddb68fa9fbdbb3184817bef861537800 | arch_cloud/data_storage_db | MISS | c2 | 9s | box 1 | due 2026-11-14
+- 2026-11-13T09:25:15.514Z | practice | q_6108065acb13b91641783ec37b07593d | arch_cloud/data_storage_db | MISS | c3 | 29s | box 1 | due 2026-11-14
+- 2026-11-13T10:18:29.395Z | practice | q_1dd69dc0a6a84e0496e7cd8be175c13b | arch_cloud/arch_cloud_design | MISS | c2 | 13s | box 1 | due 2026-11-14
+- 2026-11-13T10:18:36.031Z | practice | q_679bed9b852a6b3e352250f4f8232cfc | arch_cloud/arch_cloud_design | MISS | c2 | 3s | box 1 | due 2026-11-14
+
+- 2026-11-13T12:00:09.011Z · progress reset (12 items / 12 attempts cleared) — user-requested full progress reset (all certs) · backup SAPC03-progress-2026-11-13_12-00-08.json
+- 2026-11-18T09:52:31.002Z | practice | q_a6603d088340b0041343b26f2eb85eb5 | arch_cloud/data_storage_db | MISS | c? | ?s | box 1 | due 2026-11-19
+- 2026-11-18T10:02:38.643Z | practice | q_ab040ebc223d1e559da271be976abfb2 | arch_cloud/data_storage_db | OK | c1 | ?s | box 2 | due 2026-11-19
+- 2026-11-18T10:20:36.514Z | practice | q_b91cfd510257246509fbddd5150fe3a9 | cost_optimized/pricing_models | MISS | c1 | ?s | box 1 | due 2026-11-19

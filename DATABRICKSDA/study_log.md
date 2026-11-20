@@ -1,0 +1,41 @@
+# DATABRICKSDA study log
+
+- 2026-11-12T11:46:03.306Z | practice | q_df3f913a692c0a1720b1426e96b65986 | platform/dbx_platform | OK | c2 | 10s | box 2 | due 2026-11-15
+- 2026-11-12T11:46:06.049Z | practice | q_600329620889f71eda6500b65f9a7038 | genie/genie_agents | OK | c2 | 2s | box 2 | due 2026-11-15
+- 2026-11-12T11:46:08.066Z | practice | q_edb60a44d27a1a2d3b684059ce3aa7b7 | executing_queries/sql_views_tables | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:13.853Z | practice | q_e12ec51af33138b29eed10c415334ee3 | dashboards/dashboard_refresh_alerts | MISS | c2 | 5s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:16.770Z | practice | q_ab712d7cf63c035f08944e7a791164b7 | dashboards/dashboard_refresh_alerts | OK | c2 | 2s | box 2 | due 2026-11-15
+- 2026-11-12T11:46:18.860Z | practice | q_06a2d122a70cb6148722fb3073efddf1 | dashboards/ai_bi_dashboards | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:22.890Z | practice | q_bf252b71b604417cb00702adbdc093d0 | dashboards/ai_bi_dashboards | MISS | c2 | 3s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:26.256Z | practice | q_fbc7a344a5dd364da50b418fdf3008b4 | executing_queries/sql_warehouses | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:29.453Z | practice | q_b328fe19e9dc6faca82ed1a35abbb4f6 | executing_queries/sql_warehouses | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:33.097Z | practice | q_a347b496da16d53ebb88833ae7871a39 | executing_queries/sql_warehouses | OK | c2 | 3s | box 2 | due 2026-11-15
+- 2026-11-12T11:46:40.919Z | practice | q_003d1d968ebeda26be015e819774106e | platform/git_repos | MISS | c2 | 6s | box 1 | due 2026-11-13
+- 2026-11-12T11:46:51.065Z | practice | q_003d1d968ebeda26be015e819774106e | platform/git_repos | MISS | c2 | 9s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:35.332Z | practice | q_e06f7037e862a912231bef5a515b8b22 | platform/delta_lake_basics | MISS | c2 | 43s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:38.409Z | practice | q_fa1631463ad5e6585bf95c39e412691c | platform/delta_lake_basics | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:41.039Z | practice | q_d5c6336980e2f96b3791a0af721111e5 | securing_data/managed_vs_external | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:43.869Z | practice | q_0740ee48d9b9424f3209023ec6914416 | securing_data/managed_vs_external | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:46.415Z | practice | q_3d4e965cec4257a118ad99e1d3f74437 | importing_data/auto_loader | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:48.634Z | practice | q_fd34e9b0d59646f2f840061dda9fb723 | importing_data/auto_loader | OK | c2 | 1s | box 2 | due 2026-11-15
+- 2026-11-12T11:47:51.099Z | practice | q_dbf58ceb64c22472477caeec34829757 | managing_data/catalog_explorer | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:54.172Z | practice | q_fde72676c7d379c16a30135d1673a019 | managing_data/catalog_explorer | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:47:56.890Z | practice | q_b63f17343acecc6382a9627d36beeccf | securing_data/managed_vs_external | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:00.753Z | practice | q_3724ee3e624f942b4dc51fd32659f6af | analyzing_queries/query_profile | MISS | c2 | 3s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:02.991Z | practice | q_87731593125bd0d64c319fd177336f86 | analyzing_queries/query_profile | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:07.604Z | practice | q_517d99b508918389eafc17b5000cd48b | executing_queries/delta_time_travel | MISS | c2 | 4s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:10.477Z | practice | q_2e47e693cad0a15c6f8e1b75ab32b53d | executing_queries/delta_time_travel | OK | c2 | 2s | box 2 | due 2026-11-15
+- 2026-11-12T11:48:12.801Z | practice | q_3bde293cce376a269900c9d896ca2fff | genie/genie_agents | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:15.820Z | practice | q_a515e521cc2cd9997c534c75b92777f3 | genie/genie_agents | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:48:17.836Z | practice | q_1b978e60c25b6d2437debd1de8dd53e4 | genie/genie_trusted_assets | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:01.697Z | practice | q_7fef83e02481d533a18b10dc4546a40a | genie/genie_trusted_assets | MISS | c2 | 43s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:04.458Z | practice | q_5189613e14b9d6ccbd2dca12ea20adae | dashboards/dashboard_parameters | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:08.571Z | practice | q_a4e49a0c9297710870eca545ca1f11d1 | dashboards/dashboard_parameters | MISS | c2 | 3s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:10.790Z | practice | q_4ea2a80d515bf6eea67fbfeec2b3a20e | managing_data/certified_datasets | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:13.264Z | practice | q_4ea2a80d515bf6eea67fbfeec2b3a20e | managing_data/certified_datasets | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:28.207Z | practice | q_21a500eea3d008f3021f4178e97b4c3f | platform/delta_lake_basics | OK | c2 | 3s | box 2 | due 2026-11-15
+- 2026-11-12T11:49:30.365Z | practice | q_1f2293c46b0b55a08a65eaf3a4ddf3bc | executing_queries/sql_views_tables | MISS | c2 | 1s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:32.776Z | practice | q_edb60a44d27a1a2d3b684059ce3aa7b7 | executing_queries/sql_views_tables | MISS | c2 | 2s | box 1 | due 2026-11-13
+- 2026-11-12T11:49:34.614Z | practice | q_86e3d89dff263ac5e0c4cbdd341357fb | genie/genie_agents | OK | c2 | 1s | box 2 | due 2026-11-15
+
+- 2026-11-13T12:00:10.006Z · progress reset (34 items / 37 attempts cleared) — user-requested full progress reset (all certs) · backup DATABRICKSDA-progress-2026-11-13_12-00-09.json

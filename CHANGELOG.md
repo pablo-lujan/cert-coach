@@ -1080,3 +1080,12 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Stated once, not repeated:** git history is append-only. These 277 MB now live in the remote's history permanently; removing them later needs a history rewrite plus a force-push.
 - **Left fenced, and why it is a question rather than a decision:** `*/progress.json` and `*/study_log.md` are the learner's own study state. They are small and they would travel, but two machines writing one `progress.json` is exactly the "state has one owner" failure this repo exists to avoid. Pending an explicit decision.
 - **Undo:** `.gitignore.bak-20261119b` restores the fences; the pushed objects would still need a rewrite to leave history.
+
+### 152. **Study state travels now — `progress.json` and `study_log.md` are tracked, the stale lock is gone, and AGENTS.md is finally accurate (2026-11-19)** — 8 progress files + 5 study logs; no bank change.
+
+- **Owner's decisions, verbatim:** *"delete the stale lock, add the line and progress.json and study_log.md make it so i can continue my progress on each. i will only use one at a time"* — all three open questions answered in one message.
+- **The lock was stale and is gone.** `.cert-coach/web.lock` held `pid 3444`, runId `fd87c6a8-…`, `startedAt 2026-11-19T08:22:47.500Z`; `tasklist` found no such process. Confirmed dead **before** deleting, not after. Port 5612 was free and no node console was running, so the AWSCORE workspace was refusing every session.
+- **`AGENTS.md:35` is fixed.** The line now reads "no per-cert extractor.js — one shared engine/freecram-extractor.js…". The write succeeded this time: the protected-file guard had refused it twice on an approval timeout and cleared the moment the owner consented in writing. Silence was never consent; explicit consent was.
+- **Study state is tracked.** `*/progress.json` and `*/study_log.md` came out of the "owner-only" block in `.gitignore` and now travel: **8 progress files, 5 study logs** (three certs have no log yet). The single-writer hazard is not hand-waved — the owner studies on one machine at a time, and `TWO-MACHINE.md` states the rule: **pull before you study, push after.**
+- **`.cert-coach/` stays fenced, deliberately.** It holds the lock file, and mirroring it is exactly how you ship a dead pid to the other machine and refuse your own session. Machine-local run state stays local.
+- **New: `TWO-MACHINE.md`** — the workflow, a travel/no-travel table, the stale-lock recovery, and the undo path for the whole mirror (`git show 07c268a:.gitignore`).

@@ -1,11 +1,17 @@
 # dependencies
 node_modules/
 
-# runtime / learner state (owner-only, regenerated per learner)
+# machine-local runtime state. `.cert-coach/` holds the console's lock file, which
+# MUST NOT travel between machines: a lock carrying a dead pid from the other
+# machine is exactly the bug that refused a session on 2026-11-19.
 .cert-coach/
-*/progress.json
-*/study_log.md
 _backups/
+
+# learner study state - TRACKED since 2026-11-19 so progress continues across the
+# owner's machines. He studies on one machine at a time; the rule is pull before
+# you study, push after. See TWO-MACHINE.md.
+# */progress.json   (was fenced)
+# */study_log.md    (was fenced)
 
 # scratch and test output
 tmp/
