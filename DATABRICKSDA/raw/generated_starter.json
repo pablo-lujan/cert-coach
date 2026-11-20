@@ -1,0 +1,609 @@
+{
+  "cert": "DATABRICKS-DA",
+  "examVersion": "DA-ASSOC",
+  "sourceUrl": "https://www.databricks.com/learn/certification/data-analyst-associate",
+  "extractedAt": "2026-10-26T14:43:40.915Z",
+  "complete": false,
+  "questions": [
+    {
+      "md5": "ed887b8ab35c78392a15ed6a00ab5144",
+      "domain": "platform",
+      "question": "Databricks SQL is best described as:",
+      "options": [
+        {
+          "value": "A",
+          "text": "an in-memory BI tool"
+        },
+        {
+          "value": "B",
+          "text": "a cloud data warehouse built on lakehouse architecture that runs ANSI SQL on Delta data"
+        },
+        {
+          "value": "C",
+          "text": "a Spark cluster manager"
+        },
+        {
+          "value": "D",
+          "text": "a NoSQL document store"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Databricks SQL is a cloud data warehouse on lakehouse architecture: ANSI SQL (with Delta extensions) over Delta data, no data movement."
+    },
+    {
+      "md5": "55aee6fdea1463e004792d64ba5b9781",
+      "domain": "platform",
+      "question": "How is a Databricks table physically stored?",
+      "options": [
+        {
+          "value": "A",
+          "text": "as CSV files"
+        },
+        {
+          "value": "B",
+          "text": "as JSON documents"
+        },
+        {
+          "value": "C",
+          "text": "as Parquet data files plus a _delta_log transaction log"
+        },
+        {
+          "value": "D",
+          "text": "as SQL Server data files"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Tables are Delta: Parquet files plus the _delta_log, which provides ACID, schema enforcement, and time travel."
+    },
+    {
+      "md5": "e71b83ff648be4004e9a44e4f4d2d57f",
+      "domain": "platform",
+      "question": "You need SQL compute that starts in seconds and is fully managed for production dashboards. Which SQL warehouse type should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "classic"
+        },
+        {
+          "value": "B",
+          "text": "pro"
+        },
+        {
+          "value": "C",
+          "text": "serverless"
+        },
+        {
+          "value": "D",
+          "text": "an all-purpose cluster"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Serverless SQL warehouses start in seconds and are fully managed - recommended for production dashboards and ad-hoc SQL."
+    },
+    {
+      "md5": "4ea2a80d515bf6eea67fbfeec2b3a20e",
+      "domain": "managing_data",
+      "question": "Which Unity Catalog signal marks a dataset as reviewed and trusted, and should be preferred over an uncertified copy?",
+      "options": [
+        {
+          "value": "A",
+          "text": "a tag"
+        },
+        {
+          "value": "B",
+          "text": "an owner"
+        },
+        {
+          "value": "C",
+          "text": "certified"
+        },
+        {
+          "value": "D",
+          "text": "lineage"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Certified data is marked trusted after review; prefer the certified asset over an uncertified copy of the same data."
+    },
+    {
+      "md5": "a7b07b32dce1d2c9ebea641e59cfd931",
+      "domain": "managing_data",
+      "question": "A report shows duplicate customers. Which approach keeps one deterministic row per customer in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT DISTINCT"
+        },
+        {
+          "value": "B",
+          "text": "ROW_NUMBER() OVER (PARTITION BY customer ORDER BY updated) filtered to 1"
+        },
+        {
+          "value": "C",
+          "text": "GROUP BY customer"
+        },
+        {
+          "value": "D",
+          "text": "LIMIT 1"
+        }
+      ],
+      "correct": "B",
+      "explanation": "A window function with ROW_NUMBER() per customer, filtered to row 1, deterministically keeps one row and lets you choose which."
+    },
+    {
+      "md5": "20e61c4580325e73b46c449c201077da",
+      "domain": "importing_data",
+      "question": "New files continuously land in a cloud storage path and only new files must load on each run. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "COPY INTO as a one-time load"
+        },
+        {
+          "value": "B",
+          "text": "Auto Loader (cloudFiles)"
+        },
+        {
+          "value": "C",
+          "text": "a UI upload"
+        },
+        {
+          "value": "D",
+          "text": "Delta Sharing"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Auto Loader incrementally and idempotently ingests only new files (checkpoint), unlike a one-shot COPY INTO."
+    },
+    {
+      "md5": "24e89eff6e0922f4624f52f4961ec8f8",
+      "domain": "importing_data",
+      "question": "You must let another organization query your live Delta data without copying it. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Auto Loader"
+        },
+        {
+          "value": "B",
+          "text": "Delta Sharing"
+        },
+        {
+          "value": "C",
+          "text": "a Marketplace upload"
+        },
+        {
+          "value": "D",
+          "text": "a DBFS export"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Delta Sharing is the open protocol to share live Delta data without copying; the recipient queries it in place."
+    },
+    {
+      "md5": "0ea5fd312c2d175e27ad51cca0eb2ff3",
+      "domain": "executing_queries",
+      "question": "Which statement about UNION and UNION ALL is correct?",
+      "options": [
+        {
+          "value": "A",
+          "text": "UNION keeps duplicates; UNION ALL removes them"
+        },
+        {
+          "value": "B",
+          "text": "UNION ALL removes duplicates"
+        },
+        {
+          "value": "C",
+          "text": "UNION removes duplicates; UNION ALL keeps them"
+        },
+        {
+          "value": "D",
+          "text": "both remove duplicates"
+        }
+      ],
+      "correct": "C",
+      "explanation": "UNION removes duplicate rows; UNION ALL keeps all rows and is cheaper."
+    },
+    {
+      "md5": "edb60a44d27a1a2d3b684059ce3aa7b7",
+      "domain": "executing_queries",
+      "question": "You need to recreate a table while retaining existing privileges and history. Which statement should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "DROP TABLE then CREATE TABLE"
+        },
+        {
+          "value": "B",
+          "text": "CREATE OR REPLACE TABLE"
+        },
+        {
+          "value": "C",
+          "text": "ALTER TABLE RENAME TO"
+        },
+        {
+          "value": "D",
+          "text": "TRUNCATE TABLE"
+        }
+      ],
+      "correct": "B",
+      "explanation": "CREATE OR REPLACE TABLE recreates the table (empty) but retains privileges and history, unlike DROP + CREATE."
+    },
+    {
+      "md5": "2e47e693cad0a15c6f8e1b75ab32b53d",
+      "domain": "executing_queries",
+      "question": "An analyst wants a table's contents as they were three updates ago. What enables this?",
+      "options": [
+        {
+          "value": "A",
+          "text": "VACUUM"
+        },
+        {
+          "value": "B",
+          "text": "Delta time travel (VERSION/TIMESTAMP AS OF)"
+        },
+        {
+          "value": "C",
+          "text": "Liquid Clustering"
+        },
+        {
+          "value": "D",
+          "text": "Photon"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Delta time travel queries the table as of a version or timestamp using the Delta log."
+    },
+    {
+      "md5": "1f2293c46b0b55a08a65eaf3a4ddf3bc",
+      "domain": "executing_queries",
+      "question": "Which object is best for frequent, complex queries against mostly static data?",
+      "options": [
+        {
+          "value": "A",
+          "text": "a standard view"
+        },
+        {
+          "value": "B",
+          "text": "a materialized view"
+        },
+        {
+          "value": "C",
+          "text": "a streaming table"
+        },
+        {
+          "value": "D",
+          "text": "a temporary view"
+        }
+      ],
+      "correct": "B",
+      "explanation": "A materialized view stores precomputed results, ideal for frequent complex queries over mostly static data."
+    },
+    {
+      "md5": "87731593125bd0d64c319fd177336f86",
+      "domain": "analyzing_queries",
+      "question": "A query is slow. Which tool shows the execution plan and the bottleneck operator?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Query history"
+        },
+        {
+          "value": "B",
+          "text": "Query profile"
+        },
+        {
+          "value": "C",
+          "text": "Catalog Explorer"
+        },
+        {
+          "value": "D",
+          "text": "Genie"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Query profile shows the plan, operator timings, and rows; query history just lists runs."
+    },
+    {
+      "md5": "f366d56624bf7f8cd8d93f2695dee7a9",
+      "domain": "analyzing_queries",
+      "question": "Which Databricks engine uses vectorized, native (C++) execution to accelerate SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Delta"
+        },
+        {
+          "value": "B",
+          "text": "Photon"
+        },
+        {
+          "value": "C",
+          "text": "Liquid Clustering"
+        },
+        {
+          "value": "D",
+          "text": "Unity Catalog"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Photon is the vectorized native query engine that speeds up scans, joins, and aggregations; it is not a storage mode."
+    },
+    {
+      "md5": "525bc0b97b2cfb169802211f4c9cea10",
+      "domain": "analyzing_queries",
+      "question": "A large table is filtered by date and region; you want better file skipping without a fixed partition scheme. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "VACUUM"
+        },
+        {
+          "value": "B",
+          "text": "OPTIMIZE ZORDER"
+        },
+        {
+          "value": "C",
+          "text": "Liquid Clustering"
+        },
+        {
+          "value": "D",
+          "text": "query caching"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Liquid Clustering incrementally clusters by chosen columns and adapts as data grows, improving file skipping without fixed partitions."
+    },
+    {
+      "md5": "5189613e14b9d6ccbd2dca12ea20adae",
+      "domain": "dashboards",
+      "question": "A dashboard has a date-range parameter. To actually filter the data, the parameter should feed:",
+      "options": [
+        {
+          "value": "A",
+          "text": "only the chart title"
+        },
+        {
+          "value": "B",
+          "text": "the dataset's WHERE clause"
+        },
+        {
+          "value": "C",
+          "text": "a text box"
+        },
+        {
+          "value": "D",
+          "text": "the page name"
+        }
+      ],
+      "correct": "B",
+      "explanation": "A parameter filters data only if it is wired into the query (dataset WHERE); otherwise it just changes a label."
+    },
+    {
+      "md5": "f2badd56558431a45d65d27952ae0ef4",
+      "domain": "dashboards",
+      "question": "You share a dashboard 'Can Run' with a group. What can those users do?",
+      "options": [
+        {
+          "value": "A",
+          "text": "edit the queries"
+        },
+        {
+          "value": "B",
+          "text": "view the dashboard and use filters but not see the SQL"
+        },
+        {
+          "value": "C",
+          "text": "drop the underlying tables"
+        },
+        {
+          "value": "D",
+          "text": "change permissions"
+        }
+      ],
+      "correct": "B",
+      "explanation": "'Can Run' lets viewers use the dashboard and filters without viewing SQL or editing; 'Can Edit' allows changes."
+    },
+    {
+      "md5": "86e3d89dff263ac5e0c4cbdd341357fb",
+      "domain": "genie",
+      "question": "Before Genie can answer natural-language questions, a Genie Agent needs:",
+      "options": [
+        {
+          "value": "A",
+          "text": "only a model name"
+        },
+        {
+          "value": "B",
+          "text": "datasets, instructions, and sample questions backed by a SQL warehouse"
+        },
+        {
+          "value": "C",
+          "text": "a notebook"
+        },
+        {
+          "value": "D",
+          "text": "a Delta share"
+        }
+      ],
+      "correct": "B",
+      "explanation": "A Genie Agent is configured with datasets, instructions, and sample questions, backed by a SQL warehouse."
+    },
+    {
+      "md5": "d05a7ffd056cf69deb3542b9036964c9",
+      "domain": "genie",
+      "question": "How does Genie enforce access to data?",
+      "options": [
+        {
+          "value": "A",
+          "text": "it ignores permissions"
+        },
+        {
+          "value": "B",
+          "text": "via Unity Catalog permissions (a user without SELECT gets no data)"
+        },
+        {
+          "value": "C",
+          "text": "only via dashboard sharing"
+        },
+        {
+          "value": "D",
+          "text": "via row counts"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Genie answers are grounded in Unity Catalog; users only get data they have SELECT on."
+    },
+    {
+      "md5": "7fef83e02481d533a18b10dc4546a40a",
+      "domain": "genie",
+      "question": "Genie answers are frequently inaccurate for a key question. What improves accuracy?",
+      "options": [
+        {
+          "value": "A",
+          "text": "delete the table"
+        },
+        {
+          "value": "B",
+          "text": "add verified answers / trusted assets and business rules"
+        },
+        {
+          "value": "C",
+          "text": "use a bigger chart"
+        },
+        {
+          "value": "D",
+          "text": "disable Unity Catalog"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Verified/curated answers, trusted assets, metrics, and business rules raise Genie accuracy for frequent questions."
+    },
+    {
+      "md5": "8316100cfc2ab78c7a57a779288fc2a5",
+      "domain": "data_modeling",
+      "question": "Which schema is the default choice for analytic performance in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "snowflake"
+        },
+        {
+          "value": "B",
+          "text": "star"
+        },
+        {
+          "value": "C",
+          "text": "Data Vault"
+        },
+        {
+          "value": "D",
+          "text": "flat"
+        }
+      ],
+      "correct": "B",
+      "explanation": "A star schema (denormalised dimensions around a fact) is the default for analytic performance."
+    },
+    {
+      "md5": "52286f87102db6a7d10e086056a9d0d8",
+      "domain": "data_modeling",
+      "question": "In the medallion architecture, which layer holds business-level aggregates served to BI?",
+      "options": [
+        {
+          "value": "A",
+          "text": "bronze"
+        },
+        {
+          "value": "B",
+          "text": "silver"
+        },
+        {
+          "value": "C",
+          "text": "gold"
+        },
+        {
+          "value": "D",
+          "text": "landing"
+        }
+      ],
+      "correct": "C",
+      "explanation": "Bronze = raw, silver = cleansed detail, gold = business-level aggregates served to BI."
+    },
+    {
+      "md5": "3531fd962b8a485f0eb54b530344a23a",
+      "domain": "securing_data",
+      "question": "Dropping an external table:",
+      "options": [
+        {
+          "value": "A",
+          "text": "deletes its data files"
+        },
+        {
+          "value": "B",
+          "text": "removes only the metadata, keeping the data"
+        },
+        {
+          "value": "C",
+          "text": "drops the whole catalog"
+        },
+        {
+          "value": "D",
+          "text": "revokes SELECT for everyone"
+        }
+      ],
+      "correct": "B",
+      "explanation": "An external table points at a location you own; DROP removes only metadata. A managed table's DROP deletes the data."
+    },
+    {
+      "md5": "c767dc5d0394387a02efbeff4b4f309e",
+      "domain": "securing_data",
+      "question": "You must hide specific column values (PII) from some users while keeping the table queryable. Which feature?",
+      "options": [
+        {
+          "value": "A",
+          "text": "a row filter"
+        },
+        {
+          "value": "B",
+          "text": "a column mask"
+        },
+        {
+          "value": "C",
+          "text": "VACUUM"
+        },
+        {
+          "value": "D",
+          "text": "Photon"
+        }
+      ],
+      "correct": "B",
+      "explanation": "Column masks hide or transform column values per user; row filters hide rows."
+    },
+    {
+      "md5": "3e474505213e298f8d0e9e41894bf9d2",
+      "domain": "securing_data",
+      "question": "Which privilege must a user have to query a table in Unity Catalog?",
+      "options": [
+        {
+          "value": "A",
+          "text": "MODIFY"
+        },
+        {
+          "value": "B",
+          "text": "SELECT"
+        },
+        {
+          "value": "C",
+          "text": "CREATE"
+        },
+        {
+          "value": "D",
+          "text": "USE CATALOG only"
+        }
+      ],
+      "correct": "B",
+      "explanation": "SELECT grants read/query access; USE CATALOG and USE SCHEMA are also required to reach it."
+    }
+  ]
+}

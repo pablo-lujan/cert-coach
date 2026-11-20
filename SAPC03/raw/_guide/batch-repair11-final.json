@@ -1,0 +1,299 @@
+[
+ {
+  "target": "q_1624c559d352091f62a83811be753b9f",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+  "confidence": "high",
+  "note": "\"With failover routing, you can route traffic to a resource when it's healthy or to a different resource when the first one is unhealthy.\" — Route 53 failover routing is the active-passive mechanism option B prescribes (failover record + health checks across two Regions).",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_11366e58acbede3dee51fbe8977628a0",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+  "confidence": "medium",
+  "note": "\"With failover routing, you can route traffic to a resource when it's healthy or to a different resource when the first one is unhealthy.\" — The page settles that failover routing sends traffic to a second resource when the first is unhealthy; option D uses a Route 53 failover policy across two Regional API Gateway endpoints. The page does not itself cover the regional-coupling point that disqualifies option A.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_e9f71fd92baf4964289003b8ba1ae952",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LocationsOfEdgeServers.html",
+  "confidence": "high",
+  "note": "\"The prefix list allows inbound traffic to your origin only from CloudFront origin-facing servers, which prevents non-CloudFront traffic from reaching your origin.\" — The CloudFront managed prefix list on the ALB security group is exactly option C, the least-overhead way to block non-CloudFront traffic.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_52bb4874fd930f6f70daad19f410195a",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+  "confidence": "medium",
+  "note": "\"A Multi-AZ DB cluster deployment has standby DB instances that provide failover support and can also serve read traffic.\" — Aurora multi-AZ (option C) is the HA database mechanism; the page confirms a Multi-AZ deployment provides failover support.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_5628175a605104add84c40f9f0b420ba",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+  "confidence": "high",
+  "note": "\"Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.\" — S3 event notifications invoking Lambda is exactly option A and is the serverless, per-object, cost-effective alternative to the polling script.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_e03cee331cf7021ba0768dc8f3a9cb32",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+  "confidence": "medium",
+  "note": "\"You can use an instance refresh to update the instances in your Auto Scaling group.\" — Instance refresh (option D) is the documented way to roll out freshly patched AMIs; the second selected step (C, ALB + health monitoring) is not covered by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_8824ad18f33d9d3515d914a9059519f6",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+  "confidence": "medium",
+  "note": "\"If the health checks exceed UnhealthyThresholdCount consecutive failures, the load balancer takes the target out of service.\" — Explains the outage: the DB-dependent page failed health checks so the target was taken out of service and Auto Scaling replaced it. This supports option B (decouple the health check target); the ElastiCache step (E) is not covered here.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_9fb1add1a5ef9754afed147896fcba26",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+  "confidence": "medium",
+  "note": "\"Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.\" — Option C moves storage to S3 and uses an S3 event notification to invoke a Lambda that starts the Fargate task; the page confirms S3 event notifications can invoke Lambda. The page does not cover the long-running Fargate pull/start pattern.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_d053d0fd97cf354a27acf9e7d66347c9",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+  "confidence": "medium",
+  "note": "\"You can use the Amazon S3 Event Notifications feature to receive notifications when certain events happen in your S3 bucket.\" — Supports option B (S3 event notifications feed a queue); the Lambda-on-queue (C) and SNS push (E) steps are not settled by this single sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_d29c993554edc22db70f93b8fe5aa0e9",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html",
+  "confidence": "medium",
+  "note": "\"A reader endpoint for an Aurora DB cluster provides connection-balancing support for read-only connections to the DB cluster.\" — Supports option C (Aurora with a replica provides a read endpoint). The other two selected steps (A, ASG+ALB; F, second public subnet) are not settled by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_199379b682b074e78fc978ac28c5d713",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+  "confidence": "medium",
+  "note": "\"Amazon Elastic File System (Amazon EFS) provides serverless, fully elastic file storage so that you can share file data without provisioning or managing storage capacity and performance.\" — Option B puts the containers on Fargate and mounts a shared EFS file system; the page documents EFS as shared storage that scales on demand. The page does not state the Fargate-mount step.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_0e36066e2dbba2066e4457f9fb2b2ab5",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+  "confidence": "medium",
+  "note": "\"Use this key to compare the identifier of the organization in AWS Organizations to which the requesting principal belongs with the identifier specified in the policy.\" — The aws:PrincipalOrgID condition key is the org-restriction mechanism option A uses to admit only principals in the company's organization.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_19ec12798379c98ffed9be42a78e3c3f",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html",
+  "confidence": "medium",
+  "note": "\"Recommendations are exported in a CSV file, and its metadata in a JSON file, to an existing Amazon Simple Storage Service (Amazon S3) bucket that you specify.\" — Compute Optimizer exports its (Lambda) recommendations as a CSV to S3, which is what option B automates with the export API on an EventBridge schedule.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_d9a2751c807e8cf1f0890b646866de8b",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/GeneratingCustomErrorResponses.html",
+  "confidence": "medium",
+  "note": "\"Instead of using this default error response, you can create a custom one that CloudFront returns to the viewer.\" — Settles option E (CloudFront custom error page rather than the ALB default page). The Route 53 health-check step (C) is not covered by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_ad9a2051fcde1943f705d12faa781004",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+  "confidence": "medium",
+  "note": "\"Provisioned concurrency is useful for reducing cold start latencies for functions and designed to make functions available with double-digit millisecond response times.\" — Option B uses provisioned concurrency to remove the cold-start latency the question calls out (the WAF and RDS RI parts are not on this page).",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_e38cd2092800d270581205d639b240ba",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html",
+  "confidence": "high",
+  "note": "\"In AWS Global Accelerator, static IP addresses serve as a single point of contact for clients, and, with a standard accelerator, Global Accelerator distributes incoming traffic across healthy endpoints.\" — Global Accelerator provides static IP addresses and accepts an ALB as an endpoint, which is exactly option C and the least-overhead way to hand customers fixed IPs while keeping the WAF-protected ALB.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_010621d829f516151033ef1ecbbbb51a",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-target-groups.html",
+  "confidence": "medium",
+  "note": "\"You can't register instances by instance ID if they are in an VPC that is peered to the load balancer VPC (same Region or different Region).\" — Settles why option B needs an IP target group: instances in the peered eu-west-2 VPC can only be registered by IP address, so the new us-east-1 NLB must use an IP target group.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_b7bc435add7202733e64de4b8af6399a",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+  "confidence": "medium",
+  "note": "\"AWS Fargate is a technology that you can use with Amazon ECS to run containers without having to manage servers or clusters of Amazon EC2 instances.\" — Option A replatforms onto Fargate (ECR + Fargate + ALB) to drop server administration; the page documents Fargate as serverless container compute. The S3/CloudFront/Aurora parts are not on this page.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_17c13ada36670852a77000fc0a5425eb",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+  "confidence": "medium",
+  "note": "\"You can use Amazon Kinesis Data Streams to collect and process large streams of data records in real time.\" — Option C streams to a Kinesis data stream for real-time processing (Lambda consumer + SNS notification).",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_76ed4c7d1a921c3f45a51205db9e918b",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html",
+  "confidence": "medium",
+  "note": "\"You can use Amazon S3 to host a static website.\" — Settles option B (move the static frontend to an S3 static website). The burstable-instance step (E) is not covered by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_e382e2bf499411c3b57a60caf2c44307",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html",
+  "confidence": "high",
+  "note": "\"To meet your connectivity and workload requirements, Aurora Auto Scaling dynamically adjusts the number of Aurora Replicas (reader DB instances) provisioned for an Aurora DB cluster.\" — Option B adds read capacity with Aurora Auto Scaling + Aurora Replicas served through the reader endpoint, so read load stops affecting writes.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_dd2481f1a757abbef781e485a363e7d7",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-mixed-instances-group-attribute-based-instance-type-selection.html",
+  "confidence": "high",
+  "note": "\"Instead of manually choosing instance types for your mixed instances group, you can specify a set of instance attributes that describe your compute requirements.\" — Attribute-based instance type selection (option D) lets the ASG pick from many matching instance types, which is the documented fix for the Spot launch failures caused by pinning one instance type/placement group.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_7808ff19d4ae941a5b4fa86cab7f858f",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+  "confidence": "medium",
+  "note": "\"A network access control list (ACL) allows or denies specific inbound or outbound traffic at the subnet level.\" — NACLs act at the subnet level, so the fix is to check the NACLs on the NLB and service subnets (option A) — the security-group (C) step is not covered by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_960f0c6a1c4ea6a26a1517a18b02ae25",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-integration-types.html",
+  "confidence": "medium",
+  "note": "\"For an AWS service action, you have the AWS integration of the non-proxy type only.\" — Settles option A: a REST API can integrate directly with the DynamoDB service action via the AWS integration type (no Lambda needed). The HTTP-API+Lambda option (C) is a standard pattern not contradicted here.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_837caafba5ba354b5a0f8c45261a8959",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-procstat-process-metrics.html",
+  "confidence": "medium",
+  "note": "\"The procstat plugin enables you to collect metrics from individual processes.\" — The procstat plugin is how the CloudWatch agent reports process-level metrics (option B) so a custom alarm can fire when the analysis process dies; the alarm/SNS/Lambda steps are not covered by this sentence.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_5d26a403449576a60c787c4cde489584",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html",
+  "confidence": "medium",
+  "note": "\"With failover routing, you can route traffic to a resource when it's healthy or to a different resource when the first one is unhealthy.\" — Option B is an active-passive DR design using a Route 53 failover policy with health checks, which the page confirms routes to the backup when the primary is unhealthy (option D's CloudWatch alarm trigger is not covered here).",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_51f863938ff3a4ea95a5318e0fac5168",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+  "confidence": "medium",
+  "note": "\"The CloudWatch agent is a software component that collects metrics, logs, and traces from your Amazon EC2 instances, on-premises servers, and containerized applications.\" — Option B ships instance logs to CloudWatch Logs with the unified CloudWatch agent, so they survive scale-in.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_5b0461669b8cd817436c7c042aa2ddf2",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html",
+  "confidence": "high",
+  "note": "\"With this policy in place, users in your organization can't create new access points that are accessible from the internet.\" — The page shows the Example 4 SCP that denies s3:CreateAccessPoint unless s3:AccessPointNetworkOrigin is VPC; a root-level SCP (option B) enforces it org-wide with least effort.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_61a7b63be38dd4630f7d275903057aeb",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+  "confidence": "high",
+  "note": "\"They also don't affect users or roles from accounts outside the organization.\" — An SCP attached to Account A cannot revoke the principals in Account B (outside the organization), so the deny must go on the secrets' resource policies (option B).",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_11d866f4f674b5115695b5c494bb8790",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html",
+  "confidence": "high",
+  "note": "\"With this policy in place, users in your organization can't create new access points that are accessible from the internet.\" — Same mechanism as its sibling: the Example 4 SCP denies s3:CreateAccessPoint unless the network origin is VPC, so a root-level SCP (option B) is the most operationally efficient enforcement.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_c0179efbbf1d0918b1a6e08b97d20bb0",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html",
+  "confidence": "high",
+  "note": "\"You can use the plaintext key to encrypt your data outside of AWS KMS and store the encrypted data key with the encrypted data.\" — Client-side encryption of an uploaded object needs a data key from kms:GenerateDataKey (option A); obtaining existing objects already worked because kms:Decrypt was present.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_1ff404f3beec07bbdf2f1cdadd37bd30",
+  "status": "unverifiable",
+  "source_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html",
+  "confidence": "medium",
+  "note": "No single docs sentence settles the stored answer. The Secrets Manager resource-policy page documents cross-account access only via resource-based policies ('You can use resource-based policies to: ... Grant access to users or roles in other AWS accounts.'), which matches no option cleanly, while option B is a cross-account IAM role-assumption chain that the page does not describe. Options A (RAM does not share secrets) and C (key-policy only, not secret access) are unsupported too. Stored answer B is plausible exam lore but not established by the cited documentation.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ },
+ {
+  "target": "q_a873e351a01b85cfef2b45f04e0a7098",
+  "status": "unverifiable",
+  "source_url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+  "confidence": "medium",
+  "note": "No page states the decisive mechanism. The question is a 'least development time' ranking among four replatforming options; the cited Auto Scaling instance-refresh page documents instance refresh and launch templates but does not bear on the ALB + launch-template + Aurora MySQL combination the stored answer D uses, and no docs sentence ranks the four options by development effort.",
+  "verified_at": "2026-11-19",
+  "verified_by": "coach-repair-pass"
+ }
+]

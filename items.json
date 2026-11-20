@@ -1,0 +1,1548 @@
+[
+ {
+  "node": "hybrid_integration",
+  "id": "q_b5dd2aae8c57c74b05eefad7ad630e64",
+  "stem": "A company is storing data on premises on a Windows file server. The company produces 5 GB of new data daily. The company migrated part of its Windows-based workload to AWS and needs the data to be available on a file system in the cloud. The company already has established an AWS Direct Connect connection between the on-premises network and AWS. Which data migration strategy should the company use?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Use the file gateway option in AWS Storage Gateway to replace the existing Windows file server, and point the existing file share to the new file gateway."
+   },
+   {
+    "value": "B",
+    "text": "Use AWS DataSync to schedule a daily task to replicate data between the on-premises Windows file server and Amazon FSx."
+   },
+   {
+    "value": "C",
+    "text": "Use AWS Data Pipeline to schedule a daily task to replicate data between the on-premises Windows file server and Amazon Elastic File System (Amazon EFS)."
+   },
+   {
+    "value": "D",
+    "text": "Use AWS DataSync to schedule a daily task lo replicate data between the on-premises Windows file server and Amazon Elastic File System (Amazon EFS),"
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_fc42ebac596797656da24aa46caed5d2",
+  "stem": "A retail company has an on-premises data center in Europe. The company also has a multi-Region AWS presence that includes the eu-west-1 and us-east-1 Regions. The company wants to be able to route network traffic from its on-premises infrastructure into VPCs in either of those Regions. The company also needs to support traffic that is routed directly between VPCs in those Regions. No single points of failure can exist on the network. The company already has created two 1 Gbps AWS Direct Connect connections from its on-premises data center. Each connection goes into a separate Direct Connect location in Europe for high availability. These two locations are named DX-A and DX-B, respectively. Each Region has a single AWS Transit Gateway that is configured to route all inter-VPC traffic within that Region. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a private VIF from the DX-A connection into a Direct Connect gateway. Create a private VIF from the DX-B connection into the same Direct Connect gateway for high availability. Associate both the eu-west-1 and us-east-1 transit gateways with the Direct Connect gateway. Peer the transit gateways with each other to support cross-Region routing."
+   },
+   {
+    "value": "B",
+    "text": "Create a transit VIF from the DX-A connection into a Direct Connect gateway. Associate the eu-west-1 transit gateway with this Direct Connect gateway. Create a transit VIF from the DX-B connection into a separate Direct Connect gateway. Associate the us-east-1 transit gateway with this separate Direct Connect gateway. Peer the Direct Connect gateways with each other to support high availability and cross-Region routing."
+   },
+   {
+    "value": "C",
+    "text": "Create a transit VIF from the DX-A connection into a Direct Connect gateway. Create a transit VIF from the DX-B connection into the same Direct Connect gateway for high availability. Associate both the eu-west-1 and us-east-1 transit gateways with this Direct Connect gateway. Configure the Direct Connect gateway to route traffic between the transit gateways."
+   },
+   {
+    "value": "D",
+    "text": "Create a transit VIF from the DX-A connection into a Direct Connect gateway. Create a transit VIF from the DX-B connection into the same Direct Connect gateway for high availability. Associate both the eu-west-1 and us-east-1 transit gateways with this Direct Connect gateway. Peer the transit gateways with each other to support cross-Region routing."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_651af5ac8d5c0f6d02fb09dcd71f4cc8",
+  "stem": "A company needs to establish a connection from its on-premises data center to AWS. The company needs to connect all of its VPCs that are located in different AWS Regions with transitive routing capabilities between VPC networks. The company also must reduce network outbound traffic costs, increase bandwidth throughput, and provide a consistent network experience for end users. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises data center and a new central VPC. Create VPC peering connections that initiate from the central VPC to all other VPCs."
+   },
+   {
+    "value": "B",
+    "text": "Create an AWS Direct Connect connection between the on-premises data center and AWS. Provision a transit VIF, and connect it to a Direct Connect gateway. Connect the Direct Connect gateway to all the other VPCs by using a transit gateway in each Region."
+   },
+   {
+    "value": "C",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises data centerand a new central VPC. Use a transit gateway with dynamic routing. Connect the transit gateway to all other VPCs."
+   },
+   {
+    "value": "D",
+    "text": "Create an AWS Direct Connect connection between the on-premises data center and AWS Establish an AWS Site-to-Site VPN connection between all VPCs in each Region. Create VPC peering connections that initiate from the central VPC to all other VPCs."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_2cafaa4d701670811670558a02326a47",
+  "stem": "A solutions architect is designing an AWS account structure for a company that consists of multiple teams. All the teams will work in the same AWS Region. The company needs a VPC that is connected to the on- premises network. The company expects less than 50 Mbps of total traffic to and from the on-premises network. Which combination of steps will meet these requirements MOST cost-effectively? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Cloud Formation template that provisions a VPC and the required subnets. Deploy the template to each AWS account."
+   },
+   {
+    "value": "B",
+    "text": "Create an AWS Cloud Formation template that provisions a VPC and the required subnets. Deploy the template to a shared services account Share the subnets by using AWS Resource Access Manager."
+   },
+   {
+    "value": "C",
+    "text": "Use AWS Transit Gateway along with an AWS Site-to-Site VPN for connectivity to the on-premises network. Share the transit gateway by using AWS Resource Access Manager."
+   },
+   {
+    "value": "D",
+    "text": "Use AWS Site-to-Site VPN for connectivity to the on-premises network."
+   },
+   {
+    "value": "E",
+    "text": "Use AWS Direct Connect for connectivity to the on-premises network."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_180df17771a828a1bcf38590d5245945",
+  "stem": "A global manufacturing company plans to migrate the majority of its applications to AWS. However, the company is concerned about applications that need to remain within a specific country or in the company's central on-premises data center because of data regulatory requirements or requirements for latency of single- digit milliseconds. The company also is concerned about the applications that it hosts in some of its factory sites, where limited network infrastructure exists. The company wants a consistent developer experience so that its developers can build applications once and deploy on premises, in the cloud, or in a hybrid architecture. The developers must be able to use the same tools, APIs, and services that are familiar to them. Which solution will provide a consistent hybrid experience to meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Migrate all applications to the closest AWS Region that is compliant. Set up an AWS Direct Connect connection between the central on-premises data center and AWS. Deploy a Direct Connect gateway."
+   },
+   {
+    "value": "B",
+    "text": "Use AWS Snowball Edge Storage Optimized devices for the applications that have data regulatory requirements or requirements for latency of single-digit milliseconds. Retain the devices on premises.Deploy AWS Wavelength to host the workloads in the factory sites."
+   },
+   {
+    "value": "C",
+    "text": "Install AWS Outposts for the applications that have data regulatory requirements or requirements for latency of single-digit milliseconds. Use AWS Snowball Edge Compute Optimized devices to host the workloads in the factory sites."
+   },
+   {
+    "value": "D",
+    "text": "Migrate the applications that have data regulatory requirements or requirements for latency of single- digit milliseconds to an AWS Local Zone. Deploy AWS Wavelength to host the workloads in the factory sites."
+   }
+  ],
+  "answer": [
+   "C"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_0489c71e9d1fc89727ec05576a4637b3",
+  "stem": "A company hosts a VPN in an on-premises data center. Employees currently connect to the VPN to access files in their Windows home directories. Recently, there has been a large growth in the number of employees who work remotely. As a result, bandwidth usage for connections into the data center has begun to reach100% during business hours. The company must design a solution on AWS that will support the growth of the company's remote workforce, reduce the bandwidth usage for connections into the data center, and reduce operational overhead. Which combination of steps will meet these requirements with the LEAST operational overhead? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Storage Gateway Volume Gateway. Mount a volume from the Volume Gateway to the on-premises file server."
+   },
+   {
+    "value": "B",
+    "text": "Migrate the home directories to Amazon FSx for Windows File Server."
+   },
+   {
+    "value": "C",
+    "text": "Migrate the home directories to Amazon FSx for Lustre."
+   },
+   {
+    "value": "D",
+    "text": "Migrate remote users to AWS Client VPN"
+   },
+   {
+    "value": "E",
+    "text": "Create an AWS Direct Connect connection from the on-premises data center to AWS."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_19e2f9f9258936211e4eb25ab432d4e8",
+  "stem": "A company is planning to migrate its on-premises data analysis application to AWS. The application is hosted across a fleet of servers and requires consistent system time. The company has established an AWS Direct Connect connection from its on-premises data center to AWS. The company has a high-precision stratum-0 atomic clock network appliance that acts as an NTP source for all on-premises servers. After the migration to AWS is complete, the clock on all Amazon EC2 instances that host the application must be synchronized with the on-premises atomic clock network appliance. Which solution will meet these requirements with the LEAST administrative overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Configure a DHCP options set with the on-premises NTP server address. Assign the options set to the VPC. Ensure that NTP traffic is allowed between AWS and the on-premises networks."
+   },
+   {
+    "value": "B",
+    "text": "Create a custom AMI to use the Amazon Time Sync Service at 169.254.169.123. Use this AMI for the application. Use AWS Config to audit the NTP configuration."
+   },
+   {
+    "value": "C",
+    "text": "Deploy a third-party time server from the AWS Marketplace. Configure the time server to synchronize with the on-premises atomic clock network appliance. Ensure that NTP traffic is allowed inbound in the network ACLs for the VPC that contains the third-party server."
+   },
+   {
+    "value": "D",
+    "text": "Create an IPsec VPN tunnel from the on-premises atomic clock network appliance to the VPC to encrypt the traffic over the Direct Connect connection. Configure the VPC route tables to direct NTP traffic over the tunnel."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_d4bde6eaf727f5eefe67bfa8ffdab76e",
+  "stem": "A video processing company wants to build a machine learning (ML) model by using 600 TB of compressed data that is stored as thousands of files in the company's on-premises network attached storage system. The company does not have the necessary compute resources on premises for ML experiments and wants to use AWS. The company needs to complete the data transfer to AWS within 3 weeks. The data transfer will be a one-time transfer. The data must be encrypted in transit. The measured upload speed of the company's internet connection is 100 Mbps, and multiple departments share the connection. Which solution will meet these requirements MOST cost-effectively?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Order several AWS Snowball Edge Storage Optimized devices by using the AWS ManagementConsole. Configure the devices with a destination S3 bucket. Copy the data to the devices.Ship the devices back to AWS."
+   },
+   {
+    "value": "B",
+    "text": "Set up a 10 Gbps AWS Direct Connect connection between the company location and the nearest AWS Region. Transfer the data over a VPN connection into the Region to store the data in Amazon S3."
+   },
+   {
+    "value": "C",
+    "text": "Create a VPN connection between the on-premises network storage and the nearest AWS Region.Transfer the data over the VPN connection."
+   },
+   {
+    "value": "D",
+    "text": "Deploy an AWS Storage Gateway file gateway on premises. Configure the file gateway with a destination S3 bucket. Copy the data to the file gateway."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_6ca39bc8100e951b39e2d84086ddc796",
+  "stem": "A company wants to use AWS for disaster recovery for an on-premises application. The company has hundreds of Windows-based servers that run the application. All the servers mount a common share. The company has an RTO of 15 minutes and an RPO of 5 minutes. The solution must support native failover and fallback capabilities. Which solution will meet these requirements MOST cost-effectively?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Storage Gateway File Gateway. Schedule daily Windows server backups. Save the data lo Amazon S3. During a disaster, recover the on-premises servers from the backup. During failback. run the on-premises servers on Amazon EC2 instances."
+   },
+   {
+    "value": "B",
+    "text": "Create a set of AWS CloudFormation templates to create infrastructure. Replicate all data to Amazon Elastic File System (Amazon EFS) by using AWS DataSync. During a disaster, use AWS CodePipeline to deploy the templates to restore the on-premises servers. Fail back the data by using DataSync."
+   },
+   {
+    "value": "C",
+    "text": "Create an AWS Cloud Development Kit (AWS CDK) pipeline to stand up a multi-site active-active environment on AWS. Replicate data into Amazon S3 by using the s3 sync command. During a disaster, swap DNS endpoints to point to AWS. Fail back the data by using the s3 sync command."
+   },
+   {
+    "value": "D",
+    "text": "Use AWS Elastic Disaster Recovery to replicate the on-premises servers. Replicate data to an Amazon FSx for Windows File Server file system by using AWS DataSync. Mount the file system to AWS servers. During a disaster, fail over the on-premises servers to AWS. Fail back to new or existing servers by using Elastic Disaster Recovery."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_b5c9f68e039bab5611afddcd7143002e",
+  "stem": "A company has an on-premises Microsoft SOL Server database that writes a nightly 200 GB export to a local drive. The company wants to move the backups to more robust cloud storage on Amazon S3. The company has set up a 10 Gbps AWS Direct Connect connection between the on-premises data center and AWS. Which solution meets these requirements MOST cost-effectively?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a new S3 bucket. Deploy an AWS Storage Gateway file gateway within the VPC that Is connected to the Direct Connect connection. Create a new SMB file share. Write nightly database exports to the new SMB file share."
+   },
+   {
+    "value": "B",
+    "text": "Create an Amazon FSx for Windows File Server Single-AZ file system within the VPC that is connected to the Direct Connect connection. Create a new SMB file share. Write nightly database exports to an SMB file share on the Amazon FSx file system. Enable nightly backups."
+   },
+   {
+    "value": "C",
+    "text": "Create an Amazon FSx for Windows File Server Multi-AZ file system within the VPC that is connected to the Direct Connect connection. Create a new SMB file share. Write nightly database exports to an SMB file share on the Amazon FSx file system. Enable nightly backups."
+   },
+   {
+    "value": "D",
+    "text": "Create a new S3 bucket. Deploy an AWS Storage Gateway volume gateway within the VPC that Is connected to the Direct Connect connection. Create a new SMB file share. Write nightly database exports to the new SMB file share on the volume gateway, and automate copies of this data to an S3 bucket."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_023f094faac30d08f1a9d2de461f56b9",
+  "stem": "A company runs a containerized application that consists of multiple microservices in an on-premises data center. One microservice processes regulated data and must remain on premises. The other microservices process unregulated data that the company can migrate to the cloud. User traffic has grown rapidly, and the company expects to encounter capacity limitations in the data center. The company establishes an AWS account with a VPC and an AWS Site-to-Site VPN connection between the data center and the VPC. The company needs a solution that complies with data-residency regulations and minimizes management overhead while increasing capacity for unregulated workloads. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an Amazon ECS cluster. Deploy Amazon EC2 instances in multiple Availability Zones and register the instances with the ECS cluster. Register the on-premises servers as ECS Anywhere external instances. Create a task definition to run the unregulated-data microservices on the EC2 container instances. Create a task definition to run the regulated-data microservice on the ECS Anywhere instances."
+   },
+   {
+    "value": "B",
+    "text": "Run the regulated-data microservice on Docker-based servers on premises. When demand exceeds the capacity of the on-premises servers, migrate the unregulated-data microservices to Amazon EC2 instances in multiple Availability Zones."
+   },
+   {
+    "value": "C",
+    "text": "Create a Kubernetes cluster that runs on Amazon EC2 instances in the company's AWS account.Register the on-premises servers as nodes in the Kubernetes cluster. Run the regulated-data microservice on the on-premises nodes. Run the unregulated-data microservices on the EC2 nodes hosted in the AWS account."
+   },
+   {
+    "value": "D",
+    "text": "Create an Amazon ECS cluster. Deploy Amazon EC2 instances in a single Availability Zone and register the instances with the ECS cluster. Create a task definition to run the regulated-data microservice on the ECS cluster. Create a task definition to run the unregulated-data microservices on the same ECS cluster."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_b0376132ff2e52b16dc054a86d8a6793",
+  "stem": "A company is migrating mobile banking applications to run on Amazon EC2 instances in a VPC. Backend service applications run in an on-premises data center. The data center has an AWS Direct Connect connection into AWS. The applications that run in the VPC need to resolve DNS requests to an on-premises Active Directory domain that runs in the data center. Which solution will meet these requirements with the LEAST administrative overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Provision a set of EC2 instances across two Availability Zones in the VPC as caching DNS servers to resolve DNS queries from the application servers within the VPC."
+   },
+   {
+    "value": "B",
+    "text": "Provision an Amazon Route 53 private hosted zone. Configure NS records that point to on-premises DNS servers."
+   },
+   {
+    "value": "C",
+    "text": "Create DNS endpoints by using Amazon Route 53 Resolver Add conditional forwarding rules to resolve DNS namespaces between the on-premises data center and the VPC."
+   },
+   {
+    "value": "D",
+    "text": "Provision a new Active Directory domain controller in the VPC with a bidirectional trust between this new domain and the on-premises Active Directory domain."
+   }
+  ],
+  "answer": [
+   "C"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_a071cfa87f8c234eb73d9ca245d69bb2",
+  "stem": "A company plans to deploy a new private intranet service on Amazon EC2 instances inside a VPC. An AWS Site-to-Site VPN connects the VPC to the company's on-premises network. The new service must communicate with existing on-premises services The on-premises services are accessible through the use of hostnames that reside in the company example DNS zone This DNS zone is wholly hosted on premises and is available only on the company's private network.A solutions architect must ensure that the new service can resolve hostnames on the company example domain to integrate with existing services. Which solution meets these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an empty private zone in Amazon Route 53 for company example Add an additional NS record to the company's on-premises company example zone that points to the authoritative name servers for the new private zone in Route 53"
+   },
+   {
+    "value": "B",
+    "text": "Turn on DNS hostnames for the VPC Configure a new outbound endpoint with Amazon Route 53 Resolver. Create a Resolver rule to forward requests for company example to the on-premises name servers"
+   },
+   {
+    "value": "C",
+    "text": "Turn on DNS hostnames for the VPC Configure a new inbound resolver endpointwith Amazon Route53 Resolver. Configure the on-premises DNS server to forward requests for company example to the new resolver."
+   },
+   {
+    "value": "D",
+    "text": "Use AWS Systems Manager to configure a run document that will install a hosts file that contains any required hostnames. Use an Amazon EventBndge rule to run the document when an instance is entering the running state."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_bca7b60ea8dd0aaabe5e89b239ab7431",
+  "stem": "A company needs to migrate a 2 TB MySQL database from an on-premises data center to an Amazon Aurora cluster. The database receives hundreds of updates every minute. The on-premises database server is not accessible through the internet. The migration solution must ensure that no data is lost between the start of migration and cutover. The migration must begin as soon as possible and must minimize downtime. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises data center and the VPC that hosts the Aurora duster. Create a dump of the on-premises database by using mysqldump. Upload the dump to Amazon S3 by using multipart upload. Use an Amazon EC2 instance with appropriate permissions to import the dump to the Aurora cluster."
+   },
+   {
+    "value": "B",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises data center and the VPC that hosts the Aurora cluster. Specify the on-premises database as the source endpoint in AWS DMS.Specify the Aurora duster as the target endpoint. Configure a DMS task with ongoing replication."
+   },
+   {
+    "value": "C",
+    "text": "Set up an AWS Direct Connect connection between the on-premises data center and the VPC that hosts the Aurora duster. Create a dump of the on-premises database by using mysqldump. Upload the dump to Amazon S3 by using multipart upload. Use an Amazon EC2 instance with appropriate permissions to import the dump to the Aurora cluster. Set up replication between the data center and the Aurora cluster."
+   },
+   {
+    "value": "D",
+    "text": "Set up an AWS Direct Connect connection between the on-premises data center and the VPC that hosts the Aurora cluster. Specify the on-premises database as the source endpoint in AWS DMS. Specify the Aurora duster as the target endpoint Configure a DMS task with ongoing replication."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_bbd65106fce2f784961f4cd64bd8a5b1",
+  "stem": "A company wants to use AWS to create a business continuity solution in case the company's main on- premises application fails. The application runs on physical servers that also run other applications. The on- premises application that the company is planning to migrate uses a MySQL database as a data store. All the company's on-premises applications use operating systems that are compatible with Amazon EC2. Which solution will achieve the company's goal with the LEAST operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Install the AWS Replication Agent on the source servers, including the MySQL servers. Set up replication for all servers. Launch test instances for regular drills. Cut over to the test instances to fail over the workload in the case of a failure event."
+   },
+   {
+    "value": "B",
+    "text": "Install the AWS Replication Agent on the source servers, including the MySQL servers. Initialize AWS Elastic Disaster Recovery in the target AWS Region. Define the launch settings. Frequently perform failover and fallback from the most recent point in time."
+   },
+   {
+    "value": "C",
+    "text": "Create AWS Database Migration Service (AWS DMS) replication servers and a target Amazon Aurora MySQL DB cluster to host the database. Create a DMS replication task to copy the existing data to the target DB cluster. Create a local AWS Schema Conversion Tool (AWS SCT) change data capture (CDC) task to keep the data synchronized. Install the rest of the software on EC2 instances by starting with a compatible base AMI."
+   },
+   {
+    "value": "D",
+    "text": "Deploy an AWS Storage Gateway Volume Gateway on premises. Mount volumes on all on-premises servers. Install the application and the MySQL database on the new volumes. Take regular snapshots.Install all the software on EC2 Instances by starting with a compatible base AMI. Launch a Volume Gateway on an EC2 instance. Restore the volumes from the latest snapshot. Mount the new volumes on the EC2 instances in the case of a failure event."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_dcc2438d6210ba963349bcf2e5dfe21f",
+  "stem": "A company needs to architect a hybrid DNS solution. This solution will use an Amazon Route 53 private hosted zone for the domain cloud.example.com for the resources stored within VPCs. The company has the following DNS resolution requirements:* On-premises systems should be able to resolve and connect to cloud.example.com.* All VPCs should be able to resolve cloud.example.com. There is already an AWS Direct Connect connection between the on-premises corporate network and AWS Transit Gateway. Which architecture should the company use to meet these requirements with the HIGHEST performance?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Associate the private hosted zone to all the VPCs. Create a Route 53 inbound resolver in theshared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver."
+   },
+   {
+    "value": "B",
+    "text": "Associate the private hosted zone to all the VPCs. Deploy an Amazon EC2 conditional forwarder in the shared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on- premises DNS server for cloud.example.com that point to the conditional forwarder."
+   },
+   {
+    "value": "C",
+    "text": "Associate the private hosted zone to the shared services VPC. Create a Route 53 outbound resolver in the shared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on- premises DNS server for cloud.example.com that point to the outbound resolver."
+   },
+   {
+    "value": "D",
+    "text": "Associate the private hosted zone to the shared services VPC. Create a Route 53 inbound resolver in the shared services VPC. Attach the shared services VPC to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_16ab94ddb72e5bcfda09f73e3320ecd0",
+  "stem": "A company has developed an application that is running Windows Server on VMware vSphere VMs that the company hosts on premises The application data is stored in a proprietary format that must be read through the application The company manually provisioned the servers and the application As part of its disaster recovery plan, the company wants the ability to host its application on AWS temporarily if the company's on-premises environment becomes unavailable The company wants the application to return to on-premises hosting after a disaster recovery event is complete The RPO is 5 minutes. Which solution meets these requirements with the LEAST amount of operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Configure AWS DataSync Replicate the data to Amazon Elastic Block Store (Amazon EBS) volumes When the on-premises environment is unavailable, use AWS Cloud Format ion templates to provision Amazon EC2 instances and attach the EBS volumes"
+   },
+   {
+    "value": "B",
+    "text": "Configure AWS Elastic Disaster Recovery Replicate the data to replication Amazon EC2 instances that are attached to Amazon Elastic Block Store (Amazon EBS) volumes When the on-premises environment is unavailable use Elastic Disaster Recovery to launch EC2 instances that use the replicated volumes"
+   },
+   {
+    "value": "C",
+    "text": "Provision an AWS Storage Gateway file gateway. Replicate the data to an Amazon S3 bucket When the on-premises environment is unavailable, use AWS Backup to restore the data to Amazon Elastic Block Store (Amazon EBS) volumes and launch Amazon EC2 instances from these EBS volumes"
+   },
+   {
+    "value": "D",
+    "text": "Provision an Amazon FSx for Windows File Server file system on AWS Replicate the data to the file system When the on-premises environment is unavailable, use AWS Cloud Format ion templates to provision Amazon EC2 instances and use AWS CloudFormation Init commands to mount the Amazon FSx file shares"
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "hybrid_integration",
+  "id": "q_80cd93809685fec8303c63d7e05b26c3",
+  "stem": "A company wants to establish a dedicated connection between its on-premises infrastructure and AWS. The company is setting up a 1 Gbps AWS Direct Connect connection to its account VPC. The architecture includes a transit gateway and a Direct Connect gateway to connect multiple VPCs and the on-premises infrastructure. The company must connect to VPC resources over a transit VIF by using the Direct Connect connection. Which combination of steps will meet these requirements? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Update the 1 Gbps Direct Connect connection to 10 Gbps."
+   },
+   {
+    "value": "B",
+    "text": "Advertise the on-premises network prefixes over the transit VIF."
+   },
+   {
+    "value": "C",
+    "text": "Adverse the VPC prefixes from the Direct Connect gateway to the on-premises network over the transit VIF."
+   },
+   {
+    "value": "D",
+    "text": "Update the Direct Connect connection's MACsec encryption mode attribute to must encrypt."
+   },
+   {
+    "value": "E",
+    "text": "Associate a MACsec Connection Key Name-Connectivity Association Key (CKN/CAK) pair with the Direct Connect connection."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_8af96a226b39fd2a36b6b5aa5ea14496",
+  "stem": "A company is running a workload that consists of thousands of Amazon EC2 instances. The workload is running in a VPC that contains several public subnets and private subnets. The public subnets have a route for0.0.0.0/0 to an existing internet gateway. The private subnets have a route for 0.0.0.0/0 to an existing NAT gateway.A solutions architect needs to migrate the entire fleet of EC2 instances to use IPv6. The EC2 instances that are in private subnets must not be accessible from the public internet. What should the solutions architect do to meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Update the existing VPC, and associate a custom IPv6 CIDR block with the VPC and all subnets.Update all the VPC route tables, and add a route for ::/0 to the internet gateway."
+   },
+   {
+    "value": "B",
+    "text": "Update the existing VPC, and associate an Amazon-provided IPv6 CIDR block with the VPC and all subnets. Update the VPC route tables for all private subnets, and add a route for ::/0 to the NAT gateway."
+   },
+   {
+    "value": "C",
+    "text": "Update the existing VPC, and associate an Amazon-provided IPv6 CIDR block with the VPC and all subnets. Create an egress-only internet gateway. Update the VPC route tables for all private subnets, and add a route for ::/0 to the egress-only internet gateway."
+   },
+   {
+    "value": "D",
+    "text": "Update the existing VPC, and associate a custom IPv6 CIDR block with the VPC and all subnets.Create a new NAT gateway, and enable IPv6 support. Update the VPC route tables for all private subnets, and add a route for ::/0 to the IPv6-enabled NAT gateway."
+   }
+  ],
+  "answer": [
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_b6756d9b0746bf41ad7cf7b96c19f142",
+  "stem": "A company is running a critical stateful web application on two Linux Amazon EC2 instances behind an Application Load Balancer (ALB) with an Amazon RDS for MySQL database The company hosts the DNS records for the application in Amazon Route 53 A solutions architect must recommend a solution to improve the resiliency of the application The solution must meet the following objectives:* Application tier RPO of 2 minutes. RTO of 30 minutes* Database tier RPO of 5 minutes RTO of 30 minutesThe company does not want to make significant changes to the existing application architecture The company must ensure optimal latency after a failover Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Configure the EC2 instances to use AWS Elastic Disaster Recovery Create a cross-Region read replica for the RDS DB instance Create an ALB in a second AWS Region Create an AWS Global Accelerator endpoint and associate the endpoint with the ALBs Update DNS records to point to the Global Accelerator endpoint"
+   },
+   {
+    "value": "B",
+    "text": "Configure the EC2 instances to use Amazon Data Lifecycle Manager (Amazon DLM) to take snapshots of the EBS volumes Configure RDS automated backups Configure backup replication to a second AWS Region Create an ALB in the second Region Create an AWS Global Accelerator endpoint, and associate the endpoint with the ALBs Update DNS records to point to the Global Accelerator endpoint"
+   },
+   {
+    "value": "C",
+    "text": "Create a backup plan in AWS Backup for the EC2 instances and RDS DB instance Configure backup replication to a second AWS Region Create an ALB in the second Region Configure an Amazon CloudFront distribution in front of the ALB Update DNS records to point to CloudFront"
+   },
+   {
+    "value": "D",
+    "text": "Configure the EC2 instances to use Amazon Data Lifecycle Manager (Amazon DLM) to take snapshots of the EBS volumes Create a cross-Region read replica for the RDS DB instance Create an ALB in a second AWS Region Create an AWS Global Accelerator endpoint and associate the endpoint with the ALBs"
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_d5b53431cfad49c7c1350b31ab531e8b",
+  "stem": "A company has developed a hybrid solution between its data center and AWS. The company uses Amazon VPC and Amazon EC2 instances that send application togs to Amazon CloudWatch. The EC2 instances read data from multiple relational databases that are hosted on premises. The company wants to monitor which EC2 instances are connected to the databases in near-real time. The company already has a monitoring solution that uses Splunk on premises. A solutions architect needs to determine how to send networking traffic to Splunk. How should the solutions architect meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Enable VPC flows logs, and send them to CloudWatch. Create an AWS Lambda function to periodically export the CloudWatch logs to an Amazon S3 bucket by using the pre-defined export function. Generate ACCESS_KEY and SECRET_KEY AWS credentials. Configure Splunk to pull the logs from the S3 bucket by using those credentials."
+   },
+   {
+    "value": "B",
+    "text": "Create an Amazon Kinesis Data Firehose delivery stream with Splunk as the destination. Configure a pre-processing AWS Lambda function with a Kinesis Data Firehose stream processor that extracts individual log events from records sent by CloudWatch Logs subscription filters. Enable VPC flows logs, and send them to CloudWatch. Create a CloudWatch Logs subscription that sends log events to the Kinesis Data Firehose delivery stream."
+   },
+   {
+    "value": "C",
+    "text": "Ask the company to log every request that is made to the databases along with the EC2 instance IP address. Export the CloudWatch logs to an Amazon S3 bucket. Use Amazon Athena to query the logs grouped by database name. Export Athena results to another S3 bucket. Invoke an AWS Lambda function to automatically send any new file that is put in the S3 bucket to Splunk."
+   },
+   {
+    "value": "D",
+    "text": "Send the CloudWatch logs to an Amazon Kinesis data stream with Amazon Kinesis Data Analytics for SOL Applications. Configure a 1 -minute sliding window to collect the events. Create a SQL query that uses the anomaly detection template to monitor any networking traffic anomalies in near-real time.Send the result to an Amazon Kinesis Data Firehose delivery stream with Splunk as the destination."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_fd592575c4cb94f9767113b93fdc7494",
+  "stem": "A company has a data lake in Amazon S3 that needs to be accessed by hundreds of applications across many AWS accounts. The company's information security policy states that the S3 bucket must not be accessed over the public internet and that each application should have the minimum permissions necessary to function. To meet these requirements, a solutions architect plans to use an S3 access point that is restricted to specific VPCs for each application. Which combination of steps should the solutions architect take to implement this solution? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an S3 access point for each application in the AWS account that owns the S3 bucket. Configure each access point to be accessible only from the application's VPC. Update the bucket policy to require access from an access point."
+   },
+   {
+    "value": "B",
+    "text": "Create an interface endpoint for Amazon S3 in each application's VPC. Configure the endpoint policy to allow access to an S3 access point. Create a VPC gateway attachment for the S3 endpoint."
+   },
+   {
+    "value": "C",
+    "text": "Create a gateway endpoint for Amazon S3 in each application's VPC. Configure the endpoint policy to allow access to an S3 access point. Specify the route table that is used to access the access point."
+   },
+   {
+    "value": "D",
+    "text": "Create an S3 access point for each application in each AWS account and attach the access points to the S3 bucket. Configure each access point to be accessible only from the application's VPC. Update the bucket policy to require access from an access point."
+   },
+   {
+    "value": "E",
+    "text": "Create a gateway endpoint for Amazon S3 in the data lake's VPC. Attach an endpoint policy to allow access to the S3 bucket. Specify the route table that is used to access the bucket."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_37c013f45c34a3d11cf431490fd56dd7",
+  "stem": "A company runs an intranet application on premises. The company wants to configure a cloud backup of the application. The company has selected AWS Elastic Disaster Recovery for this solution. The company requires that replication traffic does not travel through the public internet. The application also must not be accessible from the internet. The company does not want this solution to consume all available network bandwidth because other applications require bandwidth. Which combination of steps will meet these requirements? (Select THREE.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a VPC that has at least two private subnets, two NAT gateways, and a virtual private gateway."
+   },
+   {
+    "value": "B",
+    "text": "Create a VPC that has at least two public subnets, a virtual private gateway, and an internet gateway."
+   },
+   {
+    "value": "C",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises network and the target AWS network."
+   },
+   {
+    "value": "D",
+    "text": "Create an AWS Direct Connect connection and a Direct Connect gateway between the on-premises network and the target AWS network."
+   },
+   {
+    "value": "E",
+    "text": "During configuration of the replication servers, select the option to use private IP addresses for data replication."
+   },
+   {
+    "value": "F",
+    "text": "During configuration of the launch settings for the target servers, select the option to ensure that the Recovery instance's private IP address matches the source server's private IP address."
+   }
+  ],
+  "answer": [
+   "A",
+   "D",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_a4500787d87dc9a0b30d11b3997a6a22",
+  "stem": "A company is migrating an on-premises application and a MySQL database to AWS. The application processes highly sensitive data, and new data is constantly updated in the database. The data must not be transferred over the internet. The company also must encrypt the data in transit and at rest. The database is 5 TB in size. The company already has created the database schema in an Amazon RDS for MySQL DB instance. The company has set up a 1 Gbps AWS Direct Connect connection to AWS. The company also has set up a public VIF and a private VIF. A solutions architect needs to design a solution that will migrate the data to AWS with the least possible downtime. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Perform a database backup. Copy the backup files to an AWS Snowball Edge Storage Optimized device. Import the backup to Amazon S3. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3) for encryption at rest. Use TLS for encryption in transit. Import the data from Amazon S3 to the DB instance."
+   },
+   {
+    "value": "B",
+    "text": "Use AWS Database Migration Service (AWS DMS) to migrate the data to AWS. Create a DMS replication instance in a private subnet. Create VPC endpoints for AWS DMS. Configure a DMS task to copy data from the on-premises database to the DB instance by using full load plus change data capture (CDC). Use the AWS Key Management Service (AWS KMS) default key for encryption at rest. Use TLS for encryption in transit."
+   },
+   {
+    "value": "C",
+    "text": "Perform a database backup. Use AWS DataSync to transfer the backup files to Amazon S3. Use server- side encryption with Amazon S3 managed encryption keys (SSE-S3) for encryption at rest. Use TLS for encryption in transit. Import the data from Amazon S3 to the DB instance."
+   },
+   {
+    "value": "D",
+    "text": "Use Amazon S3 File Gateway. Set up a private connection to Amazon S3 by using AWS PrivateLink.Perform a database backup. Copy the backup files to Amazon S3. Use server-side encryption with Amazon S3 managed encryption keys (SSE-S3) for encryption at rest. Use TLS for encryption in transit. Import the data from Amazon S3 to the DB instance."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_d8f490dd12476186d993e9e26b02fb39",
+  "stem": "A company is developing a serverless application that runs in a VPC. The VPC has public and private IPv4 subnets across multiple Availability Zones. The application connects to the internet through multiple public NAT gateways and an internet gateway. The company must integrate the application with a new service from an external provider by using an AWS Lambda function. The external provider accepts requests from only public IPv4 addresses that are on an approved list. The company must provide connectivity details to the external provider before the application can start using the new service. Which solution will give the application the ability to access the new service?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Attach the Lambda function to the VPC by using the private subnets. Provide the Elastic IP addresses of the NAT gateways."
+   },
+   {
+    "value": "B",
+    "text": "Deploy an egress-only internet gateway. Configure the Lambda function to use the internet gateway.Provide the Elastic IP address of the internet gateway."
+   },
+   {
+    "value": "C",
+    "text": "Associate an Elastic IP address with the internet gateway. Configure the Lambda function to access the public subnets of the VPC. Provide the Elastic IP address of the internet gateway."
+   },
+   {
+    "value": "D",
+    "text": "Configure the Lambda function with an Elastic Network Adapter (ENA). Create a Lambda layer to use the ENA driver. Provide the IP address of the ENA interface."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_1d625608065eae95de955b4948991522",
+  "stem": "A company is running a serverless application that consists of several AWS Lambda functions and Amazon DynamoDB tables. The company has created new functionality that requires the Lambda functions to access an Amazon Neptune DB cluster. The Neptune DB cluster is located in three subnets in a VPC. Which of the possible solutions will allow the Lambda functions to access the Neptune DB cluster and DynamoDB tables? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create three public subnets in the Neptune VPC, and route traffic through an internet gateway. Host the Lambda functions in the three new public subnets."
+   },
+   {
+    "value": "B",
+    "text": "Create three private subnets in the Neptune VPC, and route internet traffic through a NAT gateway.Host the Lambda functions in the three new private subnets."
+   },
+   {
+    "value": "C",
+    "text": "Host the Lambda functions outside the VPC. Update the Neptune security group to allow access from the IP ranges of the Lambda functions."
+   },
+   {
+    "value": "D",
+    "text": "Host the Lambda functions outside the VPC. Create a VPC endpoint for the Neptune database, and have the Lambda functions access Neptune over the VPC endpoint."
+   },
+   {
+    "value": "E",
+    "text": "Create three private subnets in the Neptune VPC. Host the Lambda functions in the three new isolated subnets. Create a VPC endpoint for DynamoDB, and route DynamoDB traffic to the VPC endpoint."
+   }
+  ],
+  "answer": [
+   "B",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_90826005bb34b5e79494e9252f8a0f81",
+  "stem": "A team collects and routes behavioral data for an entire company The company runs a Multi-AZ VPC environment with public subnets, private subnets, and in internet gateway Each public subnet also contains a NAT gateway Most of the company's applications read from and write to Amazon Kinesis Data Streams. Most of the workloads am in private subnets.A solutions architect must review the infrastructure The solutions architect needs to reduce costs and maintain the function of the applications The solutions architect uses Cost Explorer and notices that the cost in the EC2- Other category is consistently high A further review shows that NatGateway-Bytes charges are increasing the cost in the EC2-Other category. What should the solutions architect do to meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Enable VPC Flow Logs. Use Amazon Athena to analyze the logs for traffic that can be removed.Ensure that security groups are Mocking traffic that is responsible for high costs."
+   },
+   {
+    "value": "B",
+    "text": "Add an interface VPC endpoint for Kinesis Data Streams to the VPC. Ensure that applications have the correct IAM permissions to use the interface VPC endpoint."
+   },
+   {
+    "value": "C",
+    "text": "Enable VPC Flow Logs and Amazon Detective Review Detective findings for traffic that is not related to Kinesis Data Streams Configure security groups to block that traffic"
+   },
+   {
+    "value": "D",
+    "text": "Add an interface VPC endpoint for Kinesis Data Streams to the VPC. Ensure that the VPC endpoint policy allows traffic from the applications."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_c7ca48503aeef2e4cedcb6deac21c6df",
+  "stem": "A company is using Amazon SageMaker AI Notebook Instances and SageMaker APIs to train machine learning models. The SageMaker AI Notebook Instances are deployed in a VPC that does not have access to or from the internet. Datasets for model training are stored in an Amazon S3 bucket. Interface VPC endpoints provide access to Amazon S3 and the SageMaker APIs. Occasionally, data scientists require access to a private Git repository to update application packages that they use as part of their workflow. The company must provide access to the Git repository while ensuring that the SageMaker AI Notebook Instances remain isolated from the internet. Which solution meets these requirements with the LEAST operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Add the Git repository as a resource for SageMaker by referencing the remote URL. Configure AWS Secrets Manager to use Git credentials to access the repository."
+   },
+   {
+    "value": "B",
+    "text": "Add the Git repository as a resource for SageMaker by referencing the remote URL. Add the username to the URL that is required to access the repository."
+   },
+   {
+    "value": "C",
+    "text": "Create a NAT gateway in the VPC. Configure VPC routes to allow access to the internet. Configure network ACL rules that allow the SageMaker AI Notebook Instances access to only the Git repository URL."
+   },
+   {
+    "value": "D",
+    "text": "Create a NAT gateway in the VPC. Configure VPC routes to allow access to the internet with a network ACL that allows access to only the Git repository URL."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_698236751f5ef263c9774536fa5eb75a",
+  "stem": "A company built an application based on AWS Lambda deployed in an AWS CloudFormation stack. The last production release of the web application introduced an issue that resulted in an outage lasting several minutes. A solutions architect must adjust the deployment process to support a canary release. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an alias for every new deployed version of the Lambda function. Use the AWS CLI update-alias command with the routing-config parameter to distribute the load."
+   },
+   {
+    "value": "B",
+    "text": "Deploy the application into a new CloudFormation stack. Use an Amazon Route 53 weighted routing policy to distribute the load."
+   },
+   {
+    "value": "C",
+    "text": "Create a version for every new deployed Lambda function. Use the AWS CLI update-function- contiguration command with the routing-config parameter to distribute the load."
+   },
+   {
+    "value": "D",
+    "text": "Configure AWS CodeDeploy and use CodeDeployDefault.OneAtATime in the Deployment configuration to distribute the load."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_1e0508927d66198d6c91a43935eb32f9",
+  "stem": "A company wants to back up its on-premises intranet application to the AWS Cloud. The company wants to use AWS Elastic Disaster Recovery for the backup solution. The company requires that replication traffic must travel across a private dedicated connection. The application must not be accessible from the public internet. The solution cannot consume more than 75% of the available bandwidth between the on-premises network and AWS. Which combination of steps will meet these requirements? (Select THREE.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a VPC that has at least two private subnets, two NAT gateways, and a virtual private gateway."
+   },
+   {
+    "value": "B",
+    "text": "Create a VPC that has at least two public subnets, a virtual private gateway, and an internet gateway."
+   },
+   {
+    "value": "C",
+    "text": "Create an AWS Site-to-Site VPN connection between the on-premises network and the target AWS network. Configure Quality of Service (QoS) to ensure that the backup does not exceed 75% of the available bandwidth."
+   },
+   {
+    "value": "D",
+    "text": "Create an AWS Direct Connect connection and a Direct Connect gateway between the on-premises network and the target AWS network."
+   },
+   {
+    "value": "E",
+    "text": "Configure the replication servers to use private IP addresses for data replication. Configure throttling on the replication instances so that the Elastic Disaster Recovery server bandwidth does not exceed 75% of the available bandwidth."
+   },
+   {
+    "value": "F",
+    "text": "Configure the recovery instance's private IP address to match the source server's private IP address.Configure throttling on the recovery instances so that the total bandwidth the recovery instances consume does not exceed 75% of the available bandwidth."
+   }
+  ],
+  "answer": [
+   "A",
+   "D",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_a69c2bb8f535f73d6bb8ab0e41cf4cf8",
+  "stem": "A company is using multiple AWS accounts The DNS records are stored in a private hosted zone for Amazon Route 53 in Account A The company's applications and databases are running in Account B.A solutions architect win deploy a two-net application In a new VPC To simplify the configuration, the db.example com CNAME record set tor the Amazon RDS endpoint was created in a private hosted zone for Amazon Route 53. During deployment, the application failed to start. Troubleshooting revealed that db.example com is not resolvable on the Amazon EC2 instance The solutions architect confirmed that the record set was created correctly in Route 53. Which combination of steps should the solutions architect take to resolve this issue? (Select TWO )",
+  "options": [
+   {
+    "value": "A",
+    "text": "Deploy the database on a separate EC2 instance in the new VPC Create a record set for the instance's private IP in the private hosted zone"
+   },
+   {
+    "value": "B",
+    "text": "Use SSH to connect to the application tier EC2 instance Add an RDS endpoint IP address to the /eto/resolv.conf file"
+   },
+   {
+    "value": "C",
+    "text": "Create an authorization lo associate the private hosted zone in Account A with the new VPC In Account B"
+   },
+   {
+    "value": "D",
+    "text": "Create a private hosted zone for the example.com domain m Account B Configure Route 53 replication between AWS accounts"
+   },
+   {
+    "value": "E",
+    "text": "Associate a new VPC in Account B with a hosted zone in Account A. Delete the association authorization In Account A."
+   }
+  ],
+  "answer": [
+   "C",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_36438b310935369fc2111b6f6d928aa5",
+  "stem": "A company is deploying a third-party firewall appliance solution from AWS Marketplace to monitor and protect traffic that leaves the company's AWS environments. The company wants to deploy this appliance into a shared services VPC and route all outbound internet-bound traffic through the appliances.A solutions architect needs to recommend a deployment method that prioritizes reliability and minimizes failover time between firewall appliances within a single AWS Region. The company has set up routing from the shared services VPC to other VPCs. Which steps should the solutions architect recommend to meet these requirements? (Select THREE.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Deploy two firewall appliances into the shared services VPC, each in a separate Availability Zone."
+   },
+   {
+    "value": "B",
+    "text": "Create a new Network Load Balancer in the shared services VPC. Create a new target group, and attach it to the new Network Load Balancer. Add each of the firewall appliance instances to the target group."
+   },
+   {
+    "value": "C",
+    "text": "Create a new Gateway Load Balancer in the shared services VPC. Create a new target group, and attach it to the new Gateway Load Balancer. Add each of the firewall appliance instances to the target group."
+   },
+   {
+    "value": "D",
+    "text": "Create a VPC interface endpoint. Add a route to the route table in the shared services VPC. Designate the new endpoint as the next hop for traffic that enters the shared services VPC from other VPCs."
+   },
+   {
+    "value": "E",
+    "text": "Deploy two firewall appliances into the shared services VPC. each in the same Availability Zone."
+   },
+   {
+    "value": "F",
+    "text": "Create a VPC Gateway Load Balancer endpoint. Add a route to the route table in the shared services VPC. Designate the new endpoint as the next hop for traffic that enters the shared services VPC from other VPCs."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "F"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_8b62947d5c371c89100b2ad2d992d79c",
+  "stem": "A startup company hosts a fleet of Amazon EC2 instances in private subnets using the latest Amazon Linux 2 AMI. The company's engineers rely heavily on SSH access to the instances for troubleshooting. The company's existing architecture includes the following:* A VPC with private and public subnets, and a NAT gateway* Site-to-Site VPN for connectivity with the on-premises environment* EC2 security groups with direct SSH access from the on-premises environment The company needs to increase security controls around SSH access and provide auditing of commands executed by the engineers. Which strategy should a solutions architect use?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Install and configure EC2 Instance Connect on the fleet of EC2 instances. Remove all security group rules attached to EC2 instances that allow inbound TCP on port 22. Advise the engineers to remotely access the instances by using the EC2 Instance Connect CLI."
+   },
+   {
+    "value": "B",
+    "text": "Update the EC2 security groups to only allow inbound TCP on port 22 to the IP addresses of the engineer's devices. Install the Amazon CloudWatch agent on all EC2 instances and send operating system audit logs to CloudWatch Logs."
+   },
+   {
+    "value": "C",
+    "text": "Update the EC2 security groups to only allow inbound TCP on port 22 to the IP addresses of the engineer's devices. Enable AWS Config for EC2 security group resource changes. Enable AWS Firewall Manager and apply a security group policy that automatically remediates changes to rules."
+   },
+   {
+    "value": "D",
+    "text": "Create an IAM role with the AmazonSSMManagedInstanceCore managed policy attached. Attach the IAM role to all the EC2 instances. Remove all security group rules attached to the EC2 instances that allow inbound TCP on port 22. Have the engineers install the AWS Systems Manager Session Manager plugin for their devices and remotely access the instances by using the start-session API call from Systems Manager."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_8e629aa9561f83a6e20878e71255bc00",
+  "stem": "A company runs a web application on Amazon EC2 instances behind Application Load Balancers (ALBs) in the us-east-1 and eu-west-1 Regions. Users in Asia are experiencing high latency when they connect to the application. During peak traffic periods, one Region occasionally becomes overloaded while the other Region has excess capacity. The company currently uses Amazon Route 53 with latency-based routing. The company needs to reduce latency for users globally and quickly shift traffic between Regions during peak periods without DNS changes. The company also needs protection against DDoS attacks. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Configure Amazon CloudFront to use the ALBs as origins. Set up Regional caching behavior and origin failover."
+   },
+   {
+    "value": "B",
+    "text": "Configure Route 53 to use geolocation routing policies to direct users in Asia to us-east-1."
+   },
+   {
+    "value": "C",
+    "text": "Implement AWS Global Accelerator and configure the ALBs as endpoints. Configure health checks to automatically redirect traffic during Regional overloads."
+   },
+   {
+    "value": "D",
+    "text": "Deploy additional ALBs in ap-southeast-1. Implement Route 53 weighted routing to distribute traffic across the Regions."
+   }
+  ],
+  "answer": [
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_4ec875e7cb4e82d2693f0f948d8a6d95",
+  "stem": "A company hosts an application on AWS. The application reads and writes objects that are stored in a single Amazon S3 bucket. The company must modify the application to deploy the application in two AWS Regions. Which solution will meet these requirements with the LEAST operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Set up an Amazon CloudFront distribution with the S3 bucket as an origin. Deploy the application to a second Region Modify the application to use the CloudFront distribution. Use AWS Global Accelerator to access the data in the S3 bucket."
+   },
+   {
+    "value": "B",
+    "text": "Create a new S3 bucket in a second Region. Set up bidirectional S3 Cross-Region Replication (CRR) between the original S3 bucket and the new S3 bucket. Configure an S3 Multi-Region Access Point that uses both S3 buckets. Deploy a modified application to both Regions."
+   },
+   {
+    "value": "C",
+    "text": "Create a new S3 bucket in a second Region Deploy the application in the second Region. Configure the application to use the new S3 bucket. Set up S3 Cross-Region Replication (CRR) from the original S3 bucket to the new S3 bucket."
+   },
+   {
+    "value": "D",
+    "text": "Set up an S3 gateway endpoint with the S3 bucket as an origin. Deploy the application to a second Region. Modify the application to use the new S3 gateway endpoint. Use S3 Intelligent-Tiering on the S3 bucket."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_a3b4a0bdce8555ef7e537567d20778e7",
+  "stem": "A company is migrating a legacy application from an on-premises data center to AWS. The application uses MongoDB as a key-value database According to the company's technical guidelines, all Amazon EC2 instances must be hosted in a private subnet without an internet connection. In addition, all connectivity between applications and databases must be encrypted. The database must be able to scale based on demand. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create new Amazon DocumentDB (with MongoDB compatibility) tables for the application with Provisioned IOPS volumes. Use the instance endpoint to connect to Amazon DocumentDB."
+   },
+   {
+    "value": "B",
+    "text": "Create new Amazon DynamoDB tables for the application with on-demand capacity. Use a gateway VPC endpoint for DynamoDB to connect to the DynamoDB tables"
+   },
+   {
+    "value": "C",
+    "text": "Create new Amazon DynamoDB tables for the application with on-demand capacity. Use an interface VPC endpoint for DynamoDB to connect to the DynamoDB tables."
+   },
+   {
+    "value": "D",
+    "text": "Create new Amazon DocumentDB (with MongoDB compatibility) tables for the application with Provisioned IOPS volumes Use the cluster endpoint to connect to Amazon DocumentDB"
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_b9e174ba67dfca385a090c8874a11e0e",
+  "stem": "An AWS customer has a web application that runs on premises. The web application fetches data from a third- party API that is behind a firewall. The third party accepts only one public CIDR block in each client's allow list. The customer wants to migrate their web application to the AWS Cloud. The application will be hosted on a set of Amazon EC2 instances behind an Application Load Balancer (ALB) in a VPC. The ALB is located in public subnets. The EC2 instances are located in private subnets. NAT gateways provide internet access to the private subnets. How should a solutions architect ensure that the web application can continue to call the third-parly API after the migration?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Associate a block of customer-owned public IP addresses to the VPC. Enable public IP addressing for public subnets in the VPC."
+   },
+   {
+    "value": "B",
+    "text": "Register a block of customer-owned public IP addresses in the AWS account. Create Elastic IP addresses from the address block and assign them lo the NAT gateways in the VPC."
+   },
+   {
+    "value": "C",
+    "text": "Create Elastic IP addresses from the block of customer-owned IP addresses. Assign the static Elastic IP addresses to the ALB."
+   },
+   {
+    "value": "D",
+    "text": "Register a block of customer-owned public IP addresses in the AWS account. Set up AWS Global Accelerator to use Elastic IP addresses from the address block. Set the ALB as the accelerator endpoint."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_1c61820b5534f07403d9ad5ef58baa85",
+  "stem": "A solutions architect is determining the DNS strategy for an existing VPC. The VPC is provisioned to use the10.24.34.0/24 CIDR block. The VPC also uses Amazon Route 53 Resolver for DNS. New requirements mandate that DNS queries must use private hosted zones. Additionally, instances that have public IP addresses must receive corresponding public hostnames. Which solution will meet these requirements to ensure that the domain names are correctly resolved within the VPC?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a private hosted zone. Activate the enableDnsSupport attribute and the enableDnsHostnames attribute for the VPC. Update the VPC DHCP options set to include domain-name-servers-10.24.34.2."
+   },
+   {
+    "value": "B",
+    "text": "Create a private hosted zone. Associate the private hosted zone with the VPC. Activate the enableDnsSupport attribute and the enableDnsHostnames attribute for the VPC. Create a new VPC DHCP options set, and configure domain-name-servers=AmazonProvidedDNS. Associate the new DHCP options set with the VPC."
+   },
+   {
+    "value": "C",
+    "text": "Deactivate the enableDnsSupport attribute for the VPC. Activate the enableDnsHostnames attribute for the VPC. Create a new VPC DHCP options set, and configure domain-name-servers=10.24.34.2.Associate the new DHCP options set with the VPC."
+   },
+   {
+    "value": "D",
+    "text": "Create a private hosted zone. Associate the private hosted zone with the VPC. Activate the enableDnsSupport attribute for the VPC. Deactivate the enableDnsHostnames attribute for the VPC.Update the VPC DHCP options set to include domain-name-servers=AmazonProvidedDNS."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_ea0c12064c77889825c676b4be522413",
+  "stem": "A company has an IoT data lake that is stored in Amazon S3. Data scientists in a separate AWS account need to analyze the data on Amazon EC2 instances in a VPC. Company policy requires that only authorized networks access the IoT data. The EC2 instances already have an IAM role that allows access to Amazon S3. An S3 access point exists on the data lake S3 bucket. The company needs to provide secure access to the S3 data lake for the EC2 instances while complying with the policy that requires access from only authorized networks. Which combination of steps will meet these requirements? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a gateway VPC endpoint for Amazon S3 in the data scientists' VPC."
+   },
+   {
+    "value": "B",
+    "text": "Update the S3 access point settings to block public access."
+   },
+   {
+    "value": "C",
+    "text": "Update the EC2 instance role. Add a policy with a condition that denies the s3:GetObject action when the value for the s3:DataAccessPointArn condition key is a valid access point ARN."
+   },
+   {
+    "value": "D",
+    "text": "Update the VPC route table to route S3 traffic to the S3 access point."
+   },
+   {
+    "value": "E",
+    "text": "Add an S3 bucket policy with a condition that allows the s3:GetObject action when the value for the s3:DataAccessPointArn condition key is a valid access point ARN."
+   }
+  ],
+  "answer": [
+   "A",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_8311306035fdc59c6c23392fddef8037",
+  "stem": "A company use an organization in AWS Organizations to manage multiple AWS accounts. The company hosts some applications in a VPC in the company's snared services account. The company has attached a transit gateway to the VPC in the Shared services account. The company is developing a new capability and has created a development environment that requires access to the applications that are in the snared services account. The company intends to delete and recreate resources frequently in the development account. The company also wants to give a development team the ability to recreate the team's connection to the shared services account as required. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a transit gateway in the development account. Create a transit gateway peering request to the shared services account. Configure the snared services transit gateway to automatically accept peering connections."
+   },
+   {
+    "value": "B",
+    "text": "Turn on automate acceptance for the transit gateway in the shared services account. Use AWS Resource Access Manager (AWS RAM) to share the transit gateway resource in the shared services account with the development account. Accept the resource in tie development account. Create a transit gateway attachment in the development account."
+   },
+   {
+    "value": "C",
+    "text": "Turn on automate acceptance for the transit gateway in the shared services account. Create a VPC endpoint. Use the endpoint policy to grant permissions on the VPC endpoint for the development account. Configure the endpoint service to automatically accept connection requests. Provide the endpoint details to the development team."
+   },
+   {
+    "value": "D",
+    "text": "Create an Amazon EventBridge rule to invoke an AWS Lambda function that accepts the transit gateway attachment value the development account makes an attachment request. Use AWS Network Manager to store. The transit gateway in the shared services account with the development account.Accept the transit gateway in the development account."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_c5aeec9507b8f7937907ab965aeb205d",
+  "stem": "A company runs a video-on-demand (VOD) content streaming application on AWS. The application includes an Amazon CloudFront distribution that uses the default cache behavior. The distribution has a single origin that points to an Amazon S3 bucket that contains the video files. The company wants to improve the application's reliability. The company creates a second S3 bucket and configures S3 Cross-Region Replication (CRR) between the S3 buckets. The company must implement high availability for the CloudFront deployment and must ensure that failover begins within 1 second. Which change to the current architecture will meet these requirements with the LEAST operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a second CloudFront distribution that uses the second S3 bucket as a single origin. Create an origin group. Add both distributions to the origin group. Set the original distribution as the primary distribution. Set the new distribution as the secondary distribution. Create an Amazon Route 53 health check to monitor the health of the primary distribution and secondary distribution every second."
+   },
+   {
+    "value": "B",
+    "text": "Create a new origin in the existing CloudFront distribution. Specify the second S3 bucket as the new origin. Create an origin group. Add the original origin as the primary origin. Add the new origin as the secondary origin. Set the origin response timeout value to 1. Set the origin connection attempts value to1."
+   },
+   {
+    "value": "C",
+    "text": "Create a new origin in the existing CloudFront distribution. Specify the second S3 bucket as the new origin. Create an origin group. Add the original origin as the primary origin. Add the new origin as the secondary origin. Update the default cache behavior to use the origin group. Set the origin connection timeout value to 1. Set the origin connection attempts value to 1."
+   },
+   {
+    "value": "D",
+    "text": "Create a new origin in the existing CloudFront distribution. Specify the second S3 bucket as the new origin. Create an AWS Lambda function to monitor the health of the original origin. Program the Lambda function to update the CloudFront distribution and promote the secondary origin to primary if a health check fails. Create an Amazon EventBridge scheduled rule to invoke the Lambda function every second."
+   }
+  ],
+  "answer": [
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_74e2cc90beab2aebf4761a1d2b31d5ef",
+  "stem": "A company is building a serverless application that runs on an AWS Lambda function that is attached to a VPC. The company needs to integrate the application with a new service from an external provider. The external provider supports only requests that come from public IPv4 addresses that are in an allow list. The company must provide a single public IP address to the external provider before the application can start using the new service. Which solution will give the application the ability to access the new service?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Deploy a NAT gateway. Associate an Elastic IP address with the NAT gateway. Configure the VPC to use the NAT gateway."
+   },
+   {
+    "value": "B",
+    "text": "Deploy an egress-only internet gateway. Associate an Elastic IP address with the egress-only internet gateway. Configure the elastic network interface on the Lambda function to use the egress-only internet gateway."
+   },
+   {
+    "value": "C",
+    "text": "Deploy an internet gateway. Associate an Elastic IP address with the internet gateway. Configure the Lambda function to use the internet gateway."
+   },
+   {
+    "value": "D",
+    "text": "Deploy an internet gateway. Associate an Elastic IP address with the internet gateway. Configure the default route in the public VPC route table to use the internet gateway."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_56339acb56e16c121e356e7c253c4af7",
+  "stem": "A company is running an application in the AWS Cloud. The application consists of microservices that run on a fleet of Amazon EC2 instances in multiple Availability Zones behind an Application Load Balancer. The company recently added a new REST API that was implemented in Amazon API Gateway. Some of the older microservices that run on EC2 instances need to call this new API. The company does not want the API to be accessible from the public internet and does not want proprietary data to traverse the public internet What should a solutions architect do to meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Site-to-Site VPN connection between the VPC and the API Gateway. Use API Gateway to generate a unique API key for each microservice. Configure the API methods to require the key."
+   },
+   {
+    "value": "B",
+    "text": "Create an interface VPC endpoint for API Gateway, and set an endpoint policy to only allow access to the specific API Add a resource policy to API Gateway to only allow access from the VPC endpoint.Change the API Gateway endpoint type to private."
+   },
+   {
+    "value": "C",
+    "text": "Modify the API Gateway to use IAM authentication. Update the IAM policy for the IAM role that is assigned to the EC2 Instances to allow access to the API Gateway. Move the API Gateway into a new VPC Deploy a transit gateway and connect the VPCs."
+   },
+   {
+    "value": "D",
+    "text": "Create an accelerator in AWS Global Accelerator, and connect the accelerator to the API Gateway.Update the route table for all VPC subnets with a route to the created Global Accelerator endpoint IP address. Add an API key for each service to use for authentication."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_478e173229fe121511e577aa648e4ffe",
+  "stem": "A company has implemented a new security requirement According to the new requirement, the company must scan all traffic from corporate AWS instances in the company's VPC for violations of the company's security policies. As a result of these scans the company can block access to and from specific IP addresses. To meet the new requirement, the company deploys a set of Amazon EC2 instances in private subnets to serve as transparent proxies The company installs approved proxy server software on these EC2 instances The company modifies the route tables on all subnets to use the corresponding EC2 instances with proxy software as the default route The company also creates security groupsthat are compliant with the security policies and assigns these security groups to the EC2 instances Despite these configurations, the traffic of the EC2 instances in their private subnets is not being properly forwarded to the internet. What should a solutions architect do to resolve this issue?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Disable source'destination checks on the EC2 instances that run the proxy software"
+   },
+   {
+    "value": "B",
+    "text": "Add a rule to the security group that is assigned to the proxy EC2 instances to allow all traffic between instances that have this security group Assign this security group to all EC2 instances in the VPC."
+   },
+   {
+    "value": "C",
+    "text": "Change the VPC's DHCP options set Set the DNS server options to point to the addresses of the proxy EC2 instances"
+   },
+   {
+    "value": "D",
+    "text": "Assign one additional elastic network interface to each proxy EC2 instance Ensure that one of these network interfaces has a route to the private subnets Ensure that the other network interface has a route to the internet."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_cd85fb1b918ea54d3e6c289e005d6880",
+  "stem": "A company deploys its applications on Amazon EC2 instances in a VPC in the us-east-1 Region. The company recently acquired another company that has a data center in the ap-east-1 Region.A private application in us-east-1 needs to access the data that is stored in the data center in ap-east-1. The company needs a solution that supports IPv6. The solution also must encrypt the data in transit. The company has already created an AWS customer gateway that represents the customer gateway device in the data center in ap-east-1. The company will configure the route tables and modify the existing security groups to allow appropriate traffic after the network components are created. Which solution will meet the requirements for connectivity?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a transit gateway. Attach the transit gateway to the VPC in us-east-1. Create an AWS Site-to- Site VPN connection. Specify the transit gateway as the target gateway. Download the configuration file and set up the customer gateway device."
+   },
+   {
+    "value": "B",
+    "text": "Create a virtual private gateway. Attach the virtual private gateway to the VPC in us-east-1. Create an AWS Client VPN endpoint. Configure the customer gateway device to connect to the Client VPN endpoint."
+   },
+   {
+    "value": "C",
+    "text": "Create a virtual private gateway. Attach the virtual private gateway to the VPC in us-east-1. Create an AWS Site-to-Site VPN connection. Specify the virtual private gateway as the target gateway.Download the configuration file and set up the customer gateway device."
+   },
+   {
+    "value": "D",
+    "text": "Create a transit gateway. Attach the transit gateway to the VPC in us-east-1. Create an AWS Client VPN endpoint. Configure the customer gateway device to connect to the Client VPN endpoint."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_0ec1e792c0a8ddb2a9762c3c01a96357",
+  "stem": "A company hosts an application behind an Application Load Balancer (ALB) in the us-east-1 Region. The company serves users from around the world. The company recently attached an AWS WAF web ACL that applies Bot Control and regular-expression rules directly to the ALB. Amazon CloudWatch shows substantial AWS WAF rule-processing time. During peak usage periods, the ALB TargetResponseTime metric is significantly higher than normal. Users outside North America experience noticeably slower page loads than users in North America. The company wants to reduce global latency while keeping the infrastructure components in a single AWS Region. Which solution will meet these requirements in the MOST cost-effective way?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an Amazon CloudFront distribution in front of the ALB. Associate the web ACL with the CloudFront distribution and remove the web ACL from the ALB. Modify the ALB to accept connections only from CloudFront."
+   },
+   {
+    "value": "B",
+    "text": "Increase the ALB capacity units and enable HTTP/2 in us-east-1."
+   },
+   {
+    "value": "C",
+    "text": "Create an Amazon CloudFront distribution in front of the ALB. Associate the web ACL with the CloudFront distribution. Maintain the web ACL association with the ALB. Modify the ALB to accept connections only from CloudFront."
+   },
+   {
+    "value": "D",
+    "text": "Deploy additional ALBs in additional Regions. Attach a web ACL to each ALB. Configure latency- based routing."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_e086e5a509a0a6ac0a2f8cb3ed69eeea",
+  "stem": "A company wants to use a third-party software-as-a-service (SaaS) application. The third-party SaaS application is consumed through several API calls. The third-party SaaS application also runs on AWS inside a VPC. The company will consume the third-party SaaS application from inside a VPC. The company has internal security policies that mandate the use of private connectivity that does not traverse the internet. No resources that run in the company VPC are allowed to be accessed from outside the company's VPC. All permissions must conform to the principles of least privilege. Which solution meets these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS PrivateLink interface VPC endpoint. Connect this endpoint to the endpoint service that the third-party SaaS application provides. Create a security group to limit the access to the endpoint.Associate the security group with the endpoint."
+   },
+   {
+    "value": "B",
+    "text": "Create an AWS Site-to-Site VPN connection between the third-party SaaS application and thecompany VPC. Configure network ACLs to limit access across the VPN tunnels."
+   },
+   {
+    "value": "C",
+    "text": "Create a VPC peering connection between the third-party SaaS application and the company VPUpdate route tables by adding the needed routes for the peering connection."
+   },
+   {
+    "value": "D",
+    "text": "Create an AWS PrivateLink endpoint service. Ask the third-party SaaS provider to create an interface VPC endpoint for this endpoint service. Grant permissions for the endpoint service to the specific account of the third-party SaaS provider."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_cca9b1690e29d7c54894786514fff189",
+  "stem": "A company runs workloads on EC2 inmultiple VPCsin a single Region. They also have anon-premises DNS server(via Direct Connect). All EC2 instances must resolve internal.company.com usingprivate communication. What should a solutions architect do? (Select THREE.)Options:",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an Amazon Route 53inbound endpointin all workload VPCs."
+   },
+   {
+    "value": "B",
+    "text": "Create a Route 53outbound endpointin one VPC."
+   },
+   {
+    "value": "C",
+    "text": "Create a Route 53forwarding ruleto forward internal.company.com to the on-prem DNS."
+   },
+   {
+    "value": "D",
+    "text": "Create a Route 53 rule with theSystemtype."
+   },
+   {
+    "value": "E",
+    "text": "Associate the rule with all VPCs."
+   },
+   {
+    "value": "F",
+    "text": "Associate the rule only with the VPC that has the outbound endpoint."
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_4e3b4a632510d262ca73ebeb7d6fb856",
+  "stem": "A company mandates that all internal AWS communications useprivate IPs. A solutions architect createdinterface VPC endpointsfor public AWS services like S3. However, service names are still resolving topublic IP addresses, and the internal apps cannot connect. What should the architect do to resolve this issue?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Update the subnet route table with a route to the interface endpoint."
+   },
+   {
+    "value": "B",
+    "text": "Enable the private DNS option on the VPC attributes."
+   },
+   {
+    "value": "C",
+    "text": "Configure the security group on the interface endpoint to allow access."
+   },
+   {
+    "value": "D",
+    "text": "Configure a private hosted zone with conditional forwarding."
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_e3e372d1b432a511ea7d556fe9b1864e",
+  "stem": "A company uses AWS Organizations to manage its development environment. Each development team at the company has its own AWS account Each account has a single VPC and CIDR blocks that do not overlap. The company has an Amazon Aurora DB cluster in a shared services account All the development teams need to work with live data from the DB cluster Which solution will provide the required connectivity to the DB cluster with the LEAST operational overhead?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create an AWS Resource Access Manager (AWS RAM) resource share tor the DB cluster. Share the DB cluster with all the development accounts"
+   },
+   {
+    "value": "B",
+    "text": "Create a transit gateway in the shared services account Create an AWS Resource Access Manager (AWS RAM) resource share for the transit gateway Share the transit gateway with all the development accounts Instruct the developers to accept the resource share Configure networking."
+   },
+   {
+    "value": "C",
+    "text": "Create an Application Load Balancer (ALB) that points to the IP address of the DB cluster Create an AWS PrivateLink endpoint service that uses the ALB Add permissions to allow each development account to connect to the endpoint service"
+   },
+   {
+    "value": "D",
+    "text": "Create an AWS Site-to-Site VPN connection in the shared services account Configure networking Use AWS Marketplace VPN software in each development account to connect to the Site-to-Site VPN connection"
+   }
+  ],
+  "answer": [
+   "B"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_10420fcd5be430933ce207fe45b1f5fa",
+  "stem": "A software as a service (SaaS) company provides a media software solution to customers The solution is hosted on 50 VPCs across various AWS Regions and AWS accounts One of the VPCs is designated as a management VPC The compute resources in the VPCs work independently The company has developed a new feature that requires all 50 VPCs to be able to communicate with each other. The new feature also requires one-way access from each customer's VPC to the company's management VPC The management VPC hosts a compute resource that validates licenses for the media software solution The number of VPCs that the company will use to host the solution will continue to increase as the solution grows Which combination of steps will provide the required VPC connectivity with the LEAST operational overhead'' (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a transit gateway Attach all the company's VPCs and relevant subnets to the transit gateway"
+   },
+   {
+    "value": "B",
+    "text": "Create VPC peering connections between all the company's VPCs"
+   },
+   {
+    "value": "C",
+    "text": "Create a Network Load Balancer (NLB) that points to the compute resource for license validation.Create an AWS PrivateLink endpoint service that is available to each customer's VPC Associate the endpoint service with the NLB"
+   },
+   {
+    "value": "D",
+    "text": "Create a VPN appliance in each customer's VPC Connect the company's management VPC to each customer's VPC by using AWS Site-to-Site VPN"
+   },
+   {
+    "value": "E",
+    "text": "Create a VPC peering connection between the company's management VPC and each customer'sVPC"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_dd227d66a882ad3c64b91c1a324e933c",
+  "stem": "A software company hosts an application on AWS with resources in multiple AWS accounts and Regions. The application runs on a group of Amazon EC2 instances in an application VPC located in the us-east-1 Region with an IPv4 CIDR block of 10.10.0.0/16. In a different AWS account, a shared services VPC is located in the us-east-2 Region with an IPv4 CIDR block of 10.10.10.0/24. When a cloud engineer uses AWS CloudFormation to attempt to peer the application VPC with the shared services VPC, an error message indicates a peering failure. Which factors could cause this error? (Choose two.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "The IPv4 CIDR ranges of the two VPCs overlap"
+   },
+   {
+    "value": "B",
+    "text": "The VPCs are not in the same Region"
+   },
+   {
+    "value": "C",
+    "text": "One or both accounts do not have access to an Internet gateway"
+   },
+   {
+    "value": "D",
+    "text": "One of the VPCs was not shared through AWS Resource Access Manager"
+   },
+   {
+    "value": "E",
+    "text": "The IAM role in the peer accepter account does not have the correct permissions"
+   }
+  ],
+  "answer": [
+   "A",
+   "E"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_a2fd36a8b6273f5984bb643af6095a04",
+  "stem": "A company runs payment gateways in multiple AWS Regions. The company also operates on-premises data centers where the company manages hardware security modules (HSMs) to tokenize sensitive payment data to comply with security regulations. To process payment transactions within the company's performance SLA, the company requires an automated and centrally managed solution that can provide dedicated private connectivity between the on-premises HSMs and AWS payment services. Which solution will meet this requirement?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Use a centrally managed accelerator in AWS Global Accelerator to route traffic from each data center the nearest AWS Region."
+   },
+   {
+    "value": "B",
+    "text": "Establish AWS Site-to-Site VPN connections between the data centers and AWS. Set up a centrally managed transit gateway and set appropriate routes."
+   },
+   {
+    "value": "C",
+    "text": "Use AWS CloudHSM to tokenize the sensitive payment data. Deploy CloudHSM in the same private subnet as the payment services workload."
+   },
+   {
+    "value": "D",
+    "text": "Set up AWS Cloud WAN with AWS Direct Connect attachments between on-premises data centers and AWS."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_ac5198c5f9ed11c8d7d85e9c3688fbd1",
+  "stem": "A company has a transit gateway that connects multiple VPCs in the same AWS Region. The company needs a centralized way to inspect network traffic and allow internet access for the workload VPCs. Which solution meets these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create a Gateway Load Balancer (GWLB), GWLB endpoints, and a network virtual appliance in an existing workload VPC. Update the route table in the remaining workload VPCs to send traffic to the transit gateway. Configure the transit gateway route tables to forward traffic to the GWLB endpoints.Enable appliance mode on the GWLB."
+   },
+   {
+    "value": "B",
+    "text": "Create a Gateway Load Balancer (GWLB) in an existing workload VPC. Create GWLB endpoints and network virtual appliances in a different workload VPC. Update the route tables in all workload VPCs to send traffic to the transit gateway. Configure the transit gateway route tables to forward traffic to the GWLB endpoints. Enable appliance mode on the GWLB endpoints."
+   },
+   {
+    "value": "C",
+    "text": "Create an inspection VPC and an internet access VPC. Create a Gateway Load Balancer (GWLB) and GWLB endpoints in the inspection VPC. Create a network virtual appliance in the internet VPC. Enable flow logs in the workload VPCs to route traffic to the transit gateway. Enable appliance mode on the network virtual appliance."
+   },
+   {
+    "value": "D",
+    "text": "Create an inspection VPC that contains a Gateway Load Balancer (GWLB), GWLB endpoints, and a network virtual appliance. Update the route tables in all workload VPCs to send traffic to the transit gateway. Configure the transit gateway route tables to forward traffic to the GWLB endpoints. Enable appliance mode on the transit gateway."
+   }
+  ],
+  "answer": [
+   "D"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_c06cc52015c82ec68e889af43061813d",
+  "stem": "A company is migrating internal business applications to Amazon EC2 and Amazon RDS in a VPC. The migration requires connecting the cloud-based applications to the on-premises internal network. The company wants to set up an AWS 5ite-to-5ite VPN connection. The company has created two separate customer gateways. The gateways are configured for static routing and have been assigned distinct public IP addresses. Which solution will meet these requirements?",
+  "options": [
+   {
+    "value": "A",
+    "text": "Create one virtual private gateway. Associate the virtual private gateway with the VPC. Enable route propagation for the virtual private gateway in all VPC route tables. Create two Site-to-Slte VPN connections with two tunnels for each connection. Configure the Site-to-Slte VPN connections to use the virtual private gateway and to use separate customer gateways."
+   },
+   {
+    "value": "B",
+    "text": "Create one customer gateway. Associate the customer gateway with the VPC. Enable route propagation for the customer gateway in all VPC route tables. Create two Site-to-Site VPN connections with two tunnels for each connection. Configure the Site-to-Site VPN connections to use the customer gateway."
+   },
+   {
+    "value": "C",
+    "text": "Create two virtual private gateways. Associate the virtual private gateways with the VPC. Enable route propagation for both customer gateways in all VPC route tables. Create two Site-to-Site VPN connections with two tunnels for each connection. Configure the Site-to-Site VPN connections to use separate virtual private gateways and separate customer gateways."
+   },
+   {
+    "value": "D",
+    "text": "Create two virtual private gateways. Associate the virtual private gateways with the VPC. Enable route propagation for both customer gateways in all VPC route tables. Create four Site-to-Site VPN connections with one tunnel for each connection. Configure the Site-to-Site VPN connections into groups of two. Configure each group to connect to separate customer gateways and separate virtual private gateways."
+   }
+  ],
+  "answer": [
+   "A"
+  ]
+ },
+ {
+  "node": "network_arch",
+  "id": "q_059f180bcb08f4334709a7856fbb07d3",
+  "stem": "A company is planning to migrate its applications from an on-premises data center to AWS. The on-premises data center has an AWS Direct Connect connection. The company needs to test IPv6 connectivity in the VPC so that the applications can communicate with more customers worldwide.A solutions architect has created a VPC with an IPv6 CIDR block. Which networking configurations will meet these requirements? (Select TWO.)",
+  "options": [
+   {
+    "value": "A",
+    "text": "Launch an Amazon EC2 instance into a public subnet. Associate an IPv6 address with the instance during launch. Configure a security group, a network ACL, and route tables for IPv6 communication.Associate a virtual private gateway in the VPC with a Direct Connect gateway."
+   },
+   {
+    "value": "B",
+    "text": "Launch an Amazon EC2 instance into a private subnet. Associate an IPv6 address with the instance during launch. Configure a security group, a network ACL, and route tables for IPv6 communication.Create a route that directs all IPv6 traffic from the private subnet to a NAT gateway."
+   },
+   {
+    "value": "C",
+    "text": "Launch an Amazon EC2 instance into a public subnet. Associate an IPv6 address with the instance during launch. Configure a security group, a network ACL, and route tables for IPv6 communication.Create a route that directs all IPv6 traffic from the public subnet to an internet gateway."
+   },
+   {
+    "value": "D",
+    "text": "Launch an Amazon EC2 instance into a private subnet. Associate an IPv6 address with the instance during launch. Configure a security group, a network ACL, and route tables for IPv6 communication.Create a route that directs all IPv6 traffic from the private subnet to a NAT instance."
+   },
+   {
+    "value": "E",
+    "text": "Launch an Amazon EC2 instance into a private subnet. Associate an IPv6 address with the instance during launch. Configure a security group, a network ACL, and route tables for IPv6 communication.Create a route that directs all IPv6 traffic from the private subnet to an egress-only internet gateway."
+   }
+  ],
+  "answer": [
+   "C",
+   "E"
+  ]
+ }
+]

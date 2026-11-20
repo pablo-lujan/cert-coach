@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Considerations when working with a private hosted zone - Amazon Route 53</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="hosted-zone-private-considerations" /><meta name="default_state" content="hosted-zone-private-considerations" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.md" title="Markdown version" /><meta name="description" content="Consider the following when using an Amazon Route 53 private hosted zone." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Route 53" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="With Route 53, you can register domains, route traffic to the resources where your domains are hosted, and check the health of your resources. You can also route traffic based on the health of your resources. This guide explains how to register domains, configure DNS, and configure health checks by using the Route 53 console." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" hreflang="x-default" /><meta name="feedback-item" content="Route53" /><meta name="this_doc_product" content="Amazon Route 53" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'route53'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Considerations when working with a private hosted zone" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="hosted-zone-private-considerations.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Considerations when working with a private hosted zone - Amazon Route 53</title><meta name="pdf" content="/pdfs/Route53/latest/DeveloperGuide/route53-dg.pdf#hosted-zone-private-considerations" /><meta name="rss" content="amazon-route-53-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAceSYwryvTxuK8Uw1UKOTVA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Route53&amp;topic_url=https://docs.aws.amazon.com/en_us/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" /><meta name="keywords" content="Route 53,Amazon Route 53,domain,health check,DNS,routing policy,resource record set,hosted zone,name server,register,registration,transfer,Traffic Flow,Route 53 VPC Resolver,hosted zones,public hosted zone,private hosted zone,DNS records,VPC" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon Route 53",
+        "item" : "https://docs.aws.amazon.com/route53/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Configuring Amazon Route 53 as your DNS service",
+        "item" : "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-configuring.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Working with hosted zones",
+        "item" : "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-working-with.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Working with private hosted zones",
+        "item" : "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 7,
+        "name" : "Considerations when working with a private hosted zone",
+        "item" : "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/Route53/latest/DeveloperGuide/route53-dg.pdf#hosted-zone-private-considerations" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/route53/index.html">Amazon Route 53</a><a href="Welcome.html">Developer Guide</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="hosted-zone-private-considerations">Considerations when working with a private hosted zone</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>When using private hosted zones, note the following considerations.</p><div class="itemizedlist">
+			 
+			 
+			 
+			 
+			 
+			 
+			
+			 
+			 
+			 
+			 
+		<ul class="itemizedlist"><li class="listitem"><p><a href="#hosted-zone-private-considerations-vpc-settings">Amazon VPC settings</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-health-checks">Route 53 health checks</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-routing-policies">Supported routing policies       for records in a private hosted zone</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-split-view-dns">Split-view DNS</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-public-private-overlapping">Public and private hosted zones       that have overlapping namespaces</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-private-overlapping">Private hosted zones       that have overlapping namespaces</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-resolver-rules">Private hosted zones and Route 53 VPC Resolver rules</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-delegating-subdomain">Delegating responsibility for a subdomain</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-custom-dns">Custom DNS servers</a></p></li><li class="listitem"><p><a href="#hosted-zone-private-considerations-required-permissions">Required IAM permissions</a></p></li></ul></div><div class="variablelist">
+			 
+			
+			 
+			
+			 
+			 
+
+			 
+			
+			 
+			
+			 
+
+			 
+
+			 
+
+			 
+		<dl>
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-vpc-settings" xreflabel="Amazon VPC settings"></div>Amazon VPC settings</span></b></dt>
+				<dd><p>To use private hosted zones, you must set the following Amazon VPC settings to <code class="code">true</code>:</p>
+					<div class="itemizedlist">
+						 
+						 
+					<ul class="itemizedlist"><li class="listitem"><p><code class="code">enableDnsHostnames</code></p></li><li class="listitem"><p><code class="code">enableDnsSupport</code></p></li></ul></div>
+					<p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns-updating.html">View and update DNS attributes for your VPC</a> 
+						in the <em>Amazon VPC User Guide</em>.</p></dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-health-checks" xreflabel="Route 53 health checks"></div>Route 53 health checks</span></b></dt>
+				<dd><p>In a private hosted zone, you can associate Route 53 health checks only with failover, multivalue answer, weighted, latency, 
+					geolocation, and geoproximity records records. For information about associating health checks with
+						failover records, see <a href="./dns-failover-private-hosted-zones.html">Configuring failover in a private hosted zone</a>.</p></dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-routing-policies" xreflabel="Supported routing policies       for records in a private hosted zone"></div>Supported routing policies for records in a private hosted zone</span></b></dt>
+				<dd><p>You can use the following routing policies when you create records in a private hosted zone:</p>
+					<div class="itemizedlist">
+						 
+						 
+						 
+						 
+						 
+						 
+						 
+					<ul class="itemizedlist"><li class="listitem"><p><a href="./routing-policy-simple.html">Simple routing</a></p></li><li class="listitem"><p><a href="./routing-policy-failover.html">Failover routing</a></p></li><li class="listitem"><p><a href="./routing-policy-multivalue.html">Multivalue answer routing</a></p></li><li class="listitem"><p><a href="./routing-policy-weighted.html">Weighted routing</a></p></li><li class="listitem"><p><a href="./routing-policy-latency.html">Latency-based routing</a></p></li><li class="listitem"><p><a href="./routing-policy-geo.html">Geolocation routing</a></p></li><li class="listitem"><p><a href="./routing-policy-geoproximity.html">Geoproximity routing</a></p></li></ul></div>
+					<p>Creating records in a private hosted zone using other routing policies is not supported.</p>
+				</dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-split-view-dns" xreflabel="Split-view DNS"></div>Split-view DNS</span></b></dt>
+				<dd><p>You can use Route 53 to configure split-view DNS, also known as split-horizon DNS. In split-view DNS, 
+					you use the same domain name (example.com) for internal uses (accounting.example.com) and external uses, such as your 
+					public website (www.example.com). You might also want to use the same subdomain name internally and externally, 
+					but serve different content or require different authentication for internal and external users.</p>
+					<p>To configure split-view DNS, you perform the following steps:</p>
+					<div class="orderedlist">
+						
+						 
+						
+						 
+						
+						 
+					<ol><li><p>Create public and private hosted zones that have the same name. (Split-view DNS still works 
+							if you're using another DNS service for the public hosted zone.)</p></li><li><p>Associate one or more Amazon VPCs with the private hosted zone. Route 53 VPC Resolver uses the private hosted zone 
+							to route DNS queries in the specified VPCs.</p></li><li><p>Create records in each hosted zone. Records in the public hosted zone control how internet traffic is routed, 
+							and records in the private hosted zone control how traffic is routed in your Amazon VPCs.</p></li></ol></div>
+					<p>If you need to perform name resolution of both your VPC and on-premises workloads, you can use Route 53 VPC Resolver. 
+						For more information, see <a href="./resolver.html">What is Route 53 VPC Resolver?</a>.</p>
+				</dd>
+				
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-public-private-overlapping" xreflabel="Public and private hosted zones       that have overlapping namespaces"></div>Public and private hosted zones that have overlapping namespaces</span></b></dt>
+				<dd><p>If you have private and public hosted zones that have overlapping namespaces, such as example.com and 
+					accounting.example.com, VPC Resolver routes traffic based on the most specific match. When users are logged into an EC2 instance 
+					in an Amazon VPC that you have associated with the private hosted zone, here's how Route 53 VPC Resolver handles DNS queries:</p>
+					<div class="orderedlist">
+						
+						 
+						
+						 
+					<ol><li>
+							<p>VPC Resolver evaluates whether the name of the private hosted zone matches the domain name in the request, 
+								such as accounting.example.com. A match is defined as either of the following:</p>
+							<div class="itemizedlist">
+								 
+								 
+							<ul class="itemizedlist"><li class="listitem"><p>An identical match</p></li><li class="listitem"><p>The name of the private hosted zone is a parent of the domain name in the request. For example, 
+									suppose the domain name in the request is the following:</p>
+									<p><b>seattle.accounting.example.com</b></p>
+									<p>The following hosted zones match because they're parents of seattle.accounting.example.com:</p>
+									<div class="itemizedlist">
+										 
+										 
+									<ul class="itemizedlist"><li class="listitem"><p><b>accounting.example.com</b></p></li><li class="listitem"><p><b>example.com</b></p></li></ul></div>
+								</li></ul></div>
+							<p>If there's no matching private hosted zone, then VPC Resolver forwards the request to a public DNS resolver, 
+								and your request is resolved as a regular DNS query.</p>
+						</li><li><p>If a private hosted zone name matches the domain name in the request, VPC Resolver searches the hosted zone
+							for a record that matches the domain name and DNS type, such as an A record
+							for accounting.example.com.</p>
+							<div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>If there's a matching private hosted zone but there's no record that matches the domain name 
+								and type in the request, VPC Resolver doesn't forward the request to a public DNS resolver. Instead, it returns 
+								NXDOMAIN (non-existent domain) to the client.</p></div></div>
+						</li></ol></div>
+				</dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-private-overlapping" xreflabel="Private hosted zones       that have overlapping namespaces"></div>Private hosted zones that have overlapping namespaces</span></b></dt>
+				<dd><p>If you have two or more private hosted zones that have overlapping namespaces, such as example.com and 
+					accounting.example.com, VPC Resolver routes traffic based on the most specific match. </p>
+					
+					<div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>If you have a private hosted zone (example.com) and a Route 53 VPC Resolver rule that routes traffic to your network 
+							for the same domain name, the VPC Resolver rule takes precedence. See 
+							<a href="#hosted-zone-private-considerations-resolver-rules">Private hosted zones and Route 53 VPC Resolver rules</a>.</p></div></div>
+					
+					<p>When users are logged into an EC2 instance in an Amazon VPC that you have associated with all of the private hosted zones, 
+						here's how VPC Resolver handles DNS queries:</p>
+					<div class="orderedlist">
+						
+						 
+						
+						 
+						
+						 
+					<ol><li><p>VPC Resolver evaluates whether the domain name in the request, such as accounting.example.com, matches the name of 
+							one of the private hosted zones.</p>
+						</li><li><p>If there is no hosted zone that exactly matches the domain name in the request, VPC Resolver checks for a hosted zone 
+							that has a name that is the parent of the domain name in the request. For example, suppose the domain name in the request is 
+							the following:</p>
+							<p><code class="code">seattle.accounting.example.com</code></p>
+							<p>The following hosted zones match because they're parents of <code class="code">seattle.accounting.example.com</code>:</p>
+							<div class="itemizedlist">
+								 
+								 
+							<ul class="itemizedlist"><li class="listitem"><p><code class="code">accounting.example.com</code></p></li><li class="listitem"><p><code class="code">example.com</code></p></li></ul></div>
+							<p>VPC Resolver chooses <code class="code">accounting.example.com</code> because it's more specific than <code class="code">example.com</code>.</p>
+						</li><li><p>VPC Resolver searches the <code class="code">accounting.example.com</code> hosted zone for a record that matches the domain name and 
+							DNS type in the request, such as an A record for <code class="code">seattle.accounting.example.com</code>.</p>
+							<p>If there's no record that matches the domain name and type in the request, VPC Resolver returns NXDOMAIN (non-existent domain) 
+								to the client.</p>
+						</li></ol></div>
+				</dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-resolver-rules" xreflabel="Private hosted zones and Route 53 VPC Resolver rules"></div>Private hosted zones 
+					and Route 53 VPC Resolver rules</span></b></dt>
+				<dd><p>If you have a private hosted zone (example.com) and a VPC Resolver rule that routes traffic to your network 
+					for the same domain name, the VPC Resolver rule takes precedence. </p>
+					
+					<p>For example, suppose you have the following configuration:</p>
+					<div class="itemizedlist">
+						 
+						 
+					<ul class="itemizedlist"><li class="listitem"><p>You have a private hosted zone called example.com, and you associate it with a VPC.</p></li><li class="listitem"><p>You create a Route 53 VPC Resolver rule that forwards traffic for example.com to your network, and you associate the 
+							rule with the same VPC.</p></li></ul></div>
+					<p>In this configuration, the VPC Resolver rule takes precedence over the private hosted zone. DNS queries are forwarded 
+						to your network instead of being resolved based on the records in the private hosted zone.</p>
+				</dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-delegating-subdomain" xreflabel="Delegating responsibility for a subdomain"></div>Delegating 
+					responsibility for a subdomain</span></b></dt>
+				<dd><p>You can now create NS records in a private hosted zone to delegate responsibility for a subdomain. 
+					For more information, see <a href="./outbound-delegation-tutorial.html">Resolver delegation rules tutorial</a>.</p></dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-custom-dns" xreflabel="Custom DNS servers"></div>Custom DNS servers</span></b></dt>
+				<dd>
+					<p>If you have configured custom DNS servers on Amazon EC2 instances in your VPC, you must configure those DNS servers to route your 
+						private DNS queries to the IP address of the Amazon-provided DNS servers for your VPC. This IP address is the IP address 
+						at the base of the VPC network range "plus two." For example, if the CIDR range for your VPC is 10.0.0.0/16, the IP address of the 
+						DNS server is 10.0.0.2.</p>
+					<p>If you want to route DNS queries between VPCs and your network, you can use VPC Resolver. For more information, see 
+						<a href="./resolver.html">What is Route 53 VPC Resolver?</a>.</p>
+				</dd>
+			
+				<dt><b><span class="term"><div id="hosted-zone-private-considerations-required-permissions" xreflabel="Required IAM permissions"></div>Required IAM permissions</span></b></dt>
+				<dd><p>To create private hosted zones, you need to grant IAM permissions for Amazon EC2 actions in addition to permissions for Route 53 
+					actions. For more information, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonroute53.html">Actions, resources, and condition keys for Route 53</a> in the <em>Service Authorization Reference</em>.</p></dd>
+			</dl></div><awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./hosted-zones-private.html">Working with private hosted zones</div><div id="next" class="next-link" accesskey="n" href="./hosted-zone-private-creating.html">Creating a private hosted zone</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Route53&amp;topic_url=https://docs.aws.amazon.com/en_us/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Route53&amp;topic_url=https://docs.aws.amazon.com/en_us/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

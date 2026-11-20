@@ -1,0 +1,2514 @@
+{
+  "schema": 1,
+  "cert": "DATABRICKS-DA",
+  "examVersion": null,
+  "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html",
+  "extractedAt": "2026-10-26T15:20:12.273Z",
+  "pages": {
+    "total": 24,
+    "target": 12,
+    "processed": 12,
+    "complete": true,
+    "full": false,
+    "stopReason": null
+  },
+  "questions": [
+    {
+      "id": 1,
+      "md5": "a02c86e8abc91946bef13ed324007ca9",
+      "examVersion": null,
+      "question": "A BI analyst is building an analytical data model in Databricks using Delta Lake tables. The source system contains transactional sales data that changes frequently. The analyst chooses to apply the Data Vault 2.0 methodology to manage historical changes while ensuring scalability and auditability across multiple business domains.Which component is used to capture the many-to-many relationship between hubs in a Data Vault v2 model?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Hub Table",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Satellite Table",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Link Table",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Reference Table",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct. In Data Vault modeling, hubs represent core business entities, satellites store descriptive and historical attributes, and links represent relationships between hubs. A many-to-many relationship between business entities is therefore captured by a Link Table. The Databricks Data Analyst Associate Exam Guide includes Data Vault schemas as part of data modeling with Databricks SQL, and Databricks' Data Vault guidance explains that links represent relationships between hub entities. References: Databricks Data Analyst Associate Exam Guide and Databricks Data Vault guidance.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 2,
+      "md5": "38a7cad029fec80a0a3073af84e53900",
+      "examVersion": null,
+      "question": "A data analyst is using Databricks Unity Catalog. The datasets are tagged by sensitivity, and confidential data is marked with the tag key confidential. The data analyst needs to quickly find all tables tagged as confidential to review their access permissions in the Databricks workspace search bar.Which search key text should the data analyst use to find these tables?",
+      "options": [
+        {
+          "value": "A",
+          "text": "confidential:true",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "tag=confidential",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "tag:confidential",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "search tag = ' confidential '",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because the tag key is confidential, and Databricks workspace search uses the syntax tag: < tag_key > to search by tag key. Therefore, the correct search text is tag:confidential. Option A uses a Boolean-style syntax that is not the documented Databricks tag search syntax. Option B uses an equals sign, and Option D is not valid workspace search syntax.Official documentation extract used: Databricks states that to search by tag key alone, use the syntax tag: < tag_key > .",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 3,
+      "md5": "48af599bf94897df761e06188a733af4",
+      "examVersion": null,
+      "question": "Which of the following describes the relationship between Gold tables and Silver tables?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Gold tables are more likely to contain aggregations than Silver tables.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Gold tables are more likely to contain valuable data than Silver tables.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Gold tables are more likely to contain a less refined view of data than Silver tables.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Gold tables are more likely to contain more data than Silver tables.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Gold tables are more likely to contain truthful data than Silver tables.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Option A is correct. Silver tables are cleaned, validated, and enriched versions of data, often still retaining detailed records. Gold tables are typically business-ready, analytics-focused, and more likely to contain aggregations, dimensional models, and reporting-ready metrics. Official Databricks extract: Silver is associated with \"Data cleaning and validation,\" while Gold is associated with \"Dimensional modeling and aggregation.\" Databricks also states that Gold data is often highly aggregated and tailored for analytics and reporting.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 4,
+      "md5": "3a3914c916aaca0b7fd03e9dfb936fd3",
+      "examVersion": null,
+      "question": "Which of the following statements about adding visual appeal to visualizations in the Visualization Editor is incorrect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Visualization scale can be changed.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Data Labels can be formatted.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Colors can be changed.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Borders can be added.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Tooltips can be formatted.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n The Visualization Editor in Databricks SQL allows users to create and customize various types of charts and visualizations from the query results. Users can change the visualization type, select the data fields, adjust the colors, format the data labels, and modify the tooltips. However, there is no option to add borders to the visualizations in the Visualization Editor. Borders are not a supported feature of the new chart visualizations in Databricks1. Therefore, the statement that borders can be added is incorrect. References:* New chart visualizations in Databricks | Databricks on AWS",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 5,
+      "md5": "06a2d122a70cb6148722fb3073efddf1",
+      "examVersion": null,
+      "question": "Which statement about visualizations is true?",
+      "options": [
+        {
+          "value": "A",
+          "text": "All visualizations must use the same data in order to be included in the same Databricks SQL dashboard.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Line charts are the preferred visualization type for categorical data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Different visualizations can be used to tell different stories about the data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "There is no difference between the bar chart and a histogram in Databricks SQL.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct. Different visualization types are used to communicate different insights. For example, a bar chart may compare categories, a line chart may show change over time, and a table may show detailed records. Databricks dashboard documentation confirms that dashboard visualizations can select datasets, choose visualization types, and define x-axis and y-axis fields. The official exam guide also includes identifying the effective visualization type to communicate insights clearly. Option A is false because dashboard visualizations can be configured independently. Option B is false because categorical data is commonly shown with bar charts, not line charts. Option D is false because bar charts and histograms serve different analytical purposes. References: Databricks dashboard visualization documentation and Data Analyst Associate Exam Guide.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 6,
+      "md5": "6ee96711490c4d8408f1c93f820326ae",
+      "examVersion": null,
+      "question": "What is used as a compute resource for Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Single-node clusters",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Downstream BI tools integrated with Databricks SQL",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SQL warehouses",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Standard clusters",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Databricks SQL uses SQL warehouses as its compute resource. A SQL warehouse is a dedicated compute engine designed specifically for executing SQL queries and powering dashboards within the Databricks workspace. According to Databricks official documentation, SQL warehouses are optimized for fast, scalable query execution, whereas clusters are used primarily for data engineering and machine learning workloads.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 7,
+      "md5": "a2cd3c6f960d70355108fefb175a16a0",
+      "examVersion": null,
+      "question": "In which of the following scenarios should a data engineer select a Task in the Depends On field of a new Databricks Job Task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "When another task needs to be replaced by the new task.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "When another task needs to fail before the new task begins.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "When another task has the same dependency libraries as the new task.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "When another task needs to use as little compute resources as possible.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "When another task needs to successfully complete before the new task begins.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n Option E is correct. The Depends On field is used to define task dependencies in a Databricks job, so a downstream task waits for an upstream task according to the dependency rules. The standard use case is when one task must complete successfully before the next task starts. Official Databricks extract: \"You can control the execution order of tasks by specifying dependencies between them,\" and Databricks runs upstream tasks before downstream tasks.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 8,
+      "md5": "3f3cae0a7f043abd997a13fc3c62d35b",
+      "examVersion": null,
+      "question": "What is an advantage of using a Delta Lake-based data lakehouse over classic enterprise data warehouse solutions?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Open-source formats",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Schema enforcement",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "ACID transactions",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Generic optimizations",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Option A is correct. Classic enterprise data warehouses commonly use proprietary storage formats, while the Databricks lakehouse is built around open table formats such as Delta Lake and Iceberg. Databricks documentation states that Delta Lake is open source and that the Databricks platform uses no proprietary data formats to avoid vendor lock-in. Schema enforcement and ACID transactions are important Delta Lake capabilities, but they are not the best differentiator \"over classic enterprise data warehouse solutions,\" because enterprise warehouses also typically provide managed reliability and transactional behavior. The unique lakehouse advantage here is open-source/open-format interoperability. References: Databricks Delta Lake and lakehouse architecture documentation.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 9,
+      "md5": "e8539b90df8036fe31095b3f4b601844",
+      "examVersion": null,
+      "question": "A data analyst has been asked to use the below table sales_table to get the percentage rank of products within region by the sales:The result of the query should look like this:Which of the following queries will accomplish this task?A)B)C)D)",
+      "options": [
+        {
+          "value": "A",
+          "text": "Option A",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Option B",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Option C",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Option D",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n The correct query to get the percentage rank of products within region by the sales is option B. This query uses the PERCENT_RANK() window function to calculate the relative rank of each product within each region based on the sales amount. The window function is partitioned by region and ordered by sales in descending order. The result is aliased as rank and displayed along with the region and product columns. The other options are incorrect because:* A. Option A uses the RANK() window function instead of the PERCENT_RANK() function. The RANK() function returns the rank of each row within the partition, but not the percentage rank. Also, the query does not have a GROUP BY clause, which is required for aggregate functions like SUM().* C. Option C uses the DENSE_RANK() window function instead of the PERCENT_RANK() function.The DENSE_RANK() function returns the rank of each row within the partition, but not the percentage rank. Also, the query does not have a GROUP BY clause, which is required for aggregate functions like SUM().* D. Option D uses the ROW_NUMBER() window function instead of the PERCENT_RANK() function.The ROW_NUMBER() function returns the sequential number of each row within the partition, but not the percentage rank. Also, the query does not have a GROUP BY clause, which is required for aggregate functions like SUM(). References:* 1: PERCENT_RANK (Transact-SQL)* 2: Window functions in Databricks SQL* 3: Databricks Certified Data Analyst Associate Exam Guide",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_29_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_30_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_31_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_33_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_34_710442f9cfa2991f.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 10,
+      "md5": "cf2d5236940d13691961af32b5e847c1",
+      "examVersion": null,
+      "question": "A data analyst is processing a complex aggregation on a table with zero null values and their query returns the following result:Which of the following queries did the analyst run to obtain the above result?",
+      "options": [
+        {
+          "value": "A",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_23.jpg"
+          ]
+        },
+        {
+          "value": "B",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_24.jpg"
+          ]
+        },
+        {
+          "value": "C",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_25.jpg"
+          ]
+        },
+        {
+          "value": "D",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_26.jpg"
+          ]
+        },
+        {
+          "value": "E",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_27.jpg"
+          ]
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n The result set provided shows a combination of grouping by two columns (group_1 and group_2) with subtotals for each level of grouping and a grand total. This pattern is typical of a GROUP BY ... WITH ROLLUP operation in SQL, which provides subtotal rows and a grand total row in the result set.Considering the query options:A) Option A: GROUP BY group_1, group_2 INCLUDING NULL - This is not a standard SQL clause and would not result in subtotals and a grand total.B) Option B: GROUP BY group_1, group_2 WITH ROLLUP - This would create subtotals for each unique group_1, each combination of group_1 and group_2, and a grand total, which matches the result set provided.C) Option C: GROUP BY group_1, group 2 - This is a simple GROUP BY and would not include subtotals or a grand total.D) Option D: GROUP BY group_1, group_2, (group_1, group_2) - This syntax is not standard and would likely result in an error or be interpreted as a simple GROUP BY, not providing the subtotals and grand total.E) Option E: GROUP BY group_1, group_2 WITH CUBE - The WITH CUBE operation produces subtotals for all combinations of the selected columns and a grand total, which is more than what is shown in the result set.The correct answer is Option B, which uses WITH ROLLUP to generate the subtotals for each level of grouping as well as a grand total. This matches the result set where we have subtotals for each group_1, each combination of group_1 and group_2, and the grand total where both group_1 and group_2 are NULL.",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_23.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_24.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_25.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_26.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_27.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 11,
+      "md5": "0740ee48d9b9424f3209023ec6914416",
+      "examVersion": null,
+      "question": "Which location can be used to determine the owner of a managed table?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Review the Owner field in the table page using Catalog Explorer",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Review the Owner field in the database page using Data Explorer",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Review the Owner field in the schema page using Data Explorer",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Review the Owner field in the table page using the SQL Editor",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n In Databricks, to determine the owner of a managed table, you can utilize the Catalog Explorer feature. The steps are as follows:* Access Catalog Explorer:* In your Databricks workspace, click on the Catalog icon in the sidebar to open Catalog Explorer.* Navigate to the Table:* Within Catalog Explorer, browse through the catalog and schema to locate the specific managed table whose ownership you wish to verify.* View Table Details:* Click on the table name to open its details page.* Identify the Owner:* On the table ' s details page, review the Owner field, which displays the principal (user, service principal, or group) that owns the table.This method provides a straightforward way to ascertain the ownership of managed tables within the Databricks environment. Understanding table ownership is essential for managing permissions and ensuring proper access control.Reference: Manage Unity Catalog object ownership",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 12,
+      "md5": "7714d198de313bb508cb65e6c4536bc1",
+      "examVersion": null,
+      "question": "What describes Partner Connect in Databricks?",
+      "options": [
+        {
+          "value": "A",
+          "text": "it allows for free use of Databricks partner tools through a common API.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "it allows multi-directional connection between Databricks and Databricks partners easier.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It exposes connection information to third-party tools via Databricks partners.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It is a feature that runs Databricks partner tools on a Databricks SQL Warehouse (formerly known as a SQL endpoint).",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Databricks Partner Connect is designed to simplify and streamline the integration between Databricks and its technology partners. It provides a unified interface within the Databricks platform that facilitates the discovery and connection to a variety of data, analytics, and AI tools. By automating the configuration of necessary resources such as clusters, tokens, and connection files, Partner Connect enables seamless, bi- directional data flow between Databricks and partner solutions. This integration enhances the overall functionality of the Databricks Lakehouse by allowing users to easily incorporate external tools and services into their workflows, thereby expanding the platform ' s capabilities and fostering a more cohesive data ecosystem.Reference: Discover Databricks Partner Connect",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 13,
+      "md5": "d8117f17cb8f8b13977b1fdc17fb05b0",
+      "examVersion": null,
+      "question": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
+      "options": [
+        {
+          "value": "A",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_88_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "B",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_89_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "C",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_89_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "D",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_90_710442f9cfa2991f.jpg"
+          ]
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n Option D is correct because the table has zero real null values, but the result contains null values representing subtotal and grand-total rows. That behavior is produced by WITH CUBE, which creates aggregations for combinations of grouping columns, including (group_1, group_2), (group_1), (group_2), and the grand total ().The Databricks SQL documentation states that GROUP BY supports advanced aggregations through CUBE, and that CUBE is shorthand for grouping sets. Option A only returns detailed groups. Options B and C use invalid syntax in Databricks SQL. Reference: Databricks GROUP BY clause documentation.",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_86_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_88_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_89_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_89_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_90_710442f9cfa2991f.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 14,
+      "md5": "3724ee3e624f942b4dc51fd32659f6af",
+      "examVersion": null,
+      "question": "A data analyst is troubleshooting a query in Databricks SQL that fails when processing large datasets and complex join operations. Logs indicate that the job consistently aborts due to resource constraint errors on the cluster.Which Query Profile metric should the analyst use to identify the operator that is causing resource overuse?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Time spent per operator",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Shuffle read size per operator",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Memory peak per operator",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Bytes spilled to disk per operator",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because the issue is a resource constraint failure, and the analyst needs to identify which operator is consuming excessive memory. In Query Profile, Memory peak shows memory usage at the operator level and helps identify the operator causing resource overuse. Time spent helps identify slow operators, shuffle read size helps analyze data movement, and bytes spilled to disk indicates spill behavior, but the most direct metric for resource overuse due to memory pressure is memory peak.Official documentation extract used: Databricks Query Profile graph view shows metrics such as \"Time spent, Memory peak, and Rows.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 15,
+      "md5": "aed0c455abeed4b1f26a4d52b41a28dc",
+      "examVersion": null,
+      "question": "A data analyst runs the following command:INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers;What is the result of running this command?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The suppliers table now contains both the data it had before the command was run and the data from the new suppliers table, and any duplicate data is deleted.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The command fails because it is written incorrectly.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The suppliers table now contains both the data it had before the command was run and the data from the new suppliers table, including any duplicate data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The suppliers table now contains the data from the new suppliers table, and the new suppliers table now contains the data from the suppliers table.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The suppliers table now contains only the data from the new suppliers table.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n The command INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers is not a valid syntax for inserting data into a table in Databricks SQL. According to the documentation12, the correct syntax for inserting data into a table is either:* INSERT { OVERWRITE | INTO } [ TABLE ] table_name [ PARTITION clause ] [ ( column_name [,...] ) | BY NAME ] query* INSERT INTO [ TABLE ] table_name REPLACE WHERE predicate queryThe command in the question is missing the OVERWRITE or INTO keyword, and the query part that specifies the source of the data to be inserted. The TABLE keyword is optional and can be omitted.The PARTITION clause and the column list are also optional and depend on the table schema and the data source. Therefore, the command in the question will fail with a syntax error.INSERT | Databricks on AWSINSERT - Azure Databricks - Databricks SQL | Microsoft Learn",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 16,
+      "md5": "b328fe19e9dc6faca82ed1a35abbb4f6",
+      "examVersion": null,
+      "question": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run.Which of the following changes can the data analyst make to reduce the start-up time for the endpoint while managing costs?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Reduce the SQL endpoint cluster size",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Increase the SQL endpoint cluster size",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Turn off the Auto stop feature",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Increase the minimum scaling value",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Use a Serverless SQL endpoint",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n A Serverless SQL endpoint is a type of SQL endpoint that does not require a dedicated cluster to run queries.Instead, it uses a shared pool of resources that can scale up and down automatically based on the demand.This means that a Serverless SQL endpoint can start up much faster than a SQL endpoint that uses a cluster, and it can also save costs by only paying for the resources that are used. A Serverless SQL endpoint is suitable for ad-hoc queries and exploratory analysis, but it may not offer the same level of performance and isolation as a SQL endpoint that uses a cluster. Therefore, a data analyst should consider the trade-offs between speed, cost, and quality when choosing between a Serverless SQL endpoint and a SQL endpoint that uses a cluster. References: Databricks SQL endpoints, Serverless SQL endpoints, SQL endpoint clusters",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 17,
+      "md5": "8b8f1cc12c380bde7f0b1ca6f00ac292",
+      "examVersion": null,
+      "question": "Which example of data projects represents a common analytics application to be completed in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Testing the latency of real-time streaming workloads",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Performing analysis-specific ETL on gold-layer tables",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Predicting customer churn by automatically developing time-series models",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Monitoring the performance of deployed machine learning solutions",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct. A data analyst commonly uses Databricks SQL for analytics-focused transformations, aggregation, joining, filtering, and preparation of datasets for reporting or dashboarding. Analysis-specific ETL on Gold-layer tables is a \"last-mile\" analytics task: the Gold layer is already curated for business use, and the analyst performs additional project-specific refinement. The official Databricks exam guide includes creating views, performing aggregate operations, combining tables with joins, filtering, sorting, and using dashboards as Data Analyst Associate skills. It also states that Gold-layer data drives downstream analytics and dashboards. Options A, C, and D are primarily streaming engineering, machine learning, and MLOps activities, not common Databricks SQL analytics applications. References: Databricks Certified Data Analyst Associate Exam Guide and medallion architecture documentation.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 18,
+      "md5": "e4c3a81a7084603739cac361caa5acf4",
+      "examVersion": null,
+      "question": "A Data Analyst is working on employees_df and needs to add a new column where a 10% tax is calculated on the salary. Additionally, the DataFrame contains the column age, which is not needed.Which code fragment adds the tax column and removes the age column?",
+      "options": [
+        {
+          "value": "A",
+          "text": "employees_df = employees_df.withColumn( \" tax \" , employees_df.salary * 10).dropField( \" age \" )",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "employees_df = employees_df.withColumn( \" tax \" , employees_df.salary * 0.1).drop( \" age \" )",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "employees_df = employees_df.withColumn( \" tax \" , lit(0.1) * col( \" salary \" )).dropField( \" age \" )",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "employees_df = employees_df.withColumn( \" tax \" , employees_df.salary * 10).drop( \" age \" )",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct after correcting the uploaded typo withcolumn to withColumn. A 10% tax is calculated by multiplying salary by 0.1, not by 10. The age column should be removed using .drop( \" age \" ). Options A and D multiply salary by 10, which calculates 1000%, not 10%. Options A and C also use dropField, which is not the correct DataFrame method for removing a top-level column. Official Databricks PySpark documentation states that withColumn adds or replaces a column and that drop(*cols) returns a new DataFrame without the specified columns.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 19,
+      "md5": "5940d7e66ab5cff8c28c34b7d5fa933d",
+      "examVersion": null,
+      "question": "Which open-source project helps to enable the data lakehouse by adding organization, reliability, performance, and data governance to data lake architectures?",
+      "options": [
+        {
+          "value": "A",
+          "text": "MLflow",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Apache Spark",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Delta Lake",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Databricks SQL",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because Delta Lake is the open-source storage layer that provides reliability and structure for data lakes. Delta Lake brings ACID transactions, scalable metadata handling, and batch/streaming support to data lake storage, which are core capabilities behind the lakehouse architecture. MLflow is for machine learning lifecycle management, Apache Spark is a distributed processing engine, and Databricks SQL is a Databricks product for SQL analytics, not the open-source storage project described.Official documentation extract used: Databricks states that Delta Lake is \"open source software\" and provides\"ACID transactions and scalable metadata handling.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 20,
+      "md5": "4cdf05557bbf5e8d28ab852d08ee4e61",
+      "examVersion": null,
+      "question": "A data analyst created and is the owner of the managed table my_ table. They now want to change ownership of the table to a single other user using Data Explorer.Which of the following approaches can the analyst use to complete the task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Edit the Owner field in the table page by removing their own account",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Edit the Owner field in the table page by selecting All Users",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Edit the Owner field in the table page by selecting the new owner ' s account",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Edit the Owner field in the table page by selecting the Admins group",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Edit the Owner field in the table page by removing all access",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The Owner field in the table page shows the current owner of the table and allows the owner to change it to another user or group. To change the ownership of the table, the owner can click on the Owner field and select the new owner from the drop-down list. This will transfer the ownership of the table to the selected user or group and remove the previous owner from the list of table access control entries1. The other options are incorrect because:* A. Removing the owner's account from the Owner field will not change the ownership of the table, but will make the table ownerless2.* B. Selecting All Users from the Owner field will not change the ownership of the table, but will grant all users access to the table3.* D. Selecting the Admins group from the Owner field will not change the ownership of the table, but will grant the Admins group access to the table3.* E. Removing all access from the Owner field will not change the ownership of the table, but will revoke all access to the table4. References:* 1: Change table ownership* 2: Ownerless tables* 3: Table access control* 4: Revoke access to a table",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 21,
+      "md5": "17f751072fad3ca1e577b9e160c52041",
+      "examVersion": null,
+      "question": "A data analyst has produced a visualization. A stakeholder has viewed the visualization and is complaining that the visualization is difficult to interpret. After looking at the visualization, the analyst determines that the scale of the y-axis must be changed.Where are the controls for changing the scale of the y-axis in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Query Editor # Y Axis",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Dashboard Editor # Axes # Y Axis",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Visualization Editor # Y Axis",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Settings # User Settings # Scaling",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because axis settings are configured in the visualization editor, specifically under the Y-axis settings. The Query Editor is for writing SQL, not configuring chart axes. User Settings do not control individual chart scales. Dashboard editing may contain visualizations, but the specific control is in the visualization editor's Y Axis configuration.Official documentation extract used: Databricks chart options state that to configure formatting for the X axis or Y axis, click the corresponding axis tab, and the Y-axis supports scale and range controls.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 22,
+      "md5": "a9569d87e23d30dcc7a677523c83290c",
+      "examVersion": null,
+      "question": "A data analyst has opened the SQL Editor page and written a new SQL statement. The data analyst now wants to save that statement to easily refer back to it later and add it to a dashboard. The results of the SQL statement must be able to be displayed as a counter, table, or data visualization.Which approach should the data analyst use to accomplish this task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Save the SQL statement as a Dashboard",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Save the SQL statement within a Notebook",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Save the SQL statement as a Query",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Save the SQL statement in the Query History page",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because Databricks SQL Editor is used to create and save SQL queries. A saved query can later be opened, reused, shared, visualized, and added to a dashboard. A dashboard is not the saved SQL statement itself; it is a reporting object that can contain query results and visualizations. Query History stores past executions, but it is not the correct object for saving a reusable SQL statement.Official documentation extract used: Databricks states that the SQL editor can be used to \"author queries\" and\"create visualizations.\" It also states that the Save button \"saves your query,\" and query results can be added to a dashboard.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 23,
+      "md5": "9625933dafc27696afcaa1cf67d1ccb6",
+      "examVersion": null,
+      "question": "A data analyst wants the following output:customer_namenumber_of_ordersJohn Doe 388 Zhang San 234 Which statement will produce this output?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT customer_name, count(order_id) AS number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customer_name;",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "SELECT customer_name, count(order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id USE customer_name;",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SELECT customer_name, (order_id) number_of_orders FROM customers JOIN orders ON customers.customer_id = orders.customer_id;",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "SELECT customer_name, count(order_id) FROM customers JOIN orders ON customers.customer_id = orders.customer_id GROUP BY customer_name;",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n To get the number of orders per customer, you need to join the customers and orders tables on the customer_id, count the order_id, and group the results by customer_name. The correct SQL syntax, as outlined in Databricks SQL documentation, is to use GROUP BY on the selected customer field and use COUNT for aggregation. Only option A does this correctly, while the other options contain syntax errors or incorrect field names.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 24,
+      "md5": "8341dd64776e8498729deb3cc6bc7542",
+      "examVersion": null,
+      "question": "Which of the following benefits of using Databricks SQL is provided by Data Explorer?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It can be used to run UPDATE queries to update any tables in a database.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It can be used to view metadata and data, as well as view/change permissions.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It can be used to produce dashboards that allow data exploration.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It can be used to make visualizations that can be shared with stakeholders.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "It can be used to connect to third party Bl cools.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Data Explorer is a user interface that allows you to discover and manage data, schemas, tables, models, and permissions in Databricks SQL. You can use Data Explorer to view schema details, preview sample data, and see table and model details and properties. Administrators can view and change owners, and admins and data object owners can grant and revoke permissions1. References: Discover and manage data using Data Explorer",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 25,
+      "md5": "e12ec51af33138b29eed10c415334ee3",
+      "examVersion": null,
+      "question": "A data engineer has been using a Databricks SQL dashboard to monitor the cleanliness of the input data to a data analytics dashboard for a retail use case. The job has a Databricks SQL query that returns the number of store-level records where sales is equal to zero. The data engineer wants their entire team to be notified via a messaging webhook whenever this value is greater than 0.Which of the following approaches can the data engineer use to notify their entire team via a messaging webhook whenever the number of stores with $0 in sales is greater than zero?",
+      "options": [
+        {
+          "value": "A",
+          "text": "They can set up an Alert with a custom template.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "They can set up an Alert with a new email alert destination.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "They can set up an Alert with one-time notifications.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "They can set up an Alert with a new webhook alert destination.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "They can set up an Alert without notifications.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n Option D is correct. Databricks SQL alerts run a query on a schedule, evaluate a condition, and notify destinations when the condition is met. Since the requirement is notification through a messaging webhook, the alert should use a webhook alert destination. Official Databricks extract: alerts \"run queries on a schedule and notify you when a condition that you define is met.\" Databricks notification documentation also states that admins can configure alternate notification destinations using webhooks.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 26,
+      "md5": "fde72676c7d379c16a30135d1673a019",
+      "examVersion": null,
+      "question": "A data engineer is maintaining a data pipeline. Upon data ingestion, the data engineer notices that the source data is starting to have a lower level of quality. The data engineer would like to automate the process of monitoring the quality level.Which of the following tools can the data engineer use to solve this problem?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Unity Catalog",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Data Explorer",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Delta Lake",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Delta Live Tables",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Auto Loader",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n Option D is correct. Delta Live Tables / Lakeflow Declarative Pipelines supports expectations, which are rules used to validate data as it flows through ETL pipelines. These expectations provide automated visibility into data quality and can be configured to fail updates or drop invalid records. Unity Catalog governs data, Data Explorer/Catalog Explorer helps browse data, Delta Lake provides reliable table storage, and Auto Loader ingests files incrementally, but the pipeline-level automated data quality monitoring tool is Delta Live Tables expectations. Official Databricks extract: expectations \"validate data as it flows through ETL pipelines\" and provide \"data quality metrics.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 27,
+      "md5": "fa1631463ad5e6585bf95c39e412691c",
+      "examVersion": null,
+      "question": "A data analyst has developed a query that runs against a Delta table. They want help from the data engineering team to implement a series of tests to ensure the data returned by the query is clean. However, the data engineering team uses Python for its tests rather than SQL.Which of the following operations could the data engineering team use to run the query and operate with the results in PySpark?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT * FROM sales",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "spark.delta.table",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "spark.sql",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "There is no way to share data between PySpark and SQL.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "spark.table",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct because the requirement is to run the SQL query and then operate on the results in PySpark. spark.sql(...) executes SQL text and returns a Spark DataFrame that can be used in PySpark tests.spark.table(...) can load a table directly, but it does not run an arbitrary SQL query. Option A is SQL text by itself, not a PySpark operation. Official Databricks documentation states that a SparkSession can be used to execute SQL over tables, and Databricks notebook documentation specifically references using SQL inside Python with a spark.sql command.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 28,
+      "md5": "b63f17343acecc6382a9627d36beeccf",
+      "examVersion": null,
+      "question": "A managed table and an unmanaged external table were both created in Databricks SQL, and data was ingested into each table. Later, both tables were dropped.What is the status of data for each of those tables?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The data in both tables were deleted.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The data in the managed table were deleted, and the data in the unmanaged external table were left untouched.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The data in the unmanaged external table were deleted, and the data in the managed table were left untouched.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The data in both tables were left untouched.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct. In Databricks, when a managed table is dropped, Databricks removes the table and its associated managed storage location. For an external table, Databricks removes only the table metadata; the underlying external data files are not deleted. Therefore, dropping both tables deletes the managed table's data but leaves the external table's data untouched. Official Databricks documentation states that DROP TABLE\"deletes the table and removes the directory associated with the table from the file system if the table is not an EXTERNAL table,\" and for external tables, Unity Catalog \"removes the table metadata but does not delete the underlying data files.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 29,
+      "md5": "b367b419c8567f7fbfc28e0de3628ab8",
+      "examVersion": null,
+      "question": "Which data lakehouse feature results in improved data quality over a traditional data lake?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A data lakehouse stores data in open formats.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A data lakehouse allows the use of SQL queries to examine data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A data lakehouse provides storage solutions for structured and unstructured data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A data lakehouse supports ACID-compliant transactions.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n Option D is correct. ACID-compliant transactions improve reliability and data quality because writes are consistent and atomic rather than leaving partially written or corrupted states. Open formats and SQL access are important lakehouse capabilities, but the feature most directly tied to improved data quality over a traditional data lake is ACID transactions. Official Databricks extract: Delta Lake extends Parquet with a transaction log for \"ACID transactions,\" and Databricks states that Delta Lake adds ACID transactions and schema evolution for reliable, high-quality data.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 30,
+      "md5": "df3f913a692c0a1720b1426e96b65986",
+      "examVersion": null,
+      "question": "What is a benefit of using Databricks SQL for business intelligence (Bl) analytics projects instead of using third-party Bl tools?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Computations, data, and analytical tools on the same platform",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Advanced dashboarding capabilities",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Simultaneous multi-user support",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Automated alerting systems",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Databricks SQL offers a unified platform where computations, data storage, and analytical tools coexist seamlessly. This integration allows business intelligence (BI) analytics projects to be executed more efficiently, as users can perform data processing and analysis without the need to transfer data between disparate systems. By consolidating these components, Databricks SQL streamlines workflows, reduces latency, and enhances data governance. While third-party BI tools may offer advanced dashboarding capabilities, simultaneous multi-user support, and automated alerting systems, they often require integration with separate data processing platforms, which can introduce complexity and potential inefficiencies.Reference: Databricks AI & BI: Transform Data into Actionable Insights",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 31,
+      "md5": "fe13c550444bcf9d37f96f8716e76fe5",
+      "examVersion": null,
+      "question": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use.Which of the following terms is used to describe this data augmentation?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data testing",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Ad-hoc improvements",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Last-mile",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Last-mile ETL",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Data enhancement",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n Data enhancement is the process of adding or enriching data with additional information to improve its quality, accuracy, and usefulness. Data enhancement can be used to augment existing data sources with new data sources, such as external datasets, synthetic data, or machine learning models. Data enhancement can help data analysts to gain deeper insights, discover new patterns, and solve complex problems. Data enhancement is one of the applications of generative AI, which can leverage machine learning to generate synthetic data for better models or safer data sharing1.In the context of the question, the data analyst is working with gold-layer tables, which are curated business- level tables that are typically organized in consumption-ready project-specific databases234. The gold-layer tables are the final layer of data transformations and data quality rules in the medallion lakehouse architecture, which is a data design pattern used to logically organize data in a lakehouse2. The stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use. This means that the analyst can use the additional dataset to enhance the existing gold-layer tables with more information, such as new features, attributes, or metrics. This data augmentation can help the analyst to complete the ad-hoc project more effectively and efficiently.What is the medallion lakehouse architecture? - DatabricksData Warehousing Modeling Techniques and Their Implementation on the Databricks Lakehouse Platform | Databricks Blog What is the medallion lakehouse architecture? - Azure Databricks What is a Medallion Architecture? - Databricks Synthetic Data for Better Machine Learning | Databricks Blog",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 32,
+      "md5": "517d99b508918389eafc17b5000cd48b",
+      "examVersion": null,
+      "question": "In a healthcare provider organization using Delta Lake to store electronic health records, a data analyst needs to analyze a snapshot of the patient_records table from two weeks ago before some recent data corrections were applied.What approach should the Data Engineer take to allow the analyst to query that specific prior version?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Truncate the table to remove all data, then reload the data from two weeks ago into the truncated table for the analyst to query.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Identify the version number corresponding to two weeks ago from the Delta transaction log, share that version number with the analyst to query using VERSION AS OF syntax, or export that version to a new Delta table for the analyst to query.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Restore the table to the version from two weeks ago using the RESTORE command, and have the analyst query the restored table.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Use the VACUUM command to remove all versions of the table older than two weeks, then the analyst can query the remaining version.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct. Delta Lake supports time travel, which allows users to query previous table versions by timestamp or version number. The version can be obtained from table history and queried using VERSION AS OF. Restoring the table would change the current table state for everyone, which is not necessary when the analyst only needs to analyze a historical snapshot. VACUUM would remove old data files and can prevent time travel. Official Databricks extract: time travel supports \"querying previous table versions,\" and the syntax includes SELECT * FROM people10m VERSION AS OF 123. Databricks also states that the version can be obtained from DESCRIBE HISTORY. Note: the two-week snapshot is queryable only if the required log and data files are still retained.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 33,
+      "md5": "4cb76307a0361391ad8cf930eac0c700",
+      "examVersion": null,
+      "question": "Which of the following approaches can be used to connect Databricks to Fivetran for data ingestion?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Use Workflows to establish a SQL warehouse (formerly known as a SQL endpoint) for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Use Delta Live Tables to establish a cluster for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Use Partner Connect ' s automated workflow to establish a cluster for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Use Partner Connect ' s automated workflow to establish a SQL warehouse (formerly known as a SQL endpoint) for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Use Workflows to establish a cluster for Fivetran to interact with",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Partner Connect is a feature that allows you to easily connect your Databricks workspace to Fivetran and other ingestion partners using an automated workflow. You can select a SQL warehouse or a cluster as the destination for your data replication, and the connection details are sent to Fivetran. You can then choose from over 200 data sources that Fivetran supports and start ingesting data into Delta Lake. References: Connect to Fivetran using Partner Connect, Use Databricks with Fivetran",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 34,
+      "md5": "dbf58ceb64c22472477caeec34829757",
+      "examVersion": null,
+      "question": "A data engineer needs to use a Delta table as part of a data pipeline, but they do not know if they have the appropriate permissions.In which of the following locations can the data engineer review their permissions on the table?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Databricks Filesystem",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Jobs",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Dashboards",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Repos",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Data Explorer",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n Option E is correct. In the current Databricks UI, Data Explorer is known as Catalog Explorer. It is the location used to browse catalogs, schemas, tables, and views, review object metadata, and request or inspect access-related information. DBFS, Jobs, Dashboards, and Repos are not the table-permission review location.Official Databricks extract: users can navigate the catalog tree, open an object's page, and request additional privileges from Catalog Explorer.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 35,
+      "md5": "dc960ea35bf3955fb5de343ecb7c88b3",
+      "examVersion": null,
+      "question": "A data analyst has come across a column in a table that contains personally identifiable information (PII). The data analyst should not have access to this type of PII data.How should the data analyst proceed?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Stop working with the data and delete the table and any existing metadata or data files.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Stop working with the data and proceed with the project using other data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Stop working with the data and notify their supervisor to ensure the data is handled following organizational and legal best practices.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Drop the column containing PII data and continue with the project without notifying anybody.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct. If an analyst encounters PII that they should not access, they should stop using that data and escalate through the appropriate organizational process. They should not delete the table, drop the column, or silently continue. Databricks security and privacy guidance emphasizes least-privilege access, data classification by sensitivity, access control, and meeting compliance/privacy requirements, including redaction or obfuscation of PII when required. Therefore, notifying a supervisor or data owner is the correct professional and governance-aligned response. References: Databricks security, compliance, and privacy documentation.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 36,
+      "md5": "21a500eea3d008f3021f4178e97b4c3f",
+      "examVersion": null,
+      "question": "Delta Lake stores table data as a series of data files, but it also stores a lot of other information.Which of the following is stored alongside data files when using Delta Lake?",
+      "options": [
+        {
+          "value": "A",
+          "text": "None of these",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Table metadata, data summary visualizations, and owner account information",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Table metadata",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Data summary visualizations",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Owner account information",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Delta Lake is a storage layer that enhances data lakes with features like ACID transactions, schema enforcement, and time travel. While it stores table data as Parquet files, Delta Lake also keeps a transaction log (stored in the _delta_log directory) that contains detailed table metadata.This metadata includes:* Table schema* Partitioning information* Data file paths* Transactional operations like inserts, updates, and deletes* Commit history and version controlThis metadata is critical for supporting Delta Lake's advanced capabilities such as time travel and efficient query execution. Delta Lake does not store data summary visualizations or owner account information directly alongside the data files.Reference: Delta Lake Table Features - Databricks Documentation",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 37,
+      "md5": "bf252b71b604417cb00702adbdc093d0",
+      "examVersion": null,
+      "question": "A data analyst has created a Query in Databricks SQL, and now wants to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard.Which step will the data analyst need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Copy the Query and create one data visualization per query.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Add two separate visualizations to the dashboard based on the same Query.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Decide on a single data visualization to add to the dashboard.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Alter the Query to return two separate sets of results.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Databricks SQL allows you to create multiple visualizations from a single query result. These visualizations can be customized independently and each can be added to a dashboard. This feature is explicitly supported and recommended in Databricks' documentation on dashboards and visualization workflows, enabling flexible reporting without duplicating queries.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 38,
+      "md5": "a4382262e53bf1cb435e8cb4d5ddb1eb",
+      "examVersion": null,
+      "question": "A data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:Which query did the analyst execute in order to get this result?",
+      "options": [
+        {
+          "value": "A",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_29.jpg"
+          ]
+        },
+        {
+          "value": "B",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_31.jpg"
+          ]
+        },
+        {
+          "value": "C",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_32.jpg"
+          ]
+        },
+        {
+          "value": "D",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_30.jpg"
+          ]
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_29.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_31.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_32.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_30.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 39,
+      "md5": "e06f7037e862a912231bef5a515b8b22",
+      "examVersion": null,
+      "question": "A data analyst has created a Delta table sales that is used by the entire data analysis team. They want help from the data engineering team to implement a series of tests to ensure the data is clean. However, the data engineering team uses Python for its tests rather than SQL.Which command could the data engineering team use to access sales in PySpark?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT * FROM sales",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "spark.table( \" sales \" )",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "spark.sql( \" sales \" )",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "spark.delta.table( \" sales \" )",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct because spark.table( \" sales \" ) returns the named table as a Spark DataFrame, which the data engineering team can then test using PySpark. SELECT * FROM sales is SQL text, not a PySpark command by itself. spark.sql( \" sales \" ) is invalid because spark.sql expects a SQL statement, not just a table name. spark.delta.table is not the standard PySpark API for loading a table. Official Databricks extract:DataFrameReader.table \"returns the specified table as a DataFrame,\" and Databricks also lists spark.table as a Spark operation that returns a DataFrame.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 40,
+      "md5": "b935c6d14614c7288af59e78d597ab57",
+      "examVersion": null,
+      "question": "Which of the following is a benefit of Databricks SQL using ANSI SQL as its standard SQL dialect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It has increased customization capabilities",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It is easy to migrate existing SQL queries to Databricks SQL",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It allows for the use of Photon ' s computation optimizations",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It is more performant than other SQL dialects",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "It is more compatible with Spark ' s interpreters",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Databricks SQL uses ANSI SQL as its standard SQL dialect, which means it follows the SQL specifications defined by the American National Standards Institute (ANSI). This makes it easier to migrate existing SQL queries from other data warehouses or platforms that also use ANSI SQL or a similar dialect, such as PostgreSQL, Oracle, or Teradata. By using ANSI SQL, Databricks SQL avoids surprises in behavior or unfamiliar syntax that may arise from using a non-standard SQL dialect, such as Spark SQL or Hive SQL12. Moreover, Databricks SQL also adds compatibility features to support common SQL constructs that are widely used in other data warehouses, such as QUALIFY, FILTER, and user-defined functions2. References: ANSI compliance in Databricks Runtime, Evolution of the SQL language at Databricks: ANSI standard by default and easier migrations from data warehouses",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 41,
+      "md5": "081689720dabf34616b9c346b0c9d2a9",
+      "examVersion": null,
+      "question": "A data analyst has created a Query in Databricks SQL, and now they want to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard.Which of the following steps will they need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "They will need to alter the Query to return two separate sets of results.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "They will need to add two separate visualizations to the dashboard based on the same Query.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "They will need to create two separate dashboards.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "They will need to decide on a single data visualization to add to the dashboard.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "They will need to copy the Query and create one data visualization per query.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n A data analyst can create multiple visualizations from the same query in Databricks SQL by clicking the + button next to the Results tab and selecting Visualization. Each visualization can have a different type, name, and configuration. To add a visualization to a dashboard, the data analyst can click the vertical ellipsis button beneath the visualization, select + Add to Dashboard, and choose an existing or new dashboard. The data analyst can repeat this process for each visualization they want to add to the same dashboard. References: Visualization in Databricks SQL, Visualize queries and create a dashboard in Databricks SQL",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 42,
+      "md5": "27e53f267a0f5e374f528274cb8af338",
+      "examVersion": null,
+      "question": "A data engineer wants to schedule their Databricks SQL dashboard to refresh once per day, but they only want the associated SQL endpoint to be running when it is necessary.Which of the following approaches can the data engineer use to minimize the total running time of the SQL endpoint used in the refresh schedule of their dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "They can ensure the dashboard's SQL endpoint matches each of the queries' SQL endpoints.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "They can set up the dashboard's SQL endpoint to be serverless.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "They can turn on the Auto Stop feature for the SQL endpoint.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "They can reduce the cluster size of the SQL endpoint.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "They can ensure the dashboard's SQL endpoint is not one of the included query's SQL endpoint.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct because Auto Stop is specifically designed to stop a SQL warehouse when it has been idle for a configured number of minutes. This minimizes total warehouse running time after the scheduled dashboard refresh completes. Reducing cluster size may reduce hourly cost but does not stop the warehouse.Serverless can help with management, but the feature directly matching \"only running when necessary\" is Auto Stop. Official Databricks extract: \"Auto Stop determines whether the warehouse stops if it's idle for the specified number of minutes.\" Databricks also notes that idle SQL warehouses continue to accumulate charges until stopped.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 43,
+      "md5": "a3f606392df0f803bfd1a1bf14964413",
+      "examVersion": null,
+      "question": "A data analyst runs the following command:SELECT age, country FROM my_table WHERE age > = 75 AND country = ' canada ' ;Which of the following tables represents the output of the above command?",
+      "options": [
+        {
+          "value": "A",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_43_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "B",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_45_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "C",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_46_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "D",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_47_710442f9cfa2991f.jpg"
+          ]
+        },
+        {
+          "value": "E",
+          "text": "",
+          "images": [
+            "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_48_710442f9cfa2991f.jpg"
+          ]
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n The SQL query provided is designed to filter out records from \"my_table\" where the age is 75 or above and the country is Canada. Since I can't view the content of the links provided directly, I need to rely on the image attached to this question for context. Based on that, Option E (the image attached) represents a table with columns \"age\" and \"country\", showing records where age is 75 or above and country is Canada. References:The answer can be inferred from understanding SQL queries and their outputs as per Databricks documentation: Databricks SQL",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_43_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_45_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_46_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_47_710442f9cfa2991f.jpg",
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_48_710442f9cfa2991f.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 44,
+      "md5": "e18157a2c872a84a06aa1cc1407a692c",
+      "examVersion": null,
+      "question": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production.They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard.Which of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Separate endpoints for each section",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Separate queries for each section",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Markdown-based text boxes",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Direct text written into the dashboard in editing mode",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Separate color palettes for each section",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Markdown-based text boxes are useful as labels on a dashboard. They allow the data analyst to add text to a dashboard using the %md magic command in a notebook cell and then select the dashboard icon in the cell actions menu. The text can be formatted using markdown syntax and can include headings, lists, links, images, and more. The text boxes can be resized and moved around on the dashboard using the float layout option. References: Dashboards in notebooks, How to add text to a dashboard in Databricks",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 45,
+      "md5": "68809484f9e7e97c347617bda184e898",
+      "examVersion": null,
+      "question": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute SQL queries.On which of the following pages can the analyst write and execute SQL queries?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data page",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Dashboards page",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Queries page",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Alerts page",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "SQL Editor page",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n The SQL Editor page is where the analyst can write and execute SQL queries in Databricks SQL. The SQL Editor page has a query pane where the analyst can type or paste SQL statements, and a results pane where the analyst can view the query results in a table or a chart. The analyst can also browse data objects, edit multiple queries, execute a single query or multiple queries, terminate a query, save a query, download a query result, and more from the SQL Editor page. References: Create a query in SQL editor",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 46,
+      "md5": "0d96fc837f88beeec656ae36b5994cb9",
+      "examVersion": null,
+      "question": "Which of the following is a benefit of the Databricks Lakehouse Platform embracing open source technologies?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Cloud-specific integrations",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Simplified governance",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Ability to scale storage",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Ability to scale workloads",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Avoiding vendor lock-in",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n Option E is correct. A major benefit of open source technologies and open data formats is avoiding vendor lock-in. Databricks supports open formats and interfaces so data can be used across tools and systems rather than being locked into a proprietary platform. Cloud integrations, governance, and workload scalability are Databricks benefits, but the specific benefit of embracing open source is avoiding vendor lock-in. Official Databricks extract: \"Using open data formats and interfaces helps to avoid\" vendor lock-in, and Databricks states that no proprietary data formats are used because Delta Lake and Iceberg are open source.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 47,
+      "md5": "b723400918bc0213873de9aa853b9183",
+      "examVersion": null,
+      "question": "Which statement describes descriptive statistics?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A branch of statistics that uses a variety of data analysis techniques to infer properties of an underlying distribution of probability.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A branch of statistics that uses summary statistics to categorically describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A branch of statistics that uses summary statistics to quantitatively describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A branch of statistics that uses quantitative variables that must take on a finite or countably infinite set of values.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Descriptive statistics refer to statistical methods used to describe and summarize the basic features of data in a study. They provide simple summaries about the sample and the measures, often including metrics such as mean, median, mode, range, and standard deviation. Databricks learning materials highlight that descriptive statistics use summary statistics to quantitatively describe and summarize data, providing insight into data distributions without making inferences or predictions.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 48,
+      "md5": "d5c6336980e2f96b3791a0af721111e5",
+      "examVersion": null,
+      "question": "A database was created in Databricks SQL using the following statement:CREATE SCHEMA accounting LOCATION ' dbfs:/accounting/data ' ;Where will data for this database be stored?",
+      "options": [
+        {
+          "value": "A",
+          "text": "dbfs:/accounting/data/accounting.db",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "dbfs:/accounting/data",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "dbfs:/accounting/data.db",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "dbfs:/user/hive/warehouse/accounting.db",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B is correct. The statement explicitly sets the schema/database location to dbfs:/accounting/data. In Databricks SQL, CREATE SCHEMA supports a LOCATION schema_directory, and the documentation explains that the schema directory is the filesystem path where the schema is created. Because the user supplied LOCATION ' dbfs:/accounting/data ' , Databricks uses that path instead of the default warehouse directory. Option D would apply only when no custom location is supplied. References: Databricks CREATE SCHEMA documentation.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 49,
+      "md5": "d4c3e3c7ed71f9739cc0f86fadd67c25",
+      "examVersion": null,
+      "question": "A data organization has a team of engineers developing data pipelines following the medallion architecture using Delta Live Tables. While the data analysis team working on a project is using gold-layer tables from these pipelines, they need to perform some additional processing of these tables prior to performing their analysis.Which of the following terms is used to describe this type of work?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data blending",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Last-mile",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Data testing",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Last-mile ETL",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Data enhancement",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n Last-mile ETL is the term used to describe the additional processing of data that is done by data analysts or data scientists after the data has been ingested, transformed, and stored in the lakehouse by data engineers.Last-mile ETL typically involves tasks such as data cleansing, data enrichment, data aggregation, data filtering, or data sampling that are specific to the analysis or machine learning use case. Last-mile ETL can be done using Databricks SQL, Databricks notebooks, or Databricks Machine Learning. References: Databricks - Last-mile ETL, Databricks - Data Analysis with Databricks SQL",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 50,
+      "md5": "b80597f2e215b8c8373fc7a2f53d6b4b",
+      "examVersion": null,
+      "question": "A data analyst wants to generate insights from large, complex datasets. The analyst needs to quickly understand the meaning of various data columns, ask questions in natural language, and receive AI-driven recommendations for optimizing data queries and workflows.Which Databricks component is primarily responsible for enabling these capabilities?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data Intelligence Engine",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Unity Catalog",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Genie Spaces",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Databricks Assistant",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Option A is correct. The Data Intelligence Engine is the platform-level intelligence layer that understands the semantics and uniqueness of an organization's data and enables AI-assisted experiences across Databricks.Unity Catalog provides governance and metadata management, Genie Spaces provide a natural-language interface for curated business data, and Databricks Assistant is a user-facing assistant for code/query help.However, the question asks which component is primarily responsible for enabling these capabilities across the platform; that is the Data Intelligence Engine. Databricks describes the platform as powered by a Data Intelligence Engine that understands the uniqueness and semantics of data and helps optimize performance.References: Databricks Data Intelligence Platform documentation and Data Analyst Associate Exam Guide.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 51,
+      "md5": "014943eb6af46d50ea528ee9f3827b5d",
+      "examVersion": null,
+      "question": "A data engineer is working with a nested array column products in table transactions. They want to expand the table so each unique item in products for each row has its own row where the transaction_id column is duplicated as necessary.They are using the following incomplete command:Which of the following lines of code can they use to fill in the blank in the above code block so that it successfully completes the task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "array distinct(produces)",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "explode(produces)",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "reduce(produces)",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "array(produces)",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "flatten(produces)",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n The explode function is used to transform a DataFrame column of arrays or maps into multiple rows, duplicating the other column's values. In this context, it will be used to expand the nested array column products in the transactions table so that each unique item in products for each row has its own row and the transaction_id column is duplicated as necessary. References: Databricks Documentation I also noticed that you sent me an image along with your message. The image shows a snippet of SQL code that is incomplete. It begins with \"SELECT\" indicating a query to retrieve data. \"transaction_id,\" suggests that transaction_id is one of the columns being selected. There are blanks indicated by underscores where certain parts of the SQL command should be, including what appears to be an alias for a column and part of the FROM clause. The query ends with \"FROM transactions;\" indicating data is being selected from a'transactions' table.If you are interested in learning more about Databricks Data Analyst Associate certification, you can check out the following resources:* Databricks Certified Data Analyst Associate: This is the official page for the certification exam, where you can find the exam guide, registration details, and preparation tips.* Data Analysis With Databricks SQL: This is a self-paced course that covers the topics and skills required for the certification exam. You can access it for free on Databricks Academy.* Tips for the Databricks Certified Data Analyst Associate Certification: This is a blog post that provides some useful advice and study tips for passing the certification exam.* Databricks Certified Data Analyst Associate Certification: This is another blog post that gives an overview of the certification exam and its benefits.",
+      "images": [
+        "https://i0.wp.com/www.freecram.com/uploads/imgs/Databricks-Certified-Data-Analyst-Associate%20V13.35/img_93_710442f9cfa2991f.jpg"
+      ],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 52,
+      "md5": "fbc7a344a5dd364da50b418fdf3008b4",
+      "examVersion": null,
+      "question": "A data analyst has written and saved a series of queries that reveal trends that need to be monitored by several stakeholders.Which tool should the data analyst use to share the results of all of the queries to be viewed at once?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A SQL warehouse",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A Query History page",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A dashboard",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A data visualization tab on a Query page",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n The correct answer is C because a dashboard is designed to collect multiple visualizations and query outputs in one shared reporting interface. A SQL warehouse provides compute for running SQL queries, but it is not a sharing/reporting interface. Query History only shows past query executions. A visualization tab belongs to one query result, while a dashboard can display multiple results together for stakeholders.Official documentation extract used: Databricks states that dashboards are used to \"build data visualizations and share reports with your team.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 53,
+      "md5": "3fd369d77b3bf3eea3951239c5d4fbf1",
+      "examVersion": null,
+      "question": "A data analyst has created a user-defined function using the following line of code:CREATE FUNCTION price(spend DOUBLE, units DOUBLE)RETURNS DOUBLERETURN spend / units;Which of the following code blocks can be used to apply this function to the customer_spend and customer_units columns of the table customer_summary to create column customer_price?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT PRICE customer_spend, customer_units AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "SELECT price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SELECT function(price(customer_spend, customer_units)) AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "SELECT double(price(customer_spend, customer_units)) AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "SELECT price(customer_spend, customer_units) AS customer_price FROM customer_summary",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n A user-defined function (UDF) is a function defined by a user, allowing custom logic to be reused in the user environment1. To apply a UDF to a table, the syntax is SELECT udf_name(column_name) AS alias FROM table_name2. Therefore, option E is the correct way to use the UDF price to create a new column customer_price based on the existing columns customer_spend and customer_units from the table customer_summary. References:* What are user-defined functions (UDFs)?* User-defined scalar functions - SQLV",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 54,
+      "md5": "52b294134f8ebe526da999df99fd1b9b",
+      "examVersion": null,
+      "question": "Where in the Databricks SQL workspace can a data analyst configure a refresh schedule for a query when the query is not attached to a dashboard or alert?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data bxplorer",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The Visualization editor",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The Query Editor",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The Dashboard Editor",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n In Databricks SQL, to configure a refresh schedule for a query that is not attached to a dashboard or alert, a data analyst should use the Query Editor. Within the Query Editor, there is an option to set up scheduled executions for queries. This feature enables the query to run at specified intervals, ensuring that the results are updated regularly. By scheduling queries in this manner, analysts can automate data refreshes and maintain up- to-date query results without manual intervention.Reference: Schedule a query - Databricks Documentation",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 55,
+      "md5": "d284ab0cd9830ed7608b8c53a6b6f8d2",
+      "examVersion": null,
+      "question": "How can a data analyst determine if query results were pulled from the cache?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Go to the Query History tab and click on the text of the query. The slideout shows if the results came from the cache.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Go to the Alerts tab and check the Cache Status alert.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Go to the Queries tab and click on Cache Status. The status will be green if the results from the last run came from the cache.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Go to the SQL Warehouse (formerly SQL Endpoints) tab and click on Cache. The Cache file will show the contents of the cache.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Go to the Data tab and click Last Query. The details of the query will show if the results came from the cache.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Databricks SQL uses a query cache to store the results of queries that have been executed previously. This improves the performance and efficiency of repeated queries. To determine if a query result was pulled from the cache, you can go to the Query History tab in the Databricks SQL UI and click on the text of the query. A slideout will appear on the right side of the screen, showing the query details, including the cache status. If the result came from the cache, the cache status will show \"Cached\". If the result did not come from the cache, the cache status will show \"Not cached\". You can also see the cache hit ratio, which is the percentage of queries that were served from the cache. References: The answer can be verified from Databricks SQL documentation which provides information on how to use the query cache and how to check the cache status.Reference link: Databricks SQL - Query Cache",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 56,
+      "md5": "45562c621187c8666c67fd57a356d5cb",
+      "examVersion": null,
+      "question": "Which of the following statements describes descriptive statistics?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A branch of statistics that uses summary statistics to quantitatively describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A branch of statistics that uses a variety of data analysis techniques to infer properties of an underlying distribution of probability.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A branch of statistics that uses quantitative variables that must take on a finite or countably infinite set of values.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A branch of statistics that uses summary statistics to categorically describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "A branch of statistics that uses quantitative variables that must take on an uncountable set of values.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n Descriptive statistics is a branch of statistics that uses summary statistics, such as mean, median, mode, standard deviation, range, frequency, or correlation, to quantitatively describe and summarize data.Descriptive statistics can help data analysts understand the main features of a data set, such as its central tendency, variability, or distribution. Descriptive statistics can also help data analysts visualize data using charts, graphs, or tables. Descriptive statistics do not make any inferences or predictions about the data, unlike inferential statistics, which use data analysis techniques to infer properties of an underlying population or probability distribution from a sample of data. References: Databricks - Descriptive Statistics, Databricks - Data Analysis with Databricks SQL",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 57,
+      "md5": "5a063720d6ecbcb533767476669da975",
+      "examVersion": null,
+      "question": "Which of the following layers of the medallion architecture is most commonly used by data analysts?",
+      "options": [
+        {
+          "value": "A",
+          "text": "None of these layers are used by data analysts",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Gold",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "All of these layers are used equally by data analysts",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Silver",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Bronze",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n The gold layer of the medallion architecture contains data that is highly refined and aggregated, and powers analytics, machine learning, and production applications. Data analysts typically use the gold layer to access data that has been transformed into knowledge, rather than just information. The gold layer represents the final stage of data quality and optimization in the lakehouse. References: What is the medallion lakehouse architecture?",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 58,
+      "md5": "2691325f0bc0b9331059ccdee2884b92",
+      "examVersion": null,
+      "question": "In which of the following situations will the mean value and median value of variable be meaningfully different?",
+      "options": [
+        {
+          "value": "A",
+          "text": "When the variable contains no outliers",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "When the variable contains no missing values",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "When the variable is of the boolean type",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "When the variable is of the categorical type",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "When the variable contains a lot of extreme outliers",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "explanation": "Correct Answer: E\n \n Vote an answer\n \n \n The mean value of a variable is the average of all the values in a data set, calculated by dividing the sum of the values by the number of values. The median value of a variable is the middle value of the ordered data set, or the average of the middle two values if the data set has an even number of values. The mean value is sensitive to outliers, which are values that are very different from the rest of the data. Outliers can skew the mean value and make it less representative of the central tendency of the data. The median value is more robust to outliers, as it only depends on the middle values of the data. Therefore, when the variable contains a lot of extreme outliers, the mean value and the median value will be meaningfully different, as the mean value will be pulled towards the outliers, while the median value will remain close to the majority of the data1. References: Difference Between Mean and Median in Statistics (With Example) - BYJU'S",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 59,
+      "md5": "003d1d968ebeda26be015e819774106e",
+      "examVersion": null,
+      "question": "A data engineer is running code in a Databricks Repo that is cloned from a central Git repository. A colleague informs them that changes have been made and synced to the central Git repository. The data engineer now needs to sync their Databricks Repo to get the changes from the central Git repository.Which of the following Git operations does the data engineer need to run to accomplish this task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Merge",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Push",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Pull",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Commit",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Clone",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Option C is correct. To retrieve changes from a remote central Git repository into a local Databricks Git folder/Repo, the correct Git operation is Pull. Push sends local commits to the remote repository. Commit records local changes. Clone creates a new local copy. Merge combines branches but is not the operation described here. Official Databricks extract: \"To pull changes from the remote Git repository, click Pull.\"",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    },
+    {
+      "id": 60,
+      "md5": "a347b496da16d53ebb88833ae7871a39",
+      "examVersion": null,
+      "question": "A data analyst wants to create a Databricks SQL dashboard with multiple data visualizations and multiple counters. What must be completed before adding the data visualizations and counters to the dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "All data visualizations and counters must be created using Queries.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A SQL warehouse (formerly known as SQL endpoint) must be turned on and selected.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A markdown-based tile must be added to the top of the dashboard displaying the dashboard ' s name.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The dashboard owner must also be the owner of the queries, data visualizations, and counters.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n In Databricks SQL, when creating a dashboard that includes multiple data visualizations and counters, it is imperative that each visualization and counter is based on a query. The process involves the following steps:* Develop Queries:* For each desired visualization or counter, write a SQL query that retrieves the necessary data.* Create Visualizations and Counters:* After executing each query, utilize the results to create corresponding visualizations or counters.Databricks SQL offers a variety of visualization types to represent data effectively.* Assemble the Dashboard:* Add the created visualizations and counters to your dashboard, arranging them as needed to convey the desired insights.By ensuring that all components of the dashboard are derived from queries, you maintain consistency, accuracy, and the ability to refresh data as needed. This approach also facilitates easier maintenance and updates to the dashboard elements.Reference: Visualization in Databricks SQL",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.freecram.com/Databricks-certification/Databricks-Certified-Data-Analyst-Associate-exam-questions.html"
+    }
+  ]
+}

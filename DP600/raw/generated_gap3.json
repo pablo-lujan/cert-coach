@@ -1,0 +1,191 @@
+[
+  {
+    "md5": "6b4a56790556daad79115956e8118aa5",
+    "node": "onelake_integration",
+    "question": "A team streams telemetry into an Eventhouse KQL database. They want Spark notebooks and a Direct Lake semantic model to read that same data. What must be enabled?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Create a shortcut from a lakehouse to the KQL database, which converts it to Delta tables."
+      },
+      {
+        "value": "B",
+        "text": "Grant Build permission on the semantic model to the notebook authors."
+      },
+      {
+        "value": "C",
+        "text": "Schedule a pipeline that exports the KQL tables to Parquet every hour."
+      },
+      {
+        "value": "D",
+        "text": "Turn on OneLake availability for the KQL database so its data is published to OneLake in Delta Lake format."
+      }
+    ],
+    "correct": "D",
+    "explanation": "A KQL database stores data in its own format; OneLake availability publishes it to OneLake as Delta so other engines (Spark, T-SQL, semantic models, Direct Lake) can read it. A shortcut points at existing storage and does not convert KQL data to Delta, Build permission is authorization rather than format, and a scheduled export is a manual workaround instead of the feature.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "images": []
+  },
+  {
+    "md5": "d1c3cd10fc3e9d77f23b6d94d4c97c82",
+    "node": "onelake_integration",
+    "question": "A semantic model uses Import storage mode. What does OneLake integration do for it?",
+    "options": [
+      {
+        "value": "A",
+        "text": "It applies only to DirectQuery tables, because they already read from the source."
+      },
+      {
+        "value": "B",
+        "text": "It requires a pipeline that copies the model data into a lakehouse first."
+      },
+      {
+        "value": "C",
+        "text": "It automatically writes the Import table data to Delta tables in OneLake while the model keeps querying its own copy."
+      },
+      {
+        "value": "D",
+        "text": "It converts the Import tables to Direct Lake storage mode in place."
+      }
+    ],
+    "correct": "C",
+    "explanation": "For Import-mode tables, OneLake integration writes the data to Delta tables in OneLake with no migration effort, which lets lakehouses, shortcuts, SQL, and notebooks read it. The storage mode is unchanged: the model still answers queries from its Import copy. No pipeline or conversion is involved.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "images": []
+  },
+  {
+    "md5": "89ae7c6761b8fb239456f55c5c6d6072",
+    "node": "direct_lake_refresh",
+    "question": "What does a refresh of a Direct Lake semantic model actually copy?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Nothing at all, because Direct Lake models never need a refresh."
+      },
+      {
+        "value": "B",
+        "text": "Only metadata: it frames the model and re-points it at the newest Delta files in OneLake."
+      },
+      {
+        "value": "C",
+        "text": "All rows of every table, compressed into a new in-memory copy."
+      },
+      {
+        "value": "D",
+        "text": "All rows into the SQL analytics endpoint cache, then metadata into the model."
+      }
+    ],
+    "correct": "B",
+    "explanation": "A Direct Lake refresh performs framing: it reads the latest Delta metadata and updates file references, which usually takes seconds. Copying rows is what an Import refresh does. Direct Lake models still need framing when new files or schema changes appear, so 'never needs a refresh' is also wrong.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "images": []
+  },
+  {
+    "md5": "261c9fc29878bc4c208810e28bf0c91c",
+    "node": "direct_lake_refresh",
+    "question": "On an F2 capacity, a Direct Lake on OneLake semantic model exceeds a guardrail with more than 1,000 Parquet files in one table. What is the result?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Queries fall back to DirectQuery and succeed with slower performance."
+      },
+      {
+        "value": "B",
+        "text": "The capacity is upgraded automatically to the next SKU."
+      },
+      {
+        "value": "C",
+        "text": "The model silently loads a subset of the rows until the next refresh."
+      },
+      {
+        "value": "D",
+        "text": "The refresh fails and the model cannot be queried until the Delta tables are optimized to fall within the limits."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Direct Lake on OneLake behaves like Import under a guardrail breach: the refresh fails and queries are blocked until the Delta tables fit. Falling back to DirectQuery is the Direct Lake on SQL analytics endpoint behaviour, where the refresh succeeds with a warning. There is no automatic SKU upgrade and no silent row sampling.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "images": []
+  },
+  {
+    "md5": "957a16cb5a385f103f361f896519f1f4",
+    "node": "reusable_assets",
+    "question": "Which statement describes a .pbit file?",
+    "options": [
+      {
+        "value": "A",
+        "text": "It is a connection stub for a single data source and holds no report definition."
+      },
+      {
+        "value": "B",
+        "text": "It is a folder of text files that a source-control system can diff line by line."
+      },
+      {
+        "value": "C",
+        "text": "It contains report pages, the data model definition, and query definitions, but no data, so it is smaller than a .pbix."
+      },
+      {
+        "value": "D",
+        "text": "It contains a full copy of the data plus the report layout, so recipients can open it offline."
+      }
+    ],
+    "correct": "C",
+    "explanation": "A .pbit is exported from File > Export > Power BI template and carries the report definition, model definition, and queries without data, which is why it is smaller than a .pbix. The connection stub is a .pbids, and the diffable folder of text files is a .pbip project.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates",
+    "images": []
+  },
+  {
+    "md5": "15ffe5a542b49ca5a90b1be55e6d2aed",
+    "node": "reusable_assets",
+    "question": "What does a .pbids file define?",
+    "options": [
+      {
+        "value": "A",
+        "text": "The selected tables and schema of a data source, so users skip the Navigator."
+      },
+      {
+        "value": "B",
+        "text": "Connection information for exactly one data source, with no credentials and no table or schema selection."
+      },
+      {
+        "value": "C",
+        "text": "Connection information for several data sources, so one file can bootstrap a whole model."
+      },
+      {
+        "value": "D",
+        "text": "Connection information plus stored credentials, so users connect without signing in."
+      }
+    ],
+    "correct": "B",
+    "explanation": "A .pbids standardises Get Data for one data source only; specifying more than one is an error. It carries no authentication and no table or schema information, so opening it prompts for credentials and then shows the Navigator. It may optionally specify the connection mode (Import or DirectQuery); if not, the user chooses.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources",
+    "images": []
+  },
+  {
+    "md5": "89bf8a58ff223b0613ad8b75654538a2",
+    "node": "reusable_assets",
+    "question": "An analyst can already view reports built on a semantic model that another team published. She now wants to build her own reports on that model. What does she need?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Read permission on the semantic model, which is sufficient to create reports."
+      },
+      {
+        "value": "B",
+        "text": "The Admin role in the workspace that hosts the semantic model."
+      },
+      {
+        "value": "C",
+        "text": "A copy of the .pbit file used to create the original report."
+      },
+      {
+        "value": "D",
+        "text": "Build permission on the semantic model."
+      }
+    ],
+    "correct": "D",
+    "explanation": "Build permission allows a user to create new content on a semantic model, export underlying data, and reach it through the XMLA endpoint. Read access lets her view existing reports but not build on the model. The Admin role is far more than required, and a .pbit carries no data, so it cannot substitute for access.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions",
+    "images": []
+  }
+]

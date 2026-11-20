@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Amazon VPC attachments in AWS Transit Gateway - Amazon VPC</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="tgw-vpc-attachments" /><meta name="default_state" content="tgw-vpc-attachments" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.md" title="Markdown version" /><meta name="description" content="Learn about how VPC attachments work in AWS Transit Gateway." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon VPC" /><meta name="guide" content="AWS Transit Gateway" /><meta name="abstract" content="A transit gateway is a network transit hub that you can use to interconnect your virtual private clouds and on-premises networks. A transit gateway is a network transit hub that you can use to interconnect your virtual private clouds and on-premises networks." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-vpc-attachments.html" hreflang="x-default" /><meta name="feedback-item" content="TGW" /><meta name="this_doc_product" content="Amazon VPC" /><meta name="this_doc_guide" content="AWS Transit Gateway" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'vpc'}"></script><meta id="panorama-serviceSubSection" value="AWS Transit Gateway" /><meta id="panorama-serviceConsolePage" value="Amazon VPC attachments in AWS Transit Gateway" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="tgw-vpc-attachments.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Amazon VPC attachments in AWS Transit Gateway - Amazon VPC</title><meta name="pdf" content="/pdfs/vpc/latest/tgw/vpc-tgw.pdf#tgw-vpc-attachments" /><meta name="rss" content="transit-gateway-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TATGuEiYydTVCPMhSnXFN6gA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=TGW&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/tgw/tgw-vpc-attachments.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/tgw/tgw-vpc-attachments.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/tgw/tgw-vpc-attachments.html" /><meta name="keywords" content="shared,transit gateway,attachment,vpc,peering,connect,connect peer,policy table,route table,multicast,vpn,site-to-site,unshare,subnet,operations,modify,create,delete,resource,account,ram,gateway,direct connect,resource access manager,security group referencing,lifecycle,status,dns,cidr,availability zone,route,hosted zone,local zone,ipv4,ipv6,pending,pending acceptance,available,rejecting,failing,deleting,modifying,rejected,no longer visible,failed,deleted,route 53" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon VPC",
+        "item" : "https://docs.aws.amazon.com/vpc/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "AWS Transit Gateway",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/tgw"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Work with AWS Transit Gateway",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/tgw/working-with-transit-gateways.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Amazon VPC attachments in AWS Transit Gateway",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/tgw/working-with-transit-gateways.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/vpc/latest/tgw/vpc-tgw.pdf#tgw-vpc-attachments" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/vpc/index.html">Amazon VPC</a><a href="what-is-transit-gateway.html">AWS Transit Gateway</a></div><div id="page-toc-src"><a href="#vpc-attachment-routing-requirements">Route table requirements for VPC attachments</a><a href="#vpc-attachment-lifecycle">VPC attachment lifecycle</a><a href="#tgw-appliancemode">Appliance mode</a><a href="#vpc-attachment-security">Security group referencing</a><a href="#tgw-vpc-attachment-ipv6">IPv6 support</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="tgw-vpc-attachments">Amazon VPC attachments in AWS Transit Gateway</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>An Amazon Virtual Private Cloud (VPC) attachment to a transit gateway allows you to route traffic to
+        and from one or more VPC subnets. When you attach a VPC to a transit gateway, you must specify one
+        subnet from each Availability Zone to be used by the transit gateway to route traffic. The specified
+        subnets serve as the entry and exit points for transit gateway traffic. 
+        Traffic can only reach resources in other subnets within the same Availability Zone if the 
+        transit gateway attachment subnets have appropriate routes configured in their route tables 
+        pointing to the target subnets.</p><div class="itemizedlist">
+        <h6 class="awsdocs-block-title">Limits</h6>
+         
+      
+         
+         
+         
+         
+         
+    <ul class="itemizedlist"><li class="listitem">
+            <p>When you attach a VPC to a transit gateway, any resources in Availability Zones where there
+                is no transit gateway attachment cannot reach the transit gateway. </p>
+            <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Within Availability Zones that do have transit gateway attachments, traffic is
+                    only forwarded to the transit gateway from the specific subnets that are associated with
+                    the attachment. If there is a route to the transit gateway in a subnet route table,
+                    traffic is forwarded to the transit gateway only when the transit gateway has an attachment in a
+                    subnet in the same Availability Zone and the attachment subnet's route table
+                    contains appropriate routes to the traffic's intended destination within the
+                    VPC.</p></div></div>
+        </li><li class="listitem">
+            <p>A transit gateway does not support DNS resolution for custom DNS names of attached VPCs
+                set up using private hosted zones in Amazon Route 53. To configure name resolution for
+                private hosted zones for all VPCs attached to a transit gateway, see <a href="https://aws.amazon.com/blogs/networking-and-content-delivery/centralized-dns-management-of-hybrid-cloud-with-amazon-route-53-and-aws-transit-gateway/" rel="noopener noreferrer" target="_blank"><span>Centralized DNS management of hybrid cloud with Amazon Route 53 and AWS Transit
+                    Gateway</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        </li><li class="listitem">
+            <p>A transit gateway doesn't support routing between VPCs with identical CIDRs, or if a CIDR in
+                a range overlaps a CIDR in an attached VPC. If you attach a VPC to a transit gateway and its
+                CIDR is identical to, or overlaps with, the CIDR of another VPC that's already
+                attached to the transit gateway, the routes for the newly attached VPC aren't propagated to
+                the transit gateway route table.</p>
+        </li><li class="listitem">
+            <p>You can't create an attachment for a VPC subnet that resides in a Local Zone.
+                However, you can configure your network so that subnets in the Local Zone can
+                connect to a transit gateway through the parent Availability Zone. For more information,
+                see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/Extend_VPCs.html#connect-local-zone-tgw">Connect
+                    Local Zone subnets to a transit gateway</a>.</p>
+        </li><li class="listitem">
+            <p>You can't create a transit gateway attachment using IPv6-only subnets. Transit gateway
+                attachment subnets must also support IPv4 addresses.</p>
+        </li><li class="listitem">
+            <p>A transit gateway must have at least one VPC attachment before that transit gateway can be added
+                to a route table.</p>
+        </li></ul></div>
+        <h2 id="vpc-attachment-routing-requirements">Route table requirements for VPC attachments</h2>
+        <p>Transit gateway VPC attachments require specific route table configurations to function properly:</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>Attachment subnet route tables</b>: The subnets associated with the transit gateway attachment must have route table entries for any destinations within the VPC that need to be reachable via the transit gateway. This includes routes to other subnets, internet gateways, NAT gateways, and VPC endpoints.</p>
+            </li><li class="listitem">
+                <p><b>Target subnet route tables</b>: Subnets containing resources that need to communicate through the transit gateway must have routes pointing back to the transit gateway for return traffic to external destinations.</p>
+            </li><li class="listitem">
+                <p><b>Local VPC traffic</b>: Transit gateway attachment does not automatically enable communication between subnets within the same VPC. Standard VPC routing rules apply, and the local route (VPC CIDR) must be present in route tables for intra-VPC communication.</p>
+            </li></ul></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Having routes configured in non-attachment subnets within the same Availability Zone does not enable traffic flow. Only the specific subnets associated with the transit gateway attachment can serve as entry/exit points for transit gateway traffic.</p></div></div>
+     
+        <h2 id="vpc-attachment-lifecycle">VPC attachment lifecycle</h2>
+        <p>A VPC attachment goes through various stages, starting when the request is
+            initiated. At each stage, there may be actions that you can take, and at the end of
+            its lifecycle, the VPC attachment remains visible in the Amazon Virtual Private Cloud Console
+            and in API or command line output, for a period of time. </p>
+        <p>The following diagram shows the states an attachment can go through in a single
+            account configuration, or a cross-account configuration that has <b>Auto
+                accept shared attachments</b> turned on.</p>
+        <div class="mediaobject">
+             
+                <img src="/images/vpc/latest/tgw/images/vpc-attachment-lifecycle.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="VPC attachment lifecycle" />
+             
+             
+        </div>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>Pending</b>: A request for a VPC attachment has been
+                    initiated and is in the provisioning process. At this stage, the attachment
+                    can fail, or can go to <code class="code">available</code>.</p>
+            </li><li class="listitem">
+                <p><b>Failing</b>: A request for a VPC attachment is failing.
+                    At this stage, the VPC attachment goes to <code class="code">failed</code>.</p>
+            </li><li class="listitem">
+                <p><b>Failed</b>: The request for the VPC attachment has failed.
+                    While in this state, it cannot be deleted. The failed VPC attachment remains
+                    visible for 2 hours, and then is no longer visible.</p>
+            </li><li class="listitem">
+                <p><b>Available</b>: The VPC attachment is available, and traffic
+                    can flow between the VPC and the transit gateway. At this stage, the attachment can go
+                    to <code class="code">modifying</code>, or go to <code class="code">deleting</code>.</p>
+            </li><li class="listitem">
+                <p><b>Deleting</b>: A VPC attachment that is in the
+                    process of being deleted. At this stage, the attachment can go to
+                    <code class="code">deleted</code>.</p>
+            </li><li class="listitem">
+                <p><b>Deleted</b>: An <code class="code">available</code> VPC attachment has
+                    been deleted. While in this state, the VPC attachment cannot be modified.
+                    The VPC attachment remains visible for 2 hours, and then is no longer
+                    visible.</p>
+            </li><li class="listitem">
+                <p><b>Modifying</b>: A request has been made to modify the
+                    properties of the VPC attachment. At this stage, the attachment can go to
+                    <code class="code">available</code>, or go to <code class="code">rolling back</code>.</p>
+            </li><li class="listitem">
+                <p><b>Rolling back</b>: The VPC attachment modification request
+                    cannot be completed, and the system is undoing any changes that were made.
+                    At this stage, the attachment can go to <code class="code">available</code>.</p>
+            </li></ul></div>
+        <p>The following diagram shows the states an attachment can go through in a
+            cross-account configuration that has <b>Auto accept shared
+                attachments</b> turned off.</p>
+        <div class="mediaobject">
+             
+                <img src="/images/vpc/latest/tgw/images/vpc-attachment-lifecycle-cross-account.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="Cross-account VPC attachment lifecycle that has Auto accept shared attachments turned off" />
+             
+             
+        </div>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>Pending-acceptance</b>: The VPC attachment request is
+                    awaiting acceptance. At this stage, the attachment can go to
+                    <code class="code">pending</code>, to <code class="code">rejecting</code>, or to
+                    <code class="code">deleting</code>.</p>
+            </li><li class="listitem">
+                <p><b>Rejecting</b>: A VPC attachment that is in
+                    the process of being rejected. At this stage, the attachment can go to
+                    <code class="code">rejected</code>.</p>
+            </li><li class="listitem">
+                <p><b>Rejected</b>: A <code class="code">pending acceptance</code> VPC
+                    attachment has been rejected. While in this state, the VPC attachment cannot
+                    be modified. The VPC attachment remains visible for 2 hours, and then is no
+                    longer visible.</p>
+            </li><li class="listitem">
+                <p><b>Pending</b>: The VPC attachment has been accepted and is
+                    in the provisioning process. At this stage, the attachment can fail, or can
+                    go to <code class="code">available</code>.</p>
+            </li><li class="listitem">
+                <p><b>Failing</b>: A request for a VPC attachment is failing.
+                    At this stage, the VPC attachment goes to <code class="code">failed</code>.</p>
+            </li><li class="listitem">
+                <p><b>Failed</b>: The request for the VPC attachment has
+                    failed. While in this state, it cannot be deleted. The failed VPC attachment
+                    remains visible for 2 hours, and then is no longer visible.</p>
+            </li><li class="listitem">
+                <p><b>Available</b>: The VPC attachment is available, and
+                    traffic can flow between the VPC and the transit gateway. At this stage, the
+                    attachment can go to <code class="code">modifying</code>, or go to
+                    <code class="code">deleting</code>.</p>
+            </li><li class="listitem">
+                <p><b>Deleting</b>: A VPC attachment that is in the
+                    process of being deleted. At this stage, the attachment can go to
+                    <code class="code">deleted</code>.</p>
+            </li><li class="listitem">
+                <p><b>Deleted</b>: An <code class="code">available</code> or <code class="code">pending
+                    acceptance</code> VPC attachment has been deleted. While in this state,
+                    the VPC attachment cannot be modified. The VPC attachment remains visible 2
+                    hours, and then is no longer visible.</p>
+            </li><li class="listitem">
+                <p><b>Modifying</b>: A request has been made to modify the
+                    properties of the VPC attachment. At this stage, the attachment can go to
+                    <code class="code">available</code>, or go to <code class="code">rolling back</code>.</p>
+            </li><li class="listitem">
+                <p><b>Rolling back</b>: The VPC attachment modification request
+                    cannot be completed, and the system is undoing any changes that were made.
+                    At this stage, the attachment can go to <code class="code">available</code>.</p>
+            </li></ul></div>
+        
+        
+     
+        <h2 id="tgw-appliancemode">Appliance mode</h2>
+        <p>If you plan to configure a stateful network appliance in your VPC, you can enable
+            appliance mode support for the VPC attachment in which the appliance is located when you
+            create an attachment. This ensures that AWS Transit Gateway uses the same Availability Zone for
+            that VPC attachment for the lifetime of the flow of traffic between a source and
+            destination. It also allows a transit gateway to send traffic to any Availability Zone in the VPC
+            as long as there is a subnet association in that zone. While appliance mode is only
+            supported on VPC attachments, the network flow can come from any other transit gateway attachment
+            type, including VPC, VPN, and Connect attachments. Appliance mode also works for network
+            flows that have sources and destinations across different AWS Regions. Network flows
+            can potentially be rebalanced across different Availability Zones if you don't initially
+            enable appliance mode but later edit the attachment configuration to enable it. You can
+            enable or disable appliance mode using either the console or the command line or
+            API.</p>
+        <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Appliance mode is only supported for VPC attachments.</p><p>Prerequisites for AZ-aware routing: Route propagation must be enabled for the transit gateway route table associated with
+                the appliance-mode VPC attachment. Without propagation, the transit gateway cannot
+                determine the source and destination Availability Zones. All
+                traffic—including the same-Availability-Zone flows described in Scenario
+                1—falls back to flow-hash-based Availability Zone selection. This means
+                traffic within the same Availability Zone might be routed to a different
+                Availability Zone in the appliance VPC, breaking Availability Zone
+                isolation.</p></div></div>
+        <p>Appliance mode in AWS Transit Gateway optimizes traffic routing by considering the source and
+            destination Availability Zones when determining the path through an appliance mode VPC.
+            This approach enhances efficiency and reduces latency. The behavior varies depending on
+            the specific configuration and traffic patterns.</p>
+        <p>The following scenarios assume that route propagation is enabled for the transit gateway route
+            table associated with the appliance-mode VPC attachment. Without propagation, the transit gateway
+            cannot determine the source and destination Availability Zones, and all scenarios
+            default to flow-hash-based Availability Zone selection (the behavior described in
+            Scenario 2).</p>
+         
+            <h3 id="tgw-appliancemode-scenario-1">Scenario 1: Intra-Availability Zone Traffic Routing via Appliance VPC</h3>
+            <p>When traffic flows from source Availability Zone us-east-1a to destination
+                Availability Zone us-east-1a, with Appliance Mode VPC attachments in both us-east-1a
+                and us-east-1b, Transit Gateway selects a network interface from us-east-1a within
+                the appliance VPC. This Availability Zone is maintained for the entire duration of
+                the traffic flow between source and destination.</p>
+         
+         
+            <h3 id="tgw-appliancemode-scenario-2">Scenario 2: Inter-Availability Zone Traffic Routing via Appliance VPC</h3>
+            <p>For traffic flowing from source Availability Zone us-east-1a to destination
+                Availability Zone us-east-1b, with Appliance Mode VPC attachments in both us-east-1a
+                and us-east-1b, Transit Gateway uses a flow hash algorithm to select either
+                us-east-1a or us-east-1b in the appliance VPC. The chosen Availability Zone is used
+                consistently for the lifetime of the flow.</p>
+         
+         
+            <h3 id="tgw-appliancemode-scenario-3">Scenario 3: Routing traffic through an appliance VPC without Availability Zone data</h3>
+            <p>When traffic originates from source Availability Zone us-east-1a to a destination
+                without Availability Zone information (for example, internet-bound traffic), with
+                Appliance Mode VPC attachments in both us-east-1a and us-east-1b, Transit Gateway
+                selects a network interface from us-east-1a within the appliance VPC.</p>
+         
+         
+            <h3 id="tgw-appliancemode-scenario-4">Scenario 4: Routing traffic through an appliance VPC in an Availability Zone distinct from either the source or destination</h3>
+            <p>When traffic flows from source Availability Zone us-east-1a to destination
+                Availability Zone us-east-1b, with Appliance Mode VPC attachments in different
+                Availability Zone example us-east-1c and us-east-1d, Transit Gateway uses a flow
+                hash algorithm to select either us-east-1c or us-east-1d in the appliance VPC. The
+                chosen Availability Zone is used consistently for the lifetime of the flow.</p>
+         
+     
+        <h2 id="vpc-attachment-security">Security group referencing</h2>
+       
+ 
+                    <p>You can use this feature to simplify security group management and control of instance-to-instance traffic across VPCs 
+                    that are attached to the same transit gateway. You can cross-reference security groups in inbound rules only. Outbound security rules do not support security group referencing. There are no additional costs associated with enabling or using security group referencing.</p>
+                    <p>Security group referencing support can be configured for both transit gateways and transit gateway VPC attachments and will only work if it has been enabled for both a transit gateway and its VPC attachments.</p>
+                    
+                             
+        <h3 id="vpc-attachment-security-limits">Limitations</h3>
+      <p>The following limitations apply when using security group referencing with a VPC attachment.    </p>
+      
+
+            <div class="itemizedlist">
+            
+            
+            
+										   
+             
+                     
+
+
+                    <ul class="itemizedlist"><li class="listitem"><p>Security group referencing is not supported across transit gateway peering connections. Both VPCs must be attached to the same transit gateway.</p></li><li class="listitem"><p>Security group referencing is not supported for VPC attachments in the availability zone use1-az3.</p></li><li class="listitem"><p>Security group referencing is not supported for PrivateLink endpoints. We recommend using IP CIDR-based security rules as an alternative.</p></li><li class="listitem"><p>Security group referencing works for Elastic File System (EFS) as long as an allow all egress security group rule is configured for the EFS interfaces in the VPC. </p></li><li class="listitem"><p>AWS Outposts, AWS Wavelength Zones, and some AWS Local Zones do not support security group referencing. To avoid service disruption, disable security group referencing at the VPC attachment level for VPCs with subnets in these locations.</p>
+
+<div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Unsupported AWS Local Zones</div></div><div class="awsdocs-note-text"><p>The following AWS Local Zones do not support this feature: <code class="code">us-east-1-bos-1a</code>, <code class="code">us-east-1-bue-1a</code>, <code class="code">us-east-1-lim-1a</code>, <code class="code">us-east-1-mci-1a</code>, <code class="code">us-east-1-msp-1a</code>, <code class="code">us-east-1-phl-1a</code>, <code class="code">us-east-1-scl-1a</code>, <code class="code">us-west-2-den-1a</code>, <code class="code">us-west-2-hnl-1a</code>, <code class="code">us-west-2-las-1a</code>, <code class="code">us-west-2-sea-1a</code>, <code class="code">ap-south-1-ccu-1a</code>, <code class="code">ap-south-1-del-1a</code>, <code class="code">ap-southeast-1-mnl-1a</code>, <code class="code">ap-southeast-2-per-1a</code>, <code class="code">eu-north-1-cph-1a</code>, <code class="code">eu-north-1-hel-1a</code>, <code class="code">eu-central-1-ham-1a</code>, <code class="code">eu-central-1-waw-1a</code>, <code class="code">af-south-1-los-1a</code>, <code class="code">me-south-1-mct-1a</code>.</p></div></div></li><li class="listitem">  <p>If you have an inspection VPC, then security group referencing through the transit gateway does not work across AWS Gateway Load Balancer or an AWS Network Firewall. 
+</p></li></ul></div>
+                
+       
+      
+     
+                       
+             
+                    
+             
+           
+
+     
+        <h2 id="tgw-vpc-attachment-ipv6">IPv6 support</h2>
+        <p>When you create or modify a VPC attachment, you can enable or disable IPv6 support.
+            The default value is <code class="code">disable</code>.</p>
+        <p>Enabling IPv6 support does the following:</p>
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Assigns an IPv6 address to the transit gateway network interface in the attachment
+                    subnet. The transit gateway uses this address to send and receive IPv6 traffic through
+                    the attachment.</p>
+            </li><li class="listitem">
+                <p>Propagates IPv6 VPC CIDRs to the transit gateway route table when route propagation
+                    is configured.</p>
+            </li></ul></div>
+        <p>When you disable IPv6 support, the following behaviors still apply:</p>
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>You can still create static IPv6 routes that target the
+                    attachment.</p>
+            </li><li class="listitem">
+                <p>IPv6 traffic can still enter the transit gateway from the VPC if the VPC route
+                    table has an IPv6 route that points to the transit gateway, and network ACLs and
+                    security groups permit the traffic.</p>
+            </li></ul></div>
+        <p>This setting controls only network interface addressing and route propagation—it does not filter packets.</p>
+    <div class="highlights"><h2 class="awsdocs-topiclist-title">Tasks</h2><ul><li><p><a href="./create-vpc-attachment.html">Create a VPC attachment</a></p></li><li><p><a href="./modify-vpc-attachment.html">Modify a VPC attachment</a></p></li><li><p><a href="./modify-vpc-attachment-tag.html">Modify VPC attachment tags</a></p></li><li><p><a href="./view-vpc-attachment.html">View a VPC attachment</a></p></li><li><p><a href="./delete-vpc-attachment.html">Delete a VPC attachment</a></p></li><li><p><a href="./tgw-sg-updates-update.html">Update security group inbound rules</a></p></li><li><p><a href="./tgw-sg-updates-identify.html">Identify referenced security groups</a></p></li><li><p><a href="./tgw-sg-updates-stale.html">Remove stale security group rules</a></p></li><li><p><a href="./transit-gateway-vpc-attach-troubleshooting.html">Troubleshoot VPC attachments</a></p></li></ul></div><awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./tgw-encryption-support.html">Encryption Support</div><div id="next" class="next-link" accesskey="n" href="./create-vpc-attachment.html">Create a VPC attachment</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=TGW&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/tgw/tgw-vpc-attachments.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=TGW&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/tgw/tgw-vpc-attachments.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

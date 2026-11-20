@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Giving Lambda Event Functions access to resources in an Amazon VPC - AWS Lambda</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="configuration-vpc" /><meta name="default_state" content="configuration-vpc" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.md" title="Markdown version" /><meta name="description" content="Learn how to configure a Lambda Event Function to access resources in an Amazon VPC." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Lambda" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Lambda is a compute service that lets you run code without provisioning or managing servers." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/lambda/latest/dg/configuration-vpc.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/lambda/latest/dg/configuration-vpc.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/lambda/latest/dg/configuration-vpc.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/lambda/latest/dg/configuration-vpc.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/lambda/latest/dg/configuration-vpc.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/lambda/latest/dg/configuration-vpc.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/lambda/latest/dg/configuration-vpc.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/lambda/latest/dg/configuration-vpc.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/lambda/latest/dg/configuration-vpc.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/lambda/latest/dg/configuration-vpc.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/configuration-vpc.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/configuration-vpc.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/configuration-vpc.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/configuration-vpc.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/lambda/latest/dg/configuration-vpc.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/lambda/latest/dg/configuration-vpc.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/lambda/latest/dg/configuration-vpc.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/lambda/latest/dg/configuration-vpc.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" hreflang="x-default" /><meta name="feedback-item" content="Lambda" /><meta name="this_doc_product" content="AWS Lambda" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'lambda'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Giving Lambda Event Functions access to resources in an Amazon VPC" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="configuration-vpc.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Giving Lambda Event Functions access to resources in an Amazon VPC - AWS Lambda</title><meta name="pdf" content="/pdfs/lambda/latest/dg/lambda-dg.pdf#configuration-vpc" /><meta name="rss" content="lambda-updates.rss" /><meta name="forums" content="https://repost.aws/tags/TA5uNafDy2TpGNjidWLMSxDw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/configuration-vpc.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/configuration-vpc.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/configuration-vpc.html" /><meta name="keywords" content="Lambda,AWS Lambda,serverless,serverless applications,cloud computing,compute,function,Event Function,High Availability,configure Lambda function,create Lambda function,function vpc,connect function to vpc,attach function to vpc,vpc configuration,vpc settings,vpc permissions,vpc subnet,network interface" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Lambda",
+        "item" : "https://docs.aws.amazon.com/lambda/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS Lambda Event Functions (formerly Lambda functions)",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Configuring AWS Lambda Event Functions",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Giving Lambda Event Functions access to resources in an Amazon VPC",
+        "item" : "https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/lambda/latest/dg/lambda-dg.pdf#configuration-vpc" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/lambda/index.html">AWS Lambda</a><a href="welcome.html">Developer Guide</a></div><div id="page-toc-src"><a href="#configuration-vpc-permissions">Required IAM permissions</a><a href="#configuration-vpc-attaching">Attaching Lambda functions to an Amazon VPC in your AWS account</a><a href="#configuration-vpc-internet-access">Internet access when attached to a VPC</a><a href="#configuration-vpc-ipv6">IPv6 support</a><a href="#configuration-vpc-best-practice">Best practices for using Lambda with Amazon VPCs</a><a href="#configuration-vpc-enis">Understanding Hyperplane Elastic Network Interfaces (ENIs)</a><a href="#vpc-conditions">Using IAM condition keys for VPC settings</a><a href="#vpc-tutorials">VPC tutorials</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="configuration-vpc">Giving Lambda Event Functions access to resources in an Amazon VPC</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>With Amazon Virtual Private Cloud (Amazon VPC), you can create private networks in your AWS account to host resources such as Amazon Elastic Compute Cloud (Amazon EC2) 
+    instances, Amazon Relational Database Service (Amazon RDS) instances, and Amazon ElastiCache instances. You can give your Lambda function access to resources hosted 
+    in an Amazon VPC by attaching your function to the VPC through the private subnets that contain the resources. Follow the instructions 
+    in the following sections to attach a Lambda function to an Amazon VPC using the Lambda console, the AWS Command Line Interface (AWS CLI), or AWS SAM.</p><div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Every Lambda function runs inside a VPC that is owned and managed by the Lambda service. These VPCs are maintained automatically 
+      by Lambda and are not visible to customers. Configuring your function to access other AWS resources in an Amazon VPC has no effect on the 
+      Lambda-managed VPC your function runs inside.</p></div></div><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Sections</h2><ul><li><p><a href="#configuration-vpc-permissions">Required IAM permissions</a></p></li><li><p><a href="#configuration-vpc-attaching">Attaching Lambda functions to an Amazon VPC in your AWS account</a></p></li><li><p><a href="#configuration-vpc-internet-access">Internet access when attached to a VPC</a></p></li><li><p><a href="#configuration-vpc-ipv6">IPv6 support</a></p></li><li><p><a href="#configuration-vpc-best-practice">Best practices for using Lambda with Amazon VPCs</a></p></li><li><p><a href="#configuration-vpc-enis">Understanding Hyperplane Elastic Network Interfaces (ENIs)</a></p></li><li><p><a href="#vpc-conditions">Using IAM condition keys for VPC settings</a></p></li><li><p><a href="#vpc-tutorials">VPC tutorials</a></p></li></ul></div>
+      <h2 id="configuration-vpc-permissions">Required IAM permissions</h2>
+    <p>To attach a Lambda function to an Amazon VPC in your AWS account, Lambda needs permissions to create and manage the network 
+      interfaces it uses to give your function access to the resources in the VPC.</p>
+    <p>The network interfaces that Lambda creates are known as Hyperplane Elastic Network Interfaces, or Hyperplane ENIs. To learn more about 
+      these network interfaces, see <a href="#configuration-vpc-enis">Understanding Hyperplane Elastic Network Interfaces (ENIs)</a>.</p>
+      <p>You can give your function the permissions it needs by attaching the AWS managed policy 
+        <a href="https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaVPCAccessExecutionRole.html">AWSLambdaVPCAccessExecutionRole</a> to your function's execution role. When you create a new function in the Lambda console 
+        and attach it to a VPC, Lambda automatically adds this permissions policy for you.</p> 
+      <p>If you prefer to create your own IAM permissions policy, make sure to add all of the following permissions and allow them on all resources (<code class="code">"Resource": "*"</code>):</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p>ec2:CreateNetworkInterface</p>
+      </li><li class="listitem">
+        <p>ec2:DescribeNetworkInterfaces</p>
+      </li><li class="listitem">
+        <p>ec2:DescribeSubnets</p>
+      </li><li class="listitem">
+        <p>ec2:DeleteNetworkInterface</p>
+      </li><li class="listitem">
+        <p>ec2:AssignPrivateIpAddresses</p>
+      </li><li class="listitem">
+        <p>ec2:UnassignPrivateIpAddresses</p>
+      </li></ul></div>
+    <p>Note that your function's role only needs these permissions to create the network interfaces, not to invoke your function. You can still 
+      invoke your function successfully when it's attached to an Amazon VPC, even if you remove these permissions from your function's execution role. </p>
+    <p>To attach your function to a VPC, Lambda also needs to verify network resources using your IAM user role. Ensure that your user role 
+      has the following IAM permissions:</p>
+    <div class="itemizedlist">
+       
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p><b>ec2:DescribeSecurityGroups</b></p>
+      </li><li class="listitem">
+        <p><b>ec2:DescribeSubnets</b></p>
+      </li><li class="listitem">
+        <p><b>ec2:DescribeVpcs</b></p>
+      </li><li class="listitem">
+        <p><b>ec2:GetSecurityGroupsForVpc</b></p>
+      </li></ul></div>
+    <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>The Amazon EC2 permissions that you grant to your function's execution role are used by the Lambda service to attach your function 
+        to a VPC. However, you're also implicitly granting these permissions to your function's code. This means that your function code is 
+        able to make these Amazon EC2 API calls. For advice on following security best practices, see <a href="#configuration-vpc-best-practice-security">Security best practices</a>.</p></div></div>
+     
+    <h2 id="configuration-vpc-attaching">Attaching Lambda functions to an Amazon VPC in your AWS account</h2>
+    <p>Attach your function to an Amazon VPC in your AWS account by using the Lambda console, the AWS CLI or AWS SAM. If you're using the AWS CLI or AWS SAM, or attaching 
+    an existing function to a VPC using the Lambda console, make sure that your function's execution role has the necessary permissions listed in the previous section.</p>
+      <p>Lambda functions can't connect directly to a VPC with <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"> dedicated instance tenancy</a>. To connect to resources
+        in a dedicated VPC, <a href="https://aws.amazon.com/premiumsupport/knowledge-center/lambda-dedicated-vpc/" rel="noopener noreferrer" target="_blank"><span>peer it to a
+          second VPC with default tenancy</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+    
+    <awsdocs-tabs><dl style="display: none">
+      <dt>Lambda console</dt><dd tab-id="lambda-console">
+          <div class="procedure"><h6 class="awsdocs-block-title">To attach a function to an Amazon VPC when you create it</h6><ol><li>
+              <p>Open the <a href="https://console.aws.amazon.com/lambda/home#/functions" rel="noopener noreferrer" target="_blank"><span>Event Functions page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> of the Lambda console and choose <b>Create Event Function</b>.</p>
+            </li><li>
+              <p>Under <b>Basic information</b>, for <b>Function name</b>, enter a name for your function.</p>
+            </li><li>
+              <p>Configure VPC settings for the function by doing the following:</p>
+              <ol><li>
+                  <p>Expand <b>Advanced settings</b>.</p>
+                </li><li>
+                  <p>Select <b>Enable VPC</b>, and then select the VPC you want to attach the function to.</p>
+                </li><li>
+                  <p>(Optional) To allow <a href="#configuration-vpc-ipv6">outbound IPv6 traffic</a>, select <b>Allow IPv6 traffic for dual-stack subnets</b>.</p>
+                </li><li>
+                  <p>Choose the subnets and security groups to create the network interface for. If you selected <b>Allow IPv6 traffic for dual-stack subnets</b>, 
+                    all selected subnets must have an IPv4 CIDR block and an IPv6 CIDR block.</p>
+                  <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>To access private resources, connect your function to private subnets. If your function needs internet access, see 
+                      <a href="./configuration-vpc-internet.html">Enable internet access for VPC-connected Lambda Event Functions</a>. Connecting a function to a public subnet doesn't give it internet access or a public IP address. </p></div></div>
+                </li></ol>
+            </li><li>
+              <p>Choose <b>Create Event Function</b>.</p>
+            </li></ol></div>
+          <div class="procedure"><h6 class="awsdocs-block-title">To attach an existing function to an Amazon VPC</h6><ol><li>
+              <p>Open the <a href="https://console.aws.amazon.com/lambda/home#/functions" rel="noopener noreferrer" target="_blank"><span>Event Functions page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> of the Lambda console and select your function.</p>
+            </li><li>
+              <p>Choose the <b>Configuration</b> tab, then choose <b>VPC</b>.</p>
+            </li><li>
+              <p>Choose <b>Edit</b>.</p>
+            </li><li>
+              <p>Under <b>VPC</b>, select the Amazon VPC you want to attach your function to.</p>
+            </li><li>
+              <p>(Optional) To allow <a href="#configuration-vpc-ipv6">outbound IPv6 traffic</a>, select <b>Allow IPv6 traffic for dual-stack subnets</b>. </p>
+            </li><li>
+              <p>Choose the subnets and security groups to create the network interface for. If you selected <b>Allow IPv6 traffic for dual-stack subnets</b>, 
+                all selected subnets must have an IPv4 CIDR block and an IPv6 CIDR block.</p>
+              <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>To access private resources, connect your function to private subnets. If your function needs internet access, see 
+                  <a href="./configuration-vpc-internet.html">Enable internet access for VPC-connected Lambda Event Functions</a>. Connecting a function to a public subnet doesn't give it internet access or a public IP address. </p></div></div>
+            </li><li>
+              <p>Choose <b>Save</b>.</p>
+            </li></ol></div>
+        </dd>
+      <dt>AWS CLI</dt><dd tab-id="aws-cli">
+          <div class="procedure"><h6 class="awsdocs-block-title">To attach a function to an Amazon VPC when you create it</h6><ul><li>
+              <p>To create a Lambda function and attach it to a VPC, run the following CLI <code class="code">create-function</code> command.</p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"><code class="userinput">aws lambda create-function --function-name <code class="replaceable">my-function</code> \
+--runtime <code class="replaceable">nodejs24.x</code> --handler <code class="replaceable">index.js</code> --zip-file <code class="replaceable">fileb://function.zip</code> \
+--role <code class="replaceable">arn:aws:iam::123456789012:role/lambda-role</code> \
+--vpc-config Ipv6AllowedForDualStack=<code class="replaceable">true</code>,SubnetIds=<code class="replaceable">subnet-071f712345678e7c8</code>,<code class="replaceable">subnet-07fd123456788a036</code>,SecurityGroupIds=<code class="replaceable">sg-085912345678492fb</code></code></code></pre>
+              <p>Specify your own subnets and security groups and set <code class="code">Ipv6AllowedForDualStack</code> to <code class="code">true</code> or <code class="code">false</code> according to your use case.</p>
+            </li></ul></div>
+          <div class="procedure"><h6 class="awsdocs-block-title">To attach an existing function to an Amazon VPC</h6><ul><li>
+              <p>To attach an existing function to a VPC, run the following CLI <code class="code">update-function-configuration</code> command.</p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"><code class="userinput">aws lambda update-function-configuration --function-name <code class="replaceable">my-function</code> \
+--vpc-config Ipv6AllowedForDualStack=<code class="replaceable">true</code>, SubnetIds=<code class="replaceable">subnet-071f712345678e7c8</code>,<code class="replaceable">subnet-07fd123456788a036</code>,SecurityGroupIds=<code class="replaceable">sg-085912345678492fb</code></code></code></pre>
+            </li></ul></div>
+          <div class="procedure"><h6 class="awsdocs-block-title">To unattach your function from a VPC</h6><ul><li>
+              <p>To unattach your function from a VPC, run the following <code class="code">update-function-configuration</code>CLI command with an empty list of VPC subnets and security groups.</p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"><code class="userinput">aws lambda update-function-configuration --function-name <code class="replaceable">my-function</code> \
+--vpc-config SubnetIds=[],SecurityGroupIds=[]</code></code></pre>
+            </li></ul></div>
+        </dd>
+      <dt>AWS SAM</dt><dd tab-id="aws-sam">
+          <div class="procedure"><h6 class="awsdocs-block-title">To attach your function to a VPC</h6><ul><li>
+              <p>To attach a Lambda function to an Amazon VPC, add the <code class="code">VpcConfig</code> property to your function definition as shown in 
+                the following example template. For more information about this property, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-function-vpcconfig.html">AWS::Lambda::Function VpcConfig</a> 
+                in the <em>CloudFormation User Guide</em> (the AWS SAM <code class="code">VpcConfig</code> property is passed directly to the <code class="code">VpcConfig</code> 
+                property of an CloudFormation <code class="code">AWS::Lambda::Function</code> resource).</p>
+              <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (YAML)--><code class="YAML ">AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  MyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./lambda_function/
+      Handler: lambda_function.handler
+      Runtime: python3.12
+      VpcConfig:
+        SecurityGroupIds:
+          - !Ref MySecurityGroup
+        SubnetIds:
+          - !Ref MySubnet1
+          - !Ref MySubnet2
+      Policies:
+        - AWSLambdaVPCAccessExecutionRole
+
+  MySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for Lambda function
+      VpcId: !Ref MyVPC
+
+  MySubnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref MyVPC
+      CidrBlock: 10.0.1.0/24
+
+  MySubnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref MyVPC
+      CidrBlock: 10.0.2.0/24
+
+  MyVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16</code></pre>
+              <p>For more information about configuring your VPC in AWS SAM, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpc.html">AWS::EC2::VPC</a> 
+                in the <em>CloudFormation User Guide</em>.</p>
+            </li></ul></div>
+        </dd>
+    </dl></awsdocs-tabs>
+   
+    <h2 id="configuration-vpc-internet-access">Internet access when attached to a VPC</h2>
+    <p>By default, Lambda functions have access to the public internet. When you attach your function to a VPC, it can only access resources 
+      available within that VPC. To give your function access to the internet, you also need to configure the VPC to have internet access. To 
+      learn more, see <a href="./configuration-vpc-internet.html">Enable internet access for VPC-connected Lambda Event Functions</a>.</p>
+   
+  <h2 id="configuration-vpc-ipv6">IPv6 support</h2>
+  <p>Your function can connect to resources in dual-stack VPC subnets over IPv6. This option is turned off by default. To allow outbound IPv6 traffic, use the console or the <code class="code">--vpc-config Ipv6AllowedForDualStack=true</code> option with the <a href="https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/create-function.html" rel="noopener noreferrer" target="_blank"><span>create-function</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> or <a href="https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-function-configuration.html" rel="noopener noreferrer" target="_blank"><span>update-function-configuration</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> command.</p>
+  <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>To allow outbound IPv6 traffic in a VPC, all of the subnets that are connected to the function must be dual-stack subnets. Lambda doesn't support outbound IPv6 connections for IPv6-only subnets in a VPC or outbound IPv6 connections for functions that are not connected to a VPC.</p></div></div>
+  <p>You can update your function code to explicitly connect to subnet resources over IPv6. The following Python example opens a socket and connects to an IPv6 server.</p>
+  <div class="example"><h6 class="awsdocs-block-title">Example— Connect to IPv6 server</h6><div class="example-contents"><pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (python)--><code class="python ">def connect_to_server(event, context):
+    server_address = event['host']
+    server_port = event['port']
+    message = event['message']
+    run_connect_to_server(server_address, server_port, message)
+
+def run_connect_to_server(server_address, server_port, message):
+    sock = socket.socket(socket.AF_INET6, socket.SOCK_STREAM, 0)
+    try:
+        # Send data
+        sock.connect((server_address, int(server_port), 0, 0))
+        sock.sendall(message.encode())
+        BUFF_SIZE = 4096
+        data = b''
+        while True:
+            segment = sock.recv(BUFF_SIZE)
+            data += segment
+            # Either 0 or end of data
+            if len(segment) &lt; BUFF_SIZE:
+                break
+        return data
+    finally:
+        sock.close()
+</code></pre></div></div>
+ 
+    <h2 id="configuration-vpc-best-practice">Best practices for using Lambda with Amazon VPCs</h2>
+    <p>To ensure that your Lambda VPC configuration meets best practice guidelines, follow the advice in the following sections.</p>
+     
+      <h3 id="configuration-vpc-best-practice-security">Security best practices</h3>
+      <p>To attach your Lambda function to a VPC, you need to give your function's execution role a number of Amazon EC2 permissions. These 
+        permissions are required to create the network interfaces your function uses to access the resources in the VPC. However, these 
+        permissions are also implicitly granted to your function's code. This means that your function code has permission to make these Amazon EC2 API calls.</p>
+      <p>To follow the principle of least-privilege access, add a deny policy like the following example to your function's execution role. 
+        This policy prevents your function code from making calls to the Amazon EC2 APIs, while still allowing the Lambda service to manage VPC resources on your behalf. 
+        The policy uses the <code class="code">lambda:SourceFunctionArn</code> condition key, which only applies to API calls made by your function code during execution. 
+        For more information, see <a href="./permissions-source-function-arn.html">Using source function ARN to control function access behavior</a>.</p>
+      <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="4edca330c44f4c4c0425d0d748e0c9ec9c58a4b1282034a775e79a928511d6af"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+        <span>{</span>
+            "Effect": "Deny",
+            "Action": [ 
+                 "ec2:CreateNetworkInterface",
+                 "ec2:DeleteNetworkInterface",
+                 "ec2:DescribeNetworkInterfaces",
+                 "ec2:DescribeSubnets",
+                 "ec2:DetachNetworkInterface",
+                 "ec2:AssignPrivateIpAddresses",
+                 "ec2:UnassignPrivateIpAddresses"
+            ],
+            "Resource": [ "*" ],
+            "Condition": <span>{</span>
+                "ArnEquals": <span>{</span>
+                    "lambda:SourceFunctionArn": [
+                        "arn:aws:lambda:us-west-2:123456789012:function:my_function"
+                    ]
+                }
+            }
+        }
+    ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+      <p>AWS provides <em><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html">security groups</a></em> and 
+        <em><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html">network Access Control Lists (ACLs)</a></em> to increase security 
+        in your VPC. Security groups control inbound and outbound traffic for your resources, and network ACLs control inbound and outbound traffic 
+        for your subnets. Security groups provide enough access control for most subnets. You can use network ACLs if you want an additional layer 
+        of security for your VPC. For general guidelines on security best practices when using Amazon VPCs, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html">Security best practices for your VPC</a> 
+        in the <em>Amazon Virtual Private Cloud User Guide</em>.</p>
+     
+     
+      <h3 id="configuration-vpc-best-practice-performance">Performance best practices</h3>
+      <p>When you attach your function to a VPC, Lambda checks to see if there is an available network resource (Hyperplane ENI) it can use to 
+        connect to. Hyperplane ENIs are associated with a particular combination of security groups and VPC subnets. If you've already attached 
+        one function to a VPC, specifying the same subnets and security groups when you attach another function means that Lambda can share the 
+        network resources and avoid the need to create a new Hyperplane ENI. For more information about Hyperplane ENIs and their lifecycle, 
+        see <a href="#configuration-vpc-enis">Understanding Hyperplane Elastic Network Interfaces (ENIs)</a>.</p>
+     
+   
+    <h2 id="configuration-vpc-enis">Understanding Hyperplane Elastic Network Interfaces (ENIs)</h2>
+    <p>A Hyperplane ENI is a managed resource that acts as a network interface between your Lambda function and the resources you want your function 
+      to connect to. The Lambda service creates and manages these ENIs automatically when you attach your function to a VPC.</p>
+    <p>Hyperplane ENIs are not directly visible to you, and you don't need to configure or manage them. However, knowing how they work can help 
+      you to understand your function's behavior when you attach it to a VPC.</p>
+    <p>The first time you attach a function to a VPC using a particular subnet and security group combination, Lambda creates a Hyperplane ENI. Other 
+      functions in your account that use the same subnet and security group combination can also use this ENI. Wherever possible, Lambda reuses existing 
+      ENIs to optimize resource utilization and minimize the creation of new ENIs. Each Hyperplane ENI supports up to 65,000 connections/ports. If the 
+      number of connections exceeds this limit, Lambda scales the number of ENIs automatically based on network traffic and concurrency requirements.</p>
+    <p>For new functions, while Lambda is creating a Hyperplane ENI, your function remains in the Pending state and you can't invoke it. Your function 
+      transitions to the Active state only when the Hyperplane ENI is ready, which can take several minutes. For existing functions, you can't perform 
+      additional operations that target the function, such as creating versions or updating the function's code, but you can continue to invoke previous 
+      versions of the function.</p>
+      <p>As part of managing the ENI lifecycle, Lambda might delete and recreate ENIs to load balance network traffic across ENIs or to address issues found 
+        in ENI health-checks. Additionally, if a Lambda function remains idle for 14 days, Lambda reclaims any unused Hyperplane ENIs and sets the function state to <code class="code">Inactive</code>. The next invocation attempt will fail, and the function re-enters the Pending state until Lambda completes the creation or allocation of a Hyperplane ENI. We recommend that your design doesn't rely on the persistence of ENIs.</p>
+    <p><span id="delete-eni"></span>When you update a function to remove its VPC configuration, Lambda requires up to 20 minutes to delete the
+      attached Hyperplane ENI. Lambda only deletes the ENI if no other function (or published function version) is
+      using that Hyperplane ENI. </p>
+    <p>Lambda relies on permissions in the function <a href="./lambda-intro-execution-role.html"> execution
+      role</a> to delete the Hyperplane ENI. If you delete the execution role before Lambda deletes the Hyperplane
+      ENI, Lambda won't be able to delete the Hyperplane ENI. You can manually perform the deletion.</p>
+    <p>If Lambda can't clean up a Hyperplane ENI that is no longer needed, for example because
+      you deleted the function's execution role before you removed the function's VPC configuration,
+      the network interface becomes an orphaned ENI (also called a stuck ENI). Lambda no longer manages
+      an orphaned ENI, and its interface type changes away from <code class="code">lambda</code> (to
+      <code class="code">interface</code>). After the interface type is no longer <code class="code">lambda</code>, you can delete
+      the ENI manually. You can distinguish a normal Hyperplane ENI from an orphaned one using the
+      following characteristics.</p>
+    <p>A Lambda Hyperplane ENI has the following characteristics:</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p>The description starts with <code class="code">AWS Lambda VPC ENI-</code>.</p>
+      </li><li class="listitem">
+        <p>The interface type is <code class="code">lambda</code>.</p>
+      </li></ul></div>
+    <p>An orphaned (or stuck) Lambda Hyperplane ENI has the following characteristics:</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p>The description starts with <code class="code">AWS Lambda VPC ENI-</code>.</p>
+      </li><li class="listitem">
+        <p>The interface type is <code class="code">interface</code>.</p>
+      </li></ul></div>
+   
+    <h2 id="vpc-conditions">Using IAM condition keys for VPC settings</h2>
+    <p>You can use Lambda-specific condition keys for VPC settings to provide additional permission controls for your
+      Lambda functions. For example, you can require that all functions in your organization are connected to a VPC. You
+      can also specify the subnets and security groups that the function's users can and can't use.</p>
+    <p>Lambda supports the following condition keys in IAM policies:</p>
+    <div class="itemizedlist">
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p><b>lambda:VpcIds</b> – Allow or deny one or more VPCs.</p>
+      </li><li class="listitem">
+        <p><b>lambda:SubnetIds</b> – Allow or deny one or more subnets.</p>
+      </li><li class="listitem">
+        <p><b>lambda:SecurityGroupIds</b> – Allow or deny one or more security
+          groups.</p>
+      </li></ul></div>
+    <p>The Lambda API operations <a href="https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunction.html">CreateFunction</a> and <a href="https://docs.aws.amazon.com/lambda/latest/api/API_UpdateFunctionConfiguration.html">UpdateFunctionConfiguration</a> support these condition keys. For
+      more information about using condition keys in IAM policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html">IAM JSON Policy Elements:
+        Condition</a> in the <em>IAM User Guide</em>.</p>
+    <div class="awsdocs-note awsdocs-tip"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Tip</div></div><div class="awsdocs-note-text"><p>If your function already includes a VPC configuration from a previous API request, you can send an
+        <code class="code">UpdateFunctionConfiguration</code> request without the VPC configuration.</p></div></div>
+     
+      <h3 id="vpc-condition-examples">Example policies with condition keys for VPC settings</h3>
+      <p>The following examples demonstrate how to use condition keys for VPC settings. After you create a policy
+        statement with the desired restrictions, append the policy statement for the target user or role.</p>
+       
+        <h4 id="vpc-condition-example-1">Ensure that users deploy only VPC-connected functions</h4>
+        <p>To ensure that all users deploy only VPC-connected functions, you can deny function create and update
+          operations that don't include a valid VPC ID. </p>
+        <p>Note that VPC ID is not an input parameter to the <code class="code">CreateFunction</code> or
+          <code class="code">UpdateFunctionConfiguration</code> request. Lambda retrieves the VPC ID value based on the subnet and
+          security group parameters.</p>
+        <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="30ba6533cc0a82ef1f80441b7182932fcd8bac23633752f0ec9acbf6d3b52f75"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+  "Version":"2012-10-17",
+  "Statement": [
+    <span>{</span>
+      "Sid": "EnforceVPCFunction",
+      "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionConfiguration"
+       ],
+      "Effect": "Deny",
+      "Resource": "*",
+      "Condition": <span>{</span>
+        "Null": <span>{</span>
+           "lambda:VpcIds": "true"
+        }
+      }
+    }
+  ]
+}
+        </code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+       
+       
+        <h4 id="vpc-condition-example-2">Deny users access to specific VPCs, subnets, or security groups</h4>
+        <p>To deny users access to specific VPCs, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:VpcIds</code> condition. The following example denies users access to <code class="code">vpc-1</code> and
+          <code class="code">vpc-2</code>.</p>
+        <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="393a5a5e8befa30ec9001036986c08f69197fb514d07aaa9664e2413f707b566"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+        <span>{</span>
+            "Sid": "EnforceOutOfVPC",
+            "Action": [
+                "lambda:CreateFunction",
+                "lambda:UpdateFunctionConfiguration"
+            ],
+            "Effect": "Deny",
+            "Resource": "*",
+            "Condition": <span>{</span>
+                "StringEquals": <span>{</span>
+                    "lambda:VpcIds": [
+                        "vpc-1",
+                        "vpc-2"
+                    ]
+                }
+            }
+        }
+    ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+        <p>To deny users access to specific subnets, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:SubnetIds</code> condition. The following example denies users access to <code class="code">subnet-1</code>
+          and <code class="code">subnet-2</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+      "Sid": "EnforceOutOfSubnet",
+      "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionConfiguration"
+       ],
+      "Effect": "Deny",
+      "Resource": "*",
+      "Condition": <span>{</span>
+        "ForAnyValue:StringEquals": <span>{</span>
+            "lambda:SubnetIds": ["subnet-1", "subnet-2"]
+        }
+      }
+    }
+       </code></pre>
+        <p>To deny users access to specific security groups, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:SecurityGroupIds</code> condition. The following example denies users access to
+          <code class="code">sg-1</code> and <code class="code">sg-2</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+      "Sid": "EnforceOutOfSecurityGroups",
+      "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionConfiguration"
+       ],
+      "Effect": "Deny",
+      "Resource": "*",
+      "Condition": <span>{</span>
+        "ForAnyValue:StringEquals": <span>{</span>
+            "lambda:SecurityGroupIds": ["sg-1", "sg-2"]
+        }
+      }
+    }
+  ]
+}
+        </code></pre>
+       
+       
+        <h4 id="vpc-condition-example-3">Allow users to create and update functions with specific VPC settings</h4>
+        <p>To allow users to access specific VPCs, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:VpcIds</code> condition. The following example allows users to access <code class="code">vpc-1</code> and
+          <code class="code">vpc-2</code>.</p>
+        <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="dd591d7f4dcd4cdca5e0fd0ca3db3d1f93a4a9b828483441c14665a8d162277a"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+        <span>{</span>
+            "Sid": "EnforceStayInSpecificVpc",
+            "Action": [
+                "lambda:CreateFunction",
+                "lambda:UpdateFunctionConfiguration"
+            ],
+            "Effect": "Allow",
+            "Resource": "*",
+            "Condition": <span>{</span>
+                "StringEquals": <span>{</span>
+                    "lambda:VpcIds": [
+                        "vpc-1",
+                        "vpc-2"
+                    ]
+                }
+            }
+        }
+    ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+        <p>To allow users to access specific subnets, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:SubnetIds</code> condition. The following example allows users to access <code class="code">subnet-1</code>
+          and <code class="code">subnet-2</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+      "Sid": "EnforceStayInSpecificSubnets",
+      "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionConfiguration"
+       ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Condition": <span>{</span>
+        "ForAllValues:StringEquals": <span>{</span>
+            "lambda:SubnetIds": ["subnet-1", "subnet-2"]
+        }
+      }
+    }
+      </code></pre>
+        <p>To allow users to access specific security groups, use <code class="code">StringEquals</code> to check the value of the
+          <code class="code">lambda:SecurityGroupIds</code> condition. The following example allows users to access
+          <code class="code">sg-1</code> and <code class="code">sg-2</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class=""><span>{</span>
+      "Sid": "EnforceStayInSpecificSecurityGroup",
+      "Action": [
+          "lambda:CreateFunction",
+          "lambda:UpdateFunctionConfiguration"
+       ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Condition": <span>{</span>
+        "ForAllValues:StringEquals": <span>{</span>
+            "lambda:SecurityGroupIds": ["sg-1", "sg-2"]
+        }
+      }
+    }
+  ]
+} 
+        </code></pre>
+       
+     
+   
+    <h2 id="vpc-tutorials">VPC tutorials</h2>
+    <p>In the following tutorials, you connect a Lambda function to resources in your VPC.</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-lambda-tutorial.html">Tutorial: Using a Lambda function to access Amazon RDS in an Amazon VPC</a></p>
+      </li><li class="listitem">
+        <p><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/LambdaRedis.html">Tutorial: Configuring a Lambda function to access Amazon ElastiCache in an Amazon VPC</a></p>
+      </li></ul></div>
+    <p>To connect your function to resources in a VPC that belongs to another AWS account, see
+      <a href="./configuration-vpc-cross-account.html">Giving Lambda Event Functions access to a resource in an Amazon VPC in another account</a>.</p>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./configuration-envvars-encryption.html">Securing environment variables</div><div id="next" class="next-link" accesskey="n" href="./configuration-vpc-cross-account.html">Attaching functions to resources in another account</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/configuration-vpc.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Lambda&amp;topic_url=https://docs.aws.amazon.com/en_us/lambda/latest/dg/configuration-vpc.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

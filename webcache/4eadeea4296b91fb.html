@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Optimize high availability with CloudFront origin failover - Amazon CloudFront</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="high_availability_origin_failover" /><meta name="default_state" content="high_availability_origin_failover" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.md" title="Markdown version" /><meta name="description" content="Learn how to increase the availability of your website, application, or content with Amazon CloudFront origin failover." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon CloudFront" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Provides a conceptual overview of and instructions for configuring features for Amazon CloudFront, a web service that speeds up distribution of your static and dynamic web content to end users." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" hreflang="x-default" /><meta name="feedback-item" content="CloudFront" /><meta name="this_doc_product" content="Amazon CloudFront" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'cloudfront'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Optimize high availability with CloudFront origin failover" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="high_availability_origin_failover.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Optimize high availability with CloudFront origin failover - Amazon CloudFront</title><meta name="pdf" content="/pdfs/AmazonCloudFront/latest/DeveloperGuide/AmazonCloudFront_DevGuide.pdf#high_availability_origin_failover" /><meta name="rss" content="amazon-cf-doc-releases.rss" /><meta name="forums" content="https://repost.aws/tags/TA8pHF0m5aQdawzT2gwPcVYQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=CloudFront&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html" /><meta name="keywords" content="Amazon CloudFront,CloudFront,cache,distribution,edge,HTTP,HTTPS,media,origin,streaming,CloudFront caching,CloudFront availability,CloudFront origin,CloudFront high availability,CloudFront failover" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon CloudFront",
+        "item" : "https://docs.aws.amazon.com/cloudfront/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Caching and availability",
+        "item" : "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Optimize high availability with CloudFront origin failover",
+        "item" : "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonCloudFront/latest/DeveloperGuide/AmazonCloudFront_DevGuide.pdf#high_availability_origin_failover" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/cloudfront/index.html">Amazon CloudFront</a><a href="Introduction.html">Developer Guide</a></div><div id="page-toc-src"><a href="#concept_origin_groups.creating">Create an origin group</a><a href="#controlling-attempts-and-timeouts">Control origin timeouts and attempts</a><a href="#concept_origin_groups.lambda">Use origin failover with Lambda@Edge functions</a><a href="#concept_origin_groups.custom-error">Use custom error pages with origin failover</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="high_availability_origin_failover">Optimize high availability with CloudFront origin failover</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>You can set up CloudFront with origin failover for scenarios that require high availability.
+			To get started, you create an <em>origin group</em> with two origins: a
+			primary and a secondary. If the primary origin is unavailable, or returns specific HTTP
+			response status codes that indicate a failure, CloudFront automatically switches to the
+			secondary origin.</p><p>To set up origin failover, you must have a distribution with at least two origins.
+			Next, you create an origin group for your distribution that includes two origins,
+			setting one as the primary. Finally, you create or update a cache behavior to use the
+			origin group.</p><p>To see the steps for setting up origin groups and configuring specific origin failover
+			options, see <a href="#concept_origin_groups.creating">Create an origin group</a>.</p><p>After you configure origin failover for a cache behavior, CloudFront does the following for
+			viewer requests:</p><div class="itemizedlist">
+			 
+			 
+			 
+			 
+		<ul class="itemizedlist"><li class="listitem">
+				<p>When there’s a cache hit, CloudFront returns the requested object.</p>
+			</li><li class="listitem">
+				<p>When there’s a cache miss, CloudFront routes the request to the primary origin in
+					the origin group.</p>
+			</li><li class="listitem">
+				<p>When the primary origin returns a status code that is not configured for
+					failover, such as an HTTP 2xx or 3xx status code, CloudFront serves the requested
+					object to the viewer.</p>
+			</li><li class="listitem">
+				<p>When any of the following occur:</p>
+				<div class="itemizedlist">
+					 
+					 
+					 
+				<ul class="itemizedlist"><li class="listitem">
+						<p>The primary origin returns an HTTP status code that you’ve configured
+							for failover</p>
+					</li><li class="listitem">
+						<p>CloudFront fails to connect to the primary origin (when 503 is set as a failover code)</p>
+					</li><li class="listitem">
+						<p>The response from the primary origin takes too long (times out) (when 504 is set as a failover code)</p>
+					</li></ul></div>
+				<p>Then CloudFront routes the request to the secondary origin in the origin
+					group.</p>
+				<div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>For some use cases, like streaming video content, you might want CloudFront to
+						fail over to the secondary origin quickly. To adjust how quickly CloudFront fails
+						over to the secondary origin, see <a href="#controlling-attempts-and-timeouts">Control origin timeouts and attempts</a>.</p></div></div>
+			</li></ul></div><p>CloudFront routes all incoming requests to the primary origin, even when a previous request
+			failed over to the secondary origin. CloudFront only sends requests to the secondary origin
+			after a request to the primary origin fails.</p><p>CloudFront fails over to the secondary origin only when the HTTP method of the viewer
+			request is <code class="code">GET</code>, <code class="code">HEAD</code>, or <code class="code">OPTIONS</code>. CloudFront does not
+			fail over when the viewer sends a different HTTP method (for example <code class="code">POST</code>,
+				<code class="code">PUT</code>, and so on).</p><div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>CloudFront will not failover if <code class="code">OPTIONS</code> are not set as a <a href="./DownloadDistValuesCacheBehavior.html#DownloadDistValuesCachedHTTPMethods">Cached HTTP methods</a> in your cache behavior.</p></div></div><p>The following diagram illustrates how origin failover works.</p><div class="mediaobject">
+			 
+				<img src="/images/AmazonCloudFront/latest/DeveloperGuide/images/origingroups-overview.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="How origin failover works" style="max-width:100%" />
+			 
+			 
+		</div><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#concept_origin_groups.creating">Create an origin group</a></p></li><li><p><a href="#controlling-attempts-and-timeouts">Control origin timeouts and attempts</a></p></li><li><p><a href="#concept_origin_groups.lambda">Use origin failover with Lambda@Edge functions</a></p></li><li><p><a href="#concept_origin_groups.custom-error">Use custom error pages with origin failover</a></p></li></ul></div>
+			<h2 id="concept_origin_groups.creating">Create an origin group</h2>
+			<div class="procedure" id="create-origin-groups-procedure"><h6 class="awsdocs-block-title" id="create-origin-groups-procedure.title">To create an origin group</h6><ol><li><p>Sign in to the AWS Management Console and open the CloudFront console at
+    <a href="https://console.aws.amazon.com/cloudfront/v4/home" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/cloudfront/v4/home</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li>
+					<p>Choose the distribution that you want to create the origin group
+						for.</p>
+				</li><li>
+					<p>Choose the <b>Origins</b> tab.</p>
+				</li><li>
+					<p>Make sure the distribution has more than one origin. If it doesn’t, add a
+						second origin.</p>
+				</li><li>
+					<p>On the <b>Origins</b> tab, in the <b>Origin
+							groups</b> pane, choose <b>Create origin
+						group</b>.</p>
+				</li><li>
+					<p>Choose the origins for the origin group. After you add origins, use the
+						arrows to set the priority—that is, which origin is primary and which is
+						secondary.</p>
+				</li><li>
+					<p>Enter a name for the origin group.</p>
+				</li><li>
+					<p>Choose the HTTP status codes to use as failover criteria. You can choose
+						any combination of the following status codes: 400, 403, 404, 416, 429, 500, 502,
+						503, or 504. When CloudFront receives a response with one of the status codes that
+						you specify, it fails over to the secondary origin.</p>
+					<div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>CloudFront fails over to the secondary origin only when the HTTP method of
+							the viewer request is <code class="code">GET</code>, <code class="code">HEAD</code>, or
+								<code class="code">OPTIONS</code>. CloudFront does not fail over when the viewer sends
+							a different HTTP method (for example <code class="code">POST</code>,
+							<code class="code">PUT</code>, and so on).</p></div></div>
+				</li><li>
+					<p>Under <b>Origin selection criteria</b>, specify how your
+						origins are selected when your distribution routes viewer requests. You can
+						choose the following options.</p>
+					<div class="variablelist">
+						 
+						 
+					<dl>
+							<dt><b><span class="term">Default</span></b></dt>
+							<dd>
+								<p>CloudFront will use the default origin priority that you specify on
+									the <b>Settings</b> page.</p>
+							</dd>
+						
+							<dt><b><span class="term">Media quality score</span></b></dt>
+							<dd>
+								<p>CloudFront tracks and uses this score to determine the first origin
+									to forward the request to. This also authorizes CloudFront to make
+									asynchronous <code class="code">HEAD</code> requests to the alternate origin
+									in the origin group to determine its media quality score. You
+									can only choose this option for AWS Elemental MediaPackage v2 origins. For more
+									information, see <a href="./media-quality-score.html">Media quality-aware resiliency</a>. </p>
+							</dd>
+						</dl></div>
+				</li><li>
+					<p>Choose <b>Create origin group</b>.</p>
+				</li></ol></div>
+			<p>Make sure to assign your origin group as the origin for your distribution's cache
+				behavior. For more information, see <a href="./DownloadDistValuesOrigin.html#DownloadDistValuesId">Name</a>.</p>
+		 
+			<h2 id="controlling-attempts-and-timeouts">Control origin timeouts and attempts</h2>
+			<p>By default, CloudFront tries to connect to the primary origin in an origin group for as
+				long as 30 seconds (3 connection attempts of 10 seconds each) before failing over to
+				the secondary origin. For some use cases, like streaming video content, you might
+				want CloudFront to fail over to the secondary origin more quickly. You can adjust the
+				following settings to affect how quickly CloudFront fails over to the secondary origin. If
+				the origin is a secondary origin, or an origin that is not part of an origin group,
+				these settings affect how quickly CloudFront returns an HTTP 504 response to the
+				viewer.</p>
+			<p>To fail over more quickly, specify a shorter connection timeout, fewer connection
+				attempts, or both. For custom origins (including Amazon S3 bucket origins that <em>are</em> configured with static website hosting), you can
+				also adjust the origin response timeout.</p>
+			<div class="variablelist">
+				 
+				 
+				 
+			<dl>
+					<dt><b><span class="term">Origin connection timeout</span></b></dt>
+					<dd>
+						<p>The origin connection timeout setting affects how long CloudFront waits when
+							trying to establish a connection to the origin. By default, CloudFront waits
+							10 seconds to establish a connection, but you can specify 1–10
+							seconds (inclusive). For more information, see <a href="./DownloadDistValuesOrigin.html#origin-connection-timeout">Connection timeout</a>.</p>
+					</dd>
+				
+					<dt><b><span class="term">Origin connection attempts</span></b></dt>
+					<dd>
+						<p>The origin connection attempts setting affects the number of times
+							that CloudFront attempts to connect to the origin. By default, CloudFront tries 3
+							times to connect, but you can specify 1–3 (inclusive). For more
+							information, see <a href="./DownloadDistValuesOrigin.html#origin-connection-attempts">Connection attempts</a>.</p>
+						<p>For a custom origin (including an Amazon S3 bucket that’s configured with
+							static website hosting), this setting also affects the number of times
+							that CloudFront attempts to get a response from the origin in the case of an
+							origin response timeout.</p>
+					</dd>
+				
+					<dt><b><span class="term">Origin response timeout</span></b></dt>
+					<dd>
+						
+						<p>The origin response
+							timeout,
+							also known as the origin read timeout,
+							
+							affects how long CloudFront waits to receive a response (or to receive the
+							complete response) from the origin. By default, CloudFront waits for 30
+							seconds, but you can specify 1–120 seconds (inclusive). For more
+							information, see <a href="./DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout">Response timeout</a>.</p>
+					</dd>
+				</dl></div>
+			 
+				<h3 id="controlling-attempts-and-timeouts-how-to">How to change these settings</h3>
+			 
+			<p><b>To change these settings in the <a href="https://console.aws.amazon.com/cloudfront/v4/home" rel="noopener noreferrer" target="_blank"><span>CloudFront
+				console</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></b></p>
+			<div class="itemizedlist">
+				 
+				 
+			<ul class="itemizedlist"><li class="listitem">
+					<p>For a new origin or a new distribution, you specify these values when you
+						create the resource.</p>
+				</li><li class="listitem">
+					<p>For an existing origin in an existing distribution, you specify these
+						values when you edit the origin.</p>
+				</li></ul></div>
+			<p>For more information, see <a href="./distribution-web-values-specify.html">All distribution settings reference</a>.</p>
+		 
+			<h2 id="concept_origin_groups.lambda">Use origin failover with Lambda@Edge functions</h2>
+			<p>You can use Lambda@Edge functions with CloudFront distributions that you’ve set up with
+				origin groups. To use a Lambda function, specify it in an <a href="./lambda-cloudfront-trigger-events.html">origin request or origin response
+					trigger</a> for an origin group when you create the cache behavior. When you
+				use a Lambda@Edge function with an origin group, the function can be triggered twice
+				for a single viewer request. For example, consider this scenario:</p>
+			<div class="orderedlist">
+				 
+				 
+				 
+				 
+			<ol><li>
+					<p>You create a Lambda@Edge function with an origin request trigger.</p>
+				</li><li>
+					<p>The Lambda function is triggered once when CloudFront sends a request to the
+						primary origin (on a cache miss).</p>
+				</li><li>
+					<p>The primary origin responds with an HTTP status code that’s configured for
+						failover.</p>
+				</li><li>
+					<p>The Lambda function is triggered again when CloudFront sends the same request to
+						the secondary origin.</p>
+				</li></ol></div>
+			<p>The following diagram illustrates how origin failover works when you include a
+				Lambda@Edge function in an origin request or response trigger.</p>
+			<div class="mediaobject">
+				 
+					<img src="/images/AmazonCloudFront/latest/DeveloperGuide/images/origingroups-with-lambda-edge.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="How origin failover works with Lambda@Edge functions" style="max-width:100%" />
+				 
+				 
+			</div>
+			<p>For more information about using Lambda@Edge triggers, see <a href="./lambda-edge-add-triggers.html">Add triggers for a Lambda@Edge function</a>.</p>
+			<p>For more information about managing DNS failover, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-configuring.html">Configuring
+					DNS failover</a> in the <em>Amazon Route 53 Developer
+				Guide</em>.</p>
+		 
+			<h2 id="concept_origin_groups.custom-error">Use custom error pages with origin failover</h2>
+			<p>You can use custom error pages with origin groups similarly to how you use them
+				with origins that are not set up for origin failover. </p>
+			<p>When you use origin failover, you can configure CloudFront to return a custom error page
+				for the primary or secondary origin (or both):</p>
+			<div class="itemizedlist">
+				 
+				 
+			<ul class="itemizedlist"><li class="listitem">
+					<p><b>Return a custom error page for the primary
+							origin</b> – If the primary origin returns an HTTP status code
+						that’s not configured for failover, CloudFront returns the custom error page to
+						viewers.</p>
+				</li><li class="listitem">
+					<p><b>Return a custom error page for the secondary
+							origin</b> – If CloudFront receives a failure status code from the
+						secondary origin, CloudFront returns the custom error page.</p>
+				</li></ul></div>
+			<p>For more information about using custom error pages with CloudFront, see <a href="./GeneratingCustomErrorResponses.html">Generate custom error responses</a>.</p>
+		<awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./origin-shield.html">Use Origin Shield</div><div id="next" class="next-link" accesskey="n" href="./Expiration.html">Manage cache expiration</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=CloudFront&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=CloudFront&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

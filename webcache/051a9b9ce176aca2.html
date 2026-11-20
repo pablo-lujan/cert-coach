@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Configure destination settings - Amazon Data Firehose</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="create-destination" /><meta name="default_state" content="create-destination" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.md" title="Markdown version" /><meta name="description" content="Learn how to configure the destination settings for your Firehose stream based on different destinations." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Data Firehose" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="This is official Amazon Web Services (AWS) documentation for Amazon Data Firehose. Amazon Data Firehose is the easiest way to load streaming data into AWS. It can capture, transform, and load streaming data into Amazon Managed Service for Apache Flink, Amazon Simple Storage Service (Amazon S3), Amazon Redshift, and Amazon OpenSearch Service, enabling near real-time analytics with existing business intelligence tools and dashboards you’re already using today. Amazon Data Firehose is a fully managed service that automatically scales to match the throughput of your data and requires no ongoing administration. It can also batch, compress, and encrypt the data before loading it, minimizing the amount of storage used at the destination and increasing security. This guide provides a conceptual overview of Amazon Data Firehose and includes detailed instructions for using the service." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/firehose/latest/dev/create-destination.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/firehose/latest/dev/create-destination.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/firehose/latest/dev/create-destination.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/firehose/latest/dev/create-destination.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/firehose/latest/dev/create-destination.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/firehose/latest/dev/create-destination.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/firehose/latest/dev/create-destination.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/firehose/latest/dev/create-destination.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/firehose/latest/dev/create-destination.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/firehose/latest/dev/create-destination.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/firehose/latest/dev/create-destination.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/firehose/latest/dev/create-destination.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/firehose/latest/dev/create-destination.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/firehose/latest/dev/create-destination.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/firehose/latest/dev/create-destination.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/firehose/latest/dev/create-destination.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/firehose/latest/dev/create-destination.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/firehose/latest/dev/create-destination.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/firehose/latest/dev/create-destination.html" hreflang="x-default" /><meta name="feedback-item" content="Firehose" /><meta name="this_doc_product" content="Amazon Data Firehose" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'firehose'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Configure destination settings" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="create-destination.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Configure destination settings - Amazon Data Firehose</title><meta name="pdf" content="/pdfs/firehose/latest/dev/firehose-dg.pdf#create-destination" /><meta name="rss" content="akf-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAlzNnJ8YlTgK0QRrL6ikdrg" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Firehose&amp;topic_url=https://docs.aws.amazon.com/en_us/firehose/latest/dev/create-destination.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/firehose/latest/dev/create-destination.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/firehose/latest/dev/create-destination.html" /><meta name="keywords" content="Firehose,Amazon Data Firehose,Firehose stream,Firehose streams,AWS,Create Firehose stream,Uninterrupted data delivery,Firehose stream configurations,Firehose stream destination selection,Defining data input,Firehose stream source configuration,Configure Firehose stream,Configure record transformation,S3 backup,Buffering hints,Transform source records with AWS Lambda,Destination,Splunk,Snowflake,New line delimiter,Multi-record deaggregation,Amazon S3 bucket prefix,Retry duration,AUthentication" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon Data Firehose",
+        "item" : "https://docs.aws.amazon.com/firehose/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/firehose/latest/dev"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Tutorial: Create a Firehose stream from console",
+        "item" : "https://docs.aws.amazon.com/firehose/latest/dev/basic-create.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Configure destination settings",
+        "item" : "https://docs.aws.amazon.com/firehose/latest/dev/basic-create.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/firehose/latest/dev/firehose-dg.pdf#create-destination" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/firehose/index.html">Amazon Data Firehose</a><a href="what-is-this-service.html">Developer Guide</a></div><div id="page-toc-src"><a href="#create-destination-s3">Configure destination settings for Amazon S3</a><a href="#create-destination-iceberg">Configure destination settings for Apache Iceberg Tables</a><a href="#create-destination-redshift">Configure destination settings for Amazon Redshift</a><a href="#create-destination-elasticsearch">Configure destination settings for OpenSearch Service</a><a href="#create-destination-opensearch-serverless">Configure destination settings for OpenSearch Serverless</a><a href="#create-destination-http">Configure destination settings for HTTP Endpoint</a><a href="#create-destination-datadog">Configure destination settings for Datadog</a><a href="#create-destination-grafana-cloud">Configure destination settings for Grafana Cloud</a><a href="#create-destination-honeycomb">Configure destination settings for Honeycomb</a><a href="#create-destination-coralogix">Configure destination settings for Coralogix</a><a href="#create-destination-dynatrace">Configure destination settings for Dynatrace (Classic cloud platform)</a><a href="#create-destination-dynatrace-ncp">Configure destination settings for Dynatrace (New cloud platform)</a><a href="#create-destination-logicmonitor">Configure destination settings for LogicMonitor</a><a href="#create-destination-logz">Configure destination settings for Logz.io</a><a href="#create-destination-mongodb">Configure destination settings for MongoDB Atlas</a><a href="#create-destination-new-relic">Configure destination settings for New Relic</a><a href="#create-destination-snowflake">Configure destination settings for Snowflake</a><a href="#create-destination-splunk">Configure destination settings for Splunk</a><a href="#create-destination-splunk-cloud">Configure destination settings for Splunk Observability Cloud</a><a href="#create-destination-sumo-logic">Configure destination settings for Sumo Logic</a><a href="#create-destination-elastic">Configure destination settings for Elastic</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="create-destination">Configure destination settings</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>This section describes the settings that you must configure for your Firehose stream based on
+        the destination you select. </p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#create-destination-s3">Configure destination settings for Amazon S3</a></p></li><li><p><a href="#create-destination-iceberg">Configure destination settings for Apache Iceberg Tables</a></p></li><li><p><a href="#create-destination-redshift">Configure destination settings for Amazon Redshift</a></p></li><li><p><a href="#create-destination-elasticsearch">Configure destination settings for OpenSearch Service</a></p></li><li><p><a href="#create-destination-opensearch-serverless">Configure destination settings for OpenSearch Serverless</a></p></li><li><p><a href="#create-destination-http">Configure destination settings for HTTP Endpoint</a></p></li><li><p><a href="#create-destination-datadog">Configure destination settings for Datadog</a></p></li><li><p><a href="#create-destination-grafana-cloud">Configure destination settings for Grafana Cloud</a></p></li><li><p><a href="#create-destination-honeycomb">Configure destination settings for Honeycomb</a></p></li><li><p><a href="#create-destination-coralogix">Configure destination settings for Coralogix</a></p></li><li><p><a href="#create-destination-dynatrace">Configure destination settings for Dynatrace (Classic cloud platform)</a></p></li><li><p><a href="#create-destination-dynatrace-ncp">Configure destination settings for Dynatrace (New cloud platform)</a></p></li><li><p><a href="#create-destination-logicmonitor">Configure destination settings for LogicMonitor</a></p></li><li><p><a href="#create-destination-logz">Configure destination settings for Logz.io</a></p></li><li><p><a href="#create-destination-mongodb">Configure destination settings for MongoDB Atlas</a></p></li><li><p><a href="#create-destination-new-relic">Configure destination settings for New Relic</a></p></li><li><p><a href="#create-destination-snowflake">Configure destination settings for Snowflake</a></p></li><li><p><a href="#create-destination-splunk">Configure destination settings for Splunk</a></p></li><li><p><a href="#create-destination-splunk-cloud">Configure destination settings for Splunk Observability Cloud</a></p></li><li><p><a href="#create-destination-sumo-logic">Configure destination settings for Sumo Logic</a></p></li><li><p><a href="#create-destination-elastic">Configure destination settings for Elastic</a></p></li></ul></div>
+        <h2 id="create-destination-s3">Configure destination settings for Amazon S3</h2>
+
+        <p>You must specify the following settings in order to use Amazon S3 as the destination for
+            your Firehose stream.</p>
+        <div class="procedure"><ul><li>
+                <p>Enter values for the following fields.</p>
+                <div class="variablelist">
+                     
+                     
+                
+                     
+                     
+                     
+            
+                     
+                     
+                     
+                    
+                    
+                     
+                    
+                     
+
+                 
+
+                     
+                     
+                     
+                    
+                   
+                <dl>
+                        <dt><span class="term">
+                            <b>S3 bucket</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose an S3 bucket that you own where the streaming data should
+                                be delivered. You can create a new S3 bucket or choose an existing
+                                one.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>New line delimiter</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can configure your Firehose stream to add a new line delimiter
+                                between records in objects that are delivered to Amazon S3. To do so,
+                                choose <b>Enabled</b>. To not add a new line delimiter
+                                between records in objects that are delivered to Amazon S3, choose
+                                    <b>Disabled</b>. If you plan to use Athena to
+                                query S3 objects with aggregated records, enable this option.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Dynamic partitioning</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose <b>Enabled</b> to enable and configure
+                                dynamic partitioning. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Multi record deaggregation</b>
+                        </span></dt>
+                        <dd>
+                            <p>This is the process of parsing through the records in the
+                                Firehose stream and separating them based either on valid JSON or on the
+                                specified new line delimiter.</p>
+                            <p>If you aggregate multiple events, logs, or records into a single
+                                PutRecord and PutRecordBatch API call, you can still enable and
+                                configure dynamic partitioning. With aggregated data, when you
+                                enable dynamic partitioning, Amazon Data Firehose parses the records and looks
+                                for multiple valid JSON objects within each API call. When the
+                                Firehose stream is configured with Kinesis Data Stream as a source, you
+                                can also use the built-in aggregation in the Kinesis Producer
+                                Library (KPL). Data partition functionality is executed after data
+                                is de-aggregated. Therefore, each record in each API call can be
+                                delivered to different Amazon S3 prefixes. You can also leverage the
+                                Lambda function integration to perform any other deaggregation or
+                                any other transformation before the data partitioning
+                                functionality.</p>
+                            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>If your data is aggregated, dynamic partitioning can be
+                                    applied only after data deaggregation is performed. So if you
+                                    enable dynamic partitioning to your aggregated data, you must
+                                    choose <b>Enabled</b> to enable multi record
+                                    deaggregation. </p></div></div>
+
+                            <p>Firehose stream performs the following processing steps in the
+                                following order: KPL (protobuf) deaggregation, JSON or delimiter
+                                deaggregation, Lambda processing, data partitioning, data format
+                                conversion, and Amazon S3 delivery.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Multi record deaggregation type</b>
+                        </span></dt>
+                        <dd>
+                            <p>If you enabled multi record deaggregation, you must specify the
+                                method for Firehose to deaggregate your data. Use the drop-down menu to
+                                choose either <b>JSON</b> or
+                                    <b>Delimited</b>. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Inline parsing</b>
+                        </span></dt>
+                        <dd>
+                            <p>This is one of the supported mechanisms to dynamically partition
+                                your data that is bound for Amazon S3. To use inline parsing for dynamic
+                                partitioning of your data, you must specify data record parameters
+                                to be used as partitioning keys and provide a value for each
+                                specified partitioning key. Choose <b>Enabled</b> to
+                                enable and configure inline parsing.</p>
+                            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>If you specified an AWS Lambda function in the steps above
+                                    for transforming your source records, you can use this function
+                                    to dynamically partition your data that is bound to S3 and you
+                                    can still create your partitioning keys with inline parsing.
+                                    With dynamic partitioning, you can use either inline parsing or
+                                    your AWS Lambda function to create your partitioning keys. Or
+                                    you can use both inline parsing and your AWS Lambda function
+                                    at the same time to create your partitioning keys. </p></div></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Dynamic partitioning keys</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can use the <b>Key</b> and
+                                    <b>Value</b> fields to specify the data record
+                                parameters to be used as dynamic partitioning keys and jq queries to
+                                generate dynamic partitioning key values. Firehose
+                                supports jq 1.6 only. You can specify up to 50 dynamic partitioning
+                                keys. You must enter valid jq expressions for your dynamic
+                                partitioning key values in order to successfully configure dynamic
+                                partitioning for your Firehose stream.</p>
+                            
+                        </dd>
+
+                     
+                        <dt><span class="term">
+                            <b>S3 bucket prefix</b>
+                        </span></dt>
+                        <dd>
+                            <p>When you enable and configure dynamic partitioning, you must
+                                specify the S3 bucket prefixes to which Amazon Data Firehose is to
+                                deliver partitioned data.</p>
+                            <p>In order for dynamic partitioning to be configured correctly, the
+                                number of the S3 bucket prefixes must be identical to the number of
+                                the specified partitioning keys.</p>
+                            <p> You can partition your source data with inline parsing or with
+                                your specified AWS Lambda function. If you specified an AWS
+                                Lambda function to create partitioning keys for your source data,
+                                you must manually type in the S3 bucket prefix value(s) using the
+                                following format: "partitionKeyFromLambda:keyID". If you are using
+                                inline parsing to specify the partitioning keys for your source
+                                data, you can either manually type in the S3 bucket preview values
+                                using the following format: "partitionKeyFromQuery:keyID" or you can
+                                choose the <b>Apply dynamic partitioning keys</b>
+                                button to use your dynamic partitioning key/value pairs to
+                                auto-generate your S3 bucket prefixes. While partitioning your data
+                                with either inline parsing or AWS Lambda, you can also use the
+                                following expression forms in your S3 bucket prefix:
+                                !<span>{</span>namespace:value}, where namespace can be either
+                                partitionKeyFromQuery or partitionKeyFromLambda. </p>
+                            
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>S3 bucket and S3 error output prefix time zone</b>
+                        </span></dt>
+                        <dd><p>Choose a time zone that you want to use for date and time in 
+                            <a href="./s3-prefixes.html">custom prefixes for Amazon S3 objects</a>. By default, Firehose adds a time prefix in UTC. 
+                            You can change the time zone used in S3 prefixes if you want to use different time zone. </p>         
+                        </dd>
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.
+                            </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>S3 compression</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose GZIP, Snappy, Zip, or Hadoop-Compatible Snappy data
+                                compression, or no data compression. Snappy, Zip, and
+                                Hadoop-Compatible Snappy compression is not available for
+                                Firehose streams with Amazon Redshift as the destination. </p></dd>
+                        <dt><span class="term"><b>S3 file extension format (optional)</b></span></dt>
+                        <dd><p>Specify a file extension format for objects delivered to Amazon S3 destination bucket. If you enable this feature, specified file extension will override default file extensions appended by Data Format Conversion or S3 compression features such as .parquet or .gz. Make sure if you configured the right file extension when you use this feature with Data Format Conversion or S3 compression. File extension must start with a period (.) and can contain allowed characters: 0-9a-z!-_.*‘(). 
+                            File extension cannot exceed 128 characters.</p></dd>
+
+                     
+                        <dt><span class="term"><b>S3 encryption</b></span></dt>
+                        <dd><p>Firehose supports Amazon S3 server-side encryption with AWS Key Management Service (SSE-KMS) for encrypting delivered data in Amazon S3. 
+                            You can choose to use the default encryption type specified in the destination S3 bucket or to encrypt with a key from the list of AWS KMS keys that you own. 
+                            If you encrypt the data with AWS KMS keys, you can use either the default AWS managed key (aws/s3) or a customer managed key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">Protecting Data Using Server-Side Encryption with AWS KMS-Managed Keys
+                                (SSE-KMS)</a>. </p></dd>
+                    </dl></div>
+            </li></ul></div>
+     
+    <h2 id="create-destination-iceberg">Configure destination settings for Apache Iceberg Tables</h2>
+    
+    <p>Firehose supports Apache Iceberg Tables as a destination in all <a href="https://docs.aws.amazon.com/glossary/latest/reference/glos-chap.html?icmpid=docs_homepage_addtlrcs#region">AWS Regions</a> except China Regions, AWS GovCloud (US) Regions, Asia Pacific (Taipei),
+            Asia Pacific (Malaysia), Asia Pacific (New Zealand), and Mexico (Central).</p>
+    <p>For more information on Apache Iceberg Tables as your destination, see  <a href="./apache-iceberg-destination.html">Deliver data to Apache Iceberg Tables with Amazon Data Firehose</a>.</p>
+        
+       
+    
+ 
+        <h2 id="create-destination-redshift">Configure destination settings for Amazon Redshift</h2>
+
+        <p>This section describes settings for using Amazon Redshift as your Firehose stream
+            destination.</p>
+        <p>Choose either of the following procedures based on whether you have an Amazon Redshift
+            provisioned cluster or an Amazon Redshift Serverless workgroup.</p>
+
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><a href="#create-destination-redshift-provisioned">Amazon Redshift Provisioned Cluster</a></p>
+            </li><li class="listitem">
+                <p><a href="#create-destination-redshift-serverless">Configure destination settings for Amazon Redshift Serverless workgroup</a></p>
+                <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Firehose can't write to Amazon Redshift clusters that use enhanced VPC routing.</p></div></div>
+            </li></ul></div>
+
+         
+            <h3 id="create-destination-redshift-provisioned">Amazon Redshift Provisioned Cluster</h3>
+
+            <p>This section describes settings for using Amazon Redshift provisioned cluster as your
+                Firehose stream destination.</p>
+            <div class="procedure"><ul><li>
+                    <p>Enter values for the following fields:</p>
+                    <div class="variablelist">
+
+                         
+                         
+                         
+                         
+                         
+                         
+                         
+
+                         
+                         
+                         
+
+                         
+
+                         
+                         
+                         
+                        
+
+                    <dl>
+                            <dt><span class="term">
+                                <b>Cluster</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift cluster to which S3 bucket data is copied. Configure
+                                    the Amazon Redshift cluster to be publicly accessible and unblock Amazon Data Firehose IP
+                                    addresses. For more information, see <a href="./controlling-access.html#using-iam-rs">Grant Firehose access to an Amazon Redshift destination</a>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Authentication</b>
+                            </span></dt>
+                            <dd>
+                                <p>You can either choose to enter the username/password directly
+                                    or retrieve the secret from AWS Secrets Manager to access the Amazon Redshift
+                                    cluster.</p>
+                                <div class="itemizedlist">
+                                     
+                                     
+                                     
+                                <ul class="itemizedlist"><li class="listitem">
+                                        <p><b>User name</b></p>
+                                        <p>Specify an Amazon Redshift user with permissions to access the
+                                            Amazon Redshift cluster. This user must have the Amazon Redshift
+                                                <code class="code">INSERT</code> permission for copying data from
+                                            the S3 bucket to the Amazon Redshift cluster.</p>
+                                        
+                                    </li><li class="listitem"><p><b>Password</b>
+                                    </p>
+                                        <p>Specify the password for the user that has permissions
+                                            to access the cluster.</p></li><li class="listitem">
+                                        <p><b>Secret</b></p>
+                                        <p>Select a secret from AWS Secrets Manager that contains the
+                                            credentials for the Amazon Redshift cluster. If you do not see your
+                                            secret in the drop-down list, create one in AWS Secrets Manager
+                                            for your Amazon Redshift credentials. For more information, see
+                                                <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                    </li></ul></div>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Database</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift database to where the data is copied.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Table</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift table to where the data is copied.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Columns</b>
+                            </span></dt>
+                            <dd>
+                                <p>(Optional) The specific columns of the table to which the data
+                                    is copied. Use this option if the number of columns defined in
+                                    your Amazon S3 objects is less than the number of columns within the
+                                    Amazon Redshift table. </p>
+                            </dd>
+                         
+                            <dt id="redshift-s3-bucket"><span class="term">
+                                <b>Intermediate S3 destination</b>
+                            </span></dt>
+                            <dd>
+                                <p>Firehose delivers your data to your S3 bucket first and then
+                                    issues an Amazon Redshift <b>COPY</b> command to load the data
+                                    into your Amazon Redshift cluster. Specify an S3 bucket that you own where
+                                    the streaming data should be delivered. Create a new S3 bucket,
+                                    or choose an existing bucket that you own.</p>
+                                <p>Firehose doesn't delete the data from your S3 bucket after
+                                    loading it to your Amazon Redshift cluster. You can manage the data in your
+                                    S3 bucket using a lifecycle configuration. For more information,
+                                    see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html">Object
+                                        Lifecycle Management</a> in the
+                                        <em>Amazon Simple Storage Service User Guide</em>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Intermediate S3 prefix</b>
+                            </span></dt>
+                            <dd>
+                                <p>(Optional) To use the default prefix for Amazon S3 objects, leave
+                                    this option blank. Firehose automatically uses a prefix in
+                                        "<code class="code">YYYY/MM/dd/HH</code>" UTC time format for delivered
+                                    Amazon S3 objects. You can add to the start of this prefix. For more
+                                    information, see <a href="./s3-object-name.html">Configure Amazon S3 object name format</a>.</p>
+                            </dd>
+                         
+                            <dt id="redshift-copy-parameters"><span class="term">
+                                <b>COPY options</b>
+                            </span></dt>
+
+                            <dd>
+                                <p>Parameters that you can specify in the Amazon Redshift
+                                        <b>COPY</b> command. These might be required for
+                                    your configuration. For example, "<code class="code">GZIP</code>" is required
+                                    if Amazon S3 data compression is enabled. "<code class="code">REGION</code>" is
+                                    required if your S3 bucket isn't in the same AWS Region as
+                                    your Amazon Redshift cluster. For more information, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html">COPY</a> in the
+                                        <em>Amazon Redshift Database Developer Guide</em>.</p>
+                            </dd>
+                         
+                            <dt id="redshift-copy-command"><span class="term">
+                                <b>COPY command</b>
+                            </span></dt>
+
+                            <dd>
+                                <p>The Amazon Redshift <b>COPY</b> command. For more
+                                    information, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html">COPY</a> in the
+                                    <em>Amazon Redshift Database Developer Guide</em>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Retry duration</b>
+                            </span></dt>
+                            <dd>
+                                <p>Time duration (0–7200 seconds) for Firehose to retry if
+                                    data <b>COPY</b> to your Amazon Redshift cluster fails. Firehose
+                                    retries every 5 minutes until the retry duration ends. If you
+                                    set the retry duration to 0 (zero) seconds, Firehose does not retry
+                                    upon a <b>COPY</b> command failure.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Buffering hints</b>
+                            </span></dt>
+                            <dd>
+                                <p>Firehose buffers incoming data before delivering it to the
+                                    specified destination. The recommended buffer size for the
+                                    destination varies from service provider to service
+                                    provider.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>S3 compression</b>
+                            </span></dt>
+                            <dd>
+
+                                <p>Choose GZIP, Snappy, Zip, or Hadoop-Compatible Snappy data
+                                    compression, or no data compression. Snappy, Zip, and
+                                    Hadoop-Compatible Snappy compression is not available for
+                                    Firehose streams with Amazon Redshift as the destination. </p></dd>
+                            <dt><span class="term"><b>S3 file extension format (optional)</b></span></dt>
+                            <dd><p>S3 file extension format (optional) – Specify a file extension format for objects
+                                    delivered to Amazon S3 destination bucket. If you enable this
+                                    feature, specified file extension will override default file
+                                    extensions appended by Data Format Conversion or S3 compression
+                                    features such as .parquet or .gz. Make sure if you configured
+                                    the right file extension when you use this feature with Data
+                                    Format Conversion or S3 compression. File extension must start
+                                    with a period (.) and can contain allowed characters:
+                                    0-9a-z!-_.*‘(). File extension cannot exceed 128
+                                    characters.</p></dd>
+
+                         
+                            <dt><span class="term"><b>S3 encryption</b></span></dt>
+                            <dd><p>Firehose supports Amazon S3 server-side encryption with AWS Key Management Service (SSE-KMS) for encrypting delivered data in Amazon S3. 
+                                You can choose to use the default encryption type specified in the destination S3 bucket or to encrypt with a key from the list of AWS KMS keys that you own. 
+                                If you encrypt the data with AWS KMS keys, you can use either the default AWS managed key (aws/s3) or a customer managed key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">Protecting Data Using Server-Side Encryption with AWS KMS-Managed Keys
+                                    (SSE-KMS)</a>. </p></dd>
+                        </dl></div>
+                </li></ul></div>
+         
+
+         
+            <h3 id="create-destination-redshift-serverless">Configure destination settings for Amazon Redshift Serverless workgroup</h3>
+
+            <p>This section describes settings for using Amazon Redshift Serverless workgroup as your
+                Firehose stream destination.</p>
+            <div class="procedure"><ul><li>
+                    <p>Enter values for the following fields:</p>
+                    <div class="variablelist">
+
+                         
+                         
+                         
+                         
+                         
+                         
+                         
+
+                         
+                         
+                         
+
+                         
+
+                         
+                         
+                         
+                        
+
+                    <dl>
+                            <dt><span class="term">
+                                <b>Workgroup name</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift Serverless workgroup to which S3 bucket data is copied.
+
+                                    Configure the Amazon Redshift Serverless workgroup to be publicly accessible and
+                                    unblock the Firehose IP addresses. For more information, see the
+                                    Connect to a publicly accessible Amazon Redshift Serverless instance section in
+                                        <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-connecting.html">Connecting to Amazon Redshift Serverless</a> and also
+                                        <a href="./controlling-access.html#using-iam-rs">Grant Firehose access to an Amazon Redshift destination</a>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Authentication</b>
+                            </span></dt>
+                            <dd>
+
+                                <p>You can either choose to enter the username/password directly
+                                    or retrieve the secret from AWS Secrets Manager to access the Amazon Redshift Serverless
+                                    workgroup.</p>
+                           <div class="itemizedlist">
+                                
+                                
+                                     
+                           <ul class="itemizedlist"><li class="listitem">
+                                        <p><b>User name</b></p>
+                                            <p>Specify an Amazon Redshift user with permissions to access
+                                            the Amazon Redshift Serverless workgroup. This user must have the Amazon Redshift
+                                                <code class="code">INSERT</code> permission for copying data from
+                                            the S3 bucket to the Amazon Redshift Serverless workgroup.</p>
+                                      
+                                    </li><li class="listitem"><p><b>Password</b>
+                                        </p>
+                                        <p>Specify the password for the user that has permissions
+                                            to access the Amazon Redshift Serverless workgroup.</p></li><li class="listitem">
+                                        <p><b>Secret</b></p>
+                                        <p>Select a secret from AWS Secrets Manager that contains the
+                                            credentials for the Amazon Redshift Serverless workgroup. If you do not
+                                            see your secret in the drop-down list, create one in
+                                            AWS Secrets Manager for your Amazon Redshift credentials. For more
+                                            information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                    </li></ul></div>
+
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Database</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift database to where the data is copied.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Table</b>
+                            </span></dt>
+                            <dd>
+                                <p>The Amazon Redshift table to where the data is copied.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Columns</b>
+                            </span></dt>
+                            <dd>
+                                <p>(Optional) The specific columns of the table to which the data
+                                    is copied. Use this option if the number of columns defined in
+                                    your Amazon S3 objects is less than the number of columns within the
+                                    Amazon Redshift table. </p>
+                            </dd>
+                         
+                            <dt id="redshift-s3-bucket"><span class="term">
+                                <b>Intermediate S3 destination</b>
+                            </span></dt>
+                            <dd>
+                                <p>Amazon Data Firehose delivers your data to your S3 bucket first and then
+                                    issues an Amazon Redshift <b>COPY</b> command to load the data
+                                    into your Amazon Redshift Serverless workgroup. Specify an S3 bucket that you own
+                                    where the streaming data should be delivered. Create a new S3
+                                    bucket, or choose an existing bucket that you own.</p>
+                                <p>Firehose doesn't delete the data from your S3 bucket after
+                                    loading it to your Amazon Redshift Serverless workgroup. You can manage the data
+                                    in your S3 bucket using a lifecycle configuration. For more
+                                    information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html">Object
+                                        Lifecycle Management</a> in the
+                                        <em>Amazon Simple Storage Service User Guide</em>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Intermediate S3 prefix</b>
+                            </span></dt>
+                            <dd>
+                                <p>(Optional) To use the default prefix for Amazon S3 objects, leave
+                                    this option blank. Firehose automatically uses a prefix in
+                                        "<code class="code">YYYY/MM/dd/HH</code>" UTC time format for delivered
+                                    Amazon S3 objects. You can add to the start of this prefix. For more
+                                    information, see <a href="./s3-object-name.html">Configure Amazon S3 object name format</a>.</p>
+                            </dd>
+                         
+                            <dt id="redshift-copy-parameters"><span class="term">
+                                <b>COPY options</b>
+                            </span></dt>
+
+                            <dd>
+                                <p>Parameters that you can specify in the Amazon Redshift
+                                        <b>COPY</b> command. These might be required for
+                                    your configuration. For example, "<code class="code">GZIP</code>" is required
+                                    if Amazon S3 data compression is enabled. "<code class="code">REGION</code>" is
+                                    required if your S3 bucket isn't in the same AWS Region as
+                                    your Amazon Redshift Serverless workgroup. For more information, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html">COPY</a> in the
+                                        <em>Amazon Redshift Database Developer Guide</em>.</p>
+                            </dd>
+                         
+                            <dt id="redshift-copy-command"><span class="term">
+                                <b>COPY command</b>
+                            </span></dt>
+
+                            <dd>
+                                <p>The Amazon Redshift <b>COPY</b> command. For more
+                                    information, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_COPY.html">COPY</a> in the
+                                    <em>Amazon Redshift Database Developer Guide</em>.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Retry duration</b>
+                            </span></dt>
+                            <dd>
+                                <p>Time duration (0–7200 seconds) for Firehose to retry if
+                                    data <b>COPY</b> to your Amazon Redshift Serverless workgroup fails.
+                                    Firehose retries every 5 minutes until the retry duration ends. If
+                                    you set the retry duration to 0 (zero) seconds, Firehose does not
+                                    retry upon a <b>COPY</b> command failure.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>Buffering hints</b>
+                            </span></dt>
+                            <dd>
+                                <p>Firehose buffers incoming data before delivering it to the
+                                    specified destination. The recommended buffer size for the
+                                    destination varies from service provider to service
+                                    provider.</p>
+                            </dd>
+                         
+                            <dt><span class="term">
+                                <b>S3 compression</b>
+                            </span></dt>
+                            <dd>
+
+                                <p>Choose GZIP, Snappy, Zip, or Hadoop-Compatible Snappy data
+                                    compression, or no data compression. Snappy, Zip, and
+                                    Hadoop-Compatible Snappy compression is not available for
+                                    Firehose streams with Amazon Redshift as the destination. </p></dd>
+                            <dt><span class="term"><b>S3 file extension format (optional)</b></span></dt>
+                            <dd><p>S3 file extension format (optional) – Specify a file extension format for objects
+                                    delivered to Amazon S3 destination bucket. If you enable this
+                                    feature, specified file extension will override default file
+                                    extensions appended by Data Format Conversion or S3 compression
+                                    features such as .parquet or .gz. Make sure if you configured
+                                    the right file extension when you use this feature with Data
+                                    Format Conversion or S3 compression. File extension must start
+                                    with a period (.) and can contain allowed characters:
+                                    0-9a-z!-_.*‘(). File extension cannot exceed 128
+                                    characters.</p></dd>
+
+                         
+                            <dt><span class="term"><b>S3 encryption</b></span></dt>
+                            <dd><p>Firehose supports Amazon S3 server-side encryption with AWS Key Management Service (SSE-KMS) for encrypting delivered data in Amazon S3. 
+                                You can choose to use the default encryption type specified in the destination S3 bucket or to encrypt with a key from the list of AWS KMS keys that you own. 
+                                If you encrypt the data with AWS KMS keys, you can use either the default AWS managed key (aws/s3) or a customer managed key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">Protecting Data Using Server-Side Encryption with AWS KMS-Managed Keys
+                                    (SSE-KMS)</a>. </p></dd>
+                        </dl></div>
+                </li></ul></div>
+         
+
+
+
+     
+        <h2 id="create-destination-elasticsearch">Configure destination settings for OpenSearch Service</h2>
+
+
+        <p>Firehose supports Elasticsearch versions – 1.5, 2.3, 5.1, 5.3, 5.5, 5.6, as well
+            as all 6.*, 7.*, and 8.* versions. Firehose supports Amazon OpenSearch Service 2.x and 3.x.</p>
+        <p>This section describes options for using OpenSearch Service for your destination.</p>
+
+        <div class="procedure"><ul><li>
+                <p>Enter values for the following fields:</p>
+                <div class="variablelist">
+
+
+
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><b><span class="term">
+                            <b>OpenSearch Service domain</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>The OpenSearch Service domain to which your data is delivered.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Index</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>The OpenSearch Service index name to be used when indexing data to your OpenSearch Service
+                                cluster.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Index rotation</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>Choose whether and how often the OpenSearch Service index should be rotated. If
+                                index rotation is enabled, Amazon Data Firehose appends the corresponding
+                                timestamp to the specified index name and rotates. For more
+                                information, see <a href="./es-index-rotation.html">Configure index rotation for OpenSearch Service</a>.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Type</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>The OpenSearch Service type name to be used when indexing data to your OpenSearch Service
+                                cluster. For Elasticsearch 7.x and OpenSearch 1.x, there can be only
+                                one type per index. If you try to specify a new type for an existing
+                                index that already has another type, Firehose returns an error during
+                                runtime. </p>
+                            <p>For Elasticsearch 7.x, leave this field empty.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Retry duration</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>Time duration for Firehose to retry if an index request to
+                                OpenSearch fails. For retry duration, you can set any value
+                                between 0-7200 seconds. The default retry duration is 300 seconds.
+                                Firehose will retry multiple times with exponential back off until the
+                                retry duration expires.</p>
+                            <p>After the retry duration expires, Firehose delivers the data to Dead
+                                Letter Queue (DLQ), a configured S3 error bucket. For data delivered
+                                to DLQ, you have to re-drive the data back from configured S3 error
+                                bucket to OpenSearch destination. </p>
+                            <p>If you want to block Firehose stream from delivering data to DLQ due to
+                                downtime or maintenance of OpenSearch clusters, you can configure the
+                                retry duration to a higher value in seconds. You can increase the
+                                retry duration value above to 7200 seconds by contacting the <a href="https://aws.amazon.com/contact-us/" rel="noopener noreferrer" target="_blank"><span>AWS support</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. </p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>DocumentID type</b>
+                        </span></b></dt>
+                        <dd>
+
+                            <p>Indicates the method for setting up document ID. The supported
+                                methods are Firehose-generated document ID and OpenSearch Service-generated document
+                                ID. Firehose-generated document ID is the default option when the
+                                document ID value is not set. OpenSearch Service-generated document ID is the
+                                recommended option because it supports write-heavy operations,
+                                including log analytics and observability, consuming fewer CPU
+                                resources at the OpenSearch Service domain and thus, resulting in improved
+                                performance.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Destination VPC connectivity</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>If your OpenSearch Service domain is in a private VPC, use this section to
+                                specify that VPC. Also specify the subnets and subgroups that you
+                                want Amazon Data Firehose to use when it sends data to your OpenSearch Service domain. You
+                                can use the same security groups that the OpenSearch Service domain is using. If
+                                you specify different security groups, ensure that they allow
+                                outbound HTTPS traffic to the OpenSearch Service domain's security
+                                group. Also ensure that the OpenSearch Service domain's security group allows
+                                HTTPS traffic from the security groups that you specified when you
+                                configured your Firehose stream. If you use the same security group for
+                                both your Firehose stream and the OpenSearch Service domain, make sure the security
+                                group's inbound rule allows HTTPS traffic. For more information
+                                about security group rules, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html#SecurityGroupRules">Security group rules</a> in the Amazon VPC documentation.</p>
+                            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>When you specify subnets for delivering data to the destination in a private VPC, make sure you have enough number of free IP addresses in chosen subnets. If there is no available free IP address in a specified subnet, Firehose cannot create or add ENIs for the data delivery in the private VPC, and the delivery will be degraded or fail.</p></div></div>
+                        
+                        </dd>
+                    
+                        <dt><b><span class="term">Buffer hints</span></b></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-opensearch-serverless">Configure destination settings for OpenSearch Serverless</h2>
+
+
+        <p>This section describes options for using OpenSearch Serverless for your
+            destination.</p>
+        <div class="procedure"><ul><li>
+                <p>Enter values for the following fields:</p>
+                <div class="variablelist">
+
+
+
+                     
+                     
+
+                     
+
+
+                     
+
+                     
+                    
+                <dl>
+                        <dt><b><span class="term">
+                            <b>OpenSearch Serverless collection</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>The endpoint for a group of OpenSearch Serverless indexes to which
+                                your data is delivered.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Index</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>The OpenSearch Serverless index name to be used when indexing data
+                                to your OpenSearch Serverless collection.</p>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Destination VPC connectivity</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>If your OpenSearch Serverless collection is in a private VPC, use
+                                this section to specify that VPC. Also specify the subnets and
+                                subgroups that you want Amazon Data Firehose to use when it sends
+                                data to your OpenSearch Serverless collection.</p>
+                            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>When you specify subnets for delivering data to the destination in a private VPC, make sure you have enough number of free IP addresses in chosen subnets. If there is no available free IP address in a specified subnet,
+                                Firehose cannot create or add ENIs for the data delivery in the private VPC, and the delivery will be degraded or fail.</p></div></div>
+                        </dd>
+                    
+                        <dt><b><span class="term">
+                            <b>Retry duration</b>
+                        </span></b></dt>
+                        <dd>
+                            <p>Time duration for Firehose to retry if an index request to
+                                OpenSearch Serverless fails. For retry duration, you can set any
+                                value between 0-7200 seconds. The default retry duration is 300
+                                seconds. Firehose will retry multiple times with exponential back off
+                                until the retry duration expires.</p>
+                            <p>After the retry duration expires, Firehose delivers the data to Dead
+                                Letter Queue (DLQ), a configured S3 error bucket. For data delivered
+                                to DLQ, you have to re-drive the data back from configured S3 error
+                                bucket to OpenSearch Serverless destination. </p>
+                            <p>If you want to block Firehose stream from delivering data to DLQ due to
+                                downtime or maintenance of OpenSearch Serverless clusters, you can
+                                configure the retry duration to a higher value in seconds. You can
+                                increase the retry duration value above to 7200 seconds by
+                                contacting the <a href="https://aws.amazon.com/contact-us/" rel="noopener noreferrer" target="_blank"><span>AWS
+                                    support</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. </p>
+                        </dd>
+                    
+                        <dt><b><span class="term">Buffer hints</span></b></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-http">Configure destination settings for HTTP Endpoint</h2>
+        <p>This section describes options for using <b>HTTP endpoint</b> for your
+            destination.</p>
+        <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>If you choose an HTTP endpoint as your destination, review and follow the
+                instructions in <a href="./httpdeliveryrequestresponse.html">Understand HTTP endpoint delivery request and response specifications</a>.</p></div></div>
+
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+                     
+                     
+                    
+                     
+                   
+                     
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint name - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify a user friendly name for the HTTP endpoint. For example,
+                                    <code class="code">My HTTP Endpoint Destination</code>.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following format:
+                                    <code class="code">https://xyz.httpendpoint.com</code>. The URL must be an
+                                HTTPS URL.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the access key directly or retrieve
+                                the secret from AWS Secrets Manager to access the HTTP endpoint.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>(Optional) Access key</b>
+                                    </p>
+                                    <p>Contact the endpoint owner if you need to obtain the
+                                        access key to enable data delivery to their endpoint from
+                                        Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the access
+                                        key for the HTTP endpoint. If you do not see your secret in
+                                        the drop-down list, create one in AWS Secrets Manager for the access
+                                        key. For more information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>For the HTTP endpoint destinations, if you are seeing 413
+                                    response codes from the destination endpoint in CloudWatch Logs,
+                                    lower the buffering hint size on your Firehose stream and try
+                                    again.</p></div></div>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-datadog">Configure destination settings for Datadog</h2>
+        <p>This section describes options for using <b>Datadog</b> for your
+            destination. For more information about Datadog, see <a href="https://docs.datadoghq.com/integrations/amazon_web_services/" rel="noopener noreferrer" target="_blank"><span>https://docs.datadoghq.com/integrations/amazon_web_services/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields.</p>
+                <div class="variablelist">
+
+                     
+                    
+                     
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose where you want to send data from one of the following
+                                options in the drop-down menu.</p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p><b>Datadog logs - US1</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog logs - US3</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog logs - US5</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog logs - AP1</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog logs - EU</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog logs - GOV</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog metrics - US</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog metrics - US5</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog metrics - AP1</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog metrics - EU</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - US1</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - US3</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - US5</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - AP1</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - EU</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Datadog configurations - US
+                                        GOV</b></p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access Datadog.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                    </p>
+                                    <p>Contact Datadog to obtain the API key that you need to
+                                        enable data delivery to this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for Datadog. If you do not see your secret in the drop-down
+                                        list, create one in AWS Secrets Manager. For more information, see
+                                            <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-grafana-cloud">Configure destination settings for Grafana Cloud</h2>
+        <p>This section describes options for using <b>Grafana Cloud</b> for your
+            destination.</p>
+        <p>Both the HTTP endpoint URL format and the API key scopes that are required depend on
+            the type of data that you send. For instructions on configuring the connection, see the
+            following documentation on the Grafana website:</p>
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Metrics data – <a href="https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/metric-streams/" rel="noopener noreferrer" target="_blank"><span>Amazon CloudWatch metric streams</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></p>
+            </li><li class="listitem">
+                <p>Logs data – <a href="https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/logs/firehose-logs/config-firehose-logs/" rel="noopener noreferrer" target="_blank"><span>Amazon Data Firehose logs</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></p>
+            </li></ul></div>
+        <div class="procedure"><ul><li>
+                <p>Choose options to use Grafana Cloud as the destination for your
+                    Firehose stream.</p>
+                <div class="variablelist">
+                     
+
+                     
+                     
+                     
+
+                     
+                     
+                     
+
+                <dl>
+                        <dt><span class="term">
+                            <b>Ingestion type</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose to deliver <b>Metrics</b> or <b>Logs</b> (default) to Grafana Cloud for further analysis and processing.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint. The format of the URL
+                                depends on the type of data that you send.</p>
+                            <p>For metrics data, use the following format.</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight">https://aws-metric-streams-<code class="replaceable">MIMIR_CELL_ID</code>.<code class="replaceable">DOMAIN</code>/aws-metrics/api/v1/push</code></pre>
+                            <p>For logs data, use the following format.</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight">https://aws-<code class="replaceable">LOKI_CELL_ID</code>.grafana.net/aws-logs/api/v1/push</code></pre>
+                            <p>For instructions on determining the values for your Grafana
+                                    Cloud account, see the Grafana connection
+                                documentation for the type of data that you send.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access Grafana
+                                    Cloud.</p>
+                            <div class="itemizedlist">
+
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Generate the API key in Grafana Cloud that
+                                        you need to enable data delivery to this endpoint from
+                                            Firehose. The scopes that the API key requires depend on
+                                        the type of data that you send. For instructions on
+                                        generating the API key, see the Grafana
+                                        connection documentation for the type of data that you
+                                        send.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for Grafana Cloud. If you do not see your
+                                        secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose whether you want to enable content encoding to compress the
+                                body of the request. Amazon Data Firehose uses content encoding to compress the
+                                body of a request before sending it to the destination. When
+                                enabled, the content is compressed in the <b>GZIP</b>
+                                format.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Firehose sends data to the HTTP endpoint, either
+                                during the initial attempt or after retrying, it restarts the
+                                acknowledgement timeout counter and waits for an acknowledgement
+                                from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+
+                        </dd>
+                     
+                        <dt><span class="term"><b>Buffering hints</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it to the
+                                specified destination. The buffer hints include the buffer size and
+                                interval for your streams. The recommended buffer size for the
+                                destination varies according to the service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-honeycomb">Configure destination settings for Honeycomb</h2>
+        <p>This section describes options for using <b>Honeycomb</b> for your
+            destination. For more information about Honeycomb, see <a href="https://docs.honeycomb.io/getting-data-in/metrics/aws-cloudwatch-metrics/ " rel="noopener noreferrer" target="_blank"><span>https://docs.honeycomb.io/getting-data-in/metrics/aws-cloudwatch-metrics/
+            </span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                    
+                     
+                  
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>Honeycomb Kinesis endpoint</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following format:
+                                https://api.honeycomb.io/1/kinesis_events/<span>{</span><span>{</span>dataset}} </p>
+
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access Honeycomb.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Contact Honeycomb to obtain the API key that you need to
+                                        enable data delivery to this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for Honeycomb. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> to enable content encoding of your
+                                request. This is the recommended option for the Honeycomb
+                                destination.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-coralogix">Configure destination settings for Coralogix</h2>
+        <p>This section describes options for using <b>Coralogix</b> for your
+            destination. For more information about Coralogix, see <a href="https://coralogix.com/docs/guide-first-steps-coralogix/" rel="noopener noreferrer" target="_blank"><span>Get Started with Coralogix</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose the HTTP endpoint URL from the following options in the
+                                drop down menu:</p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p><b>Coralogix - US</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Coralogix - SINGAPORE</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Coralogix - IRELAND</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Coralogix - INDIA</b></p>
+                                </li><li class="listitem">
+                                    <p><b>Coralogix - STOCKHOLM</b></p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the private key directly or
+                                retrieve the secret from AWS Secrets Manager to access Coralogix.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>Private key</b>
+                                    </p>
+                                    <p>Contact Coralogix to obtain the private key that you need
+                                        to enable data delivery to this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the private
+                                        key for Coralogix. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> to enable content encoding of your
+                                request. This is the recommended option for the Coralogix
+                                destination.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>applicationName: the environment where you are running
+                                        Data Firehose</p>
+                                </li><li class="listitem">
+                                    <p>subsystemName: the name of the Data Firehose
+                                        integration</p>
+                                </li><li class="listitem">
+                                    <p>computerName: the name of the Firehose stream in
+                                        use</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it to the
+                                specified destination. The recommended buffer size for the
+                                destination varies based on the service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-dynatrace">Configure destination settings for Dynatrace (Classic cloud platform)</h2>
+        <p>This section describes options for using <b>Dynatrace (Classic cloud platform)</b> for your
+            destination. For more information, see <a href="https://www.dynatrace.com/support/help/technology-support/cloud-platforms/amazon-web-services/integrations/cloudwatch-metric-streams/" rel="noopener noreferrer" target="_blank"><span>https://www.dynatrace.com/support/help/technology-support/cloud-platforms/amazon-web-services/integrations/cloudwatch-metric-streams/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Choose options to use Dynatrace (Classic cloud platform) as the destination for your Firehose stream.</p>
+                <div class="variablelist">
+                     
+
+                     
+                     
+                    
+                     
+                     
+
+                     
+                     
+                    
+                     
+
+                <dl>
+                        <dt><span class="term">
+                            <b>Ingestion type</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose whether you want to deliver <b>Metrics</b> or
+                                    <b>Logs</b> (default) in Dynatrace for further
+                                analysis and processing.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose the HTTP endpoint URL (<b>Dynatrace US</b>,
+                                    <b>Dynatrace EU</b>, or <b>Dynatrace
+                                    Global</b>) from the drop-down menu.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+
+                            <p>You can either choose to enter the API token directly or retrieve
+                                the secret from AWS Secrets Manager to access Dynatrace.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API token</b>
+                                    </p>
+                                    <p>Generate the Dynatrace API token that you need to enable
+                                        data delivery to this endpoint from Firehose. For more
+                                        information, see <a href="https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication" rel="noopener noreferrer" target="_blank"><span>Dynatrace API - Tokens and
+                                        authentication</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API token
+                                        for Dynatrace. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>API URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Provide the API URL of your Dynatrace environment.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose whether you want to enable content encoding to compress
+                                body of the request. Amazon Data Firehose uses content encoding to compress the
+                                body of a request before sending it to the destination. When
+                                enabled, the content it compressed in the <b>GZIP</b>
+                                format.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Firehose sends data to the HTTP endpoint, either
+                                during the initial attempt or after retrying, it restarts the
+                                acknowledgement timeout counter and waits for an acknowledgement
+                                from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+
+                          
+
+                        </dd>
+                     
+                        <dt><span class="term"><b>Buffering hints</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it to the
+                                specified destination. The buffer hints include the buffer size and
+                                interval for your streams. The recommended buffer size for the
+                                destination varies according to the service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-dynatrace-ncp">Configure destination settings for Dynatrace (New cloud platform)</h2>
+        <p>This section describes options for using <b>Dynatrace (New cloud
+                platform)</b> for your destination. For more information, see <a href="https://docs.dynatrace.com/docs/shortlink/aws-monitor-hub#new-cloud-platform-monitoring" rel="noopener noreferrer" target="_blank"><span>https://docs.dynatrace.com/docs/shortlink/aws-monitor-hub#new-cloud-platform-monitoring</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Choose options to use Dynatrace (New cloud platform) as the destination for
+                    your Firehose stream.</p>
+                <div class="variablelist">
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                <dl>
+                        <dt><span class="term">
+                            <b>Ingestion type</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose <b>Logs</b> (default) to deliver log and
+                                event data to Dynatrace for further analysis and
+                                processing.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Enter your Dynatrace environment ID URL (for example,
+                                    <code class="code">https://abc12345.apps.dynatrace.com</code>).</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the ingest platform token directly
+                                or retrieve the secret from AWS Secrets Manager to access Dynatrace.</p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>Use ingest platform token</b>
+                                    </p>
+                                    <p>Generate the Dynatrace ingest platform token that you need
+                                        to enable data delivery to this endpoint from Firehose. For
+                                        more information, see <a href="https://docs.dynatrace.com/docs/ingest-from/amazon-web-services/create-an-aws-connection/aws-connection-app-settings#tokens" rel="noopener noreferrer" target="_blank"><span>Dynatrace API - Ingest Platform Tokens and
+                                        authentication</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the ingest
+                                        platform token for Dynatrace. If you do not see your secret
+                                        in the drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose whether you want to enable content encoding to compress
+                                the body of the request. Amazon Data Firehose uses content encoding to compress the
+                                body of a request before sending it to the destination. When
+                                enabled, the content is compressed in the <b>GZIP</b>
+                                format.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn't
+                                arrive within the acknowledgment timeout period, Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Firehose sends data to the HTTP endpoint, either
+                                during the initial attempt or after retrying, it restarts the
+                                acknowledgement timeout counter and waits for an acknowledgement
+                                from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Firehose
+                                checks the retry counter. If time remains, Firehose retries and
+                                repeats this process until it receives an acknowledgment or the
+                                retry time expires.</p>
+                            <p>If you don't want Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term"><b>Buffering hints</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it to the
+                                specified destination. The buffer hints include the buffer size and
+                                interval for your streams. The recommended buffer size for the
+                                destination varies according to the service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-logicmonitor">Configure destination settings for LogicMonitor</h2>
+        <p>This section describes options for using <b>LogicMonitor</b> for your
+            destination. For more information, see <a href="https://www.logicmonitor.com" rel="noopener noreferrer" target="_blank"><span>https://www.logicmonitor.com</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+                   
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following
+                                format.</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">https://ACCOUNT.logicmonitor.com</code></pre>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access LogicMonitor.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Contact LogicMonitor to obtain the API key that you need
+                                        to enable data delivery to this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for LogicMonitor. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-logz">Configure destination settings for Logz.io</h2>
+        <p>This section describes options for using <b>Logz.io</b> for your
+            destination. For more information, see <a href="https://logz.io/" rel="noopener noreferrer" target="_blank"><span>https://logz.io/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>In the Europe (Milan) region, Logz.io is not supported as an Amazon Data Firehose destination.</p></div></div>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following format. The
+                                URL must be an <code class="code">HTTPS</code> URL.</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">https://listener-aws-metrics-stream-&lt;region&gt;.logz.io/</code></pre>
+                            <p>For example</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">https://listener-aws-metrics-stream-us.logz.io/</code></pre>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the shipping token directly or
+                                retrieve the secret from AWS Secrets Manager to access Logz.io.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p><b>Shipping token</b>
+                                    </p>
+                                    <p>Contact Logz.io to obtain the shipping token that you need
+                                        to enable data delivery to this endpoint from Firehose.</p>
+                                </li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the shipping
+                                        token for Logz.io. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to Logz.io. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-mongodb">Configure destination settings for MongoDB Atlas</h2>
+        <p>This section describes options for using <b>MongoDB Atlas</b> for your
+            destination. For more information, see <a href="https://www.mongodb.com/products/platform/atlas-cloud-providers/aws" rel="noopener noreferrer" target="_blank"><span>MongoDB Atlas on Amazon Web Services</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term"><b>API Gateway URL</b></span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following
+                                format.</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"> <code class="code" copy="true">https://xxxxx.execute-api.region.amazonaws.com/stage</code></code></pre>
+                            <p>The URL must be an <code class="code">HTTPS</code> URL. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access MongoDB Atlas.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Follow instructions in <a href="https://www.mongodb.com/products/platform/atlas-cloud-providers/aws" rel="noopener noreferrer" target="_blank"><span>MongoDB Atlas on Amazon Web Services</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> to obtain the <code class="code">APIKeyValue</code> that you need to enable data delivery to this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API Key for API Gateway that is backed by Lambda interacting with MongoDB Atlas. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term"><b>Content encoding</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term"><b>Retry duration</b></span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected
+                                third-party provider. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term"><b>Buffering hints</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                     
+                        <dt><span class="term"><b>Parameters - optional</b></span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-new-relic">Configure destination settings for New Relic</h2>
+        <p>This section describes options for using <b>New Relic</b> for your
+            destination. For more information, see <a href="https://newrelic.com" rel="noopener noreferrer" target="_blank"><span>https://newrelic.com</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. </p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose the HTTP endpoint URL from the following options in the
+                                drop-down list.</p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p><b>New Relic logs - US</b></p>
+                                </li><li class="listitem">
+                                    <p><b>New Relic metrics - US</b></p>
+                                </li><li class="listitem">
+                                    <p><b>New Relic metrics - EU</b></p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access New Relic.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Enter your License Key, which is a 40-characters
+                                        hexadecimal string, from your New Relic One Account
+                                        settings. You need this API key to enable data delivery to
+                                        this endpoint from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for New Relic. If you do not see your secret in the
+                                        drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the New Relic HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-snowflake">Configure destination settings for Snowflake</h2>
+        <p>This section describes options for using Snowflake for your destination.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Firehose integration with Snowflake is available in the US East (N. Virginia), US
+                West (Oregon), Europe (Ireland), US East (Ohio), Asia Pacific (Tokyo), Europe
+                (Frankfurt), Asia Pacific (Singapore), Asia Pacific (Seoul), and Asia Pacific
+                (Sydney), Asia Pacific (Mumbai), Europe (London), South America (Sao Paulo), Canada
+                (Central), Europe (Paris), Asia Pacific (Osaka), Europe (Stockholm), Asia Pacific
+                (Jakarta) AWS Regions.</p></div></div>
+        <div class="procedure"><h6 class="awsdocs-block-title">Connection settings</h6><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+                    
+                     
+                     
+                    
+                     
+                    
+                    
+                     
+                    
+                     
+             
+                
+                    
+               
+                
+                <dl>
+                        <dt><span class="term">
+                            <b>Snowflake account URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify a Snowflake account URL. For example:
+                                    <code class="code">xy12345.us-east-1.aws.snowflakecomputing.com</code>. Refer
+                                to <a href="https://docs.snowflake.com/en/user-guide/admin-account-identifier#format-2-legacy-account-locator-in-a-region" rel="noopener noreferrer" target="_blank"><span>Snowflake documentation</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> on how to determine your
+                                account URL.  Note that you mustn't specify the port number, whereas
+                                protocol (https://) is optional.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the userlogin, private key, and
+                                passphrase manually or retrieve the secret from AWS Secrets Manager to access
+                                Snowflake.</p>
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p><b>User login</b></p>
+                                    <p>Specify the Snowflake user to be used for loading data.
+                                        Make sure the user has access to insert data into the
+                                        Snowflake table.</p>
+                                    
+                                </li><li class="listitem">
+                                    <p><b>Private key</b></p>
+                                    <p>Specify the private key for authentication with Snowflake
+                                        in <code class="code">PKCS8</code> format. Additionally, do not include
+                                        PEM header and footer as part of the private key. If the key
+                                        is split across multiple lines, remove the line breaks.
+                                        Following is an example of what your private key must look
+                                        like.</p>
+                                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">-----BEGIN PRIVATE KEY-----
+KEY_CONTENT
+-----END PRIVATE KEY-----</code></pre>
+                                    <p>Remove the space in <code class="code">KEY_CONTENT</code> and provide
+                                        that to Firehose. No header/footer or newline characters are
+                                        required.</p>
+                                </li><li class="listitem"><p><b>Passphrase</b>
+                                    </p>
+                                    <p>Specify the passphrase to decrypt the encrypted private
+                                        key. You can leave this field empty if the private key is
+                                        not encrypted. For information, see <a href="https://docs.snowflake.com/en/user-guide/data-load-snowpipe-streaming-configuration#using-key-pair-authentication-key-rotation" rel="noopener noreferrer" target="_blank"><span>Using Key Pair Authentication &amp; Key
+                                            Rotation</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the
+                                        credentials for Snowflake. If you do not see your secret in
+                                        the drop-down list, create one in AWS Secrets Manager. For more
+                                        information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Role configuration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Use default Snowflake role – If this option is selected, Firehose will not pass any role to Snowflake. Default role is assumed to load data. Please make sure the default role has permission to insert data in to Snowflake table.</p>
+                      
+                            <p>Use custom Snowflake role – Enter a non-default Snowflake role to be assumed by Firehose when loading data into Snowflake table.</p>
+                        </dd>
+                    
+                     
+                        <dt><span class="term">
+                            <b>Snowflake connectivity</b>
+                        </span></dt>
+                        <dd>
+                            <p>Options are <b>Private</b> or <b>Public</b>.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Private VPCE ID (optional)</b>
+                        </span></dt>
+                        <dd>
+                            <p>The VPCE ID for Firehose to privately connect with Snowflake. The ID
+                                format is
+                                    com.amazonaws.vpce.[region].vpce-svc-<code class="replaceable">[id]</code>.
+                                For more information, see <a href="https://docs.snowflake.com/en/user-guide/admin-security-privatelink" rel="noopener noreferrer" target="_blank"><span>AWS PrivateLink &amp; Snowflake</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                            
+                            <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>If your Snowflake cluster is private link enabled, use
+                                        <code class="code">AwsVpceIds</code>-based network policy to allow
+                                    Amazon Data Firehose data. Firehose doesn't require you to configure an IP-based
+                                    network policy in your Snowflake account. Having an IP-based
+                                    network policy enabled could interfere with Firehose connectivity.
+                                    If you have an edge case that requires IP-based policy, contact
+                                    the Firehose team by submitting a <a href="https://support.console.aws.amazon.com/support/home?region=us-east-1#/case/create" rel="noopener noreferrer" target="_blank"><span>support ticket</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. For a list of the VPCE IDs that you
+                                    can use, refer to the <a href="./controlling-access.html#using-iam-snowflake-vpc">Accessing Snowflake in VPC</a>.</p></div></div>
+                        </dd>
+                    </dl></div></li></ul></div>
+    
+        <div class="procedure"><h6 class="awsdocs-block-title">Database configuration</h6><ul><li> <p>You must specify the following settings in order to use Snowflake as the destination for your
+                    Firehose stream.</p>
+            <div class="itemizedlist">
+                
+                
+         
+                
+                
+                
+                 
+                
+                
+                 
+                 
+                
+                
+                
+               
+                
+                
+          
+                
+                
+                
+                
+                
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>Snowflake database – All data in Snowflake is maintained in databases.</p>
+                </li><li class="listitem">
+                    <p>Snowflake schema – Each database consists of one or more schemas, which are logical groupings of database objects, such as tables and views</p>
+                    
+                </li><li class="listitem">
+                    <p>Snowflake table – All data in Snowflake is stored in database tables, logically structured as collections of columns and rows.</p>
+                </li></ul></div>      </li></ul></div>
+   
+      
+        <p>
+                <b>Data loading options for your Snowflake table</b>
+        </p>
+        
+        
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Use JSON keys as column names </p>
+            </li><li class="listitem"><p>Use VARIANT columns</p>
+            
+            <div class="itemizedlist">
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem"><p>Content column name – Specify a column name in the table, where the raw data has to be loaded.</p></li><li class="listitem"><p>Metadata column name (optional) – Specify a column name in the table, where the
+                            metadata information has to be loaded. When you enable this field, you
+                            will see the following column in the Snowflake table based on the source
+                            type. </p>
+                        <p><b>For Direct PUT as source</b></p>
+                        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"><span>{</span>
+"firehoseDeliveryStreamName" : "<code class="replaceable">streamname</code>",
+"IngestionTime" : "<code class="replaceable">timestamp</code>"
+}</code></pre>
+                        <p><b>For Kinesis Data Stream as
+                            source</b></p>
+                        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight"><span>{</span>
+"kinesisStreamName" : "<code class="replaceable">streamname</code>",
+"kinesisShardId" : "<code class="replaceable">Id</code>",
+"kinesisPartitionKey" : "<code class="replaceable">key</code>",
+"kinesisSequenceNumber" : "<code class="replaceable">1234</code>",
+"subsequenceNumber" : "<code class="replaceable">2334</code>",
+"IngestionTime" : "<code class="replaceable">timestamp</code>"
+}</code></pre></li></ul></div>
+                
+            
+            </li></ul></div>
+    
+        <p>
+            <b>Retry duration</b>
+        </p>
+       
+            <p>Time duration (0–7200 seconds) for Firehose to retry if either opening channel or
+            delivery to Snowflake fails due to Snowflake service issues. Firehose retries with
+            exponential backoff until the retry duration ends. If you set the retry duration to 0
+            (zero) seconds, Firehose does not retry upon Snowflake failures and routes data to Amazon S3
+            error bucket.</p>
+        <p>
+            <b>Buffer hints</b>
+        </p>
+        <p>Amazon Data Firehose buffers incoming data before delivering it to the specified destination. The
+            recommended buffer size for the destination varies from service provider to service
+            provider. For more information, see <a href="./create-configure-backup.html#buffering-hints">Configure buffering hints</a>.</p>
+        
+     
+        <h2 id="create-destination-splunk">Configure destination settings for Splunk</h2>
+        <p>This section describes options for using Splunk for your destination.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Firehose delivers data to Splunk clusters configured with Classic Load Balancer or an Application Load Balancer. </p></div></div>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+                     
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>Splunk cluster endpoint</b>
+                        </span></dt>
+                        <dd>
+                            <p>To determine the endpoint, see <a href="http://docs.splunk.com/Documentation/AddOns/latest/Firehose/ConfigureFirehose" rel="noopener noreferrer" target="_blank"><span>Configure Amazon Data Firehose to Send Data to the Splunk
+                                    Platform</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> in the Splunk documentation.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Splunk endpoint type</b>
+                        </span></dt>
+                        <dd>
+                            <p>Choose <code class="code">Raw endpoint</code> in most cases. Choose <code class="code">Event
+                                    endpoint</code> if you preprocessed your data using AWS Lambda to
+                                send data to different indexes by event type. For information about
+                                what endpoint to use, see <a href="http://docs.splunk.com/Documentation/AddOns/released/Firehose/ConfigureFirehose" rel="noopener noreferrer" target="_blank"><span>Configure Amazon Data Firehose to send data to the Splunk
+                                    platform</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> in the Splunk documentation.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+
+                            <p>You can either choose to enter the authentication token directly
+                                or retrieve the secret from AWS Secrets Manager to access Splunk.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>Authentication token</b>
+                                    </p>
+                                    <p>To set up a Splunk endpoint that can receive data from
+                                        Amazon Data Firehose, see <a href="http://docs.splunk.com/Documentation/AddOns/released/Firehose/Installationoverview" rel="noopener noreferrer" target="_blank"><span>Installation and configuration overview for the Splunk
+                                            Add-on for Amazon Data Firehose</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> in the Splunk
+                                        documentation. Save the token that you get from Splunk when
+                                        you set up the endpoint for this Firehose stream and add it
+                                        here.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the
+                                        authentication token for Splunk. If you do not see your
+                                        secret in the drop-down list, create one in AWS Secrets Manager. For
+                                        more information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>HEC acknowledgement timeout</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose waits for the index acknowledgement from
+                                Splunk. If Splunk doesn’t send the acknowledgment before the timeout
+                                is reached, Amazon Data Firehose considers it a data delivery failure. Amazon Data Firehose then
+                                either retries or backs up the data to your Amazon S3 bucket, depending
+                                on the retry duration value that you set. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to Splunk. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                Splunk. If an error occurs or the acknowledgment doesn’t arrive
+                                within the acknowledgment timeout period, Amazon Data Firehose starts the retry
+                                duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to Splunk (either the initial
+                                attempt or a retry), it restarts the acknowledgement timeout counter
+                                and waits for an acknowledgement from Splunk. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it to the
+                                specified destination. The recommended buffer size for the
+                                destination varies based on the service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+       
+     
+        <h2 id="create-destination-splunk-cloud">Configure destination settings for Splunk Observability Cloud</h2>
+        <p>This section describes options for using <b>Splunk Observability Cloud</b> for your
+            destination. For more information, see <a href="https://docs.splunk.com/Observability/gdi/get-data-in/connect/aws/aws-apiconfig.html#connect-to-aws-using-the-splunk-observability-cloud-api" rel="noopener noreferrer" target="_blank"><span>https://docs.splunk.com/observability/en/gdi/get-data-in/connect/aws/aws-apiconfig.html#connect-to-aws-using-the-splunk-observability-cloud-api</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+                    
+                     
+                     
+                     
+                    
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>Cloud Ingest Endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can find your Splunk Observability Cloud’s Real-time Data Ingest URL in Profile &gt; Organizations &gt; Real-time Data Ingest Endpoint in Splunk Observability console.
+                                
+                            </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the access token directly or
+                                retrieve the secret from AWS Secrets Manager to access Splunk Observability
+                                Cloud.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>Access Token</b>
+                                    </p>
+                                    <p>Copy your Splunk Observability access token with INGEST
+                                        authorization scope from <b>Access Tokens</b>
+                                        under <b>Settings</b> in Splunk Observability
+                                        console.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the access
+                                        token for Splunk Observability Cloud. If you do not see your
+                                        secret in the drop-down list, create one in AWS Secrets Manager. For
+                                        more information, see <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content Encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to the selected HTTP
+                                endpoint. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                destination varies from service provider to service provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-sumo-logic">Configure destination settings for Sumo Logic</h2>
+        <p>This section describes options for using <b>Sumo Logic</b> for your
+            destination. For more information, see <a href="https://www.sumologic.com" rel="noopener noreferrer" target="_blank"><span>https://www.sumologic.com</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+
+
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>HTTP endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following format:
+                                    <code class="code">https://deployment
+                                    name.sumologic.net/receiver/v1/kinesis/dataType/access
+                                    token</code>. The URL must be an HTTPS URL. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> or <b>Disabled</b> to
+                                enable/disable content encoding of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to Sumo Logic. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                Elastic destination varies from service provider to service
+                                provider.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+     
+        <h2 id="create-destination-elastic">Configure destination settings for Elastic</h2>
+        <p>This section describes options for using <b>Elastic</b> for your
+            destination. </p>
+        
+
+        <div class="procedure"><ul><li>
+                <p>Provide values for the following fields:</p>
+                <div class="variablelist">
+
+                     
+                     
+
+                     
+
+                     
+                     
+                     
+                    
+                <dl>
+                        <dt><span class="term">
+                            <b>Elastic endpoint URL</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify the URL for the HTTP endpoint in the following format:
+                                    <code class="code">https://&lt;cluster-id&gt;.es.&lt;region&gt;.aws.elastic-cloud.com</code>.
+                                The URL must be an HTTPS URL. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Authentication</b>
+                        </span></dt>
+                        <dd>
+                            <p>You can either choose to enter the API key directly or retrieve
+                                the secret from AWS Secrets Manager to access Elastic.</p>
+                            <div class="itemizedlist">
+                                
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem"><p><b>API key</b>
+                                </p>
+                                    <p>Contact Elastic to obtain the API key that you require to
+                                        enable data delivery to their service from Firehose.</p></li><li class="listitem">
+                                    <p><b>Secret</b></p>
+                                    <p>Select a secret from AWS Secrets Manager that contains the API key
+                                        for Elastic. If you do not see your secret in the drop-down
+                                        list, create one in AWS Secrets Manager. For more information, see
+                                            <a href="./using-secrets-manager.html">Authenticate with AWS Secrets Manager in Amazon Data Firehose</a>.</p>
+                                </li></ul></div>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Content encoding</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose uses content encoding to compress the body
+                                of a request before sending it to the destination. Choose
+                                    <b>GZIP</b> (which is what selected by default) or
+                                    <b>Disabled</b> to enable/disable content encoding
+                                of your request. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Retry duration</b>
+                        </span></dt>
+                        <dd>
+                            <p>Specify how long Amazon Data Firehose retries sending data to Elastic. </p>
+                            <p>After sending data, Amazon Data Firehose first waits for an acknowledgment from
+                                the HTTP endpoint. If an error occurs or the acknowledgment doesn’t
+                                arrive within the acknowledgment timeout period, Amazon Data Firehose starts the
+                                retry duration counter. It keeps retrying until the retry duration
+                                expires. After that, Amazon Data Firehose considers it a data delivery failure and
+                                backs up the data to your Amazon S3 bucket. </p>
+                            <p>Every time that Amazon Data Firehose sends data to the HTTP endpoint (either the
+                                initial attempt or a retry), it restarts the acknowledgement timeout
+                                counter and waits for an acknowledgement from the HTTP endpoint. </p>
+                            <p>Even if the retry duration expires, Amazon Data Firehose still waits for the
+                                acknowledgment until it receives it or the acknowledgement timeout
+                                period is reached. If the acknowledgment times out, Amazon Data Firehose determines
+                                whether there's time left in the retry counter. If there is time
+                                left, it retries again and repeats the logic until it receives an
+                                acknowledgment or determines that the retry time has expired.</p>
+                            <p>If you don't want Amazon Data Firehose to retry sending data, set this value to
+                                0.</p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Parameters - optional</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose includes these key-value pairs in each HTTP
+                                call. These parameters can help you identify and organize your
+                                destinations. </p>
+                        </dd>
+                     
+                        <dt><span class="term">
+                            <b>Buffering hints</b>
+                        </span></dt>
+                        <dd>
+                            <p>Amazon Data Firehose buffers incoming data before delivering it
+                                to the specified destination. The recommended buffer size for the
+                                Elastic destination is 1 MiB.</p>
+                        </dd>
+                    </dl></div>
+            </li></ul></div>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./create-transform.html">(Optional) Configure record transformation and format conversion</div><div id="next" class="next-link" accesskey="n" href="./create-configure-backup.html">Configure backup settings</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Firehose&amp;topic_url=https://docs.aws.amazon.com/en_us/firehose/latest/dev/create-destination.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Firehose&amp;topic_url=https://docs.aws.amazon.com/en_us/firehose/latest/dev/create-destination.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

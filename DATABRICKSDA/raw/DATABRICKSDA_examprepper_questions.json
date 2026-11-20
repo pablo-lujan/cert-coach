@@ -1,0 +1,4226 @@
+{
+  "schema": 1,
+  "cert": "UNKNOWN",
+  "examVersion": "examprepper exam 166",
+  "sourceUrl": "https://www.examprepper.co/exam/166",
+  "extractedAt": "2026-11-12T12:22:57.395Z",
+  "pages": {
+    "total": null,
+    "processed": 16,
+    "complete": false,
+    "full": false,
+    "stopReason": "range complete"
+  },
+  "perPage": [
+    {
+      "page": 1,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 2,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 3,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 3
+    },
+    {
+      "page": 4,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 5,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 6,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 7,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 8,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 9,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 10,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 11,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 4
+    },
+    {
+      "page": 12,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 13,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 14,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 15,
+      "items": 5,
+      "revealed": 5,
+      "parsed": 5
+    },
+    {
+      "page": 16,
+      "items": 1,
+      "revealed": 1,
+      "parsed": 1
+    }
+  ],
+  "census": {
+    "mcq": 67,
+    "withoutAnswer": 5
+  },
+  "warnings": [
+    "5 item(s) parsed without an answer key."
+  ],
+  "debug": [
+    {
+      "page": 1,
+      "q": 3,
+      "why": "no answer found",
+      "text": "Question 3\nA data analyst is attempting to drop a table my_table. The analyst wants to delete all table metadata and data.\nThey run the following command:\nDROP TABLE IF EXISTS my_table;\nWhile the object no longer appears when they run SHOW TABLES, the data files still exist.\nWhich of the following describes why the data files still exist and the metadata files were deleted?\nA.\nThe table's data was larger than 10 GB\nB.\nThe table did not have a location\nC.\nThe table was external\nD.\nThe table's data was smaller than 10 GB\nE.\nThe table was managed\nLoading...\nHide Answer"
+    },
+    {
+      "page": 2,
+      "q": 2,
+      "why": "no answer found",
+      "text": "Question 7\nWhich of the following is an advantage of using a Delta Lake-based data lakehouse over common data lake solutions?\nA.\nACID transactions\nB.\nFlexible schemas\nC.\nData deletion\nD.\nScalable storage\nE.\nOpen-source formats\nHide Answer\n[-]\nmarkiz\n2 points\nabout 2 years ago\nAnswer A\n[-]\nVictorz90\n1 point\nabout 2 years ago\nProvided answer is right. A"
+    },
+    {
+      "page": 3,
+      "q": 3,
+      "why": "no stem or <2 options",
+      "text": "Question 13\nA data analyst runs the following command:\nSELECT age, country -\nFROM my_table -\nWHERE age >= 75 AND country = 'canada';\nWhich of the following tables represents the output of the above command?\nA.\nB.\nC.\nD.\nE.\nHide Answer\n[-]\nAyush24\n1 point\nabout 2 years ago\nSelected Answer: E\nCorrect answer is E\n[-]\nRasipalayamRDK\n3 points\nabout 2 years ago\nAnswer is E\n[-]\nMrWood47\n3 points\nover 2 years ago\nSelected Answer: E\nProvided answer is correct"
+    },
+    {
+      "page": 3,
+      "q": 5,
+      "why": "no stem or <2 options",
+      "text": "Question 15\nA business analyst has been asked to create a data entity/object called sales_by_employee. It should always stay up-to-date when new data are added to the sales table. The new entity should have the columns sales_person, which will be the name of the employee from the employees table, and sales, which will be all sales for that particular sales person. Both the sales table and the employees table have an employee_id column that is used to identify the sales person.\nWhich of the following code blocks will accomplish this task?\nA.\nB.\nC.\nD.\nE.\nHide Answer\n[-]\n31cadd7\n1 point\nabout 2 years ago\nSelected Answer: E\nThis code block creates or replaces a table named sales_by_employee by joining the sales and employees tables on the employee_id column. By using a table instead of a view, the data entity will be persistent and always stay up-to-date when new data are added to the sales table. This choice is correct as it fulfills the requirements specified in the question.\n[-]\ncsrazdan\n1 point\nover 2 years ago\nSelected Answer: D\nData has to be refreshed so it has to be a View. Between B and D options for a view, D is correct because of correct syntax of view DDL\n[-]\nbarmand\n2 points\nover 2 years ago\nanswer D is correct as we are calculating % rank\n[-]\nMrWood47\n4 points\nalmost 3 years ago\nSelected Answer: D\nAnswer provided is correct!"
+    },
+    {
+      "page": 4,
+      "q": 1,
+      "why": "no stem or <2 options",
+      "text": "Question 16\nA data analyst has been asked to use the below table sales_table to get the percentage rank of products within region by the sales:\nThe result of the query should look like this:\nWhich of the following queries will accomplish this task?\nA.\nB.\nC.\nD.\nE.\nHide Answer\n[-]\nd046bc0\n1 point\nover 2 years ago\nPercent_rank is used to have ranking from 0 . Rank() returns 1 as the first number. B would be correct without GROUP BY clause. But looks better than other options ;/\n[-]\nDevscope\n2 points\nalmost 3 years ago\nGiven all the other answers, B is the one that makes more sense\nHowever the GROUP BY clause does not make sense, we are not aggregating anything in this case, and it is not even possible to run that query without having an error.\nAnyone with a different idea?\n[-]\ncsrazdan\n1 point\nover 2 years ago\nAgree. Also, the output column should be named as rank as per this option but in the sample output it is shown as sales\n[-]\nMrWood47\n2 points\nalmost 3 years ago\nSelected Answer: B\nProvided answer is correct"
+    },
+    {
+      "page": 5,
+      "q": 2,
+      "why": "no stem or <2 options",
+      "text": "Question 22\nA data analyst is processing a complex aggregation on a table with zero null values and their query returns the following result:\nWhich of the following queries did the analyst run to obtain the above result?\nA.\nB.\nC.\nD.\nE.\nHide Answer\n[-]\nMrWood47\n5 points\nover 2 years ago\nSelected Answer: E\nAll the answers provided are incorrect. I don't think it was copied correctly. The correct answer should be below which is closest to option E.\nSELECT group_1, group_2, SUM(values) AS sum\nFROM my_table\nGROUP BY group_1, group_2 WITH CUBE;"
+    },
+    {
+      "page": 6,
+      "q": 1,
+      "why": "no answer found",
+      "text": "Question 26\nA data analyst creates a Databricks SQL Query where the result set has the following schema: region STRING number_of_customer INT\nWhen the analyst clicks on the \"Add visualization\" button on the SQL Editor page, which of the following types of visualizations will be selected by default?\nA.\nViolin Chart\nB.\nLine Chart\nC.\nBar Chart\nD.\nHistogram\nE.\nThere is no default. The user must choose a visualization type.\nHide Answer\n[-]\nGerman\n1 point\nover 2 years ago\nJust checked as well and it came up with a Bar chart by default (B)\n[-]\nvacro\n1 point\nover 1 year ago\nbar chart is not B), its C)\n[-]\nd046bc0\n1 point\nover 2 years ago\nB is correct,checked;)"
+    },
+    {
+      "page": 8,
+      "q": 4,
+      "why": "no stem or <2 options",
+      "text": "Question 39\nA data analyst wants the following output:\nWhich statement will produce this output?\nA.\nB.\nC.\nD.\nHide Answer\n[-]\nStooshmeister\n1 point\nover 1 year ago\nSelected Answer: C\nI'd bet my certification on C. It's the only logical solution presented."
+    },
+    {
+      "page": 8,
+      "q": 5,
+      "why": "no answer found",
+      "text": "Question 40\nData professionals with varying titles use the Databricks SQL service as the primary touchpoint with the Databricks Lakehouse Platform. However, some users will use other services like Databricks Machine Learning or Databricks Data Science and Engineering.\nWhich of the following roles uses Databricks SQL as a secondary service while primarily using one of the other services?\nA.\nBusiness analyst\nB.\nSQL analyst\nC.\nData engineer\nD.\nBusiness intelligence analyst\nE.\nData analyst\nHide Answer\n[-]\nVictorz90\n1 point\nover 2 years ago\nOption C"
+    },
+    {
+      "page": 9,
+      "q": 4,
+      "why": "no stem or <2 options",
+      "text": "Question 44\nA data analyst has been asked to use the below table sales_table to rank products within region by the sales:\nThe result of the query should look like this:\nWhich query will accomplish this task?\nA.\nB.\nC.\nD.\nHide Answer\n[-]\nStooshmeister\n1 point\nover 1 year ago\nSelected Answer: A\nI’m thinking it’s A, but not 100%. The question could be interpreted in two ways."
+    },
+    {
+      "page": 10,
+      "q": 1,
+      "why": "no stem or <2 options",
+      "text": "Question 46\nA data analyst is processing a complex aggregation on a table with zero null values and the query returns the following result:\nWhich query did the analyst execute in order to get this result?\nA.\nB.\nC.\nD.\nHide Answer\n[-]\nvacro\n1 point\nover 1 year ago\nSelected Answer: C\nc is correct\n[-]\nekden\n1 point\nover 1 year ago\nSelected Answer: C\nThere are no totals for group_2 here (group_1=null). Therefore, it is ROLLUP"
+    },
+    {
+      "page": 11,
+      "q": 4,
+      "why": "no stem or <2 options",
+      "text": "Question 54\nA data analyst is working in an organization that utilizes a multi-hop, medallion architecture. They have been tasked with creating a new Gold table from an existing Silver table.\nWhich query is performing a hop from a Silver table to a Gold table?\nA.\nB.\nC.\nD.\nHide Answer\n[-]\nStooshmeister\n1 point\nover 1 year ago\nSelected Answer: D\nI’d roll with D — seems like the most solid choice."
+    },
+    {
+      "page": 16,
+      "q": 1,
+      "why": "no answer found",
+      "text": "Question 76\nA data analyst wants to create a dashboard with three main sections: Development, Testing, and Production. They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard.\nWhich of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?\nA.\nSeparate endpoints for each section\nB.\nSeparate queries for each section\nC.\nMarkdown-based text boxes\nD.\nDirect text written into the dashboard in editing mode\nE.\nSeparate color palettes for each section\nShow Answer"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "md5": "aae4e9df4dc5bef4d2aacf1f9ba9b258",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following layers of the medallion architecture is most commonly used by data analysts?",
+      "options": [
+        {
+          "value": "A",
+          "text": "None of these layers are used by data analysts",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Gold",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "All of these layers are used equally by data analysts",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Silver",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Bronze",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Data analysts are primarily focused on deriving insights and making data-driven decisions. The Gold layer, with its highly processed and refined data, is most suitable for their needs. It provides them with reliable, business-ready data that can be used for in-depth analysis, reporting, and visualization.",
+      "discussion": [
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B gold is correct"
+        },
+        {
+          "user": "08b2ddd",
+          "points": 2,
+          "ago": "almost 2 years ago",
+          "text": "Most of these questions were on the exam. The first 7 definitely were. There were some new questions on the exam though."
+        },
+        {
+          "user": "sun3powers",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "none of the questions here was on the exam. do not waste your money."
+        },
+        {
+          "user": "08b2ddd",
+          "points": 2,
+          "ago": "almost 2 years ago",
+          "text": "I just did the exam and got 93% and a lot of these questions were on there, what you talking about?? I also did the skillcertpro ones which were also on the exam. Probably like 30% of the exam questions I had never seen before though."
+        },
+        {
+          "user": "Ayush24",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: B Gold Layer is correct answer. As a data analyst, we can ask for particular data analysts to data engineers, as we have to perform particular analysis. Gold layer stores the aggregated data which can be further used for AI & reporting purposes, streaming analytics etc."
+        },
+        {
+          "user": "RasipalayamRDK",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "https://www.databricks.com/glossary/medallion-architecture#:~:text=Silver%20layer%20(cleansed%20and%20conformed%20data)&text=It%20serves%20as%20a%20source,projects%20in%20the%20Gold%20Layer. Answer is C"
+        },
+        {
+          "user": "plants4food",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Answer is B"
+        },
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: B Data analysts are primarily focused on deriving insights and making data-driven decisions. The Gold layer, with its highly processed and refined data, is most suitable for their needs. It provides them with reliable, business-ready data that can be used for in-depth analysis, reporting, and visualization."
+        },
+        {
+          "user": "ADVIT",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Answer is C"
+        }
+      ],
+      "discussionCount": 9,
+      "communityVotes": {
+        "B": 3
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/1",
+      "votesTotal": 3
+    },
+    {
+      "id": 2,
+      "md5": "a615f3725740dea11ddc0f504bff8944",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst needs to use the Databricks Lakehouse Platform to quickly create SQL queries and data visualizations. It is a requirement that the compute resources in the platform can be made serverless, and it is expected that data visualizations can be placed within a dashboard. Which of the following Databricks Lakehouse Platform services/capabilities meets all of these requirements?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Delta Lake",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Databricks Notebooks",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Tableau",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Databricks Machine Learning",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Databricks SQL",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Answer provided is correct",
+      "discussion": [
+        {
+          "user": "Gowtham02",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: E answer is E"
+        },
+        {
+          "user": "markiz",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Answer E"
+        },
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E Answer provided is correct"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/1",
+      "votesTotal": 2
+    },
+    {
+      "id": 3,
+      "md5": "c869d98eb32ab7cffc427cf72b226586",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst is attempting to drop a table my_table. The analyst wants to delete all table metadata and data. They run the following command: DROP TABLE IF EXISTS my_table; While the object no longer appears when they run SHOW TABLES, the data files still exist. Which of the following describes why the data files still exist and the metadata files were deleted?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The table's data was larger than 10 GB",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The table did not have a location",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The table was external",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The table's data was smaller than 10 GB",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The table was managed",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "",
+      "discussion": [],
+      "discussionCount": 0,
+      "communityVotes": {},
+      "agreement": 0,
+      "answerSource": "none (no votes)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/1",
+      "votesTotal": 0
+    },
+    {
+      "id": 4,
+      "md5": "06ac26fe2feb1dd020f93ee26a44b4c7",
+      "examVersion": "examprepper exam 166",
+      "question": "After running DESCRIBE EXTENDED accounts.customers;, the following was returned: Now, a data analyst runs the following command: DROP accounts.customers; Which of the following describes the result of running this command?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Running SELECT * FROM delta. `dbfs:/stakeholders/customers` results in an error.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Running SELECT * FROM accounts.customers will return all rows in the table.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "All files with the .customers extension are deleted.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The accounts.customers table is removed from the metastore, and the underlying data files are deleted.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The accounts.customers table is removed from the metastore, but the underlying data files are untouched.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Since this is an external aka unmanaged table, dropping the table only deletes the metadata. The data itself is untouched. This is assuming that \"table\" is missing from \"drop table\" due to a transcription error. Now, if the question is written on the test as it is here, then the answer would be B, since the DROP TABLE statement is incorrect and the table would not have been dropped.",
+      "discussion": [
+        {
+          "user": "THC1138",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Since this is an external aka unmanaged table, dropping the table only deletes the metadata. The data itself is untouched. This is assuming that \"table\" is missing from \"drop table\" due to a transcription error. Now, if the question is written on the test as it is here, then the answer would be B, since the DROP TABLE statement is incorrect and the table would not have been dropped."
+        },
+        {
+          "user": "markiz",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Answer: B The drop statement is missing \"table\" so it will not drop the table will still be valid"
+        },
+        {
+          "user": "ADVIT",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Answer E"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/1",
+      "votesTotal": 2
+    },
+    {
+      "id": 5,
+      "md5": "076d7afc1b8045b782ad5fb33a3631b5",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following should data analysts consider when working with personally identifiable information (PII) data?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Organization-specific best practices for PII data",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Legal requirements for the area in which the data was collected",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "None of these considerations",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Legal requirements for the area in which the analysis is being performed",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "All of these considerations",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Provided answer is correct",
+      "discussion": [
+        {
+          "user": "markiz",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Answer E"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E Provided answer is correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "E": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/1",
+      "votesTotal": 1
+    },
+    {
+      "id": 6,
+      "md5": "94bf0ff52451ac6d2807e152998c22f4",
+      "examVersion": "examprepper exam 166",
+      "question": "Delta Lake stores table data as a series of data files, but it also stores a lot of other information. Which of the following is stored alongside data files when using Delta Lake?",
+      "options": [
+        {
+          "value": "A",
+          "text": "None of these",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Table metadata, data summary visualizations, and owner account information",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Table metadata",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Data summary visualizations",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Owner account information",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Provided answer is correct",
+      "discussion": [
+        {
+          "user": "markiz",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Answer C"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: C Provided answer is correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/2",
+      "votesTotal": 1
+    },
+    {
+      "id": 7,
+      "md5": "21435a7cb8e230573fd1d45ee833bc3f",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following is an advantage of using a Delta Lake-based data lakehouse over common data lake solutions?",
+      "options": [
+        {
+          "value": "A",
+          "text": "ACID transactions",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Flexible schemas",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Data deletion",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Scalable storage",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Open-source formats",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Provided answer is right. A",
+      "discussion": [
+        {
+          "user": "markiz",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Answer A"
+        },
+        {
+          "user": "Victorz90",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Provided answer is right. A"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {},
+      "agreement": 0,
+      "answerSource": "none (no votes)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/2",
+      "votesTotal": 0
+    },
+    {
+      "id": 8,
+      "md5": "a0fafe753e239bf7d14e2fb1c8545e4d",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following benefits of using Databricks SQL is provided by Data Explorer?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It can be used to run UPDATE queries to update any tables in a database.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It can be used to view metadata and data, as well as view/change permissions.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It can be used to produce dashboards that allow data exploration.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It can be used to make visualizations that can be shared with stakeholders.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "It can be used to connect to third party BI cools.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "does databricks has a feature named data explorer.",
+      "discussion": [
+        {
+          "user": "sinceronny",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "does databricks has a feature named data explorer."
+        },
+        {
+          "user": "markiz",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Answer B"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "almost 3 years ago",
+          "text": "Selected Answer: B Provided answer is correct"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/2",
+      "votesTotal": 1
+    },
+    {
+      "id": 9,
+      "md5": "7d8779c9c364b787d430866d588c3b82",
+      "examVersion": "examprepper exam 166",
+      "question": "The stakeholders.customers table has 15 columns and 3,000 rows of data. The following command is run: After running SELECT * FROM stakeholders.eur_customers, 15 rows are returned. After the command executes completely, the user logs out of Databricks. After logging back in two days later, what is the status of the stakeholders.eur_customers view?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The view remains available and SELECT * FROM stakeholders.eur_customers will execute correctly.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The view has been dropped.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The view is not available in the metastore, but the underlying data can be accessed with SELECT * FROM delta. `stakeholders.eur_customers`.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The view remains available but attempting to SELECT from it results in an empty result set because data in views are automatically deleted after logging out.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The view has been converted into a table.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A Views in Databricks are metadata objects that do not store data themselves but provide a virtual representation of the underlying data. Once created, a view remains available in the metastore even after the user logs out. Therefore, SELECT * FROM stakeholders.eur_customers will execute correctly when the user logs back in.",
+      "discussion": [
+        {
+          "user": "Az61",
+          "points": 1,
+          "ago": "almost 2 years ago",
+          "text": "Selected Answer: B TEMPORARY views are visible only to the session that created them and are dropped when the session ends."
+        },
+        {
+          "user": "MDWPartners",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: B temporary views are dropped after the user's session end"
+        },
+        {
+          "user": "31cadd7",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: A Views in Databricks are metadata objects that do not store data themselves but provide a virtual representation of the underlying data. Once created, a view remains available in the metastore even after the user logs out. Therefore, SELECT * FROM stakeholders.eur_customers will execute correctly when the user logs back in."
+        },
+        {
+          "user": "csrazdan",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: B It is a temp view that will get deleted after user closes current sessionm"
+        },
+        {
+          "user": "sanjeev735",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "I think the answer is A"
+        }
+      ],
+      "discussionCount": 5,
+      "communityVotes": {
+        "B": 3,
+        "A": 1
+      },
+      "agreement": 0.75,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/2",
+      "votesTotal": 4
+    },
+    {
+      "id": 10,
+      "md5": "921a063735de171e81a52e796b880153",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst created and is the owner of the managed table my_ table. They now want to change ownership of the table to a single other user using Data Explorer. Which of the following approaches can the analyst use to complete the task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Edit the Owner field in the table page by removing their own account",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Edit the Owner field in the table page by selecting All Users",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Edit the Owner field in the table page by selecting the new owner's account",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Edit the Owner field in the table page by selecting the Admins group",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Edit the Owner field in the table page by removing all access",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Provided answer is correct",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: C Provided answer is correct"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/2",
+      "votesTotal": 1
+    },
+    {
+      "id": 11,
+      "md5": "8a626d3096e0a02071c50fac89c60a1f",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has a managed table table_name in database database_name. They would now like to remove the table from the database and all of the data files associated with the table. The rest of the tables in the database must continue to exist. Which of the following commands can the analyst use to complete the task without producing an error?",
+      "options": [
+        {
+          "value": "A",
+          "text": "DROP DATABASE database_name;",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "DROP TABLE database_name.table_name;",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "DELETE TABLE database_name.table_name;",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "DELETE TABLE table_name FROM database_name;",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "DROP TABLE table_name FROM database_name;",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Provided answer is correct",
+      "discussion": [
+        {
+          "user": "RasipalayamRDK",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Answer is : B"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: B Provided answer is correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/3",
+      "votesTotal": 1
+    },
+    {
+      "id": 12,
+      "md5": "387eb02f3e24b62d3a9f781a298815c3",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute SQL queries. On which of the following pages can the analyst write and execute SQL queries?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data page",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Dashboards page",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Queries page",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Alerts page",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "SQL Editor page",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E E is correct -- SQL Editor. I'm following along with the Databricks modules in the Data Analysis with Databricks SQL free training.",
+      "discussion": [
+        {
+          "user": "Ayush24",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Correct answer is SQL Editor page"
+        },
+        {
+          "user": "Ayush24",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Correct answer is SQL Editor page"
+        },
+        {
+          "user": "libbster",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E E is correct -- SQL Editor. I'm following along with the Databricks modules in the Data Analysis with Databricks SQL free training."
+        },
+        {
+          "user": "Juanico",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "E - correct answer"
+        },
+        {
+          "user": "nizare",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C The correct answer should be C"
+        },
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E E - Answer given is correct!"
+        }
+      ],
+      "discussionCount": 6,
+      "communityVotes": {
+        "E": 3,
+        "C": 1
+      },
+      "agreement": 0.75,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/3",
+      "votesTotal": 4
+    },
+    {
+      "id": 13,
+      "md5": "fd50a47382e6fdfb7c576b81bb0fcb99",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst runs the following command: INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers; What is the result of running this command?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The suppliers table now contains both the data it had before the command was run and the data from the new_suppliers table, and any duplicate data is deleted.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The command fails because it is written incorrectly.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The suppliers table now contains both the data it had before the command was run and the data from the new_suppliers table, including any duplicate data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The suppliers table now contains the data from the new_suppliers table, and the new_suppliers table now contains the data from the suppliers table.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The suppliers table now contains only the data from the new_suppliers table.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Try the following code, you will see that it runs without a problem: DROP TABLE IF EXISTS test; CREATE TABLE test (id INT, name VARCHAR(64)); INSERT INTO test VALUES (1, 'Person1'), (2, 'Person2'); -- SELECT * FROM test; DROP TABLE IF EXISTS test2; CREATE TABLE test2 (id INT, name VARCHAR(64)); INSERT INTO test2 VALUES (3, 'Person3'), (4, 'Person4'); -- SELECT * FROM test2; INSERT INTO test TABLE test2; SELECT * FROM test",
+      "discussion": [
+        {
+          "user": "Ayush24",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C As per Databrick documents, https://docs.databricks.com/en/sql/language-manual/sql-ref-syntax-dml-insert-into.html We can Insert using a TABLE clause."
+        },
+        {
+          "user": "libbster",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C C is correct based on official Databricks documentation and example: INSERT INTO students TABLE visiting_students;"
+        },
+        {
+          "user": "Devscope",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: C Try the following code, you will see that it runs without a problem: DROP TABLE IF EXISTS test; CREATE TABLE test (id INT, name VARCHAR(64)); INSERT INTO test VALUES (1, 'Person1'), (2, 'Person2'); -- SELECT * FROM test; DROP TABLE IF EXISTS test2; CREATE TABLE test2 (id INT, name VARCHAR(64)); INSERT INTO test2 VALUES (3, 'Person3'), (4, 'Person4'); -- SELECT * FROM test2; INSERT INTO test TABLE test2; SELECT * FROM test"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "C": 3
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/3",
+      "votesTotal": 3
+    },
+    {
+      "id": 14,
+      "md5": "4f2622e3c0512ab213c3058c0d592dd9",
+      "examVersion": "examprepper exam 166",
+      "question": "In which of the following situations should a data analyst use higher-order functions?",
+      "options": [
+        {
+          "value": "A",
+          "text": "When custom logic needs to be applied to simple, unnested data",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "When custom logic needs to be converted to Python-native code",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "When custom logic needs to be applied at scale to array data objects",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "When built-in functions are taking too long to perform tasks",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "When built-in functions need to run through the Catalyst Optimizer",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Higher-order functions like transform(), filter(), aggregate(), and exists() are purpose-built in Spark SQL to work on array data types, enabling complex operations inside a single row.",
+      "discussion": [
+        {
+          "user": "vishvas07",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C Higher-order functions like transform(), filter(), aggregate(), and exists() are purpose-built in Spark SQL to work on array data types, enabling complex operations inside a single row."
+        },
+        {
+          "user": "d046bc0",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C C is correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "C": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/4",
+      "votesTotal": 2
+    },
+    {
+      "id": 15,
+      "md5": "4694584a1dc6de74440646998809a9f6",
+      "examVersion": "examprepper exam 166",
+      "question": "Consider the following two statements: Statement 1: Statement 2: Which of the following describes how the result sets will differ for each statement when they are run in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The first statement will return all data from the customers table and matching data from the orders table. The second statement will return all data from the orders table and matching data from the customers table. Any missing data will be filled in with NULL.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "When the first statement is run, only rows from the customers table that have at least one match with the orders table on customer_id will be returned. When the second statement is run, only those rows in the customers table that do not have at least one match with the orders table on customer_id will be returned.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "There is no difference between the result sets for both statements.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Both statements will fail because Databricks SQL does not support those join types.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "When the first statement is run, all rows from the customers table will be returned and only the customer_id from the orders table will be returned. When the second statement is run, only those rows in the customers table that do not have at least one match with the orders table on customer_id will be returned.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Statement 1 uses a LEFT SEMI JOIN. This type of join returns all rows from the left table (customers) where there is at least one matching row in the right table (orders). It does not return any columns from the right table; it only checks for the existence of a match. Statement 2 uses a LEFT ANTI JOIN. This join returns all rows from the left table (customers) for which there is no matching row in the right table (orders). So, the result of Statement 1 will be all customer records that have made at least one order, and the result of Statement 2 will be all customer records that have not made any orders.",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 7,
+          "ago": "almost 3 years ago",
+          "text": "Selected Answer: B Statement 1 uses a LEFT SEMI JOIN. This type of join returns all rows from the left table (customers) where there is at least one matching row in the right table (orders). It does not return any columns from the right table; it only checks for the existence of a match. Statement 2 uses a LEFT ANTI JOIN. This join returns all rows from the left table (customers) for which there is no matching row in the right table (orders). So, the result of Statement 1 will be all customer records that have made at least one order, and the result of Statement 2 will be all customer records that have not made any orders."
+        },
+        {
+          "user": "barmand",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "B is the correct Answer"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/4",
+      "votesTotal": 1
+    },
+    {
+      "id": 16,
+      "md5": "66aafc0abe34139224a98d9470988e11",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has created a user-defined function using the following line of code: CREATE FUNCTION price(spend DOUBLE, units DOUBLE) RETURNS DOUBLE - RETURN spend / units; Which of the following code blocks can be used to apply this function to the customer_spend and customer_units columns of the table customer_summary to create column customer_price?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT PRICE customer_spend, customer_units AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "SELECT price - FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SELECT function(price(customer_spend, customer_units)) AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "SELECT double(price(customer_spend, customer_units)) AS customer_price FROM customer_summary",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "SELECT price(customer_spend, customer_units) AS customer_price FROM customer_summary",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E To apply a user-defined function (UDF) in SQL, you generally call the function by its name and pass the appropriate columns as arguments within a SELECT statement. The result is then aliased to give it a descriptive name, which in this case is customer_price. The UDF price created takes two arguments spend and units and returns their division as a DOUBLE. To apply this function to the customer_spend and customer_units columns of the customer_summary table and create a new column customer_price, you'd simply call the price function with these columns as arguments. Answer E statement selects the result of the price function applied to the customer_spend and customer_units columns and labels the result as customer_price for each row in the customer_summary table.",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E To apply a user-defined function (UDF) in SQL, you generally call the function by its name and pass the appropriate columns as arguments within a SELECT statement. The result is then aliased to give it a descriptive name, which in this case is customer_price. The UDF price created takes two arguments spend and units and returns their division as a DOUBLE. To apply this function to the customer_spend and customer_units columns of the customer_summary table and create a new column customer_price, you'd simply call the price function with these columns as arguments. Answer E statement selects the result of the price function applied to the customer_spend and customer_units columns and labels the result as customer_price for each row in the customer_summary table."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "E": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/4",
+      "votesTotal": 1
+    },
+    {
+      "id": 17,
+      "md5": "583d579c5fdb7c3f58fa9cb66e72e0f4",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has been asked to count the number of customers in each region and has written the following query: If there is a mistake in the query, which of the following describes the mistake?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The query is using count(*), which will count all the customers in the customers table, no matter the region.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The query is missing a GROUP BY region clause.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The query is using ORDER BY, which is not allowed in an aggregation.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "There are no mistakes in the query.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The query is selecting region, but region should only occur in the ORDER BY clause.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B The mistake in the query is that it is missing a GROUP BY clause. When using an aggregate function like COUNT(*) in conjunction with non-aggregated columns like region, you need to include a GROUP BY clause to specify how the data should be grouped for the aggregation.",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: B The mistake in the query is that it is missing a GROUP BY clause. When using an aggregate function like COUNT(*) in conjunction with non-aggregated columns like region, you need to include a GROUP BY clause to specify how the data should be grouped for the aggregation."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/4",
+      "votesTotal": 1
+    },
+    {
+      "id": 18,
+      "md5": "d1e20f6770d10eae3282600c7c55bc04",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following describes how Databricks SQL should be used in relation to other business intelligence (BI) tools like Tableau, Power BI, and looker?",
+      "options": [
+        {
+          "value": "A",
+          "text": "As an exact substitute with the same level of functionality",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "As a substitute with less functionality",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "As a complete replacement with additional functionality",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "As a complementary tool for professional-grade presentations",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "As a complementary tool for quick in-platform BI work",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Databricks SQL is considered as a complementary tool for BI partner tool. With partner connects user can connect with over 450 different integrations connectors available in partner connect including Power BI, Tableau etc.",
+      "discussion": [
+        {
+          "user": "DeepakPathak",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: E E is correct"
+        },
+        {
+          "user": "Ayush24",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Databricks SQL is considered as a complementary tool for BI partner tool. With partner connects user can connect with over 450 different integrations connectors available in partner connect including Power BI, Tableau etc."
+        },
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E E - Correct!"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "E": 3
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/5",
+      "votesTotal": 3
+    },
+    {
+      "id": 19,
+      "md5": "9fdd858f8606c5743f35f24479ee0887",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following is a benefit of Databricks SQL using ANSI SQL as its standard SQL dialect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It has increased customization capabilities",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It is easy to migrate existing SQL queries to Databricks SQL",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It allows for the use of Photon's computation optimizations",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It is more performant than other SQL dialects",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "It is more compatible with Spark's interpreters",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Provided answer is correct",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: B Provided answer is correct"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/5",
+      "votesTotal": 1
+    },
+    {
+      "id": 20,
+      "md5": "4dbafe9337008d5ad01b6a50e02d78aa",
+      "examVersion": "examprepper exam 166",
+      "question": "How can a data analyst determine if query results were pulled from the cache?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Go to the Query History tab and click on the text of the query. The slideout shows if the results came from the cache.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Go to the Alerts tab and check the Cache Status alert.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Go to the Queries tab and click on Cache Status. The status will be green if the results from the last run came from the cache.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Go to the SQL Warehouse (formerly SQL Endpoints) tab and click on Cache. The Cache file will show the contents of the cache.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Go to the Data tab and click Last Query. The details of the query will show if the results came from the cache.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A others dont make any sense",
+      "discussion": [
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A others dont make any sense"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/5",
+      "votesTotal": 1
+    },
+    {
+      "id": 21,
+      "md5": "b2200e6cdb571c835042f0e6e41b86d9",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following statements about a refresh schedule is incorrect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A query can be refreshed anywhere from 1 minute to 2 weeks.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Refresh schedules can be configured in the Query Editor.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A query being refreshed on a schedule does not use a SQL Warehouse (formerly known as SQL Endpoint).",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A refresh schedule is not the same as an alert.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "You must have workspace administrator privileges to configure a refresh schedule.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E This statement is incorrect. To configure a refresh schedule, you don't need to have workspace administrator privileges. Typically, users with appropriate permissions, such as a data engineer or data analyst, can set up refresh schedules. Workspace administrator privileges are not required specifically for configuring a refresh schedule.",
+      "discussion": [
+        {
+          "user": "ruohonentomi",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: E This statement is incorrect. To configure a refresh schedule, you don't need to have workspace administrator privileges. Typically, users with appropriate permissions, such as a data engineer or data analyst, can set up refresh schedules. Workspace administrator privileges are not required specifically for configuring a refresh schedule."
+        },
+        {
+          "user": "slpang",
+          "points": 1,
+          "ago": "almost 2 years ago",
+          "text": "Selected Answer: E The answers should be C and E. As you do not need workspace admin privileges to configure a refresh schedule"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/5",
+      "votesTotal": 2
+    },
+    {
+      "id": 22,
+      "md5": "273460026a223ca349774afc0214c12c",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst creates a Databricks SQL Query where the result set has the following schema: region STRING number_of_customer INT When the analyst clicks on the \"Add visualization\" button on the SQL Editor page, which of the following types of visualizations will be selected by default?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Violin Chart",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Line Chart",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Bar Chart",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Histogram",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "There is no default. The user must choose a visualization type.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Just checked as well and it came up with a Bar chart by default (B)",
+      "discussion": [
+        {
+          "user": "German",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Just checked as well and it came up with a Bar chart by default (B)"
+        },
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "bar chart is not B), its C)"
+        },
+        {
+          "user": "d046bc0",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "B is correct,checked;)"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {},
+      "agreement": 0,
+      "answerSource": "none (no votes)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/6",
+      "votesTotal": 0
+    },
+    {
+      "id": 23,
+      "md5": "7602314dba35f4e63dbd931b56ac7354",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has created a Query in Databricks SQL, and now they want to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard. Which of the following steps will they need to take when creating and adding both data visualizations to the Databricks SQL Dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "They will need to alter the Query to return two separate sets of results.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "They will need to add two separate visualizations to the dashboard based on the same Query.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "They will need to create two separate dashboards.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "They will need to decide on a single data visualization to add to the dashboard.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "They will need to copy the Query and create one data visualization per query.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B B is correct",
+      "discussion": [
+        {
+          "user": "ruohonentomi",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B B is correct"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/6",
+      "votesTotal": 1
+    },
+    {
+      "id": 24,
+      "md5": "3b662aa798fc64d90032ee30ff1b53f4",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has been asked to produce a visualization that shows the flow of users through a website. Which of the following is used for visualizing this type of flow?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Heatmap",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Choropleth",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Word Cloud",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Pivot Table",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Sankey",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Correct",
+      "discussion": [
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E Correct"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "E": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/6",
+      "votesTotal": 1
+    },
+    {
+      "id": 25,
+      "md5": "e138beca6c6d91a580d9e427b5d0cae4",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has been asked to configure an alert for a query that returns the income in the accounts_receivable table for a date range. The date range is configurable using a Date query parameter. The Alert does not work. Which of the following describes why the Alert does not work?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Alerts don't work with queries that access tables.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Queries that return results based on dates cannot be used with Alerts.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The wrong query parameter is being used. Alerts only work with Date and Time query parameters.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Queries that use query parameters cannot be used with Alerts.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The wrong query parameter is being used. Alerts only work with dropdown list query parameters, not dates.",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D According to the Databricks documentation, queries that use query parameters cannot be used with Alerts. This is because Alerts do not support user input or dynamic values. Alerts leverage queries with parameters using the default value specified in the SQL editor for each parameter. Therefore, if the query uses a Date query parameter, the alert will always use the same date range as the default value, regardless of the actual date. This may cause the alert to not work as expected, or to not trigger at all.",
+      "discussion": [
+        {
+          "user": "csrazdan",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: D According to the Databricks documentation, queries that use query parameters cannot be used with Alerts. This is because Alerts do not support user input or dynamic values. Alerts leverage queries with parameters using the default value specified in the SQL editor for each parameter. Therefore, if the query uses a Date query parameter, the alert will always use the same date range as the default value, regardless of the actual date. This may cause the alert to not work as expected, or to not trigger at all."
+        },
+        {
+          "user": "Devscope",
+          "points": 2,
+          "ago": "almost 3 years ago",
+          "text": "Be aware that alerts do work with parameterized queries https://docs.databricks.com/en/sql/user/alerts/index.html"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "almost 3 years ago",
+          "text": "Selected Answer: D Correct"
+        }
+      ],
+      "discussionCount": 3,
+      "communityVotes": {
+        "D": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/6",
+      "votesTotal": 2
+    },
+    {
+      "id": 26,
+      "md5": "faa5c1e4d631e3ee42110ece347707a3",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following approaches can be used to connect Databricks to Fivetran for data ingestion?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Use Workflows to establish a SQL warehouse (formerly known as a SQL endpoint) for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Use Delta Live Tables to establish a cluster for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Use Partner Connect's automated workflow to establish a cluster for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Use Partner Connect's automated workflow to establish a SQL warehouse (formerly known as a SQL endpoint) for Fivetran to interact with",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Use Workflows to establish a cluster for Fivetran to interact with",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D No cluster is needed. Instead, SQL Endpoints are used. The step to connect Fivetran using Partner Connect is given in this link: https://docs.databricks.com/en/partner-connect/walkthrough-fivetran.html",
+      "discussion": [
+        {
+          "user": "Ayush24",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: D No cluster is needed. Instead, SQL Endpoints are used. The step to connect Fivetran using Partner Connect is given in this link: https://docs.databricks.com/en/partner-connect/walkthrough-fivetran.html"
+        },
+        {
+          "user": "Devscope",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: D D is correct because a cluster is not created specifically for this task"
+        },
+        {
+          "user": "Devscope",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: D Check the details here: https://docs.databricks.com/en/partner-connect/walkthrough-fivetran.html"
+        },
+        {
+          "user": "MrWood47",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: D D is the correct answer"
+        }
+      ],
+      "discussionCount": 4,
+      "communityVotes": {
+        "D": 4
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/6",
+      "votesTotal": 4
+    },
+    {
+      "id": 27,
+      "md5": "f80003611332f34ce3afcd1ff0dcb1ef",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following statements about adding visual appeal to visualizations in the Visualization Editor is incorrect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Visualization scale can be changed.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Data Labels can be formatted.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Colors can be changed.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Borders can be added.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Tooltips can be formatted.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D The Visualization Editor in Databricks SQL allows users to create and customize various types of charts and visualizations from the query results. Users can change the visualization type, select the data fields, adjust the colors, format the data labels, and modify the tooltips. However, there is no option to add borders to the visualizations in the Visualization Editor.Borders are not a supported feature of the new chart visualizations in Databricks",
+      "discussion": [
+        {
+          "user": "csrazdan",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: D The Visualization Editor in Databricks SQL allows users to create and customize various types of charts and visualizations from the query results. Users can change the visualization type, select the data fields, adjust the colors, format the data labels, and modify the tooltips. However, there is no option to add borders to the visualizations in the Visualization Editor.Borders are not a supported feature of the new chart visualizations in Databricks"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "D": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/7",
+      "votesTotal": 1
+    },
+    {
+      "id": 28,
+      "md5": "aaff9778bbb5b30c790314f76eb22d34",
+      "examVersion": "examprepper exam 166",
+      "question": "A data team has been given a series of projects by a consultant that need to be implemented in the Databricks Lakehouse Platform. Which of the following projects should be completed in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Testing the quality of data as it is imported from a source",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Tracking usage of feature variables for machine learning projects",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Combining two data sources into a single, comprehensive dataset",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Segmenting customers into like groups using a clustering algorithm",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Automating complex notebook-based workflows with multiple tasks",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Databricks SQL is a service that allows users to query data in the lakehouse using SQL and create visualizations and dashboards1.One of the common use cases for Databricks SQL is to combine data from different sources and formats into a single, comprehensive dataset that can be used for further analysis or reporting2.For example, a data analyst can use Databricks SQL to join data from a CSV file and a Parquet file, or from a Delta table and a JDBC table, and create a new table or view that contains the combined data3. This can help simplify the data management and governance, as well as improve the data quality and consistency.",
+      "discussion": [
+        {
+          "user": "csrazdan",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: C Databricks SQL is a service that allows users to query data in the lakehouse using SQL and create visualizations and dashboards1.One of the common use cases for Databricks SQL is to combine data from different sources and formats into a single, comprehensive dataset that can be used for further analysis or reporting2.For example, a data analyst can use Databricks SQL to join data from a CSV file and a Parquet file, or from a Delta table and a JDBC table, and create a new table or view that contains the combined data3. This can help simplify the data management and governance, as well as improve the data quality and consistency."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/7",
+      "votesTotal": 1
+    },
+    {
+      "id": 29,
+      "md5": "be33de90b045ce3503c86d6fa042574d",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following statements describes descriptive statistics?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A branch of statistics that uses summary statistics to quantitatively describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A branch of statistics that uses a variety of data analysis techniques to infer properties of an underlying distribution of probability.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A branch of statistics that uses quantitative variables that must take on a finite or countably infinite set of values.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A branch of statistics that uses summary statistics to categorically describe and summarize data.",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "A branch of statistics that uses quantitative variables that must take on an uncountable set of values.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A Descriptive statistics is a branch of statistics that uses summary statistics, such as mean, median, mode, standard deviation, range, frequency, or correlation, to quantitatively describe and summarize data. Descriptive statistics can help data analysts understand the main features of a data set, such as its central tendency, variability, or distribution. Descriptive statistics can also help data analysts visualize data using charts, graphs, or tables. Descriptive statistics do not make any inferences or predictions about the data, unlike inferential statistics, which use data analysis techniques to infer properties of an underlying population or probability distribution from a sample of data.Reference:Databricks - Descriptive Statistics,Databricks - Data Analysis with Databricks SQL",
+      "discussion": [
+        {
+          "user": "csrazdan",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: A Descriptive statistics is a branch of statistics that uses summary statistics, such as mean, median, mode, standard deviation, range, frequency, or correlation, to quantitatively describe and summarize data. Descriptive statistics can help data analysts understand the main features of a data set, such as its central tendency, variability, or distribution. Descriptive statistics can also help data analysts visualize data using charts, graphs, or tables. Descriptive statistics do not make any inferences or predictions about the data, unlike inferential statistics, which use data analysis techniques to infer properties of an underlying population or probability distribution from a sample of data.Reference:Databricks - Descriptive Statistics,Databricks - Data Analysis with Databricks SQL"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/7",
+      "votesTotal": 1
+    },
+    {
+      "id": 30,
+      "md5": "bebb6c149ad6bb02c1e78a69b201b151",
+      "examVersion": "examprepper exam 166",
+      "question": "In which of the following situations will the mean value and median value of variable be meaningfully different?",
+      "options": [
+        {
+          "value": "A",
+          "text": "When the variable contains no outliers",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "When the variable contains no missing values",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "When the variable is of the boolean type",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "When the variable is of the categorical type",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "When the variable contains a lot of extreme outliers",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E The mean value of a variable is the average of all the values in a data set, calculated by dividing the sum of the values by the number of values. The median value of a variable is the middle value of the ordered data set, or the average of the middle two values if the data sethas an even number of values. The mean value is sensitive to outliers, which are values that are very different from the rest of the data. Outliers can skew the mean value and make it less representative of the central tendency of the data. The median value is more robust to outliers, as it only depends on the middle values of the data.Therefore, when the variable contains a lot of extreme outliers, the mean value and the median value will be meaningfully different, as the mean value will be pulled towards the outliers, while the median value will remain close to the majority of the data1.",
+      "discussion": [
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: E Mean and median will differ meaningfully when the data is skewed or has outliers"
+        },
+        {
+          "user": "csrazdan",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E The mean value of a variable is the average of all the values in a data set, calculated by dividing the sum of the values by the number of values. The median value of a variable is the middle value of the ordered data set, or the average of the middle two values if the data sethas an even number of values. The mean value is sensitive to outliers, which are values that are very different from the rest of the data. Outliers can skew the mean value and make it less representative of the central tendency of the data. The median value is more robust to outliers, as it only depends on the middle values of the data.Therefore, when the variable contains a lot of extreme outliers, the mean value and the median value will be meaningfully different, as the mean value will be pulled towards the outliers, while the median value will remain close to the majority of the data1."
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/7",
+      "votesTotal": 2
+    },
+    {
+      "id": 31,
+      "md5": "7e84766a13883e292ab784f6f7b28922",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables already in use. Which of the following terms is used to describe this data augmentation?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data testing",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Ad-hoc improvements",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Last-mile dashboarding",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Last-mile ETL",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Data enhancement",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Data enhancement is the process of adding or enriching data with additional information to improve its quality, accuracy, and usefulness. Data enhancement can be used to augment existing data sources with new data sources, such as external datasets, synthetic data, or machine learning models.",
+      "discussion": [
+        {
+          "user": "csrazdan",
+          "points": 3,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: E Data enhancement is the process of adding or enriching data with additional information to improve its quality, accuracy, and usefulness. Data enhancement can be used to augment existing data sources with new data sources, such as external datasets, synthetic data, or machine learning models."
+        },
+        {
+          "user": "MrWood47",
+          "points": 1,
+          "ago": "almost 3 years ago",
+          "text": "Selected Answer: E Correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/7",
+      "votesTotal": 2
+    },
+    {
+      "id": 32,
+      "md5": "bb45a2d1f3c43a808ed9ad0f5ea242a9",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst needs to query the data in my_table. They want to return the values in columns user_id and email_address where records fit the following filter criteria: age is greater than 25 and country is Canada. The analyst does not want to return values from any other columns. Which code block will accomplish the above task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "SELECT * FROM my_table WHERE age > 25 AND country = ’Canada’;",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "SELECT user_id, email_address FROM my_table WHERE age > 25 AND country = ’Canada’;",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SELECT age, country FROM my_table WHERE age > 25 AND country = ’Canada’;",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "SELECT user_id, email_address FROM my_table WHERE age = 25 AND country > ’Canada’;",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Ruled out the other options because they don't meet the primary requirement. That leaves B.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B Ruled out the other options because they don't meet the primary requirement. That leaves B."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/8",
+      "votesTotal": 1
+    },
+    {
+      "id": 33,
+      "md5": "0681793c29001e5950e9a5f152dac42c",
+      "examVersion": "examprepper exam 166",
+      "question": "Which example of data projects represents a common analytics application to be completed in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Augmenting gold-layer tables with additional external information",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Automating complex notebook-based workflows with multiple tasks",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Testing the quality of data as it is imported from a source",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Segmenting customers into like groups using a clustering algorithm",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C My best guess is C right now, but I need to study this area more.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C My best guess is C right now, but I need to study this area more."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/8",
+      "votesTotal": 1
+    },
+    {
+      "id": 34,
+      "md5": "3fdd03440f8f815938d32fefa71254bd",
+      "examVersion": "examprepper exam 166",
+      "question": "What is a benefit of using Databricks SQL for business intelligence (BI) analytics projects instead of using third-party BI tools?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Computations, data, and analytical tools on the same platform",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Advanced dashboarding capabilities",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Simultaneous multi-user support",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Automated alerting systems",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I’m thinking it’s A, but not 100%. The question could be interpreted in two ways.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I’m thinking it’s A, but not 100%. The question could be interpreted in two ways."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/8",
+      "votesTotal": 1
+    },
+    {
+      "id": 35,
+      "md5": "196385fab1ebd303c1eac7556e0ab90a",
+      "examVersion": "examprepper exam 166",
+      "question": "Data professionals with varying titles use the Databricks SQL service as the primary touchpoint with the Databricks Lakehouse Platform. However, some users will use other services like Databricks Machine Learning or Databricks Data Science and Engineering. Which of the following roles uses Databricks SQL as a secondary service while primarily using one of the other services?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Business analyst",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "SQL analyst",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Data engineer",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Business intelligence analyst",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Data analyst",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Option C",
+      "discussion": [
+        {
+          "user": "Victorz90",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Option C"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {},
+      "agreement": 0,
+      "answerSource": "none (no votes)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/8",
+      "votesTotal": 0
+    },
+    {
+      "id": 36,
+      "md5": "a407411abfdfd84ef3a16e8f0f3ba94d",
+      "examVersion": "examprepper exam 166",
+      "question": "What is an advantage of using a Delta Lake-based data lakehouse over classic enterprise data warehouse solutions?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Open-source formats",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Schema enforcement",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "ACID transactions",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Generic optimizations",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A Open Source, A, traditional RDBMS also have ACID transactions, aka its not a unique concept to only the delta lake tables",
+      "discussion": [
+        {
+          "user": "DalyBread",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A Open Source, A, traditional RDBMS also have ACID transactions, aka its not a unique concept to only the delta lake tables"
+        },
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C c is correct"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "A": 1,
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/9",
+      "votesTotal": 2
+    },
+    {
+      "id": 37,
+      "md5": "551fc0fcb2fe871321e884fca7e5eaa9",
+      "examVersion": "examprepper exam 166",
+      "question": "Query History provides Databricks SQL users with a lot of benefits. A data analyst has been asked to share all of these benefits with their team as part of a training exercise. One of the benefit statements the analyst provided to their team is incorrect. Which statement about Query History is incorrect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It can be used to troubleshoot slow running queries.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It can be used to view the query plan of queries that have run.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It can be used to debug queries.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It can be used to automate query execution on multiple warehouses (formerly endpoints).",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Just a shot in the dark, but maybe B?",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B Just a shot in the dark, but maybe B?"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/9",
+      "votesTotal": 1
+    },
+    {
+      "id": 38,
+      "md5": "5286fe85319ae1d812adfd61b302daf4",
+      "examVersion": "examprepper exam 166",
+      "question": "A data scientist has asked a data analyst to create histograms for every continuous variable in a data set. The data analyst needs to identify which columns are continuous in the data set. What describes a continuous variable?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A quantitative variable that never stops changing",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A quantitative variable that can take on a finite or countably infinite set of values",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A quantitative variable that can take on an uncountable set of values",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A categorical variable in which the number of categories continues to increase over time",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A If I had to guess, I’d pick A based on the wording of the question.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A If I had to guess, I’d pick A based on the wording of the question."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/9",
+      "votesTotal": 1
+    },
+    {
+      "id": 39,
+      "md5": "0fe4a2def286443438461c41f2ee76c8",
+      "examVersion": "examprepper exam 166",
+      "question": "A database was created in Databricks SQL using the following statement: CREATE SCHEMA accounting LOCATION ’dbfs:/accounting/data’; Where will data for this database be stored?",
+      "options": [
+        {
+          "value": "A",
+          "text": "dbfs:/accounting/data/accounting.db",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "dbfs:/accounting/data",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "dbfs:/accounting/data.db",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "dbfs:/user/hive/warehouse/accounting.db",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D Absolutely D. The other options are factually incorrect.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: D Absolutely D. The other options are factually incorrect."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "D": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/9",
+      "votesTotal": 1
+    },
+    {
+      "id": 40,
+      "md5": "788f8cacada2761d1f38a8289e1f5d15",
+      "examVersion": "examprepper exam 166",
+      "question": "A managed table and an unmanaged (external) table were both created in Databricks SQL, and data were ingested into each table. Later, both tables were dropped. What is the status of data for each of those tables?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The data in both tables were deleted.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The data in the managed table were deleted, and the data in the unmanaged (external) table were left untouched.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The data in the unmanaged (external) table were deleted and the data in the managed table were left untouched, for both tables the metadata was the same.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The data in both tables were left untouched.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B I’d roll with B — seems like the most solid choice.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B I’d roll with B — seems like the most solid choice."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/10",
+      "votesTotal": 1
+    },
+    {
+      "id": 41,
+      "md5": "ddca12bc307f494721530e1043a4bfca",
+      "examVersion": "examprepper exam 166",
+      "question": "Which statement about subqueries is correct?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Subqueries are not available in Databricks SQL.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Subqueries can be used like other user-defined functions to transform data into different data types.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Subqueries can retrieve data without requiring the creation of a table or view.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Subqueries can be used like other built-in functions to transform data into different data types.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Could be wrong, but I’m backing C. It just clicks.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C Could be wrong, but I’m backing C. It just clicks."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/10",
+      "votesTotal": 1
+    },
+    {
+      "id": 42,
+      "md5": "f079403eff338c920414707df80c1401",
+      "examVersion": "examprepper exam 166",
+      "question": "Which location can be used to determine the owner of a managed table?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Review the Owner field in the table page using Catalog Explorer",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Review the Owner field in the database page using Data Explorer",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Review the Owner field in the schema page using Data Explorer",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Review the Owner field in the table page using the SQL Editor",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Is B the consensus here? It seems right to me.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B Is B the consensus here? It seems right to me."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/10",
+      "votesTotal": 1
+    },
+    {
+      "id": 43,
+      "md5": "555cc6759d5ef016b0ad87e8048445b1",
+      "examVersion": "examprepper exam 166",
+      "question": "Which statement about visualizations is true?",
+      "options": [
+        {
+          "value": "A",
+          "text": "All visualizations must use the same data in order to be included in the same Databricks SQL dashboard.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Line charts are the preferred visualization type for categorical data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Different visualizations can be used to tell different stories about the data.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "There is no difference between the bar chart and a histogram in Databricks SQL.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C I’m going with C because the others are clearly non-starters.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C I’m going with C because the others are clearly non-starters."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/10",
+      "votesTotal": 1
+    },
+    {
+      "id": 44,
+      "md5": "10fdfc6e9fead8a056464a3e135e174f",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run. Which of the following changes can the data analyst make to reduce the start-up time for the endpoint while managing costs?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Reduce the SQL endpoint cluster size",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Increase the SQL endpoint cluster size",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Turn off the Auto stop feature",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Increase the minimum scaling value",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Use a Serverless SQL endpoint",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Options A, B, and C would impact costs. While Option D could enhance cluster responsiveness, it may not necessarily reduce start-up time. The correct choice is Option E because serverless SQL endpoints automatically scale resources based on the workload, ensuring efficient utilization without the need for manual intervention.",
+      "discussion": [
+        {
+          "user": "reynu",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: E Serverless compute is efficient"
+        },
+        {
+          "user": "Ayush24",
+          "points": 3,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Serverless SQL endpoints automatically scale resources based on the workload. Databricks have a pool of clusters for users to borrow from when we need them."
+        },
+        {
+          "user": "markiz",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Answer E is correct"
+        },
+        {
+          "user": "plants4food",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Options A, B, and C would impact costs. While Option D could enhance cluster responsiveness, it may not necessarily reduce start-up time. The correct choice is Option E because serverless SQL endpoints automatically scale resources based on the workload, ensuring efficient utilization without the need for manual intervention."
+        }
+      ],
+      "discussionCount": 4,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/11",
+      "votesTotal": 2
+    },
+    {
+      "id": 45,
+      "md5": "246887a0b6b76fcc3c41bf7d060618f1",
+      "examVersion": "examprepper exam 166",
+      "question": "What describes the variance of a set of values?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Variance is a measure of how far a single observed value is from a set of values.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Variance is a measure of how far an observed value is from the variable’s maximum or minimum value.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Variance is a measure of central tendency of a set of values.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Variance is a measure of how far a set of values is spread out from the set's central value.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C I'm gonna take a wild guess and say C. This topic is my weak spot.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C I'm gonna take a wild guess and say C. This topic is my weak spot."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/11",
+      "votesTotal": 1
+    },
+    {
+      "id": 46,
+      "md5": "07584230510dfd26decaca296391f3b0",
+      "examVersion": "examprepper exam 166",
+      "question": "Which SQL standards does Databricks SQL use as its default SQL dialect?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Databricks SQL",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Spark SQL",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "ANSI",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Delta SQL",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Ruled out the other options because they don't meet the primary requirement. That leaves C.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C Ruled out the other options because they don't meet the primary requirement. That leaves C."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/11",
+      "votesTotal": 1
+    },
+    {
+      "id": 47,
+      "md5": "3dcc5f5c341638076e2cb3dd650fb2f1",
+      "examVersion": "examprepper exam 166",
+      "question": "What is used as a compute resource for Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Standard clusters",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Single-node clusters",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "SQL warehouses",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Downstream BI tools integrated with Databricks SQL",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Ruled out the other options because they don't meet the primary requirement. That leaves B.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B Ruled out the other options because they don't meet the primary requirement. That leaves B."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/11",
+      "votesTotal": 1
+    },
+    {
+      "id": 48,
+      "md5": "04b2119932dc267256ad88f2f7f93a91",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has opened up the SQL Editor page and written a new SQL statement. The data analyst now wants to save that statement to easily refer back to it later to add it to a dashboard. The results of the SQL statement must be able to be displayed as a counter, table, or a data visualization. Which approach should the data analyst use to accomplish this task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Save the SQL statement as a Dashboard",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Save the SQL statement within a Notebook",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Save the SQL statement as a Query",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Save the SQL statement in the Query History page",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Save the SQL statement as a Query",
+      "discussion": [
+        {
+          "user": "vacro",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C Save the SQL statement as a Query"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/12",
+      "votesTotal": 1
+    },
+    {
+      "id": 49,
+      "md5": "d8dc8f7a7c5ab175a0f1dc8e7f38abcb",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst wants to create a Databricks SQL dashboard with multiple data visualizations and multiple counters. What must be completed before adding the data visualizations and counters to the dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "All data visualizations and counters must be created using Queries.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A SQL warehouse (formerly known as SQL endpoint) must be turned on and selected.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A markdown-based tile must be added to the top of the dashboard displaying the dashboard’s name.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The dashboard owner must also be the owner of the queries, data visualizations, and counters.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D After eliminating the obvious incorrect choices, D is the only one left standing.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: D After eliminating the obvious incorrect choices, D is the only one left standing."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "D": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/12",
+      "votesTotal": 1
+    },
+    {
+      "id": 50,
+      "md5": "ec5d73ea2741e6f392b43b29f24c0407",
+      "examVersion": "examprepper exam 166",
+      "question": "An analyst has been asked to combine the data in two tables: suppliers and new_suppliers. It’s possible that some of the supplier_id values match in both tables, meaning that those particular suppliers have already been added to the suppliers table. If that is the case, the data should be unchanged. Which command will combine the two tables without duplicating the rows with the same supplier_id?",
+      "options": [
+        {
+          "value": "A",
+          "text": "MERGE INTO suppliers - USING new_suppliers - ON suppliers.supplier_id = new_suppliers.supplier_id WHEN NOT MATCHED THEN INSERT *",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "COPY INTO suppliers - USING new_suppliers - ON suppliers.supplier_id = new_suppliers.supplier_id WHEN NOT MATCHED THEN INSERT *",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "UPDATE suppliers - USING new_suppliers - ON suppliers.supplier_id = new_suppliers.supplier_id WHEN NOT MATCHED THEN INSERT *",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "INSERT INTO suppliers - USING new_suppliers - ON suppliers.supplier_id = new_suppliers.supplier_id WHEN NOT MATCHED THEN INSERT *",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A Feels like A is the intended answer here. The wording is tricky.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A Feels like A is the intended answer here. The wording is tricky."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/12",
+      "votesTotal": 1
+    },
+    {
+      "id": 51,
+      "md5": "8845147cef5ab335b68b7fbd0675399a",
+      "examVersion": "examprepper exam 166",
+      "question": "What does Partner Connect do when connecting Power BI and Tableau?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Creates a Personal Access Token, downloads and installs an ODBC driver, and downloads a configuration file for connection by Power BI or Tableau to a SQL Warehouse (formerly known as a SQL Endpoint).",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Creates a Personal Access Token for authentication into Databricks SQL and emails it to you.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Downloads a configuration file for connection by Power BI or Tableau to a SQL Warehouse (formerly known as a SQL Endpoint).",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Downloads and installs an ODBC driver.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B Going with B, but I'm open to being convinced otherwise.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B Going with B, but I'm open to being convinced otherwise."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/12",
+      "votesTotal": 1
+    },
+    {
+      "id": 52,
+      "md5": "c8ba5b8fdd6016887064d4dc86d001d7",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst is working with a nested array column products in table transactions. The analyst wants to return the first item in the array for each row. The data analyst is using the following incomplete command: Which lines of code should the data analyst use to fill in the blank in the above code block so that it successfully completes the task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "products.1",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "products.0",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "products[0]",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "products[1]",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B I'd bet my certification on B. It's the only logical solution presented.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B I'd bet my certification on B. It's the only logical solution presented."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/12",
+      "votesTotal": 1
+    },
+    {
+      "id": 53,
+      "md5": "bee45cca8d20d64a4d9eaaf27bec11ce",
+      "examVersion": "examprepper exam 166",
+      "question": "A data engineering team has created a Structured Streaming pipeline that processes data in micro-batches and populates gold-level tables. The microbatches are triggered every minute. A data analyst has created a dashboard based on this gold-level data. The project stakeholders want to see the results in the dashboard updated within one minute or less of new data becoming available within the gold-level tables. Which of the following cautions should the data analyst share prior to setting up the dashboard to complete this task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The required compute resources could be costly",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The gold-level tables are not appropriately clean for business reporting",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The streaming data is not an appropriate data source for a dashboard",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The streaming cluster is not fault tolerant",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "The dashboard cannot be refreshed that quickly",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A Solution with DLT will be able to handle real time data,only the increment will be refreshed on dashboard",
+      "discussion": [
+        {
+          "user": "osgadallah",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A Answer: A"
+        },
+        {
+          "user": "d046bc0",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: A Solution with DLT will be able to handle real time data,only the increment will be refreshed on dashboard"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "A": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/13",
+      "votesTotal": 2
+    },
+    {
+      "id": 54,
+      "md5": "81e91d014a5979a493014521411671c6",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst needs to share a Databricks SQL dashboard with stakeholders that are not permitted to have accounts in the Databricks deployment. The stakeholders need to be notified every time the dashboard is refreshed. Which approach can the data analyst use to accomplish this task with minimal effort?",
+      "options": [
+        {
+          "value": "A",
+          "text": "By granting the stakeholders’ email addresses permissions to the dashboard",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "By adding the stakeholders’ email addresses to the refresh schedule subscribers list",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "By granting the stakeholders’ email addresses to the SQL Warehouse (formerly known as endpoint) subscribers list",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "By downloading the dashboard as a PDF and emailing it to the stakeholders each time it is refreshed",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B In Databricks SQL, dashboards can be scheduled to refresh automatically, and you can configure a list of subscribers who receive email notifications — including a PDF snapshot of the dashboard — every time it refreshes. - These subscribers do not need Databricks accounts - You simply add their email addresses to the refresh schedule - Databricks sends them the dashboard results via email",
+      "discussion": [
+        {
+          "user": "vishvas07",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B In Databricks SQL, dashboards can be scheduled to refresh automatically, and you can configure a list of subscribers who receive email notifications — including a PDF snapshot of the dashboard — every time it refreshes. - These subscribers do not need Databricks accounts - You simply add their email addresses to the refresh schedule - Databricks sends them the dashboard results via email"
+        },
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C This is a straightforward question. The answer is C."
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "B": 1,
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/13",
+      "votesTotal": 2
+    },
+    {
+      "id": 55,
+      "md5": "9824b1863c6106f7091310d6ffdb973b",
+      "examVersion": "examprepper exam 166",
+      "question": "What describes Partner Connect in Databricks?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It allows for free use of Databricks partner tools through a common API.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "It allows multi-directional connection between Databricks and Databricks partners easier.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It exposes connection information to third-party tools via Databricks partners.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "It is a feature that runs Databricks partner tools on a Databricks SQL Warehouse (formerly known as a SQL Endpoint).",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B I checked the official docs on this topic, and B is the correct implementation.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B I checked the official docs on this topic, and B is the correct implementation."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/13",
+      "votesTotal": 1
+    },
+    {
+      "id": 56,
+      "md5": "66ca8ad75e0d471cfde9fa0ef20e108e",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has two data sources that are providing similar but complementary information. The analyst wants to combine these sources of data into a single, comprehensive dataset for ongoing use for their team in a variety of different projects. Which terms is used to describe this type of work?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Last-mile ETL",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Ad-hoc improvements",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Data testing",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Data blending",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I’m leaning heavily toward A on this one.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I’m leaning heavily toward A on this one."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/13",
+      "votesTotal": 1
+    },
+    {
+      "id": 57,
+      "md5": "ed4b16cdf2a01485aadf3f87e4f76e99",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has been asked to determine which customers have placed an order in the past year and which customers have not placed an order in the past year. This can be determined with one statement by joining the customers table (which is unique by customer ID) and the orders table. Which type of join should the data analyst use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Left Semi Join",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Left Join",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Middle Join",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Left Anti Join",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I'll go with A.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I'll go with A."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/14",
+      "votesTotal": 1
+    },
+    {
+      "id": 58,
+      "md5": "b9cf74e1fcd40016589e99a6e1d4620d",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has come across a column in a table that contains personally identifiable information (PII). The data analyst should not have access to this type of PII data. How should the data analyst proceed?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Stop working with the data and delete the table and any existing metadata or data files.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Stop working with the data and proceed with the project using other data.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Stop working with the data and notify their supervisor to ensure the data is handled following organizational and legal best practices.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Drop the column containing PII data and continue with the project without notifying anybody.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B I'm gonna take a wild guess and say B. This topic is my weak spot.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B I'm gonna take a wild guess and say B. This topic is my weak spot."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/14",
+      "votesTotal": 1
+    },
+    {
+      "id": 59,
+      "md5": "b57c2386d496ee8c4a74995541a064e2",
+      "examVersion": "examprepper exam 166",
+      "question": "A data engineering team has created a Structured Streaming pipeline that processes data in micro-batches and populates gold-level tables. The microbatches are triggered every 10 minutes. A data analyst has created a dashboard based on this gold-level data. The project stakeholders want to see the results in the dashboard updated within 10 minutes or less of new data becoming available within the gold-level tables. What is the ability to ensure the streamed data is included in the dashboard at the standard requested by the project stakeholders?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A refresh schedule with an always-on SQL Warehouse (formerly known as SQL Endpoint)",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A refresh schedule with an interval of 10 minutes or less",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A refresh schedule with stakeholders included as subscribers",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A refresh schedule with a Structured Streaming cluster",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: C Not entirely sure on this, but I'll take a shot with C.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: C Not entirely sure on this, but I'll take a shot with C."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "C": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/14",
+      "votesTotal": 1
+    },
+    {
+      "id": 60,
+      "md5": "3741a2027b6b8b4f5b0840779c0001f0",
+      "examVersion": "examprepper exam 166",
+      "question": "Where in the Databricks SQL workspace can a data analyst configure a refresh schedule for a query when the query is not attached to a dashboard or alert?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data Explorer",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The Visualization Editor",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The Query Editor",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The Dashboard Editor",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: D My choice is D. What are your thoughts?",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: D My choice is D. What are your thoughts?"
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "D": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/14",
+      "votesTotal": 1
+    },
+    {
+      "id": 61,
+      "md5": "3b75522fadaac8a305575d7a2a679a38",
+      "examVersion": "examprepper exam 166",
+      "question": "Which of the following approaches can be used to ingest data directly from cloud-based object storage?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Create an external table while specifying the DBFS storage path to FROM",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Create an external table while specifying the DBFS storage path to PATH",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "It is not possible to directly ingest data from cloud-based object storage",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Create an external table while specifying the object storage path to FROM",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Create an external table while specifying the object storage path to LOCATION",
+          "images": []
+        }
+      ],
+      "answer": [
+        "E"
+      ],
+      "correctRaw": "E",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: E Create an external table while specifying the object storage path to LOCATION. While creating the external table we need to specify the location outside the managed storage location wherein data is stored. Below syntax is used to create external table assuming here cloud-based object storage as AWS S3. CREATE TABLE table1 LOCATION 's3://<bucket_path>/<table_directory>",
+      "discussion": [
+        {
+          "user": "d046bc0",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Agree with e"
+        },
+        {
+          "user": "Ayush24",
+          "points": 2,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: E Create an external table while specifying the object storage path to LOCATION. While creating the external table we need to specify the location outside the managed storage location wherein data is stored. Below syntax is used to create external table assuming here cloud-based object storage as AWS S3. CREATE TABLE table1 LOCATION 's3://<bucket_path>/<table_directory>"
+        }
+      ],
+      "discussionCount": 2,
+      "communityVotes": {
+        "E": 2
+      },
+      "agreement": 1,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/14",
+      "votesTotal": 2
+    },
+    {
+      "id": 62,
+      "md5": "430d572268355fb3888aadc5105a72f0",
+      "examVersion": "examprepper exam 166",
+      "question": "A stakeholder has provided a data analyst with a lookup dataset in the form of a 50-row CSV file. The data analyst needs to upload this dataset for use as a table in Databricks SQL. Which approach should the data analyst use to quickly upload the file into a table for use in Databricks SQL?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Create a table by uploading the file using the Create page within Databricks SQL.",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Create a table via a connection between Databricks and the desktop facilitated by Partner Connect.",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Create a table by uploading the file to cloud storage and then importing the data to Databricks.",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Create a table by manually copying and pasting the data values into cloud storage and then importing the data to Databricks.",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I’m going with A because the others are clearly non-starters.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I’m going with A because the others are clearly non-starters."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/15",
+      "votesTotal": 1
+    },
+    {
+      "id": 63,
+      "md5": "154a2925aae23022c93baab0b24011d2",
+      "examVersion": "examprepper exam 166",
+      "question": "Which data visualization use cases is best completed using Databricks SQL relative to other visualization tools?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Presentation-grade visualizations for publication",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Organization-branded visualizations for marketing material",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Custom, interactive visualizations on small data",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Simple, exploratory visualizations on big data",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B B is the textbook answer for this situation.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B B is the textbook answer for this situation."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/15",
+      "votesTotal": 1
+    },
+    {
+      "id": 64,
+      "md5": "505386a25216d41ee90606579e114a52",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst has written and saved a series of queries that reveal trends that need to be monitored by several stakeholders. Which tool should the data analyst use to share the results of all of the queries to be viewed at once?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A SQL warehouse (formerly known as a SQL endpoint)",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "A Query History page",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A dashboard",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "A data visualization tab on a Query page",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I’m going with A. The other options seem overly complicated or don't fit the requirements.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I’m going with A. The other options seem overly complicated or don't fit the requirements."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/15",
+      "votesTotal": 1
+    },
+    {
+      "id": 65,
+      "md5": "bdd2a5218a739dfb19c089368f9a899f",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst needs to create an empty managed table table_name in database database_name with a specific schema. The table needs to be recreated and empty, regardless of whether or not the table already exists. Which command can the analyst use to complete the task?",
+      "options": [
+        {
+          "value": "A",
+          "text": "CREATE TABLE database_name.table_name USING (width INT, length INT, height INT);",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "CREATE OR REPLACE TABLE database_name.table_name USING (width INT, length INT, height INT);",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "CREATE OR REPLACE TABLE database_name.table_name (width INT, length INT, height INT);",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "CREATE OR REPLACE TABLE table_name FROM database_name USING (width INT, length INT, height INT);",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: A I’m thinking it’s A, but not 100%. The question could be interpreted in two ways.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: A I’m thinking it’s A, but not 100%. The question could be interpreted in two ways."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "A": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/15",
+      "votesTotal": 1
+    },
+    {
+      "id": 66,
+      "md5": "34b19d620db8f4c8c6ebd7cdfc4e948c",
+      "examVersion": "examprepper exam 166",
+      "question": "Data professionals with varying responsibilities use the Databricks Lakehouse Platform. Which role in the Databricks Lakehouse Platform use Databricks SQL as their primary service?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data scientist",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Data engineer",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Platform architect",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Business analyst",
+          "images": []
+        }
+      ],
+      "answer": [],
+      "correctRaw": "",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "Selected Answer: B I've seen something similar before — pretty sure it was B.",
+      "discussion": [
+        {
+          "user": "Stooshmeister",
+          "points": 1,
+          "ago": "over 1 year ago",
+          "text": "Selected Answer: B I've seen something similar before — pretty sure it was B."
+        }
+      ],
+      "discussionCount": 1,
+      "communityVotes": {
+        "B": 1
+      },
+      "agreement": 0,
+      "answerSource": "none (votes too weak)",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/15",
+      "votesTotal": 1
+    },
+    {
+      "id": 67,
+      "md5": "129efd99ce521d77d68c3e82cfc20be3",
+      "examVersion": "examprepper exam 166",
+      "question": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production. They want all three sections on the same dashboard, but they want to clearly designate the sections using text on the dashboard. Which of the following tools can the data analyst use to designate the Development, Testing, and Production sections using text?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Separate endpoints for each section",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Separate queries for each section",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Markdown-based text boxes",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Direct text written into the dashboard in editing mode",
+          "images": []
+        },
+        {
+          "value": "E",
+          "text": "Separate color palettes for each section",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "interactiveType": null,
+      "images": [],
+      "explanation": "",
+      "discussion": [
+        {
+          "user": "31cadd7",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C Markdown-based text boxes are the correct choice for designating the Development, Testing, and Production sections using text on the dashboard. Markdown allows for easy formatting of text, including headers, lists, and emphasis, making it ideal for creating clear section labels on a dashboard."
+        },
+        {
+          "user": "31cadd7",
+          "points": 1,
+          "ago": "about 2 years ago",
+          "text": "Selected Answer: C Markdown-based text boxes are the correct choice for designating the Development, Testing, and Production sections using text on the dashboard. Markdown allows for easy formatting of text, including headers, lists, and emphasis, making it ideal for creating clear section labels on a dashboard."
+        },
+        {
+          "user": "d046bc0",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: C Markdown cells are useful as labels on your dashboard."
+        },
+        {
+          "user": "THC1138",
+          "points": 2,
+          "ago": "over 2 years ago",
+          "text": "Selected Answer: D You can insert text into a dashboard. Edit a dashboard, go to Add->Text Box, and write Dev in the box and arrange appropriately. Repeat for Test and Prod"
+        },
+        {
+          "user": "THC1138",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "also, Markdown Cells are for notebooks"
+        },
+        {
+          "user": "RasipalayamRDK",
+          "points": 1,
+          "ago": "over 2 years ago",
+          "text": "ans: D. Direct text written into the dashboard in editing mode"
+        },
+        {
+          "user": "MrWood47",
+          "points": 2,
+          "ago": "almost 3 years ago",
+          "text": "Selected Answer: C Answer is correct"
+        }
+      ],
+      "discussionCount": 7,
+      "communityVotes": {
+        "C": 4,
+        "D": 1
+      },
+      "agreement": 0.8,
+      "answerSource": "community-vote",
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "https://www.examprepper.co/exam/166/16",
+      "votesTotal": 5,
+      "discussionSource": "user-pasted page text (the crawl stored none: page 16 was throttled)"
+    }
+  ]
+}

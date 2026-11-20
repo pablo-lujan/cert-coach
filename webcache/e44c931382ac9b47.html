@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Data routing and throttling - AWS Elastic Disaster Recovery</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="data-routing" /><meta name="default_state" content="data-routing" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.md" title="Markdown version" /><meta name="description" content="Elastic Disaster Recovery lets you control how data is routed from your source servers to the replication servers through Data routing and throttling settings." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Elastic Disaster Recovery" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Insert abstract text" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/data-routing.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/data-routing.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/data-routing.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/data-routing.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/data-routing.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/data-routing.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/data-routing.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/data-routing.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/data-routing.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/data-routing.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/data-routing.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/data-routing.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/data-routing.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/data-routing.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/data-routing.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/data-routing.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/drs/latest/userguide/data-routing.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/drs/latest/userguide/data-routing.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/data-routing.html" hreflang="x-default" /><meta name="feedback-item" content="DRS" /><meta name="this_doc_product" content="AWS Elastic Disaster Recovery" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'drs'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Data routing and throttling" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="data-routing.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Data routing and throttling - AWS Elastic Disaster Recovery</title><meta name="pdf" content="/pdfs/drs/latest/userguide/drs-service-guide.pdf#data-routing" /><meta name="rss" content="drs-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAjRbDnTDMQrmerhskSsizNQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/data-routing.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/data-routing.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/data-routing.html" /><meta name="keywords" content="Dirrus,DRS" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Elastic Disaster Recovery",
+        "item" : "https://docs.aws.amazon.com/drs/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS Elastic Disaster Recovery (AWS DRS) settings",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/settings.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "AWS DRS replication settings",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/replication-settings.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "AWS DRS individual replication settings",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/individual-replication-settings.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 7,
+        "name" : "Data routing and throttling",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/individual-replication-settings.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/drs/latest/userguide/drs-service-guide.pdf#data-routing" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/drs/index.html">AWS Elastic Disaster Recovery</a><a href="what-is-drs.html">User Guide</a></div><div id="page-toc-src"><a href="#ip-version">IP version</a><a href="#route-control">Throttle network bandwidth</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="data-routing">Data routing and throttling</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>AWS Elastic Disaster Recovery lets you control how data is routed from your source servers to the
+            replication servers on AWS through the <b>Data routing and
+                throttling</b> settings. By default, data is sent from the source
+            servers to the replication servers over the public internet, using the public IPv4 address
+            that was automatically assigned to the replication servers. Transferred data is
+            always encrypted in transit. Choose <b>Use private IP for
+                data replication...</b> if you want to route the replicated data from
+            your source servers to the staging area subnet through a private network with a
+            VPN, AWS Direct Connect, VPC peering, or another type of existing private
+            connection. Data replication does not work unless you have already set up the
+            VPN, AWS Direct Connect, or VPC peering in the AWS Console. Use this option
+            if you want to:</p><div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Allocate a dedicated bandwidth for replication;</p>
+            </li><li class="listitem">
+                <p>Use another level of encryption;</p>
+            </li><li class="listitem">
+                <p>Add another layer of security by transferring the replicated data from one private IP
+                    address (source) to another private IP address (on AWS).
+                </p>
+            </li></ul></div><div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><div class="itemizedlist">
+                 
+                 
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>If you selected the Default subnet, it is unlikely that the
+                        Private IP is used for that Subnet. Ensure that Private IP (VPN, AWS
+                        Direct Connect, or VPC peering) is used for your chosen subnet if
+                        you use this option. </p>
+                </li><li class="listitem">
+                    <p>You can safely select and deselect <b>Use
+                            private IP for data replication....</b> even
+                        after data replication has begun. This switch causes a
+                        short pause in replication, and does not have long-term effects
+                        on the replication.</p>
+                </li><li class="listitem">
+                    <p>Choosing the <b>Use Private IP for data
+                            replication...</b> option does not create a new private
+                        connection. </p>
+                </li><li class="listitem">  <p>When you select the <b>Use private IP</b> option, you choose to
+                    <b>Create public IP</b>. Public IPs are used by default.
+                </p></li></ul></div></div></div>
+        <h2 id="ip-version">IP version</h2>
+        <p>The <b>IP version</b> setting controls the Internet
+            Protocol version that AWS Elastic Disaster Recovery uses for data replication and for communication
+            between your source servers and the staging area. You can choose between
+            <b>IPv4</b> (default) and
+            <b>IPv6</b>.</p>
+        <p>When you select <b>IPv6</b>, the following
+            changes apply:</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Data replication from the AWS Replication Agent to the replication
+                    server uses IPv6.</p>
+            </li><li class="listitem">
+                <p>The replication server receives an IPv6 address and does not receive
+                    a public IPv4 address.</p>
+            </li><li class="listitem">
+                <p>Communication during drills and recoveries uses IPv6.</p>
+            </li></ul></div>
+        <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Before you select <b>IPv6</b>, verify the
+                following prerequisites:</p><div class="itemizedlist">
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>Your staging area subnet must have an IPv6 CIDR block.</p>
+                </li><li class="listitem">
+                    <p>Your replication server instance type must support IPv6.</p>
+                </li></ul></div><p>There is no automatic fallback to IPv4 for data replication. If IPv6
+                connectivity between your source servers and the replication servers is
+                unavailable, data replication fails.</p></div></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>When you select <b>IPv6</b>, other IP-related
+                options (such as <b>Use private IP</b> and
+                <b>Create public IP</b>) are hidden in the
+                console. Your prior IPv4 configurations are preserved and take effect if
+                you switch back to <b>IPv4</b>.</p></div></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>The <b>IP version</b> setting does not affect
+                recovery instance networking. Recovery instances use the networking
+                configuration defined in your launch settings.</p></div></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>If you use the Failback Client for failback to on-premises infrastructure,
+                the Failback Client currently supports IPv4 only. In-AWS failback uses the
+                configured IP version.</p></div></div>
+        <p>The <b>IP version</b> setting is separate from the
+            <code class="code">--dualstack</code> installer parameter. The <code class="code">--dualstack</code>
+            parameter controls which API endpoints the agent uses to communicate with AWS
+            services, and does not change the IP version used for data replication. For more
+            information, see <a href="./installer-parameters.html">AWS Replication Agent
+            Installer parameters</a>.</p>
+     
+        <h2 id="route-control">Throttle network bandwidth</h2>
+        <p>You can control the amount of network bandwidth used for data replication per server. By
+            default, AWS Elastic Disaster Recovery uses all available network bandwidth over five
+            concurrent connections.
+        </p>
+        <p>Choose <b>Throttle network
+            bandwidth...
+        </b> to control the transfer rate of data sent from your
+            source servers to the replication servers over TCP Port 1500.
+      Enter the bandwidth in Mbps in the bandwidth field
+        </p>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./drs-security-group.html">Security groups</div><div id="next" class="next-link" accesskey="n" href="./point-in-time.html">Point in time (PIT) policy</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/data-routing.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/data-routing.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

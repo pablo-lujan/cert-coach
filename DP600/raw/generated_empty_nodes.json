@@ -1,0 +1,326 @@
+[
+  {
+    "md5": "57a59bd2273b6de38c18633ff83bc8ea",
+    "node": "onelake_foundation",
+    "question": "A Fabric tenant has several workspaces. Which statement describes where the physical data is stored?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Each workspace has its own separate OneLake instance, storage account, and data lake."
+      },
+      {
+        "value": "B",
+        "text": "The data is stored in one tenant-wide OneLake logical lake built on ADLS Gen2; workspaces are containers."
+      },
+      {
+        "value": "C",
+        "text": "The data is stored only in each lakehouse SQL analytics endpoint, never in OneLake."
+      },
+      {
+        "value": "D",
+        "text": "The data is stored only in the Power BI semantic model cache, refreshed on demand."
+      }
+    ],
+    "correct": "B",
+    "explanation": "OneLake is one logical tenant-wide lake built on ADLS Gen2. Workspaces and items are containers; every Fabric engine reads the same physical data.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview",
+    "images": []
+  },
+  {
+    "md5": "c28f81b169091f7854d6d3e6f71d20f4",
+    "node": "delta_parquet",
+    "question": "How are Fabric lakehouse and warehouse tables physically stored?",
+    "options": [
+      {
+        "value": "A",
+        "text": "CSV files plus a SQL Server transaction log."
+      },
+      {
+        "value": "B",
+        "text": "Parquet files plus a `_delta_log` transaction log."
+      },
+      {
+        "value": "C",
+        "text": "JSON files plus a VertiPaq compression store."
+      },
+      {
+        "value": "D",
+        "text": "SQL Server data files plus an XMLA transaction log."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Lakehouse and Warehouse tables are Delta tables: columnar Parquet files plus the _delta_log transaction log, which supplies ACID transactions, schema enforcement, time travel, and metadata.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables",
+    "images": []
+  },
+  {
+    "md5": "e97c5b7bd66a97d0cf68048cb95a9619",
+    "node": "medallion_layers",
+    "question": "Which medallion layer contains cleansed, conformed, deduplicated, and typed detail data?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Bronze."
+      },
+      {
+        "value": "B",
+        "text": "Silver."
+      },
+      {
+        "value": "C",
+        "text": "Gold."
+      },
+      {
+        "value": "D",
+        "text": "Landing."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Bronze is raw ingestion, Silver is cleaned and conformed detail, and Gold is business-level aggregates and serving tables. The cleansed detail layer is Silver.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture",
+    "images": []
+  },
+  {
+    "md5": "0464334e7bc6a394c3b3fcf61ba16dbe",
+    "node": "eventhouse_kql",
+    "question": "Which Fabric workload is optimized for time-series and log analytics with KQL?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Warehouse with T-SQL and a relational engine."
+      },
+      {
+        "value": "B",
+        "text": "Eventhouse with a KQL database."
+      },
+      {
+        "value": "C",
+        "text": "Dataflow Gen2 with Power Query transformations."
+      },
+      {
+        "value": "D",
+        "text": "Power BI with DAX and an in-memory semantic model."
+      }
+    ],
+    "correct": "B",
+    "explanation": "An Eventhouse stores streaming and telemetry data in KQL databases. KQL is optimized for time-series and log analysis using operators such as summarize, where, bin, and prev.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-analytics/overview",
+    "images": []
+  },
+  {
+    "md5": "680283e32722fe94172fc978f2c43ed5",
+    "node": "direct_lake",
+    "question": "Which statement describes Direct Lake on OneLake?",
+    "options": [
+      {
+        "value": "A",
+        "text": "It copies Delta files into VertiPaq on a scheduled import refresh."
+      },
+      {
+        "value": "B",
+        "text": "It translates DAX into SQL and runs the query on the SQL analytics endpoint."
+      },
+      {
+        "value": "C",
+        "text": "It loads Delta Parquet column segments into VertiPaq at query time without import."
+      },
+      {
+        "value": "D",
+        "text": "It requires a composite model that includes an imported aggregation table."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Direct Lake on OneLake reads Delta Parquet column segments directly into VertiPaq at query time. It has no import refresh and no SQL translation.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+    "images": []
+  },
+  {
+    "md5": "1ded08dd685764a8cdeef959148040b3",
+    "node": "direct_lake_fallback",
+    "question": "Which statement about fallback for Direct Lake on OneLake is correct?",
+    "options": [
+      {
+        "value": "A",
+        "text": "It silently falls back to DirectQuery when guardrails are exceeded."
+      },
+      {
+        "value": "B",
+        "text": "It runs in DirectLakeOnly mode and fails rather than falling back."
+      },
+      {
+        "value": "C",
+        "text": "It always falls back to Import mode."
+      },
+      {
+        "value": "D",
+        "text": "It falls back only when the model is in a Premium capacity."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Direct Lake on OneLake is DirectLakeOnly: when data cannot be served in Direct Lake, the query fails. DirectQuery fallback belongs to the Direct Lake on SQL analytics endpoint variant and is controlled by DirectLakeBehavior.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works",
+    "images": []
+  },
+  {
+    "md5": "27ca761e3a0e158d0c6ee668f2ee264e",
+    "node": "relationships_cardinality",
+    "question": "You need an explicit many-to-many relationship with controlled filtering. What should you use?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A bidirectional relationship directly between two fact tables."
+      },
+      {
+        "value": "B",
+        "text": "A bridge table with one-to-many relationships."
+      },
+      {
+        "value": "C",
+        "text": "An inactive relationship activated by USERELATIONSHIP."
+      },
+      {
+        "value": "D",
+        "text": "A calculated column in the fact table."
+      }
+    ],
+    "correct": "B",
+    "explanation": "A bridge table provides explicit control over a many-to-many model, avoiding the ambiguous paths and unexpected totals that a direct many-to-many relationship can create.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "images": []
+  },
+  {
+    "md5": "570c516f5206acf951086ae03e46e5c5",
+    "node": "composite_models",
+    "question": "What is a Dual table in a composite model?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A table physically stored twice, once in Import and once in DirectQuery."
+      },
+      {
+        "value": "B",
+        "text": "A table that can act as Import or DirectQuery depending on the query."
+      },
+      {
+        "value": "C",
+        "text": "A table that can only be queried through Direct Lake."
+      },
+      {
+        "value": "D",
+        "text": "A calculated table with no storage mode."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Dual is a behavior, not a third physical copy. A Dual table can act as Import or DirectQuery depending on the query, which is common in composite models.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models",
+    "images": []
+  },
+  {
+    "md5": "de390d8033a293c795c267af45482d7f",
+    "node": "sensitivity_labels",
+    "question": "Which statement distinguishes sensitivity labels from endorsement?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Certification grants access to the item for every workspace member."
+      },
+      {
+        "value": "B",
+        "text": "Promotion encrypts the item at rest and in transit."
+      },
+      {
+        "value": "C",
+        "text": "Sensitivity labels classify and can protect content; endorsement signals trust."
+      },
+      {
+        "value": "D",
+        "text": "Endorsement is a row-level security feature for semantic models."
+      }
+    ],
+    "correct": "C",
+    "explanation": "Sensitivity labels classify and can protect/encrypt content. Promoted and Certified are endorsement levels that signal trust; neither is a security boundary.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+    "images": []
+  },
+  {
+    "md5": "955e3298d6da939718eea6fa5fe38a4e",
+    "node": "impact_analysis",
+    "question": "What does Fabric lineage show?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Row-level data values and refresh timestamps."
+      },
+      {
+        "value": "B",
+        "text": "Item-level upstream sources and downstream dependents."
+      },
+      {
+        "value": "C",
+        "text": "Only the pages and visuals in a Power BI report."
+      },
+      {
+        "value": "D",
+        "text": "Workspace role assignments and item permissions."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Lineage is item-level: it shows upstream sources and downstream dependents across Fabric items. It is not row-level and is not a security or data-quality check.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/governance/lineage",
+    "images": []
+  },
+  {
+    "md5": "22c67552cfcf60928cdef040db0c49ff",
+    "node": "onelake_catalog",
+    "question": "A user finds a lakehouse in the OneLake catalog. What is guaranteed?",
+    "options": [
+      {
+        "value": "A",
+        "text": "The user can read every table in the lakehouse by default."
+      },
+      {
+        "value": "B",
+        "text": "The user has the workspace Admin role."
+      },
+      {
+        "value": "C",
+        "text": "The item is discoverable, but access still depends on permissions."
+      },
+      {
+        "value": "D",
+        "text": "The item is certified and therefore trusted."
+      }
+    ],
+    "correct": "C",
+    "explanation": "The OneLake catalog is a discovery surface, not a security boundary. Finding an item does not grant access; workspace roles, item permissions, and OneLake security still apply.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview",
+    "images": []
+  },
+  {
+    "md5": "648dc128a086dc6929cef97453a0e550",
+    "node": "direct_lake_sql_endpoint",
+    "question": "Which Direct Lake variant supports DirectQuery fallback?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Direct Lake on OneLake, reading Delta files without a SQL endpoint."
+      },
+      {
+        "value": "B",
+        "text": "Direct Lake on the SQL analytics endpoint, using the lakehouse SQL endpoint."
+      },
+      {
+        "value": "C",
+        "text": "Direct Lake on an imported semantic model with scheduled refresh."
+      },
+      {
+        "value": "D",
+        "text": "Direct Lake on a dataflow that stages the data before loading."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Direct Lake on the SQL analytics endpoint supports DirectQuery fallback and DirectLakeBehavior. Direct Lake on OneLake is DirectLakeOnly and does not fall back.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-develop",
+    "images": []
+  }
+]

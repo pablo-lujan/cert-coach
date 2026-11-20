@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Verifying network connectivity - AWS Elastic Disaster Recovery</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="verifying-network-connectivity" /><meta name="default_state" content="verifying-network-connectivity" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.md" title="Markdown version" /><meta name="description" content="AWS Elastic Disaster Recovery requires two network paths from the staging area for replication to succeed. TCP port 443 provides API communication with AWS service endpoints. TCP port 1500 provides data replication between source servers and replication servers. Use this page to verify both paths and resolve connectivity issues." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Elastic Disaster Recovery" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Insert abstract text" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/verifying-network-connectivity.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/verifying-network-connectivity.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/verifying-network-connectivity.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/verifying-network-connectivity.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/verifying-network-connectivity.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/verifying-network-connectivity.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/verifying-network-connectivity.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/verifying-network-connectivity.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/verifying-network-connectivity.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/verifying-network-connectivity.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/verifying-network-connectivity.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/verifying-network-connectivity.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/verifying-network-connectivity.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/verifying-network-connectivity.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/verifying-network-connectivity.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/verifying-network-connectivity.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/drs/latest/userguide/verifying-network-connectivity.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/drs/latest/userguide/verifying-network-connectivity.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/verifying-network-connectivity.html" hreflang="x-default" /><meta name="feedback-item" content="DRS" /><meta name="this_doc_product" content="AWS Elastic Disaster Recovery" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'drs'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Verifying network connectivity" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="verifying-network-connectivity.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Verifying network connectivity - AWS Elastic Disaster Recovery</title><meta name="pdf" content="/pdfs/drs/latest/userguide/drs-service-guide.pdf#verifying-network-connectivity" /><meta name="rss" content="drs-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAjRbDnTDMQrmerhskSsizNQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/verifying-network-connectivity.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/verifying-network-connectivity.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/verifying-network-connectivity.html" /><meta name="keywords" content="Dirrus,DRS" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Elastic Disaster Recovery",
+        "item" : "https://docs.aws.amazon.com/drs/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Troubleshooting Elastic Disaster Recovery",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/troubleshooting.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Troubleshooting replication errors",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/troubleshooting-replication.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Verifying network connectivity",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/troubleshooting-replication.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/drs/latest/userguide/drs-service-guide.pdf#verifying-network-connectivity" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/drs/index.html">AWS Elastic Disaster Recovery</a><a href="what-is-drs.html">User Guide</a></div><div id="page-toc-src"><a href="#network-requirements">Network requirements</a><a href="#comm-443-diagnose">Verifying TCP port 443</a><a href="#comm-1500-verify">Verifying TCP port 1500</a><a href="#comm-1500-resolve">Resolving port 1500 issues</a><a href="#comm-443-checklist">Common network configuration issues</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="verifying-network-connectivity">Verifying network connectivity</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>AWS Elastic Disaster Recovery requires two network paths from the staging area for replication to
+        succeed. TCP port 443 provides API communication with AWS service endpoints. TCP port
+        1500 provides data replication between source servers and replication servers. Use this
+        page to verify both paths and resolve connectivity issues.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#network-requirements">Network requirements</a></p></li><li><p><a href="#comm-443-diagnose">Verifying TCP port 443</a></p></li><li><p><a href="#comm-1500-verify">Verifying TCP port 1500</a></p></li><li><p><a href="#comm-1500-resolve">Resolving port 1500 issues</a></p></li><li><p><a href="#comm-443-checklist">Common network configuration issues</a></p></li></ul></div>
+        <h2 id="network-requirements">Network requirements</h2>
+
+        <p>Elastic Disaster Recovery replication servers require the following network connectivity:</p>
+
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>TCP port 443 outbound</b> from the staging
+                    area subnet to the following endpoints:</p>
+                <div class="itemizedlist">
+                     
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p><code class="code">drs.<code class="replaceable">region</code>.amazonaws.com</code></p>
+                    </li><li class="listitem">
+                        <p><code class="code">s3.<code class="replaceable">region</code>.amazonaws.com</code></p>
+                    </li><li class="listitem">
+                        <p><code class="code">ec2.<code class="replaceable">region</code>.amazonaws.com</code></p>
+                    </li></ul></div>
+            </li><li class="listitem">
+                <p><b>TCP port 1500 inbound</b> to the staging area
+                    from source servers, or outbound from source servers to the replication server
+                    private or public IP address.</p>
+            </li></ul></div>
+
+        <p>For a complete list of regional endpoints, see
+            <a href="https://docs.aws.amazon.com/general/latest/gr/drs.html#drs-region">AWS Elastic Disaster Recovery
+                endpoints</a>.</p>
+     
+        <h2 id="comm-443-diagnose">Verifying TCP port 443</h2>
+
+        <p>Use the following procedures to verify that the staging area networking
+            configuration permits outbound TCP port 443 traffic to AWS service endpoints.</p>
+
+        <awsdocs-tabs><dl style="display: none">
+            <dt>Console</dt><dd tab-id="console">
+                    <div class="procedure"><h6 class="awsdocs-block-title">To verify outbound port 443 in the VPC console</h6><ol><li>
+                            <p>Open the Amazon VPC console and navigate to <b>Route Tables</b>.</p>
+                        </li><li>
+                            <p>Find the route table associated with your staging area subnet.
+                                Verify that a route to <code class="code">0.0.0.0/0</code> exists with a target
+                                of an internet gateway, NAT gateway, or VPN gateway.</p>
+                        </li><li>
+                            <p>Choose <b>Network ACLs</b> in the
+                                navigation pane. Verify that the network ACL associated with the
+                                staging area subnet allows outbound traffic on TCP port 443 and
+                                allows inbound traffic on ephemeral ports
+                                (1024–65535).</p>
+                        </li><li>
+                            <p>Choose <b>Security Groups</b> in the
+                                navigation pane. Find the replication server security group and
+                                verify that it allows outbound traffic on TCP port 443 to
+                                <code class="code">0.0.0.0/0</code> or to the specific service endpoint IP
+                                ranges.</p>
+                        </li></ol></div>
+                </dd>
+            <dt>CLI</dt><dd tab-id="cli">
+                    <div class="procedure"><h6 class="awsdocs-block-title">To verify outbound port 443 with the AWS CLI</h6><ol><li>
+                            <p>Verify the route table for the staging area subnet:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws ec2 describe-route-tables \
+    --filters Name=association.subnet-id,Values=<code class="replaceable">subnet-id</code> \
+    --query 'RouteTables[0].Routes[*].<span>{</span>Dest:DestinationCidrBlock,GatewayId:GatewayId,NatGatewayId:NatGatewayId,State:State}'</code></pre>
+                        </li><li>
+                            <p>Check the network ACL rules for the staging area subnet:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws ec2 describe-network-acls \
+    --filters Name=association.subnet-id,Values=<code class="replaceable">subnet-id</code> \
+    --query 'NetworkAcls[0].Entries[*].<span>{</span>RuleNum:RuleNumber,Protocol:Protocol,Action:RuleAction,CIDR:CidrBlock,PortRange:PortRange}'</code></pre>
+                        </li><li>
+                            <p>Retrieve the security group IDs assigned to the replication
+                                servers:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws drs get-replication-configuration \
+    --source-server-id <code class="replaceable">server-id</code> \
+    --query 'replicationServersSecurityGroupsIDs'</code></pre>
+                        </li><li>
+                            <p>Verify the outbound rules for the replication server security
+                                group:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws ec2 describe-security-groups \
+    --group-ids <code class="replaceable">sg-id</code> \
+    --query 'SecurityGroups[0].IpPermissionsEgress[*].<span>{</span>Port:ToPort,CIDR:IpRanges[0].CidrIp}'</code></pre>
+                        </li></ol></div>
+                </dd>
+        </dl></awsdocs-tabs>
+     
+        <h2 id="comm-1500-verify">Verifying TCP port 1500</h2>
+
+        <p>Run connectivity tests from your source server to confirm that TCP port 1500 is
+            reachable on the replication server.</p>
+
+        <awsdocs-tabs><dl style="display: none">
+            <dt>Linux</dt><dd tab-id="linux">
+                    <p>Use <code class="code">nc</code> (netcat) to test connectivity:</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">nc -zv <code class="replaceable">replication-server-ip</code> 1500</code></pre>
+                    <p>If <code class="code">nc</code> is not available, use <code class="code">telnet</code>:</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">telnet <code class="replaceable">replication-server-ip</code> 1500</code></pre>
+                    <p>A successful connection confirms that TCP port 1500 is open between your
+                        source server and the replication server.</p>
+                </dd>
+            <dt>Windows</dt><dd tab-id="windows">
+                    <p>Use PowerShell to test connectivity:</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (powershell)--><code class="powershell ">Test-NetConnection -ComputerName <code class="replaceable">replication-server-ip</code> -Port 1500</code></pre>
+                    <p>A result of <code class="code">TcpTestSucceeded : True</code> confirms that TCP port
+                        1500 is open between your source server and the replication server.</p>
+                </dd>
+        </dl></awsdocs-tabs>
+     
+        <h2 id="comm-1500-resolve">Resolving port 1500 issues</h2>
+
+        <p>Check your network configuration to identify and resolve port 1500 connectivity
+            issues.</p>
+
+        <awsdocs-tabs><dl style="display: none">
+            <dt>Console</dt><dd tab-id="console">
+                    <div class="procedure"><h6 class="awsdocs-block-title">To verify port 1500 network configuration in the VPC console</h6><ol><li>
+                            <p>Open the Amazon VPC console at
+                                <a href="https://console.aws.amazon.com/vpc" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+                        </li><li>
+                            <p>In the navigation pane, choose <b>Network ACLs</b>.
+                                Verify that the inbound rules for the staging area subnet allow TCP
+                                port 1500.</p>
+                        </li><li>
+                            <p>Verify that the outbound rules for the network ACL allow the
+                                ephemeral port range (1024–65535).</p>
+                        </li><li>
+                            <p>In the navigation pane, choose <b>Route tables</b>.
+                                Verify that the route table for the staging area subnet has a route
+                                for inbound traffic from the source server network.</p>
+                        </li><li>
+                            <p>In the navigation pane, choose <b>Security groups</b>.
+                                Locate the security group attached to the replication servers and
+                                verify that it allows inbound TCP port 1500.</p>
+                        </li></ol></div>
+                </dd>
+            <dt>CLI</dt><dd tab-id="cli">
+                    <div class="procedure"><h6 class="awsdocs-block-title">To verify port 1500 network configuration with the AWS CLI</h6><ol><li>
+                            <p>Check that the network ACL allows inbound TCP port 1500 and
+                                outbound ephemeral ports:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws ec2 describe-network-acls \
+    --filters "Name=association.subnet-id,Values=<code class="replaceable">staging-subnet-id</code>"</code></pre>
+                            <p>Verify that the inbound rules include an allow entry for TCP port
+                                1500 and that the outbound rules include an allow entry for TCP
+                                ports 1024–65535.</p>
+                        </li><li>
+                            <p>Get the security group IDs for your replication servers:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws drs get-replication-configuration \
+    --source-server-id <code class="replaceable">source-server-id</code> \
+    --query 'replicationServersSecurityGroupsIDs'</code></pre>
+                        </li><li>
+                            <p>Verify that the security group allows inbound TCP port
+                                1500:</p>
+                            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">aws ec2 describe-security-groups \
+    --group-ids <code class="replaceable">sg-id</code> \
+    --query 'SecurityGroups[0].IpPermissions[?ToPort==`1500`]'</code></pre>
+                        </li><li>
+                            <p>Check the source server firewall rules. Do one of the
+                                following:</p>
+                            <ul>
+                                <li>
+                                    <p><b>Linux</b> — Run one of
+                                        the following commands to check firewall rules:</p>
+                                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">iptables -L -n | grep 1500</code></pre>
+                                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">firewall-cmd --list-all</code></pre>
+                                </li>
+                                <li>
+                                    <p><b>Windows</b> — Run the
+                                        following PowerShell command to check firewall
+                                        rules:</p>
+                                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (powershell)--><code class="powershell ">Get-NetFirewallRule | Where-Object <span>{</span>$_.Enabled -eq 'True'} |
+  Get-NetFirewallPortFilter | Where-Object <span>{</span>$_.RemotePort -eq '1500' -or $_.LocalPort -eq '1500'}</code></pre>
+                                </li>
+                            </ul>
+                        </li></ol></div>
+                </dd>
+        </dl></awsdocs-tabs>
+     
+        <h2 id="comm-443-checklist">Common network configuration issues</h2>
+
+        <p>The following issues commonly affect TCP port 443 or TCP port 1500 connectivity
+            for Elastic Disaster Recovery replication:</p>
+
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>DHCP options set misconfigured</b> — The
+                    VPC DHCP options set specifies incorrect DNS servers, preventing endpoint name
+                    resolution.</p>
+            </li><li class="listitem">
+                <p><b>Route table missing internet route</b> —
+                    The staging area subnet route table has no route to <code class="code">0.0.0.0/0</code>
+                    through an internet gateway or NAT gateway.</p>
+            </li><li class="listitem">
+                <p><b>Network ACL denying traffic</b> — A
+                    network ACL rule denies outbound TCP port 443, inbound TCP port 1500, or denies
+                    ephemeral port traffic for return packets.</p>
+            </li><li class="listitem">
+                <p><b>Security group restricting traffic</b> —
+                    The replication server security group does not allow outbound TCP port 443 or
+                    inbound TCP port 1500.</p>
+            </li><li class="listitem">
+                <p><b>NAT gateway issues</b> — The NAT gateway
+                    is in a private subnet without internet access, or all associated Elastic IP
+                    addresses are exhausted.</p>
+            </li><li class="listitem">
+                <p><b>VPC endpoint policy blocking access</b> —
+                    If you use VPC endpoints, the endpoint policy might deny the required API calls
+                    for AWS Elastic Disaster Recovery, Amazon S3, or Amazon EC2.</p>
+            </li><li class="listitem">
+                <p><b>Source server firewall blocking outbound 1500</b>
+                    — A host-based firewall on the source server blocks outbound TCP port
+                    1500 connections.</p>
+            </li><li class="listitem">
+                <p><b>"Use private IP" setting misconfigured</b>
+                    — The <b>Use private IP for data replication</b> setting
+                    does not match your network topology. Enable this setting only when the source
+                    server can reach the replication server private IP address directly.</p>
+            </li></ul></div>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./troubleshooting-replication.html">Troubleshooting replication errors</div><div id="next" class="next-link" accesskey="n" href="./replication-connectivity-errors.html">Agent communication errors</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/verifying-network-connectivity.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/verifying-network-connectivity.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

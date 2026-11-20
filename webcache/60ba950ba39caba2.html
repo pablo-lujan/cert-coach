@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Installing the agent on a secured network - AWS Elastic Disaster Recovery</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="installing-agent-blocked" /><meta name="default_state" content="installing-agent-blocked" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.md" title="Markdown version" /><meta name="description" content="The AWS Replication Agent installer needs network access to AWS Elastic Disaster Recovery and S3 endpoints. VPC endpoints handle management traffic only. Replication traffic flows directly between source and replication servers." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Elastic Disaster Recovery" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Insert abstract text" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/installing-agent-blocked.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/drs/latest/userguide/installing-agent-blocked.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/installing-agent-blocked.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/drs/latest/userguide/installing-agent-blocked.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/installing-agent-blocked.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/drs/latest/userguide/installing-agent-blocked.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/installing-agent-blocked.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/drs/latest/userguide/installing-agent-blocked.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/installing-agent-blocked.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/drs/latest/userguide/installing-agent-blocked.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/installing-agent-blocked.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/drs/latest/userguide/installing-agent-blocked.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/installing-agent-blocked.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/drs/latest/userguide/installing-agent-blocked.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/installing-agent-blocked.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/drs/latest/userguide/installing-agent-blocked.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/drs/latest/userguide/installing-agent-blocked.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/drs/latest/userguide/installing-agent-blocked.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/drs/latest/userguide/installing-agent-blocked.html" hreflang="x-default" /><meta name="feedback-item" content="DRS" /><meta name="this_doc_product" content="AWS Elastic Disaster Recovery" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'drs'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Installing the agent on a secured network" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="installing-agent-blocked.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Installing the agent on a secured network - AWS Elastic Disaster Recovery</title><meta name="pdf" content="/pdfs/drs/latest/userguide/drs-service-guide.pdf#installing-agent-blocked" /><meta name="rss" content="drs-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAjRbDnTDMQrmerhskSsizNQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/installing-agent-blocked.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/installing-agent-blocked.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/installing-agent-blocked.html" /><meta name="keywords" content="Dirrus,DRS" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Elastic Disaster Recovery",
+        "item" : "https://docs.aws.amazon.com/drs/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS DRS source servers",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/source-servers.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Adding source servers to AWS DRS",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/adding-servers.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Installing the AWS Replication Agent",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/agent-installation.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 7,
+        "name" : "Installing the agent on a secured network",
+        "item" : "https://docs.aws.amazon.com/drs/latest/userguide/agent-installation.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/drs/latest/userguide/drs-service-guide.pdf#installing-agent-blocked" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/drs/index.html">AWS Elastic Disaster Recovery</a><a href="what-is-drs.html">User Guide</a></div><div id="page-toc-src"><a href="#installing-agent-blocked-create">Create a VPC Endpoint for AWS Elastic Disaster Recovery</a><a href="#installing-agent-blocked-use">Use the created VPC Endpoint for AWS Elastic Disaster Recovery</a><a href="#installing-agent-blocked-create-s3">Create an S3 Endpoint for AWS Elastic Disaster Recovery</a><a href="#installing-agent-blocked-use-s3">Use the created S3 Endpoint for AWS Elastic Disaster Recovery</a><a href="#preparing-aws-vpc-s3">Preparing the AWS VPC</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="installing-agent-blocked">Installing the agent on a secured network</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>The AWS Replication Agent installer needs network access to
+   AWS Elastic Disaster Recovery and S3 endpoints. If your on-premises network is not open to AWS Elastic Disaster Recovery
+   and S3 endpoints, you can install the agent by using PrivateLink.</p><p>VPC endpoints created through PrivateLink handle only
+   <b>management traffic</b> between the AWS Replication
+   Agent and the AWS Elastic Disaster Recovery service. Management traffic includes agent installation,
+   authentication, and API communication.</p><p><b>Replication traffic</b> (the actual data
+   replication between your source servers and the replication servers in AWS)
+   does not use VPC endpoints. Replication traffic flows directly between the source
+   and replication servers over your VPN or DirectConnect connection. To enable
+   private replication, activate the private IP option in the replication settings.
+   VPC endpoints are not required for private replication.</p><p>You can connect your on-premises network to the subnet in your staging area VPC using AWS
+     VPN or DirectConnect. To use AWS VPN or DirectConnect, you must activate private IP in
+     the replication settings.</p><p>The following topics describe the connectivity prerequisites that enable you to install the
+     agent. All of the settings apply to the target account (or the staging account in a
+     multi-account scenario) and Region where you want to handle the recovery.</p>
+  <h2 id="installing-agent-blocked-create">Create a VPC Endpoint for AWS Elastic Disaster Recovery</h2>
+  <p>To allow the AWS Replication Agent installer to communicate with AWS Elastic Disaster Recovery, create an
+       interface VPC endpoint for AWS Elastic Disaster Recovery in your staging area subnet. This VPC endpoint is
+       used exclusively for management traffic; replication data is transmitted directly
+       between the source and replication servers. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#create-interface-endpoint">Creating an Interface Endpoint</a> in the Amazon VPC User Guide.</p>
+ <p>If the AWS replication agents are installed with a principal using
+     <a href="./security-iam-awsmanpol-AWSElasticDisasterRecoveryAgentInstallationPolicy.html">
+         AWSElasticDisasterRecoveryAgentInstallationPolicy
+     </a> and a VPCE policy is used (to scope down access), add the following statement to your policy:</p>
+ <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="code" copy="true"><span>{</span>
+     "Effect": "Allow",
+     "Principal": "*",
+     "Action": "execute-api:Invoke",
+     "Resource": "arn:aws:execute-api:&lt;region&gt;:*:*/POST/CreateSessionForDrs"
+     }</code></code></pre>
+  
+  <h2 id="installing-agent-blocked-use">Use the created VPC Endpoint for AWS Elastic Disaster Recovery</h2>
+  <p>After you create the VPC Endpoint, the AWS Replication Agent can connect to
+   AWS Elastic Disaster Recovery through VPN or DirectConnect by using the <code class="code">--endpoint</code> installation
+   parameter. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html#vpce-private-dns">Private DNS for interface endpoints</a> in the Amazon VPC User Guide.</p>
+  <p>Run the AWS Replication Agent installer with the <code class="code">--endpoint</code> parameter. Enter your
+       endpoint-specific DNS hostname within the parameter. The installer then connects to AWS Elastic Disaster Recovery through the endpoint over your VPN or DirectConnect connection.</p>
+   <p>Example of an interface endpoint DNS name:
+       <code class="code">vpce-0123456789-abcdef.drs.&lt;REGION&gt;.vpce.amazonaws.com</code></p>
+  
+  <h2 id="installing-agent-blocked-create-s3">Create an S3 Endpoint for AWS Elastic Disaster Recovery</h2>
+  <p>To allow the AWS Replication Agent installer to communicate with S3, create an
+       interface S3 endpoint for AWS Elastic Disaster Recovery in your staging area subnet. For more information,
+       see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html">Endpoints for Amazon S3</a> in the Amazon VPC User Guide. The endpoint requires a security group that allows connection from
+       the agent, enabling it to download components it needs for the installation.</p>
+  
+  <h2 id="installing-agent-blocked-use-s3">Use the created S3 Endpoint for AWS Elastic Disaster Recovery</h2>
+  <p>After you create the interface VPC Endpoint, the AWS Replication Agent can connect
+       to S3 through VPN or DirectConnect by using the <code class="code">--s3-endpoint</code> installation
+       parameter. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html#vpce-private-dns">Private DNS for interface endpoints</a> in the Amazon VPC User Guide.</p>
+  <p>Run the AWS Replication Agent installer with the <code class="code">--s3-endpoint</code> parameter. Enter your
+       endpoint-specific DNS hostname. The installer then connects to
+       S3 through the endpoint over your VPN or DirectConnect connection.</p>
+ <p>Example of an interface endpoint DNS name:
+       <code class="code">vpce-0123456789-abcdef.s3.&lt;REGION&gt;.vpce.amazonaws.com</code></p>
+  
+    <h2 id="preparing-aws-vpc-s3">Preparing the AWS VPC</h2>
+    <p>To prepare the staging area subnet in a private subnet, create two more endpoints to ensure
+      the successful creation of the replication servers.</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p><b>EC2 Interface Endpoint</b> – Used to establish connectivity to the EC2
+           endpoint from the staging area subnet.</p>
+      </li><li class="listitem">
+        <p><b>S3 Gateway Endpoint</b> – Used by the replication servers to download the replication
+           software from S3.</p>
+      </li></ul></div>
+    <p>For more information about setting up AWS Elastic Disaster Recovery with a site-to-site
+       VPN connection, see <a href="https://aws.amazon.com/blogs/storage/cross-region-aws-elastic-disaster-recovery-agent-installation-in-a-secured-network" rel="noopener noreferrer" target="_blank"><span>Cross-Region AWS Elastic Disaster Recovery agent installation in a secured network</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./installer-parameters.html">AWS Replication Agent Installer parameters</div><div id="next" class="next-link" accesskey="n" href="./uninstalling-agent.html">Uninstalling the agent</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/installing-agent-blocked.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DRS&amp;topic_url=https://docs.aws.amazon.com/en_us/drs/latest/userguide/installing-agent-blocked.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

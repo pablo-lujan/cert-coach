@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Enable private resources to communicate outside the VPC - Amazon Virtual Private Cloud</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="work-with-nat-instances" /><meta name="default_state" content="work-with-nat-instances" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.md" title="Markdown version" /><meta name="description" content="This section describes how to create and work with NAT instances to enable resources in a private subnet to communicate outside the virtual private cloud." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Virtual Private Cloud" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud. Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/userguide/work-with-nat-instances.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/userguide/work-with-nat-instances.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/userguide/work-with-nat-instances.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/userguide/work-with-nat-instances.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/userguide/work-with-nat-instances.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/userguide/work-with-nat-instances.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/userguide/work-with-nat-instances.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/userguide/work-with-nat-instances.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/userguide/work-with-nat-instances.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/userguide/work-with-nat-instances.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/work-with-nat-instances.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/userguide/work-with-nat-instances.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/work-with-nat-instances.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/userguide/work-with-nat-instances.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/userguide/work-with-nat-instances.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/userguide/work-with-nat-instances.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/userguide/work-with-nat-instances.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/vpc/latest/userguide/work-with-nat-instances.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-nat-instances.html" hreflang="x-default" /><meta name="feedback-item" content="VPC" /><meta name="this_doc_product" content="Amazon Virtual Private Cloud" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'vpc'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Enable private resources to communicate outside the VPC" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="work-with-nat-instances.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Enable private resources to communicate outside the VPC - Amazon Virtual Private Cloud</title><meta name="pdf" content="/pdfs/vpc/latest/userguide/vpc-ug.pdf#work-with-nat-instances" /><meta name="rss" content="amazon-vpc-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TATGuEiYydTVCPMhSnXFN6gA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/userguide/work-with-nat-instances.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/userguide/work-with-nat-instances.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/userguide/work-with-nat-instances.html" /><meta name="keywords" content="VPC,Amazon VPC,network,route table,internet gateway,subnet,NAT" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon VPC",
+        "item" : "https://docs.aws.amazon.com/vpc/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Connect your VPC to other networks",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/userguide/extend-intro.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Connect to the internet or other networks using NAT devices",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "NAT instances",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 7,
+        "name" : "Enable private resources to communicate outside the VPC",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/vpc/latest/userguide/vpc-ug.pdf#work-with-nat-instances" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/vpc/index.html">Amazon VPC</a><a href="what-is-amazon-vpc.html">User Guide</a></div><div id="page-toc-src"><a href="#create-vpc-subnets">1. Create a VPC for the NAT instance</a><a href="#NATSG">2. Create a security group for the NAT instance</a><a href="#create-nat-ami">3. Create a NAT AMI</a><a href="#NATInstance">4. Launch a NAT instance</a><a href="#EIP_Disable_SrcDestCheck">5. Disable source/destination checks</a><a href="#nat-routing-table">6. Update the route table</a><a href="#nat-test-configuration">7. Test your NAT instance</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="work-with-nat-instances">Enable private resources to communicate outside the VPC</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>This section describes how to create and work with NAT instances to enable resources in a 
+      private subnet to communicate outside the virtual private cloud.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Tasks</h2><ul><li><p><a href="#create-vpc-subnets">1. Create a VPC for the NAT instance</a></p></li><li><p><a href="#NATSG">2. Create a security group for the NAT instance</a></p></li><li><p><a href="#create-nat-ami">3. Create a NAT AMI</a></p></li><li><p><a href="#NATInstance">4. Launch a NAT instance</a></p></li><li><p><a href="#EIP_Disable_SrcDestCheck">5. Disable source/destination checks</a></p></li><li><p><a href="#nat-routing-table">6. Update the route table</a></p></li><li><p><a href="#nat-test-configuration">7. Test your NAT instance</a></p></li></ul></div>
+    <h2 id="create-vpc-subnets">1. Create a VPC for the NAT instance</h2>
+    <p>Use the following procedure to create a VPC with a public subnet and a private subnet.</p>
+    <div class="procedure"><h6 class="awsdocs-block-title">To create the VPC</h6><ol><li>
+        <p>Open the Amazon VPC console at
+         <a href="https://console.aws.amazon.com/vpc/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+      </li><li>
+        <p>Choose <b>Create VPC</b>.</p>
+      </li><li>
+        <p>For <b>Resources to create</b>, choose <b>VPC and more</b>.</p>
+      </li><li>
+        <p>For <b>Name tag auto-generation</b>, enter a name for the VPC.</p>
+      </li><li>
+        <p>To configure the subnets, do the following:</p>
+        <ol><li>
+            <p>For <b>Number of Availability Zones</b>, choose
+              <b>1</b> or <b>2</b>, depending on your needs.</p>
+          </li><li>
+            <p>For <b>Number of public subnets</b>, ensure that you have one public
+              subnet per Availability Zone.</p>
+          </li><li>
+            <p>For <b>Number of private subnets</b>, ensure that you have one
+              private subnet per Availability Zone.</p>
+          </li></ol>
+      </li><li>
+        <p>Choose <b>Create VPC</b>.</p>
+      </li></ol></div>
+   
+    <h2 id="NATSG">2. Create a security group for the NAT instance</h2>
+    <p>Create a security group with the rules described in the following table. These rules
+      enable your NAT instance to receive internet-bound traffic from instances in the private
+      subnet, as well as SSH traffic from your network. The NAT instance can also send traffic to
+      the internet, which enables the instances in the private subnet to get software updates.</p>
+    <p>The following are the inbound recommended rules.</p>
+    <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+          <tr>
+            <th>Source</th>
+            <th>Protocol</th>
+            <th>Port range</th>
+            <th>Comments</th>
+          </tr>          
+        </thead>
+          <tr>
+            <td tabindex="-1"><code class="replaceable">Private subnet CIDR</code></td>
+            <td tabindex="-1">TCP</td>
+            <td tabindex="-1">80</td>
+            <td tabindex="-1">Allow inbound HTTP traffic from servers in the private subnet</td>
+          </tr>
+          <tr>
+            <td tabindex="-1"><code class="replaceable">Private subnet CIDR</code></td>
+            <td tabindex="-1">TCP</td>
+            <td tabindex="-1">443</td>
+            <td tabindex="-1">Allow inbound HTTPS traffic from servers in the private subnet</td>
+          </tr>
+          <tr>
+            <td tabindex="-1"><code class="replaceable">Public IP address range of your network</code></td>
+            <td tabindex="-1">TCP</td>
+            <td tabindex="-1">22</td>
+            <td tabindex="-1">Allow inbound SSH access to the NAT instance from your network (over the internet gateway)</td>
+          </tr>          
+        </table></div></div>
+    <p>The following are the recommended outbound rules.</p>
+    <div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+          <tr>
+            <th>Destination</th>
+            <th>Protocol</th>
+            <th>Port range</th>
+            <th>Comments</th>
+          </tr>
+        </thead>
+          <tr>
+            <td tabindex="-1">0.0.0.0/0</td>
+            <td tabindex="-1">TCP</td>
+            <td tabindex="-1">80</td>
+            <td tabindex="-1">Allow outbound HTTP access to the internet</td>
+          </tr>
+          <tr>
+            <td tabindex="-1">0.0.0.0/0</td>
+            <td tabindex="-1">TCP</td>
+            <td tabindex="-1">443</td>
+            <td tabindex="-1">Allow outbound HTTPS access to the internet</td>
+          </tr>          
+        </table></div></div>
+    
+    <div class="procedure"><h6 class="awsdocs-block-title">To create the security group</h6><ol><li>
+        <p>Open the Amazon VPC console at
+         <a href="https://console.aws.amazon.com/vpc/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+      </li><li>
+        <p>In the navigation pane, choose <b>Security groups</b>.</p>
+      </li><li>
+        <p>Choose <b>Create security group</b>.</p>
+      </li><li>
+        <p>Enter a name and description for the security group.</p>
+      </li><li>
+        <p>For <b>VPC</b>, select the ID of the VPC for your NAT instance.</p>
+      </li><li>
+        <p>Add rules for inbound traffic under <b>Inbound rules</b> as follows:</p>
+        <ol><li>
+            <p>Choose <b>Add rule</b>. Choose <b>HTTP</b> for 
+              <b>Type</b> and enter the IP address range of your private subnet 
+              for <b>Source</b>.</p>
+          </li><li>
+            <p>Choose <b>Add rule</b>. Choose <b>HTTPS</b> for
+              <b>Type</b> and enter the IP address range of your private subnet
+              for <b>Source</b>.</p>
+          </li><li>
+            <p>Choose <b>Add rule</b>. Choose <b>SSH</b> for
+              <b>Type</b> and enter the IP address range of your network for
+              <b>Source</b>.</p>
+          </li></ol>
+      </li><li>
+        <p>Add rules for outbound traffic under <b>Outbound rules</b> as follows:</p>					
+        <ol><li>
+            <p>Choose <b>Add rule</b>. Choose <b>HTTP</b> for
+              <b>Type</b> and enter 0.0.0.0/0 for <b>Destination</b>.</p>
+          </li><li>
+            <p>Choose <b>Add rule</b>. Choose <b>HTTPS</b> for
+              <b>Type</b> and enter 0.0.0.0/0 for <b>Destination</b>.</p>
+          </li></ol>
+      </li><li>
+        <p>Choose <b>Create security group</b>.</p>
+      </li></ol></div>
+    
+    <p>For more information, see <a href="./vpc-security-groups.html">Security groups</a>.</p>
+    
+   
+    <h2 id="create-nat-ami">3. Create a NAT AMI</h2>
+
+    <p>A NAT AMI is configured to run NAT on an EC2 instance. You must create a NAT AMI
+      and then launch your NAT instance using your NAT AMI.</p>
+    <p>If you plan to use an operating system other than Amazon Linux for your NAT AMI, refer to the 
+      documentation for this operating system to learn how to configure NAT. Be sure to save 
+      these settings so that they persist even after an instance reboot.</p>
+
+    <div class="procedure"><h6 class="awsdocs-block-title">To create a NAT AMI for Amazon Linux</h6><ol><li>
+        <p>Launch an EC2 instance running AL2023 or Amazon Linux 2. Be sure to specify the security
+          group that you created for the NAT instance.</p>
+      </li><li>
+        <p>Connect to your instance and run the following commands on the instance to 
+          enable iptables.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight ">sudo yum install iptables-services -y
+sudo systemctl enable iptables
+sudo systemctl start iptables</code></pre>
+      </li><li>
+        <p>Do the following on the instance to enable IP forwarding such that it persists 
+          after reboot:</p>
+        <ol><li><p>Using a text editor, such as <b>nano</b> or <b>vim</b>, create the
+              following configuration file:
+                <code>/etc/sysctl.d/custom-ip-forwarding.conf</code>.</p></li><li>
+            <p>Add the following line to the configuration file.</p>
+            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight ">net.ipv4.ip_forward=1</code></pre>
+          </li><li><p>Save the configuration file and exit the text editor.</p></li><li>
+            <p>Run the following command to apply the configuration file.</p>
+            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight ">sudo sysctl -p /etc/sysctl.d/custom-ip-forwarding.conf</code></pre>
+          </li></ol>
+      </li><li>
+        <p>Run the following command on the instance, and note the name of the primary network 
+          interface. You'll need this information for the next step.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight ">netstat -i</code></pre>
+        <p>In the following example output, <code class="code">docker0</code> is a network interface created
+          by docker, <code class="code">eth0</code> is the primary network interface, and <code class="code">lo</code> is the
+          loopback interface.</p>
+        <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli ()--><code class="nohighlight ">Iface      MTU    RX-OK RX-ERR RX-DRP RX-OVR    TX-OK TX-ERR TX-DRP TX-OVR Flg
+docker0   1500        0      0      0 0             0      0      0      0 BMU
+eth0      9001  7276052      0      0 0       5364991      0      0      0 BMRU
+lo       65536   538857      0      0 0        538857      0      0      0 LRU</code></pre>
+        <p>In the following example output, the primary network interface is <code class="code">enX0</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli ()--><code class="nohighlight ">Iface      MTU    RX-OK RX-ERR RX-DRP RX-OVR    TX-OK TX-ERR TX-DRP TX-OVR Flg
+enX0      9001     1076      0      0 0          1247      0      0      0 BMRU
+lo       65536       24      0      0 0            24      0      0      0 LRU</code></pre>
+        <p>In the following example output, the primary network interface is <code class="code">ens5</code>.</p>
+        <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli ()--><code class="nohighlight ">Iface      MTU    RX-OK RX-ERR RX-DRP RX-OVR    TX-OK TX-ERR TX-DRP TX-OVR Flg
+ens5      9001    14036      0      0 0          2116      0      0      0 BMRU
+lo       65536       12      0      0 0            12      0      0      0 LRU</code></pre>
+      </li><li>
+        <p>Run the following commands on the instance to configure NAT. If the primary network
+          interface is not <code class="code">eth0</code>, replace <code class="replaceable">eth0</code> with the
+          primary network interface that you noted in the previous step.</p>
+        <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="nohighlight">sudo /sbin/iptables -t nat -A POSTROUTING -o <code class="replaceable">eth0</code> -j MASQUERADE
+sudo /sbin/iptables -F FORWARD
+sudo service iptables save</code></pre>
+      </li><li>
+        <p>Create a NAT AMI from the EC2 instance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html#how-to-create-ebs-ami">Create a Linux AMI from an instance</a> in the <em>Amazon EC2 User Guide</em>.</p>
+      </li></ol></div>
+   
+    <h2 id="NATInstance">4. Launch a NAT instance</h2>
+
+    <p>Use the following procedure to launch a NAT instance using the VPC, security group, 
+      and NAT AMI that you created.</p>
+
+    <div class="procedure"><h6 class="awsdocs-block-title">To launch a NAT instance</h6><ol><li><p>Open the Amazon EC2 console at
+         <a href="https://console.aws.amazon.com/ec2/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/ec2/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li>
+        <p>On the dashboard, choose <b>Launch instance</b>.</p>
+      </li><li>
+        <p>For <b>Name</b>, enter a name for your NAT instance.</p>
+      </li><li>
+        <p>For <b>Application and OS Images</b>, select your NAT AMI (choose
+          <b>Browse more AMIs</b>, <b>My AMIs</b>).</p>
+      </li><li>
+        <p>For <b>Instance type</b>, choose an instance type that provides the compute,
+          memory, and storage resources that your NAT instance needs.</p>
+      </li><li>
+        <p>For <b>Key pair</b>, select an existing key pair or choose <b>Create new key pair</b>.</p>
+      </li><li>
+        <p>For <b>Network settings</b>, do the following:</p>
+        <ol><li>
+            <p>Choose <b>Edit</b>.</p>
+          </li><li>
+            <p>For <b>VPC</b>, choose the VPC that you created.</p>
+          </li><li>
+            <p>For <b>Subnet</b>, choose the public subnet that you created.</p>
+          </li><li>
+            <p>For <b>Auto-assign public IP</b>, choose <b>Enable</b>.
+               Alternatively, after you launch the NAT instance, allocate an Elastic IP address and 
+               assign it to the NAT instance.</p>
+          </li><li>
+            <p>For <b>Firewall</b>, choose <b>Select existing security group</b>
+              and then choose the security group that you created.</p>
+          </li></ol>
+      </li><li>
+        <p>Choose <b>Launch instance</b>. Choose the instance ID to open the instance details
+          page. Wait for the instance state to change to <b>Running</b> and for the status 
+          checks to succeed.</p>
+      </li><li>
+        <p>Disable source/destination checks for the NAT instance (see <a href="#EIP_Disable_SrcDestCheck">5. Disable source/destination checks</a>).</p>
+      </li><li>
+        <p>Update the route table to send traffic to the NAT instance (see <a href="#nat-routing-table">6. Update the route table</a>).</p>
+      </li></ol></div>
+
+   
+    <h2 id="EIP_Disable_SrcDestCheck">5. Disable source/destination checks</h2>
+
+    <p>Each EC2 instance performs source/destination checks by default. This means that
+      the instance must be the source or destination of any traffic it sends or receives. 
+      However, a NAT instance must be able to send and receive
+      traffic when the source or destination is not itself. Therefore,
+      you must disable source/destination checks on the NAT instance.</p>
+
+    <div class="procedure"><h6 class="awsdocs-block-title">To disable source/destination checking</h6><ol><li>
+        <p>Open the Amazon EC2 console at
+         <a href="https://console.aws.amazon.com/ec2/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/ec2/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+      </li><li>
+        <p>In the navigation pane, choose <b>Instances</b>.</p>
+      </li><li>
+        <p>Select the NAT instance.</p>
+      </li><li>
+        <p>Choose <b>Actions</b>, <b>Networking</b>, 
+          <b>Change source/destination check</b>.</p>
+      </li><li>
+        <p>For <b>Source/destination checking</b>, select
+            <b>Stop</b>.</p>
+      </li><li>
+        <p>Choose <b>Save</b>.</p>
+      </li><li>
+        <p>If the NAT instance has a secondary network interface, choose it from
+            <b>Network interfaces</b> on the <b>Networking</b> tab.
+          Choose the interface ID to go to the network interfaces page. Choose
+            <b>Actions</b>, <b>Change source/dest. check</b>, clear
+            <b>Enable</b>, and choose <b>Save</b>.</p>
+      </li></ol></div>
+
+   
+    <h2 id="nat-routing-table">6. Update the route table</h2>
+    <p>The route table for the private subnet must have a route that sends internet traffic to
+      the NAT instance.</p>
+    
+    <div class="procedure"><h6 class="awsdocs-block-title">To update the route table</h6><ol><li>
+        <p>Open the Amazon VPC console at
+         <a href="https://console.aws.amazon.com/vpc/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+      </li><li>
+        <p>In the navigation pane, choose <b>Route tables</b>.</p>
+      </li><li>
+        <p>Select the route table for the private subnet.</p>
+      </li><li>
+        <p>On the <b>Routes</b> tab, choose <b>Edit routes</b> and then 
+          choose <b>Add route</b>.</p>
+      </li><li>
+        <p>Enter 0.0.0.0/0 for <b>Destination</b> and the instance ID of the NAT instance
+              for <b>Target</b>.</p>
+      </li><li>
+        <p>Choose <b>Save changes</b>.</p>
+      </li></ol></div>
+    
+    <p>For more information, see <a href="./VPC_Route_Tables.html">Configure route tables</a>.</p>
+    
+   
+		<h2 id="nat-test-configuration">7. Test your NAT instance</h2>
+		<p>After you have launched a NAT instance and completed the configuration steps above, you can
+      test whether an instance in your private subnet can access the internet through the NAT
+      instance by using the NAT instance as a bastion server.</p>
+		<div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Tasks</h2><ul><li><p><a href="#nat-test-security">Step 1: Update the NAT instance security group</a></p></li><li><p><a href="#nat-test-launch-instance">Step 2: Launch a test instance in the private subnet</a></p></li><li><p><a href="#nat-test-ping">Step 3: Ping an ICMP-enabled website</a></p></li><li><p><a href="#nat-test-clean-up">Step 4: Clean up</a></p></li></ul></div>
+
+     
+		  <h3 id="nat-test-security">Step 1: Update the NAT instance security group</h3>
+      <p>To allow instances in your private subnet to send ping traffic to the NAT instance, add
+        a rule to allow inbound and outbound ICMP traffic. To allow the NAT instance to serve as a
+        bastion server, add a rule to allow outbound SSH traffic to the private subnet.</p>
+      <div class="procedure"><h6 class="awsdocs-block-title">To update your NAT instance security group</h6><ol><li><p>Open the Amazon VPC console at
+         <a href="https://console.aws.amazon.com/vpc/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li><p>In the navigation pane, choose <b>Security groups</b>.</p></li><li><p>Select the check box for the security group associated with your NAT instance.</p></li><li><p>On the <b>Inbound rules</b> tab, choose <b>Edit inbound
+          rules</b>.</p></li><li><p>Choose <b>Add rule</b>. Choose <b>All ICMP - IPv4</b> for
+          <b>Type</b>. Choose <b>Custom</b> for
+          <b>Source</b> and enter the IP address range of your private subnet.
+          Choose <b>Save rules</b>.</p></li><li>
+          <p>On the <b>Outbound rules</b> tab, choose <b>Edit outbound
+            rules</b>.</p>
+        </li><li>
+          <p>Choose <b>Add rule</b>. Choose <b>SSH</b> for
+            <b>Type</b>. Choose <b>Custom</b> for
+            <b>Destination</b> and enter the IP address range of your private
+            subnet.</p>
+        </li><li>
+          <p>Choose <b>Add rule</b>. Choose <b>All ICMP - IPv4</b> for
+            <b>Type</b>. Choose <b>Anywhere - IPv4</b> for
+            <b>Destination</b>. Choose <b>Save rules</b>.</p>
+        </li></ol></div>
+     
+
+     
+      <h3 id="nat-test-launch-instance">Step 2: Launch a test instance in the private subnet</h3>
+      <p>Launch an instance into your private subnet. You must allow SSH access from the NAT instance,
+        and you must use the same key pair that you used for the NAT instance.</p>
+      <div class="procedure"><h6 class="awsdocs-block-title">To launch a test instance in the private subnet</h6><ol><li><p>Open the Amazon EC2 console at
+         <a href="https://console.aws.amazon.com/ec2/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/ec2/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li>
+          <p>On the dashboard, choose <b>Launch instance</b>.</p>
+        </li><li>
+          <p>Select your private subnet.</p>
+        </li><li>
+          <p>Do not assign a public IP address to this instance.</p>
+        </li><li>
+          <p>Ensure that the security group for this instance allows inbound SSH access from your 
+            NAT instance, or from the IP address range of your public subnet, and outbound ICMP traffic.</p>
+        </li><li>
+          <p>Select the same key pair that you used for the NAT instance.</p>
+        </li></ol></div>
+     
+
+     
+      <h3 id="nat-test-ping">Step 3: Ping an ICMP-enabled website</h3>
+      <p>To verify that the test instance in your private subnet can use your NAT instance to
+        communicate with the internet, run the <b>ping</b> command.</p>
+      <div class="procedure"><h6 class="awsdocs-block-title">To test the internet connection from your private instance</h6><ol><li>
+          <p>From your local computer, configure SSH agent forwarding, so that you can use the
+            NAT instance as a bastion server.</p>
+          <awsdocs-tabs><dl style="display: none">
+            <dt>Linux and macOS</dt><dd tab-id="linux-and-macos">
+                <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">ssh-add <code class="replaceable">key</code>.pem</code></pre>
+              </dd>
+            <dt>Windows</dt><dd tab-id="windows">
+                <p><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/" rel="noopener noreferrer" target="_blank"><span>Download and install Pageant</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>, 
+                  if it is not already installed.</p>
+                <p><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-from-windows.html#putty-private-key">Convert your private key  
+                  using PuTTYgen</a>.</p>
+                <p>Start Pageant, open the context menu for the <b>Pageant</b> icon on the taskbar (it 
+                  might be hidden), and choose <b>Add Key</b>. Select the .ppk file that 
+                  you created, enter the passphrase if required, and choose <b>Open</b>.</p>
+              </dd>
+          </dl></awsdocs-tabs>
+        </li><li>
+          <p>From your local computer, connect to your NAT instance.</p>
+          <awsdocs-tabs><dl style="display: none">
+            <dt>Linux and macOS</dt><dd tab-id="linux-and-macos">
+                <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash ">ssh -A ec2-user@<code class="replaceable">nat-instance-public-ip-address</code></code></pre>
+              </dd>
+            <dt>Windows</dt><dd tab-id="windows">
+                <p>Connect to your NAT instance using PuTTY. For <b>Auth</b>, 
+                  you must select <b>Allow agent forwarding</b> and leave  
+                  <b>Private key file for authentication</b> blank.</p>
+              </dd>
+          </dl></awsdocs-tabs>
+        </li><li>
+          <p>From the NAT instance, run the <b>ping</b> command, specifying a website that is 
+            enabled for ICMP.</p>
+          <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash "><code class="prompt" copy="false">[ec2-user@ip-10-0-4-184]$ </code>ping <code class="replaceable">ietf.org</code></code></pre>
+          <p>To confirm that your NAT instance has internet access, verify that you received output 
+            such as the following, and then press <b>Ctrl+C</b> to cancel the 
+            <b>ping</b> command. Otherwise, verify that the NAT instance is in a
+            public subnet (its route table has a route to an internet gateway).</p>
+          <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli ()--><code class="nohighlight ">PING ietf.org (104.16.45.99) 56(84) bytes of data.
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=1 ttl=33 time=7.88 ms
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=2 ttl=33 time=8.09 ms
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=3 ttl=33 time=7.97 ms
+...</code></pre>
+        </li><li>
+          <p>From your NAT instance, connect to your instance in your private subnet by using its private
+            IP address.</p>
+          <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash "><code class="prompt" copy="false">[ec2-user@ip-10-0-4-184]$ </code>ssh ec2-user@<code class="replaceable">private-server-private-ip-address</code></code></pre>
+        </li><li>
+          <p>From your private instance, test that you can connect to the internet by running the
+            <b>ping</b> command.</p>
+          <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (bash)--><code class="bash "><code class="prompt" copy="false">[ec2-user@ip-10-0-135-25]$ </code>ping <code class="replaceable">ietf.org</code></code></pre>
+          <p>To confirm that your private instance has internet access through the NAT instance
+            verify that you received output such as the following, and then press <b>Ctrl+C</b>
+            to cancel the <b>ping</b> command.</p>
+          <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli ()--><code class="nohighlight ">PING ietf.org (104.16.45.99) 56(84) bytes of data.
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=1 ttl=33 time=8.76 ms
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=2 ttl=33 time=8.26 ms
+64 bytes from 104.16.45.99 (104.16.45.99): icmp_seq=3 ttl=33 time=8.27 ms
+...</code></pre>
+        </li></ol></div>
+      <div class="itemizedlist">
+        <h6 class="awsdocs-block-title">Troubleshooting</h6>
+        <p>If the <b>ping</b> command fails from the server in the private subnet, 
+          use the following steps to troubleshoot the issue:</p>
+         
+         
+         
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p>Verify that you pinged a website that has ICMP enabled. Otherwise, your server can't
+            receive reply packets. To test this, run the same <b>ping</b> command from a
+            command line terminal on your own computer.</p>
+        </li><li class="listitem">
+          <p>Verify that the security group for your NAT instance allows inbound ICMP traffic from
+            your private subnet. Otherwise, your NAT instance can't receive the <b>ping</b>
+            command from your private instance.</p>
+        </li><li class="listitem">
+          <p>Verify that you disabled source/destination checking for your NAT instance. For more
+            information, see <a href="#EIP_Disable_SrcDestCheck">5. Disable source/destination checks</a>.</p>
+        </li><li class="listitem">
+          <p>Verify that you configured your route tables correctly. For more information, see
+            <a href="#nat-routing-table">6. Update the route table</a>.</p>
+        </li></ul></div>
+     
+
+     
+      <h3 id="nat-test-clean-up">Step 4: Clean up</h3>
+      <p>If you no longer require the test server in the private subnet, terminate the instance 
+        so that you are no longer billed for it. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html">Terminate your instance</a> 
+        in the <em>Amazon EC2 User Guide</em>.</p>
+      <p>If you no longer require the NAT instance, you can stop or terminate it, so that you
+        are no longer billed for it. If you created a NAT AMI, you can create a new NAT instance 
+        whenever you need one.</p>
+     
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./VPC_NAT_Instance.html">NAT instances</div><div id="next" class="next-link" accesskey="n" href="./vpc-nat-comparison.html">Compare NAT devices</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/userguide/work-with-nat-instances.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/userguide/work-with-nat-instances.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

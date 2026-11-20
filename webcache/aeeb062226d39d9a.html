@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>AWS PrivateLink for DynamoDB - Amazon DynamoDB</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="privatelink-interface-endpoints" /><meta name="default_state" content="privatelink-interface-endpoints" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.md" title="Markdown version" /><meta name="description" content="Connect to DynamoDB by using AWS PrivateLink interface Amazon VPC endpoints in your virtual private cloud (Amazon VPC)." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon DynamoDB" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Amazon DynamoDB is a fast, fully managed NoSQL database as a service that makes it simple and cost-effective to store and retrieve any amount of data, and serve any level of request traffic." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" hreflang="x-default" /><meta name="feedback-item" content="DynamoDB" /><meta name="this_doc_product" content="Amazon DynamoDB" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'dynamodb'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="AWS PrivateLink for DynamoDB" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="privatelink-interface-endpoints.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>AWS PrivateLink for DynamoDB - Amazon DynamoDB</title><meta name="pdf" content="/pdfs/amazondynamodb/latest/developerguide/dynamodb-dg.pdf#privatelink-interface-endpoints" /><meta name="rss" content="dynamodbupdates.rss" /><meta name="forums" content="https://repost.aws/tags/TAljkKQ0MDQJCjDdxSeDQBJw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DynamoDB&amp;topic_url=https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html" /><meta name="keywords" content="DynamoDB,Amazon DynamoDB,database,NoSQL database,nonrelational database,managed database,AWS PrivateLink,Streams" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon DynamoDB",
+        "item" : "https://docs.aws.amazon.com/dynamodb/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Security and compliance in Amazon DynamoDB",
+        "item" : "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "AWS PrivateLink for DynamoDB",
+        "item" : "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/amazondynamodb/latest/developerguide/dynamodb-dg.pdf#privatelink-interface-endpoints" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/dynamodb/index.html">Amazon DynamoDB</a><a href="Introduction.html">Developer Guide</a></div><div id="page-toc-src"><a href="#types-of-vpc-endpoints-for-ddb">Types of Amazon VPC endpoints</a><a href="#privatelink-considerations">Considerations when using AWS PrivateLink for Amazon DynamoDB</a><a href="#ddb-creating-vpc">Creating an Amazon VPC endpoint</a><a href="#accessing-ddb-interface-endpoints">Accessing Amazon DynamoDB interface endpoints</a><a href="#accessing-tables-apis-from-interface-endpoints">Accessing DynamoDB tables and control API operations from DynamoDB interface endpoints</a><a href="#updating-on-premises-dns-config">Updating an on-premises DNS configuration</a><a href="#creating-vpc-endpoint-policy">Creating an Amazon VPC endpoint policy</a><a href="#ddb-endpoints-private-access">Using DynamoDB endpoints with AWS Management Console Private Access</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="privatelink-interface-endpoints">AWS PrivateLink for DynamoDB</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>With AWS PrivateLink for DynamoDB, you can provision <em>interface Amazon VPC
+      endpoints</em> (interface endpoints) in your virtual private cloud (Amazon VPC). These
+    endpoints are directly accessible from applications that are on premises over VPN and Direct Connect,
+    or in a different AWS Region over <a href="https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html">Amazon VPC peering</a>. Using AWS PrivateLink
+    and interface endpoints, you can simplify private network connectivity from your applications to
+    DynamoDB.</p><p>Applications in your VPC do not need public IP addresses to communicate
+    with DynamoDB using VPC interface endpoints for DynamoDB operations. Interface endpoints are
+    represented by one or more elastic network interfaces (ENIs) that are assigned private IP
+    addresses from subnets in your Amazon VPC. Requests to DynamoDB over interface endpoints stay on the
+    Amazon network. You can also access interface endpoints in your Amazon VPC from on-premises
+    applications through AWS Direct Connect or AWS Virtual Private Network (Site-to-Site VPN). For more information about how to
+    connect your Amazon VPC with your on-premises network, see the <a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html">Direct Connect User Guide</a> and the <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html">AWS Site-to-Site VPN User Guide</a>.</p><p>For general information about interface endpoints, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html">Interface Amazon VPC endpoints
+      (AWS PrivateLink)</a> in the <em>AWS PrivateLink Guide</em>. AWS PrivateLink is also
+    supported for Amazon DynamoDB Streams endpoints. For more information, see <a href="./privatelink-streams.html">AWS PrivateLink for DynamoDB Streams</a>.</p><div class="highlights"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#types-of-vpc-endpoints-for-ddb">Types of Amazon VPC endpoints for Amazon DynamoDB</a></p></li><li><p><a href="#privatelink-considerations">Considerations when using AWS PrivateLink for Amazon DynamoDB</a></p></li><li><p><a href="#ddb-creating-vpc">Creating an Amazon VPC endpoint</a></p></li><li><p><a href="#accessing-ddb-interface-endpoints">Accessing Amazon DynamoDB interface endpoints</a></p></li><li><p><a href="#accessing-tables-apis-from-interface-endpoints">Accessing DynamoDB tables and control API operations from DynamoDB interface endpoints</a></p></li><li><p><a href="#updating-on-premises-dns-config">Updating an on-premises DNS configuration</a></p></li><li><p><a href="#creating-vpc-endpoint-policy">Creating an Amazon VPC endpoint policy for DynamoDB</a></p></li><li><p><a href="#ddb-endpoints-private-access">Using DynamoDB endpoints with AWS Management Console Private Access</a></p></li><li><p><a href="./privatelink-streams.html">AWS PrivateLink for DynamoDB Streams</a></p></li><li><p><a href="./dax-private-link.html">Using AWS PrivateLink for DynamoDB Accelerator (DAX)</a></p></li></ul></div>
+    <h2 id="types-of-vpc-endpoints-for-ddb">Types of Amazon VPC endpoints for Amazon DynamoDB</h2>
+    <p>You can use two types of Amazon VPC endpoints to access Amazon DynamoDB: <em>gateway
+        endpoints</em> and <em>interface endpoints</em> (by using AWS PrivateLink).
+      A <em>gateway endpoint</em> is a gateway that you specify in your
+      route table to access DynamoDB from your Amazon VPC over the AWS network. <em>Interface endpoints</em> extend the functionality of gateway endpoints by using
+      private IP addresses to route requests to DynamoDB from within your Amazon VPC, on premises, or from
+      an Amazon VPC in another AWS Region by using Amazon VPC peering or AWS Transit Gateway. For
+      more information, see <a href="https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html">What is Amazon VPC peering?</a> and <a href="https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-gateway-vs-vpc-peering.html">Transit Gateway vs Amazon VPC peering</a>.</p>
+    <p>Interface endpoints are compatible with gateway endpoints. If you have an existing gateway
+      endpoint in the Amazon VPC, you can use both types of endpoints in the same Amazon VPC.</p>
+    <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+          <tr>
+            <th>
+              <p>Gateway endpoints for DynamoDB</p>
+            </th>
+            <th>
+              <p>Interface endpoints for DynamoDB</p>
+            </th>
+          </tr>
+        </thead>
+          <tr>
+            <td colspan="2" tabindex="-1">
+              
+              <p>In both cases, your network traffic remains on the AWS network.</p>
+            </td>
+          </tr>
+          <tr>
+            <td tabindex="-1">
+              <p>Use Amazon DynamoDB public IP addresses</p>
+            </td>
+            <td tabindex="-1">
+              <p>Use private IP addresses from your Amazon VPC to access Amazon DynamoDB</p>
+            </td>
+          </tr>
+          <tr>
+            <td tabindex="-1">
+              <p>Do not allow access from on premises</p>
+            </td>
+            <td tabindex="-1">
+              <p>Allow access from on premises</p>
+            </td>
+          </tr>
+          <tr>
+            <td tabindex="-1">
+              <p>Do not allow access from another AWS Region</p>
+            </td>
+            <td tabindex="-1">
+              <p>Allow access from an Amazon VPC endpoint in another AWS Region by using Amazon VPC
+                peering or AWS Transit Gateway</p>
+            </td>
+          </tr>
+          <tr>
+            <td tabindex="-1">
+              <p>Not billed</p>
+            </td>
+            <td tabindex="-1">
+              <p>Billed</p>
+            </td>
+          </tr>
+        </table></div></div>
+    <p>For more information about gateway endpoints, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-gateway.html">Gateway Amazon VPC endpoints</a> in the
+        <em>AWS PrivateLink Guide</em>.</p>
+   
+    <h2 id="privatelink-considerations">Considerations when using AWS PrivateLink for Amazon DynamoDB</h2>
+    <p>Amazon VPC considerations apply to AWS PrivateLink for Amazon DynamoDB. For more information, see
+        <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html#vpce-interface-limitations">Interface
+        endpoint considerations</a> and <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-limits-endpoints.html">AWS PrivateLink quotas</a> in the
+        <em>AWS PrivateLink Guide</em>. In addition, the following restrictions
+      apply.</p>
+    <p>AWS PrivateLink for Amazon DynamoDB does not support the following:</p>
+    <div class="itemizedlist">
+      
+       
+       
+
+    <ul class="itemizedlist"><li class="listitem">
+        <p>Transport Layer Security (TLS) 1.1</p>
+      </li><li class="listitem">
+        <p>Private and Hybrid Domain Name System (DNS) services</p>
+      </li></ul></div>
+    <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Do not create private hosted zones to override DynamoDB endpoint DNS names (such as
+        <code class="code">dynamodb.<code class="replaceable">region</code>.amazonaws.com</code> or
+        <code class="code">*.<code class="replaceable">region</code>.amazonaws.com</code>) to route traffic to your
+        interface endpoints. DynamoDB DNS configurations might change over time.
+      </p><p>
+        Custom DNS overrides are not compatible with these changes and can cause requests to
+        unexpectedly route over public IP addresses instead of your interface endpoints. 
+      </p><p>
+        To access DynamoDB through AWS PrivateLink, configure your clients to use the Amazon VPC endpoint URL directly
+        (for example,
+        <code class="code">https://vpce-1a2b3c4d-5e6f.dynamodb.<code class="replaceable">region</code>.vpce.amazonaws.com</code>).</p></div></div>
+    <p>You can submit up to 50,000 requests per second for each AWS PrivateLink endpoint that you
+      enable.</p>
+    <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Network connectivity timeouts to AWS PrivateLink endpoints are not within the scope of
+        DynamoDB error responses and need to be appropriately handled by your applications connecting
+        to the PrivateLink endpoints.</p></div></div>
+   
+    <h2 id="ddb-creating-vpc">Creating an Amazon VPC endpoint</h2>
+    <p>To create an Amazon VPC interface endpoint, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html#create-interface-endpoint-aws">
+        Create an Amazon VPC endpoint</a> in the <em>AWS PrivateLink
+      Guide</em>.</p>
+   
+    <h2 id="accessing-ddb-interface-endpoints">Accessing Amazon DynamoDB interface endpoints</h2>
+
+    <p>When you create an interface endpoint, DynamoDB generates two types of endpoint-specific,
+      DynamoDB DNS names: <em>Regional</em> and <em>Zonal</em>. </p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p>A <em>Regional</em> DNS name includes a unique Amazon VPC endpoint ID, a
+          service identifier, the AWS Region, and <code class="code">vpce.amazonaws.com</code> in its name. For
+          example, for Amazon VPC endpoint ID <code class="code"><code class="replaceable">vpce-1a2b3c4d</code></code>, the
+          DNS name generated might be similar to
+            <code class="code"><code class="replaceable">vpce-1a2b3c4d-5e6f</code>.dynamodb.us-east-1.vpce.amazonaws.com</code>.</p>
+      </li><li class="listitem">
+        <p>A <em>Zonal</em> DNS name includes the Availability Zone—for
+          example, <code class="code"><code class="replaceable">vpce-1a2b3c4d-5e6f</code>-<b>us-east-1a.</b>dynamodb.us-east-1.vpce.amazonaws.com</code>. You might use
+          this option if your architecture isolates Availability Zones. For example, you could use
+          it for fault containment or to reduce Regional data transfer costs.</p>
+      </li></ul></div>
+    <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>To achieve optimal reliability, we recommend deploying your service across a minimum of three availability zones.</p></div></div>
+   
+    <h2 id="accessing-tables-apis-from-interface-endpoints">Accessing DynamoDB tables and control API operations from DynamoDB interface endpoints</h2>
+    <p>You can use the AWS CLI or AWS SDKs to access DynamoDB tables and control API operations
+      through DynamoDB interface endpoints.</p>
+     
+      <h3 id="privatelink-ddb-aws-cli-examples">AWS CLI examples</h3>
+      <p>To access DynamoDB tables or DynamoDB control API operations through DynamoDB
+        interface endpoints in AWS CLI commands, use the <code class="code">--region</code> and
+          <code class="code">--endpoint-url</code> parameters.</p>
+
+      <p><b>Example: Create a VPC endpoint</b></p>
+      <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">aws ec2 create-vpc-endpoint \
+--region us-east-1 \
+--service-name com.amazonaws.us-east-1.dynamodb \
+--vpc-id client-vpc-id \
+--subnet-ids client-subnet-id \
+--vpc-endpoint-type Interface \
+--security-group-ids client-sg-id
+</code></pre>
+      <p><b>Example: Modify a VPC endpoint</b></p>
+      <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">aws ec2 modify-vpc-endpoint \
+--region us-east-1 \
+--vpc-endpoint-id client-vpc-endpoint-id \
+--policy-document policy-document \ #example optional parameter
+--add-security-group-ids security-group-ids \ #example optional parameter 
+# any additional parameters needed, see Privatelink documentation for more details </code></pre>
+      <p><b>Example: List tables using an endpoint URL</b></p>
+      <p>In the following example, replace the Region <code class="code">us-east-1</code> and the DNS name of
+        the VPC endpoint ID <code class="code">vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com</code>
+        with your own information.</p>
+      <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">aws dynamodb --region us-east-1 --endpoint https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com list-tables</code></pre>
+     
+     
+      <h3 id="privatelink-ddb-aws-sdk-examples">AWS SDK examples</h3>
+      <p>To access DynamoDB tables or DynamoDB control API operations through DynamoDB interface endpoints
+        when using the AWS SDKs, update your SDKs to the latest version. Then, configure your
+        clients to use an endpoint URL for accessing a table or DynamoDB control API operation through
+        DynamoDB interface endpoints.</p>
+      <awsdocs-tabs><dl style="display: none">
+        <dt>SDK for Python (Boto3)</dt><dd tab-id="sdk-for-python-(boto3)">
+             
+              <h6 class="awsdocs-block-title">Example: Use an endpoint URL to access a DynamoDB table</h6>
+              <p>In the following example, replace the Region <code class="code">us-east-1</code> and VPC
+                endpoint ID
+                  <code class="code">https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com</code> with
+                your own information.</p>
+             
+            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (python)--><code class="python ">ddb_client = session.client(
+service_name='dynamodb',
+region_name='us-east-1',
+endpoint_url='https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com'
+)</code></pre>
+          </dd>
+        <dt>SDK for Java 1.x</dt><dd tab-id="sdk-for-java-1.x">
+             
+              <h6 class="awsdocs-block-title">Example: Use an endpoint URL to access a DynamoDB table</h6>
+              <p>In the following example, replace the Region <code class="code">us-east-1</code> and VPC
+                endpoint ID
+                  <code class="code">https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com</code> with
+                your own information.</p>
+             
+            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (java)--><code class="java ">//client build with endpoint config  
+final AmazonDynamoDB dynamodb = AmazonDynamoDBClientBuilder.standard().withEndpointConfiguration(
+        new AwsClientBuilder.EndpointConfiguration(
+                "https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com",
+                Regions.DEFAULT_REGION.getName()
+        )
+).build();</code></pre>
+          </dd>
+        <dt>SDK for Java 2.x</dt><dd tab-id="sdk-for-java-2.x">
+             
+              <h6 class="awsdocs-block-title">Example: Use an endpoint URL to access DynamoDB table</h6>
+              <p>In the following example, replace the Region us-east-1 and VPC endpoint ID
+                https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com with your own
+                information.</p>
+             
+            <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (java)--><code class="java ">Region region = Region.US_EAST_1;
+dynamoDbClient = DynamoDbClient.builder().region(region)
+.endpointOverride(URI.create("https://vpce-1a2b3c4d-5e6f.dynamodb.us-east-1.vpce.amazonaws.com"))
+.build()
+</code></pre>
+          </dd>
+      </dl></awsdocs-tabs>
+
+     
+   
+    <h2 id="updating-on-premises-dns-config">Updating an on-premises DNS configuration</h2>
+    <p> When using endpoint-specific DNS names to access the interface endpoints for DynamoDB, you
+      don’t have to update your on-premises DNS resolver. You can resolve the endpoint-specific DNS
+      name with the private IP address of the interface endpoint from the public DynamoDB DNS domain. </p>
+
+     
+      <h3 id="using-interface-endpoints">Using interface endpoints to access DynamoDB without a gateway endpoint or an internet gateway in the Amazon VPC</h3>
+      <p>Interface endpoints in your Amazon VPC can route both in-Amazon VPC applications and on-premises
+        applications to DynamoDB over the Amazon network, as illustrated in the following
+        diagram.</p>
+      <div class="mediaobject">
+         
+         
+          <img src="/images/amazondynamodb/latest/developerguide/images/PrivateLink-interfaceEndpoints.png" class="aws-docs-img-whiteBg aws-docs-img-padding aws-docs-img-filter" alt="Data flow diagram showing access from on-premises and in-Amazon VPC apps to DynamoDB; by using an interface endpoint and AWS PrivateLink." style="max-width:100%" />
+         
+      </div>
+      <p>The diagram illustrates the following: </p>
+      <div class="itemizedlist">
+         
+        
+         
+         
+        
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p>Your on-premises network uses Direct Connect or Site-to-Site VPN to connect to Amazon VPC A.</p>
+        </li><li class="listitem">
+          <p>Your applications on-premises and in Amazon VPC A use endpoint-specific DNS names to
+            access DynamoDB through the DynamoDB interface endpoint.</p>
+        </li><li class="listitem">
+          <p>On-premises applications send data to the interface endpoint in the Amazon VPC through
+            Direct Connect (or Site-to-Site VPN). AWS PrivateLink moves the data from the interface endpoint to DynamoDB
+            over the AWS network.</p>
+        </li><li class="listitem">
+          <p>In-Amazon VPC applications also send traffic to the interface endpoint. AWS PrivateLink
+            moves the data from the interface endpoint to DynamoDB over the AWS network.</p>
+        </li></ul></div>
+     
+     
+      <h3 id="using-gateway-and-interface-endpoints">Using gateway endpoints and interface endpoints together in the same Amazon VPC to access DynamoDB</h3>
+      <p>You can create interface endpoints and retain the existing gateway endpoint in the same
+        Amazon VPC, as the following diagram shows. By taking this approach, you allow in-Amazon VPC
+        applications to continue accessing DynamoDB through the gateway endpoint, which is not billed.
+        Then, only your on-premises applications would use interface endpoints to access DynamoDB. To
+        access DynamoDB this way, you must update your on-premises applications to use
+        endpoint-specific DNS names for DynamoDB.</p>
+      <div class="mediaobject">
+         
+         
+          <img src="/images/amazondynamodb/latest/developerguide/images/PL-Image2-InterfaceAndGatewayEP.png" class="aws-docs-img-whiteBg aws-docs-img-padding aws-docs-img-filter" alt="Data-flow diagram showing access to DynamoDB by using gateway endpoints and interface endpoints together." style="max-width:100%" />
+         
+      </div>
+      <p>The diagram illustrates the following: </p>
+      <div class="itemizedlist">
+         
+        
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p>On-premises applications use endpoint-specific DNS names to send data to the
+            interface endpoint within the Amazon VPC through Direct Connect (or Site-to-Site VPN). AWS PrivateLink moves the
+            data from the interface endpoint to DynamoDB over the AWS network.</p>
+        </li><li class="listitem">
+          <p>Using default Regional DynamoDB names, in-Amazon VPC applications send data to the gateway
+            endpoint that connects to DynamoDB over the AWS network.</p>
+        </li></ul></div>
+      <p>For more information about gateway endpoints, see <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-gateway.html">Gateway Amazon VPC endpoints</a> in the
+          <em>Amazon VPC User Guide</em>. </p>
+     
+   
+    <h2 id="creating-vpc-endpoint-policy">Creating an Amazon VPC endpoint policy for DynamoDB</h2>
+    <p>You can attach an endpoint policy to your Amazon VPC endpoint that controls access to DynamoDB.
+      The policy specifies the following information: </p>
+    <div class="itemizedlist">
+       
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p>The AWS Identity and Access Management (IAM) principal that can perform actions </p>
+      </li><li class="listitem">
+        <p>The actions that can be performed </p>
+      </li><li class="listitem">
+        <p>The resources on which actions can be performed </p>
+      </li></ul></div>
+    <div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#privatelink-example-restrict-access-to-bucket">Example: Restricting access to a specific table from an Amazon VPC endpoint</a></p></li></ul></div>
+     
+      <h3 id="privatelink-example-restrict-access-to-bucket">Example: Restricting access to a specific table from an Amazon VPC endpoint</h3>
+      <p>You can create an endpoint policy that restricts access to only specific DynamoDB tables.
+        This type of policy is useful if you have other AWS services in your Amazon VPC that use
+        tables. The following table policy restricts access to only the
+            <code class="code"><code class="replaceable">DOC-EXAMPLE-TABLE</code></code>. To use this endpoint policy,
+        replace <code class="code"><code class="replaceable">DOC-EXAMPLE-TABLE</code></code> with the name of your
+        table.</p>
+      <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="e3f73dae2ea0095db732672042339fb33d6b01cc4d086ef283acbcc08fb8e85e"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+"Version":"2012-10-17",
+  "Id": "Policy1216114807515",
+  "Statement": [
+    <span>{</span> "Sid": "Access-to-specific-table-only",
+      "Principal": "*",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem"
+      ],
+      "Effect": "Allow",
+      "Resource": ["arn:aws:dynamodb:<code class="replaceable">us-east-1</code>:<code class="replaceable">111122223333</code>:table/<code class="replaceable">DOC-EXAMPLE-TABLE</code>",
+                   "arn:aws:dynamodb:<code class="replaceable">us-east-1</code>:<code class="replaceable">111122223333</code>:table/<code class="replaceable">DOC-EXAMPLE-TABLE</code>/*"]
+    }
+  ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+     
+   
+    <h2 id="ddb-endpoints-private-access">Using DynamoDB endpoints with AWS Management Console Private Access</h2>
+    <p>You must set up DNS configuration for DynamoDB and DynamoDB Streams when using VPC endpoints with the
+        <a href="https://console.aws.amazon.com/dynamodb" rel="noopener noreferrer" target="_blank"><span>DynamoDB console</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> in <a href="https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-private-access.html">AWS Management Console Private
+        Access</a>.</p>
+    <p>To configure DynamoDB to be accessible in AWS Management Console Private Access, you must create the
+      following two VPC endpoints:</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p><code class="code">com.amazonaws.&lt;region&gt;.dynamodb</code></p>
+      </li><li class="listitem">
+        <p><code class="code">com.amazonaws.&lt;region&gt;.dynamodb-streams</code></p>
+      </li></ul></div>
+    <p>When you create the VPC endpoints, navitage to the Route53 console and create a private
+      hosted zone for DynamoDB using the regional endpoint
+        <code class="code">dynamodb.us-east-1.amazonaws.com</code>.</p>
+    <p>Create the following two alias records in the private hosted zone:</p>
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem">
+        <p><code class="code">dynamodb.&lt;region&gt;.amazonaws.com</code> that routes traffic to the VPC
+          endpoint <code class="code">com.amazonaws.&lt;region&gt;.dynamodb</code>.</p>
+      </li><li class="listitem">
+        <p><code class="code">streams.dynamodb.&lt;region&gt;.amazonaws.com</code> that routes traffic to the VPC
+          endpoint <code class="code">com.amazonaws.&lt;region&gt;.dynamodb-streams</code>.</p>
+      </li></ul></div>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./network-isolation.html">Infrastructure security</div><div id="next" class="next-link" accesskey="n" href="./privatelink-streams.html">AWS PrivateLink for DynamoDB Streams</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DynamoDB&amp;topic_url=https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DynamoDB&amp;topic_url=https://docs.aws.amazon.com/en_us/amazondynamodb/latest/developerguide/privatelink-interface-endpoints.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

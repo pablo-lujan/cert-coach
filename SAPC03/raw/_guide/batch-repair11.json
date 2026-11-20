@@ -1,0 +1,79 @@
+[
+ {
+  "target": "q_9699a2bc566fc9718b0e7681c6525f0f",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_remove.html",
+  "confidence": "high",
+  "note": "\"When you sign in to the organization's management account, you can remove member accounts from the organization that you no longer need.\" \"You can only call this operation from the management account.\" \"Sends an invitation to another account to join your organization as a member account.\" -> B: the OLD organization's management account performs the removal, and RemoveAccountFromOrganization is documented as callable only from the management account, so C (each account removing itself) is not the documented path. E: the NEW organization's management account calls InviteAccountToOrganization; F: the invited account accepts, which completes the join. D (a placeholder member account) has no basis in the API and A (MoveAccount) is not an Organizations operation. Quotes 2 and 3 are from APIReference/API_RemoveAccountFromOrganization.html and APIReference/API_InviteAccountToOrganization.html."
+ },
+ {
+  "target": "q_63d8dad4b5e34885d3e9683e7c4c7398",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use-server-side.html",
+  "confidence": "high",
+  "note": "\"With this feature, you can connect your models directly to AgentCore Gateway endpoints for seamless access to tools managed through the gateway infrastructure.\" \"When configuring AgentCore Gateway as a tool source, use the following structure in your tools array in your Responses API request.\" -> B: the Responses API takes the AgentCore Gateway as a tool source, referenced by ARN in connector_id, and the model invokes the gateway's catalogue of tools server-side, so no application-side orchestration loop is needed. A and C describe registering Runtime endpoints as tools, or an MCP connection to a Runtime cluster, neither of which is the documented Gateway integration; D uses action groups, an Agents-for-Bedrock construct rather than FM inference."
+ },
+ {
+  "target": "q_b72131766ee2914b348edd28fe1d1a6b",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+  "confidence": "medium",
+  "note": "\"Amazon Elastic Kubernetes Service (EKS) provides a fully managed Kubernetes service that eliminates the complexity of operating Kubernetes clusters.\" -> B, at MEDIUM: existing Kubernetes manifests are Kubernetes API objects, and EKS is the managed service that runs them without a control-plane build-out, which is the least-work path for a manifest-based application. The quote establishes that EKS is managed upstream Kubernetes; it does not itself use the words 'migration path', so this is settled by implication rather than by one sentence. A (App Runner) does not run Kubernetes manifests, C (ECS) needs the manifests rewritten as task definitions, and D is a manual build-out."
+ },
+ {
+  "target": "q_0a118a3eefccb825b518b9a962a99259",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html",
+  "confidence": "high",
+  "note": "\"Both source and destination buckets must have versioning enabled.\" \"To keep all metadata and objects in sync across buckets during data replication, use two-way replication (also known as bi-directional replication) rules before configuring Amazon S3 Multi-Region Access Point failover controls.\" \"You can use Multi-Region Access Points to build multi-Region applications with the same architecture that's used in a single Region, and then run those applications anywhere in the world.\" -> A, B, E: two-way replication is the documented mechanism for keeping two buckets in sync (B), versioning is a hard prerequisite for replication on both buckets (E), and the Multi-Region Access Point gives the application one endpoint instead of two bucket names (A). C, D and F all need the application or a bespoke Lambda/lifecycle rule to move objects, which is more operational overhead than native replication. Quotes 2 and 3 are from AmazonS3/latest/userguide/replication.html and MultiRegionAccessPoints.html."
+ },
+ {
+  "target": "q_2c57ffecf1db8bf0c978807d8e97ef18",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html",
+  "confidence": "medium",
+  "note": "\"When you stop an instance, it shuts down.\" \"If you decide that you no longer need an instance, you can terminate it.\" -> B, at MEDIUM: stopping preserves the instance and its EBS-backed state and is reversed by starting it again, whereas terminating is the documented destruction of the instance, so C and D would destroy the development and testing instances instead of saving money on them. The two-rule design (one every business evening, one every business morning) is what isolates the non-production environments, which run only on business days. Option A's single daily rule cannot express a separate start and stop."
+ },
+ {
+  "target": "q_3467b97ce19c41a854bb9e89411c19e5",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-template.html",
+  "confidence": "medium",
+  "note": "\"If your template includes custom names for IAM resources, you must specify CAPABILITY_NAMED_IAM.\" \"To use these opt-in Regions, you must first enable them in your AWS account.\" -> A, at MEDIUM: a custom-named IAM role is exactly what makes CAPABILITY_NAMED_IAM required, which is what B and D (CAPABILITY_IAM only) lack and why their instance creation fails; the second quote covers the 'previously unused Regions' clause, since a Region the account has never used must be enabled before workloads can be created in it. C names the right capability but omits the Region enablement and adds a permissions model that is not what blocks instance creation. Quote 2 is from accounts/latest/reference/manage-acct-regions.html. The capability requirement is quote-proven; the A-versus-C choice additionally rests on the opt-in-Region rule."
+ },
+ {
+  "target": "q_38879694ec0bb9fb87450c4a738fb7f1",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html",
+  "confidence": "medium",
+  "note": "\"You can delete an empty Amazon S3 general purpose bucket.\" -> A, at MEDIUM: the stack deletion fails because the bucket still holds the temporary objects, and a bucket must be empty before it can be deleted; the documented way to run that cleanup as part of stack teardown is a custom-resource Lambda ordered against the bucket with DependsOn. DeletionPolicy of Delete (B) is already the default and does not remove objects, Snapshot (C) applies to resources that support snapshots, which a general purpose bucket does not, and D changes the storage layer rather than deleting the objects."
+ },
+ {
+  "target": "q_680be467eccc48c6e135e5a3aea62385",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-agent.html",
+  "confidence": "high",
+  "note": "\"Agents capture system configuration, system performance, running processes, and details of the network connections between systems.\" -> A: metrics plus a running-process inventory plus network connections to map server-to-server communication is precisely what the Discovery Agent collects. Agentless discovery (C) does not collect process or connection detail, the CloudWatch agent (B) reports metrics but no process/connection inventory, and D is not a supported deployment. Service-status note: the same page states 'AWS Application Discovery Service is no longer open to new customers.'"
+ },
+ {
+  "target": "q_62f17ea07ade0ddddcc30c6c8cb3a950",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html",
+  "confidence": "high",
+  "note": "\"Starting January 5, 2023, all new object uploads to Amazon S3 are automatically encrypted at no additional cost and with no impact on performance.\" \"To determine whether the request is HTTP or HTTPS, use the aws:SecureTransport global condition key in your S3 bucket policy.\" \"HTTP GET and HEAD requests are automatically redirected to HTTPS requests.\" -> A, C, E: server-side encryption covers encryption at rest (A); a bucket policy that denies unencrypted transport is written with the aws:SecureTransport condition key in the bucket policy (C); the CloudFront viewer-protocol setting that redirects HTTP to HTTPS covers encryption in transit (E). B names ACLs, which do not carry the aws:SecureTransport condition; D applies SSE-KMS to the distribution rather than to the stored objects; F is not a presigned-URL option. Quotes 2 and 3 are from AmazonS3/latest/userguide/example-bucket-policies.html and AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html."
+ },
+ {
+  "target": "q_801f64c7fc1ce8017e52740e29191af3",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/redshift/latest/dg/concurrency-scaling.html",
+  "confidence": "high",
+  "note": "\"When you turn on concurrency scaling, Amazon Redshift automatically adds additional cluster capacity to process an increase in both read and write queries.\" -> D: the requirement is that reads and writes keep being served during the burst, and concurrency scaling adds capacity automatically and is billed only for the periods the additional clusters are active. A classic or elastic resize (B, C) changes the cluster itself and is not something to trigger from a CloudWatch alarm during a burst; EMR (A) would mean rewriting the queries elsewhere. The same page adds that concurrency scaling applies to read operations such as dashboard queries while the main cluster keeps serving writes."
+ },
+ {
+  "target": "q_8ef5312cb2de28c6634a6e6295353495",
+  "status": "confirmed",
+  "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+  "confidence": "high",
+  "note": "\"By using Amazon RDS Proxy, you can allow your applications to pool and share database connections to improve their ability to scale.\" \"RDS Proxy establishes a database connection pool and reuses connections in this pool.\" -> A: short-lived Lambda connections that oversubscribe the replicas are the documented connection-surge case, and pooling behind the proxy is the fix; the read-only endpoint is what keeps read traffic on the replicas. Raising max_connections (B) postpones the problem on a fixed-size cluster, instance scaling on the DatabaseConnections metric (C) reacts only after the surge, and D describes an Aurora Data API endpoint that a proxy does not provide."
+ }
+]

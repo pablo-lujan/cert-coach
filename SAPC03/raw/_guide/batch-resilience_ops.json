@@ -1,0 +1,212 @@
+[
+  {
+    "target": "q_59b69047db9e97aa3956c6b3f01d80ba",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-deletionpolicy.html",
+    "note": "\"With the DeletionPolicy attribute you can preserve, and in some cases, backup a resource when its stack is deleted.\" and \"To keep a resource when its stack is deleted, specify Retain for that resource.\" (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-deletionpolicy.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_73afa13d6f8ea541c018b7ae455032b6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ecs-recommendations.html",
+    "note": "\"When Compute Optimizer detects that there's excessive memory or CPU, an Amazon ECS service is considered over-provisioned.\" The page shows \"Your current Amazon ECS service task size settings and Compute Optimizer's recommended task size settings.\" (https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ecs-recommendations.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_6a70284a096fe2fb2e469e024b9185a4",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/git-sync.html",
+    "note": "\"With Git sync, you can use pull requests and version tracking to configure, deploy, and [update your CloudFormation stacks]\" ... \"requests, CloudFormation can leave a comment on the pull request explaining what changes will be made to your stack before actually updating it.\" (https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/git-sync.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_1f1fe3dce9790e4fbdbb2da79fe371b7",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+    "note": "\"Minimize downtime. If your application uses the [blue/green] ... during a blue/green deployment, the latest application revision is installed on replacement instances. Traffic is rerouted to these instances when you choose, either immediately or [during a specified time].\" Change sets are the CloudFormation preview mechanism this option pairs with. (https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_1d3a084d3efdfea14edbcd14b5e2bd28",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+    "note": "\"during a blue/green deployment, the latest application revision is installed on replacement instances. Traffic is rerouted to these instances when you choose\" ... \"CodeDeploy reroutes production traffic from the original application task set to the [replacement task set]\"; blue/green also has \"optional trigger, alarm, and rollback settings\" for fast rollback. (https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_3b60a86ea58cae40fad13142b084e7cd",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/appendix-github-oauth.html",
+    "note": "\"CodePipeline uses webhooks to manage change detection for your pipeline with the GitHub (via OAuth app) source action.\" (https://docs.aws.amazon.com/codepipeline/latest/userguide/appendix-github-oauth.html) — i.e. webhooks, not websockets; blue/green from AWS CodeDeploy is the zero-downtime, rollback-capable deploy.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_3fbb927b3bf8b2cb24aad5c20b27ec92",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/migrationhub/latest/ug/network-diagram.html",
+    "note": "\"Viewing network connections in AWS Migration Hub allows you to visualize a server's dependencies.\" and \"Using network connectivity data from Application Discovery Service, the network diagram in Migration Hub ... Server connections are visually mapped for you in the network diagram.\" (https://docs.aws.amazon.com/migrationhub/latest/ug/network-diagram.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f8ad82be75a778f903df2b7224867be3",
+    "status": "confirmed",
+    "source_url": "https://aws.amazon.com/migration-evaluator/features/",
+    "note": "\"Migration Evaluator is a migration assessment service that helps you create a directional business case for AWS cloud planning and migration.\" and \"Migration Evaluator integrates the discovery of on-premises resources used for a business case with Migration Hub's Server Dependency Mapping.\" (https://aws.amazon.com/migration-evaluator/features/)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_ba4180f0321e25cebdcd1fd7f74ba9d6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html",
+    "note": "\"AWS with minimal downtime, typically cutover windows of minutes. MGN performs continuous block-level replication of your source servers and converts them for launch on [AWS] ... making rehosting a fast first step toward modernization.\" (https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f9f140de6af36bc777700dd9f67e3ecd",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html",
+    "note": "\"Each Snowball Edge device can transport data at speeds faster than the internet.\" Combined with DMS: \"Using Amazon S3 as a source for AWS DMS ... You can migrate data from an Amazon S3 bucket using AWS DMS.\" (https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html ; https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Source.S3.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_b67c2b5750506a1ab4740903347da4f1",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/migrationhub/latest/ug/ec2-recommendations.html",
+    "note": "\"Amazon Elastic Compute Cloud (Amazon EC2) instance recommendations provide you with the ability to estimate the [cost] ... server, including server specification, CPU, and memory utilization data.\" and \"How Amazon EC2 instance recommendations work in AWS Migration Hub ... Usage data including peak, average, and percentiles of CPU and RAM.\" (https://docs.aws.amazon.com/migrationhub/latest/ug/ec2-recommendations.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_110083556dc98185d65901929387d02e",
+    "status": "confirmed",
+    "source_url": "https://aws.amazon.com/migration-evaluator/features/",
+    "note": "\"Migration Evaluator recommends installing a complimentary agentless collector. This tool is deployed on-premises and leverages read-only access to VMware, Hyper-V, Windows, Linux, Active Directory and SQL Server infrastructure.\" (https://aws.amazon.com/migration-evaluator/features/)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_94eaef3bbb850ede73cc3ff370ce9709",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/application-discovery/latest/userguide/explore-data.html",
+    "note": "\"Data exploration in Amazon Athena allows you to analyze the data that's collected from all the discovered on-premises servers by Discovery Agents in one place.\" and \"You can then visit Amazon Athena to run pre-defined queries to analyze the time-series system [performance data].\" (https://docs.aws.amazon.com/application-discovery/latest/userguide/explore-data.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_37fb74da88d9d3ec3c2fa85d0d3df65e",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html",
+    "note": "\"You can use Route 53 health checking to configure active-active and active-passive failover configurations.\" and \"In active-active failover, all the records that have the same name, the same type ... and the same routing policy (such as weighted or latency) are active unless Route 53 considers them unhealthy.\" For alias records \"you set Evaluate Target Health to [Yes]\"; otherwise \"Create a health check for each resource ... such as an EC2 instance or a web server.\" So the two causes are a missing ETTH setting on the latency alias record and a missing HTTP health check on the weighted records (D and E).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_7c971e0bfb365f207786e151fe5dfd22",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "note": "Aurora Global Database: \"The secondary clusters allow you to make an Aurora Global Database available in a new primary AWS Region more quickly (lower RTO) and with less data loss (lower RPO) than traditional replication solutions.\" Vault Lock: \"A vault lock in Compliance mode cannot be altered or deleted by any user or by AWS.\" (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html ; https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_badc52c0f7c4d286084526c911e9c857",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "note": "\"Cross-Region backup\" ... \"automatically as part of a scheduled backup plan\" and \"you can centrally manage backup policies that meet your backup requirements\" — AWS Backup's cross-Region backup is the low-cost, RPO-in-hours mechanism matched to Route 53 failover. (https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f60589c3faa0790dab865135ad839ddb",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html",
+    "note": "\"To get started, you create an origin group with two origins: a primary and a secondary. If the primary origin is unavailable, or returns specific HTTP [status codes], [CloudFront routes the request to the] secondary origin.\" DynamoDB: global tables are a \"multi-Region, and multi-active database feature\"; S3 Cross-Region Replication moves objects to a bucket in a different Region. (https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html ; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_3459dacaa1eb89f111f5a95d6a3f8adf",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/connect/latest/adminguide/move-phone-number-across-instances.html",
+    "note": "Claimed phone numbers are bound to an instance/Region: \"When the old and new Connect Customer instances are located in different Regions, but the same AWS account, complete the following steps to create a single AWS Support [case]\" to migrate the number. Because the two dozen phone numbers cannot simply be pre-claimed in the second Region without that migration, the lowest-RTO design pre-provisions the hundreds of users and dozens of contact flows and only claims the phone numbers at failover (option D).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_262c67dcfa64b4add22d5ba159878124",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html",
+    "note": "\"This continuous replication approach allows an RPO of seconds as long as the written data can be immediately copied across the network and into the replication Staging Area volumes.\" (https://docs.aws.amazon.com/drs/latest/userguide/CloudEndure-Concepts.html) — AWS Elastic Disaster Recovery gives the 30-second RPO for the EC2 fleet.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_d4e9c235a6a369bae7e0ffb417e2da83",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html",
+    "note": "\"Amazon EC2 instances and EC2 Auto Scaling groups both require at least 30 hours of CloudWatch metric data in the past 14 days.\" Compute Optimizer is the right rightsizing tool, but note the docs state 30 hours, not the \"12 hours\" written in option C. (https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html)",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_7ce94e9d73a6cc85f14beadd5b34d58a",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html",
+    "note": "\"You can also use S3 Storage Lens metrics to identify cost optimization opportunities ... you can generate and visualize insights at the organization, account, AWS Region, storage class, bucket, prefix, or Storage Lens group level.\" and \"You can use these advanced metrics\" once you \"upgrade to the advanced tier\". (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_84025407ae7bc2594581df9137bae997",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html",
+    "note": "\"Monitoring AWS Trusted Advisor check results with Amazon EventBridge ... rules that you create, EventBridge invokes one or more target actions when the status changes to a [target status].\" The \"Low utilization Amazon EC2 instances\" cost-optimization check is the source of the low-utilization signal. (https://docs.aws.amazon.com/awssupport/latest/user/cloudwatch-events-ta.html ; https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_b66c362631f747a31d1bd975a36495cf",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html",
+    "note": "\"If you enable your account for encryption by default, volumes and snapshot copies [created from unencrypted snapshots] ... always [encrypted].\" Combined with the AWS Config managed rule plus an SSM Automation runbook for automated remediation. (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_8c2d08f8856a27fc53fbbe4d3eaa881f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+    "note": "\"You can patch fleets of Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, on-premises servers, and virtual machines (VMs) by operating system type.\" and \"Comprehensive compliance reporting ... nodes are out of patch compliance and which patches are missing.\" (https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_7a54df10acfa8ccc0eb208b6bd1be5c0",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+    "note": "\"Each consumer registered to use enhanced fan-out receives its own read throughput per shard, up to 2 MB/sec, independently of other [consumers]\" — so C is right; A (add shards) raises total capacity and E (retry with exponential backoff) handles the ProvisionedThroughputExceeded error. (https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_b3888713ca2e30c024bd4935ddb98de0",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+    "note": "\"Amazon Bedrock AgentCore Evaluations provides automated assessment tools to measure how well your agent or tools perform specific tasks, handle edge cases, and maintain consistency across different inputs and contexts. The service enables data-driven optimization and ensures your agents meet quality standards before and after deployment.\" (https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_9fab20cc31af3120572bd5da6be01d3a",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/organization-templates.html",
+    "note": "\"You can only use quota request templates with AWS accounts that are members of an organization managed by AWS Organizations\" and each template entry selects a \"Region, Service, Quota, and Desired quota value\" — so the management account creates one template and adds ap-southeast-2 SageMaker quotas to it (A). The docs do not verbatim state the us-east-1 creation Region, hence medium confidence.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_e6d86028cd9715db6047b05126032478",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html",
+    "note": "\"For 2LO flows, agents can authenticate themselves directly with resource servers without user interaction, while 3LO flows enable explicit user consent and authorization for accessing user-specific data from external services.\" The OAuth 2.0 client credentials grant is the 2LO machine-to-machine flow, and the service provides \"Centralized agent identity management\" with \"Comprehensive audit trails and access controls\". (https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/key-features-and-benefits.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_7c33a5222c848ea0b0b3ce729e91e86c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "note": "\"Denied topics – You can define a set of topics that [should be denied]\"; \"Sensitive information filters – You can configure this filter to help block or mask sensitive information, such as personally identifiable [information]\"; \"Guardrails can also be used directly through the ApplyGuardrail API without invoking the foundation models.\" (https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)",
+    "confidence": "high"
+  },
+  {
+    "target": "q_af33b83931aeaf45cf906b8966ed2d4c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html",
+    "note": "\"Multi-model endpoints provide a scalable and cost-effective solution to deploying large [numbers of models] ... This reduces hosting costs by improving endpoint utilization\" and \"Multi-model endpoints are ideal for hosting a large number of models that use the same ML [framework].\" (https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html)",
+    "confidence": "high"
+  }
+]

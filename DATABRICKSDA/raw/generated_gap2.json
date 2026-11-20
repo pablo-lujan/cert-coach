@@ -1,0 +1,209 @@
+{
+  "cert": "DATABRICKS-DA",
+  "examVersion": "DA-ASSOC",
+  "sourceUrl": "https://docs.databricks.com/aws/en/dashboards/",
+  "extractedAt": "2026-10-26T16:02:31.295Z",
+  "complete": false,
+  "questions": [
+    {
+      "md5": "d98cd95f9abdeb2c681ece8582ec75aa",
+      "domain": null,
+      "question": "A team publishes an AI/BI dashboard. The intended audience is registered to the Databricks account but has no access to the workspace. Can those users view the published dashboard?",
+      "options": [
+        {
+          "value": "A",
+          "text": "No - every dashboard viewer must have workspace access as well."
+        },
+        {
+          "value": "B",
+          "text": "Yes - a published dashboard can be shared with anyone registered to the account, even without workspace access."
+        },
+        {
+          "value": "C",
+          "text": "Only if the audience is added to the dashboard's Git folder."
+        },
+        {
+          "value": "D",
+          "text": "Only if the audience holds CAN MANAGE on the underlying tables."
+        }
+      ],
+      "correct": "B",
+      "explanation": "When published, dashboards can be shared with anyone registered to your Databricks account, even if they don't have access to the workspace. That is the point of publishing rather than sharing the draft."
+    },
+    {
+      "md5": "a4e49a0c9297710870eca545ca1f11d1",
+      "domain": null,
+      "question": "A dashboard contains several pages, and one filter must constrain every visualization on every page. What should be configured?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A widget-level filter applied to each visualization separately."
+        },
+        {
+          "value": "B",
+          "text": "A parameter bound to a single dataset."
+        },
+        {
+          "value": "C",
+          "text": "A cross-filter produced by clicking a chart."
+        },
+        {
+          "value": "D",
+          "text": "A global filter."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Dashboards support global, page-level, and widget-level filters. A global filter applies across the whole dashboard; widget-level and cross-filtering act only on selected visuals."
+    },
+    {
+      "md5": "ab712d7cf63c035f08944e7a791164b7",
+      "domain": null,
+      "question": "Stakeholders want a published dashboard delivered to their inbox each morning without signing in to Databricks. What should be configured?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A refresh schedule with an email subscription."
+        },
+        {
+          "value": "B",
+          "text": "A one-time alert with a custom template."
+        },
+        {
+          "value": "C",
+          "text": "A Git integration hook on the dashboard."
+        },
+        {
+          "value": "D",
+          "text": "An iframe embed on an internal web page."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Published dashboards support automated refresh schedules plus email or Slack subscriptions, which deliver the dashboard to recipients. A one-time alert fires once; an embed still requires someone to open the page."
+    },
+    {
+      "md5": "e5ba9e0a324d5bb34f75e4696eb96722",
+      "domain": null,
+      "question": "What defines the tables, views, or custom queries that power an AI/BI dashboard's visualizations?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A Genie space attached to the dashboard."
+        },
+        {
+          "value": "B",
+          "text": "A widget-level filter on each page."
+        },
+        {
+          "value": "C",
+          "text": "A dataset."
+        },
+        {
+          "value": "D",
+          "text": "The dashboard theme."
+        }
+      ],
+      "correct": "C",
+      "explanation": "A dashboard is built on datasets, which are defined from tables, views, or custom queries. Visualizations and filters operate on those datasets."
+    },
+    {
+      "md5": "fbe53cbd7cd64bb07d7e4f3d2f01c59a",
+      "domain": null,
+      "question": "How does Photon accelerate query execution?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It rewrites the query plan inside the Catalyst optimizer."
+        },
+        {
+          "value": "B",
+          "text": "It caches the entire result set in the disk cache."
+        },
+        {
+          "value": "C",
+          "text": "It replaces the JVM-based Spark SQL execution engine with a native C++ runtime that processes columnar batches."
+        },
+        {
+          "value": "D",
+          "text": "It adds worker nodes to the compute resource automatically."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Catalyst still plans the query; Photon takes over at the execution layer with a native C++ runtime that processes data in columnar batches, avoiding JVM garbage collection and JIT warm-up."
+    },
+    {
+      "md5": "d3d9438a81238c93e7b6168d20aa58c9",
+      "domain": null,
+      "question": "A team enables Photon but measures no meaningful improvement on their workload. Which workload characteristic best explains that?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The queries use hash joins."
+        },
+        {
+          "value": "B",
+          "text": "Each query completes in under two seconds."
+        },
+        {
+          "value": "C",
+          "text": "The queries write to Delta Lake."
+        },
+        {
+          "value": "D",
+          "text": "The queries scan Parquet files."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Photon gives the greatest benefit to longer-running queries over large datasets. Queries finishing in under two seconds are dominated by planning and scheduling overhead, so execution gains are not measurable."
+    },
+    {
+      "md5": "cc508ca51813338a6388795ad57a1f4d",
+      "domain": null,
+      "question": "Which workload does Photon NOT support?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Stateless streaming writing to a Delta sink."
+        },
+        {
+          "value": "B",
+          "text": "DataFrame API transformations written in Python."
+        },
+        {
+          "value": "C",
+          "text": "SQL aggregations over Parquet tables."
+        },
+        {
+          "value": "D",
+          "text": "Stateful streaming."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Photon supports stateless streaming only; stateful streaming is not supported. It also does not support UDFs, RDD APIs, or Dataset APIs, and falls back transparently to the Spark runtime when it meets one."
+    },
+    {
+      "md5": "052e2050a4a19d88f4d616b6974d42e7",
+      "domain": null,
+      "question": "An analyst wants to see what percentage of a query's task time ran on Photon. Where is that shown?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The Execution Details view in the query profile."
+        },
+        {
+          "value": "B",
+          "text": "The Query History summary panel."
+        },
+        {
+          "value": "C",
+          "text": "The dashboard's dataset editor."
+        },
+        {
+          "value": "D",
+          "text": "The Catalog Explorer lineage tab."
+        }
+      ],
+      "correct": "A",
+      "explanation": "For SQL warehouses and serverless compute, the query profile's Execution Details view shows the percentage of task time spent in Photon, and distinguishes Photon operators (purple) from standard operators (grey)."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "md5": "20317d64305640822971490aa3ff6f15",
+    "node": "time_intelligence",
+    "question": "Which requirement is most important for TOTALYTD to work correctly?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A marked, contiguous date table related to the fact table."
+      },
+      {
+        "value": "B",
+        "text": "A calculated date column inside the fact table."
+      },
+      {
+        "value": "C",
+        "text": "A bidirectional relationship between two fact tables."
+      },
+      {
+        "value": "D",
+        "text": "A DirectQuery storage mode without a date table."
+      }
+    ],
+    "correct": "A",
+    "explanation": "TOTALYTD and similar time-intelligence functions depend on a marked, contiguous date table with a Date-typed relationship. A date column in the fact table is not a reliable date dimension.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence",
+    "images": []
+  },
+  {
+    "md5": "381aee2e0e588105d1b726e163959bf6",
+    "node": "calculation_groups",
+    "question": "Which DAX function refers to the measure that a calculation item is applied to?",
+    "options": [
+      {
+        "value": "A",
+        "text": "SELECTEDMEASURE()"
+      },
+      {
+        "value": "B",
+        "text": "CALCULATE()"
+      },
+      {
+        "value": "C",
+        "text": "USERELATIONSHIP()"
+      },
+      {
+        "value": "D",
+        "text": "SELECTEDVALUE()"
+      }
+    ],
+    "correct": "A",
+    "explanation": "SELECTEDMEASURE() returns the measure that the calculation item is applied to, allowing one calculation item to work across many measures.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
+    "images": []
+  },
+  {
+    "md5": "79556457b2ed30424e2eebd2d1d5ff8c",
+    "node": "visual_calculations",
+    "question": "Where are visual calculations evaluated?",
+    "options": [
+      {
+        "value": "A",
+        "text": "In the semantic model as reusable DAX measures."
+      },
+      {
+        "value": "B",
+        "text": "On the visual’s data, without being added to the semantic model."
+      },
+      {
+        "value": "C",
+        "text": "Only in the Power Query editor during data shaping."
+      },
+      {
+        "value": "D",
+        "text": "Only in a deployment pipeline stage."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Visual calculations are DAX calculations evaluated on the visual’s data. They are useful for running totals and rankings, but they are not model measures and are not reusable across visuals.",
+    "source_url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview",
+    "images": []
+  },
+  {
+    "md5": "861d71071cc559887f8856d174fe3921",
+    "node": "deployment_lifecycle",
+    "question": "Which sequence describes a typical deployment pipeline?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Production → Test → Development."
+      },
+      {
+        "value": "B",
+        "text": "Development → Test → Production."
+      },
+      {
+        "value": "C",
+        "text": "Development → Production → Test."
+      },
+      {
+        "value": "D",
+        "text": "Test → Development → Production."
+      }
+    ],
+    "correct": "B",
+    "explanation": "A deployment pipeline promotes content across stages, typically Development → Test → Production. Each stage is a workspace; deployment rules handle environment-specific values.",
+    "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+    "images": []
+  }
+]

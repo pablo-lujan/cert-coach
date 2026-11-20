@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>How VPC peering connections work - Amazon Virtual Private Cloud</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="vpc-peering-basics" /><meta name="default_state" content="vpc-peering-basics" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.md" title="Markdown version" /><meta name="description" content="Understand the key concepts, benefits, limitations, and requirements for a VPC peering connection." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Virtual Private Cloud" /><meta name="guide" content="VPC Peering" /><meta name="abstract" content="Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud. Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/peering/vpc-peering-basics.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/peering/vpc-peering-basics.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/peering/vpc-peering-basics.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/peering/vpc-peering-basics.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/peering/vpc-peering-basics.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/peering/vpc-peering-basics.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/peering/vpc-peering-basics.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/peering/vpc-peering-basics.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/peering/vpc-peering-basics.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/peering/vpc-peering-basics.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/peering/vpc-peering-basics.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/peering/vpc-peering-basics.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/peering/vpc-peering-basics.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/peering/vpc-peering-basics.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/peering/vpc-peering-basics.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/peering/vpc-peering-basics.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/peering/vpc-peering-basics.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/vpc/latest/peering/vpc-peering-basics.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" hreflang="x-default" /><meta name="feedback-item" content="VPC" /><meta name="this_doc_product" content="Amazon Virtual Private Cloud" /><meta name="this_doc_guide" content="VPC Peering" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'vpc'}"></script><meta id="panorama-serviceSubSection" value="VPC Peering" /><meta id="panorama-serviceConsolePage" value="How VPC peering connections work" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="vpc-peering-basics.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>How VPC peering connections work - Amazon Virtual Private Cloud</title><meta name="pdf" content="/pdfs/vpc/latest/peering/vpc-pg.pdf#vpc-peering-basics" /><meta name="forums" content="https://repost.aws/tags/TATGuEiYydTVCPMhSnXFN6gA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/vpc-peering-basics.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/vpc-peering-basics.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/vpc-peering-basics.html" /><meta name="keywords" content="VPC peering concepts,understand VPC peering,VPC peering requirements" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon VPC",
+        "item" : "https://docs.aws.amazon.com/vpc/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "VPC Peering",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/peering"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "How VPC peering connections work",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/vpc/latest/peering/vpc-pg.pdf#vpc-peering-basics" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/vpc/index.html">Amazon VPC</a><a href="what-is-vpc-peering.html">VPC Peering</a></div><div id="page-toc-src"><a href="#vpc-peering-lifecycle">VPC peering connection lifecycle</a><a href="#vpc-peering-basics-multiple">Multiple VPC peering connections</a><a href="#vpc-peering-limitations">VPC peering limitations</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="vpc-peering-basics">How VPC peering connections work</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>The following steps describe the VPC peering process:</p><div class="orderedlist">
+         
+         
+         
+         
+         
+    <ol><li>
+            <p>The owner of the <em>requester VPC</em> sends a request to the owner
+                of the <em>accepter VPC</em> to create the VPC peering connection. The
+                accepter VPC can be owned by you, or another AWS account, and cannot have a CIDR
+                block that overlaps with the CIDR block of the requester VPC.</p>
+        </li><li>
+            <p>The owner of the <em>accepter</em> VPC accepts the VPC peering
+                connection request to activate the VPC peering connection. </p>
+        </li><li>
+            <p>To enable the flow of traffic between the VPCs using private IP addresses, the
+                owner of each VPC in the VPC peering connection must manually add a route to one or
+                more of their VPC route tables that points to the IP address range of the other VPC
+                (the peer VPC). </p>
+        </li><li>
+            <p>If required, update the security group rules that are associated with your EC2
+                instance to ensure that traffic to and from the peer VPC is not restricted. If both
+                VPCs are in the same Region, you can reference a security group from the peer VPC as
+                a source or destination for inbound or outbound rules in your security group.</p>
+        </li><li>
+            <p>With the default VPC peering connection options, if EC2 instances on either side
+                of a VPC peering connection address each other using a public DNS hostname, the
+                hostname resolves to the public IP address of the EC2 instance. To change this
+                behavior, enable DNS hostname resolution for your VPC connection. After enabling DNS
+                hostname resolution, if EC2 instances on either side of the VPC peering connection
+                address each other using a public DNS hostname, the hostname resolves to the private
+                IP address of the EC2 instance.</p>
+        </li></ol></div><p>For more information, see <a href="./working-with-vpc-peering.html">VPC peering connections</a>.</p>
+        <h2 id="vpc-peering-lifecycle">VPC peering connection lifecycle</h2>
+        <p>A VPC peering connection goes through various stages starting from when the request is
+            initiated. At each stage, there may be actions that you can take, and at the end of its
+            lifecycle, the VPC peering connection remains visible in the Amazon VPC console and API or
+            command line output for a period of time.</p>
+        <div class="mediaobject">
+             
+                <img src="/images/vpc/latest/peering/images/peering-lifecycle-diagram.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="VPC peering connection lifecycle." />
+             
+             
+        </div>
+
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>Initiating-request</b>: A request for a VPC peering
+                    connection has been initiated. At this stage, the peering connection can fail,
+                    or can go to <code class="code">pending-acceptance</code>.</p>
+            </li><li class="listitem">
+                <p><b>Failed</b>: The request for the VPC peering connection has
+                    failed. While in this state, it cannot be accepted, rejected, or deleted. The
+                    failed VPC peering connection remains visible to the requester for 2
+                    hours.</p>
+            </li><li class="listitem">
+                <p><b>Pending-acceptance</b>: The VPC peering connection request is
+                    awaiting acceptance from the owner of the accepter VPC. During this state, the
+                    owner of the requester VPC can delete the request, and the owner of the accepter
+                    VPC can accept or reject the request. If no action is taken on the request, it
+                    expires after 7 days.</p>
+            </li><li class="listitem">
+                <p><b>Expired</b>: The VPC peering connection request has expired,
+                    and no action can be taken on it by either VPC owner. The expired VPC peering
+                    connection remains visible to both VPC owners for 2 days.</p>
+            </li><li class="listitem">
+                <p><b>Rejected</b>: The owner of the accepter VPC has rejected a
+                        <code class="code">pending-acceptance</code> VPC peering connection request. While in
+                    this state, the request cannot be accepted. The rejected VPC peering connection
+                    remains visible to the owner of the requester VPC for 2 days, and visible to the
+                    owner of the accepter VPC for 2 hours. If the request was created within the
+                    same AWS account, the rejected request remains visible for 2 hours.</p>
+            </li><li class="listitem">
+                <p><b>Provisioning</b>: The VPC peering connection request has been
+                    accepted, and will soon be in the <code class="code">active</code> state. </p>
+            </li><li class="listitem">
+                <p><b>Active</b>: The VPC peering connection is active, and traffic
+                    can flow between the VPCs (provided that your security groups and route tables
+                    allow the flow of traffic). While in this state, either of the VPC owners can
+                    delete the VPC peering connection, but cannot reject it. </p>
+                <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>If an event in a Region in which a VPC resides prevents the flow of
+                        traffic, the status of the VPC peering connection remains
+                            <code class="code">Active</code>.</p></div></div>
+            </li><li class="listitem">
+                <p><b>Deleting</b>: Applies to an inter-Region VPC
+                    peering connection that is in the process of being deleted. The owner of either
+                    VPC has submitted a request to delete an <code class="code">active</code> VPC peering
+                    connection, or the owner of the requester VPC has submitted a request to delete
+                    a <code class="code">pending-acceptance</code> VPC peering connection request.</p>
+            </li><li class="listitem">
+                <p><b>Deleted</b>: An <code class="code">active</code> VPC peering connection
+                    has been deleted by either of the VPC owners, or a
+                        <code class="code">pending-acceptance</code> VPC peering connection request has been
+                    deleted by the owner of the requester VPC. While in this state, the VPC peering
+                    connection cannot be accepted or rejected. The VPC peering connection remains
+                    visible to the party that deleted it for 2 hours, and visible to the other party
+                    for 2 days. If the VPC peering connection was created within the same AWS
+                    account, the deleted request remains visible for 2 hours.</p>
+            </li></ul></div>
+
+     
+        <h2 id="vpc-peering-basics-multiple">Multiple VPC peering connections</h2>
+        <p>A VPC peering connection is a one to one relationship between two VPCs. You can create
+            multiple VPC peering connections for each VPC that you own, but transitive peering
+            relationships are not supported. You do not have any peering relationship with VPCs that
+            your VPC is not directly peered with. </p>
+        <p>The following diagram is an example of one VPC peered to two different VPCs. There are
+            two VPC peering connections: VPC A is peered with both VPC B and VPC C. VPC B and VPC C
+            are not peered, and you cannot use VPC A as a transit point for peering between VPC B
+            and VPC C. If you want to enable routing of traffic between VPC B and VPC C, you must
+            create a unique VPC peering connection between them.</p>
+
+        <div class="mediaobject">
+             
+                <img src="/images/vpc/latest/peering/images/one-vpc-peered-to-two.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="One VPC peered with two VPCs." />
+             
+             
+        </div>
+     
+        <h2 id="vpc-peering-limitations">VPC peering limitations</h2>
+        <p>Consider the following limitations for VPC peering connections. In some cases, you can
+            use a transit gateway attachment instead of a VPC peering connection. For more
+            information, see <a href="https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html#TGW_Scenarios">Example transit
+                gateway scenarios</a> in <em>Amazon VPC Transit Gateways</em>.</p>
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Connections</h6>
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>There is a quota on the number of active and pending VPC peering connections
+                    per VPC. For more information, see <a href="./vpc-peering-connection-quotas.html">VPC peering connection quotas for an account</a>.</p>
+            </li><li class="listitem">
+                <p>You cannot have more than one VPC peering connection between two VPCs at the
+                    same time.</p>
+            </li><li class="listitem">
+                <p>Any tags that you create for your VPC peering connection are only applied in
+                    the account or Region in which you create them.</p>
+            </li><li class="listitem">
+                <p>You cannot connect to or query the Amazon DNS server in a peer VPC.</p>
+            </li><li class="listitem">
+                <p>If the IPv4 CIDR block of a VPC in a VPC peering connection falls outside of
+                    the private IPv4 address ranges specified by <a href="http://www.faqs.org/rfcs/rfc1918.html" rel="noopener noreferrer" target="_blank"><span>RFC 1918</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>, private DNS
+                    hostnames for that VPC cannot be resolved to private IP addresses. To resolve
+                    private DNS hostnames to private IP addresses, you can enable DNS resolution
+                    support for the VPC peering connection. For more information, see <a href="./vpc-peering-dns.html">Enable DNS resolution for a VPC peering connection</a>.</p>
+            </li><li class="listitem">
+                <p>You can enable resources on either side of a VPC peering connection to
+                    communicate over IPv6. You must associate an IPv6 CIDR block with each VPC,
+                    enable the instances in the VPCs for IPv6 communication, and route IPv6 traffic
+                    intended for the peer VPC to the VPC peering connection.</p>
+            </li><li class="listitem">
+                <p>Unicast reverse path forwarding in VPC peering connections is not supported.
+                    For more information, see <a href="./peering-configurations-partial-access.html#peering-incorrect-response-routing">Routing for response traffic</a>.</p>
+            </li></ul></div>
+
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Overlapping CIDR blocks</h6>
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>You cannot create a VPC peering connection between VPCs that have matching or
+                    overlapping IPv4 or IPv6 CIDR blocks.</p>
+            </li><li class="listitem">
+                <p>If you have multiple IPv4 CIDR blocks, you can't create a VPC peering
+                    connection if any of the CIDR blocks overlap, even if you intend to use only the
+                    non-overlapping CIDR blocks or only IPv6 CIDR blocks.</p>
+            </li></ul></div>
+
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Transitive peering</h6>
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>VPC peering does not support transitive peering relationships. For example, if
+                    there are VPC peering connections between VPC A and VPC B, and between VPC A and
+                    VPC C, you can't route traffic from VPC B to VPC C through VPC A. To route
+                    traffic between VPC B and VPC C, you must create a VPC peering connection
+                    between them. For more information, see <a href="./peering-configurations-full-access.html#three-vpcs-full-access">Three VPCs peered together</a>.</p>
+            </li></ul></div>
+
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Edge to edge routing through a gateway or private connection</h6>
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>If VPC A has an internet gateway, resources in VPC B can't use the internet
+                    gateway in VPC A to access the internet.</p>
+            </li><li class="listitem">
+                <p>If VPC A has an NAT device that provides internet access to subnets in VPC A,
+                    resources in VPC B can't use the NAT device in VPC A to access the
+                    internet.</p>
+            </li><li class="listitem">
+                <p>If VPC A has a VPN connection to a corporate network, resources in VPC B can't
+                    use the VPN connection to communicate with the corporate network.</p>
+            </li><li class="listitem">
+                <p>If VPC A has an Direct Connect connection to a corporate network, resources in VPC B
+                    can't use the Direct Connect connection to communicate with the corporate
+                    network.</p>
+            </li><li class="listitem">
+                <p>If VPC A has a gateway endpoint that provides connectivity to Amazon S3 to private
+                    subnets in VPC A, resources in VPC B can't use the gateway endpoint to access
+                    Amazon S3.</p>
+            </li></ul></div>
+
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Inter-Region VPC peering connections</h6>
+
+             
+             
+            
+        <ul class="itemizedlist"><li class="listitem">
+                <p>For jumbo frames, the Maximum Transmission Unit (MTU) between VPC peering
+                    connections within the same Region is 9001 bytes. The MTU for inter-region VPC
+                    peering connections is 8500 bytes. For more information about
+                    jumbo frames, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html#jumbo_frame_instances">Jumbo
+                        frames (9001 MTU)</a> in the <em>Amazon EC2 User Guide</em>.</p>
+            </li><li class="listitem">
+                <p>You must enable DNS resolution support for the VPC peering connection to
+                    resolve private DNS hostnames of the peered VPC to private IP addresses, even if
+                    the IPv4 CIDR for the VPC falls into the private IPv4 address ranges specified
+                    by RFC 1918.</p>
+            </li></ul></div>
+        <div class="itemizedlist">
+            <h6 class="awsdocs-block-title">Shared VPCs and subnets</h6>
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Only VPC owners can work with (describe, create, accept, reject, modify, or
+                    delete) peering connections. Participants cannot work with peering connections.
+                    For more information see, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html">Share your VPC with other
+                        accounts</a> in the <em>Amazon VPC User Guide</em>.</p>
+            </li></ul></div>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./what-is-vpc-peering.html">What is VPC peering?</div><div id="next" class="next-link" accesskey="n" href="./working-with-vpc-peering.html">Peering connections</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/vpc-peering-basics.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/vpc-peering-basics.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

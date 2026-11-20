@@ -13,9 +13,13 @@ test-results/
 playwright-report/
 *.log
 
-# scraped source material: third-party dumps, huge and not redistributable.
-# Banks, DAG, theory and exhibit images ARE tracked.
-*/raw/
+# scraped source material: third-party dumps. Banks, DAG, theory and exhibit
+# images ARE tracked; these are the inputs they were built from.
+# UNFENCED 2026-11-19 - the remote is PRIVATE (verified: anonymous GitHub API
+# returns 404) and the owner mirrors this tree across his own machines.
+# PERMANENCE: git history is append-only. Once pushed these live in the remote
+# history forever; removing them later needs a rewrite + force-push.
+# */raw/   (was fenced)
 
 # archives and exports
 *.zip
@@ -30,22 +34,18 @@ backups/
 
 # licensed course material (Udemy Business, employer licence): personal study only.
 # The generated node map (research/udemy-mapping.md) IS tracked; the per-lecture payloads are not.
-SAPC03/research/udemy/
+# SAPC03/research/udemy/    (unfenced 2026-11-19)
 
 # licensed course slides (Stéphane Maarek / DataCumulus deck): personal study only.
 # The generated count-only map (research/slides-mapping.md) IS tracked; images, text and
 # index.json are not — a 150 MB full-deck extraction must never leave the machine.
-SAPC03/research/slides/
+# SAPC03/research/slides/   (unfenced 2026-11-19)
 
 # one-off probe scripts at repo root
-probe_cf.mjs
+# probe_cf.mjs              (unfenced 2026-11-19)
 
 # bank-archaeology working dumps — derived from tracked banks, never products.
 # The product is */bank.json (tracked); the sources are */raw/ (fenced above).
 # These are one-off scratch from extractor/report runs and must not be redistributed.
-arch.txt
-hy.txt
-items.json
-fetcher.py
-webcache/
-engine/examprepper.txt
+# arch.txt, hy.txt, items.json, fetcher.py, webcache/, engine/examprepper.txt
+#   (unfenced 2026-11-19)

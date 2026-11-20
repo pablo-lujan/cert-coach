@@ -1,0 +1,509 @@
+{
+  "cert": "SAP-C02",
+  "examVersion": "SAP-C02",
+  "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-02/solutions-architect-professional-02.html",
+  "extractedAt": "2026-10-26T15:07:54.948Z",
+  "complete": false,
+  "questions": [
+    {
+      "md5": "68108954396636c4327b1ae811eae05d",
+      "domain": "org_complexity",
+      "question": "A service control policy (SCP) is attached to an organizational unit. What does the SCP do?",
+      "options": [
+        {
+          "value": "A",
+          "text": "It grants permissions to IAM users in the OU."
+        },
+        {
+          "value": "B",
+          "text": "It sets the maximum permissions available in the member accounts of the OU."
+        },
+        {
+          "value": "C",
+          "text": "It replaces the IAM policies in each member account."
+        },
+        {
+          "value": "D",
+          "text": "It applies only to the management account."
+        }
+      ],
+      "correct": "B",
+      "explanation": "SCPs filter the maximum permissions available in member accounts. They never grant permissions; the effective permission is the intersection of SCP and IAM allow."
+    },
+    {
+      "md5": "9839248ae6785cabb0c460b2300d8012",
+      "domain": "org_complexity",
+      "question": "A company must quickly provision 100+ new AWS accounts with a standard secure baseline and central governance. What should they use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "AWS Config with custom rules."
+        },
+        {
+          "value": "B",
+          "text": "IAM Identity Center permission sets."
+        },
+        {
+          "value": "C",
+          "text": "AWS Control Tower with Account Factory."
+        },
+        {
+          "value": "D",
+          "text": "AWS Service Catalog."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Control Tower + Account Factory provisions new accounts with baseline guardrails (logging, SCPs, Config) automatically."
+    },
+    {
+      "md5": "f3252ec061324ad8af4b0e4a94949c0d",
+      "domain": "org_complexity",
+      "question": "Employees need a single login across every AWS account, federated to the company IdP. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "IAM Identity Center."
+        },
+        {
+          "value": "B",
+          "text": "A separate IAM user per account."
+        },
+        {
+          "value": "C",
+          "text": "Amazon Cognito user pools."
+        },
+        {
+          "value": "D",
+          "text": "STS session tokens per user."
+        }
+      ],
+      "correct": "A",
+      "explanation": "IAM Identity Center (SSO) gives workforce users one login across all accounts in the organization via permission sets and IdP federation."
+    },
+    {
+      "md5": "e7ba72b91a95e7e4d7fab17a68b02fa3",
+      "domain": "org_complexity",
+      "question": "Fifty VPCs across five accounts must connect with centralized routing in a hub-and-spoke model. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A full mesh of VPC peerings."
+        },
+        {
+          "value": "B",
+          "text": "AWS Direct Connect."
+        },
+        {
+          "value": "C",
+          "text": "AWS PrivateLink."
+        },
+        {
+          "value": "D",
+          "text": "AWS Transit Gateway."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Transit Gateway is the regional hub for many VPCs/VPNs/DX with centralized route tables; a full mesh of peerings does not scale."
+    },
+    {
+      "md5": "abde9801ee13d4b4088dcbd1c21d7801",
+      "domain": "org_complexity",
+      "question": "A principal in Account A must access resources in Account B. Which is the least-operational cross-account pattern?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Create an IAM user in Account B and share its keys."
+        },
+        {
+          "value": "B",
+          "text": "Create a VPC peering between the accounts."
+        },
+        {
+          "value": "C",
+          "text": "Create a role in Account B whose trust policy names Account A, and allow sts:AssumeRole in A."
+        },
+        {
+          "value": "D",
+          "text": "Share only the KMS key with Account A."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Cross-account access via an assumed role: the target role trusts the source principal (trust policy), and the source allows sts:AssumeRole. No long-lived keys."
+    },
+    {
+      "md5": "096deb9429b2a2695e3ec4c927265038",
+      "domain": "new_solutions",
+      "question": "A batch job is interruption-tolerant and must minimize compute cost. Which purchase option should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Spot Instances."
+        },
+        {
+          "value": "B",
+          "text": "On-Demand Instances."
+        },
+        {
+          "value": "C",
+          "text": "Reserved Instances."
+        },
+        {
+          "value": "D",
+          "text": "Dedicated Hosts."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Spot uses spare capacity at deep discounts for fault-tolerant, interruptible workloads."
+    },
+    {
+      "md5": "5ac27a59219737bea91bd1d3e25514e9",
+      "domain": "new_solutions",
+      "question": "An S3 bucket has an unknown and changing access pattern and must minimize cost. Which storage class should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "S3 Standard."
+        },
+        {
+          "value": "B",
+          "text": "S3 Glacier Deep Archive."
+        },
+        {
+          "value": "C",
+          "text": "S3 One Zone-IA."
+        },
+        {
+          "value": "D",
+          "text": "S3 Intelligent-Tiering."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Intelligent-Tiering automatically moves objects between tiers as access changes, with no retrieval fees, ideal for unknown patterns."
+    },
+    {
+      "md5": "b42a27efaa397fb5e2f950f326447525",
+      "domain": "new_solutions",
+      "question": "A global application needs an active-active key-value store with single-digit-millisecond latency in multiple regions. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Aurora Global Database."
+        },
+        {
+          "value": "B",
+          "text": "Amazon Redshift."
+        },
+        {
+          "value": "C",
+          "text": "DynamoDB Global Tables."
+        },
+        {
+          "value": "D",
+          "text": "RDS Multi-AZ."
+        }
+      ],
+      "correct": "C",
+      "explanation": "DynamoDB Global Tables provide multi-region active-active replication for key-value access at single-digit-ms latency."
+    },
+    {
+      "md5": "62c95df634af02891d890eb78f1b41be",
+      "domain": "new_solutions",
+      "question": "One event must be delivered to several independent subscribers in parallel (fan-out). What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Amazon SNS."
+        },
+        {
+          "value": "B",
+          "text": "Amazon SQS."
+        },
+        {
+          "value": "C",
+          "text": "AWS Step Functions."
+        },
+        {
+          "value": "D",
+          "text": "Amazon Kinesis Data Streams."
+        }
+      ],
+      "correct": "A",
+      "explanation": "SNS is pub/sub fan-out: one publish reaches many subscriptions (SQS queues, Lambda, HTTP)."
+    },
+    {
+      "md5": "01b86ebe1566c2d64572c61e17f17001",
+      "domain": "new_solutions",
+      "question": "A workload needs millions of low-latency TCP connections and one static IP per AZ. Which load balancer should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Application Load Balancer."
+        },
+        {
+          "value": "B",
+          "text": "Network Load Balancer."
+        },
+        {
+          "value": "C",
+          "text": "CloudFront."
+        },
+        {
+          "value": "D",
+          "text": "API Gateway."
+        }
+      ],
+      "correct": "B",
+      "explanation": "NLB operates at L4 (TCP/UDP), supports static IPs, and handles extreme performance; ALB is L7 HTTP/WebSocket."
+    },
+    {
+      "md5": "7165850a74de596fce91f6a85e73a3ed",
+      "domain": "new_solutions",
+      "question": "A team wants to use a foundation model without managing infrastructure. What should they use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Amazon SageMaker to train a model."
+        },
+        {
+          "value": "B",
+          "text": "Amazon EKS with GPU nodes."
+        },
+        {
+          "value": "C",
+          "text": "AWS Lambda with a custom model."
+        },
+        {
+          "value": "D",
+          "text": "Amazon Bedrock."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Bedrock provides managed foundation-model access with no infrastructure to manage; SageMaker is for building/training custom models."
+    },
+    {
+      "md5": "664f3aacd0cf949fd82ca28a75caf30e",
+      "domain": "continuous_improvement",
+      "question": "A steady-state fleet runs 24/7 across several instance families and must minimize cost flexibly. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Spot Instances."
+        },
+        {
+          "value": "B",
+          "text": "On-Demand Instances."
+        },
+        {
+          "value": "C",
+          "text": "Compute Savings Plans."
+        },
+        {
+          "value": "D",
+          "text": "Dedicated Hosts."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Compute Savings Plans give committed-use discounts that apply across instance families/regions, flexible for steady-state fleets."
+    },
+    {
+      "md5": "0e4b9ff2595f1752b8d033390a6fd07c",
+      "domain": "continuous_improvement",
+      "question": "A workload requires the lowest RTO and near-zero data loss, and cost is secondary. Which DR strategy fits?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Backup and restore."
+        },
+        {
+          "value": "B",
+          "text": "Pilot light."
+        },
+        {
+          "value": "C",
+          "text": "Warm standby."
+        },
+        {
+          "value": "D",
+          "text": "Multi-site active-active."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Multi-site active-active runs full capacity in multiple regions, giving the lowest RTO/RPO at the highest cost."
+    },
+    {
+      "md5": "f9bd461bb7a8fa6832801870d0f1a6cc",
+      "domain": "continuous_improvement",
+      "question": "A request traverses several microservices and is slow. What shows the end-to-end latency path?",
+      "options": [
+        {
+          "value": "A",
+          "text": "CloudWatch metrics per service."
+        },
+        {
+          "value": "B",
+          "text": "AWS X-Ray traces."
+        },
+        {
+          "value": "C",
+          "text": "CloudTrail API audit."
+        },
+        {
+          "value": "D",
+          "text": "AWS Config history."
+        }
+      ],
+      "correct": "B",
+      "explanation": "X-Ray traces a request across services, showing where latency accumulates; CloudWatch metrics are per-resource."
+    },
+    {
+      "md5": "44e860ee3be2ebb77bdea5da7aec521d",
+      "domain": "continuous_improvement",
+      "question": "You must deploy the same baseline template to every account and region. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "CloudFormation StackSets."
+        },
+        {
+          "value": "B",
+          "text": "A single CloudFormation stack."
+        },
+        {
+          "value": "C",
+          "text": "AWS OpsWorks."
+        },
+        {
+          "value": "D",
+          "text": "A CDK app run manually per account."
+        }
+      ],
+      "correct": "A",
+      "explanation": "StackSets deploy one template across many accounts/regions with a single operation."
+    },
+    {
+      "md5": "ab0c0b95d69f2893c8962fee7bdfb721",
+      "domain": "continuous_improvement",
+      "question": "You must discover personally identifiable information (PII) stored in S3 buckets. Which service?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Amazon GuardDuty."
+        },
+        {
+          "value": "B",
+          "text": "Amazon Inspector."
+        },
+        {
+          "value": "C",
+          "text": "Amazon Macie."
+        },
+        {
+          "value": "D",
+          "text": "AWS Shield."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Macie uses ML to discover and classify PII in S3. GuardDuty = threat detection; Inspector = vulnerability scanning; Shield = DDoS."
+    },
+    {
+      "md5": "70f2b888842c78e8151572686b89def3",
+      "domain": "migration_modernization",
+      "question": "The business needs the fastest migration with no application code changes. Which migration strategy?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Replatform."
+        },
+        {
+          "value": "B",
+          "text": "Rehost (lift-and-shift)."
+        },
+        {
+          "value": "C",
+          "text": "Refactor."
+        },
+        {
+          "value": "D",
+          "text": "Repurchase."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Rehost moves the app as-is to AWS with no code changes — fastest, least effort, least benefit from cloud."
+    },
+    {
+      "md5": "b77761e3273b519299f4b7683f5771c0",
+      "domain": "migration_modernization",
+      "question": "A live database must migrate to Amazon RDS with near-zero downtime. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Export and import a database dump during a window."
+        },
+        {
+          "value": "B",
+          "text": "Copy the files with Snowball only."
+        },
+        {
+          "value": "C",
+          "text": "AWS DMS with change data capture (CDC) and a short cutover."
+        },
+        {
+          "value": "D",
+          "text": "Application Migration Service (MGN)."
+        }
+      ],
+      "correct": "C",
+      "explanation": "DMS replicates with CDC so changes keep flowing until a short cutover, giving near-zero downtime; SCT converts the schema."
+    },
+    {
+      "md5": "43b038c33b4ebadfaaa1458a06259b4c",
+      "domain": "migration_modernization",
+      "question": "You must migrate 200 running servers with minimal downtime. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "AWS Application Migration Service (MGN)."
+        },
+        {
+          "value": "B",
+          "text": "AWS Snowball Edge."
+        },
+        {
+          "value": "C",
+          "text": "AWS DMS."
+        },
+        {
+          "value": "D",
+          "text": "AWS Storage Gateway."
+        }
+      ],
+      "correct": "A",
+      "explanation": "MGN continuously replicates live servers (block-level) for a low-downtime lift-and-shift."
+    },
+    {
+      "md5": "342521e44fcffa762985292039309e66",
+      "domain": "migration_modernization",
+      "question": "You must move 800 TB of files to Amazon S3 and network transfer is impractical. What should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "AWS Direct Connect."
+        },
+        {
+          "value": "B",
+          "text": "AWS Storage Gateway (File)."
+        },
+        {
+          "value": "C",
+          "text": "AWS DataSync over the public internet."
+        },
+        {
+          "value": "D",
+          "text": "AWS Snowball."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Snowball physically ships data for large offline transfers when the network is too slow or costly."
+    }
+  ]
+}

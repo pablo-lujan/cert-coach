@@ -1,0 +1,3756 @@
+{
+ "captured": "2026-11-16T21:04:32",
+ "source": "file:u-aws-certified-solutions-architect-professional.html",
+ "course": "AWS Certified Solutions Architect - Professional 2026 [NEW]",
+ "exam_version_written_for": "SAP-C02",
+ "sections": 20,
+ "video_seconds": 161569,
+ "video_minutes": 2693,
+ "ai_summaries": 374,
+ "items": [
+  {
+   "n": 1,
+   "id": "36350202",
+   "type": "VIDEO_LECTURE",
+   "title": "Introduction to the Course",
+   "seconds": 341,
+   "aiSummary": "Explore a practical, exam-driven AWS certified solutions architect professional course built on the official blueprint, highlighting two or more years of hands-on AWS experience and scenario-based questions.",
+   "minutes": 5.7
+  },
+  {
+   "n": 2,
+   "id": "32900414",
+   "type": "ARTICLE_LECTURE",
+   "title": "Our Community",
+   "seconds": 13,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 3,
+   "id": "36330758",
+   "type": "ARTICLE_LECTURE",
+   "title": "PPT of Entire Course",
+   "seconds": 4,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 4,
+   "id": "51121735",
+   "type": "VIDEO_LECTURE",
+   "title": "Multi-AWS Account Strategy for Enterprises",
+   "seconds": 859,
+   "aiSummary": "Explore the shift from legacy single-account setups to a multi-account architecture that isolates development, staging, and production, and learn logging, access, and cross-account configuration using AWS Organizations and Identity Center.",
+   "minutes": 14.3
+  },
+  {
+   "n": 5,
+   "id": "51124583",
+   "type": "VIDEO_LECTURE",
+   "title": "Identity Account Architecture",
+   "seconds": 436,
+   "aiSummary": "Explore identity account architecture that centralizes users and enables cross-account login to multiple AWS accounts via roles.",
+   "minutes": 7.3
+  },
+  {
+   "n": 6,
+   "id": "51124585",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Cross Account IAM Roles",
+   "seconds": 538,
+   "aiSummary": "Configure cross-account access by creating an identity account user, defining a cross-account role in the destination account with proper trust, and enabling role switching for S3 access.",
+   "minutes": 9
+  },
+  {
+   "n": 7,
+   "id": "13249236",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Cross Account IAM Policy Document",
+   "seconds": 2,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 8,
+   "id": "41965192",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM Policy Types",
+   "seconds": 831,
+   "aiSummary": "Discover the core AWS IAM policy types—identity-based, resource-based, permission boundaries, service control policies, and ACLs—with practical demos showing how these govern access in production environments.",
+   "minutes": 13.9
+  },
+  {
+   "n": 9,
+   "id": "51121745",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Organizations",
+   "seconds": 1164,
+   "aiSummary": "Understand how AWS organizations enable centralized management of many accounts via a management account, member accounts, and consolidated billing, and how service control policies and tag policies enforce governance.",
+   "minutes": 19.4
+  },
+  {
+   "n": 10,
+   "id": "51135391",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS Organizations",
+   "seconds": 321,
+   "aiSummary": "Enable AWS Organizations, create the management account, and add member accounts by creating new ones or inviting existing ones, then leverage consolidated billing and policies.",
+   "minutes": 5.4
+  },
+  {
+   "n": 11,
+   "id": "51135403",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Service Control Policies",
+   "seconds": 179,
+   "aiSummary": "Enable service control policies in AWS organizations, create a deny policy for S3 actions, and attach it to a sandbox account to observe permission restrictions.",
+   "minutes": 3
+  },
+  {
+   "n": 12,
+   "id": "51167469",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Tag Policies",
+   "seconds": 179,
+   "aiSummary": "Learn to create and test AWS tag policies in an organization, restrict tag values (team name: security or devops), and propagate the policy to all accounts.",
+   "minutes": 3
+  },
+  {
+   "n": 13,
+   "id": "51166797",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Organization Policies - Authorization vs Management",
+   "seconds": 253,
+   "aiSummary": "Explore the two policy categories in AWS organizations—authorization policies that deny actions and management policies that govern resources and tag enforcement across accounts, including service control policies.",
+   "minutes": 4.2
+  },
+  {
+   "n": 14,
+   "id": "51135773",
+   "type": "VIDEO_LECTURE",
+   "title": "Organizational Units (OUs) in AWS Organization",
+   "seconds": 405,
+   "aiSummary": "Learn how organizational units group AWS accounts by environment and apply service control policies at the OU level, including nested structures and root-level options.",
+   "minutes": 6.8
+  },
+  {
+   "n": 15,
+   "id": "51135847",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Organizational Units (OUs)",
+   "seconds": 219,
+   "aiSummary": "Explore practical AWS organization management by creating and nesting organizational units, moving member accounts between OUs, and safely deleting empty structures from root to production.",
+   "minutes": 3.7
+  },
+  {
+   "n": 16,
+   "id": "36294108",
+   "type": "VIDEO_LECTURE",
+   "title": "Strategies for using SCPs",
+   "seconds": 489,
+   "aiSummary": "Explore service control policies for AWS organizations, comparing deny list and allow list strategies, including full access policy basics, explicit denies, and implicit denies to control service access.",
+   "minutes": 8.2
+  },
+  {
+   "n": 17,
+   "id": "36294110",
+   "type": "VIDEO_LECTURE",
+   "title": "Switching from Deny List to Allow List SCPs",
+   "seconds": 249,
+   "aiSummary": "Switch from a denial list to an allow list using service control policies, attaching a custom allow list policy at sandbox and root, then remove the default full access policy.",
+   "minutes": 4.2
+  },
+  {
+   "n": 18,
+   "id": "36294160",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - SCP AllowList Policy",
+   "seconds": 2,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 19,
+   "id": "53718815",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of IAM Permission Boundaries",
+   "seconds": 393,
+   "aiSummary": "Understand how IAM permission boundaries cap the maximum permissions from an identity-based policy, and how the boundary, policy, and SCP determine effective AWS access.",
+   "minutes": 6.6
+  },
+  {
+   "n": 20,
+   "id": "53718817",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - IAM Permission Boundary",
+   "seconds": 210,
+   "aiSummary": "Explore how IAM permission boundaries constrain privileged access; attaching administrator policy and setting a boundary like S3 full access prevents EC2 permissions, while S3 remains accessible.",
+   "minutes": 3.5
+  },
+  {
+   "n": 21,
+   "id": "42025778",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM Policy Evaluation Logic",
+   "seconds": 1244,
+   "aiSummary": "Learn how IAM policy evaluation works in AWS, including implicit and explicit deny, explicit allow, default deny, and the final outcome when identity, resource, and SCP policies conflict.",
+   "minutes": 20.7
+  },
+  {
+   "n": 22,
+   "id": "42025786",
+   "type": "ARTICLE_LECTURE",
+   "title": "Reference Code - Policy Evaluation Logic",
+   "seconds": 22,
+   "aiSummary": null,
+   "minutes": 0.4
+  },
+  {
+   "n": 23,
+   "id": "51175231",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Secure Token Service (STS)",
+   "seconds": 749,
+   "aiSummary": "Explore how the AWS security token service enables assume role to grant temporary credentials (access key, secret key, and session token) bounded by role policies and trust relationships.",
+   "minutes": 12.5
+  },
+  {
+   "n": 24,
+   "id": "51175235",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM - Service Role vs Pass Role",
+   "seconds": 1090,
+   "aiSummary": "Explore how service roles let AWS services act on your behalf, and how pass role controls who can assign those roles to resources such as CloudFormation stacks.",
+   "minutes": 18.2
+  },
+  {
+   "n": 25,
+   "id": "28441560",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document Code - Pass Role Policy",
+   "seconds": 8,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 26,
+   "id": "39945614",
+   "type": "VIDEO_LECTURE",
+   "title": "Attribute-Based Access Control - NEW",
+   "seconds": 639,
+   "aiSummary": "Learn how attribute-based access control (abac) uses tags to grant access based on user and resource attributes, reducing policies and enabling scalable, environment-specific permissions in AWS.",
+   "minutes": 10.7
+  },
+  {
+   "n": 27,
+   "id": "36065108",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - ABAC Policy",
+   "seconds": 6,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 28,
+   "id": "42431512",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of External ID",
+   "seconds": 770,
+   "aiSummary": "Explore how external ID strengthens cross-account access in IAM by requiring a unique external ID with the role ARN, preventing the confused deputy in third-party integrations.",
+   "minutes": 12.8
+  },
+  {
+   "n": 29,
+   "id": "42431516",
+   "type": "VIDEO_LECTURE",
+   "title": "External ID - Practical",
+   "seconds": 396,
+   "aiSummary": "Set up a cross-account IAM role with external ID between a security corp and client account, verify the trust policy, and assume the role via the CLI.",
+   "minutes": 6.6
+  },
+  {
+   "n": 30,
+   "id": "42431522",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - External ID Command",
+   "seconds": 4,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 31,
+   "id": "51176617",
+   "type": "VIDEO_LECTURE",
+   "title": "Centralized Logging Architectures",
+   "seconds": 411,
+   "aiSummary": "Discover centralized logging architectures that aggregate logs from many aws accounts into a single logging account, enabling efficient security monitoring with CloudTrail, GuardDuty, and config data.",
+   "minutes": 6.9
+  },
+  {
+   "n": 32,
+   "id": "51176633",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Cross Account CloudTrail Logging",
+   "seconds": 364,
+   "aiSummary": "Learn how to enable cross-account CloudTrail logging by sending logs from multiple accounts to a centralized S3 bucket in a logging account. Configure bucket policy and trails to centralize monitoring.",
+   "minutes": 6.1
+  },
+  {
+   "n": 33,
+   "id": "17477618",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Centralized Logging Policy",
+   "seconds": 13,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 34,
+   "id": "32995988",
+   "type": "VIDEO_LECTURE",
+   "title": "Considerations - S3 Bucket Policy for Cross Account CloudTrail",
+   "seconds": 276,
+   "aiSummary": "Craft a tightly scoped S3 bucket policy for cross-account CloudTrail, using conditional keys to specify region, account, and trail name and prevent unauthorized access.",
+   "minutes": 4.6
+  },
+  {
+   "n": 35,
+   "id": "32995972",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Conditional S3 Bucket Policy for CloudTrail",
+   "seconds": 10,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 36,
+   "id": "51195147",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS License Manager",
+   "seconds": 278,
+   "aiSummary": "Explore how the AWS License Manager tracks and enforces licenses across AWS and on premise, blocking overprovisioning with vcpu, sockets, and instance-based policies.",
+   "minutes": 4.6
+  },
+  {
+   "n": 37,
+   "id": "51195149",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS License Manager",
+   "seconds": 327,
+   "aiSummary": "Experience a practical workflow with AWS License Manager: create an AMI from EC2, configure a self-managed vcpu license, associate it, and test license enforcement.",
+   "minutes": 5.5
+  },
+  {
+   "n": 38,
+   "id": "51196975",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Service Catalog",
+   "seconds": 545,
+   "aiSummary": "Explore how AWS service catalog standardizes and secures resource provisioning by offering approved cloud products, driven by CloudFormation templates, and enables cost control through shared portfolios.",
+   "minutes": 9.1
+  },
+  {
+   "n": 39,
+   "id": "51196979",
+   "type": "VIDEO_LECTURE",
+   "title": "Important Concepts - AWS Service Catalog",
+   "seconds": 457,
+   "aiSummary": "Explore how AWS service catalog uses product blueprints linked to CloudFormation or Terraform within portfolios to control end-user access, launch constraints, and automated provisioning of development or production environments.",
+   "minutes": 7.6
+  },
+  {
+   "n": 40,
+   "id": "51196981",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS Service Catalog",
+   "seconds": 754,
+   "aiSummary": "Explore the end-to-end workflow of AWS service catalog, configuring products with CloudFormation templates, setting up portfolios and permissions, and letting end users launch and manage provisioned infrastructure.",
+   "minutes": 12.6
+  },
+  {
+   "n": 41,
+   "id": "13307996",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document Code - AWS Service Catalog",
+   "seconds": 11,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 42,
+   "id": "27974482",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Bucket Policies",
+   "seconds": 762,
+   "aiSummary": "Explore how S3 bucket policies control access beyond identity policies, allowing public internet access, IP address and VPC restrictions, and https only.",
+   "minutes": 12.7
+  },
+  {
+   "n": 43,
+   "id": "13308032",
+   "type": "ARTICLE_LECTURE",
+   "title": "Bucket Policy Document",
+   "seconds": 8,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 44,
+   "id": "27974490",
+   "type": "VIDEO_LECTURE",
+   "title": "Regaining Access to Locked S3 Bucket",
+   "seconds": 311,
+   "aiSummary": "Learn how deny policies and IP address restrictions can lock you out of an S3 bucket, and how to regain access by removing the bucket policy as the root user.",
+   "minutes": 5.2
+  },
+  {
+   "n": 45,
+   "id": "27974732",
+   "type": "ARTICLE_LECTURE",
+   "title": "Bucket Policy Document - Deny Statements",
+   "seconds": 7,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 46,
+   "id": "28001930",
+   "type": "VIDEO_LECTURE",
+   "title": "Cross Account S3 Bucket Configuration",
+   "seconds": 775,
+   "aiSummary": "Implement cross-account S3 access to centralize logs from production accounts into a central S3 bucket. Limit actions to get object, put object, and put object acl.",
+   "minutes": 12.9
+  },
+  {
+   "n": 47,
+   "id": "28002076",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Cross Account S3 Bucket Policy.",
+   "seconds": 13,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 48,
+   "id": "28001960",
+   "type": "VIDEO_LECTURE",
+   "title": "Canned ACLs",
+   "seconds": 549,
+   "aiSummary": "Explore cross-account S3 access with canned ACLs, showing how bucket owner full control grants both object and bucket owners full control, enabling centralized log storage.",
+   "minutes": 9.2
+  },
+  {
+   "n": 49,
+   "id": "28002090",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Canned ACLs Commands",
+   "seconds": 7,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 50,
+   "id": "38450148",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 - Cross Account Replication",
+   "seconds": 327,
+   "aiSummary": "Demonstrates cross-account S3 replication between two buckets in separate accounts, detailing IAM role creation, trust with S3, and destination bucket policy, and shows end-to-end setup and verification.",
+   "minutes": 5.5
+  },
+  {
+   "n": 51,
+   "id": "38450154",
+   "type": "VIDEO_LECTURE",
+   "title": "Cross Account Replication Practical",
+   "seconds": 364,
+   "aiSummary": "Set up cross-account S3 replication by creating two buckets in separate accounts, enabling versioning, and configuring a replication rule with an IAM role and destination bucket policy.",
+   "minutes": 6.1
+  },
+  {
+   "n": 52,
+   "id": "38450158",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Bucket Policy for Cross Account Replication",
+   "seconds": 5,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 53,
+   "id": "13314716",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of CloudFormation Stack Sets",
+   "seconds": 276,
+   "aiSummary": "Learn how CloudFormation stack sets enable centralized deployment across multiple accounts and regions with a single operation, including creating, updating, and deleting stacks.",
+   "minutes": 4.6
+  },
+  {
+   "n": 54,
+   "id": "51642535",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - CloudFormation StackSets",
+   "seconds": 718,
+   "aiSummary": "Practical guide to CloudFormation stacksets, creating administration and execution IAM roles and permissions, deploying an SNS topic across multiple regions, verifying stack instances, and deleting the stackset.",
+   "minutes": 12
+  },
+  {
+   "n": 55,
+   "id": "17491536",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Policy for StackSets",
+   "seconds": 10,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 56,
+   "id": "40153950",
+   "type": "VIDEO_LECTURE",
+   "title": "Basics of Active Directory",
+   "seconds": 259,
+   "aiSummary": "Explore how Active Directory provides central authentication, using a domain controller to authenticate and authorize users across applications, enabling single login and centralized user management.",
+   "minutes": 4.3
+  },
+  {
+   "n": 57,
+   "id": "8701380",
+   "type": "VIDEO_LECTURE",
+   "title": "Introducing AWS Directory Service",
+   "seconds": 530,
+   "aiSummary": "Learn how AWS Directory Service offers a managed cloud alternative to on-prem Active Directory with Microsoft AD, Simple AD, and AD Connector, handling high availability, backups, and cloud authentication.",
+   "minutes": 8.8
+  },
+  {
+   "n": 58,
+   "id": "32065142",
+   "type": "VIDEO_LECTURE",
+   "title": "Federation",
+   "seconds": 772,
+   "aiSummary": "Federation centralizes user identities in a single directory such as Active Directory, enabling secure login to multiple services via trusted identity and service providers and an identity broker.",
+   "minutes": 12.9
+  },
+  {
+   "n": 59,
+   "id": "8546142",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding SAML for SSO",
+   "seconds": 648,
+   "aiSummary": "Saml enables identity sharing across organizations and secure single sign-on via the security assertion markup language. It uses an identity provider and a service provider with a Saml assertion.",
+   "minutes": 10.8
+  },
+  {
+   "n": 60,
+   "id": "36058892",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of IAM Identity Center",
+   "seconds": 590,
+   "aiSummary": "Explore how IAM identity center enables centralized access to multiple accounts and applications via a single sign-on, from the access portal to pre-integrated apps and identity sources.",
+   "minutes": 9.8
+  },
+  {
+   "n": 61,
+   "id": "36058898",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM Identity Center Concepts",
+   "seconds": 266,
+   "aiSummary": "Learn how to deploy IAM Identity Center, integrate with Active Directory, and define permission sets to grant read-only or administrator access across accounts via assigned IAM roles.",
+   "minutes": 4.4
+  },
+  {
+   "n": 62,
+   "id": "36058904",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM Identity Center Practicals",
+   "seconds": 310,
+   "aiSummary": "Enable the IAM Identity Center, create a user, assign a permission set to accounts, and test access via the access portal, including identity source integration.",
+   "minutes": 5.2
+  },
+  {
+   "n": 63,
+   "id": "31992344",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Cognito",
+   "seconds": 473,
+   "aiSummary": "Learn how Amazon Cognito provides authentication, authorization, and user management for web and mobile apps. It covers sign-up with credentials or social logins, verification codes, multi-factor authentication, and identity pools.",
+   "minutes": 7.9
+  },
+  {
+   "n": 64,
+   "id": "33178168",
+   "type": "VIDEO_LECTURE",
+   "title": "Resource Access Manager",
+   "seconds": 403,
+   "aiSummary": "Learn how the Resource Access Manager securely shares resources across accounts, such as a private subnet and a prefix list, using resource shares and invitations.",
+   "minutes": 6.7
+  },
+  {
+   "n": 65,
+   "id": "33178170",
+   "type": "VIDEO_LECTURE",
+   "title": "VPC Sharing in AWS",
+   "seconds": 695,
+   "aiSummary": "Explore how AWS VPC sharing lets multiple accounts place resources like EC2 instances and AWS Lambda into a centrally managed VPC using the Resource Access Manager.",
+   "minutes": 11.6
+  },
+  {
+   "n": 66,
+   "id": "33180430",
+   "type": "VIDEO_LECTURE",
+   "title": "VPC Traffic Mirroring",
+   "seconds": 354,
+   "aiSummary": "Explore aws vpc traffic mirroring, which copies traffic from an elastic network interface to a centralized monitoring tool. See a demo capturing client to server traffic for analysis.",
+   "minutes": 5.9
+  },
+  {
+   "n": 67,
+   "id": "33180434",
+   "type": "VIDEO_LECTURE",
+   "title": "VPC Traffic Mirroring Practicals",
+   "seconds": 877,
+   "aiSummary": "Explore VPC traffic mirroring by configuring a target, filters, and sessions to copy specified traffic to a monitoring instance, including HTTP and DNS rules and CIDR-based filtering.",
+   "minutes": 14.6
+  },
+  {
+   "n": 68,
+   "id": "4768578",
+   "type": "QUIZ",
+   "title": "Practice Test - Domain 1",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 69,
+   "id": "41783354",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of VPC Endpoints",
+   "seconds": 687,
+   "aiSummary": "Discover the basics of VPC endpoints, enabling private network communication between private subnets and AWS services without internet, using gateway, interface, and gateway load balancer endpoints.",
+   "minutes": 11.5
+  },
+  {
+   "n": 70,
+   "id": "41783344",
+   "type": "VIDEO_LECTURE",
+   "title": "Architecture of Gateway VPC Endpoints",
+   "seconds": 321,
+   "aiSummary": "Explain the gateway VPC endpoints architecture: how it routes traffic from private subnets to S3 and DynamoDB via route tables and prefix lists, while AWS manages the CIDR ranges.",
+   "minutes": 5.4
+  },
+  {
+   "n": 71,
+   "id": "41783346",
+   "type": "VIDEO_LECTURE",
+   "title": "Gateway VPC Endpoints - Practical Steps",
+   "seconds": 379,
+   "aiSummary": null,
+   "minutes": 6.3
+  },
+  {
+   "n": 72,
+   "id": "48938773",
+   "type": "VIDEO_LECTURE",
+   "title": "Implementing Gateway VPC Endpoints",
+   "seconds": 797,
+   "aiSummary": "Implement a gateway VPC endpoint to enable private EC2 access to S3 bucket from a private subnet, using an IAM role and updated route table.",
+   "minutes": 13.3
+  },
+  {
+   "n": 73,
+   "id": "41783362",
+   "type": "VIDEO_LECTURE",
+   "title": "Gateway VPC Endpoint Policies",
+   "seconds": 330,
+   "aiSummary": "Configure gateway VPC endpoint policies to govern EC2 access to S3 buckets, using region-specific allow and deny rules and the endpoint policy evaluation logic.",
+   "minutes": 5.5
+  },
+  {
+   "n": 74,
+   "id": "41789154",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Interface Endpoints",
+   "seconds": 561,
+   "aiSummary": "Explore the architecture of interface endpoints, where an elastic network interface with private IPs in a subnet serves as the entry point to supported AWS services via a VPC endpoint.",
+   "minutes": 9.4
+  },
+  {
+   "n": 75,
+   "id": "41789156",
+   "type": "VIDEO_LECTURE",
+   "title": "Implementing Interface Endpoints",
+   "seconds": 400,
+   "aiSummary": "Implement interface endpoints in a VPC by creating an EC2 endpoint, configuring subnets and a security group, and validating traffic uses the interface endpoint instead of a public IP.",
+   "minutes": 6.7
+  },
+  {
+   "n": 76,
+   "id": "41835566",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Endpoint Services",
+   "seconds": 764,
+   "aiSummary": "Connects consumer VPCs to provider VPCs via VPC endpoint services, enabling transfer of metrics and logs to monitoring providers such as Datadog and New Relic on the AWS private network.",
+   "minutes": 12.7
+  },
+  {
+   "n": 77,
+   "id": "41836100",
+   "type": "VIDEO_LECTURE",
+   "title": "Implementing VPC Endpoint Services",
+   "seconds": 821,
+   "aiSummary": "Implement end-to-end VPC endpoint services in AWS, linking a service consumer to a provider via interface endpoints and a network load balancer, with EC2 instances and proper security groups.",
+   "minutes": 13.7
+  },
+  {
+   "n": 78,
+   "id": "41836104",
+   "type": "VIDEO_LECTURE",
+   "title": "Terminating Endpoint Services Resources",
+   "seconds": 151,
+   "aiSummary": "Learn how to terminate endpoint services after configuring service provider and consumer by deleting the interface endpoint, then deleting the endpoint service, and terminating the load balancer and instances.",
+   "minutes": 2.5
+  },
+  {
+   "n": 79,
+   "id": "33193974",
+   "type": "VIDEO_LECTURE",
+   "title": "Load Balancing in AWS",
+   "seconds": 808,
+   "aiSummary": "Understand elastic load balancing in AWS, covering application, network, gateway, and classic load balancers. Learn how these services ensure high availability, security, and performance.",
+   "minutes": 13.5
+  },
+  {
+   "n": 80,
+   "id": "33193980",
+   "type": "VIDEO_LECTURE",
+   "title": "OSI Model & Load Balancers",
+   "seconds": 495,
+   "aiSummary": "Analyze the OSI model with load balancers, illustrating application load balancer at layer seven routing by HTTP headers like user agent, while network load balancer stays at layer four.",
+   "minutes": 8.3
+  },
+  {
+   "n": 81,
+   "id": "33233584",
+   "type": "VIDEO_LECTURE",
+   "title": "Classic Load Balancers",
+   "seconds": 567,
+   "aiSummary": "Explore classic load balancers as the original elastic load balancer, contrast with application, network, and gateway types, and walk through a practical classic load balancer setup.",
+   "minutes": 9.5
+  },
+  {
+   "n": 82,
+   "id": "33193986",
+   "type": "VIDEO_LECTURE",
+   "title": "Application Load Balancers",
+   "seconds": 546,
+   "aiSummary": "Learn how application load balancers operate at the application layer, reading http headers like host and user agent to route requests and support path- and host-based routing.",
+   "minutes": 9.1
+  },
+  {
+   "n": 83,
+   "id": "33229418",
+   "type": "VIDEO_LECTURE",
+   "title": "Listener and Target Groups",
+   "seconds": 455,
+   "aiSummary": "Explore how listeners check requests on configured protocols and ports. See how rules trigger actions and how target groups route to EC2 instances or Lambda functions.",
+   "minutes": 7.6
+  },
+  {
+   "n": 84,
+   "id": "51376763",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Application Load Balancer",
+   "seconds": 510,
+   "aiSummary": "Configure an EC2 instance with nginx, create an application load balancer and target group, and test http traffic while opening port 80 in security groups; then delete the resources.",
+   "minutes": 8.5
+  },
+  {
+   "n": 85,
+   "id": "51376989",
+   "type": "VIDEO_LECTURE",
+   "title": "Network Load Balancers",
+   "seconds": 483,
+   "aiSummary": "Understand how network load balancers operate at the transport layer to support non-http protocols like tcp, udp, tls, and ssh, unlike http-focused application load balancers.",
+   "minutes": 8.1
+  },
+  {
+   "n": 86,
+   "id": "51377635",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Network Load Balancers",
+   "seconds": 339,
+   "aiSummary": "Set up a network load balancer to handle SSH traffic by creating a TCP target group on port 22 and testing end-to-end with the NLB DNS name.",
+   "minutes": 5.7
+  },
+  {
+   "n": 87,
+   "id": "33244638",
+   "type": "VIDEO_LECTURE",
+   "title": "Availability Zones & ELB Nodes",
+   "seconds": 259,
+   "aiSummary": "Associate a load balancer with the correct availability zones and enable zones to route traffic to EC2 instances. Use target groups and health status to troubleshoot and ensure healthy traffic.",
+   "minutes": 4.3
+  },
+  {
+   "n": 88,
+   "id": "51378577",
+   "type": "VIDEO_LECTURE",
+   "title": "ELB - Cross Zone Loadbalancing",
+   "seconds": 197,
+   "aiSummary": "Explore cross zone load balancing in ELB, comparing disabled and enabled setups, and learn traffic distribution across availability zones for application, network, and gateway load balancers.",
+   "minutes": 3.3
+  },
+  {
+   "n": 89,
+   "id": "51378365",
+   "type": "VIDEO_LECTURE",
+   "title": "ELB - Access Logs",
+   "seconds": 375,
+   "aiSummary": "Learn how ELB access logs capture requests, enable and store them in an S3 bucket in the same region, and analyze with Splunk or ELK.",
+   "minutes": 6.3
+  },
+  {
+   "n": 90,
+   "id": "51378505",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - ELB Access Logs",
+   "seconds": 238,
+   "aiSummary": "Enable elastic load balancer access logs by creating a region-matched s3 bucket, applying the bucket policy, configuring the alb to push logs, and verifying delivery in s3.",
+   "minutes": 4
+  },
+  {
+   "n": 91,
+   "id": "51378655",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - S3 Bucket Policy for ELB Access Logging",
+   "seconds": 4,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 92,
+   "id": "51623955",
+   "type": "VIDEO_LECTURE",
+   "title": "Load Balancer IP Address Types",
+   "seconds": 546,
+   "aiSummary": "Explore the three load balancer ip address types—ipv4, dual stack, and dual stack without public ipv4—and understand dns behavior, ipv6 availability, and the draining period when migrating.",
+   "minutes": 9.1
+  },
+  {
+   "n": 93,
+   "id": "35979924",
+   "type": "VIDEO_LECTURE",
+   "title": "Sticky Sessions",
+   "seconds": 560,
+   "aiSummary": "Explore how sticky sessions bind a user’s session to a specific target in application and classic load balancers, using cookies to maintain session state and improve responsiveness.",
+   "minutes": 9.3
+  },
+  {
+   "n": 94,
+   "id": "36497290",
+   "type": "VIDEO_LECTURE",
+   "title": "IP Attachments in NLB",
+   "seconds": 141,
+   "aiSummary": "Understand that a network load balancer provides a static IP per availability zone and elastic IPs. Prevent subnet or EIP modifications after creation; ALB behind NLB delivers a static IP.",
+   "minutes": 2.4
+  },
+  {
+   "n": 95,
+   "id": "36497300",
+   "type": "VIDEO_LECTURE",
+   "title": "Client IP Preservation",
+   "seconds": 471,
+   "aiSummary": "Learn how to preserve the original client IP behind elastic load balancers using x forwarded for header and proxy protocol, across application and network load balancers.",
+   "minutes": 7.9
+  },
+  {
+   "n": 96,
+   "id": "36543428",
+   "type": "VIDEO_LECTURE",
+   "title": "HTTPS Listeners in ELB",
+   "seconds": 404,
+   "aiSummary": "Explain how https listeners on the elastic load balancer terminate tls with a certificate (acm/iam/import) to encrypt client traffic, and when to use nlb or clb tcp 443.",
+   "minutes": 6.7
+  },
+  {
+   "n": 97,
+   "id": "35108350",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising RDS Read Replicas",
+   "seconds": 467,
+   "aiSummary": "Learn how read replicas offload read and analytics traffic from a primary database through replication, directing reads to replicas and writes to the primary, including cross-region setups.",
+   "minutes": 7.8
+  },
+  {
+   "n": 98,
+   "id": "35108354",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Read Replicas Practical",
+   "seconds": 200,
+   "aiSummary": "Practically configure an RDS read replica by creating a primary database, launching a replica in another region, adjusting the instance class, and monitoring replication, then clean up to avoid costs.",
+   "minutes": 3.3
+  },
+  {
+   "n": 99,
+   "id": "35108356",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Multi-AZ Deployments",
+   "seconds": 313,
+   "aiSummary": "Explore how Amazon RDS multi-AZ deployments use a primary and standby in different availability zones with replication and automated failover, keeping the same endpoint during outages.",
+   "minutes": 5.2
+  },
+  {
+   "n": 100,
+   "id": "35108358",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Multi-AZ Deployment Types",
+   "seconds": 472,
+   "aiSummary": "Compare RDS multi-az deployment types, including multi-az instance deployment and multi-az cluster deployment, and learn their failover speeds, read/write endpoints, and cost implications.",
+   "minutes": 7.9
+  },
+  {
+   "n": 101,
+   "id": "18276380",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Event Notification",
+   "seconds": 301,
+   "aiSummary": "Learn how AWS RDS event notification delivers alerts via SNS when events occur, covering availability, configuration change, failure, low storage, maintenance, and setting up event subscriptions for DB instances.",
+   "minutes": 5
+  },
+  {
+   "n": 102,
+   "id": "36829288",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Proxy - Updated",
+   "seconds": 508,
+   "aiSummary": "Explore the basics of the RDS proxy, its failover to standby databases, and how it uses connection pooling, IAM authentication, and TLS to improve resiliency.",
+   "minutes": 8.5
+  },
+  {
+   "n": 103,
+   "id": "19155566",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Amazon Aurora",
+   "seconds": 877,
+   "aiSummary": "Explore how Amazon Aurora delivers MySQL and PostgreSQL compatibility with enterprise performance, automatic storage growth, and cluster, reader, instance, and custom endpoints.",
+   "minutes": 14.6
+  },
+  {
+   "n": 104,
+   "id": "27035810",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Aurora Serverless",
+   "seconds": 709,
+   "aiSummary": "See how Aurora Serverless automatically scales capacity and pauses when idle, using a warm pool and proxy fleet to reduce costs while handling variable workloads.",
+   "minutes": 11.8
+  },
+  {
+   "n": 105,
+   "id": "28240906",
+   "type": "VIDEO_LECTURE",
+   "title": "Aurora Global Database",
+   "seconds": 618,
+   "aiSummary": "Explore how Aurora Global Database spans multiple regions with asynchronous replication, delivering fast local reads and disaster recovery by promoting a read replica to master when needed.",
+   "minutes": 10.3
+  },
+  {
+   "n": 106,
+   "id": "28304318",
+   "type": "VIDEO_LECTURE",
+   "title": "RDS Storage Auto-Scaling",
+   "seconds": 293,
+   "aiSummary": "Learn how aws rds storage auto scaling expands storage with zero downtime as workloads grow; grasp triggers, 5 gb or 10% increments, six-hour cadence, and older-generation instances under 60 gb.",
+   "minutes": 4.9
+  },
+  {
+   "n": 107,
+   "id": "36578830",
+   "type": "VIDEO_LECTURE",
+   "title": "Aurora Scaling",
+   "seconds": 201,
+   "aiSummary": "Learn how Aurora scales storage, instances, and reads with cluster volume expansion, other supported DB instance classes, up to 15 replicas, and auto scaling policies with minimum and maximum.",
+   "minutes": 3.4
+  },
+  {
+   "n": 108,
+   "id": "18175478",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS ElastiCache",
+   "seconds": 438,
+   "aiSummary": "ElastiCache provides a fully managed in-memory cache to deploy and scale Memcached or Redis, with point-and-click configuration, automated backups, and multi-AZ auto-failover to reduce database load.",
+   "minutes": 7.3
+  },
+  {
+   "n": 109,
+   "id": "33107638",
+   "type": "VIDEO_LECTURE",
+   "title": "Core Components of DynamoDB",
+   "seconds": 265,
+   "aiSummary": "Explore the core components of Dynamo DB: tables, items, and attributes, and learn how a primary key uniquely identifies items in a schema-less table.",
+   "minutes": 4.4
+  },
+  {
+   "n": 110,
+   "id": "33107646",
+   "type": "VIDEO_LECTURE",
+   "title": "DynamoDB Consistency Model",
+   "seconds": 339,
+   "aiSummary": "Explore how DynamoDB replicates data across availability zones for high availability and durability, and compare eventual versus strong reads, including setting consistency for get item, query, and scan.",
+   "minutes": 5.7
+  },
+  {
+   "n": 111,
+   "id": "33107654",
+   "type": "VIDEO_LECTURE",
+   "title": "Read and Write Capacity Units",
+   "seconds": 328,
+   "aiSummary": "Learn how read and write capacity units in dynamo db control throughput to balance cost and performance, prevent throttling, and use the capacity calculator.",
+   "minutes": 5.5
+  },
+  {
+   "n": 112,
+   "id": "33107660",
+   "type": "VIDEO_LECTURE",
+   "title": "Capacity Modes in DynamoDB",
+   "seconds": 310,
+   "aiSummary": "Discover DynamoDB capacity modes, including provision mode with auto scaling and on-demand mode, and learn how read and write capacity units, throttling, and pricing shape your traffic strategy.",
+   "minutes": 5.2
+  },
+  {
+   "n": 113,
+   "id": "33117670",
+   "type": "VIDEO_LECTURE",
+   "title": "DynamoDB Streams",
+   "seconds": 582,
+   "aiSummary": "Explore how DynamoDB streams capture time-ordered item changes, log new and old images, and enable real-time Lambda processing for auditing, reconstructing tables, and CloudWatch logging.",
+   "minutes": 9.7
+  },
+  {
+   "n": 114,
+   "id": "33117674",
+   "type": "VIDEO_LECTURE",
+   "title": "DynamoDB Global Tables",
+   "seconds": 376,
+   "aiSummary": "Discover DynamoDB global tables, a fully managed multi-region, multi-active database that propagates writes to replicas across regions for fast local reads and eventual consistency.",
+   "minutes": 6.3
+  },
+  {
+   "n": 115,
+   "id": "33135150",
+   "type": "VIDEO_LECTURE",
+   "title": "DynamoDB Accelerator (DAX)",
+   "seconds": 328,
+   "aiSummary": "discover how DynamoDB accelerator (DAX) provides a fully managed in‑memory cache delivering up to 10x faster reads for eventually consistent data, with microsecond latency via a DAX cluster.",
+   "minutes": 5.5
+  },
+  {
+   "n": 116,
+   "id": "8530104",
+   "type": "VIDEO_LECTURE",
+   "title": "RTO & RPO",
+   "seconds": 395,
+   "aiSummary": "Understand RTO and RPO to design highly available architectures. Balance cost and availability with multi-region backups and migration planning for data resilience.",
+   "minutes": 6.6
+  },
+  {
+   "n": 117,
+   "id": "36005812",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM DB Authentication",
+   "seconds": 318,
+   "aiSummary": "Discover IAM database authentication using rotating tokens instead of passwords to securely connect MySQL and PostgreSQL databases, with policy-based access, TLS encryption, and production considerations.",
+   "minutes": 5.3
+  },
+  {
+   "n": 118,
+   "id": "35966250",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising SQS",
+   "seconds": 542,
+   "aiSummary": "Learn how Amazon SQS enables a decoupled image processing workflow by using a reliable queue between a publisher and a consumer, improving high availability and scalability.",
+   "minutes": 9
+  },
+  {
+   "n": 119,
+   "id": "27073368",
+   "type": "VIDEO_LECTURE",
+   "title": "SQS Dead Letter Queues",
+   "seconds": 456,
+   "aiSummary": "Learn how Amazon SQS uses dead letter queues to move messages that fail processing after a max receives, preserving timestamps for troubleshooting and enforcing retention best practices.",
+   "minutes": 7.6
+  },
+  {
+   "n": 120,
+   "id": "35966258",
+   "type": "VIDEO_LECTURE",
+   "title": "SQS Queue Types",
+   "seconds": 175,
+   "aiSummary": "Compare standard queue and the other queue type in SQS, highlighting throughput, delivery (with duplicates vs once), and ordering.",
+   "minutes": 2.9
+  },
+  {
+   "n": 121,
+   "id": "35966260",
+   "type": "VIDEO_LECTURE",
+   "title": "FIFO Queue",
+   "seconds": 153,
+   "aiSummary": "Explore creating a fifo queue, enable content-based deduplication, compare with a standard queue, and observe that duplicate messages sent are not received, demonstrating fifo deduplication behavior.",
+   "minutes": 2.6
+  },
+  {
+   "n": 122,
+   "id": "35966266",
+   "type": "VIDEO_LECTURE",
+   "title": "Architecture - Auto-Scaling based on SQS Messages",
+   "seconds": 227,
+   "aiSummary": "Learn to design auto scaling on Amazon EC2 instances driven by SQS queue messages, using CloudWatch metrics and the approximate number of messages to launch or terminate instances.",
+   "minutes": 3.8
+  },
+  {
+   "n": 123,
+   "id": "35966268",
+   "type": "VIDEO_LECTURE",
+   "title": "Architecture - Message Queues in Database Transactions",
+   "seconds": 222,
+   "aiSummary": "Using a message queue to decouple database transactions handles load spikes during alternate month promotions, avoiding downtime and cost, while ECS workers process queued updates with a small delay.",
+   "minutes": 3.7
+  },
+  {
+   "n": 124,
+   "id": "35966214",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon MQ",
+   "seconds": 385,
+   "aiSummary": "Amazon MQ provides a fully managed broker for Apache ActiveMQ or RabbitMQ, easing cloud migration with options for single or active standby deployment for high availability, not infinitely scalable.",
+   "minutes": 6.4
+  },
+  {
+   "n": 125,
+   "id": "35966278",
+   "type": "VIDEO_LECTURE",
+   "title": "Simple Notification Service (SNS)",
+   "seconds": 536,
+   "aiSummary": "Learn how the Simple Notification Service routes messages from publishers to subscribers via topics, with endpoints such as SMS, email, HTTP, HTTPS, and lambda.",
+   "minutes": 8.9
+  },
+  {
+   "n": 126,
+   "id": "35966280",
+   "type": "VIDEO_LECTURE",
+   "title": "SNS Fanout Architecture",
+   "seconds": 235,
+   "aiSummary": "Explore the SAS fan out pattern, where a publisher sends a message to a SAS topic that fans out to multiple endpoints, including logistic and notification queues.",
+   "minutes": 3.9
+  },
+  {
+   "n": 127,
+   "id": "35966286",
+   "type": "VIDEO_LECTURE",
+   "title": "Connecting SNS with SQS",
+   "seconds": 132,
+   "aiSummary": "Connect SNS with SQS to implement a fan-out pattern by creating a topic and a queue, subscribing the queue to the topic, publishing a message, and pulling it for processing.",
+   "minutes": 2.2
+  },
+  {
+   "n": 128,
+   "id": "35966290",
+   "type": "VIDEO_LECTURE",
+   "title": "SNS Message Filtering",
+   "seconds": 255,
+   "aiSummary": "Explore sns topic filtering and filter policies that route messages to specific queues based on message attributes, such as customer type, enabling priority and normal queues to receive different messages.",
+   "minutes": 4.3
+  },
+  {
+   "n": 129,
+   "id": "35966390",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Event Bridge",
+   "seconds": 615,
+   "aiSummary": "Explore how Amazon EventBridge acts as a bridge between event sources and targets, routing real-time events with rules to AWS services like Lambda, SNS, and CloudWatch for event driven workflows.",
+   "minutes": 10.3
+  },
+  {
+   "n": 130,
+   "id": "51593109",
+   "type": "VIDEO_LECTURE",
+   "title": "Concepts - AWS EventBridge",
+   "seconds": 766,
+   "aiSummary": "Explore AWS EventBridge concepts and workflows, including events, event buses and pipes, event patterns, and targets like Lambda and CloudWatch log groups.",
+   "minutes": 12.8
+  },
+  {
+   "n": 131,
+   "id": "51593101",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS EventBridge",
+   "seconds": 449,
+   "aiSummary": "Explore how to configure EventBridge rules with event patterns to capture EC2 instance state changes and route them to a CloudWatch log group, as shown by a prod server stopped example.",
+   "minutes": 7.5
+  },
+  {
+   "n": 132,
+   "id": "54186077",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Step Functions",
+   "seconds": 344,
+   "aiSummary": "Discover how AWS Step Functions coordinate serverless services through a visual workflow, using Lambda, SNS, and DynamoDB, and design conditional flows with choices, parallel steps, and retries.",
+   "minutes": 5.7
+  },
+  {
+   "n": 133,
+   "id": "54186079",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Step Functions",
+   "seconds": 396,
+   "aiSummary": "Configure a step function workflow to coordinate two lambda functions, Terraform and AWS, using a code-based state machine named course selector and test with AWS input.",
+   "minutes": 6.6
+  },
+  {
+   "n": 134,
+   "id": "54191917",
+   "type": "VIDEO_LECTURE",
+   "title": "Security Incident Response with AWS Step Functions",
+   "seconds": 540,
+   "aiSummary": "Explore security incident response using AWS Step Functions to auto-trigger a policy-approval workflow when administrator access is granted, routing approvals via email and detaching the policy on rejection.",
+   "minutes": 9
+  },
+  {
+   "n": 135,
+   "id": "36298110",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS SES",
+   "seconds": 275,
+   "aiSummary": "Explore Amazon SES as a scalable email service to send and receive messages using verified identities or domains, with formats like formatted and raw, dashboards, templates, and IP options.",
+   "minutes": 4.6
+  },
+  {
+   "n": 136,
+   "id": "36298114",
+   "type": "VIDEO_LECTURE",
+   "title": "Sending Email through SES",
+   "seconds": 180,
+   "aiSummary": "Learn how to set up simple email service (ses), create and verify identities (domain or email), understand sandbox limits, request production access, and send test emails from a verified identity.",
+   "minutes": 3
+  },
+  {
+   "n": 137,
+   "id": "36298120",
+   "type": "VIDEO_LECTURE",
+   "title": "Types of SES Credentials",
+   "seconds": 170,
+   "aiSummary": "Identify the three Amazon SES credential types—SES API, SES SMTP interface, and SES console—and how each uses distinct authentication methods for sending emails using SMTP credentials with software like WordPress.",
+   "minutes": 2.8
+  },
+  {
+   "n": 138,
+   "id": "36298122",
+   "type": "VIDEO_LECTURE",
+   "title": "SES SMTP Endpoint",
+   "seconds": 167,
+   "aiSummary": "Connect to the SES SMTP endpoint using TLS encryption, choosing between start TLS and TLS wrapper, and select the correct port (25, 587, or 465) based on the method.",
+   "minutes": 2.8
+  },
+  {
+   "n": 139,
+   "id": "36298492",
+   "type": "VIDEO_LECTURE",
+   "title": "SES Templates",
+   "seconds": 235,
+   "aiSummary": "Explains AWS SES templates, including creating an email template with subject, text, and HTML parts, using variables like name and favorite animal, and sending templated emails with template data.",
+   "minutes": 3.9
+  },
+  {
+   "n": 140,
+   "id": "36298766",
+   "type": "VIDEO_LECTURE",
+   "title": "Sending Personalized Email using SES Templates",
+   "seconds": 228,
+   "aiSummary": "Learn to create an SES template via the CLI and send personalized emails using template data like name and favorite animal, with a config set and verified identities.",
+   "minutes": 3.8
+  },
+  {
+   "n": 141,
+   "id": "56912575",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon AppFlow",
+   "seconds": 241,
+   "aiSummary": "Explore how Amazon AppFlow, a fully managed integration service, transfers data between SaaS apps and AWS services, and see a GitHub to S3 flow with field mappings.",
+   "minutes": 4
+  },
+  {
+   "n": 142,
+   "id": "36005704",
+   "type": "VIDEO_LECTURE",
+   "title": "Bring Your Own IP",
+   "seconds": 330,
+   "aiSummary": "Explore bring your own IP addresses and their impact on IP reputation, customer whitelisting, and compliance during cloud migrations from on-premises, and use with elastic IP addresses.",
+   "minutes": 5.5
+  },
+  {
+   "n": 143,
+   "id": "36005718",
+   "type": "VIDEO_LECTURE",
+   "title": "Elastic Network Interface",
+   "seconds": 617,
+   "aiSummary": "Explore elastic network interface fundamentals in aws, including eni attributes like private and elastic ip addresses, mac addresses, security groups, and eni portability across ec2 instances.",
+   "minutes": 10.3
+  },
+  {
+   "n": 144,
+   "id": "35623234",
+   "type": "VIDEO_LECTURE",
+   "title": "Enhanced Networking",
+   "seconds": 308,
+   "aiSummary": "Explore enhanced networking in aws ec2, using sr-iov to bypass virtualization for bandwidth. Learn how ena and intel vf with usb evf enable up to 100 gb and 10 gb.",
+   "minutes": 5.1
+  },
+  {
+   "n": 145,
+   "id": "8530238",
+   "type": "VIDEO_LECTURE",
+   "title": "Placement Groups",
+   "seconds": 1078,
+   "aiSummary": "Explore placement groups in AWS to co-locate EC2 instances for low latency and high network throughput. Learn cluster, partition, and spread strategies, including availability zones, rack awareness, and fault tolerance.",
+   "minutes": 18
+  },
+  {
+   "n": 146,
+   "id": "36004272",
+   "type": "VIDEO_LECTURE",
+   "title": "Prefix Lists",
+   "seconds": 362,
+   "aiSummary": "Discover how prefix lists centralize IP address blocks for security groups and route tables, enabling easy updates, regional scope, and efficient management of IPv4 or IPv6 entries with entry quotas.",
+   "minutes": 6
+  },
+  {
+   "n": 147,
+   "id": "41896630",
+   "type": "VIDEO_LECTURE",
+   "title": "Virtual Private Networks",
+   "seconds": 774,
+   "aiSummary": "Explore the basics of virtual private networks, how a middle proxy server routes client requests to destinations, encrypts traffic, and enables geo-restriction bypass and internal network access for corporate environments.",
+   "minutes": 12.9
+  },
+  {
+   "n": 148,
+   "id": "41896636",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Client VPN",
+   "seconds": 634,
+   "aiSummary": "Explore how AWS client VPN provides secure, pay-as-you-go access to internal servers, and compare EC2 based OpenVPN deployments with client VPN endpoints, highlighting high availability, patching, and upgrades.",
+   "minutes": 10.6
+  },
+  {
+   "n": 149,
+   "id": "41896638",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Client VPN - Practical Points to Know",
+   "seconds": 617,
+   "aiSummary": "Compare AWS client VPN authentication options: Active Directory, mutual certificate authentication, and SAML SSO. Implement mutual authentication using client and server certificates, certificate manager, and OpenVPN or AWS VPN client.",
+   "minutes": 10.3
+  },
+  {
+   "n": 150,
+   "id": "41897332",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Client VPN - Practical",
+   "seconds": 1699,
+   "aiSummary": "Learn how to implement AWS Client VPN with mutual authentication, from certificate generation (CA, server, client) to provisioning the client VPN endpoint, ACM integration, and OpenVPN client setup.",
+   "minutes": 28.3
+  },
+  {
+   "n": 151,
+   "id": "41872112",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Client VPN Practical Resources",
+   "seconds": 7,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 152,
+   "id": "41903136",
+   "type": "VIDEO_LECTURE",
+   "title": "Cleaning Up AWS Client VPN Lab Resources",
+   "seconds": 136,
+   "aiSummary": "Terminate the AWS client VPN endpoint after dissociating its target networks to avoid costs, then delete the certificates and terminate the EC2 instance to prevent unexpected costs.",
+   "minutes": 2.3
+  },
+  {
+   "n": 153,
+   "id": "36419412",
+   "type": "VIDEO_LECTURE",
+   "title": "ClientVPN Architectures",
+   "seconds": 273,
+   "aiSummary": "explore multiple client vpn architectures for aws, including vpc-subnet restricted access, vpc peering, on-premise side-to-side vpn, internet gateway access, and client-to-client connectivity, with security groups controlling access.",
+   "minutes": 4.6
+  },
+  {
+   "n": 154,
+   "id": "15192722",
+   "type": "VIDEO_LECTURE",
+   "title": "Site to Site VPNs",
+   "seconds": 428,
+   "aiSummary": "Securely connect two networks over the internet with site-to-site vpn tunnels. Use a virtual private gateway with two endpoint IP addresses and two tunnels for high availability.",
+   "minutes": 7.1
+  },
+  {
+   "n": 155,
+   "id": "8671874",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding Direct Connect",
+   "seconds": 628,
+   "aiSummary": "Understand the benefits of AWS Direct Connect for private, dedicated connectivity between your data center and a VPC, delivering consistent network performance and reduced bandwidth cost.",
+   "minutes": 10.5
+  },
+  {
+   "n": 156,
+   "id": "8671876",
+   "type": "VIDEO_LECTURE",
+   "title": "DX - Public & Private VIF",
+   "seconds": 420,
+   "aiSummary": "Discover how to establish AWS direct connect and create public, private, and transit virtual interfaces, including the letter of authorization, router configuration downloads, and gateway choices for multi-VPC access.",
+   "minutes": 7
+  },
+  {
+   "n": 157,
+   "id": "14707818",
+   "type": "VIDEO_LECTURE",
+   "title": "Direct Connect Gateway",
+   "seconds": 223,
+   "aiSummary": "Explore how Direct Connect Gateway connects direct or private connections to multiple VPCs across regions, offering a capable alternative to virtual private gateways, with multi-account support and transit gateway association.",
+   "minutes": 3.7
+  },
+  {
+   "n": 158,
+   "id": "17456088",
+   "type": "VIDEO_LECTURE",
+   "title": "High Availability for Direct Connect",
+   "seconds": 311,
+   "aiSummary": "Explore high availability for AWS direct connect, including backup VPN connectivity and dual-location architectures to prevent downtime from hardware or network failures.",
+   "minutes": 5.2
+  },
+  {
+   "n": 159,
+   "id": "35555638",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Transit Gateways",
+   "seconds": 334,
+   "aiSummary": "Learn how transit gateways centralize VPC and on-prem connectivity, simplifying large networks beyond peering. See attachments, direct connect, and site-to-site vpn routing in action across VPCs.",
+   "minutes": 5.6
+  },
+  {
+   "n": 160,
+   "id": "35555642",
+   "type": "VIDEO_LECTURE",
+   "title": "Base Transit Gateway Concepts",
+   "seconds": 184,
+   "aiSummary": "Explore base transit gateway concepts, including multiple attachments (VPC, Direct Connect, site-to-site VPN), enabling internal VPC communication and routing via transit gateway route tables and static routes.",
+   "minutes": 3.1
+  },
+  {
+   "n": 161,
+   "id": "35555644",
+   "type": "VIDEO_LECTURE",
+   "title": "Transit Gateway Practical",
+   "seconds": 500,
+   "aiSummary": "Deploy a transit gateway, attach two VPCs, configure routes, launch EC2 instances, and verify connectivity via ping.",
+   "minutes": 8.3
+  },
+  {
+   "n": 162,
+   "id": "36005412",
+   "type": "VIDEO_LECTURE",
+   "title": "Routes in Transit Gateway",
+   "seconds": 439,
+   "aiSummary": "Explore how transit gateway routes propagate automatically from VPC attachments, manage static routes and black holes, and learn the route evaluation order and priority.",
+   "minutes": 7.3
+  },
+  {
+   "n": 163,
+   "id": "36005660",
+   "type": "VIDEO_LECTURE",
+   "title": "Attachment Level Routing - Transit Gateways",
+   "seconds": 481,
+   "aiSummary": "Implement attachment-level routing on a transit gateway by using custom attachment route tables to control inter-VPC communication, replacing defaults and blocking traffic between specific VPCs.",
+   "minutes": 8
+  },
+  {
+   "n": 164,
+   "id": "36005432",
+   "type": "VIDEO_LECTURE",
+   "title": "Transit Gateway - VPN Attachment",
+   "seconds": 287,
+   "aiSummary": "Attach ipsec vpn connections to the transit gateway with encrypted traffic up to 1.25 gbps per tunnel, using multiple icmp tunnels and enabling dynamic routing with a customer gateway.",
+   "minutes": 4.8
+  },
+  {
+   "n": 165,
+   "id": "36005436",
+   "type": "VIDEO_LECTURE",
+   "title": "Transit Gateways and Direct Connect",
+   "seconds": 134,
+   "aiSummary": "Explore how transit gateways connect to direct connect gateways, enabling multi-region, multi-account connectivity with connect attachments and optional ipsec vpn for encryption.",
+   "minutes": 2.2
+  },
+  {
+   "n": 166,
+   "id": "36005738",
+   "type": "VIDEO_LECTURE",
+   "title": "Transit Gateway Sharing",
+   "seconds": 342,
+   "aiSummary": "Learn how transit gateway sharing enables VPCs across multiple accounts to interconnect via a region-specific central transit gateway, using RAM shares and attachments to establish end-to-end connectivity.",
+   "minutes": 5.7
+  },
+  {
+   "n": 167,
+   "id": "36005690",
+   "type": "VIDEO_LECTURE",
+   "title": "Gateway Load Balancers",
+   "seconds": 369,
+   "aiSummary": "Understand gateway load balancers for scalable, highly available traffic inspection using virtual network appliances, with Geneve encapsulation and architecture detailing route tables and endpoints.",
+   "minutes": 6.2
+  },
+  {
+   "n": 168,
+   "id": "18196656",
+   "type": "VIDEO_LECTURE",
+   "title": "NAT Gateway Performance",
+   "seconds": 122,
+   "aiSummary": "Analyze NAT gateway performance and how to scale bandwidth by distributing instances across multiple subnets with dedicated NAT gateways, preventing bottlenecks and improving throughput in architectural designs.",
+   "minutes": 2
+  },
+  {
+   "n": 169,
+   "id": "18176042",
+   "type": "VIDEO_LECTURE",
+   "title": "Egress-Only Internet Gateways",
+   "seconds": 342,
+   "aiSummary": "Explore egress-only internet gateways for IPv6-enabled VPCs to let EC2 instances reach the internet while preventing inbound connections like a NAT gateway.",
+   "minutes": 5.7
+  },
+  {
+   "n": 170,
+   "id": "9516006",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding DOS Attacks",
+   "seconds": 522,
+   "aiSummary": "Explore denial of service concepts, including DoS and DDoS, and see practical labs showing how high traffic overwhelms servers and how AWS Shield mitigates these attacks.",
+   "minutes": 8.7
+  },
+  {
+   "n": 171,
+   "id": "9515184",
+   "type": "VIDEO_LECTURE",
+   "title": "Mitigating DDOS attacks",
+   "seconds": 259,
+   "aiSummary": null,
+   "minutes": 4.3
+  },
+  {
+   "n": 172,
+   "id": "13017986",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - DDoS Link",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 173,
+   "id": "13308934",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Shield",
+   "seconds": 257,
+   "aiSummary": "Protect workloads from distributed denial-of-service attacks with AWS Shield, offering standard and advanced tiers. Advanced provides real-time visibility and 24/7 DDoS response with credits for Route 53, CloudFront, and ELB.",
+   "minutes": 4.3
+  },
+  {
+   "n": 174,
+   "id": "50424445",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Web Application Firewalls (WAF)",
+   "seconds": 828,
+   "aiSummary": "Explore how web application firewalls inspect HTTP requests and payloads to block malicious content beyond standard network firewalls, with ModSecurity and managed AWS WAF offerings.",
+   "minutes": 13.8
+  },
+  {
+   "n": 175,
+   "id": "50424451",
+   "type": "VIDEO_LECTURE",
+   "title": "Introduction to AWS WAF",
+   "seconds": 880,
+   "aiSummary": "Learn how the AWS WAF guards against common web exploits like cross-site scripting and SQL injection through customizable and managed rules, with seamless integration to ALB, API gateway, and CloudFront.",
+   "minutes": 14.7
+  },
+  {
+   "n": 176,
+   "id": "50424455",
+   "type": "VIDEO_LECTURE",
+   "title": "Components of AWS WAF",
+   "seconds": 595,
+   "aiSummary": "Learn the three core AWS WAF components: rules, rule groups, and web ACL, and how they work with rule actions, geolocation checks, and resource associations to secure applications.",
+   "minutes": 9.9
+  },
+  {
+   "n": 177,
+   "id": "50424461",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS WAF",
+   "seconds": 626,
+   "aiSummary": "Configure AWS WAF with a web ACL and geo location rule to block traffic from India, using a regional resource and app load balancer. Test shows 403 responses and cleanup.",
+   "minutes": 10.4
+  },
+  {
+   "n": 178,
+   "id": "33029170",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Network Firewall",
+   "seconds": 538,
+   "aiSummary": "Explore how a stateful network firewall protects your VPC with intrusion detection and prevention, using domain filtering and IP-based rules (stateless) plus deep packet inspection.",
+   "minutes": 9
+  },
+  {
+   "n": 179,
+   "id": "37778428",
+   "type": "ARTICLE_LECTURE",
+   "title": "Important Note - Billing",
+   "seconds": 5,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 180,
+   "id": "33029176",
+   "type": "VIDEO_LECTURE",
+   "title": "Deploying Network Firewall",
+   "seconds": 1250,
+   "aiSummary": "Deploy a network firewall in a VPC with a dedicated firewall subnet and routing via the VPC endpoint and internet gateway, using firewall policies and rule groups to block domains.",
+   "minutes": 20.8
+  },
+  {
+   "n": 181,
+   "id": "31833580",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS CloudHSM",
+   "seconds": 360,
+   "aiSummary": "Explore hardware security modules and cloud HSM to securely store and manage encryption keys, with tamper-resistance and FIPS 142 level three compliance.",
+   "minutes": 6
+  },
+  {
+   "n": 182,
+   "id": "31833582",
+   "type": "VIDEO_LECTURE",
+   "title": "Important Pointers - CloudHSM",
+   "seconds": 195,
+   "aiSummary": "Learn how Cloud HSM operates inside your VPC with security boxes, enabling separation of duties between the database administrator and you, and providing load-balanced, high-availability key management across availability zones.",
+   "minutes": 3.3
+  },
+  {
+   "n": 183,
+   "id": "30352140",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Key Management Service",
+   "seconds": 355,
+   "aiSummary": "Discover how AWS Key Management Service encrypts and decrypts data using keys, with command-line interface operations and base64 encoding. See its integration with S3 and EBS for protecting large-scale files.",
+   "minutes": 5.9
+  },
+  {
+   "n": 184,
+   "id": "30352146",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating our first Customer Managed Key (CMK)",
+   "seconds": 689,
+   "aiSummary": "Learn how to create a customer managed key (CMK) in AWS KMS, assign admin and user permissions, and perform encryption and decryption using the AWS CLI.",
+   "minutes": 11.5
+  },
+  {
+   "n": 185,
+   "id": "30352448",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - CMKs References",
+   "seconds": 6,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 186,
+   "id": "8637598",
+   "type": "VIDEO_LECTURE",
+   "title": "Envelope Encryption with KMS",
+   "seconds": 446,
+   "aiSummary": "Discover how envelope encryption with a customer master key and data keys in KMS secures data by producing plaintext and ciphertext keys, encrypting data, and decrypting via the decrypt interface.",
+   "minutes": 7.4
+  },
+  {
+   "n": 187,
+   "id": "30352152",
+   "type": "VIDEO_LECTURE",
+   "title": "Schedule Key Deletion",
+   "seconds": 430,
+   "aiSummary": "Learn how scheduled deletion safeguards prevent irreversible loss of production data by delaying key deletion, enabling disablement, and blocking cryptographic operations during a seven to 30 day waiting period.",
+   "minutes": 7.2
+  },
+  {
+   "n": 188,
+   "id": "31970734",
+   "type": "VIDEO_LECTURE",
+   "title": "Network ACL",
+   "seconds": 586,
+   "aiSummary": "Block a malicious IP across a VPC by using a network ACL at the subnet level, with inbound and outbound deny rules, complementing security groups.",
+   "minutes": 9.8
+  },
+  {
+   "n": 189,
+   "id": "31970744",
+   "type": "VIDEO_LECTURE",
+   "title": "NACL - Rule Ordering",
+   "seconds": 785,
+   "aiSummary": "Explore how network NACL rule ordering works, including lowest-number evaluation, automatic subnet application, inbound and outbound rules, ephemeral ports, and why proper allow and deny sequences matter for VPC traffic.",
+   "minutes": 13.1
+  },
+  {
+   "n": 190,
+   "id": "30090476",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Amazon Macie",
+   "seconds": 386,
+   "aiSummary": "Explore how Amazon Macie uses machine learning to discover and protect sensitive data in S3 backups, flagging plaintext credentials and PII. Inventory buckets, monitor access, and support custom identifiers.",
+   "minutes": 6.4
+  },
+  {
+   "n": 191,
+   "id": "51621657",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Amazon Macie",
+   "seconds": 337,
+   "aiSummary": "Test the amazon macie setup by creating an s3 bucket in north virginia, uploading sensitive files, and running a scan with recommended data identifiers, then review findings and job status.",
+   "minutes": 5.6
+  },
+  {
+   "n": 192,
+   "id": "38649156",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon GuardDuty",
+   "seconds": 695,
+   "aiSummary": "Explore GuardDuty, AWS’s managed threat detection service that analyzes logs to identify malicious activity, breaches, and malware across EC2, IAM, and more, with automatic findings.",
+   "minutes": 11.6
+  },
+  {
+   "n": 193,
+   "id": "50917255",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Amazon GuardDuty",
+   "seconds": 279,
+   "aiSummary": "Enable Amazon GuardDuty and explore its findings dashboard, including sample findings, severity levels, and EC2 details, while noting the 30-day trial, required permissions, and export options.",
+   "minutes": 4.7
+  },
+  {
+   "n": 194,
+   "id": "50917945",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon GuardDuty - Centralized Findings Architecture",
+   "seconds": 274,
+   "aiSummary": "Centralize all GuardDuty findings across multiple accounts into a single administrator account, inviting member accounts and viewing consolidated results from a single dashboard.",
+   "minutes": 4.6
+  },
+  {
+   "n": 195,
+   "id": "50917947",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - GuardDuty Centralized Findings",
+   "seconds": 210,
+   "aiSummary": "Learn how to set up centralized GuardDuty findings by inviting a member account, enabling GuardDuty, and sharing findings with the administrator, with filtering by account ID.",
+   "minutes": 3.5
+  },
+  {
+   "n": 196,
+   "id": "38718076",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Amazon Inspector",
+   "seconds": 277,
+   "aiSummary": "Explore Amazon Inspector, an automated vulnerability management service that scans EC2, Lambda, and ECR workloads for software vulnerabilities, reveals criticality, provides remediation steps and CVE details to streamline patch management.",
+   "minutes": 4.6
+  },
+  {
+   "n": 197,
+   "id": "38718078",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Inspector Vulnerability Scans",
+   "seconds": 639,
+   "aiSummary": "Discover how to use Amazon Inspector to automatically scan EC2 resources and ECR Docker images for vulnerabilities, ensure SSM agent is installed, and assess severities and remediations.",
+   "minutes": 10.7
+  },
+  {
+   "n": 198,
+   "id": "53603841",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Security Hub",
+   "seconds": 470,
+   "aiSummary": "Leverage AWS Security Hub to centralize findings from Inspector, GuardDuty, AWS Config, and more, then analyze, identify, and prioritize issues with CSPM across CIS, PCI DSS, and NIST.",
+   "minutes": 7.8
+  },
+  {
+   "n": 199,
+   "id": "30356708",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding HTTPS Connections",
+   "seconds": 1027,
+   "aiSummary": "Understand how HTTPS secures web communication by using certificates, public and private keys, and a TLS handshake to establish a temporary symmetric key, preventing eavesdropping and tampering.",
+   "minutes": 17.1
+  },
+  {
+   "n": 200,
+   "id": "30356678",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Certificate Manager",
+   "seconds": 592,
+   "aiSummary": "Explore how AWS Certificate Manager issues trusted certificates for your domain and integrates with load balancers. Learn why private keys are not exposed and how expiry reminders keep traffic secure.",
+   "minutes": 9.9
+  },
+  {
+   "n": 201,
+   "id": "30356680",
+   "type": "VIDEO_LECTURE",
+   "title": "Issuing Certificates with ACM",
+   "seconds": 194,
+   "aiSummary": "Learn to issue a public certificate with the AWS certificate management service using DNS validation and apply the issued certificate to Cloud Front ILB and EPA Gateway.",
+   "minutes": 3.2
+  },
+  {
+   "n": 202,
+   "id": "28028552",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Control Tower",
+   "seconds": 930,
+   "aiSummary": "Discover how AWS Control Tower automates governance of a multi-account environment, enabling single sign-on, centralized logging, security guardrails, and automated account creation with account factory.",
+   "minutes": 15.5
+  },
+  {
+   "n": 203,
+   "id": "36004276",
+   "type": "VIDEO_LECTURE",
+   "title": "Firewall Manager",
+   "seconds": 424,
+   "aiSummary": "Learn how AWS Firewall Manager centralizes and standardizes firewall rules across multiple accounts and applications, enabling centralized protection for VPC resources with Network Firewall, Route 53, and DNS Firewall.",
+   "minutes": 7.1
+  },
+  {
+   "n": 204,
+   "id": "36151324",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Secrets Manager",
+   "seconds": 581,
+   "aiSummary": "Explore how secrets management replaces hardcoded credentials by securely storing and rotating credentials with AWS Secrets Manager and Hashicorp Vault. Learn about encryption, access control, and lifecycle auditing.",
+   "minutes": 9.7
+  },
+  {
+   "n": 205,
+   "id": "36151322",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating First Secret in AWS Secrets Manager",
+   "seconds": 131,
+   "aiSummary": "Explore the basics of AWS Secrets Manager, store your first secret with encryption options, use API keys or tokens, and enable rotation with lambda while learning retrieval with permissions.",
+   "minutes": 2.2
+  },
+  {
+   "n": 206,
+   "id": "36151330",
+   "type": "VIDEO_LECTURE",
+   "title": "Rotating Secrets",
+   "seconds": 325,
+   "aiSummary": "Learn how to rotate secrets with secrets manager using a lambda function on a schedule to update both the secret and the database, with templates for common use cases.",
+   "minutes": 5.4
+  },
+  {
+   "n": 207,
+   "id": "36151336",
+   "type": "VIDEO_LECTURE",
+   "title": "Replicating Secrets Across Regions",
+   "seconds": 277,
+   "aiSummary": "Replicate secrets across regions to support high availability and disaster recovery, enabling Secrets Manager replication, rotation propagation, and promoting replicas to standalone when needed.",
+   "minutes": 4.6
+  },
+  {
+   "n": 208,
+   "id": "36495828",
+   "type": "VIDEO_LECTURE",
+   "title": "IAM Access Analyzer",
+   "seconds": 533,
+   "aiSummary": "Identify resources shared with external entities across accounts using the IAM access analyzer. Validate IAM policies against grammar and best practices, and generate policies from CloudTrail activity.",
+   "minutes": 8.9
+  },
+  {
+   "n": 209,
+   "id": "36495830",
+   "type": "VIDEO_LECTURE",
+   "title": "Generating Findings on Shared Resources",
+   "seconds": 259,
+   "aiSummary": "Create and configure the IAM access analyzer to generate findings on cross-account access, including shared EBS snapshots and bucket policies. Review and archive findings, then re-scan to verify resolution.",
+   "minutes": 4.3
+  },
+  {
+   "n": 210,
+   "id": "38415212",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon CodeGuru",
+   "seconds": 547,
+   "aiSummary": "Explore how Amazon CodeGuru uses machine learning to boost code security, quality, and performance through CodeGuru Security, CodeGuru Profiler, and CodeGuru Reviewer. Detect vulnerabilities and hard-coded secrets, and provide recommendations.",
+   "minutes": 9.1
+  },
+  {
+   "n": 211,
+   "id": "53690863",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Audit Manager",
+   "seconds": 716,
+   "aiSummary": "Learn how aws audit manager automates evidence collection and continuous compliance across frameworks like pci dss, using data sources such as aws config and cloudtrail to move beyond point-in-time checks.",
+   "minutes": 11.9
+  },
+  {
+   "n": 212,
+   "id": "50486441",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS CodeBuild",
+   "seconds": 644,
+   "aiSummary": "Explore how AWS CodeBuild, a fully managed build service, compiles code, runs tests, and stores artifacts in S3, enabling automated deployment to production.",
+   "minutes": 10.7
+  },
+  {
+   "n": 213,
+   "id": "50486449",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS CodeDeploy",
+   "seconds": 522,
+   "aiSummary": "Discover how AWS CodeDeploy automates deploying application binaries from S3 to production servers, with validations and flexible deployment configurations, including all at once, half, or one-at-a-time deployments.",
+   "minutes": 8.7
+  },
+  {
+   "n": 214,
+   "id": "50486453",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS CodePipeline",
+   "seconds": 576,
+   "aiSummary": "Learn how AWS CodePipeline automates the release pipeline by orchestrating CodeBuild and CodeDeploy to build, test, and deploy GitHub code to staging and production, with optional manual approval.",
+   "minutes": 9.6
+  },
+  {
+   "n": 215,
+   "id": "51290229",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Launch Templates",
+   "seconds": 382,
+   "aiSummary": "Learn how launch templates store EC2 launch parameters, including AMI, instance type, security groups, and advanced settings, enabling consistent, versioned deployment for organizations.",
+   "minutes": 6.4
+  },
+  {
+   "n": 216,
+   "id": "51290231",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Launch Templates",
+   "seconds": 215,
+   "aiSummary": "Create and manage launch templates to deploy EC2 instances, modify versions, and launch from the template with AMI, instance type, key pair, and security settings.",
+   "minutes": 3.6
+  },
+  {
+   "n": 217,
+   "id": "51287709",
+   "type": "VIDEO_LECTURE",
+   "title": "Revision - Amazon EC2 Auto-Scaling",
+   "seconds": 464,
+   "aiSummary": "Learn how EC2 auto scaling automatically adjusts the number of instances based on load, driven by CPU utilization and CloudWatch metrics, using dynamic, manual, scheduled, and predictive scaling.",
+   "minutes": 7.7
+  },
+  {
+   "n": 218,
+   "id": "51287711",
+   "type": "VIDEO_LECTURE",
+   "title": "Base Concepts - EC2 Auto Scaling",
+   "seconds": 545,
+   "aiSummary": "Explore the base concepts of EC2 auto scaling, including auto scaling groups, capacity settings (minimum, desired, maximum), launch templates, health checks, and scaling policies like dynamic, predictive, and scheduled actions.",
+   "minutes": 9.1
+  },
+  {
+   "n": 219,
+   "id": "51287713",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - EC2 Auto-Scaling (Manual Scaling)",
+   "seconds": 477,
+   "aiSummary": "Explore how EC2 auto scaling groups use launch templates to deploy instances with a chosen ami, instance type, and security group. Understand manual scaling, health checks, and capacity settings.",
+   "minutes": 8
+  },
+  {
+   "n": 220,
+   "id": "51287715",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Simple Scaling Policy",
+   "seconds": 388,
+   "aiSummary": "Explore the simple scaling policy, a basic auto scaling mechanism that adjusts EC2 instances in an auto scaling group with CloudWatch alarms, scaling out or in after cooldown.",
+   "minutes": 6.5
+  },
+  {
+   "n": 221,
+   "id": "51287717",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Simple Scaling Policy",
+   "seconds": 365,
+   "aiSummary": "Explore configuring a practical simple scaling policy with a CloudWatch alarm tied to an auto scaling group, demonstrating scale-out on CPU utilization and steps toward scale-in.",
+   "minutes": 6.1
+  },
+  {
+   "n": 222,
+   "id": "51287719",
+   "type": "VIDEO_LECTURE",
+   "title": "ASG - Scheduled Scaling Policy",
+   "seconds": 192,
+   "aiSummary": "Use the schedule scaling policy to automatically adjust an auto scaling group's desired capacity at set times, increasing or decreasing EC2 instances for predictable traffic and cost savings through recurrence.",
+   "minutes": 3.2
+  },
+  {
+   "n": 223,
+   "id": "51287723",
+   "type": "VIDEO_LECTURE",
+   "title": "ASG - Step Scaling Policy",
+   "seconds": 183,
+   "aiSummary": "Understand how step scaling policy in auto scaling groups maps CPU utilization ranges to progressive capacity adjustments, using CloudWatch alarms to add EC2 instances as thresholds are crossed.",
+   "minutes": 3.1
+  },
+  {
+   "n": 224,
+   "id": "51288749",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Auto-Scaling Lifecycle Hooks",
+   "seconds": 529,
+   "aiSummary": "Explore how EC2 auto scaling lifecycle hooks enable custom actions before an instance is terminated or launched, including pending and terminating waits, deregistering from antivirus, and log backups to S3.",
+   "minutes": 8.8
+  },
+  {
+   "n": 225,
+   "id": "51288753",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Auto-Scaling Lifecycle Hooks",
+   "seconds": 321,
+   "aiSummary": "Learn to configure a terminating lifecycle hook on an auto scaling group, run actions such as backing up logs to S3, and complete the lifecycle action to terminate the instance.",
+   "minutes": 5.4
+  },
+  {
+   "n": 226,
+   "id": "36059222",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document: Terminate Wait CONTINUE",
+   "seconds": 3,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 227,
+   "id": "15192870",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising AWS Config",
+   "seconds": 896,
+   "aiSummary": "Explore how AWS Config records configuration changes and provides a timeline for resources, enabling audit and compliance through conformance packs and managed rules.",
+   "minutes": 14.9
+  },
+  {
+   "n": 228,
+   "id": "51503077",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - AWS Config",
+   "seconds": 439,
+   "aiSummary": "Explore how to set up AWS Config with one-click setup, apply AWS managed rules such as approved AMI by ID, and view resource inventory, timelines, and compliance.",
+   "minutes": 7.3
+  },
+  {
+   "n": 229,
+   "id": "51534103",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Config - Rule Evaluation Mode ( Detective vs Proactive)",
+   "seconds": 493,
+   "aiSummary": "Discover how AWS config rules evaluate resource compliance using detective and proactive modes. Learn how proactive checks prevent misconfigurations before creation and how CloudFormation gates deployments.",
+   "minutes": 8.2
+  },
+  {
+   "n": 230,
+   "id": "36495050",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Config Aggregator",
+   "seconds": 283,
+   "aiSummary": "Explore AWS config aggregator to centralize config and compliance data across multiple accounts and regions, including organization-wide data access, queries, and essential authorization steps.",
+   "minutes": 4.7
+  },
+  {
+   "n": 231,
+   "id": "36495054",
+   "type": "VIDEO_LECTURE",
+   "title": "Configuring Config Aggregator",
+   "seconds": 206,
+   "aiSummary": "Learn to set up an AWS config aggregator across multiple accounts, authorize the aggregator, and verify resource inventories from different regions in a practical walkthrough.",
+   "minutes": 3.4
+  },
+  {
+   "n": 232,
+   "id": "50616773",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Elastic Beanstalk",
+   "seconds": 517,
+   "aiSummary": "Upload your code to elastic beanstalk and choose a preset platform to auto-provision resources, load balancing, autoscaling, and monitoring with logs via the central console.",
+   "minutes": 8.6
+  },
+  {
+   "n": 233,
+   "id": "50616775",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Elastic Beanstalk",
+   "seconds": 419,
+   "aiSummary": "Explore a practical Elastic Beanstalk workflow: create an application, launch a Docker-based web server environment, upload a version, apply presets, and monitor with CloudWatch.",
+   "minutes": 7
+  },
+  {
+   "n": 234,
+   "id": "50616767",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Elastic Beanstalk - Deployment Policies",
+   "seconds": 562,
+   "aiSummary": "Explore how AWS Elastic Beanstalk deployment policies manage version updates across EC2 instances for production environments, including all at once, rolling, immutable, and blue-green strategies.",
+   "minutes": 9.4
+  },
+  {
+   "n": 235,
+   "id": "50619075",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Elastic Beanstalk Deployment Policy - Rolling",
+   "seconds": 381,
+   "aiSummary": "Discover rolling deployments with AWS Elastic Beanstalk, deploying newer app versions batch by batch across two EC2 instances and draining the first before switching traffic.",
+   "minutes": 6.4
+  },
+  {
+   "n": 236,
+   "id": "50656647",
+   "type": "VIDEO_LECTURE",
+   "title": "Elastic Beanstalk Deployment Policy - Rolling with Additional Batch",
+   "seconds": 824,
+   "aiSummary": "Elastic Beanstalk rolling with additional batch deployment. Launches a new EC2 batch, registers it with the load balancer, then deploys the newer version to existing instances with zero downtime.",
+   "minutes": 13.7
+  },
+  {
+   "n": 237,
+   "id": "50661481",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS ElasticBeanstalk - Blue/Green Deployment Method",
+   "seconds": 236,
+   "aiSummary": "Explain blue/green deployment in Elastic Beanstalk with blue and green environments, traffic swapped via CNAMEs, and quick rollback; explore DNS routing and environment swaps as methods.",
+   "minutes": 3.9
+  },
+  {
+   "n": 238,
+   "id": "50661487",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Blue/Green Deployment in AWS Elastic Beanstalk",
+   "seconds": 337,
+   "aiSummary": "Learn how to implement blue/green deployment in AWS Elastic Beanstalk by creating blue and green environments, swapping CNAMEs, and validating traffic routing.",
+   "minutes": 5.6
+  },
+  {
+   "n": 239,
+   "id": "38383978",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of EC2 Image Builder",
+   "seconds": 835,
+   "aiSummary": "Automate the creation of hardened golden AMIs with the EC2 image builder, from base images through hardening and testing. Integrate with CIS benchmarks and inspector for secure, compliant images.",
+   "minutes": 13.9
+  },
+  {
+   "n": 240,
+   "id": "38383982",
+   "type": "VIDEO_LECTURE",
+   "title": "Building Image Pipeline with EC2 Image Builder",
+   "seconds": 626,
+   "aiSummary": "Build a golden image pipeline with EC2 image builder by creating an IAM role and a base Amazon Linux image, then add CloudWatch and Go components and run boot test.",
+   "minutes": 10.4
+  },
+  {
+   "n": 241,
+   "id": "31856500",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Kinesis",
+   "seconds": 468,
+   "aiSummary": "Explore Amazon Kinesis for real-time streaming data: understand producers, streams, and consumers, and how the service handles storage and processing to deliver timely insights.",
+   "minutes": 7.8
+  },
+  {
+   "n": 242,
+   "id": "31856508",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Kinesis Capabilities",
+   "seconds": 481,
+   "aiSummary": "Explore Amazon Kinesis capabilities, including data streams, firehose, analytics, and video streams, for capturing and processing streaming data. See how data can move to S3 or Splunk and enable analytics.",
+   "minutes": 8
+  },
+  {
+   "n": 243,
+   "id": "15192244",
+   "type": "ARTICLE_LECTURE",
+   "title": "External Link - Kinesis Video Streams",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 244,
+   "id": "36005768",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon OpenSearch",
+   "seconds": 266,
+   "aiSummary": "Ingest, search, and visualize data with Amazon OpenSearch, using dashboards to explore operating system usage; OpenSearch is a fork of Elasticsearch with quick setup in 15–20 minutes.",
+   "minutes": 4.4
+  },
+  {
+   "n": 245,
+   "id": "36497644",
+   "type": "VIDEO_LECTURE",
+   "title": "OpenSearch Storage Tiers",
+   "seconds": 354,
+   "aiSummary": "Explore OpenSearch storage tiers, including hot data nodes with EBS, ultra warm caching of S3 data, and cold storage, plus master and data node roles and cost implications.",
+   "minutes": 5.9
+  },
+  {
+   "n": 246,
+   "id": "31992346",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Athena",
+   "seconds": 308,
+   "aiSummary": "Explore how Amazon Athena analyzes large log data in S3 with standard SQL queries to quickly derive insights from CloudTrail, CloudFront, and other logs.",
+   "minutes": 5.1
+  },
+  {
+   "n": 247,
+   "id": "36005874",
+   "type": "VIDEO_LECTURE",
+   "title": "VPC Flow Logs",
+   "seconds": 779,
+   "aiSummary": "VPC flow logs act as a visitor register for your AWS environment, capturing IP traffic to and from network interfaces and helping you monitor security events in CloudWatch.",
+   "minutes": 13
+  },
+  {
+   "n": 248,
+   "id": "36383626",
+   "type": "VIDEO_LECTURE",
+   "title": "Service Quotas",
+   "seconds": 308,
+   "aiSummary": "Explore how AWS service quotas prevent overprovisioning and abuse by enforcing per service limits, with adjustable quotas and a hands-on demo of EC2 Elastic IP and quota increase processes.",
+   "minutes": 5.1
+  },
+  {
+   "n": 249,
+   "id": "26925062",
+   "type": "VIDEO_LECTURE",
+   "title": "Advanced Route53 Configurations",
+   "seconds": 231,
+   "aiSummary": "Explore advanced Route 53 features, including public and private hosted zones, routing policies, health checks, traffic flow, DNS firewall, and resolver endpoints for robust DNS management.",
+   "minutes": 3.9
+  },
+  {
+   "n": 250,
+   "id": "26925066",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 - Understanding Health Checks",
+   "seconds": 289,
+   "aiSummary": "Explore how Amazon Route 53 health checks monitor web endpoints by sending requests, evaluate responses to mark targets healthy or unhealthy, and trigger alarms globally.",
+   "minutes": 4.8
+  },
+  {
+   "n": 251,
+   "id": "26925068",
+   "type": "VIDEO_LECTURE",
+   "title": "Implementing Route53 Health Checks",
+   "seconds": 414,
+   "aiSummary": "Implement Route 53 health checks from scratch by configuring an endpoint (IP or domain name) and health checker regions, and observe healthy or unhealthy status as checks run.",
+   "minutes": 6.9
+  },
+  {
+   "n": 252,
+   "id": "26925088",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 Health Check Types",
+   "seconds": 537,
+   "aiSummary": "Explain the three Route 53 health check types, including http/https, tcp, and http/https with string matching, and how each validates endpoints from tcp connect to response codes and string presence.",
+   "minutes": 9
+  },
+  {
+   "n": 253,
+   "id": "26925076",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Routing Policies",
+   "seconds": 251,
+   "aiSummary": "Explore how Amazon Route 53 routing policies control how queries are answered, including simple, failover, weighted, latency based routing, geolocation, and multivalue routing, with practical examples in a hosted zone.",
+   "minutes": 4.2
+  },
+  {
+   "n": 254,
+   "id": "26925078",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding Failover Routing",
+   "seconds": 328,
+   "aiSummary": "Explore how failover routing in Route 53 directs traffic to a healthy primary resource and automatically switches to a secondary maintenance page when the primary fails, guided by health checks.",
+   "minutes": 5.5
+  },
+  {
+   "n": 255,
+   "id": "26925082",
+   "type": "VIDEO_LECTURE",
+   "title": "Implementing Failover Routing",
+   "seconds": 545,
+   "aiSummary": "Implement failover routing with Route 53 by configuring a primary EC2 nginx server and a secondary S3 maintenance page, guided by a health check.",
+   "minutes": 9.1
+  },
+  {
+   "n": 256,
+   "id": "15197714",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 - Weighted Routing Policy",
+   "seconds": 309,
+   "aiSummary": "Explore how Route 53's weighted routing policy allocates traffic by weight across record sets, with examples and zero-weight controls to stop traffic.",
+   "minutes": 5.2
+  },
+  {
+   "n": 257,
+   "id": "15192984",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 - Geolocation Routing Policy",
+   "seconds": 321,
+   "aiSummary": "Route 53 geo location routing directs dns queries by location, routing Asia to Singapore and US to North Virginia with continent or country granularity.",
+   "minutes": 5.4
+  },
+  {
+   "n": 258,
+   "id": "15192994",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 - Multi-Value Answer Routing Policy",
+   "seconds": 382,
+   "aiSummary": "Explore how Route 53's multi value answer routing policy returns multiple IP addresses for a DNS query, using health checks to include only healthy resources and limit to eight records.",
+   "minutes": 6.4
+  },
+  {
+   "n": 259,
+   "id": "15192992",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 - Latency Based Routing Policy",
+   "seconds": 378,
+   "aiSummary": "Explore latency based routing in Route 53, directing requests to the region with the lowest latency across multiple regions, with a practical demo using a public hosted zone.",
+   "minutes": 6.3
+  },
+  {
+   "n": 260,
+   "id": "35929534",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Route53 DNS Resolver",
+   "seconds": 354,
+   "aiSummary": "Understand how the Route 53 resolver handles DNS queries for public domains, VPC resources, and private hosted zones in a default VPC, and supports recursive lookups.",
+   "minutes": 5.9
+  },
+  {
+   "n": 261,
+   "id": "35929536",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Hybrid DNS",
+   "seconds": 534,
+   "aiSummary": "Learn how hybrid DNS creates resolution challenges for private hosted zones and VPC associations. See resolver endpoints replacing custom DNS servers for managed DNS in hybrid architectures.",
+   "minutes": 8.9
+  },
+  {
+   "n": 262,
+   "id": "35929538",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 Resolver Endpoints",
+   "seconds": 345,
+   "aiSummary": "Learn how Route 53 resolver endpoints enable dns resolution between on-premise networks and vpcs, with inbound and outbound types and a hands-on demo.",
+   "minutes": 5.8
+  },
+  {
+   "n": 263,
+   "id": "35929544",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 Resolver - Inbound Endpoint",
+   "seconds": 155,
+   "aiSummary": "Explain the Route 53 inbound endpoints workflow, showing how on-premise DNS resolvers forward queries to a private inbound endpoint for routing to the Route 53 resolver in the VPC.",
+   "minutes": 2.6
+  },
+  {
+   "n": 264,
+   "id": "35929548",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating Inbound Endpoints",
+   "seconds": 254,
+   "aiSummary": "Create a Route 53 resolver inbound endpoint for a private hosted zone, configure the VPC and security group, and test cross-vpc DNS resolution via the endpoint UDP port 53.",
+   "minutes": 4.2
+  },
+  {
+   "n": 265,
+   "id": "35929552",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating Outbound Endpoints",
+   "seconds": 321,
+   "aiSummary": "Showcases how outbound endpoints route DNS queries from a VPC to a custom DNS server via Route 53 resolver, using cross-account setup and a forwarding rule.",
+   "minutes": 5.4
+  },
+  {
+   "n": 266,
+   "id": "35929554",
+   "type": "VIDEO_LECTURE",
+   "title": "Route53 Resolver - Outbound Endpoints",
+   "seconds": 320,
+   "aiSummary": "Create a Route 53 resolver outbound endpoint in your VPC, configure a forward rule to your custom DNS server, and test with nslookup to resolve internal domains.",
+   "minutes": 5.3
+  },
+  {
+   "n": 267,
+   "id": "36005750",
+   "type": "VIDEO_LECTURE",
+   "title": "CNAME vs ALIAS Records",
+   "seconds": 268,
+   "aiSummary": "Compare CNAME and alias records; show how CNAME can't be used at apex domains, while alias records let the root domain point to services like load balancers.",
+   "minutes": 4.5
+  },
+  {
+   "n": 268,
+   "id": "36499114",
+   "type": "VIDEO_LECTURE",
+   "title": "Associating Private Hosted Zone Across AWS Accounts",
+   "seconds": 295,
+   "aiSummary": "Learn how to associate a private hosted zone with a VPC in another AWS account. See labs.internal resolve across us-east-1 and ap-south-1 VPCs.",
+   "minutes": 4.9
+  },
+  {
+   "n": 269,
+   "id": "36500668",
+   "type": "VIDEO_LECTURE",
+   "title": "Cross Account PHZ Association Practical",
+   "seconds": 445,
+   "aiSummary": "Learn to cross-account private hosted zone associations with Route 53 CLI. Authorize the VPC association, then attach the VPC to the private hosted zone across accounts, and verify the setup.",
+   "minutes": 7.4
+  },
+  {
+   "n": 270,
+   "id": "36500760",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - PHZ Commands",
+   "seconds": 9,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 271,
+   "id": "36746648",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of ECR",
+   "seconds": 428,
+   "aiSummary": "Explore elastic container registry (ECR) as a fully managed container registry for storing and pulling Docker images, with private and public repositories and AWS integration.",
+   "minutes": 7.1
+  },
+  {
+   "n": 272,
+   "id": "35623328",
+   "type": "VIDEO_LECTURE",
+   "title": "ECR Practical",
+   "seconds": 502,
+   "aiSummary": "Set up a private ACR repository on EC2, install Docker, pull nginx, and push the image to the Elastic Container Registry (ECR) with IAM-based authentication.",
+   "minutes": 8.4
+  },
+  {
+   "n": 273,
+   "id": "35623268",
+   "type": "VIDEO_LECTURE",
+   "title": "Understanding Container Orchestration",
+   "seconds": 657,
+   "aiSummary": "Explore how container orchestration manages container lifecycles across multiple virtual machines, handling provisioning, deployment, scaling, and health monitoring. Enable load balancing, service discovery, and task placement to improve high availability.",
+   "minutes": 11
+  },
+  {
+   "n": 274,
+   "id": "34518982",
+   "type": "VIDEO_LECTURE",
+   "title": "Elastic Container Service",
+   "seconds": 313,
+   "aiSummary": "Explore elastic container service basics as a scalable orchestrator that fetches docker images from a registry, deploys containers to EC2, and manages tasks via the ECS console.",
+   "minutes": 5.2
+  },
+  {
+   "n": 275,
+   "id": "34518984",
+   "type": "VIDEO_LECTURE",
+   "title": "ECS - Components",
+   "seconds": 406,
+   "aiSummary": "Explore the ECS components—task definition, task, and service—and how a task definition defines container images, ports, and storage, while the service manages tasks on the cluster.",
+   "minutes": 6.8
+  },
+  {
+   "n": 276,
+   "id": "34518990",
+   "type": "VIDEO_LECTURE",
+   "title": "ECS Practicals",
+   "seconds": 480,
+   "aiSummary": "Create and configure an x cluster and task definitions. Deploy an Engine X service on EC2, map ports, manage revisions, and verify deployment with security groups.",
+   "minutes": 8
+  },
+  {
+   "n": 277,
+   "id": "48375355",
+   "type": "ARTICLE_LECTURE",
+   "title": "Point to Note - Kubernetes Introduction",
+   "seconds": 9,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 278,
+   "id": "48373107",
+   "type": "VIDEO_LECTURE",
+   "title": "Introduction to Kubernetes",
+   "seconds": 563,
+   "aiSummary": "Explore Kubernetes basics, including the control plane and worker nodes, and see how it schedules containers via pods and a cluster gui.",
+   "minutes": 9.4
+  },
+  {
+   "n": 279,
+   "id": "35623266",
+   "type": "VIDEO_LECTURE",
+   "title": "Elastic Kubernetes Service",
+   "seconds": 359,
+   "aiSummary": "Discover how elastic Kubernetes service provides a managed AWS cluster, letting you focus on your application while AWS handles setup, upgrades, security, and availability, with pricing at $0.10 per hour.",
+   "minutes": 6
+  },
+  {
+   "n": 280,
+   "id": "35623294",
+   "type": "VIDEO_LECTURE",
+   "title": "EKS Practical Steps",
+   "seconds": 427,
+   "aiSummary": "Explore the steps to create an EKS cluster, using eksctl or the console, and configure cluster IAM roles, node groups with auto scaling, and Kubernetes version for scalable workloads.",
+   "minutes": 7.1
+  },
+  {
+   "n": 281,
+   "id": "35623304",
+   "type": "VIDEO_LECTURE",
+   "title": "Deploying EKS Cluster",
+   "seconds": 949,
+   "aiSummary": "Deploy an EKS cluster from scratch, configure IAM roles, VPC and security groups, choose Kubernetes version, enable cluster endpoint access, and set up a node group to run workloads.",
+   "minutes": 15.8
+  },
+  {
+   "n": 282,
+   "id": "35623314",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - EKS Cluster Deployment",
+   "seconds": 9,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 283,
+   "id": "34518992",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Fargate",
+   "seconds": 253,
+   "aiSummary": "Discover how AWS Fargate enables serverless, pay-as-you-go container deployment by using a target service, eliminating EC2 management and simplifying security and scaling.",
+   "minutes": 4.2
+  },
+  {
+   "n": 284,
+   "id": "13320938",
+   "type": "VIDEO_LECTURE",
+   "title": "Migration Stratergies",
+   "seconds": 276,
+   "aiSummary": "Learn six cloud migration strategies, from rehost (lift and shift) to retain, and compare replatform, refactor, repurchase, retire options, with data migrations and AWS tools.",
+   "minutes": 4.6
+  },
+  {
+   "n": 285,
+   "id": "35160582",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Snowball Family",
+   "seconds": 559,
+   "aiSummary": "Explore the snowball family, including snow cone, snowball edge, and snowmobile, to accelerate offline data transfer to S3 and enable local edge computing for remote sites.",
+   "minutes": 9.3
+  },
+  {
+   "n": 286,
+   "id": "9099218",
+   "type": "VIDEO_LECTURE",
+   "title": "VMWare vCenter Migartions",
+   "seconds": 275,
+   "aiSummary": "Migrate virtual machines from VMware vCenter to AWS EC2 using a plugin, and manage them via the AWS management portal for vCenter from the vCenter dashboard.",
+   "minutes": 4.6
+  },
+  {
+   "n": 287,
+   "id": "13309156",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Server Migration Service",
+   "seconds": 341,
+   "aiSummary": "Explore AWS server migration service, an agentless tool to migrate on-premises VMware vSphere and Hyper-V VMs to AWS, including scheduling, snapshots, OVF export, and converting VMDK to AMIs.",
+   "minutes": 5.7
+  },
+  {
+   "n": 288,
+   "id": "15123358",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Application Discovery Service",
+   "seconds": 372,
+   "aiSummary": "Explore how the AWS Application Discovery Service maps network dependencies and recommends EC2 instance types from on-premise CPU and memory utilization, with agentless and agent-based discovery.",
+   "minutes": 6.2
+  },
+  {
+   "n": 289,
+   "id": "36406178",
+   "type": "VIDEO_LECTURE",
+   "title": "Database Migration Service",
+   "seconds": 441,
+   "aiSummary": "Explains how the database migration service moves relational, NoSQL, and data warehouse databases from on premise to cloud, using source and target endpoints and a replication instance.",
+   "minutes": 7.4
+  },
+  {
+   "n": 290,
+   "id": "36406180",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Schema Conversion",
+   "seconds": 328,
+   "aiSummary": "Learn how to perform schema conversion across engines using AWS DMS schema conversion and the schema conversion tool, from Oracle or SQL Server to PostgreSQL or MySQL.",
+   "minutes": 5.5
+  },
+  {
+   "n": 291,
+   "id": "36406186",
+   "type": "VIDEO_LECTURE",
+   "title": "DMS Migration Types",
+   "seconds": 201,
+   "aiSummary": "Navigate DMS migration types, selecting one-time migration, migrate existing data and replicate ongoing changes, or replicate data changes only, with support for change data capture.",
+   "minutes": 3.4
+  },
+  {
+   "n": 292,
+   "id": "33180460",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Outposts",
+   "seconds": 452,
+   "aiSummary": "AWS Outposts delivers the same infrastructure services and APIs to on-premise facilities, enabling low latency, data residency, and local data processing with EC2, EBS, and S3.",
+   "minutes": 7.5
+  },
+  {
+   "n": 293,
+   "id": "36218724",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS DataSync",
+   "seconds": 355,
+   "aiSummary": "Learn how AWS DataSync moves data securely with end-to-end security between storage systems and services, including NFS, SMB, HDFS, and cloud storage like S3, GCS, and Azure Files.",
+   "minutes": 5.9
+  },
+  {
+   "n": 294,
+   "id": "36383638",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Compute Optimizer",
+   "seconds": 403,
+   "aiSummary": "Learn how AWS compute optimizer analyzes historical utilization using CloudWatch metrics to recommend optimal EC2 instances, auto scaling groups, EBS volumes, and Lambda configurations, reducing over provisioning and costs.",
+   "minutes": 6.7
+  },
+  {
+   "n": 295,
+   "id": "31970862",
+   "type": "VIDEO_LECTURE",
+   "title": "Trusted Advisor",
+   "seconds": 583,
+   "aiSummary": "Trusted Advisor inspects your AWS environment, analyzes resources, and delivers recommendations across cost optimization, security, performance, fault tolerance, service quotas, and operational excellence to improve efficiency.",
+   "minutes": 9.7
+  },
+  {
+   "n": 296,
+   "id": "41757244",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising AWS Tags",
+   "seconds": 400,
+   "aiSummary": "Explore the basics of aws tags, a key-value labeling system that helps identify and organize resources like ec2 and s3 for production environments, using env and cost center tagging.",
+   "minutes": 6.7
+  },
+  {
+   "n": 297,
+   "id": "41757246",
+   "type": "VIDEO_LECTURE",
+   "title": "Assigning Tags to AWS Resources",
+   "seconds": 351,
+   "aiSummary": "Assign tags to AWS resources, using a key and optional value, with EC2 and other services. Learn tag management, case sensitivity, and search by name.",
+   "minutes": 5.9
+  },
+  {
+   "n": 298,
+   "id": "26997634",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Resource Groups",
+   "seconds": 297,
+   "aiSummary": "Discover how to use AWS resource groups to view and manage team-specific resources across EC2, EBS, S3, and more, with tag-based grouping, tag editor, and automation scenarios.",
+   "minutes": 5
+  },
+  {
+   "n": 299,
+   "id": "41757250",
+   "type": "VIDEO_LECTURE",
+   "title": "Tagging Strategies",
+   "seconds": 295,
+   "aiSummary": "Explore four tagging strategies for production: organize resources with resource groups and tags, and use tags for cost, automation, and access control via IAM policies.",
+   "minutes": 4.9
+  },
+  {
+   "n": 300,
+   "id": "41757254",
+   "type": "VIDEO_LECTURE",
+   "title": "Tagging Best Practices",
+   "seconds": 190,
+   "aiSummary": "Implement tagging best practices for AWS accounts, avoiding confidential or PII data in tags. Decide tag key capitalization and use many tags to support automation and IAM policies.",
+   "minutes": 3.2
+  },
+  {
+   "n": 301,
+   "id": "27034056",
+   "type": "VIDEO_LECTURE",
+   "title": "EC2 Pricing Models",
+   "seconds": 685,
+   "aiSummary": null,
+   "minutes": 11.4
+  },
+  {
+   "n": 302,
+   "id": "27034058",
+   "type": "VIDEO_LECTURE",
+   "title": "Reserved Instances",
+   "seconds": 612,
+   "aiSummary": "Explore reserved instances in AWS, including standard, convertible, and scheduled types; compare discounts, upfront payment options, regional vs zonal applicability, and capacity and size flexibility with a practical scenario.",
+   "minutes": 10.2
+  },
+  {
+   "n": 303,
+   "id": "27034070",
+   "type": "VIDEO_LECTURE",
+   "title": "On-Demand Capacity Reservation",
+   "seconds": 226,
+   "aiSummary": "Create an on demand capacity reservation in a specific availability zone for any duration to avoid long-term commitments, and note it can be combined with regional reserved instances for discounts.",
+   "minutes": 3.8
+  },
+  {
+   "n": 304,
+   "id": "27034060",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of EC2 Fleet",
+   "seconds": 509,
+   "aiSummary": "Launch a mixed fleet of spot and on-demand EC2 instances across types and zones to meet a target capacity using weighted capacity for cost-efficient scaling.",
+   "minutes": 8.5
+  },
+  {
+   "n": 305,
+   "id": "27034064",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating our First EC2 Fleet",
+   "seconds": 392,
+   "aiSummary": "Configure EC2 fleets with a launch template and JSON file, then create and delete them via the AWS CLI, balancing weighted capacity, target capacity, and spot usage.",
+   "minutes": 6.5
+  },
+  {
+   "n": 306,
+   "id": "27034068",
+   "type": "VIDEO_LECTURE",
+   "title": "Allocation Strategy for Spot Instances",
+   "seconds": 307,
+   "aiSummary": null,
+   "minutes": 5.1
+  },
+  {
+   "n": 307,
+   "id": "18176750",
+   "type": "VIDEO_LECTURE",
+   "title": "EC2 Tenancy Attribute",
+   "seconds": 358,
+   "aiSummary": "Explains the EC2 tenancy options—shared, dedicated instance, and dedicated host—and when to use each, including licensing implications and per-socket licensing for dedicated hosts.",
+   "minutes": 6
+  },
+  {
+   "n": 308,
+   "id": "36383634",
+   "type": "VIDEO_LECTURE",
+   "title": "Turning Off Reserved Instance Sharing",
+   "seconds": 95,
+   "aiSummary": "Discover how to turn off reserved instance and savings plan discount sharing across accounts in an AWS organization. Use the billing dashboard billing preference to exclude specific accounts.",
+   "minutes": 1.6
+  },
+  {
+   "n": 309,
+   "id": "4364194",
+   "type": "QUIZ",
+   "title": "Costing Quiz",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 310,
+   "id": "35606654",
+   "type": "VIDEO_LECTURE",
+   "title": "EBS Volume Types",
+   "seconds": 742,
+   "aiSummary": "Explore elastic block store storage options, comparing HDD and SSD volumes and EBS types (gp2, gp3, provisioned IOPS io1 and io2, throughput-optimized and cold HDD) by IOPS, throughput, use case.",
+   "minutes": 12.4
+  },
+  {
+   "n": 311,
+   "id": "35606652",
+   "type": "VIDEO_LECTURE",
+   "title": "EBS Optimized Instances",
+   "seconds": 301,
+   "aiSummary": "Understand how EBS optimized instances reserve dedicated EBS IO capacity to improve performance under high network I/O, and learn which instance types enable or disable EBS optimization.",
+   "minutes": 5
+  },
+  {
+   "n": 312,
+   "id": "51647063",
+   "type": "VIDEO_LECTURE",
+   "title": "Instance Store Volumes",
+   "seconds": 676,
+   "aiSummary": "Examine instance store volumes, ultra fast temporary storage with low latency and no extra cost, and guidance on data loss on stop or terminate across instance types.",
+   "minutes": 11.3
+  },
+  {
+   "n": 313,
+   "id": "51647151",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Instance Store Volumes",
+   "seconds": 452,
+   "aiSummary": "Configure and mount instance store volumes in an EC2 instance, apply a ZFS file system, and verify the mount. Note data does not persist across stop-starts.",
+   "minutes": 7.5
+  },
+  {
+   "n": 314,
+   "id": "33123600",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Elastic File System (EFS)",
+   "seconds": 590,
+   "aiSummary": "Explore the Elastic file system (EFS), a scalable AWS storage service that auto scales from gigabytes to petabytes, enables shared storage across EC2, Lambda, and ECS, and uses pay-for-what-you-use pricing.",
+   "minutes": 9.8
+  },
+  {
+   "n": 315,
+   "id": "33123602",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - EFS",
+   "seconds": 462,
+   "aiSummary": "Create an elastic file system in a VPC, configure mount targets and NFS access from EC2 instances, mount shared storage, verify file creation, then unmount and delete the EFS.",
+   "minutes": 7.7
+  },
+  {
+   "n": 316,
+   "id": "13309314",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - EFS Commands",
+   "seconds": 5,
+   "aiSummary": null,
+   "minutes": 0.1
+  },
+  {
+   "n": 317,
+   "id": "37938660",
+   "type": "VIDEO_LECTURE",
+   "title": "EFS File System Policies",
+   "seconds": 474,
+   "aiSummary": "Explore how EFS file system policies provide granular, resource-based controls to restrict mounting by EC2 instances and enforce read-only access, in-transit encryption, and IAM role permissions.",
+   "minutes": 7.9
+  },
+  {
+   "n": 318,
+   "id": "37938666",
+   "type": "VIDEO_LECTURE",
+   "title": "EFS Access Points",
+   "seconds": 541,
+   "aiSummary": "Discover how EFS access points act as application-specific entry points, letting EC2 clients mount only the designated app folders rather than the root file system.",
+   "minutes": 9
+  },
+  {
+   "n": 319,
+   "id": "37938670",
+   "type": "VIDEO_LECTURE",
+   "title": "EFS Access Points Practical",
+   "seconds": 331,
+   "aiSummary": "Demonstrate practical setup of EFS access points to isolate two folders. Mount app one and app two with separate access points using TLS, ensuring EC2 instances access only their folder.",
+   "minutes": 5.5
+  },
+  {
+   "n": 320,
+   "id": "56912507",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Backup",
+   "seconds": 225,
+   "aiSummary": "Explore AWS Backup's central policy management, automating daily and monthly backups with cross-region and cross-account retention. Attach resources like DynamoDB tables, EC2 volumes, and EFS, including on-premises support.",
+   "minutes": 3.8
+  },
+  {
+   "n": 321,
+   "id": "56912511",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating Backup Plan",
+   "seconds": 164,
+   "aiSummary": "Configure an AWS backup plan in the AWS Backup service, setting retention, schedules, and on-demand backups, and assign resources such as S3, RDS, and DynamoDB.",
+   "minutes": 2.7
+  },
+  {
+   "n": 322,
+   "id": "27954068",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 - Versioning",
+   "seconds": 591,
+   "aiSummary": "Explore how S3 versioning preserves multiple object versions, enables retrieval of previous versions, and distinguishes delete markers and permanent deletes to protect data.",
+   "minutes": 9.9
+  },
+  {
+   "n": 323,
+   "id": "53357739",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of S3 Multi-Part Uploads",
+   "seconds": 630,
+   "aiSummary": "Learn how S3 multi-part uploads split large objects into smaller parts, upload in parallel, and reassemble in S3 to improve throughput and resilience against network failures.",
+   "minutes": 10.5
+  },
+  {
+   "n": 324,
+   "id": "53357743",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - S3 Multi-Part Uploads",
+   "seconds": 569,
+   "aiSummary": "Learn to perform s3 multi-part uploads from an ec2 instance, using an iam role, create multipart upload, upload parts, and complete multipart upload to assemble a 300 mb file.",
+   "minutes": 9.5
+  },
+  {
+   "n": 325,
+   "id": "53357745",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Multi-Part Upload Commands",
+   "seconds": 35,
+   "aiSummary": null,
+   "minutes": 0.6
+  },
+  {
+   "n": 326,
+   "id": "27971216",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Event Notification",
+   "seconds": 515,
+   "aiSummary": "Explore how S3 event notification delivers put and other bucket events to Lambda, SQS, or SNS, with a practical setup using an SNS topic and email subscription.",
+   "minutes": 8.6
+  },
+  {
+   "n": 327,
+   "id": "27971222",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Transfer Acceleration",
+   "seconds": 406,
+   "aiSummary": "Discover how S3 transfer acceleration speeds global uploads by routing data through CloudFront edge locations to a central S3 bucket, enabling faster uploads and downloads via the accelerated endpoint.",
+   "minutes": 6.8
+  },
+  {
+   "n": 328,
+   "id": "18196670",
+   "type": "VIDEO_LECTURE",
+   "title": "Range GET in S3",
+   "seconds": 332,
+   "aiSummary": "Open with range get in S3 to download specific byte ranges of an object using the HTTP header, enabling resumable downloads and partial data retrieval when networks falter.",
+   "minutes": 5.5
+  },
+  {
+   "n": 329,
+   "id": "27935430",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Storage Classes",
+   "seconds": 633,
+   "aiSummary": "Explore the basics of S3 storage classes, including S3 standard, S3 standard infrequent access, and S3 Glacier, and compare durability, pricing, and retrieval needs to choose the right storage class.",
+   "minutes": 10.6
+  },
+  {
+   "n": 330,
+   "id": "27935452",
+   "type": "VIDEO_LECTURE",
+   "title": "New S3 Storage Class - Intelligent-Tiering",
+   "seconds": 280,
+   "aiSummary": "Learn how the AWS S3 intelligent-tiering storage class automatically moves data between frequent and infrequent access tiers after 30 consecutive days of no access, and back when accessed, saving costs.",
+   "minutes": 4.7
+  },
+  {
+   "n": 331,
+   "id": "27935556",
+   "type": "VIDEO_LECTURE",
+   "title": "New S3 Storage Class - One Zone-IA",
+   "seconds": 201,
+   "aiSummary": "Learn about one zone infrequent access in S3, a cost-saving storage class that keeps data in a single availability zone and is not replicated across zones, suitable for secondary backups.",
+   "minutes": 3.4
+  },
+  {
+   "n": 332,
+   "id": "27955722",
+   "type": "VIDEO_LECTURE",
+   "title": "New S3 Storage Class - Glacier",
+   "seconds": 281,
+   "aiSummary": "Explore S3 Glacier and Glacier Deep Archive as low-cost archival options with retrieval times from 1–5 minutes to 12–48 hours, guiding data accessibility decisions.",
+   "minutes": 4.7
+  },
+  {
+   "n": 333,
+   "id": "27955644",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Lifecycle Policies",
+   "seconds": 376,
+   "aiSummary": "Explore how S3 lifecycle policies automate transitions from standard to infrequent access and Glacier, optimize storage costs, and optionally delete objects after set periods.",
+   "minutes": 6.3
+  },
+  {
+   "n": 334,
+   "id": "53359201",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Requester Pays - New",
+   "seconds": 393,
+   "aiSummary": "Explore how the S3 requester pays feature shifts data transfer costs to the requester and how to enable it with the requester-payer parameter.",
+   "minutes": 6.6
+  },
+  {
+   "n": 335,
+   "id": "15212070",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Encryption",
+   "seconds": 800,
+   "aiSummary": "Learn how to secure data in S3 using server-side and client-side encryption, covering SSE-S3, SSE-KMS, SSE-C, and client-side options, with key management, AES-256, and default encryption.",
+   "minutes": 13.3
+  },
+  {
+   "n": 336,
+   "id": "27993598",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 - Cross Region Replication",
+   "seconds": 259,
+   "aiSummary": "Explore S3 cross region replication to duplicate data across regions like Mumbai and Singapore, enabled by versioning and an IAM role, demonstrated by creating replication rules and testing object replication.",
+   "minutes": 4.3
+  },
+  {
+   "n": 337,
+   "id": "27993600",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 - Object Lock",
+   "seconds": 535,
+   "aiSummary": null,
+   "minutes": 8.9
+  },
+  {
+   "n": 338,
+   "id": "36498416",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Storage Class Analysis",
+   "seconds": 144,
+   "aiSummary": "Analyze S3 storage class analysis to understand access patterns, decide when to transition data to the right storage class, tune lifecycle policies, and note standard to standard infrequent access recommendations.",
+   "minutes": 2.4
+  },
+  {
+   "n": 339,
+   "id": "36498428",
+   "type": "VIDEO_LECTURE",
+   "title": "Configuring Storage Class Analysis",
+   "seconds": 93,
+   "aiSummary": "Configure storage class analysis for an S3 bucket, apply to all objects on the assets bucket, and note that csv exports are disabled by default for daily analysis.",
+   "minutes": 1.6
+  },
+  {
+   "n": 340,
+   "id": "36579202",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Inventory",
+   "seconds": 231,
+   "aiSummary": "Learn the basics of S3 inventory, generating CSV and Apache-based outputs that list bucket contents and metadata - size, last modified date, storage class, and encryption - on a daily or weekly schedule.",
+   "minutes": 3.9
+  },
+  {
+   "n": 341,
+   "id": "36586168",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Inventory Practical",
+   "seconds": 223,
+   "aiSummary": "Configure S3 inventory by creating a demo config, selecting bucket and path, and setting daily csv reports with size, last modified, then use the manifest to access data.",
+   "minutes": 3.7
+  },
+  {
+   "n": 342,
+   "id": "36579204",
+   "type": "VIDEO_LECTURE",
+   "title": "S3 Batch Operations",
+   "seconds": 385,
+   "aiSummary": "Learn how S3 batch operations manage billions of objects at scale by creating batch jobs from an inventory manifest, applying actions like replace all object tags and ACLs.",
+   "minutes": 6.4
+  },
+  {
+   "n": 343,
+   "id": "8530284",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Storage Gateways",
+   "seconds": 770,
+   "aiSummary": "Demonstrate how storage gateway links on-premise applications to cloud storage via standard protocols like NFS and SMB. Identify file, volume, and tape gateways and how appliances enable S3-backed data access.",
+   "minutes": 12.8
+  },
+  {
+   "n": 344,
+   "id": "51576293",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - S3 File Gateway",
+   "seconds": 452,
+   "aiSummary": "Launch and configure an S3 file gateway in storage gateway, create a file share for an S3 bucket, and mount it on a Linux EC2 instance to test access.",
+   "minutes": 7.5
+  },
+  {
+   "n": 345,
+   "id": "51581015",
+   "type": "VIDEO_LECTURE",
+   "title": "Points to Note - Storage Gateway",
+   "seconds": 203,
+   "aiSummary": "Learn storage gateway basics: cached vs stored volumes, data in s3 with local cache or on-premise with s3 backups and ebs snapshots, plus tape gateway with vtl and glacier archiving.",
+   "minutes": 3.4
+  },
+  {
+   "n": 346,
+   "id": "36186840",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Amazon FSx",
+   "seconds": 577,
+   "aiSummary": "Explore Amazon FSx, a fully managed file system service offering Lustre, Open ZFS, Windows File Server, and ONTAP, with seamless integration to S3 and other AWS services.",
+   "minutes": 9.6
+  },
+  {
+   "n": 347,
+   "id": "36186842",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon FSx for Lustre",
+   "seconds": 472,
+   "aiSummary": "Explore Amazon FSx for Lustre, a fully managed Lustre file system integrated with S3 for import and export, mounted on EC2 for ML, HPC, and big data analytics.",
+   "minutes": 7.9
+  },
+  {
+   "n": 348,
+   "id": "36293510",
+   "type": "VIDEO_LECTURE",
+   "title": "Managing storage capacity for FSx Windows File Server",
+   "seconds": 105,
+   "aiSummary": "Increase FSx Windows File Server storage by adding a larger disk and migrating data in the background, using the update file system command to set the new capacity (increase only).",
+   "minutes": 1.8
+  },
+  {
+   "n": 349,
+   "id": "56912547",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Lake Formation",
+   "seconds": 148,
+   "aiSummary": "Explore how data lakes work and how AWS Lake Formation simplifies building, securing, and managing them on S3. Discover analytics with Athena, Redshift, and EMR.",
+   "minutes": 2.5
+  },
+  {
+   "n": 350,
+   "id": "50752103",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Systems Manager",
+   "seconds": 480,
+   "aiSummary": "Explore AWS Systems Manager as a central command center to manage EC2 fleets with features like run command, patch manager, and inventory.",
+   "minutes": 8
+  },
+  {
+   "n": 351,
+   "id": "50752107",
+   "type": "VIDEO_LECTURE",
+   "title": "Configuring SSM Agent",
+   "seconds": 579,
+   "aiSummary": "Install and run the SSM agent on EC2 instances, attach an IAM role with the Amazon SSM managed instance score policy, and manage via the Systems Manager integrated console.",
+   "minutes": 9.7
+  },
+  {
+   "n": 352,
+   "id": "50752111",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Session Manager",
+   "seconds": 448,
+   "aiSummary": "Explore Session Manager in AWS Systems Manager, showing one-click browser and CLI access to EC2 without open ports or SSH keys, with RBAC and audit logging to CloudWatch and S3.",
+   "minutes": 7.5
+  },
+  {
+   "n": 353,
+   "id": "50752113",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Session Manager",
+   "seconds": 301,
+   "aiSummary": "Practice starting a session to an EC2 instance using the SSM agent, and configure CloudWatch logging for session auditing and command history.",
+   "minutes": 5
+  },
+  {
+   "n": 354,
+   "id": "50776039",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of SSM - Run Command",
+   "seconds": 225,
+   "aiSummary": "Learn how AWS Systems Manager Run Command executes scripts remotely on managed instances without SSH. Target by tags or manually, and run antivirus installs or Ansible playbooks via command documents.",
+   "minutes": 3.8
+  },
+  {
+   "n": 355,
+   "id": "50776043",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Parameter Store",
+   "seconds": 365,
+   "aiSummary": "Explore how parameter store securely stores and manages configuration settings and secrets in a centralized way, using string, string list, and secure string types encrypted with KMS, enabling app-driven lookups.",
+   "minutes": 6.1
+  },
+  {
+   "n": 356,
+   "id": "50776049",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Parameter Store",
+   "seconds": 177,
+   "aiSummary": "Practice creating string and secure string parameters in AWS Parameter Store, learn how KMS encryption works, and how IAM roles on EC2 require decryption permissions.",
+   "minutes": 3
+  },
+  {
+   "n": 357,
+   "id": "50776055",
+   "type": "VIDEO_LECTURE",
+   "title": "Point to Note - Parameter Store",
+   "seconds": 489,
+   "aiSummary": "Explore parameter store tiers, standard and advanced, comparing limits, policies, sharing, and costs; learn to reference, retrieve, and organize parameters using SSM syntax, run commands, and hierarchical paths.",
+   "minutes": 8.2
+  },
+  {
+   "n": 358,
+   "id": "50777981",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of AWS Systems Manager Automation",
+   "seconds": 457,
+   "aiSummary": "Explore AWS Systems Manager automation and its runbooks to automate tasks on EC2, S3, and RDS, including quarantining EC2 instances and creating images. Achieve consistency and scalability with codified workflows.",
+   "minutes": 7.6
+  },
+  {
+   "n": 359,
+   "id": "50777987",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - SSM Automation",
+   "seconds": 173,
+   "aiSummary": "Execute a sample Systems Manager automation runbook to stop an EC2 instance, follow the workflow, and see how targets, IAM roles, and alarms shape automation.",
+   "minutes": 2.9
+  },
+  {
+   "n": 360,
+   "id": "50777995",
+   "type": "VIDEO_LECTURE",
+   "title": "Points to Note - SSM Automation",
+   "seconds": 302,
+   "aiSummary": "Learn AWS SSM automation with runbooks, both AWS managed and custom, to automate tasks like memory dumps and quarantine of EC2 instances via run commands.",
+   "minutes": 5
+  },
+  {
+   "n": 361,
+   "id": "50796321",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Systems Manager - Patch Manager",
+   "seconds": 731,
+   "aiSummary": "Automates patching with AWS Systems Manager Patch Manager, teaching patching basics, baselines, maintenance windows, and scan and install workflows to mitigate vulnerabilities across Windows and Linux systems.",
+   "minutes": 12.2
+  },
+  {
+   "n": 362,
+   "id": "50796315",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Systems Manager - Inventory",
+   "seconds": 250,
+   "aiSummary": "Learn how AWS Systems Manager inventory collects node metadata, including files, applications, services, and Windows registry. Store this data in S3 and query with Athena to pinpoint antivirus gaps.",
+   "minutes": 4.2
+  },
+  {
+   "n": 363,
+   "id": "14707724",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS SAM",
+   "seconds": 656,
+   "aiSummary": "Discover AWS SAM, the serverless application model that translates json or yaml templates into CloudFormation to deploy Lambda functions and API gateway using the SAM CLI.",
+   "minutes": 10.9
+  },
+  {
+   "n": 364,
+   "id": "13992622",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Batch",
+   "seconds": 595,
+   "aiSummary": "Explore how AWS Batch processes batch jobs using ECS, configure container images and resources, set up job queues and definitions, and monitor results in CloudWatch logs.",
+   "minutes": 9.9
+  },
+  {
+   "n": 365,
+   "id": "31833598",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Simple Workflow Service",
+   "seconds": 689,
+   "aiSummary": "Discover how the AWS Simple Workflow Service coordinates distributed components and human activities to orchestrate a workflow, from order verification to payment and shipment.",
+   "minutes": 11.5
+  },
+  {
+   "n": 366,
+   "id": "13992590",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS AppStream 2.0",
+   "seconds": 233,
+   "aiSummary": "Learn how AppStream 2.0 centrally manages desktop apps and securely streams them to any device via browser, enabling vendor demos, trials, and trainings without downloads or installations.",
+   "minutes": 3.9
+  },
+  {
+   "n": 367,
+   "id": "35966102",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS Transfer Family",
+   "seconds": 301,
+   "aiSummary": "Learn how AWS Transfer Family lets legacy apps use SFTP or FTP to upload files to S3, acting as a middleman without maintaining dedicated FTP servers.",
+   "minutes": 5
+  },
+  {
+   "n": 368,
+   "id": "36236950",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Lambda Versioning",
+   "seconds": 155,
+   "aiSummary": "Explore Lambda versioning and how multiple versions host code, dependencies, runtime, and environment variables. Route traffic (e.g., 95%/5%) to test a stage version before promoting to a newer version.",
+   "minutes": 2.6
+  },
+  {
+   "n": 369,
+   "id": "36236952",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating Lambda Versions",
+   "seconds": 102,
+   "aiSummary": "Explore lambda versioning through hands-on practice by creating a function, deploying production and qa versions, publishing new versions with descriptions, and isolating stages with per-version configurations for testing.",
+   "minutes": 1.7
+  },
+  {
+   "n": 370,
+   "id": "36236958",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Lambda Alias",
+   "seconds": 191,
+   "aiSummary": "Learn how a lambda alias acts as a stable pointer to a specific function version, enabling controlled traffic routing and canary testing across versions.",
+   "minutes": 3.2
+  },
+  {
+   "n": 371,
+   "id": "36236966",
+   "type": "VIDEO_LECTURE",
+   "title": "Weighted Alias Practical",
+   "seconds": 110,
+   "aiSummary": "Master lambda alias basics and weighted routing by configuring a demo alias between two versions, Explode code and QR code, with 50/50 traffic and a test function URL.",
+   "minutes": 1.8
+  },
+  {
+   "n": 372,
+   "id": "36293516",
+   "type": "VIDEO_LECTURE",
+   "title": "Lambda Deployment Package",
+   "seconds": 249,
+   "aiSummary": "Learn to build a lambda deployment package that bundles your code with its dependencies. Package options include zip files and container images, illustrated by a Python demo.",
+   "minutes": 4.2
+  },
+  {
+   "n": 373,
+   "id": "36294382",
+   "type": "ARTICLE_LECTURE",
+   "title": "Resource - Deployment Package Example",
+   "seconds": 9,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 374,
+   "id": "36293524",
+   "type": "VIDEO_LECTURE",
+   "title": "Migrating Lambda Function",
+   "seconds": 192,
+   "aiSummary": "Explore migrating a lambda function between accounts or regions by exporting the deployment package to create a new function, or using the same file to migrate code and configuration.",
+   "minutes": 3.2
+  },
+  {
+   "n": 375,
+   "id": "36293520",
+   "type": "VIDEO_LECTURE",
+   "title": "Lambda Concurrency",
+   "seconds": 254,
+   "aiSummary": "Understand how lambda concurrency handles in-flight requests by provisioning separate execution environments for concurrent invocations, with automatic scaling and initialization delays; environments can be reused for subsequent requests.",
+   "minutes": 4.2
+  },
+  {
+   "n": 376,
+   "id": "36293522",
+   "type": "VIDEO_LECTURE",
+   "title": "Reserved vs Provisioned Concurrency",
+   "seconds": 598,
+   "aiSummary": "Understand how reserved concurrency guarantees resources for critical functions and how provisioned concurrency pre initializes environments to reduce cold starts, given a default 1000 regional limit.",
+   "minutes": 10
+  },
+  {
+   "n": 377,
+   "id": "36293528",
+   "type": "VIDEO_LECTURE",
+   "title": "Lambda Shared Layers",
+   "seconds": 254,
+   "aiSummary": "Explore how lambda layers centralize common dependencies across multiple Python lambda functions, reducing deployment size and update time by attaching shared base libraries via layers.",
+   "minutes": 4.2
+  },
+  {
+   "n": 378,
+   "id": "36293530",
+   "type": "VIDEO_LECTURE",
+   "title": "Lambda Layers Practical",
+   "seconds": 362,
+   "aiSummary": "Practice with lambda layers, create a Python function, install libraries in a layer, attach and test with the correct Python runtime, and troubleshoot path issues.",
+   "minutes": 6
+  },
+  {
+   "n": 379,
+   "id": "18169602",
+   "type": "VIDEO_LECTURE",
+   "title": "Connectivity Features of AWS Lambda",
+   "seconds": 401,
+   "aiSummary": "Explore how AWS Lambda connects to internet and VPC resources by attaching the function to a VPC and subnets, leveraging NAT gateways, VPC endpoints for SQS, and IAM role permissions.",
+   "minutes": 6.7
+  },
+  {
+   "n": 380,
+   "id": "50879471",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising - Content Delivery Network (CDN)",
+   "seconds": 851,
+   "aiSummary": "Explore content delivery networks and how edge caching improves performance by serving assets from the cache rather than the origin, while providing ddos protection, web application firewall, and ssl termination.",
+   "minutes": 14.2
+  },
+  {
+   "n": 381,
+   "id": "50879477",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising - Overview of  Amazon CloudFront",
+   "seconds": 568,
+   "aiSummary": "Explore how Amazon CloudFront functions as a content delivery network with diverse origins (S3, load balancers, Lambda, API Gateway, custom origins), edge locations, and security integrations like WAF and Shield.",
+   "minutes": 9.5
+  },
+  {
+   "n": 382,
+   "id": "50879479",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - Amazon CloudFront",
+   "seconds": 357,
+   "aiSummary": "Deploy a CloudFront distribution with an S3 bucket origin, configure bucket access and policy, upload assets, and verify delivery via the distribution domain name.",
+   "minutes": 6
+  },
+  {
+   "n": 383,
+   "id": "50974927",
+   "type": "VIDEO_LECTURE",
+   "title": "CloudFront - Origin Access Control",
+   "seconds": 386,
+   "aiSummary": "Explore how origin access control secures S3 backends behind CloudFront, replacing origin access identity to restrict access to a single CloudFront distribution via bucket policy and private buckets.",
+   "minutes": 6.4
+  },
+  {
+   "n": 384,
+   "id": "50974931",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - CloudFront Origin Access Control",
+   "seconds": 280,
+   "aiSummary": "Set up a CloudFront distribution with origin access control to securely grant S3 GetObject access, automatically create the OAC and bucket policy, and test access with OAC.html.",
+   "minutes": 4.7
+  },
+  {
+   "n": 385,
+   "id": "36104482",
+   "type": "VIDEO_LECTURE",
+   "title": "Custom Error Pages in CloudFront",
+   "seconds": 383,
+   "aiSummary": "Configure custom error pages in CloudFront to replace origin errors with a friendly HTML page stored in S3, and map HTTP status codes as needed.",
+   "minutes": 6.4
+  },
+  {
+   "n": 386,
+   "id": "36104486",
+   "type": "VIDEO_LECTURE",
+   "title": "Multiple Origin Configuration in CloudFront",
+   "seconds": 245,
+   "aiSummary": "Configure multiple origins in CloudFront and route requests by path patterns to EC2 or S3 origins, as shown in the demo with images versus dynamic content.",
+   "minutes": 4.1
+  },
+  {
+   "n": 387,
+   "id": "36104500",
+   "type": "VIDEO_LECTURE",
+   "title": "High-Availability with Origin FailOver",
+   "seconds": 371,
+   "aiSummary": "Configure CloudFront origin failover with a primary EC2 in North Virginia and a backup EC2 in Singapore, enabling automatic failover and routing based on cache hits and misses.",
+   "minutes": 6.2
+  },
+  {
+   "n": 388,
+   "id": "50942813",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of CloudFront Signed URLs",
+   "seconds": 553,
+   "aiSummary": "Explore how CloudFront signed URLs grant secure, temporary access to private S3 content by using a trusted signer's private key to generate per-file links, with signed cookies as an alternative.",
+   "minutes": 9.2
+  },
+  {
+   "n": 389,
+   "id": "50942817",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical - CloudFrong Signed URLs",
+   "seconds": 535,
+   "aiSummary": "Implement signed URLs with CloudFront and an S3 bucket by creating a trusted signer key pair, generating signed URLs, and validating access control.",
+   "minutes": 8.9
+  },
+  {
+   "n": 390,
+   "id": "13992598",
+   "type": "VIDEO_LECTURE",
+   "title": "Lambda@Edge",
+   "seconds": 658,
+   "aiSummary": "Learn how Lambda@Edge runs code at four points—viewer request, origin request, origin response, and viewer response—to customize CloudFront content, perform authentication and authorization checks, route origins, and adjust responses.",
+   "minutes": 11
+  },
+  {
+   "n": 391,
+   "id": "13992608",
+   "type": "VIDEO_LECTURE",
+   "title": "Practical Demo - Lambda@Edge",
+   "seconds": 378,
+   "aiSummary": "See how lambda@edge integrates with CloudFront to rewrite URIs on origin requests and route to control or treatment images based on cookies.",
+   "minutes": 6.3
+  },
+  {
+   "n": 392,
+   "id": "36104504",
+   "type": "VIDEO_LECTURE",
+   "title": "CloudFront Functions",
+   "seconds": 189,
+   "aiSummary": "Learn about cloud front functions, a lightweight lambda edge for JavaScript based, latency sensitive cdn customization that can manipulate requests and responses. See a demo redirect with a 302 response.",
+   "minutes": 3.2
+  },
+  {
+   "n": 393,
+   "id": "36104512",
+   "type": "VIDEO_LECTURE",
+   "title": "Differences - CloudFront Functions vs Lambda@Edge",
+   "seconds": 179,
+   "aiSummary": "Compare cloudfront functions and lambda@edge to pick lightweight, edge-based transformations, noting JavaScript, Node.js, Python support and use cases like header manipulation and URL rewriting.",
+   "minutes": 3
+  },
+  {
+   "n": 394,
+   "id": "36219602",
+   "type": "VIDEO_LECTURE",
+   "title": "Revising the Basics of API",
+   "seconds": 383,
+   "aiSummary": "Learn the basics of an API and how it secures backend access, then see a weather app fetch data via the Open Weather Map API to display forecasts.",
+   "minutes": 6.4
+  },
+  {
+   "n": 395,
+   "id": "36219606",
+   "type": "VIDEO_LECTURE",
+   "title": "Introduction to API Gateway",
+   "seconds": 304,
+   "aiSummary": "Discover how API gateway acts as the front door to backend services, enabling high availability, security, authentication, throttling, logs, and caching.",
+   "minutes": 5.1
+  },
+  {
+   "n": 396,
+   "id": "36219610",
+   "type": "VIDEO_LECTURE",
+   "title": "REST APIs vs HTTP APIs",
+   "seconds": 225,
+   "aiSummary": "Compare REST APIs and HTTP APIs in API Gateway, noting REST APIs offer more features for production with API keys and private endpoints, while HTTP APIs are cheaper and simpler.",
+   "minutes": 3.8
+  },
+  {
+   "n": 397,
+   "id": "36219614",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating HTTP API",
+   "seconds": 104,
+   "aiSummary": "Create an HTTP API with API gateway to invoke a Node.js lambda function, exposing a hello from Lambda endpoint and outlining the simple integration workflow.",
+   "minutes": 1.7
+  },
+  {
+   "n": 398,
+   "id": "36219620",
+   "type": "VIDEO_LECTURE",
+   "title": "Creating REST API",
+   "seconds": 148,
+   "aiSummary": "Create a rest api with api gateway that invokes a backend lambda function; configure a get method and deploy the api to a dev stage with an invoke url.",
+   "minutes": 2.5
+  },
+  {
+   "n": 399,
+   "id": "36219622",
+   "type": "VIDEO_LECTURE",
+   "title": "API Keys and Usage Plans",
+   "seconds": 413,
+   "aiSummary": "Explore how API keys control access to your API via the X API key header, and use usage plans with token bucket algorithm throttling and quotas.",
+   "minutes": 6.9
+  },
+  {
+   "n": 400,
+   "id": "35986340",
+   "type": "VIDEO_LECTURE",
+   "title": "API Gateway Endpoint Types",
+   "seconds": 158,
+   "aiSummary": "Learn the three API gateway endpoint types—edge optimized, regional, and private—and when to use each for global, regional, or VPC access via interface endpoints.",
+   "minutes": 2.6
+  },
+  {
+   "n": 401,
+   "id": "18161312",
+   "type": "VIDEO_LECTURE",
+   "title": "API Gateway Logging",
+   "seconds": 398,
+   "aiSummary": "Explore API gateway logging, including execution and access logs, and learn how these records capture requests, Lambda interactions, latencies, and CloudWatch metrics for troubleshooting and visibility.",
+   "minutes": 6.6
+  },
+  {
+   "n": 402,
+   "id": "35966126",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Comprehend",
+   "seconds": 360,
+   "aiSummary": "Learn how Amazon Comprehend uses machine learning to extract insights from text, analyze sentiment and language, detect PII and entities, and apply its medical feature to health care texts.",
+   "minutes": 6
+  },
+  {
+   "n": 403,
+   "id": "35966132",
+   "type": "ARTICLE_LECTURE",
+   "title": "Document - Comprehend Sample Data",
+   "seconds": 37,
+   "aiSummary": null,
+   "minutes": 0.6
+  },
+  {
+   "n": 404,
+   "id": "35966134",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Translate",
+   "seconds": 137,
+   "aiSummary": "Amazon translate is a neural machine translation service that delivers fast, high-quality, affordable and customizable language translation, integrating with other AWS services to enable real-time chat translation and cross-language conversations.",
+   "minutes": 2.3
+  },
+  {
+   "n": 405,
+   "id": "35966136",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Textract",
+   "seconds": 174,
+   "aiSummary": "Learn how Amazon Textract automatically extracts text, handwriting, and data from scanned documents. The walkthrough shows forms and tables extraction from a vaccination card and notes handwriting challenges.",
+   "minutes": 2.9
+  },
+  {
+   "n": 406,
+   "id": "35966140",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Lex",
+   "seconds": 153,
+   "aiSummary": "Explore Amazon Lex, a fully managed AI service that uses natural language models to build and deploy conversational interfaces, demonstrated with appointment booking and Lambda integration.",
+   "minutes": 2.6
+  },
+  {
+   "n": 407,
+   "id": "35966144",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Transcribe",
+   "seconds": 325,
+   "aiSummary": "Amazon Transcribe uses machine-learning to turn audio into speech-to-text, offering subtitles, real-time transcription, and call analytics with PII redaction and sentiment insights.",
+   "minutes": 5.4
+  },
+  {
+   "n": 408,
+   "id": "35966148",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Kendra",
+   "seconds": 189,
+   "aiSummary": "Amazon Kendra acts as a search service that queries structured and unstructured data from sources like S3, OneDrive, Confluence, and more, using natural language processing to return relevant results.",
+   "minutes": 3.2
+  },
+  {
+   "n": 409,
+   "id": "35966154",
+   "type": "VIDEO_LECTURE",
+   "title": "Amazon Rekognition",
+   "seconds": 352,
+   "aiSummary": "Explore Amazon Rekognition, a deep learning based visual analysis service you can integrate via SDK or CLI to detect objects, scenes, faces, celebrities, text, and compare faces.",
+   "minutes": 5.9
+  },
+  {
+   "n": 410,
+   "id": "54213227",
+   "type": "VIDEO_LECTURE",
+   "title": "Overview of Internet of Things",
+   "seconds": 381,
+   "aiSummary": "Explore the internet of things, a network of smart devices with sensors and software that connect to the internet, exchange data, and face security and privacy challenges.",
+   "minutes": 6.4
+  },
+  {
+   "n": 411,
+   "id": "54213229",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS IoT",
+   "seconds": 562,
+   "aiSummary": "Explore how AWS IoT Core acts as a secure front door for internet of things devices, enabling two-way MQTT communication, topic-based publish-subscribe, and certificate-based authentication to AWS services.",
+   "minutes": 9.4
+  },
+  {
+   "n": 412,
+   "id": "54213231",
+   "type": "VIDEO_LECTURE",
+   "title": "AWS IoT - Device Defender",
+   "seconds": 384,
+   "aiSummary": "Enable AWS IoT Device Defender audit, detection, and mitigation to continuously monitor device fleets, detect anomalies with machine learning, and publish alerts for quick remediation.",
+   "minutes": 6.4
+  },
+  {
+   "n": 413,
+   "id": "32962330",
+   "type": "ARTICLE_LECTURE",
+   "title": "Our Community",
+   "seconds": 12,
+   "aiSummary": null,
+   "minutes": 0.2
+  },
+  {
+   "n": 414,
+   "id": "5774974",
+   "type": "QUIZ",
+   "title": "NEW - Exam Preparation Practice Test - 1",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 415,
+   "id": "5775042",
+   "type": "QUIZ",
+   "title": "NEW - Exam Preparation Practice Test 2",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  },
+  {
+   "n": 416,
+   "id": "5775472",
+   "type": "QUIZ",
+   "title": "NEW - Exam Preparation Practice Test 3",
+   "seconds": 0,
+   "aiSummary": null,
+   "minutes": 0
+  }
+ ]
+}

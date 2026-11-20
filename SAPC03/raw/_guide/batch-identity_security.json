@@ -1,0 +1,376 @@
+[
+  {
+    "target": "q_a63dc54d0590d651b8dad9f3ff11c5b8",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/SubscriptionFilters.html",
+    "note": "\"The subscription filter immediately starts the flow of real-time log data from the chosen log group to your stream\" (Amazon Kinesis Data Streams); the page's examples also show a subscription filter invoking a Lambda function.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_9c042ea403a88bde0bcf4a1a378562d7",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html",
+    "note": "\"Using the awsvpc network mode simplifies container networking, because you have more control over how your applications communicate with each other and other services within your VPCs.\" The task IAM role page states \"The permissions granted in the IAM role are vended to containers running in the task.\"",
+    "confidence": "high"
+  },
+  {
+    "target": "q_2217589e7173f7dcb97fa34b58266d29",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html",
+    "note": "\"You can delete an empty Amazon S3 general purpose bucket.\" A CloudFormation delete therefore fails on a non-empty bucket, so a custom resource must empty it (A) and the role needs s3:DeleteObject (D); there is no CAPABILITY_DELETE_NONEMPTY.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_53980ee0b17eed77e5c9a3faaae2d524",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+    "note": "\"It's a best practice to use multipart upload for objects that are 100 MB or larger instead of uploading them in a single operation.\" Transfer Acceleration + an accelerated presigned endpoint is documented separately on the S3 Transfer Acceleration page.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_9467394de83a1217b277a7ef3adc64c4",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html",
+    "note": "\"By setting up cross-account access in this way, you don't have to create individual IAM users in each account.\" The role lives in the production account (A,C) and the dev-account group assumes it (E).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_4d6e23154593bf3faa732226f99f09c8",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "note": "\"An SCP restricts permissions for IAM users and roles in member accounts, including the member account's root user.\" SCPs are attached to an OU to restrict services/Regions; Consolidated billing is provided by Organizations, and an IAM role in the management account gives finance access to Billing.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_cf69efbf056284bf1229a29d66a677a6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+    "note": "\"Security group referencing When you specify a security group as the source or destination for a rule, the rule affects all instances that are associated with the security groups.\" So the DB SG needs an inbound rule sourcing the EC2 SG (C) and the EC2 SG needs an outbound rule targeting the DB SG (B).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_8c69ff731e49c11f24176bf650deb121",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+    "note": "\"Cross-account access requires permission in the key policy of the KMS key and in an IAM policy in the external user's account.\" So a bucket policy (A), a KMS key-policy grant (C) and a role policy with read+decrypt (F) are required.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_8769ed9f74acb5dd463511fa57cbcd00",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html",
+    "note": "\"Authenticate users through social IdPs, such as Amazon, Facebook, or Google, through the user pools supported by Amazon Cognito.\" An ALB listener rule can require authentication with a Cognito user pool, which supports MFA.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f6a731d00695068ef83a601a91ff464c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html",
+    "note": "Cross-account role assumption requires the trust policy to name the correct principal (the child-account role ARN); \"By setting up cross-account access in this way, you don't have to create individual IAM users in each account.\"",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_5679e3f01c37c2b4c09cd5abf14ee120",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html",
+    "note": "\"Resource control policies (RCPs) are a type of organization policy that you can use to manage permissions in your organization.\" RCPs are attached to the organization root and can condition on aws:PrincipalOrgID; ECR is in the list of services that support RCPs.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_eb38a9dbb9724202c585e5533f99e986",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/launchwizard/latest/userguide/launch-wizard-remote-desktop-gateway.html",
+    "note": "\"RD Gateway uses the Remote Desktop Protocol (RDP) over HTTPS to establish a secure, encrypted connection between remote users and Amazon Elastic Compute Cloud instances running Windows, without needing to configure a virtual private network (VPN).\" The RD Gateway instances are joined to a domain, giving AD-integrated RDP without a VPN.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_117bfcc75f719c743ad7efdc69a64597",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "note": "\"They affect only the member accounts in your organization.\" Because the project account cannot join the organization, an SCP cannot be used; an IAM policy on the developers' roles/groups (D) is the correct control.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_c0fd897e19b4ba4eee869937d21d0625",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html",
+    "note": "\"IAM Access Analyzer reviews your AWS CloudTrail logs and generates a policy template that contains the permissions that the entity used in your specified date range.\"",
+    "confidence": "high"
+  },
+  {
+    "target": "q_10f63cc1782c071c89520624f6090e22",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "note": "A single organization provides a single consolidated bill and can be governed with \"service control policies\"; the docs state \"An SCP restricts permissions for IAM users and roles in member accounts.\"",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_faa4e51d5d2bda9b157acc2515b82f87",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html",
+    "note": "\"An external ID to uniquely associate with the role.\" The external ID prevents the confused-deputy problem for third parties, so the role-based option including the external ID (D) is the most secure.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_1ff404f3beec07bbdf2f1cdadd37bd30",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html",
+    "note": "Secrets Manager access from another account is granted via a resource policy / cross-account role assumption; the docs describe attaching a resource-based policy to a secret to control cross-account access (option B is the assume-role pattern).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_5b0461669b8cd817436c7c042aa2ddf2",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html",
+    "note": "The S3 access-points policy page documents the s3:AccessPointNetworkOrigin condition key (value VPC) and shows an SCP example denying s3:CreateAccessPoint unless network origin is VPC. A root-level SCP enforces it org-wide with least effort.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_61a7b63be38dd4630f7d275903057aeb",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-policies.html",
+    "note": "The resource-policy page shows a resource policy statement \"\\\"Effect\\\": \\\"Deny\\\", \\\"Principal\\\": \\\"*\\\", \\\"Action\\\": \\\"secretsmanager:GetSecretValue\\\"\" to deny all principals. An SCP cannot revoke principals in the external account B, so the resource-policy deny (B) is correct.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_7bd5b7784e219118761f5ad9c43d9192",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_cross-account-with-roles.html",
+    "note": "\"By setting up cross-account access in this way, you don't have to create individual IAM users in each account.\" The management-account user assumes a cross-account role in each member account (D).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_fe7ef237714e27c1461d64c84c49d45e",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html",
+    "note": "\"The user calls one of the AWS STS API operations that support the MFA parameters: AssumeRole or GetSessionToken.\" MFA protection \"is available only with temporary security credentials\", so the CLI must use STS temp credentials (D).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_4c026bc01977312d08d0db844734bb4f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+    "note": "\"A usage plan specifies who can access one or more deployed API stages and methods—and optionally sets the target request rate to start throttling requests.\" Combined with a WAF IP allowlist for the six partner IPs (D).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_eedd30ce0f7d5a75e5b709d8b03f5bc6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html",
+    "note": "\"Client VPN offers the following types of client authentication: Active Directory authentication (user-based)...\" An AD Connector directory provides AD integration and supports MFA, giving the Client VPN endpoint option (B).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_11d866f4f674b5115695b5c494bb8790",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html",
+    "note": "The page documents the s3:AccessPointNetworkOrigin condition key and an SCP that denies s3:CreateAccessPoint unless the network origin is VPC; a root-level SCP (B) is the most operationally efficient org-wide enforcement.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_c0f4d9002ededb1a06f1926a5a26a82f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+    "note": "\"In the role's trust policy, you set the SAML provider as the principal\" (B) and \"The client app calls the AWS STS AssumeRoleWithSAML API, passing the ARN of the SAML provider, the ARN of the role to assume, and the SAML assertion from IdP\" (D); the IdP must define assertions mapping users/groups to roles (F).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_09cbf6524e7e2f2f67cdd1b02eec050f",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html",
+    "note": "\"To implement this kind of fine-grained access control, you write an IAM permissions policy that specifies conditions for accessing security credentials and the associated permissions.\" Role + trust + assume-role across accounts (B) delivers attribute-level access.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_cc791dd0b9ed740a41cad567502f9310",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html",
+    "note": "The page lists \"Cross-account cloning with AWS RAM and Amazon Aurora\" and states \"Creating a clone is faster and more space-efficient than physically copying the data using other techniques, such as restoring a snapshot.\" Sharing the cluster via RAM and granting clone permission (B) minimizes downtime; automated snapshots cannot be shared directly.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_cb9fb59af99e46028368e172916783e2",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+    "note": "\"You can also use IAM Identity Center permission sets to centrally create permissions for common job functions such as admin, provision them across AWS accounts, and assign them to users and groups.\" Combined with Organizations for consolidated billing (A) and connecting IAM Identity Center to Azure AD (C).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_d47b0a6b2d3046629495099cec16459b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+    "note": "\"The organization or account you choose is known as the zone of trust for the analyzer.\" The analyzer monitors all supported resources within the zone of trust; EventBridge delivers findings, and the aws:MultiFactorAuthPresent condition key enforces MFA on role assumption (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_72e88a1cf6c1f0fa6526738d49be9a8c",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/setting_up_delegated_admin.html",
+    "note": "\"The management account user can assign a delegated administrator account only for Systems Manager...\" enabling organization-wide Patch Manager baselines/reporting (F). Amazon Inspector likewise supports a \"delegated administrator\" for org-wide scanning (D), and the account is invited into the organization with an SCP governing tags (A).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_7da431678aa2e3799856381a7feb1e9a",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+    "note": "\"AWS Control Tower orchestrates the capabilities of several other AWS services, including AWS Organizations, AWS Service Catalog, and AWS IAM Identity Center, to build a landing zone...\" IAM Identity Center permission sets assign roles with MFA (D) and Transit Gateway VPC attachments provide the private connectivity (C).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_cf4c88d7d9f944aa09bc9708219b54f6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "note": "\"You can use AWS Budgets to track and take action on your AWS costs and usage.\" and \"you can configure your notifications for 80 percent of your budgeted amount and apply an action.\" Budgets + SNS alert (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_9ae2c37f77383e3334a9bf8ef8e1de98",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+    "note": "\"Tag policies allow you to standardize the tags attached to the AWS resources in your organization's accounts.\" Associating accounts with a new OU (D) lets an SCP and a tag policy be applied centrally; SCPs restrict permissions in member accounts.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_bf927469f143b0f561ce0b24c15b15b4",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+    "note": "\"You can use AWS Budgets to run an action on your behalf when a budget exceeds a certain cost or usage threshold.\" plus an SCP to deny costly services (C); the budget notification path (B) delivers the fixed monthly budget; the alert can drive an SNS topic subscribed by a Lambda function (F).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_71a52589569fd1d75c1a47547568e23a",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "note": "\"If a permission is blocked at any level above the account, either implicitly... or explicitly (by being included in a Deny policy statement), a user or role in the affected account can't use that permission, even if the account administrator attaches the AdministratorAccess IAM policy.\" A root deny cannot be overridden by a child-OU allow, so the root SCP must be moved down to the Production OU (D).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_7f4ce02130a9029f2169b825c62251da",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/designing-control-tower-landing-zone/optional.html",
+    "note": "\"Detect Whether Storage Encryption is Enabled for Amazon RDS Database Instances | Strongly recommended | Detective | ... Identifies unencrypted Amazon RDS instances to mitigate risk of sensitive data exposure.\"",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f0cfb77d1ba2c512e2742878cbf94de5",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "note": "Organizations provides centralized payment with per-account visibility, and \"service control policies\" provide \"a centralized mechanism to control IAM usage\"; \"An SCP restricts permissions for IAM users and roles in member accounts.\" (B,D).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_fd1c3219994ccc8fa40442ba13ab26be",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/config/latest/APIReference/API_PutOrganizationConformancePack.html",
+    "note": "PutOrganizationConformancePack deploys an organization conformance pack to all accounts; the conformance-packs page states \"Custom conformance packs can be deployed to an account and an AWS Region or across an organization in AWS Organizations.\" The pack should contain both the four custom rules and the five managed rules (A,C).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_1bb690720a523f57661059effb27757a",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html",
+    "note": "\"You can store events from an organization in AWS Organizations in an organization event data store, including events from multiple Regions and accounts.\" and \"AWS CloudTrail Lake lets you run SQL-based queries on your events.\" (B).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_989227de506ccd728aced4ef24360265",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/marketplace/latest/buyerguide/it-administrator.html",
+    "note": "\"You grant AWS Identity and Access Management (IAM) permissions to administer your private marketplace by attaching the AWS managed policy: AWSPrivateMarketplaceAdminFullAccess to a user, group, or role.\" Combined with root-level SCPs denying Private Marketplace admin to everyone but procurement-manager-role (C).",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_778bb86c0a0bed634cb850d7e06dafde",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-accounts.html",
+    "note": "\"When you integrate Security Hub CSPM and AWS Organizations, the Organizations management account designates a Security Hub CSPM delegated administrator.\" This gives a centralized view of the security state across the organization (D).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_6da12569d8a88d3ef65e8ef351622c5b",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+    "note": "\"With Firewall Manager, you set up your protections just once and the service automatically applies them across your accounts and resources, even as you add new accounts and resources.\" It manages AWS WAF rules across accounts/OUs with least operational overhead (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_229c76b83237cacb9a40a0160a8e107b",
+    "status": "corrected",
+    "corrected_answer": [
+      "C"
+    ],
+    "source_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-using-ec2-instance-connect.html",
+    "note": "The stored answer letter E is a dump artifact: option E is a rationale paragraph, not a selectable option, and it states the real solution is option C. The docs confirm: \"When you connect to an instance using EC2 Instance Connect, the EC2 Instance Connect API pushes an SSH public key to the instance metadata where it remains for 60 seconds.\" - i.e. option C (EC2 Instance Connect + SendSSHPublicKey, logged in CloudTrail) is correct.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_bdba208b1defad68df43026409a9059e",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+    "note": "\"Multi-Region keys are AWS KMS keys in different AWS Regions that can be used interchangeably\" and \"you can encrypt data in one AWS Region and decrypt it in a different AWS Region without re-encrypting or making a cross-Region call to AWS KMS.\" (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_5879e16cb2f4cfab95c1f6a413c85d74",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-secretsmanager-rotationschedule.html",
+    "note": "\"AWS::SecretsManager::RotationSchedule - Configure the rotation schedule and Lambda rotation function for a secret.\" Secrets Manager with a RotationSchedule resource is the least-overhead CloudFormation-native option (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_b9e3ca5c251936b592ce1f5684f7ba5e",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html",
+    "note": "\"With this authentication method, you don't need to use a password when you connect to a DB cluster.\" IAM database authentication removes stored credentials, and a gateway VPC endpoint keeps S3 traffic off the internet (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_2e08778a0f56a12114756ab7283d7c7d",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "note": "\"Amazon Macie is a data security service that discovers sensitive data by using machine learning and pattern matching, provides visibility into data security risks...\" Macie finds the sensitive buckets; a customer managed key with an administrators-only key policy (C) meets the requiremment that only administrators can access the key.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_c0179efbbf1d0918b1a6e08b97d20bb0",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html",
+    "note": "\"Required permissions : kms:GenerateDataKey (key policy)\". Client-side encryption needs kms:GenerateDataKey to encrypt on upload; getting objects already works (kms:Decrypt present). The printed IAM-policy exhibit is not reproduced in the item, but the docs settle that kms:GenerateDataKey (A) is the action to add.",
+    "confidence": "medium"
+  },
+  {
+    "target": "q_d41f29a071028426b831c37baf26a2e6",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify.html",
+    "note": "\"You can configure a CodeCommit repository so that code pushes or other events trigger actions...\" A CodeCommit trigger can invoke a Lambda function to scan new submissions and remediate (D).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_d32fa36b29f25e690077d57c4f0619f8",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/manage-cross-account.html",
+    "note": "\"Cross-account backup - Allow accounts in your organization to copy backups to other accounts.\" The backups are encrypted with the default RDS KMS key, and the RDS docs state \"Snapshots that have been encrypted with the default AWS KMS key can't be shared\" - so a customer managed key shared with production is required (A).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_a4a7dfd422eec98a579ebbaf1082e931",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+    "note": "\"In Secrets Manager, you can set up automatic rotation for your secrets.\" Storing the credentials in Secrets Manager with rotation and referencing them from Lambda avoids hard-coded credentials (B).",
+    "confidence": "high"
+  },
+  {
+    "target": "q_f4f5214138aa94a57bb8cdbb9d381884",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+    "note": "\"You can configure your AWS account to enforce the encryption of the new EBS volumes and snapshot copies that you create.\" Turning on EBS encryption by default (D) is the least-effort fix.",
+    "confidence": "high"
+  },
+  {
+    "target": "q_1cf70ab97c04441e57b592ce309652a7",
+    "status": "confirmed",
+    "source_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/DBActivityStreams.html",
+    "note": "\"By using Database Activity Streams, you can monitor near real-time streams of database activity.\" Firehose can deliver the stream to S3, and S3 Object Lock compliance mode gives immutability: \"In compliance mode, a protected object version can't be overwritten or deleted by any user, including the root user in your AWS account.\" (A,C).",
+    "confidence": "high"
+  }
+]

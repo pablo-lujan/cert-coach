@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>AWS Snowball Edge device hardware information - AWS Snowball Edge Developer Guide</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="device-differences" /><meta name="default_state" content="device-differences" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.md" title="Markdown version" /><meta name="description" content="Compare the configuration options for Snowball Edge devices, including Snowball Edge storage-optimized and Snowball Edge compute-optimized devices." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Snowball Edge Developer Guide" /><meta name="guide" content="AWS Snowball Edge Developer Guide" /><meta name="abstract" content="Insert abstract text" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/snowball/latest/developer-guide/device-differences.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/snowball/latest/developer-guide/device-differences.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/snowball/latest/developer-guide/device-differences.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/snowball/latest/developer-guide/device-differences.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/snowball/latest/developer-guide/device-differences.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/snowball/latest/developer-guide/device-differences.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/snowball/latest/developer-guide/device-differences.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/snowball/latest/developer-guide/device-differences.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/snowball/latest/developer-guide/device-differences.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/snowball/latest/developer-guide/device-differences.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/snowball/latest/developer-guide/device-differences.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/snowball/latest/developer-guide/device-differences.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/snowball/latest/developer-guide/device-differences.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/snowball/latest/developer-guide/device-differences.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/snowball/latest/developer-guide/device-differences.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/snowball/latest/developer-guide/device-differences.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/snowball/latest/developer-guide/device-differences.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/snowball/latest/developer-guide/device-differences.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/snowball/latest/developer-guide/device-differences.html" hreflang="x-default" /><meta name="feedback-item" content="Snowball" /><meta name="this_doc_product" content="AWS Snowball Edge Developer Guide" /><meta name="this_doc_guide" content="" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'snowball'}"></script><meta id="panorama-serviceSubSection" value="" /><meta id="panorama-serviceConsolePage" value="AWS Snowball Edge device hardware information" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="device-differences.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>AWS Snowball Edge device hardware information - AWS Snowball Edge Developer Guide</title><meta name="pdf" content="/pdfs/snowball/latest/developer-guide/AWSSnowball-dg.pdf#device-differences" /><meta name="rss" content="aws-snowball-edge-developer-guide-updates.rss" /><meta name="forums" content="https://repost.aws/tags/TAaBdMHIR1S8euTXi9xvBpfw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Snowball&amp;topic_url=https://docs.aws.amazon.com/en_us/snowball/latest/developer-guide/device-differences.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/snowball/latest/developer-guide/device-differences.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/snowball/latest/developer-guide/device-differences.html" /><meta name="keywords" content="data transfer,local compute,denied,distrupted,intermittent,limited,ddil,disconnected,hardware,storage,CPU,processor,TB,specs,environment,dimensions" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Snowball Edge",
+        "item" : "https://docs.aws.amazon.com/snowball/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "What is Snowball Edge?",
+        "item" : "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "AWS Snowball Edge device hardware information",
+        "item" : "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/snowball/latest/developer-guide/AWSSnowball-dg.pdf#device-differences" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/snowball/index.html">AWS Snowball Edge</a><a href="whatisedge.html"></a></div><div id="page-toc-src"><a href="#device-options">Device configurations</a><a href="#sbe-specifications">Device specifications</a><a href="#sbe-network-hardware">Supported network hardware</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><awsui-alert class="awsdocs-page-banner awsui-util-mb-l"><p>AWS Snowball Edge is no longer available to new customers. New customers should explore <a href="https://aws.amazon.com/datasync/" rel="noopener noreferrer" target="_blank"><span>AWS DataSync</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for online transfers, <a href="https://aws.amazon.com/data-transfer-terminal/" rel="noopener noreferrer" target="_blank"><span>AWS Data Transfer Terminal</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for
+   secure physical transfers, or AWS Partner solutions. For edge computing, explore <a href="https://aws.amazon.com/outposts/" rel="noopener noreferrer" target="_blank"><span>AWS Outposts</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.
+    </p></awsui-alert><h1 class="topictitle" id="device-differences">AWS Snowball Edge device hardware information</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>All Snowball Edge devices share physical characteristics, like size and weight, but contain different types of hardware to suit their intended use. Devices designed for data transfer are configured with more storage and devices designed for compute are configured with more virtual CPUs and memory. This section provides information about the physical characteristics of Snowball Edge devices, and their compute and storage specifications.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#device-options">Snowball Edge device configurations</a></p></li><li><p><a href="#sbe-specifications">AWS Snowball Edge device specifications</a></p></li><li><p><a href="#sbe-network-hardware">Network hardware supported by Snowball Edge</a></p></li></ul></div>
+        <h2 id="device-options">Snowball Edge device configurations</h2>
+
+        <p>Snowball Edge devices have the following options for device configurations:</p>
+        <div class="itemizedlist">
+            
+             
+            
+             
+
+            
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>Snowball Edge storage-optimized 210 TB</b>
+                    – This Snowball Edge device option has 210 TB of usable storage
+                    capacity.</p>
+            </li><li class="listitem">
+                <p><b>Snowball Edge compute-optimized</b> –
+                    This Snowball Edge device (with AMD EPYC Gen2) has the most compute
+                    functionality, with up to 104 vCPUs, 416 GB of memory, and 28 TB of dedicated
+                    NVMe SSD for compute instances.</p>
+                
+            </li></ul></div>
+
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>When using Amazon S3 compatible storage on Snowball Edge on these devices, usable storage will vary. See <a href="https://docs.aws.amazon.com/snowball/latest/developer-guide/s3compatible-on-snow.html">Using Amazon S3 compatible storage on Snowball Edge on Snowball Edge</a> for storage capacity with Amazon S3 compatible storage on Snowball Edge.</p></div></div>
+
+        <p>For more information about the compute functionality of these three options, see <a href="./using-ec2.html">Using Amazon EC2-compatible compute instances on Snowball Edge</a>. Job creation and disk capacity
+            differences in terabytes are described <a href="https://docs.aws.amazon.com/snowball/latest/api-reference/API_CreateJob.html">here</a>. </p>
+
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>When we refer to <em>Snowball Edge devices</em>, this
+                includes all optional variants of the device. When information applies to one or
+                more specific optional configurations, we mention this
+                explicitly.</p></div></div>
+
+        <p>The following table summarizes the differences between the various device options. For
+            hardware specification information, see <a href="#sbe-specifications">AWS Snowball Edge device specifications</a>.</p>
+        <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+                    <tr>
+                        <th></th>
+                        
+                        <th>Snowball Edge storage-optimized 210 TB</th>
+                        
+                        <th>Snowball Edge compute-optimized with AMD EPYC Gen2 and NVME</th>
+                        
+                    </tr>
+                </thead>
+
+
+                    <tr>
+                        <td tabindex="-1">CPU</td>
+                        
+                        <td tabindex="-1">AMD Rome, 64 cores, 2 GHz</td>
+                        
+                        <td tabindex="-1">AMD Rome, 64 cores, 2 GHz</td>
+                        
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">vCPUs</td>
+                        
+                        <td tabindex="-1">104</td>
+                        
+                        <td tabindex="-1">104</td>
+                        
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Usable memory</td>
+                        
+                        <td tabindex="-1">416 GB</td>
+                        
+                        <td tabindex="-1">416 GB</td>
+                        
+
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Security card</td>
+                        
+                        <td tabindex="-1">Yes</td>
+                        
+                        <td tabindex="-1">Yes</td>
+                        
+                    </tr>
+                    
+                    <tr>
+                        <td tabindex="-1">SSD</td>
+                        
+                        <td tabindex="-1">210 TB NVMe</td>
+                        
+                        <td tabindex="-1">28 TB NVMe</td>
+                        
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Usable HDD</td>
+                        
+                        <td tabindex="-1">Not applicable</td>
+                        
+                        <td tabindex="-1">Not applicable</td>
+                        
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Network interfaces</td>
+                        
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>2x 10 Gbit – RJ45 (one usable)</p>
+                                </li><li class="listitem">
+                                    <p>1x 25 Gbit – SFP28</p>
+                                </li><li class="listitem">
+                                    <p>1x 100 Gbit – QSFP28</p>
+                                </li></ul></div>
+                        </td>
+                        
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>2x 10 Gbit – RJ45 (one usable)</p>
+                                </li><li class="listitem">
+                                    <p>1x 25 Gbit – SFP28</p>
+                                </li><li class="listitem">
+                                    <p>1x 100 Gbit – QSFP28</p>
+                                </li></ul></div>
+                        </td>
+                        
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Physical security features</td>
+                        
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                                
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>Hidden magnetic screws</p>
+                                </li><li class="listitem">
+                                    <p>Intrusion switches</p>
+                                </li><li class="listitem">
+                                    <p>NFC tags</p>
+                                </li><li class="listitem">
+                                    <p>Anti-tamper inserts</p>
+                                </li><li class="listitem">
+                                    <p>Android app for tamper detection</p>
+                                </li><li class="listitem">
+                                    <p>Conformal coating</p>
+                                </li></ul></div>
+                        </td>
+                        
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                                
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>Hidden magnetic screws</p>
+                                </li><li class="listitem">
+                                    <p>Intrusion switches</p>
+                                </li><li class="listitem">
+                                    <p>NFC tags</p>
+                                </li><li class="listitem">
+                                    <p>Anti-tamper inserts</p>
+                                </li><li class="listitem">
+                                    <p>Android app for tamper detection</p>
+                                </li><li class="listitem">
+                                    <p>Conformal coating</p>
+                                </li></ul></div>
+                        </td>
+                        
+                    </tr>
+                </table></div></div>
+
+
+
+     
+        <h2 id="sbe-specifications">AWS Snowball Edge device specifications</h2>
+        <p>In this section, you can find specifications for AWS Snowball Edge device types and the
+            hardware.</p>
+        
+        <div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#specs-storage-optimized-v35s">Snowball Edge Storage Optimized 210 TB specifications</a></p></li><li><p><a href="#sbe-compute-specifications">Snowball Edge Compute Optimized device specifications</a></p></li></ul></div>
+    
+     
+        <h3 id="specs-storage-optimized-v35s">Snowball Edge Storage Optimized 210 TB specifications</h3>
+        
+        <p>The following table contains hardware specifications for Snowball Edge Storage Optimized
+            210 TB devices. </p>
+        <div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Snowball Edge Storage Optimized 210 TB specifications</th>
+                        
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1"><b>Compute and memory
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr><td tabindex="-1">CPU</td>
+                        <td tabindex="-1">104 vCPUs</td>
+                    </tr>
+                    <tr><td tabindex="-1">RAM</td>
+                        <td tabindex="-1">416 GB</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><b>Storage
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">NVME storage capacity</td>
+                        <td tabindex="-1">210 TB usable (for object and NFS data transfer)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">SSD storage capacity</td>
+                        <td tabindex="-1">None</td>
+                    </tr>                  
+                    <tr>
+                        <td tabindex="-1"><b>Power supply
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Power</td>
+                        <td tabindex="-1">In AWS Regions in the US: NEMA 5–15p 100–220 volts. In all AWS
+                            Regions, a power cable is included</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Power consumption</td>
+                        <td tabindex="-1">304 watts for an average use case, though the power supply is rated
+                            for 1200 watts</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Voltage</td>
+                        <td tabindex="-1">100 – 240V AC</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Frequency</td>
+                        <td tabindex="-1">47/63 Hz</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Data and network connections</td>
+                        <td tabindex="-1">
+                            <p>2x 10 Gbit – RJ45 (one usable)</p>
+                            <p>1x 25 Gbit – SFP28</p>
+                            <p>1x 100 Gbit – QSFP28</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Cables</td>
+                        <td tabindex="-1">Each AWS Snowball Edge device ships country-specific power
+                            cables. No other cables or optics are provided. For more information,
+                            see <a href="#sbe-network-hardware">Network hardware supported by Snowball Edge</a>.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Thermal requirements</td>
+                        <td tabindex="-1">AWS Snowball Edge devices are designed for office
+                            operations, and are ideal for data center operations.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Decibel output</td>
+                        <td tabindex="-1">On average, an AWS Snowball Edge device produces 68
+                            decibels of sound, typically quieter than a vacuum cleaner or
+                            living-room music.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><b>Dimensions and weight
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Weight</td>
+                        <td tabindex="-1">49.7 pounds (22.54 Kg)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Height</td>
+                        <td tabindex="-1">15.5 inches (394 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Width</td>
+                        <td tabindex="-1">10.6 inches (265 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Length</td>
+                        <td tabindex="-1">28.3 inches (718 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><b>Environment
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Vibration</td>
+                        <td tabindex="-1">Non-operational use equivalent to ASTM D4169 Truck level I 0.73
+                            GRMS</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Shock</td>
+                        <td tabindex="-1">
+                            <p>Operational use equivalent to 70G (MIL-S-901)</p>
+                            <p>Non-operational use equivalent to 50G (ISTA-3A)</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Altitude</td>
+                        <td tabindex="-1">
+                            <p>Operational use equivalent to 0–3,000 meters (0–10,000
+                                feet)</p>
+                            <p>Non-operational use equivalent to 0–12,000 meters</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Temperature range</td>
+                        <td tabindex="-1">0–30°C (operational)</td>
+                    </tr>
+                </table></div></div>
+        
+        
+     
+    
+     
+        <h3 id="sbe-compute-specifications">Snowball Edge Compute Optimized device specifications</h3>
+        <div class="table-container"><div class="table-contents"><table id="d0e3"><thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Snowball Edge Compute Optimized specifications</th>
+                        
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1"><b>Compute and memory
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr><td tabindex="-1">CPU</td>
+                        <td tabindex="-1">104 vCPUs</td>
+                    </tr>
+                    <tr><td tabindex="-1">RAM</td>
+                        <td tabindex="-1">512 GB RAM (Up to 416 GB RAM - Customer usable)</td>
+                    </tr>
+                    
+                    <tr>
+                        <td tabindex="-1"><b>Storage
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    
+                    <tr><td tabindex="-1">SSD storage capacity</td>
+                        <td tabindex="-1">28 TB NVMe SSD</td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        <td tabindex="-1"><b>Power supply
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Power</td>
+                        <td tabindex="-1">In AWS Regions in the US: NEMA 5–15p 100–220 volts. In all AWS
+                            Regions, a power cable is included</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Power consumption</td>
+                        <td tabindex="-1">304 watts for an average use case, though the power supply is rated
+                            for 1200 watts</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Voltage</td>
+                        <td tabindex="-1">100 – 240V AC</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Frequency</td>
+                        <td tabindex="-1">47/63 Hz</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Data and network connections</td>
+                        <td tabindex="-1">
+                            <p>2x 10 Gbit – RJ45 (one usable)</p>
+                            <p>1x 25 Gbit – SFP28</p>
+                            <p>1x 100 Gbit – QSFP28</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Cables</td>
+                        <td tabindex="-1">Each AWS Snowball Edge device ships country-specific
+                            power cables. No other cables or optics are provided. For more
+                            information, see <a href="#sbe-network-hardware">Network hardware supported by Snowball Edge</a>.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Thermal requirements</td>
+                        <td tabindex="-1">AWS Snowball Edge devices are designed for office
+                            operations, and are ideal for data center operations.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Decibel output</td>
+                        <td tabindex="-1">On average, an AWS Snowball Edge device produces 68
+                            decibels of sound, typically quieter than a vacuum cleaner or
+                            living-room music.</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><b>Dimensions and weight
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Weight</td>
+                        <td tabindex="-1">49.7 pounds (22.54 Kg)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Height</td>
+                        <td tabindex="-1">15.5 inches (394 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Width</td>
+                        <td tabindex="-1">10.6 inches (265 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Length</td>
+                        <td tabindex="-1">28.3 inches (718 mm)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><b>Environment
+                            specifications</b></td>
+                        <td tabindex="-1"></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Vibration</td>
+                        <td tabindex="-1">Non-operational use equivalent to ASTM D4169 Truck level I 0.73
+                            GRMS</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Shock</td>
+                        <td tabindex="-1">
+                            <p>Operational use equivalent to 70G (MIL-S-901)</p>
+                            <p>Non-operational use equivalent to 50G (ISTA-3A)</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Altitude</td>
+                        <td tabindex="-1">
+                            <p>Operational use equivalent to 0–3,000 meters (0–10,000
+                                feet)</p>
+                            <p>Non-operational use equivalent to 0–12,000 meters</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Temperature range</td>
+                        <td tabindex="-1">0–45°C (operational)</td>
+                    </tr>
+                </table></div></div>
+        
+     
+        
+     
+            <h2 id="sbe-network-hardware">Network hardware supported by Snowball Edge</h2>
+            
+            <p>To use the AWS Snowball Edge device, you need your own network cables. For RJ45 cables, there are
+                no specific recommendations. SFP+ and QSFP+ cables and modules from Mellanox and Finisar
+                have been verified to be compatible with the device.</p>
+            
+            <p>After you open the back panel of the AWS Snowball Edge device, you see the network ports similar
+                to the ports shown in the following screenshot.</p>
+            
+            
+            <div class="mediaobject">
+                 
+                    <img src="/images/snowball/latest/developer-guide/images/snowball-edge-back-connectors.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="The available network ports" />
+                 
+                 
+            </div>
+            
+            <p>Only one network interface on the AWS Snowball Edge device can be used at a time. Hence use any
+                one of the ports to support the following network hardware.</p>
+            
+             
+                <h6 class="awsdocs-block-title">SFP</h6>
+                <p>This port provides a 10G/25G SFP28 interface compatible with SFP28 and SFP+
+                    transceiver modules and direct-attach copper (DAC) cables. You need to provide your
+                    own transceivers or DAC cables.</p>
+             
+            <div class="itemizedlist">
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>For 10G operation, you can use any SFP+ option. Examples include:</p>
+                    <div class="itemizedlist">
+                         
+                         
+                         
+                    <ul class="itemizedlist"><li class="listitem">
+                            <p>10Gbase-LR (single mode fiber) transceiver</p>
+                        </li><li class="listitem">
+                            <p>10Gbase-SR (multi-mode fiber) transceiver</p>
+                        </li><li class="listitem">
+                            <p>SFP+ DAC cable</p>
+                        </li></ul></div>
+                </li><li class="listitem">
+                    <p>For 25G operation, you can use any SFP28 option. Examples include:</p>
+                    <div class="itemizedlist">
+                         
+                         
+                         
+                    <ul class="itemizedlist"><li class="listitem">
+                            <p>25Gbase-LR (single mode fiber) transceiver</p>
+                        </li><li class="listitem">
+                            <p>25Gbase-SR (multi-mode fiber) transceiver</p>
+                        </li><li class="listitem">
+                            <p>SFP28 DAC cable</p>
+                        </li></ul></div>
+                </li></ul></div>
+            
+            <div class="mediaobject">
+                 
+                    <img src="/images/snowball/latest/developer-guide/images/sfp.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="SFP+ Copper" />
+                 
+                 
+            </div>
+            
+            
+             
+                <h6 class="awsdocs-block-title">QSFP</h6>
+                <p>This port provides a 40G QSFP+ interface on storage optimized devices and a
+                    40/50/100G QSFP+ interface on compute optimized devices. Both are compatible with
+                    QSFP+ transceiver modules and DAC cables. You need to provide your own transceivers
+                    or DAC cables. Examples include the following:</p>
+             
+            <div class="itemizedlist">
+                 
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>40Gbase-LR4 (single mode fiber) transceiver</p>
+                </li><li class="listitem">
+                    <p>40Gbase-SR4 (multi-mode fiber) transceiver</p>
+                </li><li class="listitem">
+                    <p>QSFP+ DAC</p>
+                </li></ul></div>
+            
+            <div class="mediaobject">
+                 
+                    <img src="/images/snowball/latest/developer-guide/images/qsfp.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="QSFP+" />
+                 
+                 
+            </div>
+            
+             
+                <h6 class="awsdocs-block-title">RJ45</h6>
+                <p>This port provides 1Gbase-TX/10Gbase-TX operation. It is connected via UTP cable
+                    terminated with a RJ45 connector. Snowball Edge devices have two RJ45
+                    ports. Choose one port to use.</p>
+             
+            <p>1G operation is indicated by a blinking amber light. 1G operation is not recommended
+                for large-scale data transfers to the Snowball Edge device, as it dramatically
+                increases the time it takes to transfer data.</p>
+            
+            <p>10G operation is indicated by a blinking green light. It requires a Cat6A UTP cable
+                with a maximum operating distance of 180 feet (55 meters).</p>
+            
+            <div class="mediaobject">
+                 
+                    <img src="/images/snowball/latest/developer-guide/images/rj45.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="RJ45" />
+                 
+                 
+            </div>
+            
+        <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./whatisedge.html">What is Snowball Edge?</div><div id="next" class="next-link" accesskey="n" href="./snowball-prereqs.html">Prerequisites for using Snowball Edge</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Snowball&amp;topic_url=https://docs.aws.amazon.com/en_us/snowball/latest/developer-guide/device-differences.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Snowball&amp;topic_url=https://docs.aws.amazon.com/en_us/snowball/latest/developer-guide/device-differences.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

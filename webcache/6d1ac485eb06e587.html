@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Configuring IAM policies for using access points - Amazon Simple Storage Service</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="access-points-policies" /><meta name="default_state" content="access-points-policies" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.md" title="Markdown version" /><meta name="description" content="Configure IAM policies to use Amazon S3 access points." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Simple Storage Service" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Learn how to use Amazon Simple Storage Service (Amazon S3) to store and retrieve any amount of data from anywhere. This guide explains Amazon S3 concepts, such as buckets, objects, and related configurations, and includes code examples for common operations." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonS3/latest/userguide/access-points-policies.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonS3/latest/userguide/access-points-policies.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonS3/latest/userguide/access-points-policies.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonS3/latest/userguide/access-points-policies.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonS3/latest/userguide/access-points-policies.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonS3/latest/userguide/access-points-policies.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonS3/latest/userguide/access-points-policies.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonS3/latest/userguide/access-points-policies.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonS3/latest/userguide/access-points-policies.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonS3/latest/userguide/access-points-policies.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonS3/latest/userguide/access-points-policies.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonS3/latest/userguide/access-points-policies.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/access-points-policies.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/access-points-policies.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonS3/latest/userguide/access-points-policies.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonS3/latest/userguide/access-points-policies.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonS3/latest/userguide/access-points-policies.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonS3/latest/userguide/access-points-policies.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-policies.html" hreflang="x-default" /><meta name="feedback-item" content="S3" /><meta name="this_doc_product" content="Amazon Simple Storage Service" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'s3'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Configuring IAM policies for using access points" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="access-points-policies.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Configuring IAM policies for using access points - Amazon Simple Storage Service</title><meta name="pdf" content="/pdfs/AmazonS3/latest/userguide/s3-userguide.pdf#access-points-policies" /><meta name="rss" content="s3-userguide-rss-updates.rss" /><meta name="forums" content="https://repost.aws/tags/TADSTjraA0Q4-a1dxk6eUYaw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=S3&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonS3/latest/userguide/access-points-policies.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonS3/latest/userguide/access-points-policies.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonS3/latest/userguide/access-points-policies.html" /><meta name="keywords" content="S3,Amazon S3,S3 User Guide,Amazon S3 User Guide,Amazon User Guide,s3 bucket,s3 object,cloud storage,data storage,What is an access points,access points for managing datasets,Sharing datasets with access points,Access points access policy,IAM identities in access points" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon Simple Storage Service (S3)",
+        "item" : "https://docs.aws.amazon.com/s3/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/AmazonS3/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Access control in Amazon S3",
+        "item" : "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Managing access to shared datasets with access points",
+        "item" : "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Configuring IAM policies for using access points",
+        "item" : "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonS3/latest/userguide/s3-userguide.pdf#access-points-policies" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/s3/index.html">Amazon Simple Storage Service (S3)</a><a href="Welcome.html">User Guide</a></div><div id="page-toc-src"><a href="#access-points-policy-examples">Policy examples for access points</a><a href="#access-points-condition-keys">Condition keys</a><a href="#access-points-delegating-control">Delegating access control to access points</a><a href="#access-points-cross-account">Granting permissions for cross-account access points</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="access-points-policies">Configuring IAM policies for using access points</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Amazon S3 access points support AWS Identity and Access Management (IAM) resource policies that allow you to control the use
+        of the access point by resource, user, or other conditions. For an application or user to be able to
+        access objects through an access point, both the access point and the underlying bucket or Amazon FSx file system must permit the
+        request.</p><div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Restrictions that you include in an access point policy apply only to requests made through
+            that access point. Attaching an access point to a bucket does not change
+            underlying resource's behavior. All existing operations against the bucket not
+            made through your access point will continue to work as before. </p></div></div><p>When you're using IAM resource policies, make sure to resolve security warnings, errors,
+        general warnings, and suggestions from AWS Identity and Access Management Access Analyzer before you save your policy.
+        IAM Access Analyzer runs policy checks to validate your policy against IAM <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html">policy grammar</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">best practices</a>. These checks generate
+        findings and provide recommendations to help you author policies that are functional and
+        conform to security best practices. </p><p>To learn more about validating policies by using IAM Access Analyzer, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html">IAM Access Analyzer policy
+            validation</a> in the <em>IAM User Guide</em>. To view a
+        list of the warnings, errors, and suggestions that are returned by IAM Access Analyzer, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html">IAM Access Analyzer policy
+            check reference</a>.</p>
+        <h2 id="access-points-policy-examples">Policy examples for access points</h2>
+        <p>The following examples demonstrate how to create IAM policies to control requests
+            made through an access point.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Permissions granted in an access point policy are effective only if the underlying bucket
+                also allows the same access. You can accomplish this in two ways:</p><div class="orderedlist">
+                 
+                 
+            <ol><li>
+                    <p><b>(Recommended)</b> Delegate access control
+                        from the bucket to the access point, as described in <a href="#access-points-delegating-control">Delegating access control to access points</a>.</p>
+                </li><li>
+                    <p>Add the same permissions contained in the access point policy to the underlying
+                        bucket's policy. The Example 1 access point policy example demonstrates how to
+                        modify the underlying bucket policy to allow the necessary access.</p>
+                </li></ol></div></div></div>
+        <div class="example"><h6 class="awsdocs-block-title">Example 1 – Access point policy grant</h6><div class="example-contents"><p>The following access point policy grants IAM user
+                    <code class="code"><code class="replaceable">Jane</code></code> in account
+                        <code class="code"><code class="replaceable">123456789012</code></code> permissions to
+                    <code class="code">GET</code> and <code class="code">PUT</code> objects with the prefix
+                        <code class="code"><code class="replaceable">Jane/</code></code> through the access point
+                        <code class="replaceable"><code class="code">my-access-point</code></code> in account
+                        <code class="replaceable"><code class="code">123456789012</code></code>.</p><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="e5e0873df6bbc3f985e5bfc566f6bcf58d8398d7825564ba318382f14a99c7dc"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal": <span>{</span>
+            "AWS": "arn:aws:iam::<code class="replaceable">123456789012</code>:user/<code class="replaceable">Jane</code>"
+        },
+        "Action": ["s3:GetObject", "s3:PutObject"],
+        "Resource": "arn:aws:s3:<code class="replaceable">us-west-2</code>:<code class="replaceable">123456789012</code>:accesspoint/<code class="replaceable">my-access-point</code>/object/<code class="replaceable">Jane/</code>*"
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>For the access point policy to effectively grant access to
+                    <code class="replaceable"><code class="code">Jane</code></code>, the underlying bucket must also
+                allow the same access to <code class="replaceable"><code class="code">Jane</code></code>. You can
+                delegate access control from the bucket to the access point as described in <a href="#access-points-delegating-control">Delegating access control to access points</a>. Or, you can add the
+                following policy to the underlying bucket to grant the necessary permissions to
+                Jane. Note that the <code class="code">Resource</code> entry differs between the access point and bucket
+                policies. </p><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="2f4a587228149ecec89ee251b42878ca7cfaa0a0eb5d4e6a70472020616df43d"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal": <span>{</span>
+            "AWS": "arn:aws:iam::<code class="replaceable">123456789012</code>:user/<code class="replaceable">Jane</code>"
+        },
+        "Action": ["s3:GetObject", "s3:PutObject"],
+        "Resource": "arn:aws:s3:::<code class="replaceable">amzn-s3-demo-bucket1</code>/<code class="replaceable">Jane/</code>*"
+    }]    
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+        <div class="example"><h6 class="awsdocs-block-title">Example 2 – Access point policy with tag condition</h6><div class="example-contents"><p>The following access point policy grants IAM user
+                    <code class="replaceable"><code class="code">Mateo</code></code> in account
+                        <code class="replaceable"><code class="code">123456789012</code></code> permissions to
+                    <code class="code">GET</code> objects through the access point
+                        <code class="replaceable"><code class="code">my-access-point</code></code> in the account
+                        <code class="replaceable"><code class="code">123456789012</code></code> that have the tag key
+                        <code class="replaceable"><code class="code">data</code></code> set with a value of
+                        <code class="replaceable"><code class="code">finance</code></code>.</p><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="d1494190bf34b379e52a9d607e3926cb5de45dfcb75e92d191265dfc114ed76f"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal": <span>{</span>
+            "AWS": "arn:aws:iam::<code class="replaceable">123456789012</code>:user/<code class="replaceable">Mateo</code>"
+        },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:<code class="replaceable">us-west-2</code>:<code class="replaceable">123456789012</code>:accesspoint/<code class="replaceable">my-access-point</code>/object/*",
+        "Condition": <span>{</span>
+            "StringEquals": <span>{</span>
+                "s3:ExistingObjectTag/<code class="replaceable">data</code>": "<code class="replaceable">finance</code>"
+            }
+        }
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+        <div class="example"><h6 class="awsdocs-block-title">Example 3 – Access point policy that allows bucket listing</h6><div class="example-contents"><p>The following access point policy allows IAM user <code class="code">Arnav</code> in the account
+                        <code class="replaceable"><code class="code">123456789012</code></code> permission to view the
+                objects contained in the bucket underlying the access point
+                        <code class="replaceable"><code class="code">my-access-point</code></code> in the account
+                        <code class="replaceable"><code class="code">123456789012</code></code>.</p><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="edf0e25cead5dff9db7d01a37a88312876f67913ed25f5fc08d8cb88f887cd0a"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal": <span>{</span>
+            "AWS": "arn:aws:iam::<code class="replaceable">123456789012</code>:user/<code class="replaceable">Arnav</code>"
+        },
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:<code class="replaceable">us-west-2</code>:<code class="replaceable">123456789012</code>:accesspoint/<code class="replaceable">my-access-point</code>"
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+        <div class="example"><h6 class="awsdocs-block-title">Example 4 – Service control policy</h6><div class="example-contents"><p>The following service control policy requires all new access points to be created with a
+                virtual private cloud (VPC) network origin. With this policy in place, users in your
+                organization can't create new access points that are accessible from the internet.</p><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="c62a7dc6ef9cc9054f24d6c05290c33bef61818f82629ee2f35100869d5024e9"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+    <span>{</span>
+        "Effect": "Deny",
+        "Action": "s3:CreateAccessPoint",
+        "Resource": "*",
+        "Condition": <span>{</span>
+            "StringNotEquals": <span>{</span>
+                "s3:AccessPointNetworkOrigin": "VPC"
+            }
+        }
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+        <div class="example"><h6 class="awsdocs-block-title">Example 5 – Bucket policy to limit S3 operations to VPC network origins</h6><div class="example-contents"><p>The following bucket policy limits access to all S3 object operations for the
+                bucket <code class="code"><code class="replaceable">amzn-s3-demo-bucket</code></code> to access points with a VPC network origin.</p><div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Before using a statement like the one shown in this example, make sure that
+                    you don't need to use features that aren't supported by access points, such as
+                    Cross-Region Replication.</p></div></div><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="c0b4c857a3f161e6c0e3b7b8237b2e9907a9861f7daf8f481d9261304091c453"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement": [
+        <span>{</span>
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": [
+                "s3:AbortMultipartUpload",
+                "s3:BypassGovernanceRetention",
+                "s3:DeleteObject",
+                "s3:DeleteObjectTagging",
+                "s3:DeleteObjectVersion",
+                "s3:DeleteObjectVersionTagging",
+                "s3:GetObject",
+                "s3:GetObjectAcl",
+                "s3:GetObjectLegalHold",
+                "s3:GetObjectRetention",
+                "s3:GetObjectTagging",
+                "s3:GetObjectVersion",
+                "s3:GetObjectVersionAcl",
+                "s3:GetObjectVersionTagging",
+                "s3:ListMultipartUploadParts",
+                "s3:PutObject",
+                "s3:PutObjectAcl",
+                "s3:PutObjectLegalHold",
+                "s3:PutObjectRetention",
+                "s3:PutObjectTagging",
+                "s3:PutObjectVersionAcl",
+                "s3:PutObjectVersionTagging",
+                "s3:RestoreObject"
+            ],
+            "Resource": "arn:aws:s3:::amzn-s3-demo-bucket/*",
+            "Condition": <span>{</span>
+                "StringNotEquals": <span>{</span>
+                    "s3:AccessPointNetworkOrigin": "VPC"
+                }
+            }
+        }
+    ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+     
+        <h2 id="access-points-condition-keys">Condition keys</h2>
+        <p>S3 access points have condition keys that you can use in IAM policies to control access to
+            your resources. The following condition keys represent only part of an IAM policy. For
+            full policy examples, see <a href="#access-points-policy-examples">Policy examples for access points</a>, <a href="#access-points-delegating-control">Delegating access control to access points</a>, and <a href="#access-points-cross-account">Granting permissions for cross-account access points</a>.</p>
+        <div class="variablelist">
+             
+             
+             
+        <dl>
+                <dt><span class="term"><b><code class="code">s3:DataAccessPointArn</code></b></span></dt>
+                <dd>
+                    <p>This example shows a string that you can use to match on an access point ARN. The
+                        following example matches all access points for AWS account
+                                <code class="replaceable"><code class="code">123456789012</code></code> in Region
+                                <code class="replaceable"><code class="code">us-west-2</code></code>:</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">"Condition" : <span>{</span>
+    "StringLike": <span>{</span>
+        "s3:DataAccessPointArn": "arn:aws:s3:<code class="replaceable">us-west-2</code>:<code class="replaceable">123456789012</code>:accesspoint/*"
+    }
+}</code></pre>
+                </dd>
+             
+                <dt><span class="term"><b><code class="code">s3:DataAccessPointAccount</code></b></span></dt>
+                <dd>
+                    <p>This example shows a string operator that you can use to match on the
+                        account ID of the owner of an access point. The following example matches all access points
+                        that are owned by the AWS account
+                            <code class="replaceable"><code class="code">123456789012</code></code>.</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">"Condition" : <span>{</span>
+    "StringEquals": <span>{</span>
+        "s3:DataAccessPointAccount": "<code class="replaceable">123456789012</code>"
+    }
+}</code></pre>
+                </dd>
+             
+                <dt><span class="term"><b><code class="code">s3:AccessPointNetworkOrigin</code></b></span></dt>
+                <dd>
+                    <p>This example shows a string operator that you can use to match on the
+                        network origin, either <code class="code">Internet</code> or <code class="code">VPC</code>. The
+                        following example matches only access points with a VPC origin.</p>
+                    <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (none)--><code class="nohighlight">"Condition" : <span>{</span>
+    "StringEquals": <span>{</span>
+        "s3:AccessPointNetworkOrigin": "VPC"
+    }
+}</code></pre>
+                </dd>
+            </dl></div>
+        <p>For more information about using condition keys with Amazon S3, see <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazons3.html">
+            Actions, resources, and condition keys for Amazon S3</a> in the <em>Service Authorization 
+                Reference</em>.</p>
+        <p>For more information about the permissions to S3 API operations by S3 resource types, see <a href="./using-with-s3-policy-actions.html">Required permissions for Amazon S3 API operations</a>.</p>
+        
+     
+        <h2 id="access-points-delegating-control">Delegating access control to access points</h2>
+        <p>You can delegate access control for a bucket to the bucket's access points. The following
+            example bucket policy allows full access to all access points that are owned by the bucket
+            owner's account. Thus, all access to this bucket is controlled by the policies attached
+            to its access points. We recommend configuring your buckets this way for all use cases that
+            don't require direct access to the bucket.</p>
+        <div class="example"><h6 class="awsdocs-block-title">Example 6 – Bucket policy that delegates access control to access points</h6><div class="example-contents"><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="c79ec658883bd5330242c2792ac9510d7bdb64df48020c2c3bfca992df7b5383"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement" : [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal" : <span>{</span> "AWS": "*" },
+        "Action" : "*",
+        "Resource" : [ "arn:aws:s3:::<code class="replaceable">amzn-s3-demo-bucket</code>", "arn:aws:s3:::<code class="replaceable">amzn-s3-demo-bucket</code>/*"],
+        "Condition": <span>{</span>
+            "StringEquals" : <span>{</span> "s3:DataAccessPointAccount" : "<code class="replaceable">111122223333</code>" }
+        }
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs></div></div>
+     
+        <h2 id="access-points-cross-account">Granting permissions for cross-account access points</h2>
+        <p>To create an access point to a bucket that's owned by another account, you must first create
+            the access point by specifying the bucket name and account owner ID. Then, the bucket owner must
+            update the bucket policy to authorize requests from the access point. Creating an access point is
+            similar to creating a DNS CNAME in that the access point doesn't provide access to the bucket
+            contents. All bucket access is controlled by the bucket policy. The following example
+            bucket policy allows <code class="code">GET</code> and <code class="code">LIST</code> requests on the bucket from
+            an access point that's owned by a trusted AWS account.</p>
+        <p>Replace <code class="replaceable">Bucket ARN</code> with the ARN of the bucket.</p>
+        <div class="example"><h6 class="awsdocs-block-title">Example 7 – Bucket policy delegating permissions to another AWS account</h6><div class="example-contents"><awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="23b285e4f21a7df66708e99b48633fec31df65ac4eee759f7d354a6bcb52e805"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+    "Version":"2012-10-17",
+    "Statement" : [
+    <span>{</span>
+        "Effect": "Allow",
+        "Principal" : <span>{</span> "AWS": "*" },
+        "Action" : ["s3:GetObject","s3:ListBucket"],
+        "Resource" : ["<code class="replaceable">arn:aws:s3:::amzn-s3-demo-bucket</code>", "<code class="replaceable">arn:aws:s3:::amzn-s3-demo-bucket/*</code>"],
+        "Condition": <span>{</span>
+            "StringEquals" : <span>{</span> "s3:DataAccessPointAccount" : "<code class="replaceable">Access point owner's account ID</code>" }
+        }
+    }]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs><div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Cross-account access points are only available for access points attached to S3 buckets.
+                You cannot attach an access point to a volume on an Amazon FSx file system owned by another AWS account.</p></div></div></div></div>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./access-points-service-api-support.html">Access point compatibility</div><div id="next" class="next-link" accesskey="n" href="./access-points-monitoring-logging.html">Monitoring and logging</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=S3&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonS3/latest/userguide/access-points-policies.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=S3&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonS3/latest/userguide/access-points-policies.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

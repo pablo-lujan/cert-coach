@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Create a VPC peering connection - Amazon Virtual Private Cloud</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="create-vpc-peering-connection" /><meta name="default_state" content="create-vpc-peering-connection" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.md" title="Markdown version" /><meta name="description" content="Create a VPC peering connection between VPCs in the same Region or different Regions, and in the same account or different accounts." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Virtual Private Cloud" /><meta name="guide" content="VPC Peering" /><meta name="abstract" content="Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud. Use Amazon VPC to launch AWS resources into a virtual network that is a logically isolated section of the AWS cloud." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html" hreflang="x-default" /><meta name="feedback-item" content="VPC" /><meta name="this_doc_product" content="Amazon Virtual Private Cloud" /><meta name="this_doc_guide" content="VPC Peering" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'vpc'}"></script><meta id="panorama-serviceSubSection" value="VPC Peering" /><meta id="panorama-serviceConsolePage" value="Create a VPC peering connection" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="create-vpc-peering-connection.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Create a VPC peering connection - Amazon Virtual Private Cloud</title><meta name="pdf" content="/pdfs/vpc/latest/peering/vpc-pg.pdf#create-vpc-peering-connection" /><meta name="forums" content="https://repost.aws/tags/TATGuEiYydTVCPMhSnXFN6gA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/create-vpc-peering-connection.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/create-vpc-peering-connection.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/create-vpc-peering-connection.html" /><meta name="keywords" content="create VPC peering connection,accept VPC peering connection,reject VPC peering connection,view VPC peering connection,modify VPC peering connection,delete VPC peering connection,create peering connection" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon VPC",
+        "item" : "https://docs.aws.amazon.com/vpc/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "VPC Peering",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/peering"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "VPC peering connections",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/peering/working-with-vpc-peering.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Create a VPC peering connection",
+        "item" : "https://docs.aws.amazon.com/vpc/latest/peering/working-with-vpc-peering.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/vpc/latest/peering/vpc-pg.pdf#create-vpc-peering-connection" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/vpc/index.html">Amazon VPC</a><a href="what-is-vpc-peering.html">VPC Peering</a></div><div id="page-toc-src"><a href="#vpc-peering-connection-prerequisites">Prerequisites</a><a href="#create-vpc-peering-connection-console">Create a peering connection using the console</a><a href="#create-vpc-peering-connection-command-line">Create a peering connection using the command line</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="create-vpc-peering-connection">Create a VPC peering connection</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>To create a VPC peering connection, first create a request to peer with another VPC. 
+  		To activate the request, the owner of the accepter VPC must accept the request.
+  		The following peering connections are supported:</p><div class="itemizedlist">
+  		 
+  		 
+  		 
+  		 
+  	<ul class="itemizedlist"><li class="listitem"><p>Between VPCs in the same account and Region</p></li><li class="listitem"><p>Between VPCs in the same account and different Regions</p></li><li class="listitem"><p>Between VPCs in different accounts and the same Region</p></li><li class="listitem"><p>Between VPCs in different accounts and Regions</p></li></ul></div><p>For an inter-Region VPC peering connection, the request must be made from the Region 
+  		of the requester VPC, and the request must be accepted from the Region of the accepter VPC. 
+  		For more information, see <a href="./accept-vpc-peering-connection.html">Accept or reject a VPC peering connection</a>.</p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Tasks</h2><ul><li><p><a href="#vpc-peering-connection-prerequisites">Prerequisites</a></p></li><li><p><a href="#create-vpc-peering-connection-console">Create a peering connection using the console</a></p></li><li><p><a href="#create-vpc-peering-connection-command-line">Create a peering connection using the command line</a></p></li></ul></div>
+  		<h2 id="vpc-peering-connection-prerequisites">Prerequisites</h2>
+  		<div class="itemizedlist">
+  			 
+  			 
+  		<ul class="itemizedlist"><li class="listitem">
+  				<p>Review the <a href="./vpc-peering-basics.html#vpc-peering-limitations">limitations</a> 
+  					for VPC peering connections.</p>
+  			</li><li class="listitem">
+  				<p>Ensure that the VPCs do not have overlapping IPv4 CIDR blocks. If they overlap, 
+  					the status of the VPC peering connection immediately goes to <code class="code">failed</code>. 
+  					This limitation applies even if the VPCs have unique IPv6 CIDR blocks.</p>
+  			</li></ul></div>
+  	 
+  		<h2 id="create-vpc-peering-connection-console">Create a peering connection using the console</h2>
+  		<p>Use the following procedure to create a VPC peering connection.</p>
+  		<div class="procedure"><h6 class="awsdocs-block-title">To create a peering connection using the console</h6><ol><li><p>Open the Amazon VPC console at
+         <a href="https://console.aws.amazon.com/vpc/" rel="noopener noreferrer" target="_blank"><span>https://console.aws.amazon.com/vpc/</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p></li><li>
+  				<p>In the navigation pane, choose <b>Peering connections</b>.</p>
+  			</li><li>
+  				<p>Choose <b>Create peering connection</b>.</p>
+  			</li><li>
+  				<p>(Optional) For <b>Name</b>, specify a name the VPC peering connection.
+  					This creates a tag with a key of Name and the value that you
+  					specify.</p>
+  			</li><li>
+  				<p>For <b>VPC ID (Requester)</b>, select a VPC from the current account.</p>
+  			</li><li>
+  				<p>Under <b>Select another VPC to peer with</b>, do the following:</p>
+  				<ol><li>
+  						<p>For <b>Account</b>, to peer with a VPC in another account, choose 
+  							<b>Another account</b> and enter the account ID . Otherwise, keep 
+  							<b>My account</b>.</p>
+  					</li><li>
+  						<p>For <b>Region</b>, to peer with a VPC in another Region, choose 
+  							<b>Another Region</b> and choose the Region . Otherwise, keep 
+  							<b>This Region</b>.</p>
+  					</li><li>
+  						<p>For <b>VPC ID (Accepter)</b>, select a VPC from the specified
+  							account and Region.</p>
+  					</li></ol>
+  			</li><li>
+  				<p>(Optional) To add a tag, choose <b>Add new tag</b> and
+  					enter the tag key and tag value.</p>
+  			</li><li>
+  				<p>Choose <b>Create peering connection</b>.</p>
+  			</li><li>
+  				<p>The owner of the accepter account must accept the peering connection. For
+  					more information, see <a href="./accept-vpc-peering-connection.html">Accept or reject a VPC peering connection</a>.</p>
+  			</li><li>
+  				<p>Update the route tables for both VPCs to enable communication between them.
+  					For more information, see <a href="./vpc-peering-routing.html">Update your route tables for a VPC peering connection</a>.</p>
+  			</li></ol></div>
+  	 
+		  <h2 id="create-vpc-peering-connection-command-line">Create a peering connection using the command line</h2>						
+          <p>You can create a VPC peering connection using the following commands:</p>
+  		<div class="itemizedlist">
+				 
+				 
+			<ul class="itemizedlist"><li class="listitem">
+					<p><a href="https://docs.aws.amazon.com/cli/latest/reference/ec2/create-vpc-peering-connection.html">create-vpc-peering-connection</a> (AWS CLI)</p>
+				</li><li class="listitem">
+					<p><a href="https://docs.aws.amazon.com/powershell/latest/reference/items/New-EC2VpcPeeringConnection.html">New-EC2VpcPeeringConnection</a> (AWS Tools for Windows PowerShell)</p>
+				</li></ul></div>
+		<awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./working-with-vpc-peering.html">Peering connections</div><div id="next" class="next-link" accesskey="n" href="./accept-vpc-peering-connection.html">Accept or reject</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/create-vpc-peering-connection.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=VPC&amp;topic_url=https://docs.aws.amazon.com/en_us/vpc/latest/peering/create-vpc-peering-connection.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

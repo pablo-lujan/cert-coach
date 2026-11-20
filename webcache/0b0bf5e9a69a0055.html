@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Use Amazon Kinesis Data Streams with interface VPC endpoints - Amazon Kinesis Data Streams</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="vpc" /><meta name="default_state" content="vpc" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.md" title="Markdown version" /><meta name="description" content="Learn how to use Amazon Kinesis Data Streams with interface VPC endpoints." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Kinesis Data Streams" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="This is official Amazon Web Services (AWS) documentation for Amazon Kinesis Data Streams. With Kinesis Data Streams, you can build custom applications that process or analyze streaming data for specialized needs. It can continuously capture and store terabytes of data per hour from hundreds of thousands of sources such as website clickstreams, financial transactions, social media feeds, IT logs, and location-tracking events. With the Kinesis Client Library (KCL), you can build Kinesis applications and use streaming data to power real-time dashboards, generate alerts, implement dynamic pricing and advertising, and more. You can also emit data from Kinesis Data Streams to other AWS services such as Amazon Simple Storage Service (Amazon S3), Amazon Redshift, Amazon EMR, and AWS Lambda. This guide provides a conceptual overview of Kinesis Data Streams and includes detailed instructions for using the service." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/streams/latest/dev/vpc.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/streams/latest/dev/vpc.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/streams/latest/dev/vpc.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/streams/latest/dev/vpc.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/streams/latest/dev/vpc.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/streams/latest/dev/vpc.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/streams/latest/dev/vpc.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/streams/latest/dev/vpc.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/streams/latest/dev/vpc.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/streams/latest/dev/vpc.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/streams/latest/dev/vpc.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/streams/latest/dev/vpc.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/streams/latest/dev/vpc.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/streams/latest/dev/vpc.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/streams/latest/dev/vpc.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/streams/latest/dev/vpc.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/streams/latest/dev/vpc.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/streams/latest/dev/vpc.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/streams/latest/dev/vpc.html" hreflang="x-default" /><meta name="feedback-item" content="Kinesis" /><meta name="this_doc_product" content="Amazon Kinesis Data Streams" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'kinesis'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Use Amazon Kinesis Data Streams with interface VPC endpoints" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="vpc.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Use Amazon Kinesis Data Streams with interface VPC endpoints - Amazon Kinesis Data Streams</title><meta name="pdf" content="/pdfs/streams/latest/dev/kinesis-dg.pdf#vpc" /><meta name="rss" content="aks-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAlPnoAT22TyelcmE8M35_-A" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Kinesis&amp;topic_url=https://docs.aws.amazon.com/en_us/streams/latest/dev/vpc.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/streams/latest/dev/vpc.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/streams/latest/dev/vpc.html" /><meta name="keywords" content="Kinesis,Amazon Kinesis Data Streams,data stream,KPL,KCL,Amazon Kinesis Data Streams Application" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon Kinesis Streams",
+        "item" : "https://docs.aws.amazon.com/kinesis/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/streams/latest/dev"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Security in Amazon Kinesis Data Streams",
+        "item" : "https://docs.aws.amazon.com/streams/latest/dev/security.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Data protection in Amazon Kinesis Data Streams",
+        "item" : "https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Use Amazon Kinesis Data Streams with interface VPC endpoints",
+        "item" : "https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/streams/latest/dev/kinesis-dg.pdf#vpc" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/kinesis/index.html">Amazon Kinesis Streams</a><a href="introduction.html">Developer Guide</a></div><div id="page-toc-src"><a href="#using-interface-vpc-endpoints">Use interface VPC endpoints for Kinesis Data Streams</a><a href="#interface-vpc-endpoints-policies">Control access to VPC endpoints for Kinesis Data Streams</a><a href="#availability">Availability of VPC endpoint policies for Kinesis Data Streams</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="vpc">Use Amazon Kinesis Data Streams with interface VPC endpoints</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>You can use an interface VPC endpoint to prevent traffic between your Amazon VPC and Kinesis Data Streams from
+        leaving the Amazon network. Interface VPC endpoints don't require an internet gateway, NAT
+        device, VPN connection, or Direct Connect connection. Interface VPC endpoints are powered by AWS
+        PrivateLink, an AWS technology that enables private communication between AWS services
+        using an elastic network interface with private IPs in your Amazon VPC. For more information, see
+            <a href="http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Introduction.html">Amazon Virtual Private Cloud</a> and <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#create-interface-endpoint">Interface VPC Endpoints (AWS PrivateLink)</a>. </p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#using-interface-vpc-endpoints">Use interface VPC endpoints for Kinesis Data Streams</a></p></li><li><p><a href="#interface-vpc-endpoints-policies">Control access to VPC endpoints for Kinesis Data Streams</a></p></li><li><p><a href="#availability">Availability of VPC endpoint policies for Kinesis Data Streams</a></p></li></ul></div>
+        <h2 id="using-interface-vpc-endpoints">Use interface VPC endpoints for Kinesis Data Streams</h2>
+        <p>To get started, you do not need to change the settings for your streams, producers, or
+            consumers. Create an interface VPC endpoint for your Kinesis Data Streams to start traffic flowing from
+            and to your Amazon VPC resources through the interface VPC endpoint. FIPS-enabled interface
+            VPC endpoints are available for US Regions. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html#create-interface-endpoint">Creating an Interface Endpoint</a>.</p>
+
+        <p>The Amazon Kinesis Producer Library (KPL) and Kinesis Consumer Library
+            (KCL) call AWS services like Amazon CloudWatch and Amazon DynamoDB using either public
+            endpoints or private interface VPC endpoints, whichever are in use. For example, if your
+            KCL application is running in a VPC with DynamoDB interface with VPC endpoints
+            enabled, calls between DynamoDB and your KCL application flow through the
+            interface VPC endpoint.</p>
+
+        <p>Queue operations are reachable through interface VPC endpoints (AWS PrivateLink),
+            so you can call them without traffic between your Amazon VPC and Kinesis Data Streams leaving the Amazon
+            network. Queue operations use their own endpoint service,
+            <code class="code">com.amazonaws.<code class="replaceable">region</code>.kinesis-queues</code>, or
+            <code class="code">com.amazonaws.<code class="replaceable">region</code>.kinesis-queues-fips</code> for
+            FIPS. To call queue operations from your Amazon VPC, create an interface VPC endpoint for
+            that endpoint service.</p>
+     
+        <h2 id="interface-vpc-endpoints-policies">Control access to VPC endpoints for Kinesis Data Streams</h2>
+        <p>VPC endpoint policies let you control access by either attaching a policy to a VPC
+            endpoint or by using additional fields in a policy that is attached to an IAM user,
+            group, or role to restrict access to occur only through the specified VPC endpoint. Use
+            these policies to restrict access to specific streams to a specified VPC endpoint when
+            using them together with the IAM policies to grant only access to Kinesis data stream
+            actions through the specified VPC endpoint.</p>
+        <p>The following are example endpoint policies for accessing Kinesis data streams.</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>VPC policy example: read-only access</b> - this
+                    sample policy can be attached to a VPC endpoint. (For more information, see
+                        <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_IAM.html">Controlling Access to Amazon VPC Resources</a>). It restricts actions
+                    to only listing and describing a Kinesis data stream through the VPC endpoint to
+                    which it is attached.</p>
+                <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">
+<span>{</span>
+  "Statement": [
+    <span>{</span>
+      "Sid": "ReadOnly",
+      "Principal": "*",
+      "Action": [
+        "kinesis:List*",
+        "kinesis:Describe*"
+      ],
+      "Effect": "Allow",
+      "Resource": "*"
+    }
+  ]
+}                
+</code></pre>
+            </li><li class="listitem">
+                <p><b>VPC policy example: restrict access to a specific Kinesis
+                        data stream</b> - this sample policy can be attached to a VPC
+                    endpoint. It restricts access to a specific data stream through the VPC endpoint
+                    to which it is attached.</p>
+                <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">
+<span>{</span>
+  "Statement": [
+    <span>{</span>
+      "Sid": "AccessToSpecificDataStream",
+      "Principal": "*",
+      "Action": "kinesis:*",
+      "Effect": "Allow",
+      "Resource": "arn:aws:kinesis:us-east-1:123456789012:stream/MyStream"
+    }
+  ]
+}
+                </code></pre>
+            </li><li class="listitem">
+                <p><b>IAM policy example: restrict access to a specific stream
+                        from a specific VPC endpoint only</b> - this sample policy can be
+                    attached to an IAM user, role, or group. It restricts access to a specified
+                    Kinesis data stream to occur only from a specified VPC endpoint.</p>
+                <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="fa528469e2c5d59b6fff274d9e0193695546a6c92854f56d8964f8b578e122bd"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput">
+<span>{</span>
+   "Version":"2012-10-17",
+   "Statement": [
+      <span>{</span>
+         "Sid": "AccessFromSpecificEndpoint",
+         "Action": "kinesis:*",
+         "Effect": "Deny",
+         "Resource": "arn:aws:kinesis:us-east-1:123456789012:stream/MyStream",
+         "Condition": <span>{</span> "StringNotEquals" : <span>{</span> "aws:sourceVpce": "vpce-11aa22bb" } }
+      }
+   ]
+}
+                </code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+            </li></ul></div>
+     
+        <h2 id="availability">Availability of VPC endpoint policies for Kinesis Data Streams</h2>
+        <p>Kinesis Data Streams interface VPC endpoints with policies are supported in the following Regions: </p>
+
+        <div class="itemizedlist">
+
+             
+             
+             
+             
+
+             
+             
+             
+
+             
+             
+             
+             
+             
+
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+            
+             
+             
+            
+            
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Europe (Paris)</p>
+            </li><li class="listitem">
+                <p>Europe (Ireland)</p>
+            </li><li class="listitem">
+                <p>US East (N. Virginia)</p>
+            </li><li class="listitem">
+                <p>Europe (Stockholm)</p>
+            </li><li class="listitem">
+                <p>US East (Ohio)</p>
+            </li><li class="listitem">
+                <p>Europe (Frankfurt)</p>
+            </li><li class="listitem">
+                <p>South America (São Paulo)</p>
+            </li><li class="listitem">
+                <p>Europe (London)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Tokyo)</p>
+            </li><li class="listitem">
+                <p>US West (N. California)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Singapore)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Sydney)</p>
+            </li><li class="listitem">
+                <p>China (Beijing)</p>
+            </li><li class="listitem">
+                <p>China (Ningxia)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Hong Kong)</p>
+            </li><li class="listitem">
+                <p>Middle East (Bahrain)</p>
+            </li><li class="listitem">
+                <p>Middle East (UAE)</p>
+            </li><li class="listitem">
+                <p>Europe (Milan)</p>
+            </li><li class="listitem">
+                <p>Africa (Cape Town)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Mumbai)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Seoul)</p>
+            </li><li class="listitem">
+                <p>Canada (Central)</p>
+            </li><li class="listitem">
+                <p>US West (Oregon) except usw2-az4</p>
+            </li><li class="listitem">
+                <p>AWS GovCloud (US-East)</p>
+            </li><li class="listitem">
+                <p>AWS GovCloud (US-West)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Osaka)</p>
+            </li><li class="listitem">
+                <p>Europe (Zurich)</p>
+            </li><li class="listitem">
+                <p>Asia Pacific (Hyderabad)</p>
+            </li></ul></div>
+
+        
+
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./sse-troubleshooting.html">Verify and troubleshoot KMS key permissions</div><div id="next" class="next-link" accesskey="n" href="./controlling-access.html">Controlling access to Kinesis Data Streams resources using IAM</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Kinesis&amp;topic_url=https://docs.aws.amazon.com/en_us/streams/latest/dev/vpc.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Kinesis&amp;topic_url=https://docs.aws.amazon.com/en_us/streams/latest/dev/vpc.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

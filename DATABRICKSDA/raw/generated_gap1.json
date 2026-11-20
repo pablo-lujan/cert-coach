@@ -1,0 +1,359 @@
+{
+  "cert": "DATABRICKS-DA",
+  "examVersion": "DA-ASSOC",
+  "sourceUrl": "https://docs.databricks.com/aws/en/genie/",
+  "extractedAt": "2026-10-26T16:01:58.956Z",
+  "complete": false,
+  "questions": [
+    {
+      "md5": "3bde293cce376a269900c9d896ca2fff",
+      "domain": null,
+      "question": "A data team wants business users to ask questions in natural language and receive answers they can trust, without those users writing SQL or knowing table names. Which capability should the team configure for the domain?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Genie Code, so the assistant generates SQL in a notebook."
+        },
+        {
+          "value": "B",
+          "text": "An AI/BI dashboard with a scheduled refresh."
+        },
+        {
+          "value": "C",
+          "text": "A Genie space holding trusted datasets, sample queries, and instructions."
+        },
+        {
+          "value": "D",
+          "text": "A Unity Catalog catalog granted to the business users' group."
+        }
+      ],
+      "correct": "C",
+      "explanation": "A Genie space (current docs call it a Genie Agent) is the domain-specific environment where the data team configures trusted data, sample queries, and instructions that power business-user answers. Genie Code is the developer-facing coding assistant; a catalog grant alone gives no natural-language layer."
+    },
+    {
+      "md5": "83c1c0aa093470d006b83ff5221dcde6",
+      "domain": null,
+      "question": "Business users report that a Genie space answers most questions correctly but computes one key metric wrongly every time the question is asked. Which change addresses this most directly?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Add the metric definition and business rules to the space's trusted configuration."
+        },
+        {
+          "value": "B",
+          "text": "Increase the size of the SQL warehouse the space runs on."
+        },
+        {
+          "value": "C",
+          "text": "Grant the users CAN MANAGE on the underlying tables."
+        },
+        {
+          "value": "D",
+          "text": "Ask the users to rephrase the question using different wording."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Genie quality is tuned by adding metrics, business rules, and verified answers so the trusted environment computes the metric the same way every time. Warehouse size and table privileges do not change how a metric is defined."
+    },
+    {
+      "md5": "1b978e60c25b6d2437debd1de8dd53e4",
+      "domain": null,
+      "question": "Which Genie configuration most directly stops a specific trusted question from ever being answered incorrectly again?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Enlarging the SQL warehouse used by the space."
+        },
+        {
+          "value": "B",
+          "text": "Sampling the underlying tables more frequently."
+        },
+        {
+          "value": "C",
+          "text": "Adding row filters to the tables in the space."
+        },
+        {
+          "value": "D",
+          "text": "Adding a verified answer that pins a known-good response to that question."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Verified answers pin a known-correct response to a specific question, so the same question returns the same trusted result. Row filters restrict rows; they do not fix an answer's correctness."
+    },
+    {
+      "md5": "264848384a67b205b88c7c79aff2f118",
+      "domain": null,
+      "question": "A Genie space must only ever expose data that the asking user is permitted to see. What ultimately determines which rows and columns a given user sees in a Genie answer?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The instructions written into the Genie space."
+        },
+        {
+          "value": "B",
+          "text": "Unity Catalog privileges plus any row filters and column masks on the underlying data."
+        },
+        {
+          "value": "C",
+          "text": "The verification status recorded against each answer."
+        },
+        {
+          "value": "D",
+          "text": "The access mode configured on the SQL warehouse."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Genie answers are grounded in the organization's data and governed through Unity Catalog, so the user's own privileges (with row filters and column masks) decide what the answer can reveal. Instructions shape phrasing, not permissions."
+    },
+    {
+      "md5": "600329620889f71eda6500b65f9a7038",
+      "domain": null,
+      "question": "A developer wants an AI assistant inside notebooks and pipelines to write and explain transformation code. Which Genie product fits that need?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Genie Code."
+        },
+        {
+          "value": "B",
+          "text": "Genie One."
+        },
+        {
+          "value": "C",
+          "text": "A Genie space for business users."
+        },
+        {
+          "value": "D",
+          "text": "An AI/BI dashboard."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Genie Code is the AI coding and data assistant for developers and technical practitioners inside the workspace. Genie One is the business-user surface for asking data questions."
+    },
+    {
+      "md5": "a515e521cc2cd9997c534c75b92777f3",
+      "domain": null,
+      "question": "Which product provides a single simplified interface where business users browse data assets and ask questions in natural language?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Genie Code."
+        },
+        {
+          "value": "B",
+          "text": "Lakeflow pipelines."
+        },
+        {
+          "value": "C",
+          "text": "Genie One."
+        },
+        {
+          "value": "D",
+          "text": "Unity Catalog."
+        }
+      ],
+      "correct": "C",
+      "explanation": "Genie One is the simplified interface for business users to discover and interact with data assets. Lakeflow pipelines and Unity Catalog are engineering and governance products, not a natural-language front door."
+    },
+    {
+      "md5": "b3ea7ae3661883951236a0498e8bb4df",
+      "domain": null,
+      "question": "A team must ingest a new SaaS source and wants the least ongoing engineering effort. Following Databricks guidance on the layers of the ingestion stack, which should they start with?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Structured Streaming with a hand-written parser."
+        },
+        {
+          "value": "B",
+          "text": "Auto Loader reading an exported file drop."
+        },
+        {
+          "value": "C",
+          "text": "COPY INTO on a nightly schedule."
+        },
+        {
+          "value": "D",
+          "text": "A fully managed connector."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Databricks recommends starting with the most managed layer and dropping down only if requirements demand it. Managed connectors add source-specific auth, CDC, retries, and schema evolution on top of Lakeflow pipelines."
+    },
+    {
+      "md5": "3d4e965cec4257a118ad99e1d3f74437",
+      "domain": null,
+      "question": "Which Structured Streaming source does Auto Loader provide to process new files incrementally as they arrive in cloud storage?",
+      "options": [
+        {
+          "value": "A",
+          "text": "COPY INTO."
+        },
+        {
+          "value": "B",
+          "text": "The cloudFiles source."
+        },
+        {
+          "value": "C",
+          "text": "The file source with a glob pattern."
+        },
+        {
+          "value": "D",
+          "text": "A Unity Catalog volume trigger."
+        }
+      ],
+      "correct": "B",
+      "explanation": "Auto Loader exposes a Structured Streaming source called cloudFiles; given a directory path it processes new files as they arrive, optionally also processing files already present."
+    },
+    {
+      "md5": "fd34e9b0d59646f2f840061dda9fb723",
+      "domain": null,
+      "question": "What does Auto Loader persist in the checkpoint location so that each file is processed exactly once?",
+      "options": [
+        {
+          "value": "A",
+          "text": "File metadata in a scalable RocksDB key-value store."
+        },
+        {
+          "value": "B",
+          "text": "A full copy of every ingested file."
+        },
+        {
+          "value": "C",
+          "text": "A Unity Catalog lineage graph."
+        },
+        {
+          "value": "D",
+          "text": "A Delta table of file checksums."
+        }
+      ],
+      "correct": "A",
+      "explanation": "As files are discovered, their metadata is persisted in a scalable key-value store (RocksDB) in the checkpoint location, which is what gives exactly-once processing and lets a failed stream resume where it left off."
+    },
+    {
+      "md5": "359a51632c2fe6e4307a441bb8428d62",
+      "domain": null,
+      "question": "A pipeline must ingest billions of files from cloud storage and the team wants to avoid paying for repeated directory listings. Which Auto Loader capability addresses that cost directly?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Directory listing mode, which re-lists the directory on each run."
+        },
+        {
+          "value": "B",
+          "text": "Schema inference, which reduces the number of files read."
+        },
+        {
+          "value": "C",
+          "text": "File notification mode, which uses file events instead of listing."
+        },
+        {
+          "value": "D",
+          "text": "Triggered pipelines, which simply run less often."
+        }
+      ],
+      "correct": "C",
+      "explanation": "File notification mode sets up cloud file-notification services so Auto Loader avoids directory listing altogether, cutting discovery cost. Directory listing mode is the default but scales cost with directories, not files."
+    },
+    {
+      "md5": "d70ee13cea053690d38f44f6204a0f47",
+      "domain": null,
+      "question": "A provider must share a table with an organization that does not use Databricks. How can that recipient authenticate when reading the shared data?",
+      "options": [
+        {
+          "value": "A",
+          "text": "With the provider's Databricks personal access token."
+        },
+        {
+          "value": "B",
+          "text": "With a bearer token the provider issues, or OIDC federation."
+        },
+        {
+          "value": "C",
+          "text": "With a Unity Catalog metastore ID alone."
+        },
+        {
+          "value": "D",
+          "text": "With an SSH key pair registered with the provider."
+        }
+      ],
+      "correct": "B",
+      "explanation": "For sharing with a non-Databricks recipient, the provider either generates a long-lived bearer token and delivers it securely, or uses Open ID Connect federation so the recipient exchanges its own IdP tokens for short-lived Databricks OAuth tokens."
+    },
+    {
+      "md5": "4f605a3d203a282c563b1713cb4cc873",
+      "domain": null,
+      "question": "Which asset can be shared with a recipient using the Databricks-to-Databricks protocol but NOT with a non-Databricks recipient?",
+      "options": [
+        {
+          "value": "A",
+          "text": "A Unity Catalog volume."
+        },
+        {
+          "value": "B",
+          "text": "A Delta table."
+        },
+        {
+          "value": "C",
+          "text": "A view defined over a Delta table."
+        },
+        {
+          "value": "D",
+          "text": "A streaming table."
+        }
+      ],
+      "correct": "A",
+      "explanation": "Notebook, volume, model, and metric-view sharing are available only in Databricks-to-Databricks sharing. Tables, views, and streaming tables remain shareable to non-Databricks recipients."
+    },
+    {
+      "md5": "ac918eda572f98e9194072e5da0d98b2",
+      "domain": null,
+      "question": "What level of access do recipients have to data shared with them, and what control does the provider retain?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Read-write, and only the recipient can revoke that access."
+        },
+        {
+          "value": "B",
+          "text": "Read-only, and access cannot be revoked once granted."
+        },
+        {
+          "value": "C",
+          "text": "Read-write, and revoking requires deleting the shared tables."
+        },
+        {
+          "value": "D",
+          "text": "Read-only, and the provider can revoke access on demand."
+        }
+      ],
+      "correct": "D",
+      "explanation": "Recipients access shared data assets in read-only form, and providers can revoke recipient access on demand at several granularities (specific shares, IP addresses, tokens, or deleting the recipient)."
+    },
+    {
+      "md5": "7f13b416e2551c0354879f1795001d9a",
+      "domain": null,
+      "question": "Which Databricks capability is described as an open forum for exchanging data products and is built on the same sharing platform as data sharing?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Unity Catalog."
+        },
+        {
+          "value": "B",
+          "text": "Lakeflow Connect."
+        },
+        {
+          "value": "C",
+          "text": "Databricks Marketplace."
+        },
+        {
+          "value": "D",
+          "text": "Partner Connect."
+        }
+      ],
+      "correct": "C",
+      "explanation": "The sharing platform is also the basis for Databricks Marketplace, an open forum for exchanging data products, and for Clean Rooms. Partner Connect integrates third-party tools; it does not exchange data products."
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Amazon ECS clusters for external instances - Amazon Elastic Container Service</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="ecs-anywhere" /><meta name="default_state" content="ecs-anywhere" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.md" title="Markdown version" /><meta name="description" content="Use Amazon ECS Anwhere when you want to run your container workloads on on-premises server or virtual machine (VM)." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Elastic Container Service" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Run, stop, and manage Docker containers on a cluster using the Amazon Elastic Container Service Developer Guide." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html" hreflang="x-default" /><meta name="feedback-item" content="ECS" /><meta name="this_doc_product" content="Amazon Elastic Container Service" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'ecs'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Amazon ECS clusters for external instances" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="ecs-anywhere.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Amazon ECS clusters for external instances - Amazon Elastic Container Service</title><meta name="pdf" content="/pdfs/AmazonECS/latest/developerguide/ecs-dg.pdf#ecs-anywhere" /><meta name="rss" content="amazon-ecs-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAefn4YSprR-uCBYmbofOpHw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=ECS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonECS/latest/developerguide/ecs-anywhere.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonECS/latest/developerguide/ecs-anywhere.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonECS/latest/developerguide/ecs-anywhere.html" /><meta name="keywords" content="ECS,Amazon ECS,Amazon Elastic Container Service,ECS clusters,clusters,container instances,ECS Anywhere,ECS external instances" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon ECS",
+        "item" : "https://docs.aws.amazon.com/ecs/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/AmazonECS/latest/developerguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Amazon ECS clusters",
+        "item" : "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Amazon ECS clusters for external instances",
+        "item" : "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonECS/latest/developerguide/ecs-dg.pdf#ecs-anywhere" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/ecs/index.html">Amazon ECS</a><a href="Welcome.html">Developer Guide</a></div><div id="page-toc-src"><a href="#ecs-anywhere-supported-os">Supported operating systems and system architectures</a><a href="#ecs-anywhere-considerations">Considerations</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="ecs-anywhere">Amazon ECS clusters for external instances</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Amazon ECS Anywhere provides support for registering an <em>external instance</em>
+        such as an on-premises server or virtual machine (VM), to your Amazon ECS cluster. External
+        instances are optimized for running applications that generate outbound traffic or process
+        data. If your application requires inbound traffic, the lack of Elastic Load Balancing support makes running
+        these workloads less efficient. Amazon ECS added a new <code class="code">EXTERNAL</code> launch type that you
+        can use to create services or run tasks on your external instances.</p>
+        <h2 id="ecs-anywhere-supported-os">Supported operating systems and system architectures</h2>
+        <p>The following is the list of supported operating systems. The
+            <code class="code">x86_64</code> and <code class="code">ARM64</code> CPU architectures are supported.</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Amazon Linux 2023</p>
+            </li><li class="listitem">
+                <p>Ubuntu 20, Ubuntu 22, Ubuntu 24</p>
+            </li><li class="listitem">
+                <p>RHEL 9 — You must ensure that Docker is installed before you run the
+                    <a href="https://github.com/aws/amazon-ecs-agent/blob/master/scripts/ecs-anywhere-install.sh" rel="noopener noreferrer" target="_blank"><span>ECS
+                    Anywhere install script</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. For more information, see
+                    <a href="https://docs.docker.com/engine/install/rhel/" rel="noopener noreferrer" target="_blank"><span>Install Docker Engine
+                    on RHEL</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> in the Docker documentation.</p>
+            </li></ul></div>
+        <p>Beginning August 7 2026, the following operating systems are no longer supported by Amazon ECS Anywhere:</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Amazon Linux 2</p>
+            </li><li class="listitem">
+                <p>CentOS Stream 9</p>
+            </li><li class="listitem">
+                <p>RHEL 7, RHEL 8</p>
+            </li><li class="listitem">
+                <p>Fedora 32, Fedora 33, Fedora 40</p>
+            </li><li class="listitem">
+                <p>openSUSE Tumbleweed</p>
+            </li><li class="listitem">
+                <p>Ubuntu 18</p>
+            </li><li class="listitem">
+                <p>Debian 9, Debian 10, Debian 11, Debian 12</p>
+            </li><li class="listitem">
+                <p>SUSE Enterprise Server 15</p>
+            </li><li class="listitem">
+                <p>Windows Server 2022, Windows Server 2019, Windows Server 2016, Windows Server 20H2</p>
+            </li></ul></div>
+     
+        <h2 id="ecs-anywhere-considerations">Considerations</h2>
+        <p>Before you start using external instances, be aware of the following
+            considerations.</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+             
+            
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>You can register an external instance to one cluster at a time. For
+                    instructions on how to register an external instance with a different cluster,
+                    see <a href="./ecs-anywhere-deregistration.html">Deregistering an Amazon ECS external instance</a>.</p>
+            </li><li class="listitem">
+                <p>Your external instances require an IAM role that allows them to communicate
+                    with AWS APIs. For more information, see <a href="./iam-role-ecsanywhere.html">Amazon ECS Anywhere IAM role</a>.</p>
+            </li><li class="listitem">
+                <p>Your external instances should not have a preconfigured instance credential
+                    chain defined locally as this will interfere with the registration
+                    script.</p>
+            </li><li class="listitem">
+                <p>To send container logs to CloudWatch Logs, make sure that you create and specify a task
+                    execution IAM role in your task definition. </p>
+            </li><li class="listitem">
+                <p>When an external instance is registered to a cluster, the
+                        <code class="code">ecs.capability.external</code> attribute is associated with the
+                    instance. This attribute identifies the instance as an external instance. You
+                    can add custom attributes to your external instances to use as a task placement
+                    constraint. For more information, see <a href="./task-placement-constraints.html#ecs-custom-attributes">Custom attributes</a>.</p>
+            </li><li class="listitem">
+                <p>You can add resource tags to your external instance. For more information, see
+                        <a href="./instance-details-tags-external.html">Adding tags to External container instances for Amazon ECS</a>.</p>
+            </li><li class="listitem">
+                <p>ECS Exec is supported on external instances. For more information, see <a href="./ecs-exec.html">Monitor Amazon ECS containers with ECS Exec</a>.</p>
+            </li><li class="listitem">
+                <p>The following are additional considerations that are specific to networking
+                    with your external instances. For more information, see <a href="#ecs-anywhere-networking">Networking</a>.</p>
+                <div class="itemizedlist">
+                     
+                     
+                     
+                     
+                     
+                     
+                <ul class="itemizedlist"><li class="listitem">
+                        <p>Service load balancing isn't supported.</p>
+                    </li><li class="listitem">
+                        <p>Service discovery isn't supported.</p>
+                    </li><li class="listitem">
+                        <p>Tasks that run on external instances must use the <code class="code">bridge</code>,
+                                <code class="code">host</code>, or <code class="code">none</code> network modes. The
+                                <code class="code">awsvpc</code> network mode isn't supported.</p>
+                    </li><li class="listitem">
+                        <p>There are Amazon ECS service domains in each AWS Region. These service
+                            domains must be allowed to send traffic to your external
+                            instances.</p>
+                    </li><li class="listitem">
+                        <p>The SSM Agent installed on your external instance maintains IAM
+                            credentials that are rotated every 30 minutes using a hardware
+                            fingerprint. If your external instance loses connection to AWS, the
+                            SSM Agent automatically refreshes the credentials after the connection
+                            is re-established. For more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html#fingerprint-validation">Validating on-premises servers and virtual machines using a
+                                hardware fingerprint</a> in the
+                                <em>AWS Systems Manager User Guide</em>.</p>
+                    </li><li class="listitem">
+                        <p>You can run Linux tasks on external instances in an IPv6-only
+                            configuration as long as the instances are in IPv6-only subnets. For more information, see <a href="./task-networking.html#networking-ipv6-only">Using a VPC in IPv6-only mode</a>.</p>
+                    </li></ul></div>
+            </li><li class="listitem">
+                <p>The <code class="code">UpdateContainerAgent</code> API isn't supported. For instructions on
+                    how to update the SSM Agent or the Amazon ECS agent on your external instances, see
+                        <a href="./ecs-anywhere-updates.html">Updating the AWS Systems Manager agent and Amazon ECS container agent on an external instance</a>.</p>
+            </li><li class="listitem">
+                <p>Amazon ECS capacity providers aren't supported. To create a service or run a
+                    standalone task on your external instances, use the <code class="code">EXTERNAL</code> launch
+                    type.</p>
+            </li><li class="listitem">
+                <p>SELinux isn't supported.</p>
+            </li><li class="listitem">
+                <p>Using Amazon EFS volumes or specifying an <code class="code">EFSVolumeConfiguration</code> isn't
+                    supported.</p>
+            </li><li class="listitem">
+                <p>Integration with App Mesh isn't supported.</p>
+            </li><li class="listitem">
+                <p>If you use the console to create an external instance task definition, you
+                    must create the task definition with the console JSON editor.</p>
+            </li><li class="listitem">
+                <p>When you use a non Amazon ECS-optimized AMI, run the following commands on the
+                    external container instance to configure rules to use IAM roles for tasks. For
+                    more information, see <a href="./task-iam-roles.html#enable_task_iam_roles">External instance additional configuration</a>.</p>
+                <pre class="programlisting"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli ()--><code class="">$ sysctl -w net.ipv4.conf.all.route_localnet=1
+$ iptables -t nat -A PREROUTING -p tcp -d 169.254.170.2 --dport 80 -j DNAT --to-destination 127.0.0.1:51679
+$ iptables -t nat -A OUTPUT -d 169.254.170.2 -p tcp -m tcp --dport 80 -j REDIRECT --to-ports 51679</code></pre>
+            </li></ul></div>
+
+
+         
+            <h3 id="ecs-anywhere-networking">Networking</h3>
+            <p>Amazon ECS external instances are optimized for running applications that generate
+                outbound traffic or process data. If your application requires inbound traffic, such
+                as a web service, the lack of Elastic Load Balancing support makes running these workloads less
+                efficient because there isn't support for placing these workloads behind a load
+                balancer.</p>
+            <p>The following are additional considerations that are specific to networking with
+                your external instances. </p>
+            <div class="itemizedlist">
+                 
+                 
+                 
+                 
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>Service load balancing isn't supported.</p>
+                </li><li class="listitem">
+                    <p>Service discovery isn't supported.</p>
+                </li><li class="listitem">
+                    <p>Linux tasks that run on external instances must use the
+                            <code class="code">bridge</code>, <code class="code">host</code>, or <code class="code">none</code> network
+                        modes. The <code class="code">awsvpc</code> network mode isn't supported. </p>
+                    <p>For more information about each network mode, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html">Amazon ECS task networking options for EC2 instances</a>.</p>
+                </li><li class="listitem">
+                    <p>You can run Linux tasks on external instances in an IPv6-only
+                        configuration as long as the instances are in IPv6-only subnets. For more information, see <a href="./task-networking.html#networking-ipv6-only">Using a VPC in IPv6-only mode</a>.</p>
+                </li><li class="listitem">
+                    <p>There are Amazon ECS service domains in each Region and must be
+                        allowed to send traffic to your external instances.</p>
+                </li><li class="listitem">
+                    <p>The SSM Agent installed on your external instance maintains IAM
+                        credentials that are rotated every 30 minutes using a hardware fingerprint.
+                        If your external instance loses connection to AWS, the SSM Agent
+                        automatically refreshes the credentials after the connection is
+                        re-established. For more information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-technical-details.html#fingerprint-validation">Validating on-premises servers and virtual machines using a hardware
+                            fingerprint</a> in the <em>AWS Systems Manager User Guide</em>.</p>
+                </li></ul></div>
+            <p>The following domains are used for communication between the Amazon ECS service and the
+                Amazon ECS agent that's installed on your external instance. Make sure that traffic is
+                allowed and that DNS resolution works. For each endpoint,
+                    <code class="replaceable">region</code> represents the Region identifier for an AWS
+                Region that's supported by Amazon ECS, such as <code class="code">us-east-2</code> for the
+                US East (Ohio) Region. The endpoints for all Regions that you use should be
+                allowed. For the <code class="code">ecs-a</code> and <code class="code">ecs-t</code> endpoints, you should
+                include an asterisk (for example, <code class="code">ecs-a-*</code>).</p>
+            <div class="itemizedlist">
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p><code class="code">ecs-a-*.<code class="replaceable">region</code>.amazonaws.com</code>
+                        — This endpoint is used when managing tasks.</p>
+                </li><li class="listitem">
+                    <p><code class="code">ecs-t-*.<code class="replaceable">region</code>.amazonaws.com</code>
+                        — This endpoint is used to manage task and container metrics.</p>
+                </li><li class="listitem">
+                    <p><code class="code">ecs.<code class="replaceable">region</code>.amazonaws.com</code> —
+                        This is the service endpoint for Amazon ECS.</p>
+                </li><li class="listitem">
+                    <p><code class="code">ssm.<code class="replaceable">region</code>.amazonaws.com </code> —
+                        This is the service endpoint for AWS Systems Manager.</p>
+                </li><li class="listitem">
+                    <p><code class="code">ec2messages.<code class="replaceable">region</code>.amazonaws.com</code>
+                        — This is the service endpoint that AWS Systems Manager uses to communicate
+                        between the Systems Manager agent and the Systems Manager service in the cloud.</p>
+                </li><li class="listitem">
+                    <p><code class="code">ssmmessages.<code class="replaceable">region</code>.amazonaws.com</code>
+                        — This is the service endpoint that is required to create and delete
+                        session channels with the Session Manager service in the cloud.</p>
+                </li><li class="listitem">
+                    <p>If your tasks require communication with any other AWS services, make
+                        sure that those service endpoints are allowed. Example applications include
+                        using Amazon ECR to pull container images or using CloudWatch for CloudWatch Logs. For more
+                        information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html">Service
+                            endpoints</a> in the <em>AWS General
+                        Reference</em>.</p>
+                </li></ul></div>
+
+         
+
+         
+            <h3 id="ecs-anywhere-fsx">Amazon FSx for Windows File Server with ECS Anywhere</h3>
+            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Windows support for Amazon ECS Anywhere has been deprecated. This section is no longer applicable.</p></div></div>
+            <p>In order to use the Amazon FSx for Windows File Server with Amazon ECS external instances you
+                must establish a connection between your on-premises data center and the
+                AWS Cloud. For information about the options for connecting your network to your
+                VPC, see <a href="https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html">Amazon Virtual Private Cloud Connectivity Options</a>.</p>
+         
+         
+            <h3 id="ecs-anywhere-gmsa">gMSA with ECS Anywhere</h3>
+            <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>Windows support for Amazon ECS Anywhere has been deprecated. This section is no longer applicable.</p></div></div>
+            <p>The following use cases were supported for ECS Anywhere when Windows was a supported operating system.</p>
+            <div class="itemizedlist">
+                 
+                 
+            <ul class="itemizedlist"><li class="listitem">
+                    <p>The Active Directory is in the AWS Cloud - For this configuration, you
+                        create a connection between your on-premises network and the AWS Cloud
+                        using an AWS Direct Connect connection. For information about how to create the
+                        connection, see <a href="https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html">Amazon Virtual Private Cloud Connectivity Options</a>.You create an Active Directory
+                        in the AWS Cloud. For information about how to get started with AWS Directory Service,
+                        see <a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/setting_up.html">Setting up
+                            AWS Directory Service</a> in the <em>AWS Directory Service
+                            Administration Guide</em>. You can then join your external
+                        instances to the domain using the AWS Direct Connect connection. For information
+                        about working with gMSA with Amazon ECS, see <a href="./windows-gmsa.html">Learn how to use gMSAs for EC2 Windows containers for Amazon ECS</a>.</p>
+                </li><li class="listitem">
+                    <p>The Active Directory is in the on-premises data center. - For this
+                        configuration, you join your external instances to the on-premises Active
+                        Directory. You then use the locally available credentials when you run the
+                        Amazon ECS tasks.</p>
+                </li></ul></div>
+         
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./windows-spot-instance-draining-container.html">Configuring container instances to receive Spot Instance notices</div><div id="next" class="next-link" accesskey="n" href="./create-cluster-console-v2-ecs-anywhere.html">Creating a cluster for External instance workloads</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=ECS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonECS/latest/developerguide/ecs-anywhere.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=ECS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonECS/latest/developerguide/ecs-anywhere.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

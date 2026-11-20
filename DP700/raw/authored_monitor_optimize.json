@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "cert": "DP-700",
+  "examVersion": "DP-700 authored top-up",
+  "sourceUrl": "authored://monitor_optimize",
+  "extractedAt": "2026-11-10T11:48:24.521Z",
+  "pages": {
+    "total": null,
+    "target": null,
+    "processed": null,
+    "complete": true,
+    "full": false,
+    "stopReason": "authored gap questions, not extracted"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "md5": "d02c160a73d529c10a0f89f94b72926a",
+      "examVersion": "DP-700 authored top-up",
+      "question": "You manage a Fabric workspace and need to keep pipeline and activity-level execution logs in an eventhouse so the team can query them with Kusto Query Language (KQL) and build custom reports across the workspace. Which pipeline monitoring option should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Workspace monitoring",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Pipeline run alerts",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The legacy Monitoring hub",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The new Monitoring hub",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Workspace monitoring is the only option that stores pipeline and activity-level execution logs in an eventhouse so they can be queried with KQL and turned into custom reports. The new Monitoring hub surfaces run history, execution relationships, and alerts in the UI; the legacy Monitoring hub browses/filters/reruns runs and exports data; pipeline run alerts only send notifications on pipeline or activity events. None of those persist a KQL-queryable eventhouse.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 2,
+      "md5": "c2303e3c946ad8dcfcf5bbdee0057493",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A warehouse and its SQL analytics endpoint serve reporting workloads, and you need to analyze query performance trends over the past month. For how long does the query insights feature provide historical query data and actionable insights?",
+      "options": [
+        {
+          "value": "A",
+          "text": "24 hours",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "30 days",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "7 days",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "90 days",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Query insights retains historical query data and actionable insights for 30 days. 24 hours and 7 days are the short time-range filters offered in the Monitor (Query Activity) UI for the recent-query grid, and 90 days overstates the window — none of those is the query insights retention figure.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 3,
+      "md5": "5c360b5922a8654daa71c28bf28c6f02",
+      "examVersion": "DP-700 authored top-up",
+      "question": "You must write T-SQL to retrieve information about each completed SQL request in a warehouse so you can rank them by allocated CPU time and read their query text. Which queryinsights view should you query?",
+      "options": [
+        {
+          "value": "A",
+          "text": "queryinsights.long_running_queries",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "sys.dm_exec_requests",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "queryinsights.exec_requests_history",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "queryinsights.frequently_run_queries",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "exec_requests_history returns information about each completed SQL request/query, so it is the right view for per-request CPU time and query text. long_running_queries aggregates queries by execution time and frequently_run_queries aggregates by run frequency — neither lists every completed request. sys.dm_exec_requests shows only currently running requests, not completed history.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 4,
+      "md5": "72c316fdaac973da9ce93fdd3adcdc01",
+      "examVersion": "DP-700 authored top-up",
+      "question": "You configure email failure notifications on a pipeline. Later, an engineer starts the pipeline manually with Run, the pipeline fails, and no one receives an email. Why were no notifications sent?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Notifications fire only after two consecutive failures",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Notifications require a Data Activator alert rule to fire",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Notifications are delivered only to workspace admins",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Notifications are sent only for scheduled runs, not on-demand runs",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Failure notifications are sent only when a scheduled pipeline run fails; an on-demand (manual) run that fails does not trigger them. That is the gap between the configured notification and the observed silence. The other options invent requirements: a Data Activator alert is a separate richer channel, notifications go to the users/groups you add rather than only admins, and there is no two-failure threshold.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 5,
+      "md5": "d7702e70c67fc28d6069a9e0c865fd56",
+      "examVersion": "DP-700 authored top-up",
+      "question": "An eventstream routes data from an Azure Event Hubs source to a lakehouse destination. You need to check per-node metrics such as backlogged input events, runtime errors, and deserialization errors. Which eventstream view provides these metrics?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Data insights",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Workspace monitoring",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Runtime logs",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The Monitor hub Job runs page",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "The Data insights tab shows per-node metrics — including backlogged input events, runtime errors, and deserialization errors — for the node you select on the canvas. Runtime logs is the other eventstream monitoring experience, but it shows detailed log entries with severity levels, not these metrics. The Monitor hub Job runs page tracks item job executions, and workspace monitoring stores pipeline/activity logs in an eventhouse; neither exposes per-node stream metrics.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 6,
+      "md5": "8c0debe1ac7f10111698e1e1a2c4faa4",
+      "examVersion": "DP-700 authored top-up",
+      "question": "Several semantic models in a workspace refresh on a nightly schedule. You need to confirm at a glance whether each scheduled refresh succeeded and to spot any that failed, all in one list. Which Monitor hub page should you use?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Capacity and cost",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Job runs",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Applications",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Alerts",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "The Job runs page lists one row per job run for every job-producing item type — including semantic models — with a color-coded Last run status (In progress, Succeeded, Failed, Canceled), so a single scan confirms whether each scheduled refresh succeeded. Alerts manages notification recipients, Capacity and cost shows consumption, and Applications covers application telemetry; none of those shows the per-item refresh status list.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 7,
+      "md5": "fed1d672458ab58b002143eb615185e8",
+      "examVersion": "DP-700 authored top-up",
+      "question": "An activity runs a long transformation. Without changing any settings, how long can the activity run before it times out, and what is the maximum timeout you can configure?",
+      "options": [
+        {
+          "value": "A",
+          "text": "12 hours by default; maximum 7 days",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "1 hour by default; maximum 7 days",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "1 hour by default; maximum 24 hours",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "12 hours by default; maximum 24 hours",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "The activity timeout defaults to 12 hours and can be set up to a maximum of seven days. The distractors swap in the wrong default (1 hour) or the wrong ceiling (24 hours); the only combination the page states is 12 hours default with a 7-day maximum.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 8,
+      "md5": "a851b9f9992b45391dcb82005cb74d7d",
+      "examVersion": "DP-700 authored top-up",
+      "question": "You enable the retry option on an activity and accept all default values. When the activity fails, how many automatic retries occur, and after what interval?",
+      "options": [
+        {
+          "value": "A",
+          "text": "3 retries after 60 seconds",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "1 retry after 30 seconds",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "1 retry after 60 seconds",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "3 retries after 30 seconds",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "The retry count defaults to 1 and the retry interval defaults to 30 seconds, so an activity that fails is retried once after a 30-second wait. The distractors inflate the count to 3 or the interval to 60 seconds; the documented defaults are 1 and 30 seconds.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 9,
+      "md5": "05d8acb851eca86d8a198ea08df67f62",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A pipeline activity occasionally fails because of a temporary network timeout between the source and sink. Which type of failure is the activity retry feature designed to handle?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Rows whose schema does not match the destination",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Expired or invalid connection credentials",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Transient failures such as network timeouts or temporary service unavailability",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Deterministic logic errors in the activity's own code",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "Retry targets transient failures — network timeouts, temporary service unavailability, intermittent connection issues — where the same attempt may succeed moments later. A logic error fails deterministically and retrying just fails again; incompatible rows are handled by copy fault tolerance (skip/log), not retry; expired credentials remain expired and need a credential fix, not a re-attempt.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 10,
+      "md5": "7b432c87a893131d49583300e7a32956",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A pipeline's Copy activity fails partway through because some rows in the source file do not match the destination schema. You need the valid rows to load and the run to finish, with the bad rows logged for later review. What should you configure?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Retries on the Copy activity",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Deactivate the Copy activity",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "A longer activity timeout",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Fault tolerance to skip the incompatible rows",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "Fault tolerance lets the copy continue by skipping incompatible rows (and optionally logging them), so the valid data loads and the run completes. Retries re-run the same operation and hit the same incompatible rows; deactivating the activity means nothing copies; a longer timeout does not change that the rows are incompatible. This is the retry-vs-fault-tolerance split: retry absorbs transient failures, fault tolerance skips/logs bad data so the run continues.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 11,
+      "md5": "093a3d47985ca1ecad947993d3686d46",
+      "examVersion": "DP-700 authored top-up",
+      "question": "An activity in a pipeline is set to an inactive state, and its Mark activity as setting is Failed. When the pipeline runs, which branch executes after that activity?",
+      "options": [
+        {
+          "value": "A",
+          "text": "The UponFailure or UponCompletion branch",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "The UponSuccess or UponCompletion branch",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "The UponSkip branch",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "The activity still runs and then fails",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "An inactive activity never actually executes; its Mark activity as setting controls which branch fires. Marked Failed, it triggers the UponFailure or UponCompletion branch. Marked Succeeded would fire UponSuccess/UponCompletion, and marked Skipped would fire UponSkip — the distractors map to the wrong mark. The activity does not run, so it cannot itself fail.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 12,
+      "md5": "cfbdfae4b85a0e5c4e7b0973c2a45fd9",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A new Fabric workspace is created with default settings. A Spark notebook in that workspace writes Delta tables without setting any V-Order configuration. Is V-Order applied to those writes by default?",
+      "options": [
+        {
+          "value": "A",
+          "text": "No — V-Order is disabled by default in new Spark workspaces",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "No — V-Order can only be applied in warehouses, never in Spark",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Yes — V-Order is enabled by default in all Fabric workspaces",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Yes — V-Order is enabled by default only for Delta tables",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "V-Order is disabled by default for newly created Spark workspaces (spark.sql.parquet.vorder.default=false) to favor write performance for ingestion and transformation pipelines. Option B confuses the Spark default with the warehouse, where V-Order is on by default; C invents a Delta-only default; D is wrong because V-Order can be enabled in Spark at the session, table, or write level.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 13,
+      "md5": "c796ceec468d80f1a5e1940b1b2a12b0",
+      "examVersion": "DP-700 authored top-up",
+      "question": "V-Order is enabled by default on all Fabric warehouses. A team manages a warehouse used only for high-throughput ingestion and transformation, and they want to disable V-Order to reduce write overhead. What limitation must they accept?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Disabling V-Order makes the warehouse read-only",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Once disabled on that warehouse, V-Order cannot be re-enabled",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "V-Order can be re-enabled only during a maintenance window",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Disabling V-Order also disables automatic data compaction",
+          "images": []
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "correctRaw": "B",
+      "explanation": "Unlike Spark, where V-Order is a reversible session/table/write setting, disabling V-Order on a warehouse is permanent — it cannot be re-enabled. Options B, C, and D invent restrictions: there is no maintenance-window re-enable, compaction is a separate automatic background process unaffected by V-Order, and a warehouse with V-Order disabled still supports reads and writes.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 14,
+      "md5": "0895cd775de0adee3363675bb7ad80b8",
+      "examVersion": "DP-700 authored top-up",
+      "question": "You enable V-Order for a lakehouse table that supports interactive dashboard queries with many repeated scans. What tradeoff should you expect from applying V-Order?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Writes speed up about 15%, and reads slow down",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Writes speed up, and reads are unaffected",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Reads improve significantly, but writes take about 15% longer on average",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Reads and writes both speed up",
+          "images": []
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "correctRaw": "C",
+      "explanation": "V-Order reorganizes the Parquet layout to speed read-heavy workloads at a write cost — writes can take about 15% longer on average. Options B and D get the direction backwards (writes do not speed up), and C ignores the write overhead entirely. The ~15% figure is the documented average, and it is why write-heavy staging workloads keep V-Order off.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 15,
+      "md5": "ebd58293eb79d4beae7e919722891d38",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A KQL query returns a wide table, but only three columns are needed by the downstream steps, and you want to reduce the data carried forward. Which operator should you use to keep only those three columns and drop all others?",
+      "options": [
+        {
+          "value": "A",
+          "text": "extend",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "summarize",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "where",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "project",
+          "images": []
+        }
+      ],
+      "answer": [
+        "D"
+      ],
+      "correctRaw": "D",
+      "explanation": "project selects the columns to keep and drops every other input column, so it prunes the wide table down to the three needed columns. extend keeps all input columns and adds or overwrites one calculated column — it never removes columns. summarize aggregates rows into groups, and where filters rows, not columns.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    },
+    {
+      "id": 16,
+      "md5": "8fdcdc5c912de66ed75f25ddba553bb2",
+      "examVersion": "DP-700 authored top-up",
+      "question": "A Fabric warehouse's queries have slowed, and you find thousands of small Parquet files with fragmented row groups in the tables. Which practice most likely caused this, and what should the team do instead?",
+      "options": [
+        {
+          "value": "A",
+          "text": "Many small INSERT/UPDATE/DELETE transactions; batch the writes",
+          "images": []
+        },
+        {
+          "value": "B",
+          "text": "Using CTAS for large loads; split loads into many small inserts",
+          "images": []
+        },
+        {
+          "value": "C",
+          "text": "Bulk loading with COPY INTO; switch to row-by-row inserts",
+          "images": []
+        },
+        {
+          "value": "D",
+          "text": "Disabling V-Order on the warehouse; re-enable V-Order",
+          "images": []
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "correctRaw": "A",
+      "explanation": "Many small row-level INSERT/UPDATE/DELETE statements each generate a new Parquet file, producing large numbers of small files and fragmented row groups; batching the writes avoids this. Option B is backwards — COPY INTO with files in the recommended size range is the good practice, not the cause. Disabling V-Order does not fragment row groups, and CTAS is itself a recommended batch method rather than something to replace with small inserts.",
+      "images": [],
+      "expImages": [],
+      "selects": [],
+      "type": "mcq",
+      "sourceUrl": "authored://monitor_optimize"
+    }
+  ]
+}
