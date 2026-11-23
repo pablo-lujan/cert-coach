@@ -711,6 +711,20 @@ export function appendStudyLog(c, line) {
   fs.appendFileSync(p, line + "\n", "utf8");
 }
 
+/** Plain-English labels for the question header: the learner does not want to see node/domain
+ *  codes ("p0_2", "building_blocks"). Titles come from dag.json + cert_meta, never invented. */
+function nodeTitleOf(c, id) {
+  const nodes = c?.dag?.nodes || [];
+  const n = nodes.find((x) => x.id === id);
+  return String(n?.title || "");
+}
+
+function domainNameOf(c, id) {
+  const doms = c?.meta?.domains || [];
+  const d = doms.find((x) => x.id === id);
+  return String(d?.name || "");
+}
+
 /** Sanitized card for the browser. Never includes answer or explanation. */
 export function toCard(c, q) {
   const options = (q.options || []).map((o) => ({ value: String(o?.value ?? ""), text: String(o?.text ?? "") }));
@@ -722,7 +736,9 @@ export function toCard(c, q) {
   return {
     id: q.id || "",
     node: q.node || "(unmapped)",
+    nodeTitle: nodeTitleOf(c, q.node),
     domain: q.domain || "",
+    domainName: domainNameOf(c, q.domain),
     stem: String(q.stem || ""),
     options,
     targets,

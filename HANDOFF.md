@@ -58,14 +58,18 @@ DP-700 still have a verification queue (see §7).
 
 ### 1.3 Where the last session stopped
 
-- **AWSCORE priming is in progress.** A console for AWSCORE was live at the 2026-11-13 handoff
-  (`127.0.0.1`; the port is in its window, the pid in `.cert-coach/web.lock`), loop idle: 10 of 63
-  items answered — 16 % coverage, readiness 60.7 % (a floor at that coverage), weakest section
-  `design_patterns` (fundamentals 70 % > building blocks 63 % > patterns 50 %, the expected shape).
-  Stopping a pretest early is fine — resume it, do not restart it.
-  **Correction 2026-11-16 18:19:** `cert_state.py lock` finds **no `.cert-coach/web.lock`** under the
-  workspace — the console was closed, and the pid named here no longer holds anything. AWSCORE still
-  reads 10 answered / 15.9 % / 70 % accuracy, so the loop state is unchanged; only the lock claim was stale.
+- **The AWS-CORE prerequisite floor is cleared (2026-11-23).** 32 of 63 items answered — **50.8 %
+  coverage**, **91.9 % accuracy** — which meets the ≥50 % floor `SAPC03/CONTEXT.md` §1 demanded before
+  drilling Professional items. All seven fundamentals nodes are answered end to end; the next node in
+  course order is *EC2, load balancers, Lambda, containers, serverless* (2 of 3 answered). Console is
+  **stopped** — `cert_state.py lock` finds no `.cert-coach/web.lock`.
+- **The console no longer prints node or domain codes (2026-11-23).** `cert-core.toCard` now emits
+  `nodeTitle` (from `dag.json`) and `domainName` (from `cert_meta`); the question header renders those
+  instead of `p0_2` / `fundamentals`. Owner's ask, verbatim: *"i dont like seeing the wiring p0_2, cant
+  i be hidden?"* Detail in log 153.
+- **Coached sessions need a longer idle window.** The loop's default `--answer-timeout` is 1800 s and it
+  paused a run with a question outstanding, losing the answer. Start the console with
+  `--answer-timeout 14400 --next-timeout 14400` when a human is answering through an agent's turns.
 - **The Udemy Business course is wired in (2026-11-16):** `SAPC03/UDEMY-PLAN.md` (protocol + dated
   blocks to Dec 11), `SAPC03/research/udemy-mapping.md` (generated: 170 lectures → 21 nodes, and the
   21 SAP-C03 additions the course does not teach — it is a SAP-C02 course). Extraction is a **pasted

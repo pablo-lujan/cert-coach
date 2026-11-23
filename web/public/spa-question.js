@@ -135,7 +135,7 @@ function renderQuestion(s, readOnly) {
   setPhase(s.phase);
   const mockMeta = s.meta?.mock ? `mock ${(s.meta.mock.answered || 0) + 1}/${s.meta.mock.total || "?"}` : "";
   const probeMeta = s.meta?.probe ? `probe ${s.meta.probe.answered || 1}/${s.meta.probe.total || 20}` : "";
-  el.qmeta.textContent = [q.domain, q.node, q.index ? `#${q.index}` : "", mockMeta || probeMeta].filter(Boolean).join(" · ");
+  el.qmeta.textContent = [q.domainName || q.domain, q.nodeTitle || q.node, q.index ? `#${q.index}` : "", mockMeta || probeMeta].filter(Boolean).join(" · ");
   const interactive = isInteractive(q.type);
   setHint(q);
   el.stem.hidden = interactive;

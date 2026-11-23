@@ -33,3 +33,5 @@
 - 2026-11-18T09:52:31.002Z | practice | q_a6603d088340b0041343b26f2eb85eb5 | arch_cloud/data_storage_db | MISS | c? | ?s | box 1 | due 2026-11-19
 - 2026-11-18T10:02:38.643Z | practice | q_ab040ebc223d1e559da271be976abfb2 | arch_cloud/data_storage_db | OK | c1 | ?s | box 2 | due 2026-11-19
 - 2026-11-18T10:20:36.514Z | practice | q_b91cfd510257246509fbddd5150fe3a9 | cost_optimized/pricing_models | MISS | c1 | ?s | box 1 | due 2026-11-19
+- 2026-11-23T08:35:14.273Z | practice | q_87008d28fdb137b396d60320b7f3bd91 | security_gov/identity_security | OK | c1 | ?s | box 2 | due 2026-11-24
+- 2026-11-23T08:36:53.591Z | practice | q_271da8234366e3fb9d6800215b6500e3 | security_gov/identity_security | MISS | c1 | ?s | box 1 | due 2026-11-24

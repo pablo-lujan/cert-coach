@@ -2,7 +2,7 @@
   "schema": 2,
   "cert": "SAP-C03",
   "created_at": "2026-11-05T16:15:06.226Z",
-  "updated_at": "2026-11-19T15:33:05.979Z",
+  "updated_at": "2026-11-23T08:36:53.592Z",
   "items": {
     "q_68108954396636c4327b1ae811eae05d": {
       "box": 0,
@@ -513,16 +513,18 @@
       "domain": "security_gov"
     },
     "q_87008d28fdb137b396d60320b7f3bd91": {
-      "box": 0,
-      "attempts": 0,
-      "correct": 0,
+      "box": 2,
+      "attempts": 1,
+      "correct": 1,
       "wrong": 0,
-      "streak": 0,
-      "due": null,
-      "last_seen": null,
-      "confidence": null,
+      "streak": 1,
+      "due": "2026-11-24T08:35:14.273Z",
+      "last_seen": "2026-11-23T08:35:14.273Z",
+      "confidence": 1,
       "node": "identity_security",
-      "domain": "security_gov"
+      "domain": "security_gov",
+      "ewma": 1,
+      "lastCorrect": true
     },
     "q_d95c2b5dd796d3458b95c0f82212f953": {
       "box": 0,
@@ -4564,16 +4566,18 @@
       "domain": "arch_cloud"
     },
     "q_271da8234366e3fb9d6800215b6500e3": {
-      "box": 0,
-      "attempts": 0,
+      "box": 1,
+      "attempts": 1,
       "correct": 0,
-      "wrong": 0,
+      "wrong": 1,
       "streak": 0,
-      "due": null,
-      "last_seen": null,
-      "confidence": null,
+      "due": "2026-11-24T08:36:53.591Z",
+      "last_seen": "2026-11-23T08:36:53.591Z",
+      "confidence": 1,
       "node": "identity_security",
-      "domain": "security_gov"
+      "domain": "security_gov",
+      "ewma": 0,
+      "lastCorrect": false
     },
     "q_e70258e41be6f80825cc8105bc543812": {
       "box": 0,
@@ -10411,15 +10415,45 @@
       "confidence": 1,
       "seconds": null,
       "box": 1
+    },
+    {
+      "at": "2026-11-23T08:35:14.273Z",
+      "answer_id": "86c903a6-7746-479f-9e54-709ab83ddbf0",
+      "question": "q_87008d28fdb137b396d60320b7f3bd91",
+      "node": "identity_security",
+      "domain": "security_gov",
+      "mode": "practice",
+      "selected": [
+        "D"
+      ],
+      "correct": true,
+      "confidence": 1,
+      "seconds": null,
+      "box": 2
+    },
+    {
+      "at": "2026-11-23T08:36:53.591Z",
+      "answer_id": "e7602f55-82ab-49a2-87cc-9c86dc6cab2c",
+      "question": "q_271da8234366e3fb9d6800215b6500e3",
+      "node": "identity_security",
+      "domain": "security_gov",
+      "mode": "practice",
+      "selected": [
+        "D"
+      ],
+      "correct": false,
+      "confidence": 1,
+      "seconds": null,
+      "box": 1
     }
   ],
   "readiness": {
     "method": "node_shrunk_recency_weighted_accuracy_over_covered_domains",
-    "value": 0.1563,
-    "lower": 0.0301,
+    "value": 0.2885,
+    "lower": 0.1096,
     "label": "not_ready",
-    "coverage": 0.0053,
-    "domains_covered": 2,
+    "coverage": 0.0059,
+    "domains_covered": 3,
     "domains_total": 5,
     "gate": {
       "minAccuracy": 0.85,
@@ -10434,9 +10468,9 @@
         "accuracy": 0.25
       },
       "security_gov": {
-        "total": 0,
-        "seen": 0,
-        "accuracy": null
+        "total": 2,
+        "seen": 2,
+        "accuracy": 0.5
       },
       "cost_optimized": {
         "total": 1,
@@ -10454,6 +10488,6 @@
         "accuracy": null
       }
     },
-    "computed_at": "2026-11-18T10:20:36.514Z"
+    "computed_at": "2026-11-23T08:36:53.592Z"
   }
 }
