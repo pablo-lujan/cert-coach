@@ -2,7 +2,7 @@
   "schema": 2,
   "cert": "AWS-CORE",
   "created_at": "2026-11-06T08:59:31.991Z",
-  "updated_at": "2026-11-23T10:46:15.622Z",
+  "updated_at": "2026-11-23T10:52:09.227Z",
   "items": {
     "q_36a50cdf64d42ff91992c6383bb14694": {
       "box": 2,
@@ -465,20 +465,21 @@
       "lastCorrect": true
     },
     "q_199d157ec2f31962830b72f2dbe48c08": {
-      "box": 0,
-      "attempts": 0,
+      "box": 1,
+      "attempts": 1,
       "correct": 0,
-      "wrong": 0,
+      "wrong": 1,
       "streak": 0,
-      "due": null,
-      "last_seen": null,
+      "due": "2026-11-24T10:52:09.226Z",
+      "last_seen": "2026-11-23T10:52:09.226Z",
       "confidence": null,
       "node": "p1_5",
       "domain": "building_blocks",
-      "ewma": 1,
+      "ewma": 0.5,
       "delayed": 1,
       "delayedCorrect": 1,
-      "lastGapDays": 6.8
+      "lastGapDays": 6.8,
+      "lastCorrect": false
     },
     "q_216f2427f1eabb943ac2a23992d7709a": {
       "box": 0,
@@ -1501,14 +1502,29 @@
       "confidence": null,
       "seconds": null,
       "box": 2
+    },
+    {
+      "at": "2026-11-23T10:52:09.226Z",
+      "answer_id": "bb643367-5ec6-40e7-9dd0-59a0bcb723ff",
+      "question": "q_199d157ec2f31962830b72f2dbe48c08",
+      "node": "p1_5",
+      "domain": "building_blocks",
+      "mode": "practice",
+      "selected": [
+        "C"
+      ],
+      "correct": false,
+      "confidence": null,
+      "seconds": null,
+      "box": 1
     }
   ],
   "readiness": {
     "method": "node_shrunk_recency_weighted_accuracy_over_covered_domains",
-    "value": 0.7504,
-    "lower": 0.6486,
+    "value": 0.7424,
+    "lower": 0.6415,
     "label": "borderline",
-    "coverage": 0.5714,
+    "coverage": 0.5873,
     "domains_covered": 3,
     "domains_total": 3,
     "gate": {
@@ -1524,9 +1540,9 @@
         "accuracy": 0.893
       },
       "building_blocks": {
-        "total": 14,
-        "seen": 14,
-        "accuracy": 0.866
+        "total": 15,
+        "seen": 15,
+        "accuracy": 0.842
       },
       "design_patterns": {
         "total": 1,
@@ -1534,6 +1550,6 @@
         "accuracy": 0.5
       }
     },
-    "computed_at": "2026-11-23T10:46:15.622Z"
+    "computed_at": "2026-11-23T10:52:09.227Z"
   }
 }

@@ -120,3 +120,5 @@
   - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
 - 2026-11-23T10:46:15.622Z | practice | q_eda92a64fe15d0a7c6f643aed6145453 | building_blocks/p1_5 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
+- 2026-11-23T10:52:09.226Z | practice | q_199d157ec2f31962830b72f2dbe48c08 | building_blocks/p1_5 | MISS | c? | ?s | box 1 | due 2026-11-24
+  - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
