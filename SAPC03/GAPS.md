@@ -38,7 +38,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | — |
 | 15 | **AppSync** | Managed **GraphQL** API layer | — |
 | 16 | **Cloud Map** | Service discovery for your own services | — |
-| 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | — |
+| 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | ✅ probe 24 |
 | 18 | **capacity providers** | ECS grouping of capacity — enables **Fargate Spot + On-Demand** mix | — |
 
 *(ExpressRoute — #19 on the sheet — is Azure private-connect. A distractor, not AWS.)*
