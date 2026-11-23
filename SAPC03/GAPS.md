@@ -24,7 +24,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 |---|---|---|---|
 | 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | ✅ probe 23 |
 | 2 | **Aurora Multi-Master** | Multiple Aurora nodes that all accept writes in one cluster | — |
-| 3 | **Aurora Serverless** | Aurora capacity that scales on demand and can pause to zero | — |
+| 3 | **Aurora Serverless** | Aurora capacity that scales automatically with demand (billed per capacity unit) | — |
 | 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
 | 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | ✅ probe 19 |
 | 6 | **VPC Flow Logs** | IP traffic records for a VPC, subnet or ENI | ✅ probe 22 |
@@ -36,7 +36,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 12 | **AppFlow** | Managed data sync between AWS and SaaS apps (Salesforce, etc.) | ✅ probe 18 |
 | 13 | **Patch Manager** (SSM) | Automated OS patching across instances on a schedule | — |
 | 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | — |
-| 15 | **AppSync** | Managed **GraphQL** API layer | — |
+| 15 | **AppSync** | Managed **GraphQL** API layer | ✅ probe 26 |
 | 16 | **Cloud Map** | Service discovery for your own services | — |
 | 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | ✅ probe 24 |
 | 18 | **capacity providers** | ECS grouping of capacity — enables **Fargate Spot + On-Demand** mix | — |
