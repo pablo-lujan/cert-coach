@@ -22,7 +22,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 
 | # | Service | One line | Met? |
 |---|---|---|---|
-| 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | — |
+| 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | ✅ probe 23 |
 | 2 | **Aurora Multi-Master** | Multiple Aurora nodes that all accept writes in one cluster | — |
 | 3 | **Aurora Serverless** | Aurora capacity that scales on demand and can pause to zero | — |
 | 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
