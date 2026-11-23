@@ -128,3 +128,5 @@
   - note: probe response, 2026-11-23
 - 2026-11-23T11:28:00.792Z | probe | q_efc9363134249749af7747785649e6cb | building_blocks/p1_6 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: probe response, 2026-11-23
+- 2026-11-23T11:30:28.516Z | probe | q_e07a272719c814c82c835a907712b6a3 | building_blocks/p1_7 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: probe response (name-based guess, gap flagged), 2026-11-23
