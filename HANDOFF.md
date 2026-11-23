@@ -58,11 +58,17 @@ DP-700 still have a verification queue (see §7).
 
 ### 1.3 Where the last session stopped
 
-- **The AWS-CORE prerequisite floor is cleared (2026-11-23).** 32 of 63 items answered — **50.8 %
-  coverage**, **91.9 % accuracy** — which meets the ≥50 % floor `SAPC03/CONTEXT.md` §1 demanded before
-  drilling Professional items. All seven fundamentals nodes are answered end to end; the next node in
-  course order is *EC2, load balancers, Lambda, containers, serverless* (2 of 3 answered). Console is
-  **stopped** — `cert_state.py lock` finds no `.cert-coach/web.lock`.
+- **AWS-CORE stands at 46 of 63 items answered (2026-11-23)** — **73.0 % coverage**, **86.4 %
+  readiness**. Every fundamentals node (`p0_*`, `p1_*`) plus the first design-pattern topic
+  *Multi-AZ, multi-Region, HA vs fault tolerance vs DR* (3/3) is answered. The course resumes in the
+  design-pattern layer — next node *Loose coupling: queues, topics, event buses* (3 items), then
+  encryption/KMS, the 7 Rs, IaC/CI-CD/observability/cost, governance, and advanced identity (17 items
+  open in total). Console is **stopped** — `cert_state.py lock` finds no `.cert-coach/web.lock`.
+- **The learner's Udemy SAP-Pro self-assessment is the SAPC03 probe map (2026-11-23).** Result
+  **91/200, "Intermediate"** is recorded as `SAPC03/CONTEXT.md` §5d: the 30 decision rules the sheet
+  marks correct, and the **19 services it named that live outside AWSCORE**. SAPC03 probes weight
+  those rules first. Owner's ask, verbatim: *"dont forget to use the info about the test on udemy to
+  shape the testing on SAPC03"*.
 - **The console no longer prints node or domain codes (2026-11-23).** `cert-core.toCard` now emits
   `nodeTitle` (from `dag.json`) and `domainName` (from `cert_meta`); the question header renders those
   instead of `p0_2` / `fundamentals`. Owner's ask, verbatim: *"i dont like seeing the wiring p0_2, cant
@@ -274,9 +280,11 @@ CHANGELOG.md            append-only session log (was HANDOFF Part 2)
 - **AWSCORE is the active workspace.** The owner has no prior AWS certs, so the prerequisite course
   comes first and `SAPC03/STUDY_PATH.md` orders it; `SAPC03/CONTEXT.md` explains why prerequisites are
   a separate workspace instead of a domain.
-- **Priming is part-done**: ~16 % coverage, readiness 60.7 % (a floor at that coverage), weakest
-  section `design_patterns`. The shape is the expected one — fundamentals > building blocks >
-  patterns — so the pattern layer is where teaching should start.
+- **Priming is done, and the pattern layer is underway**: AWSCORE stands at 46/63 (**73.0 %**
+  coverage, **86.4 %** readiness) as of 2026-11-23. All fundamentals nodes are answered; the course is
+  now in the design-pattern layer (first topic *Multi-AZ/multi-Region/HA vs FT vs DR* complete), which
+  is exactly where teaching was meant to start. The learner's Udemy SAP-Pro self-assessment (**91/200**)
+  is recorded in `SAPC03/CONTEXT.md` §5d as the probe/gap map.
 - **SAP-C03** remains the eventual target and is study-ready (563 eligible items). Its video path is
   now mapped: `SAPC03/UDEMY-PLAN.md` + `SAPC03/research/udemy-mapping.md` (SAP-C02-era Udemy course;
   21 C03 task additions have no lecture, so the docs carry those).
