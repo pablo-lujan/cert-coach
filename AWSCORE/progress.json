@@ -2,7 +2,7 @@
   "schema": 2,
   "cert": "AWS-CORE",
   "created_at": "2026-11-06T08:59:31.991Z",
-  "updated_at": "2026-11-23T11:52:47.125Z",
+  "updated_at": "2026-11-23T11:54:41.747Z",
   "items": {
     "q_36a50cdf64d42ff91992c6383bb14694": {
       "box": 2,
@@ -498,17 +498,18 @@
       "lastCorrect": true
     },
     "q_4f85efef9b9fbf54e537d92f8c1d0979": {
-      "box": 0,
-      "attempts": 0,
-      "correct": 0,
+      "box": 2,
+      "attempts": 1,
+      "correct": 1,
       "wrong": 0,
-      "streak": 0,
-      "due": null,
-      "last_seen": null,
+      "streak": 1,
+      "due": "2026-11-26T11:54:41.746Z",
+      "last_seen": "2026-11-23T11:54:41.746Z",
       "confidence": null,
       "node": "p2_1",
       "domain": "design_patterns",
-      "ewma": 1
+      "ewma": 1,
+      "lastCorrect": true
     },
     "q_c4e6eeef63cb7a972a5f59abec97922b": {
       "box": 0,
@@ -1629,14 +1630,29 @@
       "confidence": null,
       "seconds": null,
       "box": 2
+    },
+    {
+      "at": "2026-11-23T11:54:41.746Z",
+      "answer_id": "785e5913-feaa-4a9b-80b1-ebc800fb3993",
+      "question": "q_4f85efef9b9fbf54e537d92f8c1d0979",
+      "node": "p2_1",
+      "domain": "design_patterns",
+      "mode": "probe",
+      "selected": [
+        "D"
+      ],
+      "correct": true,
+      "confidence": null,
+      "seconds": null,
+      "box": 2
     }
   ],
   "readiness": {
     "method": "node_shrunk_recency_weighted_accuracy_over_covered_domains",
-    "value": 0.7998,
-    "lower": 0.7125,
+    "value": 0.8423,
+    "lower": 0.7609,
     "label": "borderline",
-    "coverage": 0.6984,
+    "coverage": 0.7143,
     "domains_covered": 3,
     "domains_total": 3,
     "gate": {
@@ -1657,11 +1673,11 @@
         "accuracy": 0.887
       },
       "design_patterns": {
-        "total": 2,
-        "seen": 2,
-        "accuracy": 0.625
+        "total": 3,
+        "seen": 3,
+        "accuracy": 0.75
       }
     },
-    "computed_at": "2026-11-23T11:52:47.125Z"
+    "computed_at": "2026-11-23T11:54:41.746Z"
   }
 }

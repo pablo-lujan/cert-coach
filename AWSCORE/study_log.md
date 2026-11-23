@@ -136,3 +136,5 @@
   - note: probe response, 2026-11-23
 - 2026-11-23T11:52:47.123Z | probe | q_216f2427f1eabb943ac2a23992d7709a | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: probe response, 2026-11-23
+- 2026-11-23T11:54:41.746Z | probe | q_4f85efef9b9fbf54e537d92f8c1d0979 | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: probe response 2026-11-23; letter correct, reasoning flawed (thought pilot light serves writes while scaling)
