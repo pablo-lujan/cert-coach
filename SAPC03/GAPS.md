@@ -39,7 +39,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 15 | **AppSync** | Managed **GraphQL** API layer | ✅ probe 26 |
 | 16 | **Cloud Map** | Service discovery for your own services | ↻ probe 29 (re-probe — answered by elimination, service unknown) |
 | 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | ✅ probe 24 |
-| 18 | **capacity providers** | ECS grouping of capacity — enables **Fargate Spot + On-Demand** mix | — |
+| 18 | **capacity providers** | ECS grouping of capacity — enables **Fargate Spot + On-Demand** mix | ✅ probe 32 |
 
 *(ExpressRoute — #19 on the sheet — is Azure private-connect. A distractor, not AWS.)*
 
