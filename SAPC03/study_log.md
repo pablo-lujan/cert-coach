@@ -39,3 +39,4 @@
 - 2026-11-23 · chat drill (SAPC03 gap map) · probe 14 auto-remediation Security Hub→EventBridge→Lambda · OK · rule #22 · `origen: ai` — coach-authored, NOT a bank item, not boxed
 - 2026-11-23 · chat drill (SAPC03 gap map) · probe 15 EC2 right-sizing Cost Explorer + Compute Optimizer + Trusted Advisor · OK · rule #10 · `origen: ai` — coach-authored, NOT a bank item, not boxed
 - 2026-11-23 · `SAPC03/GAPS.md` written — 18 services AWSCORE never introduced + the self-assessment's 30 decision rules (external, from CONTEXT.md §5d)
+- 2026-11-23 · chat drill (SAPC03 gap map, exam-shaped) · probe 16 global read latency + Regional DR, "no schema change" (Aurora Global Database vs backup restore) · OK on A/B/C/D; E unresolved → taught "replication vs backup" · rule #14 · unseen service #1 · `origen: ai` — coach-authored, NOT a bank item, not boxed
