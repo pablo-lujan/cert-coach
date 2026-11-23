@@ -140,3 +140,12 @@
   - note: probe response 2026-11-23; letter correct, reasoning flawed (thought pilot light serves writes while scaling)
 - 2026-11-23T11:56:41.586Z | probe | q_c4e6eeef63cb7a972a5f59abec97922b | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: probe response 2026-11-23; letter correct, reasoning needed the RPO/RTO fix
+- 2026-11-23T12:16:00.000Z | probe | q_c830159440380df56a7661430845725a | design_patterns/p2_6 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: transcribed from the 2026-11-23 coaching chat (answered verbally); Fault Injection Service = deliberate fault injection / chaos engineering; correct, reasoning thin (read off the option text)
+- 2026-11-23T12:20:00.000Z | probe | (coach-authored concept check) | design_patterns/p2_6 | OK | - | - | - | -
+  - note: 2026-11-23 coaching chat; AWS Config (resource inventory + configuration history + compliance rules) vs CloudTrail (API activity); correct with sound reasoning
+- 2026-11-23T12:22:00.000Z | probe | (coach-authored concept check) | design_patterns/p2_6 | OK | - | - | - | -
+  - note: 2026-11-23 coaching chat; Security Hub (aggregate findings + standards checks) vs GuardDuty/Inspector/Config; correct; flagged he did not know the node's product set, so the governance-and-support landscape was taught
+- 2026-11-23T12:24:00.000Z | probe | (coach-authored concept check) | design_patterns/p2_6 | OK | - | - | - | -
+  - note: 2026-11-23 coaching chat; Amazon Macie (S3 sensitive-data/PII classification) vs GuardDuty/Inspector/Security Hub; correct on all four — governance-and-support node landed
+  - node status: design_patterns/p2_6 closed 2026-11-23; learner moved on to SAPC03 gap drill
