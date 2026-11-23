@@ -31,7 +31,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 7 | **Fault Injection Service** | Chaos engineering — inject faults on purpose to prove resilience | ✅ probe 10 |
 | 8 | **Firewall Manager** | Central WAF / Shield / security-group policy across org accounts | ↻ probe 25 (re-probe) |
 | 9 | **Security Hub** | Aggregates security findings and runs security standards checks | ✅ probe 13 |
-| 10 | **AWS Budgets** | Cost and usage **budgets** that raise alerts at thresholds | — |
+| 10 | **AWS Budgets** | Cost and usage **budgets** that raise alerts at thresholds | ✅ probe 30 |
 | 11 | **Migration Hub** | One place to track migrations across the migration tools | ✅ probe 28 |
 | 12 | **AppFlow** | Managed data sync between AWS and SaaS apps (Salesforce, etc.) | ✅ probe 18 |
 | 13 | **Patch Manager** (SSM) | Automated OS patching across instances on a schedule | — |
