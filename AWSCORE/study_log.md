@@ -138,3 +138,5 @@
   - note: probe response, 2026-11-23
 - 2026-11-23T11:54:41.746Z | probe | q_4f85efef9b9fbf54e537d92f8c1d0979 | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: probe response 2026-11-23; letter correct, reasoning flawed (thought pilot light serves writes while scaling)
+- 2026-11-23T11:56:41.586Z | probe | q_c4e6eeef63cb7a972a5f59abec97922b | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: probe response 2026-11-23; letter correct, reasoning needed the RPO/RTO fix
