@@ -37,7 +37,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 13 | **Patch Manager** (SSM) | Automated OS patching across instances on a schedule | — |
 | 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | — |
 | 15 | **AppSync** | Managed **GraphQL** API layer | ✅ probe 26 |
-| 16 | **Cloud Map** | Service discovery for your own services | — |
+| 16 | **Cloud Map** | Service discovery for your own services | ↻ probe 29 (re-probe — answered by elimination, service unknown) |
 | 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | ✅ probe 24 |
 | 18 | **capacity providers** | ECS grouping of capacity — enables **Fargate Spot + On-Demand** mix | — |
 
