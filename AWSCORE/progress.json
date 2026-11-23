@@ -2,7 +2,7 @@
   "schema": 2,
   "cert": "AWS-CORE",
   "created_at": "2026-11-06T08:59:31.991Z",
-  "updated_at": "2026-11-23T11:34:38.741Z",
+  "updated_at": "2026-11-23T11:49:34.498Z",
   "items": {
     "q_36a50cdf64d42ff91992c6383bb14694": {
       "box": 2,
@@ -797,17 +797,18 @@
       "lastCorrect": true
     },
     "q_57c1c8a1c42b744cd4945f8d11ba8db8": {
-      "box": 0,
-      "attempts": 0,
-      "correct": 0,
+      "box": 2,
+      "attempts": 1,
+      "correct": 1,
       "wrong": 0,
-      "streak": 0,
-      "due": null,
-      "last_seen": null,
+      "streak": 1,
+      "due": "2026-11-26T11:49:34.497Z",
+      "last_seen": "2026-11-23T11:49:34.497Z",
       "confidence": null,
       "node": "p1_7",
       "domain": "building_blocks",
-      "ewma": 1
+      "ewma": 1,
+      "lastCorrect": true
     },
     "q_1299e0e7858a18a9073bf86150266ede": {
       "box": 0,
@@ -1597,14 +1598,29 @@
       "confidence": null,
       "seconds": null,
       "box": 2
+    },
+    {
+      "at": "2026-11-23T11:49:34.497Z",
+      "answer_id": "358b7a43-5e49-40e5-b8dc-711370de40b8",
+      "question": "q_57c1c8a1c42b744cd4945f8d11ba8db8",
+      "node": "p1_7",
+      "domain": "building_blocks",
+      "mode": "probe",
+      "selected": [
+        "A"
+      ],
+      "correct": true,
+      "confidence": null,
+      "seconds": null,
+      "box": 2
     }
   ],
   "readiness": {
     "method": "node_shrunk_recency_weighted_accuracy_over_covered_domains",
-    "value": 0.7555,
-    "lower": 0.662,
+    "value": 0.7573,
+    "lower": 0.6652,
     "label": "borderline",
-    "coverage": 0.6667,
+    "coverage": 0.6825,
     "domains_covered": 3,
     "domains_total": 3,
     "gate": {
@@ -1620,9 +1636,9 @@
         "accuracy": 0.893
       },
       "building_blocks": {
-        "total": 20,
-        "seen": 20,
-        "accuracy": 0.881
+        "total": 21,
+        "seen": 21,
+        "accuracy": 0.887
       },
       "design_patterns": {
         "total": 1,
@@ -1630,6 +1646,6 @@
         "accuracy": 0.5
       }
     },
-    "computed_at": "2026-11-23T11:34:38.741Z"
+    "computed_at": "2026-11-23T11:49:34.498Z"
   }
 }
