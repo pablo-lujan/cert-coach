@@ -24,7 +24,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 |---|---|---|---|
 | 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | ✅ probe 23 |
 | 2 | **Aurora Multi-Master** | Multiple Aurora nodes that all accept writes in one cluster | — |
-| 3 | **Aurora Serverless** | Aurora capacity that scales automatically with demand (billed per capacity unit) | — |
+| 3 | **Aurora Serverless** | Aurora capacity that scales automatically with demand (billed per capacity unit) | ✅ probe 27 |
 | 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
 | 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | ✅ probe 19 |
 | 6 | **VPC Flow Logs** | IP traffic records for a VPC, subnet or ENI | ✅ probe 22 |
