@@ -21,7 +21,7 @@ dump.
 - VPC peering links two VPCs point-to-point (non-transitive); a Transit Gateway is a hub that fans out to many VPCs/VPNs.
 - Site-to-Site VPN runs encrypted over the public internet; Direct Connect is a dedicated private line (consistent throughput, no internet).
 
-**Trap:** "Private subnets can't reach the internet at all." They can't *be reached*, but they *can* reach out through a NAT gateway — and "making a subnet public" also requires a public IP and an IGW route, not just a name change.
+**Rule to remember:** A private subnet is not *unreachable* — it reaches outbound through a NAT gateway in a public subnet but cannot be reached from the internet. Making a subnet public also needs an IGW route and a public IP, not just a name change.
 
 Source: [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
 
@@ -41,7 +41,7 @@ Source: [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/w
 - Auto Scaling *maintains count and replaces failures*; it does not load-balance on its own.
 - Lambda and Fargate = serverless (no host ops); EC2 and EKS-on-EC2 = you manage hosts.
 
-**Trap:** "Serverless means there are no servers, so Lambda/Fargate is always the right default." It only means *no servers you manage* — a long-running, steady-load process with specific hardware or OS needs is often better (and cheaper) on EC2.
+**Rule to remember:** Serverless means *no servers you manage*, not none that exist. A long-running, steady-load workload with specific hardware or OS needs is often better and cheaper on EC2.
 
 Source: [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
 
@@ -61,7 +61,7 @@ Source: [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/Us
 - EFS = Linux NFS; FSx for Windows = SMB + Active Directory (Windows lift-and-shift).
 - Instance store is ephemeral (lost on stop/terminate); EBS is persistent.
 
-**Trap:** "EBS, EFS and S3 are all just 'storage' — pick the cheapest." The access model (block vs file vs object) decides what is even *possible*: you cannot attach one EBS volume to many AZs, and S3 is not a filesystem you mount like a disk.
+**Rule to remember:** Block (EBS), file (EFS/FSx), and object (S3) storage are not interchangeable — the access model decides what is even possible. One EBS volume cannot span AZs or attach to many instances, and S3 is not a filesystem you mount.
 
 Source: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)
 
@@ -80,7 +80,7 @@ Source: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/la
 - ElastiCache is an in-memory cache (not a durable store of record); Redshift is a columnar warehouse (analytics, not OLTP).
 - Provisioned capacity = fixed throughput; on-demand = pay-per-request, auto-scaling.
 
-**Trap:** "A read replica gives me high availability, and Multi-AZ gives me read scaling." Exactly backwards — Multi-AZ is failover without reads, the read replica is reads without automatic failover.
+**Rule to remember:** Multi-AZ = failover without reads (a synchronous standby); a read replica = reads without automatic failover (an asynchronous copy you promote manually). Multi-AZ for availability, a read replica for read scale.
 
 Source: [Configuring and managing a Multi-AZ deployment for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 
@@ -100,7 +100,7 @@ Source: [Configuring and managing a Multi-AZ deployment for Amazon RDS](https://
 - Identity Center = workforce SSO across AWS accounts; Cognito = app end-user sign-in and AWS-credential brokering.
 - Cognito user pool = authentication (sign-up/sign-in, JWTs); identity pool = authorization (exchange a token for temporary AWS credentials).
 
-**Trap:** "A role is just a user with extra permissions, so I'll make an IAM user for my server and paste in access keys." Roles exist precisely to eliminate long-term embedded keys — anything that is not a single named human should assume a role.
+**Rule to remember:** Anything that is not a single named human assumes a role — roles carry temporary credentials and no long-term keys, which is exactly why you never embed access keys in a server.
 
 Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 
@@ -116,7 +116,7 @@ Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.ht
 - **Glue** prepares and moves data; **Athena** queries it in place; **Redshift** warehouses it; **Amazon Quick Sight** (in Amazon Quick) visualizes it — four stages, not four synonyms.
 - **SageMaker AI** = *build, train, deploy your own* model; **Bedrock** = *consume* high-performing foundation models from multiple providers.
 - **QuickSight was renamed:** it continues as **Amazon Quick Sight**, a feature of **Amazon Quick**; existing QuickSight APIs, SDKs, and integrations keep working.
-**Trap:** "Athena and Redshift are both 'SQL over data,' so either works." Athena reads data where it sits in S3 with no warehouse; Redshift loads data into a dedicated, columnar warehouse for heavier, repeated analytics — picking the wrong one means warehousing data you only query occasionally, or running ad-hoc S3 queries when you needed a warehouse.
+**Rule to remember:** Athena queries data where it already sits in S3, serverless and with no warehouse; Redshift loads data into a dedicated, columnar warehouse for heavy, repeated analytics. Match the engine to how often and how heavily you query.
 Source: [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)
 Source: [What is AWS Glue?](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
 Source: [What is Amazon Quick?](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
@@ -135,7 +135,7 @@ Source: [Overview - Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/u
 - **DMS** migrates database *data* (with ongoing replication); **SCT** converts the *schema* between engines — a heterogeneous move uses both.
 - **Transform MGN** migrates *servers* (block-level replication); **DMS/SCT** migrate *databases*; **DataSync/Snow** move *files/objects* — pick by asset type.
 - **Migration Evaluator** assesses and builds a business case *before* migrating; it moves nothing.
-**Trap:** "Storage Gateway and DataSync both 'move data to AWS,' so either works." Storage Gateway keeps an on-premises app continuously connected to AWS storage (protocol access, local cache); DataSync performs a migration/transfer. The Snow devices are the third path — physical, for when the network is too slow.
+**Rule to remember:** Storage Gateway keeps an on-premises app continuously connected to AWS storage (protocol access, local cache); DataSync performs a migration/transfer; the Snow devices are the physical path when the network is too slow.
 Source: [AWS Storage Gateway Documentation](https://docs.aws.amazon.com/storagegateway/)
 Source: [What is AWS DataSync?](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)
 Source: [What is Snowball Edge?](https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html)

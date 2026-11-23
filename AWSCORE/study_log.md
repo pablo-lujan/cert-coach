@@ -112,3 +112,11 @@
 - 2026-11-23T10:04:53.181Z | practice | q_8c9bad634286243e481a1766b8a43e24 | building_blocks/p1_1 | OK | c3 | ?s | box 2 | due 2026-11-26
 - 2026-11-23T10:07:26.805Z | practice | q_2c8e582d3f8b1e245c3e12c5288d4810 | building_blocks/p1_1 | OK | c3 | ?s | box 3 | due 2026-12-07
 - 2026-11-23T10:09:35.616Z | practice | q_f2c8e52a09f626da1cfef57daf8301d1 | building_blocks/p1_2 | OK | c3 | ?s | box 2 | due 2026-11-26
+- 2026-11-23T10:46:15.614Z | practice | q_7facb27d39c997564a08a0c94f62b9ee | building_blocks/p1_3 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
+- 2026-11-23T10:46:15.619Z | practice | q_1dc806dd348a3b1ca79f5b834bd6ea65 | building_blocks/p1_4 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
+- 2026-11-23T10:46:15.621Z | practice | q_217873548ef1c5092c4059d519285da1 | building_blocks/p1_4 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)
+- 2026-11-23T10:46:15.622Z | practice | q_eda92a64fe15d0a7c6f643aed6145453 | building_blocks/p1_5 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: transcribed from the 2026-11-23 coaching chat (answer given verbally)

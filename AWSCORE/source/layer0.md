@@ -11,7 +11,7 @@ This layer fills the Practitioner-level (CLF-C02) knowledge that SAP-C03 questio
 - **Edge location** = a CloudFront cache point near viewers; it delivers content fast — it does not run your production servers.
 - **Local Zone** = an extension of a Region into a nearby metro, for latency-sensitive apps (gaming, live media).
 - **Wavelength** = compute at the edge of 5G carrier networks (ultra-low latency to mobile devices); **Outposts** = AWS hardware on *your* premises (local data processing, regulatory needs).
-**Trap:** "A Region and an Availability Zone are the same thing at different sizes." They are different layers of fault isolation: an AZ failure is routine and survivable with a multi-AZ design; a Region is meant to be fully isolated, and going multi-Region is a much bigger disaster-recovery commitment.
+**Rule to remember:** An Availability Zone is one fault-isolation domain inside a Region; a Region is a fully independent geographic boundary. Multi-AZ absorbs an AZ failure routinely, but surviving a whole-Region outage is a much larger, multi-Region DR commitment.
 Source: [Regions and Zones (Amazon EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 Source: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
 
@@ -24,7 +24,7 @@ Source: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFron
 - **Cost optimization** = avoid unnecessary spend; **Sustainability** = minimize environmental impact (the sixth, easily-forgotten pillar).
 - **Trade-offs are explicit:** improving reliability usually costs money; improving performance can add complexity.
 - The **AWS Well-Architected Tool** is the free service for measuring a workload against the pillars — distinct from Trusted Advisor, which gives operational cost/security/availability recommendations.
-**Trap:** "There is a single 'best architecture,' and the pillars are a scorecard where more is always better." In reality the exam wants the option that best satisfies the stated trade-off — often "cheapest that still meets the requirement" or "simplest that meets the reliability bar."
+**Rule to remember:** There is no single best architecture — the pillars are trade-offs, and the exam wants the option that best satisfies the requirement as stated (often the cheapest that still meets it, or the simplest that meets the reliability bar).
 Source: [AWS Well-Architected Framework — On architecture](https://docs.aws.amazon.com/wellarchitected/latest/framework/architecture.html)
 Source: [The pillars of the framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html)
 
@@ -36,7 +36,7 @@ Source: [The pillars of the framework](https://docs.aws.amazon.com/wellarchitect
 - **Security IN the cloud** = your job (guest OS, applications, data, security-group configuration).
 - **IaaS (EC2)** → you patch the guest OS; **abstracted/managed (S3, DynamoDB)** → AWS patches everything, you manage data + permissions.
 - **AWS Artifact** = the download portal for ISO/PCI/SOC reports you hand to auditors.
-**Trap:** "I outsourced security to AWS." Beginners assume using AWS means AWS secures everything. The model explicitly hands you the guest OS, your data, and your access controls — a misconfigured security group or an unpatched instance is *your* breach.
+**Rule to remember:** AWS secures *of* the cloud; you secure *in* the cloud — the guest OS, your data, and your access controls are yours. A misconfigured security group or an unpatched instance is your breach, not AWS's.
 Source: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
 Source: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)
 
@@ -49,7 +49,7 @@ Source: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/w
 - **Database:** RDS/Aurora = managed relational (SQL); DynamoDB = NoSQL key-value.
 - **Networking:** VPC = your isolated network; Route 53 = DNS; CloudFront = CDN cache.
 - **Identity / integration / management / security:** IAM = permissions; SQS/SNS/EventBridge = messaging; CloudWatch/CloudTrail/Config = observe/audit/comply; KMS = encryption keys.
-**Trap:** "S3, EBS, and EFS are interchangeable 'storage.'" They are different models (object vs block vs file) with different use cases, and many SAP-C03 answers hinge on that difference.
+**Rule to remember:** S3, EBS, and EFS are three different storage models — object, block, and file — with different access patterns. Many SAP-C03 answers hinge on choosing the right model, not the cheapest one.
 Source: [Overview of Amazon Web Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html)
 
 ## P0.5 pricing-support — AWS pricing models and support
@@ -60,7 +60,7 @@ Source: [Overview of Amazon Web Services](https://docs.aws.amazon.com/whitepaper
 - **Egress** (data OUT to the internet) is billed; **ingress** (data IN) is free.
 - **Trusted Advisor** = recommendations to save money, improve availability/performance, and close security gaps.
 - **Basic Support** is free and included with every account; paid tiers add faster response times, the full Trusted Advisor check set, and (at the top tier) a Technical Account Manager.
-**Trap:** "Savings Plans and Reserved Instances are the same thing." Savings Plans commit dollars per hour; Reserved Instances commit a specific instance type and Region. Also: "a serverless app can't have a big network bill" — egress still applies.
+**Rule to remember:** Savings Plans commit *dollars per hour* of compute; Reserved Instances commit a *specific instance type in a specific Region*. And serverless does not remove network cost — data egress still bills on a Lambda app.
 Source: [Amazon EC2 billing and purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html)
 Source: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
 Source: [AWS Global Network FAQs](https://aws.amazon.com/about-aws/global-infrastructure/global-network/faqs/)
@@ -74,7 +74,7 @@ Source: [AWS Global Network FAQs](https://aws.amazon.com/about-aws/global-infras
 - **A policy** = a JSON statement of allowed or denied actions on resources.
 - **Roles beat long-term keys:** temporary credentials expire, so a leaked credential self-heals.
 - **AWS Organizations** = manage many accounts, apply SCPs, and consolidate billing under a management account.
-**Trap:** "One big account with everything in it is simplest, so it's fine." Professional designs assume multiple accounts as blast-radius boundaries, governed by Organizations.
+**Rule to remember:** Use multiple AWS accounts as blast-radius boundaries, governed by Organizations; putting everything in one account is the design to avoid, not the simple default.
 Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 Source: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)
 
@@ -88,7 +88,7 @@ Source: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/l
 - **Local Zones** = a Region extended into a nearby *metro*; **Wavelength** = compute inside *5G carrier* networks (mobile edge); **Outposts** = AWS racks in *your own building* (residency / on-premises processing).
 - **Outposts** is AWS-managed hardware you host on premises, an extension of an Availability Zone; **Local Zones / Wavelength** are AWS-owned locations you do not host.
 - Each is "closer to the user" in a different sense: DNS route (Route 53), cache (CloudFront), backbone route (Global Accelerator), metro compute (Local Zones), carrier compute (Wavelength), on-premises compute (Outposts).
-**Trap:** "CloudFront, Global Accelerator, and Route 53 are interchangeable ways to speed up my app." They act at different layers — name resolution, content caching, and connection routing — and none of them puts compute on your premises the way Outposts does.
+**Rule to remember:** CloudFront, Global Accelerator, and Route 53 work at different layers — content caching, connection routing, and name resolution. None of them puts compute on your premises; that is Outposts.
 Source: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)
 Source: [What is AWS Local Zones?](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html)
 Source: [What is AWS Wavelength?](https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html)

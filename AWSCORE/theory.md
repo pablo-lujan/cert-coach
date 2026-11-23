@@ -20,7 +20,7 @@
 - **Edge location** = a CloudFront cache point near viewers; it delivers content fast — it does not run your production servers.
 - **Local Zone** = an extension of a Region into a nearby metro, for latency-sensitive apps (gaming, live media).
 - **Wavelength** = compute at the edge of 5G carrier networks (ultra-low latency to mobile devices); **Outposts** = AWS hardware on *your* premises (local data processing, regulatory needs).
-**Trap:** "A Region and an Availability Zone are the same thing at different sizes." They are different layers of fault isolation: an AZ failure is routine and survivable with a multi-AZ design; a Region is meant to be fully isolated, and going multi-Region is a much bigger disaster-recovery commitment.
+**Rule to remember:** An Availability Zone is one fault-isolation domain inside a Region; a Region is a fully independent geographic boundary. Multi-AZ absorbs an AZ failure routinely, but surviving a whole-Region outage is a much larger, multi-Region DR commitment.
 Source: [Regions and Zones (Amazon EC2 User Guide)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)
 Source: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html)
 
@@ -33,7 +33,7 @@ Source: [What is Amazon CloudFront?](https://docs.aws.amazon.com/AmazonCloudFron
 - **Cost optimization** = avoid unnecessary spend; **Sustainability** = minimize environmental impact (the sixth, easily-forgotten pillar).
 - **Trade-offs are explicit:** improving reliability usually costs money; improving performance can add complexity.
 - The **AWS Well-Architected Tool** is the free service for measuring a workload against the pillars — distinct from Trusted Advisor, which gives operational cost/security/availability recommendations.
-**Trap:** "There is a single 'best architecture,' and the pillars are a scorecard where more is always better." In reality the exam wants the option that best satisfies the stated trade-off — often "cheapest that still meets the requirement" or "simplest that meets the reliability bar."
+**Rule to remember:** There is no single best architecture — the pillars are trade-offs, and the exam wants the option that best satisfies the requirement as stated (often the cheapest that still meets it, or the simplest that meets the reliability bar).
 Source: [AWS Well-Architected Framework — On architecture](https://docs.aws.amazon.com/wellarchitected/latest/framework/architecture.html)
 Source: [The pillars of the framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html)
 
@@ -45,7 +45,7 @@ Source: [The pillars of the framework](https://docs.aws.amazon.com/wellarchitect
 - **Security IN the cloud** = your job (guest OS, applications, data, security-group configuration).
 - **IaaS (EC2)** → you patch the guest OS; **abstracted/managed (S3, DynamoDB)** → AWS patches everything, you manage data + permissions.
 - **AWS Artifact** = the download portal for ISO/PCI/SOC reports you hand to auditors.
-**Trap:** "I outsourced security to AWS." Beginners assume using AWS means AWS secures everything. The model explicitly hands you the guest OS, your data, and your access controls — a misconfigured security group or an unpatched instance is *your* breach.
+**Rule to remember:** AWS secures *of* the cloud; you secure *in* the cloud — the guest OS, your data, and your access controls are yours. A misconfigured security group or an unpatched instance is your breach, not AWS's.
 Source: [Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/)
 Source: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html)
 
@@ -58,7 +58,7 @@ Source: [What is AWS Artifact?](https://docs.aws.amazon.com/artifact/latest/ug/w
 - **Database:** RDS/Aurora = managed relational (SQL); DynamoDB = NoSQL key-value.
 - **Networking:** VPC = your isolated network; Route 53 = DNS; CloudFront = CDN cache.
 - **Identity / integration / management / security:** IAM = permissions; SQS/SNS/EventBridge = messaging; CloudWatch/CloudTrail/Config = observe/audit/comply; KMS = encryption keys.
-**Trap:** "S3, EBS, and EFS are interchangeable 'storage.'" They are different models (object vs block vs file) with different use cases, and many SAP-C03 answers hinge on that difference.
+**Rule to remember:** S3, EBS, and EFS are three different storage models — object, block, and file — with different access patterns. Many SAP-C03 answers hinge on choosing the right model, not the cheapest one.
 Source: [Overview of Amazon Web Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html)
 
 ### p0_5
@@ -69,7 +69,7 @@ Source: [Overview of Amazon Web Services](https://docs.aws.amazon.com/whitepaper
 - **Egress** (data OUT to the internet) is billed; **ingress** (data IN) is free.
 - **Trusted Advisor** = recommendations to save money, improve availability/performance, and close security gaps.
 - **Basic Support** is free and included with every account; paid tiers add faster response times, the full Trusted Advisor check set, and (at the top tier) a Technical Account Manager.
-**Trap:** "Savings Plans and Reserved Instances are the same thing." Savings Plans commit dollars per hour; Reserved Instances commit a specific instance type and Region. Also: "a serverless app can't have a big network bill" — egress still applies.
+**Rule to remember:** Savings Plans commit *dollars per hour* of compute; Reserved Instances commit a *specific instance type in a specific Region*. And serverless does not remove network cost — data egress still bills on a Lambda app.
 Source: [Amazon EC2 billing and purchasing options](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html)
 Source: [AWS Trusted Advisor](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html)
 Source: [AWS Global Network FAQs](https://aws.amazon.com/about-aws/global-infrastructure/global-network/faqs/)
@@ -83,7 +83,7 @@ Source: [AWS Global Network FAQs](https://aws.amazon.com/about-aws/global-infras
 - **A policy** = a JSON statement of allowed or denied actions on resources.
 - **Roles beat long-term keys:** temporary credentials expire, so a leaked credential self-heals.
 - **AWS Organizations** = manage many accounts, apply SCPs, and consolidate billing under a management account.
-**Trap:** "One big account with everything in it is simplest, so it's fine." Professional designs assume multiple accounts as blast-radius boundaries, governed by Organizations.
+**Rule to remember:** Use multiple AWS accounts as blast-radius boundaries, governed by Organizations; putting everything in one account is the design to avoid, not the simple default.
 Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 Source: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html)
 
@@ -96,7 +96,7 @@ Source: [What is AWS Organizations?](https://docs.aws.amazon.com/organizations/l
 - **Local Zones** = a Region extended into a nearby *metro*; **Wavelength** = compute inside *5G carrier* networks (mobile edge); **Outposts** = AWS racks in *your own building* (residency / on-premises processing).
 - **Outposts** is AWS-managed hardware you host on premises, an extension of an Availability Zone; **Local Zones / Wavelength** are AWS-owned locations you do not host.
 - Each is "closer to the user" in a different sense: DNS route (Route 53), cache (CloudFront), backbone route (Global Accelerator), metro compute (Local Zones), carrier compute (Wavelength), on-premises compute (Outposts).
-**Trap:** "CloudFront, Global Accelerator, and Route 53 are interchangeable ways to speed up my app." They act at different layers — name resolution, content caching, and connection routing — and none of them puts compute on your premises the way Outposts does.
+**Rule to remember:** CloudFront, Global Accelerator, and Route 53 work at different layers — content caching, connection routing, and name resolution. None of them puts compute on your premises; that is Outposts.
 Source: [What is AWS Global Accelerator?](https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html)
 Source: [What is AWS Local Zones?](https://docs.aws.amazon.com/local-zones/latest/ug/what-is-aws-local-zones.html)
 Source: [What is AWS Wavelength?](https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html)
@@ -118,7 +118,7 @@ Source: [Choosing a routing policy - Amazon Route 53](https://docs.aws.amazon.co
 - VPC peering links two VPCs point-to-point (non-transitive); a Transit Gateway is a hub that fans out to many VPCs/VPNs.
 - Site-to-Site VPN runs encrypted over the public internet; Direct Connect is a dedicated private line (consistent throughput, no internet).
 
-**Trap:** "Private subnets can't reach the internet at all." They can't *be reached*, but they *can* reach out through a NAT gateway — and "making a subnet public" also requires a public IP and an IGW route, not just a name change.
+**Rule to remember:** A private subnet is not *unreachable* — it reaches outbound through a NAT gateway in a public subnet but cannot be reached from the internet. Making a subnet public also needs an IGW route and a public IP, not just a name change.
 
 Source: [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
 
@@ -137,7 +137,7 @@ Source: [What is Amazon VPC?](https://docs.aws.amazon.com/vpc/latest/userguide/w
 - Auto Scaling *maintains count and replaces failures*; it does not load-balance on its own.
 - Lambda and Fargate = serverless (no host ops); EC2 and EKS-on-EC2 = you manage hosts.
 
-**Trap:** "Serverless means there are no servers, so Lambda/Fargate is always the right default." It only means *no servers you manage* — a long-running, steady-load process with specific hardware or OS needs is often better (and cheaper) on EC2.
+**Rule to remember:** Serverless means *no servers you manage*, not none that exist. A long-running, steady-load workload with specific hardware or OS needs is often better and cheaper on EC2.
 
 Source: [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
 
@@ -156,7 +156,7 @@ Source: [Amazon EC2 instance types](https://docs.aws.amazon.com/AWSEC2/latest/Us
 - EFS = Linux NFS; FSx for Windows = SMB + Active Directory (Windows lift-and-shift).
 - Instance store is ephemeral (lost on stop/terminate); EBS is persistent.
 
-**Trap:** "EBS, EFS and S3 are all just 'storage' — pick the cheapest." The access model (block vs file vs object) decides what is even *possible*: you cannot attach one EBS volume to many AZs, and S3 is not a filesystem you mount like a disk.
+**Rule to remember:** Block (EBS), file (EFS/FSx), and object (S3) storage are not interchangeable — the access model decides what is even possible. One EBS volume cannot span AZs or attach to many instances, and S3 is not a filesystem you mount.
 
 Source: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html)
 
@@ -174,7 +174,7 @@ Source: [What is Amazon Elastic File System?](https://docs.aws.amazon.com/efs/la
 - ElastiCache is an in-memory cache (not a durable store of record); Redshift is a columnar warehouse (analytics, not OLTP).
 - Provisioned capacity = fixed throughput; on-demand = pay-per-request, auto-scaling.
 
-**Trap:** "A read replica gives me high availability, and Multi-AZ gives me read scaling." Exactly backwards — Multi-AZ is failover without reads, the read replica is reads without automatic failover.
+**Rule to remember:** Multi-AZ = failover without reads (a synchronous standby); a read replica = reads without automatic failover (an asynchronous copy you promote manually). Multi-AZ for availability, a read replica for read scale.
 
 Source: [Configuring and managing a Multi-AZ deployment for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html)
 
@@ -193,7 +193,7 @@ Source: [Configuring and managing a Multi-AZ deployment for Amazon RDS](https://
 - Identity Center = workforce SSO across AWS accounts; Cognito = app end-user sign-in and AWS-credential brokering.
 - Cognito user pool = authentication (sign-up/sign-in, JWTs); identity pool = authorization (exchange a token for temporary AWS credentials).
 
-**Trap:** "A role is just a user with extra permissions, so I'll make an IAM user for my server and paste in access keys." Roles exist precisely to eliminate long-term embedded keys — anything that is not a single named human should assume a role.
+**Rule to remember:** Anything that is not a single named human assumes a role — roles carry temporary credentials and no long-term keys, which is exactly why you never embed access keys in a server.
 
 Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
 
@@ -208,7 +208,7 @@ Source: [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.ht
 - **Glue** prepares and moves data; **Athena** queries it in place; **Redshift** warehouses it; **Amazon Quick Sight** (in Amazon Quick) visualizes it — four stages, not four synonyms.
 - **SageMaker AI** = *build, train, deploy your own* model; **Bedrock** = *consume* high-performing foundation models from multiple providers.
 - **QuickSight was renamed:** it continues as **Amazon Quick Sight**, a feature of **Amazon Quick**; existing QuickSight APIs, SDKs, and integrations keep working.
-**Trap:** "Athena and Redshift are both 'SQL over data,' so either works." Athena reads data where it sits in S3 with no warehouse; Redshift loads data into a dedicated, columnar warehouse for heavier, repeated analytics — picking the wrong one means warehousing data you only query occasionally, or running ad-hoc S3 queries when you needed a warehouse.
+**Rule to remember:** Athena queries data where it already sits in S3, serverless and with no warehouse; Redshift loads data into a dedicated, columnar warehouse for heavy, repeated analytics. Match the engine to how often and how heavily you query.
 Source: [What is Amazon Athena?](https://docs.aws.amazon.com/athena/latest/ug/what-is.html)
 Source: [What is AWS Glue?](https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html)
 Source: [What is Amazon Quick?](https://docs.aws.amazon.com/quick/latest/userguide/what-is.html)
@@ -226,7 +226,7 @@ Source: [Overview - Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/u
 - **DMS** migrates database *data* (with ongoing replication); **SCT** converts the *schema* between engines — a heterogeneous move uses both.
 - **Transform MGN** migrates *servers* (block-level replication); **DMS/SCT** migrate *databases*; **DataSync/Snow** move *files/objects* — pick by asset type.
 - **Migration Evaluator** assesses and builds a business case *before* migrating; it moves nothing.
-**Trap:** "Storage Gateway and DataSync both 'move data to AWS,' so either works." Storage Gateway keeps an on-premises app continuously connected to AWS storage (protocol access, local cache); DataSync performs a migration/transfer. The Snow devices are the third path — physical, for when the network is too slow.
+**Rule to remember:** Storage Gateway keeps an on-premises app continuously connected to AWS storage (protocol access, local cache); DataSync performs a migration/transfer; the Snow devices are the physical path when the network is too slow.
 Source: [AWS Storage Gateway Documentation](https://docs.aws.amazon.com/storagegateway/)
 Source: [What is AWS DataSync?](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)
 Source: [What is Snowball Edge?](https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html)
@@ -248,7 +248,7 @@ Source: [What is the AWS Schema Conversion Tool?](https://docs.aws.amazon.com/Sc
 - **Pilot light** cannot serve traffic until you turn servers on and scale; **warm standby** is already running and serves at reduced capacity immediately.
 - **Vertical scaling has a ceiling** (the largest instance size); horizontal scaling (more instances) is the only unbounded direction.
 
-**Trap:** "High availability and disaster recovery are the same thing, so a multi-AZ setup also protects me from a Region outage." They answer different questions — multi-AZ absorbs small, frequent failures with no drama, while a Region outage is a DR event that multi-AZ alone cannot cover.
+**Rule to remember:** High availability absorbs small, frequent failures (a multi-AZ design); disaster recovery covers a large, rare failure such as a Region outage. Multi-AZ alone cannot cover a Region failure.
 
 Source: [Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
 Source: [Introduction — Disaster Recovery of Workloads on AWS](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/introduction.html)
@@ -268,7 +268,7 @@ Source: [Introduction — Disaster Recovery of Workloads on AWS](https://docs.aw
 - A **DLQ** holds poison messages after max receive attempts; it does not deduplicate or fix them.
 - **Orchestration** centralizes control in one workflow; **choreography** distributes it across reacting services — orchestration is easier to debug.
 
-**Trap:** "A queue and a topic are interchangeable — I'll use SQS to notify three different services." One SQS message is consumed by a single consumer; to deliver the same event to three services you publish to an SNS topic (or an EventBridge bus), not to one queue.
+**Rule to remember:** One SQS message is consumed by a single consumer; to deliver the same event to several services, publish to an SNS topic (or an EventBridge bus) and fan it out to queues.
 
 Source: [What is Amazon SNS?](https://docs.aws.amazon.com/sns/latest/dg/welcome.html)
 Source: [Amazon SQS FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html)
@@ -289,7 +289,7 @@ Source: [What Is Amazon EventBridge?](https://docs.aws.amazon.com/eventbridge/la
 - **WAF** filters layer-7 HTTP requests; **Shield** mitigates DDoS at layers 3/4/7 (Standard is free and automatic).
 - **Preventive** = block before impact (SG, WAF, Shield, IAM deny); **detective** = find and report (GuardDuty, CloudTrail, Config, Inspector).
 
-**Trap:** "GuardDuty protects me by blocking attacks, and CloudTrail prevents bad API calls." Both are detective: GuardDuty *detects and reports* suspicious activity for you to remediate, and CloudTrail *records* calls it cannot stop — prevention comes from the deny controls (IAM, SCPs, security groups, WAF), not from the things that watch.
+**Rule to remember:** GuardDuty and CloudTrail are detective — they report and record but cannot block. Prevention comes from the deny controls: IAM policies, SCPs, security groups, and WAF.
 
 Source: [AWS KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html)
 Source: [What is Amazon GuardDuty?](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html)
@@ -309,7 +309,7 @@ Source: [Detection — Security Pillar](https://docs.aws.amazon.com/wellarchitec
 - **Discovery and dependency mapping** decide what moves together, so a cutover does not strand a dependent system.
 - **Replication** keeps source and target in sync so the final cutover window is minutes, not a full re-copy.
 
-**Trap:** "Rehosting into AWS is the same as replatforming, since either way the app ends up running on AWS." Rehost keeps *you* managing the OS/database on EC2; replatform hands the engine to a managed service like RDS — the same app, less undifferentiated work, and the distinction is exactly what SAP-C03 questions probe.
+**Rule to remember:** Rehost keeps the OS and database on EC2 under your management; replatform hands the engine to a managed service such as RDS. Same app, less undifferentiated work — and that distinction is what the exam probes.
 
 Source: [About the migration strategies — AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 Source: [What Is AWS Transform MGN?](https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html)
@@ -329,7 +329,7 @@ Source: [What is AWS Database Migration Service?](https://docs.aws.amazon.com/dm
 - **Tags → Cost Explorer → CUR → Budgets → Anomaly Detection**: from labels, to interactive trends + forecast, to raw line items, to threshold alerts, to ML anomaly alerts.
 - **Cost Explorer** aggregates and forecasts; **CUR** is the full granular record (hourly, per-resource, per-tag) you query with Athena; **Budgets** act on thresholds.
 
-**Trap:** "Cost Explorer is my source of truth for every line item, and a trace is just a fancy log." Cost Explorer is a *visualization/forecast* over aggregated data, while CUR holds the raw line items you can query; and a trace is not a log — it links one request's hops into a single view that neither logs (uncorrelated) nor metrics (aggregate) can provide.
+**Rule to remember:** Cost Explorer visualizes and forecasts aggregated cost; the Cost and Usage Report (CUR) holds the raw line items you can query. A trace links one request's hops into a single view that logs (uncorrelated) and metrics (aggregate) cannot give you.
 
 Source: [What are AWS Cost and Usage Reports?](https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html)
 Source: [Detect unmanaged configuration changes to stacks and resources with drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html)
@@ -347,7 +347,7 @@ Source: [What is AWS X-Ray?](https://docs.aws.amazon.com/xray/latest/devguide/aw
 - **Fault Injection Service** = run *chaos experiments* to observe how the system fails; **Config / Trusted Advisor** = observe and recommend passively.
 - **Marketplace** = buy *third-party* software (billed on your AWS bill); **Service Catalog** = launch *your organization's own* approved products.
 - **Support plans** tier response: Basic is free and included; Developer, Business, and Enterprise On-Ramp are being discontinued January 1, 2027 in favor of **Business Support+** (and Enterprise Support / Unified Operations).
-**Trap:** "Config, Trusted Advisor, and Compute Optimizer all 'watch my account,' so they overlap." Config detects violations of rules *you define* and keeps history; Trusted Advisor gives *best-practice recommendations*; Compute Optimizer gives *rightsizing* recommendations from utilization — detection vs recommendation vs rightsizing.
+**Rule to remember:** Config detects violations of rules you define and keeps history; Trusted Advisor gives best-practice recommendations; Compute Optimizer gives rightsizing recommendations from utilization — detection, recommendation, rightsizing.
 Source: [What Is AWS Control Tower?](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)
 Source: [What Is Service Catalog?](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html)
 Source: [What Is AWS Config?](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html)
@@ -367,7 +367,7 @@ Source: [Getting started with AWS Support](https://docs.aws.amazon.com/awssuppor
 - **Cognito user pool** = authentication (JWTs, "who is this user?"); **identity pool** = authorization (temporary AWS credentials, "what may they reach?"); used together or separately.
 - **Verified Permissions** = authorization *decisions for your own app* (Cedar, "is this principal allowed this action on this resource?"); it does not authenticate — that is another service's job.
 - **RAM** = share a resource *you own* across accounts/OUs without copying it; a resource-based policy also shares, but RAM adds OU-wide sharing and console visibility.
-**Trap:** "A user pool and an identity pool are two halves of one thing, and Verified Permissions is just IAM again." Cognito's two pools answer different questions and are independent; Verified Permissions makes app-level authorization decisions with Cedar, not the AWS-account permission model IAM gives you.
+**Rule to remember:** Cognito's user pool authenticates (who) and its identity pool authorizes (temporary AWS credentials) — two independent jobs. Verified Permissions makes app-level authorization decisions with Cedar, separate from IAM's AWS-account permission model.
 Source: [What is IAM Identity Center?](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
 Source: [What is AWS Directory Service?](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html)
 Source: [What is Amazon Cognito?](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
