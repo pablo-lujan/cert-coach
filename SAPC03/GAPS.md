@@ -35,7 +35,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 11 | **Migration Hub** | One place to track migrations across the migration tools | ✅ probe 28 |
 | 12 | **AppFlow** | Managed data sync between AWS and SaaS apps (Salesforce, etc.) | ✅ probe 18 |
 | 13 | **Patch Manager** (SSM) | Automated OS patching across instances on a schedule | ✅ probe 31 |
-| 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | — |
+| 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | ✅ probe 34 (taught — it is the substrate under Dedicated Hosts/.metal, not a selectable service) |
 | 15 | **AppSync** | Managed **GraphQL** API layer | ✅ probe 26 |
 | 16 | **Cloud Map** | Service discovery for your own services | ↻ probe 29 (re-probe — answered by elimination, service unknown) |
 | 17 | **Lake Formation** | Fine-grained permissions + governance over an S3 data lake | ✅ probe 24 |
