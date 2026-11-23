@@ -134,3 +134,5 @@
   - note: probe response, 2026-11-23
 - 2026-11-23T11:49:34.497Z | probe | q_57c1c8a1c42b744cd4945f8d11ba8db8 | building_blocks/p1_7 | OK | c? | ?s | box 2 | due 2026-11-26
   - note: probe response, 2026-11-23
+- 2026-11-23T11:52:47.123Z | probe | q_216f2427f1eabb943ac2a23992d7709a | design_patterns/p2_1 | OK | c? | ?s | box 2 | due 2026-11-26
+  - note: probe response, 2026-11-23
