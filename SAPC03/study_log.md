@@ -35,3 +35,7 @@
 - 2026-11-18T10:20:36.514Z | practice | q_b91cfd510257246509fbddd5150fe3a9 | cost_optimized/pricing_models | MISS | c1 | ?s | box 1 | due 2026-11-19
 - 2026-11-23T08:35:14.273Z | practice | q_87008d28fdb137b396d60320b7f3bd91 | security_gov/identity_security | OK | c1 | ?s | box 2 | due 2026-11-24
 - 2026-11-23T08:36:53.591Z | practice | q_271da8234366e3fb9d6800215b6500e3 | security_gov/identity_security | MISS | c1 | ?s | box 1 | due 2026-11-24
+
+- 2026-11-23 · chat drill (SAPC03 gap map) · probe 14 auto-remediation Security Hub→EventBridge→Lambda · OK · rule #22 · `origen: ai` — coach-authored, NOT a bank item, not boxed
+- 2026-11-23 · chat drill (SAPC03 gap map) · probe 15 EC2 right-sizing Cost Explorer + Compute Optimizer + Trusted Advisor · OK · rule #10 · `origen: ai` — coach-authored, NOT a bank item, not boxed
+- 2026-11-23 · `SAPC03/GAPS.md` written — 18 services AWSCORE never introduced + the self-assessment's 30 decision rules (external, from CONTEXT.md §5d)
