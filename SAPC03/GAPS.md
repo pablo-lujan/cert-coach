@@ -25,15 +25,15 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | — |
 | 2 | **Aurora Multi-Master** | Multiple Aurora nodes that all accept writes in one cluster | — |
 | 3 | **Aurora Serverless** | Aurora capacity that scales on demand and can pause to zero | — |
-| 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | — |
-| 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | — |
+| 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
+| 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | ✅ probe 19 |
 | 6 | **VPC Flow Logs** | IP traffic records for a VPC, subnet or ENI | — |
 | 7 | **Fault Injection Service** | Chaos engineering — inject faults on purpose to prove resilience | ✅ probe 10 |
 | 8 | **Firewall Manager** | Central WAF / Shield / security-group policy across org accounts | — |
 | 9 | **Security Hub** | Aggregates security findings and runs security standards checks | ✅ probe 13 |
 | 10 | **AWS Budgets** | Cost and usage **budgets** that raise alerts at thresholds | — |
 | 11 | **Migration Hub** | One place to track migrations across the migration tools | — |
-| 12 | **AppFlow** | Managed data sync between AWS and SaaS apps (Salesforce, etc.) | — |
+| 12 | **AppFlow** | Managed data sync between AWS and SaaS apps (Salesforce, etc.) | ✅ probe 18 |
 | 13 | **Patch Manager** (SSM) | Automated OS patching across instances on a schedule | — |
 | 14 | **Nitro System** | EC2's underlying virtualization / hardware platform | — |
 | 15 | **AppSync** | Managed **GraphQL** API layer | — |
