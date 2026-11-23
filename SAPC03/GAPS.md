@@ -27,7 +27,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | 3 | **Aurora Serverless** | Aurora capacity that scales on demand and can pause to zero | — |
 | 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
 | 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | ✅ probe 19 |
-| 6 | **VPC Flow Logs** | IP traffic records for a VPC, subnet or ENI | — |
+| 6 | **VPC Flow Logs** | IP traffic records for a VPC, subnet or ENI | ✅ probe 22 |
 | 7 | **Fault Injection Service** | Chaos engineering — inject faults on purpose to prove resilience | ✅ probe 10 |
 | 8 | **Firewall Manager** | Central WAF / Shield / security-group policy across org accounts | — |
 | 9 | **Security Hub** | Aggregates security findings and runs security standards checks | ✅ probe 13 |
