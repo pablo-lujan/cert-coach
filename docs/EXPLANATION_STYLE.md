@@ -37,6 +37,7 @@ Rule to remember: <the transferable test for this family of questions>
    the whole line for a one-off fact with no transferable rule.
 6. Keep it tight: 1-2 sentences for The tell, one line per option.
 7. Be accurate — check docs (web) when unsure. Never invent options.
+8. **Phrase positively; never assert the wrong idea.** Do not present the misconception as a flat statement (a "trap" line, e.g. "read replica = failover") — a wrong idea stated plainly reads as the fact. Give the `Rule to remember` in the form to follow ("Multi-AZ = failover without reads"), and let the distractor lines carry what is wrong. This applies to coaching chat and lesson text too, not only the `explanation` field.
 
 ## Example (AWSCORE q_6689a6da)
 

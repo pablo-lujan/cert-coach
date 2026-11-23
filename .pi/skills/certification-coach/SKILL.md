@@ -18,6 +18,8 @@ This file is both the installer and the protocol. On first load, execute **Boots
 5. **State is owned by the extension, not by prose.** If the extension is unavailable, say so and stop; do not fake `progress.json`.
 6. **Accuracy beats flow.** The moment you are even slightly unsure of a fact, name, default, or parameter, stop and verify against the official source before saying it. If the check changes what you were about to teach, say so plainly.
 7. **Banks can be shared.** You can redistribute extracted question banks. Share this protocol and the tools and the data.
+8. **Plain names, never bare codes.** Lead with the topic's title ("choosing storage", "Multi-AZ vs read replica"); a node id like `p1_3` is meaningless to the learner and must not appear in a lesson or a chat answer. Codes live in files, not in what you say to him.
+9. **State corrections positively.** Never put the wrong idea on its own line as a flat assertion — a "trap" written plainly ("read replica = failover") reads as if it were the fact. Give the rule to follow ("Multi-AZ = failover without reads"), not the anti-rule to avoid.
 
 ## 1. Bootstrap (first run)
 
