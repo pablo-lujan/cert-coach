@@ -4,7 +4,7 @@
 before touching SAP-C03: everything here was decided with the learner present, and
 re-litigating it wastes his time. Codes are decoded in `GLOSSARY.md`.
 
-Last updated: 2026-11-05 (session 60).
+Last updated: 2026-11-23 — §5d added (the learner's Udemy SAP-Pro self-assessment, used as the SAPC03 probe map).
 
 ---
 
@@ -152,6 +152,66 @@ map is tracked. Where a slide and an official doc disagree, the doc wins.
 - **Node assignment is inference** (keyword + section prior), the same method as `udemy-mapping.md`.
 
 `slide_extract` re-runs after a course update; `--no-images` skips rendering.
+
+## 5d. The 2026-11-23 Udemy self-assessment (gap map)
+
+`origen: external` — the learner took the Udemy *AWS Certified Solutions Architect – Professional*
+self-assessment on **2026-11-23**. Result: **91/200, "Intermediate"** (band 50–99, "better than
+43% of assessed learners"). The tool scores against the **SAP-C02** shape (four question groups:
+Design Solutions for Organizational Complexity · Design for New Solutions · Continuous Improvement
+for Existing Solutions · Accelerate Workload Migration and Modernization); it publishes only the
+overall score, not per-group scores, so nothing per-domain is recorded here.
+
+**This is a signal, not a key.** Its job is to place the SAPC03 probes where the sheet found a
+break — the components and decision rules below are what a SAPC03 probe should test first.
+
+**Service inventory.** 61 distinct services were named; **42 already sit in the AWSCORE
+foundation**, and **19 are outside it** — never introduced to him:
+
+> Aurora Multi-Master · Aurora Global Database · Aurora Serverless · Neptune · S3 Access Points ·
+> VPC Flow Logs · Fault Injection Simulator · Firewall Manager · Security Hub · AWS Budgets ·
+> Migration Hub · AppFlow · Patch Manager (SSM) · Nitro System · AppSync · Cloud Map ·
+> Lake Formation · capacity providers · (and "ExpressRoute", which is **Azure**, not AWS)
+
+**The decision rules the sheet asserts** (each is a candidate SAPC03 probe):
+
+| # | Prompt | Rule the sheet marks correct |
+|---|---|---|
+| 1 | Federate a third-party IdP without duplicating IAM users | **IAM Identity Center + SAML** (not Cognito User Pools) |
+| 2 | Historical audit **and** real-time reaction | CloudTrail = history; **EventBridge** = real time — neither alone |
+| 3 | Global low-latency real-time app | compare Region links, pick low-latency Regions, multi-AZ |
+| 4 | Cost for unpredictable traffic | **Fargate Spot + On-Demand** via capacity providers |
+| 5 | Fastest network troubleshooting | **VPC Flow Logs + CloudWatch Logs Insights** |
+| 6 | Isolate business units, limit blast radius | **Organizations, OU per BU, SCPs at OU** |
+| 7 | Encrypt at rest + in transit | **SSE-KMS** on S3 + **ACM** certs on EC2 |
+| 8 | Variable demand, low cost | **Lambda + Aurora Serverless** |
+| 9 | PCI/regulatory | **KMS + RDS encryption** (rest) + **ACM + ALB** (transit) — RDS IAM auth is access control, not encryption |
+| 10 | Right-size EC2 spend | **Cost Explorer + Compute Optimizer + Trusted Advisor** |
+| 11 | Prove the app survives failure | **Fault Injection Simulator** |
+| 12 | Application-layer threat | **WAF custom ACLs** (Shield Advanced is DDoS only) |
+| 13 | Startup, minimal downtime, cheap | **S3 + Lambda + RDS Multi-AZ** |
+| 14 | Global HA/DR | **Multi-AZ EC2 + Aurora Global Database + S3 CRR** |
+| 15 | Cheapest private connectivity | **PrivateLink/VPC endpoint** (Transit Gateway costs more: data processing) |
+| 16 | Resilient AI/ML store | **SageMaker + Multi-AZ Neptune** |
+| 17 | Cost-effective DR | **Pilot Light** (backups + standby instances, another Region) |
+| 18 | Patch within a window | **SSM Patch Manager + EventBridge** |
+| 19 | CUR analysis pipeline | **CUR → S3 → Athena → QuickSight** |
+| 20 | Central secure logging | **CloudWatch Logs + KMS + cross-account subscription filters** |
+| 21 | Cost visibility with tags | **CUR + cost allocation tags → S3 → Athena** |
+| 22 | Auto-remediate a vulnerability | **Security Hub → Lambda** |
+| 23 | Find unused resources | **Trusted Advisor + Config** |
+| 24 | Multinational config governance | **SSM + Organizations SCPs** |
+| 25 | Database migration, minimal downtime | **DMS with continuous replication** |
+| 26 | Central migration governance | **Migration Hub + Organizations + SCPs** |
+| 27 | Sync AWS ↔ SaaS | **AppFlow** |
+| 28 | Scale relational e-commerce | **Aurora multi-Region** (Redshift is OLAP, not OLTP) |
+| 29 | Physical isolation, sensitive data | **EC2 Dedicated Hosts + Nitro** |
+| 30 | Variable DB cost, startup | **Aurora Serverless** (not Neptune) |
+
+**How this shapes the loop:** when a SAPC03 probe opens one of these 30 rules, weight it high; when
+a service appears only here (the 19 above), it is a first meeting, not a drill. A wrong answer on a
+rule the sheet already tested is a **real** gap and takes the full teach-back; the rest are normal
+coverage.
 
 ## 6. Open gaps (honest)
 
