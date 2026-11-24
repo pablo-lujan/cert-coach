@@ -23,7 +23,7 @@ Azure**, not AWS, so there are **18 real AWS services** here.
 | # | Service | One line | Met? |
 |---|---|---|---|
 | 1 | **Aurora Global Database** | Cross-Region read replicas of Aurora, ~1s replication lag | ✅ probe 23 |
-| 2 | **Aurora Multi-Master** | Multiple Aurora nodes that all accept writes in one cluster | ↻ probe 33 (re-probe — taught after the D miss; not a cross-site/migration mode) |
+| 2 | **Aurora Multi-Master** | **Retired feature, not a selectable service.** Multiple Aurora MySQL nodes accepting writes in one cluster; AWS's own What's New note on the 2019 GA announcement reads *"9/8/23: Multi-Master is no longer available as of Feb 28, 2023"* — it only ever ran on Aurora MySQL 5.6, which reached end of life the same day. Modern equivalents: **Aurora DSQL** (active-active, multi-Region) or **Aurora Global Database with write forwarding**. Concept only — never probe again | ⛔ retired 2026-11-24 |
 | 3 | **Aurora Serverless** | Aurora capacity that scales automatically with demand (billed per capacity unit) | ✅ probe 27 |
 | 4 | **Neptune** | Managed **graph** database (nodes/edges, not tables) | ✅ probe 17 |
 | 5 | **S3 Access Points** | Named network endpoints + their own policies for shared S3 | ✅ probe 19 |
