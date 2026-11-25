@@ -1142,12 +1142,13 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Files:** `engine/core/cert-core.mjs` (`planProbe`, the `dontKnow` path in `gradeAnswer`), `web/server/{loop,page-state,http}.mjs`, `web/public/{spa-probe.js,spa-views.js,spa-dom.js,app.js,index.html,styles.css}`, `tests/{probe-plan,probe-sheet}.test.mjs`, `package.json`.
 - **Not touched:** `bank.json`, `dag.json`, verification ledgers. **Next:** the browser specs still need a real browser to confirm, and the MSI tags pilot is next (docs/plan-2026-11-25/02).
 
-### 165. **The console becomes a template on CT 202, and the tunnel goes to `system-a`** — in progress (2026-11-25).
+### 165. **The console becomes a template on CT 202, and `certs.pablolujan.com` is live** — done (2026-11-25).
 
 - **Owner's order:** *"you have the full permits on other agent, ask system-a to do it. move the console too"*.
 - **The console is a template now, not a fixed unit:** `deploy/certs-lxc/cert-coach-web@.service` + `/etc/cert-coach/<CERT>.env`; the box ships serving **DATABRICKSDA** on 8920, and `/root/use-cert.sh <CERT>` switches it (AWSCORE included, token generated on first use). A switch rather than two instances because **one console per workspace**: the second dies with *"The web console is already running (pid …). Close it first."* (measured) — the state lock is `<workspace>/.cert-coach/web.lock`, shared by every cert in the clone.
 - **The Cloudflare half is `system-a`'s** — the owner placed the permit with that seat. It has created tunnel **`certs`** in account `59200b209583144bc7c67cbfea0e7a38` and is attaching the connector; verified by API read, not by its word. Credential: `/home/pi-vault/.config/cloudflare/api.token` (account-scoped — zone/account/tunnel reads work, `/user/tokens/verify` answers Invalid) — never printed, never committed.
 - **A DNS fact to keep:** the public zone has **no `certs` record at all**; what answers `192.168.1.12` on the LAN is the Pi-hole's local override. The CNAME has to be **created** (proxied → `<tunnel-id>.cfargotunnel.com`), not updated.
+- **Verified independently, not taken on its word:** tunnel `certs` = **healthy**, connector origin = CT 202's own IPv6; zone now holds `CNAME certs → 0b79f97f-…cfargotunnel.com` **proxied**; public `dig` → Cloudflare IPs; `https://certs.pablolujan.com/` → **401**, with the door token → **200** and the cookie answers `/api/status` for **DATABRICKSDA**. CT 131's tunnel untouched (`active`, `tunnel.env` mtime Apr 24). One side effect worth knowing: the Pi-hole (CT 102) got `05-zt-puerta-certs.conf` so the name leaves the LAN instead of the `*.pablolujan.com` wildcard.
 - **Files:** `deploy/certs-lxc/{cert-coach-web@.service,use-cert.sh,README.md}`; the old fixed `cert-coach-web.service` is removed.
 
 ### 164. **A dedicated box for the browser-shaped work: CT 202 `certs`** — done (2026-11-25).

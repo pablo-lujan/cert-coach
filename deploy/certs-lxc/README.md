@@ -47,30 +47,36 @@ tar czf /tmp/cc.tgz --exclude=raw --exclude=research --exclude=node_modules --ex
 scp /tmp/cc.tgz pve:/tmp/ && ssh pve 'pct push 202 /tmp/cc.tgz /tmp/cc.tgz && pct exec 202 -- bash -c "tar xzf /tmp/cc.tgz -C /opt/cert-coach && rm /tmp/cc.tgz && chown -R cert:cert /opt/cert-coach"'
 ```
 
-## The tunnel (the one step that needs a human)
+## The tunnel — attached and verified, 2026-11-25
 
-The estate's Cloudflare runs a **token-run tunnel** on CT 131 (`/etc/cloudflared/tunnel.env`), and no
-Cloudflare API token or `cert.pem` exists on any node — so a new tunnel cannot be created from here.
-Two ways to finish, both one paste:
+| | |
+|---|---|
+| Tunnel | **`certs`** — id `0b79f97f-a7ee-4915-abc7-c3080db11df6`, status **healthy**, connector running **inside CT 202** (`cloudflared.service` `active`+`enabled`; config at `/etc/cloudflared/{config.yml,tunnel.env}`) |
+| DNS | **CNAME `certs` → `0b79f97f-…cfargotunnel.com`, proxied** (record id `bed7924ce36a627543b9fdac6c8b90b4`). It had to be **created** — the zone had no `certs` record |
+| LAN name | the Pi-hole (CT 102) gained `/etc/dnsmasq.d/05-zt-puerta-certs.conf` — `server=/certs.pablolujan.com/1.1.1.1` — so the name leaves the LAN instead of being caught by the `*.pablolujan.com` wildcard → 192.168.1.12 |
+| Proof | `https://certs.pablolujan.com/` → **401**; with `?token=<CERT_COACH_TOKEN>` → **200**, and the cookie then answers `/api/status` for cert **DATABRICKSDA** |
+| Untouched | CT 131's own tunnel (unit still `active`, `tunnel.env` mtime Apr 24), `Ω/00.llm/bin/tunnel-zt-park.yml`, the other two tunnels |
 
-1. **Dashboard (recommended, least privilege).** Zero Trust → Networks → Tunnels → *Create a tunnel*
-   (name it `certs`) → copy the connector token → add a **Public hostname**:
-   `certs.pablolujan.com` → `HTTP` → `localhost:8920`. Then, on `pve`:
-   `pct exec 202 -- /root/attach-tunnel.sh <token>` — it writes `/etc/cloudflared/tunnel.env`, installs a
-   `cloudflared.service`, starts it, and curls the public URL.
-2. **API token.** A token with *Account → Cloudflare Tunnel: Edit* and *Zone pablolujan.com → DNS: Edit*
-   lets the agent create the tunnel, the DNS record and the service unattended.
+**The door is the URL token.** Without it the page answers 401; anyone holding
+`https://certs.pablolujan.com/?token=…` is inside, and the cookie lasts the browser session. Before the link
+travels further, put the hostname behind **Cloudflare Access** (Zero Trust → Access → Applications) — the
+estate's own tool for exactly this; the 48-char token stays as the gate it already is.
 
-Measured 2026-11-25: **the public zone has no `certs` record at all** — what answers `192.168.1.12` on the
-LAN is the Pi-hole's local override, not Cloudflare. So the CNAME to `<tunnel-id>.cfargotunnel.com`
-(proxied) has to be **created**, not updated. The console answers on the LAN at
-`http://192.168.1.35:8920/?token=<token>` today.
+```bash
+# attach (already done): the token is dashboard-created, or via API:
+#   POST /accounts/<acct>/cfd_tunnel  {name: certs}   -> then GET .../token
+ssh pve 'pct exec 202 -- /root/attach-tunnel.sh <connector-token>'
 
-The work is delegated to the **`system-a`** seat (owner's order, 2026-11-25): it holds the operational
-permit for this. The Cloudflare credential it needs is `/home/pi-vault/.config/cloudflare/api.token`
-(mode 600, account-scoped — `/user/tokens/verify` says Invalid while zone/account/cfd_tunnel reads work;
-account `59200b209583144bc7c67cbfea0e7a38`, zone `0da56ee99e19b6a51ccb9b8c7c1b554b`). Never printed, never
-committed.
+# undo, each step independent:
+ssh pve 'pct exec 202 -- sh -c "systemctl disable --now cloudflared; rm -f /etc/cloudflared/tunnel.env /etc/cloudflared/config.yml /etc/systemd/system/cloudflared.service"'
+#   then delete DNS record bed7924ce36a627543b9fdac6c8b90b4 and tunnel 0b79f97f-… via the API
+ssh pve 'pct exec 102 -- sh -c "rm /etc/dnsmasq.d/05-zt-puerta-certs.conf; systemctl restart pihole-FTL"'
+```
+
+The Cloudflare half was done by the **`system-a`** seat (owner's order, 2026-11-25), which holds the
+operational permit; the credential is `/home/pi-vault/.config/cloudflare/api.token` (mode 600,
+account-scoped — `/user/tokens/verify` answers Invalid while zone/account/tunnel reads work; account
+`59200b209583144bc7c67cbfea0e7a38`, zone `0da56ee99e19b6a51ccb9b8c7c1b554b`). Never printed, never committed.
 
 ## The CSRF check had to learn https
 
