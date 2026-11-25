@@ -63,7 +63,10 @@ export function originAllowed(req) {
   } catch {
     return false;
   }
-  if (u.protocol !== "http:") return false;
+  // http on the LAN; https behind the Cloudflare tunnel — TLS ends at the edge, but
+  // the browser's Origin is the https host and cloudflared forwards the original Host,
+  // so host equality still proves the request came from our own page. Foreign schemes are not ours.
+  if (u.protocol !== "http:" && u.protocol !== "https:") return false;
   if (u.hostname === "127.0.0.1" || u.hostname === "localhost" || u.hostname === "[::1]") return true;
   // Served over the LAN (--host 0.0.0.0): the page's own origin is the Host it
   // was requested from, so compare against that. A browser cannot forge Origin,

@@ -1142,6 +1142,16 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Files:** `engine/core/cert-core.mjs` (`planProbe`, the `dontKnow` path in `gradeAnswer`), `web/server/{loop,page-state,http}.mjs`, `web/public/{spa-probe.js,spa-views.js,spa-dom.js,app.js,index.html,styles.css}`, `tests/{probe-plan,probe-sheet}.test.mjs`, `package.json`.
 - **Not touched:** `bank.json`, `dag.json`, verification ledgers. **Next:** the browser specs still need a real browser to confirm, and the MSI tags pilot is next (docs/plan-2026-11-25/02).
 
+### 164. **A dedicated box for the browser-shaped work: CT 202 `certs`** — done (2026-11-25).
+
+- **Owner's ask:** *"can you use another lxc to run all this so no overloading this lxc? on another lxc capable of run playwright and that runs the server on certs.pablolujan.com using new cloudflare tunnels"*.
+- **Built:** CT **202 `certs`** on `pve` — unprivileged, Debian 13, 3 cores / 4 GB / 24 GB on `local-lvm`, `onboot=1`, **192.168.1.35**. It carries the repo (without `*/raw/`, `*/research/`, `node_modules`, `dist`), Node **22.23.5**, Google Chrome 158 + Playwright chromium, and `cert-coach-web.service` — the Databricks console, `active` + `enabled`, port 8920, token-gated from `/etc/cert-coach/web.env`.
+- **Playwright runs there** — `npm run test:e2e:playwright`: **24 passed · 4 failed · 1 skipped** (3.9 min). First time the browser specs executed at all (CT 200's Chromium lacks its system libraries). The four failures are real: the specs still click `.side-nav button[data-tab="study"]` / `#start` from the old idle card instead of the Map landing and the Probe button.
+- **The CSRF check had to learn https** (`web/server/auth.mjs`). It refused every POST whose `Origin` was not `http:` — correct for the LAN, fatal behind a tunnel where TLS ends at Cloudflare and the browser's `Origin` is `https://certs.pablolujan.com`. It now accepts `http` and `https` and still requires origin-host = request `Host`. `tests/web.test.mjs` proves same-host https allowed, foreign https refused, foreign scheme refused. `npm test` **199/199**.
+- **Tunnel: one step left, and it needs a human.** No Cloudflare API token or `cert.pem` exists anywhere in the estate (CT 131's tunnel is a token-run connector), so a new tunnel cannot be created from here. `/root/attach-tunnel.sh <token>` on CT 202 is ready: create the tunnel in the dashboard (`certs`) with the public hostname `certs.pablolujan.com → http://localhost:8920`, paste the token, and it installs the connector and proves the URL. Until then `certs.pablolujan.com` still resolves to the `proxy` CT (192.168.1.12, DNS-only).
+- **Rebuildable:** `deploy/certs-lxc/` — README (create command, sync step, re-measure commands, the tunnel options, the undo), `setup.sh`, `cert-coach-web.service`, `attach-tunnel.sh`.
+- **Files:** `web/server/auth.mjs`, `tests/web.test.mjs`, `deploy/certs-lxc/*`, `docs/SCRIPTS.md`.
+
 ### 163. **The Databricks standalone ships in git, and every workspace now has its Priming intros** — done (2026-11-25).
 
 - **Owner's ask, verbatim:** *"give me the html standalone for Databricks and push it to git"*.

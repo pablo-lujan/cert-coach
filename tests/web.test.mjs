@@ -329,10 +329,16 @@ test("origin check allows a same-origin LAN page but rejects foreign origins", (
   assert.equal(originAllowed(req("http://127.0.0.1:5601", "127.0.0.1:5601", "same-origin")), true);
   assert.equal(originAllowed(req("http://localhost:5601", "localhost:5601", "same-origin")), true);
 
-  // Real CSRF is still blocked: another host, a different port, https, cross-site.
+  // The public door: TLS ends at Cloudflare, so the browser's Origin is https on the same
+  // host. Same host means our own page; a foreign https host is still refused.
+  assert.equal(originAllowed(req("https://certs.pablolujan.com", "certs.pablolujan.com", "same-origin")), true,
+    "same-host https POST (behind the Cloudflare tunnel) must be allowed");
+  assert.equal(originAllowed(req("https://evil.example", "certs.pablolujan.com", "same-origin")), false);
+
+  // Real CSRF is still blocked: another host, a different port, a foreign scheme, cross-site.
   assert.equal(originAllowed(req("http://evil.example", "192.168.114.57:5601", "same-site")), false);
   assert.equal(originAllowed(req("http://192.168.114.57:9999", "192.168.114.57:5601", "same-origin")), false);
-  assert.equal(originAllowed(req("https://192.168.114.57:5601", "192.168.114.57:5601", "same-origin")), false);
+  assert.equal(originAllowed(req("ftp://192.168.114.57:5601", "192.168.114.57:5601", "same-origin")), false);
   assert.equal(originAllowed(req("http://127.0.0.1:5601", "127.0.0.1:5601", "cross-site")), false);
 
   // CLI and tests send no Origin at all.

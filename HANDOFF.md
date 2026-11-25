@@ -77,6 +77,9 @@ DP-700 still have a verification queue (see §7).
   the one build output not ignored (`dist/*` + `!dist/DATABRICKSDA-coach.html`). Rebuild with
   `node engine/scripts/build_coach.mjs DATABRICKSDA dist`; a new build with the same filename in the
   same folder keeps the learner's progress.
+- **The browser-shaped work runs on its own box (log 164)** — CT **202 `certs`** (192.168.1.35) on
+  `pve`: the console on :8920 (unit `cert-coach-web.service`), Chrome + Playwright, node 22, and
+  `certs.pablolujan.com` waiting on one Cloudflare tunnel token. See `deploy/certs-lxc/README.md`.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.
