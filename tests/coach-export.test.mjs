@@ -201,6 +201,28 @@ test("export: the probe is one sheet of 20, reveals per answer, opens the theory
   assert.equal(saved.probe.runs[0].correct, 0, "20 × I-don't-know is zero correct");
 });
 
+test("export: answering a probe question leaves the focus on the card that opened, never on <body>", () => {
+  const dom = boot(html);
+  const { window } = dom;
+  const doc = window.document;
+
+  click(window, button(doc, "Probe"));
+  click(window, button(doc, "Start the probe"));
+
+  // A single-choice card: answering is the click. (A multi card only ticks.)
+  const card = [...doc.querySelectorAll(".qcard")]
+    .find((c) => (c.querySelector(".qtop")?.textContent || "").includes("one answer") && c.querySelector("button.opt"));
+  assert.ok(card, "no single-choice probe card found");
+
+  const opt = card.querySelector("button.opt");
+  opt.focus();
+  click(window, opt);
+
+  assert.ok(card.classList.contains("done"), "the card did not answer");
+  assert.ok(card.contains(doc.activeElement),
+    "focus fell out of the answered card (to <body>) — the owner's report of 2026-11-25");
+});
+
 test("export: legacy progress (schema 1, no build stamp) migrates forward and shows the carry note", () => {
   const id = DATA.items[0].id;
   const legacy = JSON.stringify({

@@ -285,9 +285,26 @@ function renderProbeSheet() {
   const upd = () => { count.textContent = "Probe · " + done() + " of " + probeRun.items.length + " answered"; };
   probeRun.items.forEach((it, i) => {
     const card = el("section", "qcard");
+    card.tabIndex = -1; // focusable: the repaint hands focus back here, never to <body>
     m.append(card);
     paintProbeCard(card, it, i, upd);
   });
+}
+
+/** The control the learner just used. Without it, the repaint destroys the clicked button and
+ *  focus falls to <body> — reported by the owner as "it puts the focus on start of page". */
+let probeFocus = null;
+
+function takeProbeFocus(card, it, st) {
+  if (!probeFocus || probeFocus.qid !== it.id) return;
+  const want = probeFocus;
+  probeFocus = null;
+  let target = card;
+  if (want.value != null && !st.answered) {
+    const o = card.querySelector('[data-value="' + String(want.value).replace(/["\\]/g, "") + '"]');
+    if (o) target = o;
+  }
+  try { target.focus({ preventScroll: true }); } catch { try { target.focus(); } catch { /* ignore */ } }
 }
 function paintProbeCard(card, it, idx, upd) {
   card.replaceChildren();
@@ -300,6 +317,8 @@ function paintProbeCard(card, it, idx, upd) {
   card.append(el("h2", "stem", it.s));
   renderAnswerArea(card, it, st.sel, (next) => {
     if (st.answered) return;
+    const added = (next || []).find((v) => !(st.sel || []).includes(v));
+    probeFocus = { qid: it.id, value: added != null ? added : null };
     st.sel = next;
     if (!isInteractive(it) && it.t !== "multi") { answerProbe(card, it, idx, upd); return; }
     paintProbeCard(card, it, idx, upd);
@@ -338,6 +357,7 @@ function paintProbeCard(card, it, idx, upd) {
       card.append(row);
     }
   }
+  takeProbeFocus(card, it, st); // the repaint hands focus back to the card the learner used
 }
 function answerProbe(card, it, idx, upd) {
   const st = probeRun.st[it.id];

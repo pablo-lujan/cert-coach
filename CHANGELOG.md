@@ -1142,6 +1142,16 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Files:** `engine/core/cert-core.mjs` (`planProbe`, the `dontKnow` path in `gradeAnswer`), `web/server/{loop,page-state,http}.mjs`, `web/public/{spa-probe.js,spa-views.js,spa-dom.js,app.js,index.html,styles.css}`, `tests/{probe-plan,probe-sheet}.test.mjs`, `package.json`.
 - **Not touched:** `bank.json`, `dag.json`, verification ledgers. **Next:** the browser specs still need a real browser to confirm, and the MSI tags pilot is next (docs/plan-2026-11-25/02).
 
+### 166. **Answering a probe question no longer drops the focus to the top of the page** — done (2026-11-25).
+
+- **Reported, verbatim:** *"on probe when i click a answer it puts the focus on start of page again instead on card opened with answer"*.
+- **Cause, measured not guessed:** the answer repaints the card, and that destroys the very button that was clicked; nothing took focus back, so `document.activeElement` fell to `<body>` — focus at the root of the page instead of the card that opened its reveal. Reproduced in a real browser on CT 202 on both surfaces: `focus after: BODY. · inside the answered card: false`. The first hypothesis (a scroll reset from rebuilding the sheet) was **wrong** — `scrollY` never moved — and is recorded here as the wrong guess it was.
+- **Fix, both surfaces:** the card remembers the control the learner just used and hands focus back after the repaint — the same option on a tick, the answered card itself once its options are disabled — via `focus({ preventScroll: true })`, so focus follows the answer and the page does not move. Probe cards are focusable (`tabindex="-1"`); the standalone's options carry `data-value` so the hand-back can find the same one.
+- **Also fixed on the way** (a real defect, not the reported one): `web/public/spa-probe.js` rebuilt the whole sheet on every answer. Now only the card whose state changed is rebuilt — each carries a short hash of everything that decides its look — the top bar is reused, and the finish button reads its counters at click time instead of capturing them at build time.
+- **Proof, before → after, in Chrome on CT 202:** console `web/e2e/probe-scroll.spec.mjs` — BEFORE failed on exactly *"focus stayed inside the answered card: false"*, AFTER passes; standalone `probe-diag` — BEFORE `focus after: BODY.` (exit 1), AFTER `focus after: SECTION.qcard done · inside the answered card: true` (exit 0).
+- **Tests:** `tests/spa-probe-view.test.mjs` (6 jsdom tests), `tests/coach-export.test.mjs` (+1 against the built standalone), `web/e2e/probe-scroll.spec.mjs`. `npm test` **206/206**.
+- **Files:** `web/public/spa-probe.js`, `export/coach/{app.js,app-views.js}`, `dist/DATABRICKSDA-coach.html` (rebuilt), `tests/{spa-probe-view,coach-export}.test.mjs`, `web/e2e/probe-scroll.spec.mjs`, `package.json`.
+
 ### 165. **The console becomes a template on CT 202, and `certs.pablolujan.com` is live** — done (2026-11-25).
 
 - **Owner's order:** *"you have the full permits on other agent, ask system-a to do it. move the console too"*.

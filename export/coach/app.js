@@ -381,6 +381,7 @@ function md(src) {
 function optionButton(o, selected, onClick, locked, verdict) {
   const b = el("button", "opt");
   b.type = "button";
+  b.dataset.value = o.v; // so a repaint can hand focus back to the same option
   if (selected) b.classList.add("sel");
   if (verdict) { if (verdict.right.includes(o.v)) b.classList.add("right"); else if (selected) b.classList.add("wrong"); }
   const otext = el("span", "x", o.x);
