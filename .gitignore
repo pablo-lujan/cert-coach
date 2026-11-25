@@ -32,7 +32,10 @@ playwright-report/
 cert-coach-*.zip
 
 # generated artifacts (standalone builds, bundles)
-dist/
+# Build output stays out of git — except the one file the owner shares by hand:
+# dist/DATABRICKSDA-coach.html is the tester-facing standalone (plan 2026-11-25).
+dist/*
+!dist/DATABRICKSDA-coach.html
 
 # local repair backups and one-off archives — never committed
 *.bak-*

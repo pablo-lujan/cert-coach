@@ -71,6 +71,12 @@ DP-700 still have a verification queue (see §7).
   per-answer reveal and theory on a miss, resumable across a reload or a restart. `tests/spa-boot.test.mjs`
   boots the real SPA in jsdom against a real server and walks the journey; the browser specs
   (`web/e2e`) are aligned but need a real browser (this host's Chromium lacks its system libraries).
+  **Priming is authored for all eight workspaces** (log 163) — one short intro per scored area, from
+  each cert's own official skills outline.
+- **The Databricks standalone travels with the repo (log 163)** — `dist/DATABRICKSDA-coach.html` is
+  the one build output not ignored (`dist/*` + `!dist/DATABRICKSDA-coach.html`). Rebuild with
+  `node engine/scripts/build_coach.mjs DATABRICKSDA dist`; a new build with the same filename in the
+  same folder keeps the learner's progress.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.
