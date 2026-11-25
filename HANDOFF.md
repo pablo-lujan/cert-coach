@@ -6,7 +6,7 @@
 - The binding rules live in **`AGENTS.md`** ("Non-negotiables"). This file links to them instead of copying them.
 - The folder-by-folder architecture audit lives in **`docs/ARCHITECTURE_AUDIT.md`**.
 
-Last verified: **2026-11-25** · **8 workspaces**, all `validate` PASS · **176 unit tests** ·
+Last verified: **2026-11-25** · **8 workspaces**, all `validate` PASS · **199 unit tests** ·
 steward 0 regressions (76 accepted) · `npm run audit` REVIEW OK · 8 coach exports built ·
 `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\10_projects\certs` (moved 2026-11-16 from `C:\palujan\files\projects\10_projects\cert-coach`).
@@ -65,10 +65,15 @@ DP-700 still have a verification queue (see §7).
 
 ### 1.3 Where the last session stopped
 
+- **The console runs the same flow now (2026-11-25, logs 161–162)** — it lands on the **Map**
+  (foundations first, per-node badges, "no questions yet"), **Priming** is its own tab reading
+  `/api/prime` (compiled from the bank, no model), and **Probe** is a sheet of 20 on one page with
+  per-answer reveal and theory on a miss, resumable across a reload or a restart. `tests/spa-boot.test.mjs`
+  boots the real SPA in jsdom against a real server and walks the journey; the browser specs
+  (`web/e2e`) are aligned but need a real browser (this host's Chromium lacks its system libraries).
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
-  version-proof progress; `npm test` **176/176**, steward 0 findings; built for DATABRICKSDA (pilot,
-  97 items + 91 priming rules) and AWSCORE (63 + 63). Console changes are next per the build order
-  (docs/plan-2026-11-25/01+03). No bank, no `progress.json` touched.
+  version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
+  (63 + 63). No bank, no `progress.json` touched by either slice.
 - **AWS-CORE stands at 46 of 63 items answered (2026-11-23)** — **73.0 % coverage**, **86.4 %
   readiness**. Every fundamentals node (`p0_*`, `p1_*`) plus the first design-pattern topic
   *Multi-AZ, multi-Region, HA vs fault tolerance vs DR* (3/3) is answered. The course resumes in the
@@ -113,7 +118,7 @@ extension in the TUI, `StudyLoop` in the console, separated by `.cert-coach/web.
 ## 3. How to run everything
 
 ```bash
-npm test                 # 176 tests + steward --fast
+npm test                 # 199 tests + steward --fast
 npm run audit            # read-only review of every workspace; exit 1 on a structural defect
 npm run audit -- SAPC03  # one cert
 npm run status           # regenerate the STATUS blocks in AGENTS.md + each CONTEXT.md

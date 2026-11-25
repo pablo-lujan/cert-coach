@@ -369,6 +369,9 @@ function planSnapshot(root, loop) {
     // Delayed recall: of the answers that came back after >= N days, how many
     // were still right. null until real delayed re-tests exist.
     retention: retention(c),
+    // The probe runs live in the console's page state; the Map shows the last few
+    // so the learner can see the calibration history without opening the sheet.
+    probeRuns: (loop.getState()?.meta?.probeRuns || []).slice(-5),
     // The exam is a rehearsal instrument: exposing it before most of the bank
     // has been seen produces a meaningless score. Gated until coverage >= 80%.
     // CERT_COACH_EXAM_GATE=off is the test/ops override.
@@ -610,6 +613,20 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
             phase: state.phase,
             state,
           });
+        }
+        if (method === "POST" && url.pathname === "/api/probe/start") {
+          const body = await readBody(req);
+          const state = await loop.probeSheetStart({ size: body.size });
+          return sendJson(res, state.phase === "probe_sheet" ? 202 : 200, { ok: true, runId: loop.runId, phase: state.phase, state });
+        }
+        if (method === "POST" && url.pathname === "/api/probe/answer") {
+          const body = await readBody(req);
+          const out = await loop.probeSheetAnswer(body);
+          return sendJson(res, 202, { ok: true, runId: loop.runId, phase: loop.getState().phase, graded: out.graded, readiness: out.readiness, state: loop.getState() });
+        }
+        if (method === "POST" && url.pathname === "/api/probe/finish") {
+          const state = loop.probeSheetFinish();
+          return sendJson(res, 200, { ok: true, runId: loop.runId, phase: state.phase, state });
         }
         if (method === "POST" && url.pathname === "/api/next") {
           const body = await readBody(req);

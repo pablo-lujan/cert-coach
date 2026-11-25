@@ -104,6 +104,15 @@ test("console: opening lands on the Map, and Priming renders the compiled screen
     assert.ok(await waitFor(() => shown("prime-view")), "the Priming tab opens");
     assert.ok(await waitFor(() => /Domain one is the foundation/.test(doc.getElementById("prime-body").textContent)), "the authored intro renders");
     assert.match(doc.getElementById("prime-body").textContent, /read replica serves reads/, "the compiled rule renders");
+
+    // The probe sheet: one page for every question, revealing as it is answered.
+    doc.querySelector('.side-nav button[data-tab="probe"]').dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+    assert.ok(await waitFor(() => doc.getElementById("probe-body").querySelector("#probe-start")), "the Probe tab opens on its intro");
+    doc.getElementById("probe-start").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+    assert.ok(await waitFor(() => doc.querySelectorAll("#probe-body .qcard").length === 6), "the sheet holds every question at once");
+    doc.querySelector("#probe-body .qcard .option").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+    assert.ok(await waitFor(() => doc.querySelector("#probe-body .qcard .verdict")), "answering reveals in place");
+    assert.match(doc.querySelector("#probe-body .sheet-top").textContent, /1 of 6 answered/);
   } finally {
     await api.close();
   }

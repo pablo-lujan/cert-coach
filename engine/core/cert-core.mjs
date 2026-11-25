@@ -366,6 +366,64 @@ function pickWeighted(cands, weights, preferDue, rng = Math.random) {
 }
 
 /**
+ * Plan a probe sheet: every domain represented (so the run reads a floor and a
+ * ceiling per strand), unseen items first, then the stalest seen ones. Pure and
+ * deterministic given the bank, the progress file and the shuffle — no model, no
+ * network (docs/plan-2026-11-25/01 §Step 2).
+ *
+ * @returns {{items: Array<{qid:string,domain:string,node:string}>, quotas: Record<string,number>, phase: "unseen"|"review"|"empty"}}
+ */
+export function planProbe(c, size, { includeUnverified = false } = {}) {
+  const total = Math.max(1, Math.floor(Number(size) || 20));
+  const domains = (c.meta.domains || []).map((d) => d.id);
+  const pool = readyCandidates(c, { includeUnverified });
+  if (!pool.length || !domains.length) return { items: [], quotas: {}, phase: "empty" };
+
+  // Quota per domain: an equal floor, then the remainder by blueprint weight, so
+  // the small areas still get a read and the heavy ones get the extra slots.
+  const weights = domainWeights(c.meta);
+  const quotas = {};
+  const base = Math.floor(total / domains.length);
+  let rem = total - base * domains.length;
+  for (const id of domains) quotas[id] = base;
+  const byWeight = [...domains].sort((a, b) => (weights[b] || 0) - (weights[a] || 0) || String(a).localeCompare(String(b)));
+  for (let i = 0; i < rem; i++) quotas[byWeight[i % byWeight.length]] += 1;
+
+  const picked = [];
+  const taken = new Set();
+  let unseenDrawn = 0;
+  const pushIfRoom = (x, id, ignoreQuota = false) => {
+    if (picked.length >= total || taken.has(x.q.id)) return false;
+    if (!ignoreQuota && picked.filter((p) => p.domain === id).length >= quotas[id]) return false;
+    picked.push({ qid: x.q.id, domain: id, node: x.q.node });
+    taken.add(x.q.id);
+    if ((x.it.attempts || 0) === 0) unseenDrawn += 1;
+    return true;
+  };
+  for (const id of domains) {
+    const inDomain = pool.filter((x) => x.q.domain === id);
+    const unseen = inDomain.filter((x) => (x.it.attempts || 0) === 0);
+    // Unseen first; once a strand has no unseen left, the stalest seen item is
+    // the most informative draw (least-recently-seen, not least-recently-right).
+    const draw = unseen.length
+      ? shuffle(unseen)
+      : inDomain.filter((x) => (x.it.attempts || 0) > 0).sort((a, b) => Date.parse(a.it.last_seen || 0) - Date.parse(b.it.last_seen || 0));
+    for (const x of draw) { if (!pushIfRoom(x, id)) break; }
+  }
+  if (picked.length < total) {
+    // A thin bank leaves slots empty; fill from anything left, unseen first.
+    const rest = pool.filter((x) => !taken.has(x.q.id)).sort((a, b) => (a.it.attempts || 0) - (b.it.attempts || 0));
+    for (const x of rest) {
+      if (picked.length >= total) break;
+      // Quotas are honoured while they can be; a shortfall has to come from
+      // somewhere, and a sheet of 19 because one area is thin would be a lie.
+      pushIfRoom(x, x.q.domain, true);
+    }
+  }
+  return { items: picked, quotas, phase: unseenDrawn ? "unseen" : "review" };
+}
+
+/**
  * Pick a question. Returns null when no question matches; callers decide
  * whether to retry without an exclude list or surface "no candidates".
  */
@@ -600,7 +658,12 @@ export function gradeAnswer(c, q, opts) {
     };
   }
 
-  const ev = evaluateAnswer(q, opts.selected);
+  // "I don't know" is a real answer: a miss with no guess. It is recorded with an
+  // empty selection, so the log never pretends a letter was picked — a learner
+  // who does not know must not be scored as if they had chosen wrongly.
+  const ev = opts.dontKnow
+    ? { correct: false, answer: [...(q.answer || [])], selected: [], explanation: q.explanation || "", source: q.verification?.source_url }
+    : evaluateAnswer(q, opts.selected);
   const selected = ev.selected;
   const correct = ev.correct;
   const now = nowIso();

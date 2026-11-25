@@ -10,7 +10,7 @@ import { only, setConnection, showNotice, setLayout, appendStatus } from "./spa-
 import { renderState as renderStudyState, toggleOption, updateSelectionUI } from "./spa-question.js";
 import { renderExamState, examToggleOption } from "./spa-exam.js";
 import { isInteractive, collectInteractive, isInteractiveComplete } from "./spa-interactive.js";
-import { setView, updateCommandStrip } from "./spa-views.js";
+import { setView, updateCommandStrip, loadProbe } from "./spa-views.js";
 import { handleChatEvent, renderChatHistory, sendChat, abortChat, syncChatControls } from "./spa-chat.js";
 
 /**
@@ -309,6 +309,49 @@ async function bootstrap() {
   }
 }
 
+// ── the probe sheet ──────────────────────────────────────────────────────────
+// A server-owned run (loop.probeSheet*): the sheet view dispatches, this file
+// owns the fetch calls, exactly like the rest of the console.
+
+async function openProbeSheet() {
+  try {
+    const data = await api("/api/probe/start", { size: 20 });
+    store.state = data.state || await api("/api/state");
+    setView("probe");
+    void loadProbe();
+  } catch (e) {
+    showNotice(e.message);
+  }
+}
+
+async function answerProbe({ qid, selected, dontKnow } = {}) {
+  try {
+    const data = await api("/api/probe/answer", { runId: store.state?.runId, qid, selected, dontKnow });
+    store.state = data.state || await api("/api/state");
+    void loadProbe();
+    void refreshExamGate();
+  } catch (e) {
+    showNotice(e.message);
+    try { await refresh(); } catch { /* keep notice */ }
+  }
+}
+
+async function finishProbe({ answered, total } = {}) {
+  if (answered < total && !window.confirm(`You answered ${answered} of ${total} — finish anyway?`)) return;
+  try {
+    const data = await api("/api/probe/finish", {});
+    store.state = data.state || await api("/api/state");
+    void loadProbe();
+    void refreshExamGate();
+  } catch (e) {
+    showNotice(e.message);
+  }
+}
+
+window.addEventListener("probe:start", () => { void openProbeSheet(); });
+window.addEventListener("probe:answer", (e) => { void answerProbe(e.detail || {}); });
+window.addEventListener("probe:finish", (e) => { void finishProbe(e.detail || {}); });
+
 // ── listeners ────────────────────────────────────────────────────────────────
 el.submit.addEventListener("click", submitAnswer);
 el.next.addEventListener("click", nextQuestion);
@@ -344,7 +387,7 @@ el.certNew.addEventListener("click", async () => {
 });
 
 el.start.addEventListener("click", () => startPractice("practice"));
-el.startProbe.addEventListener("click", () => startPractice("probe"));
+el.startProbe.addEventListener("click", () => void openProbeSheet());
 el.startMock.addEventListener("click", () => startPractice("mock"));
 el.mockNew.addEventListener("click", () => startPractice("mock"));
 el.mockPractice.addEventListener("click", () => startPractice("practice"));

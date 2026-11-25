@@ -14,6 +14,7 @@ import { api } from "./spa-api.js";
 import { renderMarkdownInto } from "./spa-mermaid.js";
 import { safeHttpUrl } from "./spa-logic.js";
 import { orderNodesByDeps, nodeBadges, lastSeenLine } from "./spa-map.js";
+import { renderProbeIntro, renderProbeSheet } from "./spa-probe.js";
 
 const pct = (x) => `${Math.round((Number(x) || 0) * 100)}%`;
 
@@ -76,12 +77,14 @@ export function setView(name) {
   el.studyView.hidden = name !== "study";
   el.pathView.hidden = name !== "path";
   el.primeView.hidden = name !== "prime";
+  el.probeView.hidden = name !== "probe";
   el.dashboardView.hidden = name !== "dashboard";
   el.theoryView.hidden = name !== "theory";
   el.logsView.hidden = name !== "logs";
   el.examView.hidden = name !== "exam";
   if (name === "path") void loadMap();
   if (name === "prime") void loadPrime();
+  if (name === "probe") void loadProbe();
   if (name === "dashboard") void loadDashboard();
   if (name === "theory") void loadTheory();
   if (name === "logs") void loadLogs();
@@ -115,7 +118,15 @@ export async function loadMap() {
     why.textContent = p.why || "";
     const next = document.createElement("p");
     next.textContent = "Next: " + (p.next || "");
-    callout.append(phase, why, next);
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const calibrate = document.createElement("button");
+    calibrate.type = "button";
+    calibrate.className = "primary";
+    calibrate.textContent = "Calibrate — 20 questions";
+    calibrate.addEventListener("click", () => window.dispatchEvent(new CustomEvent("probe:start")));
+    actions.append(calibrate);
+    callout.append(phase, why, next, actions);
     el.pathRoute.append(callout);
 
     const grid = document.createElement("div");
@@ -127,6 +138,12 @@ export async function loadMap() {
       stat("Due now", String(p.due ?? 0))
     );
     el.pathRoute.append(grid);
+    if (p.probeRuns?.length) {
+      const runs = document.createElement("p");
+      runs.className = "muted";
+      runs.textContent = "Probe history: " + p.probeRuns.slice(-3).map((r) => `${String(r.at || "").slice(0, 10)} · ${r.correct}/${r.total}`).join("   ·   ");
+      el.pathRoute.append(runs);
+    }
 
     el.pathDetail.replaceChildren();
     const allNodes = (dag.nodes || []).map((n) => ({ id: n.id, deps: n.deps || [] }));
@@ -274,6 +291,28 @@ export async function loadPrime() {
     el.primeBody.append(note);
   } catch (e) {
     el.primeBody.textContent = e.message;
+  }
+}
+
+/**
+ * The Probe view: the intro (with past runs) when no sheet is open, the sheet
+ * itself when one is. The sheet lives in the server's page state, so this view is
+ * a pure rendering of whatever the server says is open.
+ */
+export async function loadProbe() {
+  el.probeMeta.textContent = "";
+  const s = store.state || {};
+  if (s.phase === "probe_sheet" && s.probeSheet?.items?.length) {
+    renderProbeSheet(el.probeBody, s.probeSheet);
+    return;
+  }
+  el.probeBody.textContent = "Loading...";
+  try {
+    const status = await api("/api/status");
+    const p = status.plan || {};
+    renderProbeIntro(el.probeBody, { history: p.probeRuns || [], size: p.probeSize || 20 });
+  } catch (e) {
+    el.probeBody.textContent = e.message;
   }
 }
 

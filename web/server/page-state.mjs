@@ -127,6 +127,24 @@ export function armMockSummary({ root, cert, mock, meta }) {
   });
 }
 
+/**
+ * The probe sheet: 20 questions held open at once. It is a page state like any
+ * other — the browser renders it, the server grades it — so a reload (or a
+ * restart) resumes the same sheet instead of redrawing a new one.
+ */
+export function armProbeSheet({ root, cert, sheet, meta }) {
+  return writeState(root, cert, {
+    phase: "probe_sheet",
+    mode: "probe",
+    q: null,
+    feedback: null,
+    submitted: null,
+    teach: null,
+    probeSheet: sheet || {},
+    meta: meta || {},
+  });
+}
+
 export function armIdle({ root, cert, meta }) {
   return writeState(root, cert, {
     phase: "idle",

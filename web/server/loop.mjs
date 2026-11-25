@@ -68,6 +68,10 @@ export class StudyLoop extends EventEmitter {
     this.examFlags = new Set();
     this.examAnswered = new Set();
     this.examSeconds = new Map();
+
+    // The probe sheet (the one batched surface): a planned list of questions the
+    // learner answers in any order, graded one at a time as each answer lands.
+    this.probeSheet = null;
     this.examStartedAt = null;
     this.examDeadline = null;
     this.examTimedOut = false;
@@ -153,6 +157,9 @@ export class StudyLoop extends EventEmitter {
       mock: { answered: this.mockAnswers.length, total: this.mockSize },
       exam: { answered: this.examAnswered.size, total: this.examItems.length, index: this.examIndex, flagged: this.examFlags.size },
       probe: { answered: this.asked, total: this.probeSize, done: this.probeDone },
+      probeSheet: this.probeSheet
+        ? { size: this.probeSheet.ids.length, answered: Object.keys(this.probeSheet.answered).length }
+        : null,
     };
   }
 
@@ -259,6 +266,35 @@ export class StudyLoop extends EventEmitter {
         st.appendStatus(this.root, this.certCode, `probe resumed at ${done}/${this.probeSize}`);
       }
     }
+    // A probe sheet that was interrupted lives in the page state: restore it, so
+    // a reload or a server restart resumes the same questions instead of drawing
+    // a fresh 20 and silently losing the ones already answered.
+    if (prev?.phase === "probe_sheet" && (prev.probeSheet?.items || []).length) {
+      // The page state carries the browser's own view of the sheet (items, each
+      // with its answered state); the ids and the answer records are rebuilt from
+      // it, so restoring never depends on data the browser could not see.
+      const items = prev.probeSheet.items || [];
+      const answered = {};
+      for (const it of items) {
+        if (!it?.answered) continue;
+        answered[it.id] = {
+          correct: it.correct === true,
+          dontKnow: it.dontKnow === true,
+          selected: it.selected || [],
+          answer: it.answer || [],
+          explanation: it.explanation || "",
+          source: it.source || "",
+        };
+      }
+      this.probeSheet = {
+        at: prev.probeSheet.at || null,
+        ids: items.map((it) => String(it.id)),
+        answered,
+      };
+      this.mode = "probe";
+      this.running = true;
+      st.appendStatus(this.root, this.certCode, `probe sheet resumed at ${Object.keys(this.probeSheet.answered).length}/${this.probeSheet.ids.length}`);
+    }
     if (this.mode === "mock") {
       const defaults = core.examDefaults(c.meta);
       if (this.mockSizeAuto) this.mockSize = Math.max(1, defaults.size);
@@ -305,6 +341,12 @@ export class StudyLoop extends EventEmitter {
       if (resumed.phase === "submitted") {
         await this._settleSubmitted(resumed);
         return this.getState();
+      }
+      if (resumed.phase === "probe_sheet" && this.probeSheet) {
+        // The sheet IS the restored state: hand it back instead of arming a
+        // question over the top of it.
+        this.last = "resumed probe_sheet";
+        return resumed;
       }
       if (resumed.phase === "feedback" || resumed.phase === "teach") {
         this.drillNode = resumed.phase === "teach" ? resumed.teach?.node || null : null;
@@ -1133,8 +1175,133 @@ export class StudyLoop extends EventEmitter {
     return run;
   }
 
+  // ── the probe sheet (the one batched surface) ─────────────────────────────
+  // Teaching stays one question at a time; this is the named exception
+  // (docs/plan-2026-11-25/01, "the rule amendment"). Each answer is graded and
+  // committed as it lands — the same path practice uses (core.gradeAnswer) — so
+  // boxes and coverage move live and the sheet can be left and resumed.
+
+  async probeSheetStart({ size } = {}) {
+    const c = this._load();
+    this._clearTimers();
+    this.error = null;
+    this.mode = "probe";
+    const total = Math.max(1, Math.floor(Number(size) || this.probeSize || 20));
+    const plan = core.planProbe(c, total, { includeUnverified: this.includeUnverified });
+    if (!plan.items.length) {
+      this.running = false;
+      const out = st.armIdle({ root: this.root, cert: c.code, meta: { note: "no gradeable questions to probe" } });
+      this.last = "probe sheet empty";
+      st.appendStatus(this.root, c.code, "probe sheet could not start: no gradeable questions");
+      this._emit(out);
+      return out;
+    }
+    this.probeSheet = { at: new Date().toISOString(), ids: plan.items.map((x) => x.qid), answered: {} };
+    this.running = true;
+    this.startedAt = Date.now();
+    this.last = "probe sheet";
+    st.appendStatus(this.root, c.code, `probe sheet: ${this.probeSheet.ids.length} question(s) across ${Object.keys(plan.quotas).length} area(s)`);
+    const out = st.armProbeSheet({ root: this.root, cert: c.code, sheet: this._probeSheetPayload(c), meta: { note: "probe sheet · every answer graded by the server" } });
+    this._emit(out);
+    return out;
+  }
+
+  /** The whole sheet as the browser sees it: no answer key until answered. */
+  _probeSheetPayload(c) {
+    const s = this.probeSheet || { at: null, ids: [], answered: {} };
+    const items = [];
+    for (const id of s.ids) {
+      const q = this._findQuestion(c, id);
+      if (!q) continue;
+      const card = core.toCard(c, q);
+      const a = s.answered[id];
+      if (a) {
+        card.answered = true;
+        card.correct = a.correct === true;
+        card.dontKnow = a.dontKnow === true;
+        card.selected = a.selected || [];
+        card.answer = a.answer || [];
+        card.explanation = a.explanation || "";
+        card.source = a.source || "";
+        // On a miss the topic's theory comes with the sheet, so a reload still
+        // shows it and the browser never needs a second round trip.
+        if (!a.correct) card.theory = core.teachingCard(c, q.node, "probe miss");
+      }
+      items.push(card);
+    }
+    return { at: s.at, size: s.ids.length, answered: Object.keys(s.answered).length, items };
+  }
+
+  async probeSheetAnswer({ qid, selected, confidence, seconds, dontKnow, runId } = {}) {
+    const c = this._load();
+    if (!this.probeSheet) throw new CoreError("LOOP_IDLE", "No probe sheet open. Start one first.");
+    if (runId && String(runId) !== String(this.runId)) throw new CoreError("STATE_MOVED", "This sheet belongs to another run.");
+    const id = String(qid || "");
+    if (!this.probeSheet.ids.includes(id)) throw new CoreError("NO_QUESTION", `Question ${id} is not in this sheet.`);
+    const q = this._findQuestion(c, id);
+    if (!q) throw new CoreError("NO_QUESTION", `Question ${id} is no longer in bank.json.`);
+    const picked = Array.isArray(selected) ? selected.map(String) : [];
+    if (!picked.length && !dontKnow) throw new CoreError("INVALID_ANSWER", 'Select an option, or use "I don\'t know".');
+    // One answer id per (run, question): a double click or a re-sent request is
+    // the same attempt, never two.
+    const answerId = `probe-${this.runId}-${id}`;
+    const g = core.gradeAnswer(c, q, { selected: picked, confidence, seconds, mode: "probe", answerId, dontKnow: dontKnow === true });
+    this.probeSheet.answered[id] = {
+      correct: g.correct === true,
+      dontKnow: dontKnow === true,
+      selected: g.selected || [],
+      answer: g.answer || [],
+      explanation: g.explanation || "",
+      source: g.source || "",
+    };
+    this.last = `${g.correct ? "correct" : "miss"} ${id}`;
+    st.appendStatus(this.root, c.code, `probe sheet graded ${id} → ${g.correct ? "CORRECT" : "MISS"} · box ${g.box} · due ${String(g.due || "").slice(0, 10)}`);
+    const out = st.armProbeSheet({ root: this.root, cert: c.code, sheet: this._probeSheetPayload(c), meta: { note: "probe sheet · every answer graded by the server" } });
+    this._emit(out);
+    return {
+      graded: { qid: id, correct: g.correct, answer: g.answer, selected: g.selected, box: g.box, due: g.due, duplicate: g.duplicate === true },
+      readiness: g.readiness,
+    };
+  }
+
+  /** Finish the sheet: an area summary, one study-log line, and the run history. */
+  probeSheetFinish() {
+    const c = this._load();
+    const s = this.probeSheet;
+    if (!s) {
+      const idle = this.getState();
+      if (idle.phase === "probe_sheet") return idle;
+      throw new CoreError("LOOP_IDLE", "No probe sheet open. Start one first.");
+    }
+    const byArea = {};
+    let correct = 0;
+    for (const [qid, a] of Object.entries(s.answered)) {
+      const q = this._findQuestion(c, qid);
+      const area = q?.domain || "(unmapped)";
+      byArea[area] ??= { ok: 0, total: 0 };
+      byArea[area].total += 1;
+      if (a.correct) { byArea[area].ok += 1; correct += 1; }
+    }
+    const total = Object.keys(s.answered).length;
+    const run = { at: s.at || new Date().toISOString(), total, size: s.ids.length, correct, byArea };
+    const prev = this.getState();
+    const runs = [...(prev.meta?.probeRuns || []), run].slice(-10);
+    core.appendStudyLog(c, `- ${run.at} | probe sheet | ${correct}/${total} correct of ${s.ids.length} drawn | ${Object.entries(byArea).map(([d, a]) => `${d} ${a.ok}/${a.total}`).join(", ")}`);
+    this.probeSheet = null;
+    this.running = false;
+    this._clearTimers();
+    this.last = `probe sheet finished ${correct}/${total}`;
+    st.appendStatus(this.root, c.code, `probe sheet finished: ${correct}/${total} correct`);
+    const out = st.armIdle({ root: this.root, cert: c.code, meta: { lastMode: "probe", probeRuns: runs, probeRun: run, note: `probe finished · ${correct}/${total} correct — open the Map for the per-area read` } });
+    this._emit(out);
+    return out;
+  }
+
   stop(reason = "stopped") {
     this.running = false;
+    // An explicit stop abandons an open sheet: what was answered is already
+    // committed, and the runs so far stay in the page state.
+    this.probeSheet = null;
     this._clearTimers();
     this._nextQueued = false;
     const s = this.getState();

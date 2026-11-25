@@ -29,6 +29,7 @@
     <nav class="nav" aria-label="Sections">
       <button type="button" data-tab="path" class="active">Map</button>
       <button type="button" data-tab="prime">Priming</button>
+      <button type="button" data-tab="probe">Probe</button>
       <button type="button" data-tab="study">Practice</button>
       <button type="button" data-tab="theory">Theory</button>
       <button type="button" data-tab="dashboard">Dashboard</button>
@@ -42,6 +43,7 @@
       <aside class="side-nav" aria-label="Sections">
         <button type="button" class="side-item active" data-tab="path"><span class="side-icon">▦</span><span>Map</span></button>
         <button type="button" class="side-item" data-tab="prime"><span class="side-icon">↗</span><span>Priming</span></button>
+        <button type="button" class="side-item" data-tab="probe"><span class="side-icon">◍</span><span>Probe</span></button>
         <button type="button" class="side-item" data-tab="study"><span class="side-icon">◈</span><span>Practice</span></button>
         <button type="button" class="side-item" data-tab="theory"><span class="side-icon">✦</span><span>Theory</span></button>
         <button type="button" class="side-item" data-tab="dashboard"><span class="side-icon">≋</span><span>Dashboard</span></button>
@@ -143,6 +145,11 @@
         <section id="prime-view" class="card view" hidden>
           <div class="view-head"><h1>Priming — what to expect before you're asked</h1><span id="prime-meta" class="muted"></span></div>
           <div id="prime-body"></div>
+        </section>
+
+        <section id="probe-view" class="card view" hidden>
+          <div class="view-head"><h1>Probe — 20 questions, all on one page</h1><span id="probe-meta" class="muted"></span></div>
+          <div id="probe-body"></div>
         </section>
 
         <section id="dashboard-view" class="card view" hidden>
