@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the cert-coach browser specs nightly
+Documentation=file:/opt/cert-coach/deploy/certs-lxc/README.md
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1151,6 +1151,22 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Measured:** `npm test` **207/207** · Playwright on CT 202: **29 passed · 1 skipped · 0 failed** (was 24 / 1 / 4).
 - **Files:** `web/e2e/{study,ui-controls,ui-start}.spec.mjs`, `web/server/provider-key.mjs`, `tests/provider-key.test.mjs`.
 
+### 168. **The browser specs now run themselves: a nightly timer on CT 202** — done (2026-11-25).
+
+- **Owner's ask:** *"1. yes"* — to *"wire the same full run as a pre-push habit (or a timer on CT 202) so this suite stops rotting silently between sessions"*.
+- **A timer, not a hook, and the reason is physical:** the specs need Chrome + Playwright, which exist only on CT 202. A git pre-push hook on `pi-vault` (or the Windows machine) would have nothing to run them with, so the run had to live where the browser does. `cert-coach-e2e.timer` starts `cert-coach-e2e.service` **daily at 07:00 UTC** (±5 min jitter, `Persistent=true`), which runs `/root/e2e-suite.sh` → `npx playwright test` in `/opt/cert-coach`.
+- **A failure is loud, in two places, and both were proved.** The wrapper writes a verdict file `/var/lib/cert-coach/e2e-last.json` (`verdict`, `exit`, `passed/failed/skipped`); the unit's `ExecStartPost` writes a syslog line under tag `cert-coach-e2e` when that verdict is not `PASS`. Proven by injecting one deliberately failing spec (`zz-neg.spec.mjs`): verdict flipped to `{"verdict":"FAIL","exit":1,"passed":29,"failed":1}`, journal carried `cert-coach-e2e: FAIL (exit 1) — passed 29, failed 1, skipped 1` **and** `browser specs FAILED — see /var/lib/cert-coach/e2e-last.json`; the spec was then removed and a clean run restored `PASS`. Logs kept 14 days.
+- **Measured:** first real run **PASS — 29 passed, 0 failed, 1 skipped** (43.8 s CPU, 569 MB peak); `systemctl list-timers` shows the next fire 2026-11-26 07:03 UTC. It tests `/opt/cert-coach` as synced (a tar copy with no `.git`), so — like the console — it is only as fresh as the last sync.
+- **Files:** `deploy/certs-lxc/{e2e-suite.sh,cert-coach-e2e.service,cert-coach-e2e.timer,setup.sh,README.md}`. Undo (in the README): `systemctl disable --now cert-coach-e2e.timer` + remove the two units and the wrapper.
+
+### 169. **The Databricks misconception tags — the full draft, over all 98 verified items** — done (2026-11-25).
+
+- **Owner's ask:** *"then do the tags draft"* (docs/plan-2026-11-25/02, the pilot batch the doc named).
+- **What it is:** for every wrong option of every **verified gradeable** Databricks item, ask the MSI's local model which mistaken belief that option baits — the discriminator layer docs 02/06 rank as the authoring upgrade path. It is a **DRAFT**: `origen: ai`, the file's own note says nothing in it may enter `bank.json` or set a verification status without a documented check. `bank.json` was not touched.
+- **Measured:** **98 items → 287 tags, 0 failures, 0 items left with no tags.** Coverage of the 324 wrong options is **88.6%** (287 tagged): **78 items fully covered**, **20 items partial** (one or more wrong options untagged), 0 duplicate option tags, 4 `misconception` strings over the 140-char ask. The 10-item preview is kept beside it as evidence, and the one item that produced 0 tags in the preview produced a tag this time (temperature 0.2 — it is not deterministic; a second pass is how you would close the gaps).
+- **Where:** `DATABRICKSDA/tags/draft-tags-2026-11-25.json` (+ `preview-10-items-2026-11-25.json`), model `qwen3.5:9b-64k` @ `http://100.113.248.17:11434`, tool `engine/tools/authoring/draft_tags.mjs` (unchanged; run with `--limit 200`).
+- **Open (yours):** review the diff; whether to run a targeted second pass over the 20 partial items; and whether to adopt the tags for misconception routing at all (the open question in docs 02 §Decide and docs 06 §108).
+
 ### 166. **Answering a probe question no longer drops the focus to the top of the page** — done (2026-11-25).
 
 - **Reported, verbatim:** *"on probe when i click a answer it puts the focus on start of page again instead on card opened with answer"*.

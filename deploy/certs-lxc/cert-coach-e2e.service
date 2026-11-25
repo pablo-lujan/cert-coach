@@ -1,0 +1,13 @@
+[Unit]
+Description=cert-coach browser specs (Playwright regression) on CT 202
+Documentation=file:/opt/cert-coach/deploy/certs-lxc/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/e2e-suite.sh
+TimeoutStartSec=1800
+Nice=10
+# Loud in the journal when a spec fails, without a mail setup on the box.
+ExecStartPost=/bin/sh -c 'grep -q "\"verdict\":\"PASS\"" /var/lib/cert-coach/e2e-last.json || logger -t cert-coach-e2e "browser specs FAILED — see /var/lib/cert-coach/e2e-last.json"'

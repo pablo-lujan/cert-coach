@@ -1,0 +1,200 @@
+{
+  "origen": "ai",
+  "note": "DRAFT misconception tags written by a LOCAL model (MSI). Not verified: nothing here may enter bank.json or set a verification status without a documented check.",
+  "cert": "DATABRICKSDA",
+  "model": "qwen3.5:9b-64k",
+  "base": "http://100.113.248.17:11434",
+  "at": "2026-11-25T12:24:49.916Z",
+  "items": [
+    {
+      "id": "q_aae4e9df4dc5bef4d2aacf1f9ba9b258",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "Which of the following layers of the medallion architecture is most commonly used by data analysts?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Belief that data analysts do not use any layer of the medallion architecture."
+        },
+        {
+          "option": "C",
+          "misconception": "Belief that data analysts use all layers with equal frequency and importance."
+        },
+        {
+          "option": "D",
+          "misconception": "Belief that analysts primarily work with cleaned but non-aggregated silver layer data."
+        },
+        {
+          "option": "E",
+          "misconception": "Belief that analysts directly consume raw ingested bronze layer data for reporting."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Belief that data analysts do not use any layer of the medallion architecture.\"},{\"option\":\"C\",\"misconception\":\"Belief that data analysts use all layers with equal frequency and importance.\"},{\"option\":\"D\",\"misconception\":\"Belief that analysts primarily work with cleaned but non-aggregated silver layer data.\"},{\"option\":\"E\",\"misconception\":\"Belief that analysts directly consume raw ingested bronze layer data for reporting.\"}]}"
+    },
+    {
+      "id": "q_a615f3725740dea11ddc0f504bff8944",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "A data analyst needs to use the Databricks Lakehouse Platform to quickly create SQL queries and data visualizations. It is a requirement that the compute resources in the platform can be made serverle",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking Delta Lake provides serverless SQL execution and dashboarding capabilities."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing Notebooks are the serverless service for creating SQL queries and dashboards."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming Tableau is a native Databricks service that offers serverless SQL warehouses."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinking Machine Learning workloads handle serverless SQL analytics and dashboard creation."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking Delta Lake provides serverless SQL execution and dashboarding capabilities.\"},{\"option\":\"B\",\"misconception\":\"Believing Notebooks are the serverless service for creating SQL queries and dashboards.\"},{\"option\":\"C\",\"misconception\":\"Assuming Tableau is a native Databricks service that offers serverless SQL warehouses.\"},{\"option\":\"D\",\"misconception\":\"Thinking Machine Learning workloads handle serverless SQL analytics and dashboard creation.\"}]}"
+    },
+    {
+      "id": "q_387eb02f3e24b62d3a9f781a298815c3",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute S",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking you can write new SQL queries directly on the Dashboards page instead of using the SQL Editor."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing the Queries page is where you author and run new SQL code rather than just managing saved ones."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the Alerts page allows for writing and executing SQL queries to set up notifications."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking you can write new SQL queries directly on the Dashboards page instead of using the SQL Editor.\"},{\"option\":\"C\",\"misconception\":\"Believing the Queries page is where you author and run new SQL code rather than just managing saved ones.\"},{\"option\":\"D\",\"misconception\":\"Assuming the Alerts page allows for writing and executing SQL queries to set up notifications.\"}]}"
+    },
+    {
+      "id": "q_fd50a47382e6fdfb7c576b81bb0fcb99",
+      "node": "ingest_methods",
+      "domain": "importing_data",
+      "stem": "A data analyst runs the following command: INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers; What is the result of running this command?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing that INSERT INTO ... TABLE is invalid syntax when it is actually valid Databricks SQL."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that INSERT INTO ... TABLE is invalid syntax when it is actually valid Databricks SQL.\"}]}"
+    },
+    {
+      "id": "q_bee45cca8d20d64a4d9eaaf27bec11ce",
+      "node": "sql_views_tables",
+      "domain": "executing_queries",
+      "stem": "A data engineering team has created a Structured Streaming pipeline that processes data in micro-batches and populates gold-level tables. The microbatches are triggered every minute. A data analyst ha",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing gold tables are inherently dirty rather than business-ready."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking streaming data cannot feed a dashboard at all."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the streaming cluster lacks fault tolerance."
+        },
+        {
+          "option": "E",
+          "misconception": "Believing technical limits prevent sub-minute dashboard refreshes."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing gold tables are inherently dirty rather than business-ready.\"},{\"option\":\"C\",\"misconception\":\"Thinking streaming data cannot feed a dashboard at all.\"},{\"option\":\"D\",\"misconception\":\"Assuming the streaming cluster lacks fault tolerance.\"},{\"option\":\"E\",\"misconception\":\"Believing technical limits prevent sub-minute dashboard refreshes.\"}]}"
+    },
+    {
+      "id": "q_a02c86e8abc91946bef13ed324007ca9",
+      "node": "star_schema",
+      "domain": "data_modeling",
+      "stem": "A BI analyst is building an analytical data model in Databricks using Delta Lake tables. The source system contains transactional sales data that changes frequently. The analyst chooses to apply the D",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing satellites capture relationships between hubs instead of storing historical attributes"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing satellites capture relationships between hubs instead of storing historical attributes\"}]}"
+    },
+    {
+      "id": "q_38a7cad029fec80a0a3073af84e53900",
+      "node": "unity_catalog_basics",
+      "domain": "platform",
+      "stem": "A data analyst is using Databricks Unity Catalog. The datasets are tagged by sensitivity, and confidential data is marked with the tag key confidential. The data analyst needs to quickly find all tabl",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "User thinks tags require a boolean true/false value instead of just the key name."
+        },
+        {
+          "option": "B",
+          "misconception": "User assumes an equals sign is used to connect the tag keyword to the tag name."
+        },
+        {
+          "option": "D",
+          "misconception": "User believes search queries need specific keywords like 'search' or quoted text around the tag name."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"User thinks tags require a boolean true/false value instead of just the key name.\"},{\"option\":\"B\",\"misconception\":\"User assumes an equals sign is used to connect the tag keyword to the tag name.\"},{\"option\":\"D\",\"misconception\":\"User believes search queries need specific keywords like 'search' or quoted text around the tag name.\"}]}"
+    },
+    {
+      "id": "q_3a3914c916aaca0b7fd03e9dfb936fd3",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "Which of the following statements about adding visual appeal to visualizations in the Visualization Editor is incorrect?",
+      "tags": [],
+      "raw": "{\"tags\":[{\"option\":\"D\",\"misconception\":\"User mistakenly believes borders can be added to visualizations in the Visualization Editor.\"}]}"
+    },
+    {
+      "id": "q_a2cd3c6f960d70355108fefb175a16a0",
+      "node": "jobs_workflows",
+      "domain": "platform",
+      "stem": "In which of the following scenarios should a data engineer select a Task in the Depends On field of a new Databricks Job Task?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "User thinks 'Depends On' means the upstream task must fail before the downstream task starts."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"User thinks 'Depends On' means the upstream task must fail before the downstream task starts.\"}]}"
+    },
+    {
+      "id": "q_3f3cae0a7f043abd997a13fc3c62d35b",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "What is an advantage of using a Delta Lake-based data lakehouse over classic enterprise data warehouse solutions?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing schema enforcement is unique to Delta Lake when traditional warehouses also enforce it."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking ACID transactions are exclusive to Delta Lake while ignoring that warehouses support them too."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming generic optimizations are the primary advantage rather than recognizing they apply to both systems."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing schema enforcement is unique to Delta Lake when traditional warehouses also enforce it.\"},{\"option\":\"C\",\"misconception\":\"Thinking ACID transactions are exclusive to Delta Lake while ignoring that warehouses support them too.\"},{\"option\":\"D\",\"misconception\":\"Assuming generic optimizations are the primary advantage rather than recognizing they apply to both systems.\"}]}"
+    }
+  ],
+  "summary": {
+    "items": 10,
+    "tags": 24,
+    "failures": 0
+  }
+}

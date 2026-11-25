@@ -47,6 +47,34 @@ tar czf /tmp/cc.tgz --exclude=raw --exclude=research --exclude=node_modules --ex
 scp /tmp/cc.tgz pve:/tmp/ && ssh pve 'pct push 202 /tmp/cc.tgz /tmp/cc.tgz && pct exec 202 -- bash -c "tar xzf /tmp/cc.tgz -C /opt/cert-coach && rm /tmp/cc.tgz && chown -R cert:cert /opt/cert-coach"'
 ```
 
+## The nightly browser-spec run
+
+The specs rot silently between sessions, so they run themselves. `cert-coach-e2e.timer`
+starts `cert-coach-e2e.service` **daily at 07:00 UTC** (±5 min jitter), which runs
+`/root/e2e-suite.sh` → `npx playwright test` in `/opt/cert-coach` and writes a verdict:
+
+```bash
+ssh pve 'pct exec 202 -- cat /var/lib/cert-coach/e2e-last.json'
+# {"at":"…","verdict":"PASS","exit":0,"passed":29,"failed":0,"skipped":1,"log":"…"}
+ssh pve 'pct exec 202 -- systemctl list-timers cert-coach-e2e.timer --no-pager'
+ssh pve 'pct exec 202 -- systemctl start cert-coach-e2e.service'   # run it now (~45 s)
+ssh pve 'pct exec 202 -- journalctl -t cert-coach-e2e -n 5 -o cat' # only speaks when it FAILS
+```
+
+Why a **timer** and not a git pre-push hook: the specs need Chrome + Playwright, which exist
+only on this box — a hook on `pi-vault` or the Windows machine could not run them. A failure
+is loud in two places: the service's `ExecStartPost` writes `browser specs FAILED — see
+/var/lib/cert-coach/e2e-last.json` to the journal (syslog tag `cert-coach-e2e`), and the
+verdict file flips to `"verdict":"FAIL"`. Logs are kept 14 days (`/var/lib/cert-coach/e2e-<date>.log`).
+
+Note it tests `/opt/cert-coach` as synced (a tar copy, no `.git`) — like the console, it is
+only as fresh as the last sync from `pi-vault`.
+
+```bash
+# undo
+ssh pve 'pct exec 202 -- sh -c "systemctl disable --now cert-coach-e2e.timer; rm /etc/systemd/system/cert-coach-e2e.{service,timer} /root/e2e-suite.sh; systemctl daemon-reload"'
+```
+
 ## The tunnel — attached and verified, 2026-11-25
 
 | | |

@@ -52,3 +52,13 @@ sleep 4
 echo "== unit: $(systemctl is-active cert-coach-web.service) / $(systemctl is-enabled cert-coach-web.service)"
 curl -s -o /dev/null -w '  GET / -> %{http_code} (401 = token gate alive)\n' http://127.0.0.1:8920/ || true
 echo "== token: $(sed -n 's/^CERT_COACH_TOKEN=//p' /etc/cert-coach/web.env)"
+
+# --- the nightly browser-spec run (the reason this box exists) -----------
+# The specs need Chrome + Playwright, which live only here; the timer leaves a
+# verdict at /var/lib/cert-coach/e2e-last.json every night at 07:00 UTC.
+install -m 0700 "$HERE/e2e-suite.sh" /root/e2e-suite.sh
+install -m 0644 "$HERE/cert-coach-e2e.service" "$HERE/cert-coach-e2e.timer" /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now cert-coach-e2e.timer >/dev/null 2>&1 || true
+echo "== e2e timer: $(systemctl is-enabled cert-coach-e2e.timer 2>/dev/null)"
+systemctl list-timers cert-coach-e2e.timer --no-pager | sed -n 2p

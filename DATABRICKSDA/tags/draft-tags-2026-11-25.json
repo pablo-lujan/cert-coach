@@ -1,0 +1,2045 @@
+{
+  "origen": "ai",
+  "note": "DRAFT misconception tags written by a LOCAL model (MSI). Not verified: nothing here may enter bank.json or set a verification status without a documented check.",
+  "cert": "DATABRICKSDA",
+  "model": "qwen3.5:9b-64k",
+  "base": "http://100.113.248.17:11434",
+  "at": "2026-11-25T19:53:23.394Z",
+  "items": [
+    {
+      "id": "q_aae4e9df4dc5bef4d2aacf1f9ba9b258",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "Which of the following layers of the medallion architecture is most commonly used by data analysts?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Analysts do not use any layers of the medallion architecture."
+        },
+        {
+          "option": "C",
+          "misconception": "Analysts use all layers with equal frequency regardless of data maturity."
+        },
+        {
+          "option": "D",
+          "misconception": "Analysts primarily work directly with cleaned but non-aggregated silver layer data."
+        },
+        {
+          "option": "E",
+          "misconception": "Analysts consume raw bronze data for their business reporting needs."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Analysts do not use any layers of the medallion architecture.\"},{\"option\":\"C\",\"misconception\":\"Analysts use all layers with equal frequency regardless of data maturity.\"},{\"option\":\"D\",\"misconception\":\"Analysts primarily work directly with cleaned but non-aggregated silver layer data.\"},{\"option\":\"E\",\"misconception\":\"Analysts consume raw bronze data for their business reporting needs.\"}]}"
+    },
+    {
+      "id": "q_a615f3725740dea11ddc0f504bff8944",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "A data analyst needs to use the Databricks Lakehouse Platform to quickly create SQL queries and data visualizations. It is a requirement that the compute resources in the platform can be made serverle",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing Notebooks provide serverless SQL and dashboard capabilities instead of just code execution"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing Notebooks provide serverless SQL and dashboard capabilities instead of just code execution\"}]}"
+    },
+    {
+      "id": "q_387eb02f3e24b62d3a9f781a298815c3",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute S",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking you can write new SQL queries directly on the Dashboards page instead of using the SQL Editor."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing the Queries page is where you compose and run new SQL statements rather than just viewing saved ones."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the Alerts page allows you to write and execute SQL queries for setting up notifications."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking you can write new SQL queries directly on the Dashboards page instead of using the SQL Editor.\"},{\"option\":\"C\",\"misconception\":\"Believing the Queries page is where you compose and run new SQL statements rather than just viewing saved ones.\"},{\"option\":\"D\",\"misconception\":\"Assuming the Alerts page allows you to write and execute SQL queries for setting up notifications.\"}]}"
+    },
+    {
+      "id": "q_fd50a47382e6fdfb7c576b81bb0fcb99",
+      "node": "ingest_methods",
+      "domain": "importing_data",
+      "stem": "A data analyst runs the following command: INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers; What is the result of running this command?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing the INSERT INTO statement with TABLE syntax is invalid SQL that causes an error"
+        },
+        {
+          "option": "A",
+          "misconception": "believing the operation automatically removes duplicate rows when inserting data"
+        },
+        {
+          "option": "D",
+          "misconception": "believing the command swaps or exchanges the contents of the two tables"
+        },
+        {
+          "option": "E",
+          "misconception": "believing the target table is overwritten and loses its original data"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing the INSERT INTO statement with TABLE syntax is invalid SQL that causes an error\"}, {\"option\":\"A\",\"misconception\":\"believing the operation automatically removes duplicate rows when inserting data\"}, {\"option\":\"D\",\"misconception\":\"believing the command swaps or exchanges the contents of the two tables\"}, {\"option\":\"E\",\"misconception\":\"believing the target table is overwritten and loses its original data\"}]}"
+    },
+    {
+      "id": "q_bee45cca8d20d64a4d9eaaf27bec11ce",
+      "node": "sql_views_tables",
+      "domain": "executing_queries",
+      "stem": "A data engineering team has created a Structured Streaming pipeline that processes data in micro-batches and populates gold-level tables. The microbatches are triggered every minute. A data analyst ha",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing gold tables are inherently dirty rather than understanding they are business-ready by definition."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking streaming data sources cannot be used for dashboards despite their capability to feed near-real-time views."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the streaming cluster lacks fault tolerance when Structured Streaming is designed with built-in recovery mechanisms."
+        },
+        {
+          "option": "E",
+          "misconception": "Believing technical limitations prevent sub-minute dashboard refreshes instead of recognizing that latency is achievable at a cost."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing gold tables are inherently dirty rather than understanding they are business-ready by definition.\"},{\"option\":\"C\",\"misconception\":\"Thinking streaming data sources cannot be used for dashboards despite their capability to feed near-real-time views.\"},{\"option\":\"D\",\"misconception\":\"Assuming the streaming cluster lacks fault tolerance when Structured Streaming is designed with built-in recovery mechanisms.\"},{\"option\":\"E\",\"misconception\":\"Believing technical limitations prevent sub-minute dashboard refreshes instead of recognizing that latency is achievable at a cost.\"}]}"
+    },
+    {
+      "id": "q_a02c86e8abc91946bef13ed324007ca9",
+      "node": "star_schema",
+      "domain": "data_modeling",
+      "stem": "A BI analyst is building an analytical data model in Databricks using Delta Lake tables. The source system contains transactional sales data that changes frequently. The analyst chooses to apply the D",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking satellites capture relationships between hubs instead of storing historical attributes for them."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking satellites capture relationships between hubs instead of storing historical attributes for them.\"}]}"
+    },
+    {
+      "id": "q_38a7cad029fec80a0a3073af84e53900",
+      "node": "unity_catalog_basics",
+      "domain": "platform",
+      "stem": "A data analyst is using Databricks Unity Catalog. The datasets are tagged by sensitivity, and confidential data is marked with the tag key confidential. The data analyst needs to quickly find all tabl",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing that adding ':true' after the tag name is required to filter for tags."
+        },
+        {
+          "option": "B",
+          "misconception": "Thinking that an equals sign instead of a colon is the correct syntax for searching tags."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming that wrapping the search term in quotes or using 'search tag =' makes it valid."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that adding ':true' after the tag name is required to filter for tags.\"},{\"option\":\"B\",\"misconception\":\"Thinking that an equals sign instead of a colon is the correct syntax for searching tags.\"},{\"option\":\"D\",\"misconception\":\"Assuming that wrapping the search term in quotes or using 'search tag =' makes it valid.\"}]}"
+    },
+    {
+      "id": "q_3a3914c916aaca0b7fd03e9dfb936fd3",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "Which of the following statements about adding visual appeal to visualizations in the Visualization Editor is incorrect?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "User mistakenly believes data labels cannot be formatted in the Visualization Editor."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"User mistakenly believes data labels cannot be formatted in the Visualization Editor.\"}]}"
+    },
+    {
+      "id": "q_a2cd3c6f960d70355108fefb175a16a0",
+      "node": "jobs_workflows",
+      "domain": "platform",
+      "stem": "In which of the following scenarios should a data engineer select a Task in the Depends On field of a new Databricks Job Task?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking that setting a dependency means the upstream task must fail before the downstream one starts."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking that setting a dependency means the upstream task must fail before the downstream one starts.\"}]}"
+    },
+    {
+      "id": "q_3f3cae0a7f043abd997a13fc3c62d35b",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "What is an advantage of using a Delta Lake-based data lakehouse over classic enterprise data warehouse solutions?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing schema enforcement is unique to Delta Lake when traditional warehouses also enforce it."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking ACID transactions are exclusive to Delta Lake while ignoring that warehouses support them too."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming generic optimizations are the primary advantage rather than open-source formats."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing schema enforcement is unique to Delta Lake when traditional warehouses also enforce it.\"},{\"option\":\"C\",\"misconception\":\"Thinking ACID transactions are exclusive to Delta Lake while ignoring that warehouses support them too.\"},{\"option\":\"D\",\"misconception\":\"Assuming generic optimizations are the primary advantage rather than open-source formats.\"}]}"
+    },
+    {
+      "id": "q_0740ee48d9b9424f3209023ec6914416",
+      "node": "managed_vs_external",
+      "domain": "securing_data",
+      "stem": "Which location can be used to determine the owner of a managed table?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking Data Explorer shows table ownership instead of Catalog Explorer."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing the schema page displays the owner rather than the table details page."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming SQL Editor is used to view table ownership information."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking Data Explorer shows table ownership instead of Catalog Explorer.\"},{\"option\":\"C\",\"misconception\":\"Believing the schema page displays the owner rather than the table details page.\"},{\"option\":\"D\",\"misconception\":\"Assuming SQL Editor is used to view table ownership information.\"}]}"
+    },
+    {
+      "id": "q_3724ee3e624f942b4dc51fd32659f6af",
+      "node": "query_profile",
+      "domain": "analyzing_queries",
+      "stem": "A data analyst is troubleshooting a query in Databricks SQL that fails when processing large datasets and complex join operations. Logs indicate that the job consistently aborts due to resource constr",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing that time spent indicates memory resource overuse instead of execution slowness."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that shuffle read size directly measures peak memory usage rather than data movement volume."
+        },
+        {
+          "option": "D",
+          "misconception": "Believing that bytes spilled to disk is the primary metric for identifying peak memory constraints before spilling occurs."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that time spent indicates memory resource overuse instead of execution slowness.\"},{\"option\":\"B\",\"misconception\":\"Believing that shuffle read size directly measures peak memory usage rather than data movement volume.\"},{\"option\":\"D\",\"misconception\":\"Believing that bytes spilled to disk is the primary metric for identifying peak memory constraints before spilling occurs.\"}]}"
+    },
+    {
+      "id": "q_aed0c455abeed4b1f26a4d52b41a28dc",
+      "node": "sql_query_basics",
+      "domain": "executing_queries",
+      "stem": "A data analyst runs the following command:INSERT INTO stakeholders.suppliers TABLE stakeholders.new_suppliers; What is the result of running this command?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Belief that INSERT INTO ... TABLE is invalid syntax because it looks like a swap or requires different keywords."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Belief that INSERT INTO ... TABLE is invalid syntax because it looks like a swap or requires different keywords.\"}]}"
+    },
+    {
+      "id": "q_4cdf05557bbf5e8d28ab852d08ee4e61",
+      "node": "uc_privileges",
+      "domain": "securing_data",
+      "stem": "A data analyst created and is the owner of the managed table my_ table. They now want to change ownership of the table to a single other user using Data Explorer. Which of the following approaches can",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Removing your own account leaves the table ownerless instead of transferring it to another user."
+        },
+        {
+          "option": "B",
+          "misconception": "Selecting all users grants general access rather than assigning sole ownership to a specific person."
+        },
+        {
+          "option": "D",
+          "misconception": "Choosing the admins group gives administrative access instead of making a single user the owner."
+        },
+        {
+          "option": "E",
+          "misconception": "Removing all access revokes permissions completely and does not transfer table ownership."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Removing your own account leaves the table ownerless instead of transferring it to another user.\"},{\"option\":\"B\",\"misconception\":\"Selecting all users grants general access rather than assigning sole ownership to a specific person.\"},{\"option\":\"D\",\"misconception\":\"Choosing the admins group gives administrative access instead of making a single user the owner.\"},{\"option\":\"E\",\"misconception\":\"Removing all access revokes permissions completely and does not transfer table ownership.\"}]}"
+    },
+    {
+      "id": "q_a9569d87e23d30dcc7a677523c83290c",
+      "node": "query_history",
+      "domain": "analyzing_queries",
+      "stem": "A data analyst has opened the SQL Editor page and written a new SQL statement. The data analyst now wants to save that statement to easily refer back to it later and add it to a dashboard. The results",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking the SQL statement itself is saved directly as a dashboard rather than being added to one later."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing a notebook is the correct object to save a standalone SQL query for dashboard use."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming query history can be used to store and reuse a SQL statement instead of just logging past runs."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking the SQL statement itself is saved directly as a dashboard rather than being added to one later.\"},{\"option\":\"B\",\"misconception\":\"Believing a notebook is the correct object to save a standalone SQL query for dashboard use.\"},{\"option\":\"D\",\"misconception\":\"Assuming query history can be used to store and reuse a SQL statement instead of just logging past runs.\"}]}"
+    },
+    {
+      "id": "q_8341dd64776e8498729deb3cc6bc7542",
+      "node": "catalog_explorer",
+      "domain": "managing_data",
+      "stem": "Which of the following benefits of using Databricks SQL is provided by Data Explorer?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "User thinks Data Explorer handles DML operations like UPDATE queries."
+        },
+        {
+          "option": "C",
+          "misconception": "User confuses Data Explorer with the Dashboard UI for creating reports."
+        },
+        {
+          "option": "D",
+          "misconception": "User assumes Data Explorer is used for sharing visualizations instead of dashboards."
+        },
+        {
+          "option": "E",
+          "misconception": "User believes Data Explorer manages connections to third-party BI tools."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"User thinks Data Explorer handles DML operations like UPDATE queries.\"},{\"option\":\"C\",\"misconception\":\"User confuses Data Explorer with the Dashboard UI for creating reports.\"},{\"option\":\"D\",\"misconception\":\"User assumes Data Explorer is used for sharing visualizations instead of dashboards.\"},{\"option\":\"E\",\"misconception\":\"User believes Data Explorer manages connections to third-party BI tools.\"}]}"
+    },
+    {
+      "id": "q_e12ec51af33138b29eed10c415334ee3",
+      "node": "dashboard_refresh_alerts",
+      "domain": "dashboards",
+      "stem": "A data engineer has been using a Databricks SQL dashboard to monitor the cleanliness of the input data to a data analytics dashboard for a retail use case. The job has a Databricks SQL query that retu",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking that using a custom template will trigger a webhook notification instead of just formatting the message content."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that setting up an email destination satisfies the requirement to send notifications via a messaging webhook."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming that configuring one-time notifications changes the delivery channel from email to a webhook."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking that creating an alert without any notification settings will still result in the team receiving webhook alerts."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking that using a custom template will trigger a webhook notification instead of just formatting the message content.\"},{\"option\":\"B\",\"misconception\":\"Believing that setting up an email destination satisfies the requirement to send notifications via a messaging webhook.\"},{\"option\":\"C\",\"misconception\":\"Assuming that configuring one-time notifications changes the delivery channel from email to a webhook.\"},{\"option\":\"E\",\"misconception\":\"Thinking that creating an alert without any notification settings will still result in the team receiving webhook alerts.\"}]}"
+    },
+    {
+      "id": "q_517d99b508918389eafc17b5000cd48b",
+      "node": "delta_time_travel",
+      "domain": "executing_queries",
+      "stem": "In a healthcare provider organization using Delta Lake to store electronic health records, a data analyst needs to analyze a snapshot of the patient_records table from two weeks ago before some recent",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing you must delete and reload data to access history"
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking RESTORE modifies the live table instead of just reading it"
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming VACUUM allows querying old versions rather than deleting them"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing you must delete and reload data to access history\"},{\"option\":\"C\",\"misconception\":\"Thinking RESTORE modifies the live table instead of just reading it\"},{\"option\":\"D\",\"misconception\":\"Assuming VACUUM allows querying old versions rather than deleting them\"}]}"
+    },
+    {
+      "id": "q_014943eb6af46d50ea528ee9f3827b5d",
+      "node": "data_cleaning_sql",
+      "domain": "managing_data",
+      "stem": "A data engineer is working with a nested array column products in table transactions. They want to expand the table so each unique item in products for each row has its own row where the transaction_i",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing distinct removes duplicates from an array without expanding rows into separate records."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking reduce aggregates or collapses array elements instead of splitting them into individual rows."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the array function creates a new list rather than unnesting it into multiple table rows."
+        },
+        {
+          "option": "E",
+          "misconception": "Confusing flattening nested arrays into a single flat array with exploding an array into separate rows."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing distinct removes duplicates from an array without expanding rows into separate records.\"},{\"option\":\"C\",\"misconception\":\"Thinking reduce aggregates or collapses array elements instead of splitting them into individual rows.\"},{\"option\":\"D\",\"misconception\":\"Assuming the array function creates a new list rather than unnesting it into multiple table rows.\"},{\"option\":\"E\",\"misconception\":\"Confusing flattening nested arrays into a single flat array with exploding an array into separate rows.\"}]}"
+    },
+    {
+      "id": "q_003d1d968ebeda26be015e819774106e",
+      "node": "git_repos",
+      "domain": "platform",
+      "stem": "A data engineer is running code in a Databricks Repo that is cloned from a central Git repository. A colleague informs them that changes have been made and synced to the central Git repository. The da",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking you must merge to get remote changes instead of pulling them first."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing push retrieves updates from the central repository rather than sending local ones."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming commit is needed to fetch remote changes instead of recording local work."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking clone updates an existing repo with new remote changes like a pull does."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking you must merge to get remote changes instead of pulling them first.\"},{\"option\":\"B\",\"misconception\":\"Believing push retrieves updates from the central repository rather than sending local ones.\"},{\"option\":\"D\",\"misconception\":\"Assuming commit is needed to fetch remote changes instead of recording local work.\"},{\"option\":\"E\",\"misconception\":\"Thinking clone updates an existing repo with new remote changes like a pull does.\"}]}"
+    },
+    {
+      "id": "q_3bde293cce376a269900c9d896ca2fff",
+      "node": "genie_agents",
+      "domain": "genie",
+      "stem": "A data team wants business users to ask questions in natural language and receive answers they can trust, without those users writing SQL or knowing table names. Which capability should the team confi",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing that a developer coding assistant is suitable for business users to ask natural language questions without writing SQL."
+        },
+        {
+          "option": "B",
+          "misconception": "Thinking that a dashboard with scheduled refreshes provides the natural language question-answering capability needed by business users."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming that granting catalog permissions alone enables business users to interact with data using natural language queries."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that a developer coding assistant is suitable for business users to ask natural language questions without writing SQL.\"},{\"option\":\"B\",\"misconception\":\"Thinking that a dashboard with scheduled refreshes provides the natural language question-answering capability needed by business users.\"},{\"option\":\"D\",\"misconception\":\"Assuming that granting catalog permissions alone enables business users to interact with data using natural language queries.\"}]}"
+    },
+    {
+      "id": "q_83c1c0aa093470d006b83ff5221dcde6",
+      "node": "genie_trusted_assets",
+      "domain": "genie",
+      "stem": "Business users report that a Genie space answers most questions correctly but computes one key metric wrongly every time the question is asked. Which change addresses this most directly?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing that increasing compute resources will fix a calculation logic error"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking that granting management permissions resolves an incorrect metric definition"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming that rephrasing the query will correct a consistent underlying data definition flaw"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing that increasing compute resources will fix a calculation logic error\"},{\"option\":\"C\",\"misconception\":\"thinking that granting management permissions resolves an incorrect metric definition\"},{\"option\":\"D\",\"misconception\":\"assuming that rephrasing the query will correct a consistent underlying data definition flaw\"}]}"
+    },
+    {
+      "id": "q_264848384a67b205b88c7c79aff2f118",
+      "node": "genie_governance",
+      "domain": "genie",
+      "stem": "A Genie space must only ever expose data that the asking user is permitted to see. What ultimately determines which rows and columns a given user sees in a Genie answer?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Instructions control phrasing but do not determine data permissions or visibility."
+        },
+        {
+          "option": "C",
+          "misconception": "Verification status indicates answer correctness rather than user access rights."
+        },
+        {
+          "option": "D",
+          "misconception": "Warehouse access mode is a general setting and does not enforce row-level or column-level filters."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Instructions control phrasing but do not determine data permissions or visibility.\"},{\"option\":\"C\",\"misconception\":\"Verification status indicates answer correctness rather than user access rights.\"},{\"option\":\"D\",\"misconception\":\"Warehouse access mode is a general setting and does not enforce row-level or column-level filters.\"}]}"
+    },
+    {
+      "id": "q_3d4e965cec4257a118ad99e1d3f74437",
+      "node": "auto_loader",
+      "domain": "importing_data",
+      "stem": "Which Structured Streaming source does Auto Loader provide to process new files incrementally as they arrive in cloud storage?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing COPY INTO is an incremental streaming source rather than a batch operation."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking the file source with glob patterns handles Auto Loader's incremental processing."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming a Unity Catalog volume trigger functions as the Structured Streaming source for new files."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing COPY INTO is an incremental streaming source rather than a batch operation.\"},{\"option\":\"C\",\"misconception\":\"Thinking the file source with glob patterns handles Auto Loader's incremental processing.\"},{\"option\":\"D\",\"misconception\":\"Assuming a Unity Catalog volume trigger functions as the Structured Streaming source for new files.\"}]}"
+    },
+    {
+      "id": "q_d70ee13cea053690d38f44f6204a0f47",
+      "node": "data_sharing_security",
+      "domain": "securing_data",
+      "stem": "A provider must share a table with an organization that does not use Databricks. How can that recipient authenticate when reading the shared data?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing the provider's personal access token can be shared with external recipients"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking a metastore ID alone serves as authentication credentials"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming an SSH key pair is used for Databricks data sharing authentication"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing the provider's personal access token can be shared with external recipients\"},{\"option\":\"C\",\"misconception\":\"thinking a metastore ID alone serves as authentication credentials\"},{\"option\":\"D\",\"misconception\":\"assuming an SSH key pair is used for Databricks data sharing authentication\"}]}"
+    },
+    {
+      "id": "q_4f605a3d203a282c563b1713cb4cc873",
+      "node": "delta_sharing",
+      "domain": "importing_data",
+      "stem": "Which asset can be shared with a recipient using the Databricks-to-Databricks protocol but NOT with a non-Databricks recipient?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing a Delta table cannot be shared with non-Databricks recipients when it actually can."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing a view over a Delta table cannot be shared with non-Databricks recipients when it actually can."
+        },
+        {
+          "option": "D",
+          "misconception": "Believing a streaming table cannot be shared with non-Databricks recipients when it actually can."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing a Delta table cannot be shared with non-Databricks recipients when it actually can.\"},{\"option\":\"C\",\"misconception\":\"Believing a view over a Delta table cannot be shared with non-Databricks recipients when it actually can.\"},{\"option\":\"D\",\"misconception\":\"Believing a streaming table cannot be shared with non-Databricks recipients when it actually can.\"}]}"
+    },
+    {
+      "id": "q_7f13b416e2551c0354879f1795001d9a",
+      "node": "marketplace",
+      "domain": "platform",
+      "stem": "Which Databricks capability is described as an open forum for exchanging data products and is built on the same sharing platform as data sharing?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking Unity Catalog handles open data product exchange instead of governance and metadata management."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing Lakeflow Connect is the platform for exchanging data products rather than providing connectivity."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming Partner Connect serves as the forum for data product exchange instead of third-party tool integration."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking Unity Catalog handles open data product exchange instead of governance and metadata management.\"},{\"option\":\"B\",\"misconception\":\"Believing Lakeflow Connect is the platform for exchanging data products rather than providing connectivity.\"},{\"option\":\"D\",\"misconception\":\"Assuming Partner Connect serves as the forum for data product exchange instead of third-party tool integration.\"}]}"
+    },
+    {
+      "id": "q_d98cd95f9abdeb2c681ece8582ec75aa",
+      "node": "dashboard_sharing",
+      "domain": "dashboards",
+      "stem": "A team publishes an AI/BI dashboard. The intended audience is registered to the Databricks account but has no access to the workspace. Can those users view the published dashboard?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing workspace access is mandatory for viewing any published dashboard."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking users must be added to a specific Git folder to see dashboards."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming table management permissions are required to view a dashboard."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing workspace access is mandatory for viewing any published dashboard.\"},{\"option\":\"C\",\"misconception\":\"Thinking users must be added to a specific Git folder to see dashboards.\"},{\"option\":\"D\",\"misconception\":\"Assuming table management permissions are required to view a dashboard.\"}]}"
+    },
+    {
+      "id": "q_a4e49a0c9297710870eca545ca1f11d1",
+      "node": "dashboard_parameters",
+      "domain": "dashboards",
+      "stem": "A dashboard contains several pages, and one filter must constrain every visualization on every page. What should be configured?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking separate filters are needed for each chart instead of one shared filter."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing a parameter tied to one dataset can control all visuals everywhere."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming clicking a chart creates a permanent filter for the entire dashboard."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking separate filters are needed for each chart instead of one shared filter.\"},{\"option\":\"B\",\"misconception\":\"Believing a parameter tied to one dataset can control all visuals everywhere.\"},{\"option\":\"C\",\"misconception\":\"Assuming clicking a chart creates a permanent filter for the entire dashboard.\"}]}"
+    },
+    {
+      "id": "q_fbe53cbd7cd64bb07d7e4f3d2f01c59a",
+      "node": "photon",
+      "domain": "analyzing_queries",
+      "stem": "How does Photon accelerate query execution?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Photon speeds up queries by storing full result sets on disk rather than using native execution."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinking Photon accelerates performance by automatically adding more worker nodes to the cluster."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Photon speeds up queries by storing full result sets on disk rather than using native execution.\"},{\"option\":\"D\",\"misconception\":\"Thinking Photon accelerates performance by automatically adding more worker nodes to the cluster.\"}]}"
+    },
+    {
+      "id": "q_4ea2a80d515bf6eea67fbfeec2b3a20e",
+      "node": "certified_datasets",
+      "domain": "managing_data",
+      "stem": "Which Unity Catalog signal marks a dataset as reviewed and trusted, and should be preferred over an uncertified copy?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking that any label or tag automatically implies the data has been reviewed and trusted."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that who owns the dataset determines its trustworthiness or review status."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming that showing data lineage is the same as certifying it as reviewed and trusted."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking that any label or tag automatically implies the data has been reviewed and trusted.\"},{\"option\":\"B\",\"misconception\":\"Believing that who owns the dataset determines its trustworthiness or review status.\"},{\"option\":\"D\",\"misconception\":\"Assuming that showing data lineage is the same as certifying it as reviewed and trusted.\"}]}"
+    },
+    {
+      "id": "q_0ea5fd312c2d175e27ad51cca0eb2ff3",
+      "node": "sql_joins_sets",
+      "domain": "executing_queries",
+      "stem": "Which statement about UNION and UNION ALL is correct?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing UNION retains duplicates while UNION ALL removes them"
+        },
+        {
+          "option": "B",
+          "misconception": "believing UNION ALL removes duplicate rows from the result"
+        },
+        {
+          "option": "D",
+          "misconception": "believing both UNION and UNION ALL remove duplicate rows"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing UNION retains duplicates while UNION ALL removes them\"},{\"option\":\"B\",\"misconception\":\"believing UNION ALL removes duplicate rows from the result\"},{\"option\":\"D\",\"misconception\":\"believing both UNION and UNION ALL remove duplicate rows\"}]}"
+    },
+    {
+      "id": "q_525bc0b97b2cfb169802211f4c9cea10",
+      "node": "liquid_clustering",
+      "domain": "analyzing_queries",
+      "stem": "A large table is filtered by date and region; you want better file skipping without a fixed partition scheme. What should you use?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing vacuum improves file skipping instead of just reclaiming space"
+        },
+        {
+          "option": "B",
+          "misconception": "thinking zorder provides adaptive clustering rather than a one-time sort"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming caching changes data layout to aid skipping"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing vacuum improves file skipping instead of just reclaiming space\"},{\"option\":\"B\",\"misconception\":\"thinking zorder provides adaptive clustering rather than a one-time sort\"},{\"option\":\"D\",\"misconception\":\"assuming caching changes data layout to aid skipping\"}]}"
+    },
+    {
+      "id": "q_c767dc5d0394387a02efbeff4b4f309e",
+      "node": "row_column_security",
+      "domain": "securing_data",
+      "stem": "You must hide specific column values (PII) from some users while keeping the table queryable. Which feature?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing row filters can hide specific column values instead of entire rows"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking VACUUM is a feature for hiding data rather than cleaning up storage"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming Photon provides data masking capabilities when it is only a query engine"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing row filters can hide specific column values instead of entire rows\"},{\"option\":\"C\",\"misconception\":\"thinking VACUUM is a feature for hiding data rather than cleaning up storage\"},{\"option\":\"D\",\"misconception\":\"assuming Photon provides data masking capabilities when it is only a query engine\"}]}"
+    },
+    {
+      "id": "q_faa5c1e4d631e3ee42110ece347707a3",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "Which of the following approaches can be used to connect Databricks to Fivetran for data ingestion?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Workflows are used to manage SQL warehouses but do not directly provision the connection for Fivetran via Partner Connect."
+        },
+        {
+          "option": "B",
+          "misconception": "Delta Live Tables create pipelines and clusters, not the specific SQL endpoint required for Fivetran integration."
+        },
+        {
+          "option": "C",
+          "misconception": "Partner Connect provisions a SQL warehouse, not a cluster, for Fivetran to interact with."
+        },
+        {
+          "option": "E",
+          "misconception": "Workflows manage resources but do not establish the direct Partner Connect pathway needed for Fivetran ingestion."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Workflows are used to manage SQL warehouses but do not directly provision the connection for Fivetran via Partner Connect.\"},{\"option\":\"B\",\"misconception\":\"Delta Live Tables create pipelines and clusters, not the specific SQL endpoint required for Fivetran integration.\"},{\"option\":\"C\",\"misconception\":\"Partner Connect provisions a SQL warehouse, not a cluster, for Fivetran to interact with.\"},{\"option\":\"E\",\"misconception\":\"Workflows manage resources but do not establish the direct Partner Connect pathway needed for Fivetran ingestion.\"}]}"
+    },
+    {
+      "id": "q_3b75522fadaac8a305575d7a2a679a38",
+      "node": "ingest_methods",
+      "domain": "importing_data",
+      "stem": "Which of the following approaches can be used to ingest data directly from cloud-based object storage?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "User believes DBFS paths and FROM clause are used for cloud object storage ingestion."
+        },
+        {
+          "option": "B",
+          "misconception": "User thinks PATH is the correct keyword to specify an external cloud storage location."
+        },
+        {
+          "option": "C",
+          "misconception": "User incorrectly assumes direct data ingestion from cloud object storage is impossible."
+        },
+        {
+          "option": "D",
+          "misconception": "User believes FROM is the correct clause for specifying a cloud object storage path."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"User believes DBFS paths and FROM clause are used for cloud object storage ingestion.\"},{\"option\":\"B\",\"misconception\":\"User thinks PATH is the correct keyword to specify an external cloud storage location.\"},{\"option\":\"C\",\"misconception\":\"User incorrectly assumes direct data ingestion from cloud object storage is impossible.\"},{\"option\":\"D\",\"misconception\":\"User believes FROM is the correct clause for specifying a cloud object storage path.\"}]}"
+    },
+    {
+      "id": "q_48af599bf94897df761e06188a733af4",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "Which of the following describes the relationship between Gold tables and Silver tables?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing value is the defining trait rather than data structure"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking gold tables are less refined than silver tables"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming gold tables hold more raw data volume than silver tables"
+        },
+        {
+          "option": "E",
+          "misconception": "confusing data accuracy as the primary distinction between layers"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing value is the defining trait rather than data structure\"}, {\"option\":\"C\",\"misconception\":\"thinking gold tables are less refined than silver tables\"}, {\"option\":\"D\",\"misconception\":\"assuming gold tables hold more raw data volume than silver tables\"}, {\"option\":\"E\",\"misconception\":\"confusing data accuracy as the primary distinction between layers\"}]}"
+    },
+    {
+      "id": "q_06a2d122a70cb6148722fb3073efddf1",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "Which statement about visualizations is true?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing line charts are best for categorical data instead of bar charts."
+        },
+        {
+          "option": "A",
+          "misconception": "Thinking all visualizations in a dashboard must share the exact same dataset."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming there is no functional difference between a bar chart and a histogram."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing line charts are best for categorical data instead of bar charts.\"},{\"option\":\"A\",\"misconception\":\"Thinking all visualizations in a dashboard must share the exact same dataset.\"},{\"option\":\"D\",\"misconception\":\"Assuming there is no functional difference between a bar chart and a histogram.\"}]}"
+    },
+    {
+      "id": "q_6ee96711490c4d8408f1c93f820326ae",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "What is used as a compute resource for Databricks SQL?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking standard compute clusters are used for Databricks SQL queries instead of dedicated SQL warehouses."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that downstream BI tools act as the compute engine rather than just consuming query results."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming standard clusters provide the compute resources for Databricks SQL workloads."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking standard compute clusters are used for Databricks SQL queries instead of dedicated SQL warehouses.\"},{\"option\":\"B\",\"misconception\":\"Believing that downstream BI tools act as the compute engine rather than just consuming query results.\"},{\"option\":\"D\",\"misconception\":\"Assuming standard clusters provide the compute resources for Databricks SQL workloads.\"}]}"
+    },
+    {
+      "id": "q_7714d198de313bb508cb65e6c4536bc1",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "What describes Partner Connect in Databricks?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Partner Connect does not provide free access to partner tools."
+        },
+        {
+          "option": "C",
+          "misconception": "It does not expose connection info via partners but enables direct integration."
+        },
+        {
+          "option": "D",
+          "misconception": "It is not a runtime environment for executing partner tools on SQL warehouses."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Partner Connect does not provide free access to partner tools.\"},{\"option\":\"C\",\"misconception\":\"It does not expose connection info via partners but enables direct integration.\"},{\"option\":\"D\",\"misconception\":\"It is not a runtime environment for executing partner tools on SQL warehouses.\"}]}"
+    },
+    {
+      "id": "q_b328fe19e9dc6faca82ed1a35abbb4f6",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst has set up a SQL query to run every four hours on a SQL endpoint, but the SQL endpoint is taking too long to start up with each run. Which of the following changes can the data analyst ",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing that adding more compute resources will speed up the initial startup time of the endpoint"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking that disabling auto-stop eliminates startup delays without increasing operational expenses"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming that raising the minimum scaling threshold reduces cold-start latency while keeping costs low"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing that adding more compute resources will speed up the initial startup time of the endpoint\"},{\"option\":\"C\",\"misconception\":\"thinking that disabling auto-stop eliminates startup delays without increasing operational expenses\"},{\"option\":\"D\",\"misconception\":\"assuming that raising the minimum scaling threshold reduces cold-start latency while keeping costs low\"}]}"
+    },
+    {
+      "id": "q_8b8f1cc12c380bde7f0b1ca6f00ac292",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "Which example of data projects represents a common analytics application to be completed in Databricks SQL?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing SQL handles real-time streaming latency testing instead of specialized streaming engines"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking SQL automatically builds time-series models rather than using ML libraries"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming SQL monitors deployed ML solutions instead of dedicated MLOps tools"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing SQL handles real-time streaming latency testing instead of specialized streaming engines\"},{\"option\":\"C\",\"misconception\":\"thinking SQL automatically builds time-series models rather than using ML libraries\"},{\"option\":\"D\",\"misconception\":\"assuming SQL monitors deployed ML solutions instead of dedicated MLOps tools\"}]}"
+    },
+    {
+      "id": "q_5940d7e66ab5cff8c28c34b7d5fa933d",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "Which open-source project helps to enable the data lakehouse by adding organization, reliability, performance, and data governance to data lake architectures?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Apache Spark itself provides the ACID transactions and governance layer that defines a lakehouse."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Apache Spark itself provides the ACID transactions and governance layer that defines a lakehouse.\"}]}"
+    },
+    {
+      "id": "q_17f751072fad3ca1e577b9e160c52041",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "A data analyst has produced a visualization. A stakeholder has viewed the visualization and is complaining that the visualization is difficult to interpret. After looking at the visualization, the ana",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking SQL query syntax controls chart axis scaling instead of the visualization editor."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing dashboard layout settings allow modification of individual chart axes."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming global user preferences determine specific chart scaling parameters."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking SQL query syntax controls chart axis scaling instead of the visualization editor.\"},{\"option\":\"B\",\"misconception\":\"Believing dashboard layout settings allow modification of individual chart axes.\"},{\"option\":\"D\",\"misconception\":\"Assuming global user preferences determine specific chart scaling parameters.\"}]}"
+    },
+    {
+      "id": "q_9625933dafc27696afcaa1cf67d1ccb6",
+      "node": "sql_query_basics",
+      "domain": "executing_queries",
+      "stem": "A data analyst wants the following output:customer_namenumber_of_ordersJohn Doe 388 Zhang San 234 Which statement will produce this output?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Using USE instead of GROUP BY to aggregate data"
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking parentheses alone count rows without a COUNT function"
+        },
+        {
+          "option": "D",
+          "misconception": "Believing an alias is unnecessary when selecting an aggregate result"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Using USE instead of GROUP BY to aggregate data\"}, {\"option\":\"C\",\"misconception\":\"Thinking parentheses alone count rows without a COUNT function\"}, {\"option\":\"D\",\"misconception\":\"Believing an alias is unnecessary when selecting an aggregate result\"}]}"
+    },
+    {
+      "id": "q_fde72676c7d379c16a30135d1673a019",
+      "node": "catalog_explorer",
+      "domain": "managing_data",
+      "stem": "A data engineer is maintaining a data pipeline. Upon data ingestion, the data engineer notices that the source data is starting to have a lower level of quality. The data engineer would like to automa",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Unity Catalog manages access and metadata but does not automate quality monitoring."
+        },
+        {
+          "option": "B",
+          "misconception": "Data Explorer is for browsing data objects and lacks built-in quality validation features."
+        },
+        {
+          "option": "C",
+          "misconception": "Delta Lake provides storage and ACID transactions but does not inherently monitor data quality."
+        },
+        {
+          "option": "E",
+          "misconception": "Auto Loader handles incremental ingestion efficiently but does not track or enforce quality metrics."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Unity Catalog manages access and metadata but does not automate quality monitoring.\"},{\"option\":\"B\",\"misconception\":\"Data Explorer is for browsing data objects and lacks built-in quality validation features.\"},{\"option\":\"C\",\"misconception\":\"Delta Lake provides storage and ACID transactions but does not inherently monitor data quality.\"},{\"option\":\"E\",\"misconception\":\"Auto Loader handles incremental ingestion efficiently but does not track or enforce quality metrics.\"}]}"
+    },
+    {
+      "id": "q_fa1631463ad5e6585bf95c39e412691c",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "A data analyst has developed a query that runs against a Delta table. They want help from the data engineering team to implement a series of tests to ensure the data returned by the query is clean. Ho",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking raw SQL strings can be executed directly as PySpark operations without using the spark.sql API."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing there is a specific PySpark method named 'spark.delta.table' to access Delta tables."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming that PySpark DataFrames and SQL queries cannot share data or interact with each other."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking that spark.table can execute arbitrary SQL query strings instead of just loading existing table names."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking raw SQL strings can be executed directly as PySpark operations without using the spark.sql API.\"},{\"option\":\"B\",\"misconception\":\"Believing there is a specific PySpark method named 'spark.delta.table' to access Delta tables.\"},{\"option\":\"D\",\"misconception\":\"Assuming that PySpark DataFrames and SQL queries cannot share data or interact with each other.\"},{\"option\":\"E\",\"misconception\":\"Thinking that spark.table can execute arbitrary SQL query strings instead of just loading existing table names.\"}]}"
+    },
+    {
+      "id": "q_b63f17343acecc6382a9627d36beeccf",
+      "node": "managed_vs_external",
+      "domain": "securing_data",
+      "stem": "A managed table and an unmanaged external table were both created in Databricks SQL, and data was ingested into each table. Later, both tables were dropped. What is the status of data for each of thos",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing dropping an external table deletes its underlying data files"
+        },
+        {
+          "option": "C",
+          "misconception": "believing dropping a managed table preserves its underlying data"
+        },
+        {
+          "option": "D",
+          "misconception": "believing dropping any table leaves all associated data intact"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing dropping an external table deletes its underlying data files\"},{\"option\":\"C\",\"misconception\":\"believing dropping a managed table preserves its underlying data\"},{\"option\":\"D\",\"misconception\":\"believing dropping any table leaves all associated data intact\"}]}"
+    },
+    {
+      "id": "q_b367b419c8567f7fbfc28e0de3628ab8",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "Which data lakehouse feature results in improved data quality over a traditional data lake?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing that SQL query support alone improves data quality rather than just enabling access"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing that SQL query support alone improves data quality rather than just enabling access\"}]}"
+    },
+    {
+      "id": "q_df3f913a692c0a1720b1426e96b65986",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "What is a benefit of using Databricks SQL for business intelligence (Bl) analytics projects instead of using third-party Bl tools?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Databricks SQL offers superior dashboarding compared to third-party tools."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking multi-user support is a unique advantage of Databricks SQL over external BI."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming automated alerting systems are exclusive to Databricks SQL."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Databricks SQL offers superior dashboarding compared to third-party tools.\"},{\"option\":\"C\",\"misconception\":\"Thinking multi-user support is a unique advantage of Databricks SQL over external BI.\"},{\"option\":\"D\",\"misconception\":\"Assuming automated alerting systems are exclusive to Databricks SQL.\"}]}"
+    },
+    {
+      "id": "q_fe13c550444bcf9d37f96f8716e76fe5",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "A data analyst is working with gold-layer tables to complete an ad-hoc project. A stakeholder has provided the analyst with an additional dataset that can be used to augment the gold-layer tables alre",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking that adding new data to gold tables is the same as verifying data quality through testing."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that performing custom work on gold tables is simply called ad-hoc improvements rather than a specific ETL term."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming the term for final processing is just 'last-mile' without including the necessary ETL component."
+        },
+        {
+          "option": "E",
+          "misconception": "Confusing the general concept of enriching data with the specific industry term used for analyst-side gold layer processing."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking that adding new data to gold tables is the same as verifying data quality through testing.\"},{\"option\":\"B\",\"misconception\":\"Believing that performing custom work on gold tables is simply called ad-hoc improvements rather than a specific ETL term.\"},{\"option\":\"C\",\"misconception\":\"Assuming the term for final processing is just 'last-mile' without including the necessary ETL component.\"},{\"option\":\"E\",\"misconception\":\"Confusing the general concept of enriching data with the specific industry term used for analyst-side gold layer processing.\"}]}"
+    },
+    {
+      "id": "q_dbf58ceb64c22472477caeec34829757",
+      "node": "catalog_explorer",
+      "domain": "managing_data",
+      "stem": "A data engineer needs to use a Delta table as part of a data pipeline, but they do not know if they have the appropriate permissions. In which of the following locations can the data engineer review t",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking file storage locations grant table access permissions"
+        },
+        {
+          "option": "B",
+          "misconception": "Believing job scheduling interfaces manage data object rights"
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming dashboard views control underlying table security settings"
+        },
+        {
+          "option": "D",
+          "misconception": "Confusing code repositories with permission management for tables"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking file storage locations grant table access permissions\"}, {\"option\":\"B\",\"misconception\":\"Believing job scheduling interfaces manage data object rights\"}, {\"option\":\"C\",\"misconception\":\"Assuming dashboard views control underlying table security settings\"}, {\"option\":\"D\",\"misconception\":\"Confusing code repositories with permission management for tables\"}]}"
+    },
+    {
+      "id": "q_21a500eea3d008f3021f4178e97b4c3f",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "Delta Lake stores table data as a series of data files, but it also stores a lot of other information. Which of the following is stored alongside data files when using Delta Lake?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Delta Lake stores visualizations and owner account info alongside data files."
+        },
+        {
+          "option": "D",
+          "misconception": "Believing Delta Lake stores data summary visualizations with its data files."
+        },
+        {
+          "option": "E",
+          "misconception": "Believing Delta Lake stores owner account information alongside data files."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Delta Lake stores visualizations and owner account info alongside data files.\"},{\"option\":\"D\",\"misconception\":\"Believing Delta Lake stores data summary visualizations with its data files.\"},{\"option\":\"E\",\"misconception\":\"Believing Delta Lake stores owner account information alongside data files.\"}]}"
+    },
+    {
+      "id": "q_bf252b71b604417cb00702adbdc093d0",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "A data analyst has created a Query in Databricks SQL, and now wants to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard. Wh",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing you must duplicate the query to create multiple charts."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking only one chart can be added per query."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the query results must be split into separate sets for multiple visuals."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing you must duplicate the query to create multiple charts.\"},{\"option\":\"C\",\"misconception\":\"Thinking only one chart can be added per query.\"},{\"option\":\"D\",\"misconception\":\"Assuming the query results must be split into separate sets for multiple visuals.\"}]}"
+    },
+    {
+      "id": "q_e06f7037e862a912231bef5a515b8b22",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "A data analyst has created a Delta table sales that is used by the entire data analysis team. They want help from the data engineering team to implement a series of tests to ensure the data is clean. ",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking SQL syntax works directly in PySpark code without using DataFrame APIs."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing spark.sql() can accept just a table name instead of a full query string."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming there is a specific spark.delta.table method to load Delta tables."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking SQL syntax works directly in PySpark code without using DataFrame APIs.\"},{\"option\":\"C\",\"misconception\":\"Believing spark.sql() can accept just a table name instead of a full query string.\"},{\"option\":\"D\",\"misconception\":\"Assuming there is a specific spark.delta.table method to load Delta tables.\"}]}"
+    },
+    {
+      "id": "q_081689720dabf34616b9c346b0c9d2a9",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "A data analyst has created a Query in Databricks SQL, and now they want to create two data visualizations from that Query and add both of those data visualizations to the same Databricks SQL Dashboard",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing you must change the query to return multiple result sets instead of using one query for multiple charts."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking you need to create separate dashboards rather than adding multiple visualizations to a single dashboard."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming you can only add one visualization to a dashboard when the requirement is to add two."
+        },
+        {
+          "option": "E",
+          "misconception": "Believing you must copy the query and create distinct visualizations for each copy instead of reusing the same query."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing you must change the query to return multiple result sets instead of using one query for multiple charts.\"},{\"option\":\"C\",\"misconception\":\"Thinking you need to create separate dashboards rather than adding multiple visualizations to a single dashboard.\"},{\"option\":\"D\",\"misconception\":\"Assuming you can only add one visualization to a dashboard when the requirement is to add two.\"},{\"option\":\"E\",\"misconception\":\"Believing you must copy the query and create distinct visualizations for each copy instead of reusing the same query.\"}]}"
+    },
+    {
+      "id": "q_27e53f267a0f5e374f528274cb8af338",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data engineer wants to schedule their Databricks SQL dashboard to refresh once per day, but they only want the associated SQL endpoint to be running when it is necessary. Which of the following appr",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing that using a serverless endpoint automatically stops the warehouse after use to minimize running time."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinking that reducing cluster size is the method to stop the warehouse from running when not needed."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that using a serverless endpoint automatically stops the warehouse after use to minimize running time.\"},{\"option\":\"D\",\"misconception\":\"Thinking that reducing cluster size is the method to stop the warehouse from running when not needed.\"}]}"
+    },
+    {
+      "id": "q_e18157a2c872a84a06aa1cc1407a692c",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "A data analyst wants to create a dashboard with three main sections: Development, Testing, and Production. They want all three sections on the same dashboard, but they want to clearly designate the se",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking that creating separate endpoints is the method to add text labels for dashboard sections."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that writing separate queries is how you designate sections with text on a dashboard."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming direct text written in editing mode is the correct way to add section labels."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking that applying separate color palettes can be used to write text labels for sections."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking that creating separate endpoints is the method to add text labels for dashboard sections.\"},{\"option\":\"B\",\"misconception\":\"Believing that writing separate queries is how you designate sections with text on a dashboard.\"},{\"option\":\"D\",\"misconception\":\"Assuming direct text written in editing mode is the correct way to add section labels.\"},{\"option\":\"E\",\"misconception\":\"Thinking that applying separate color palettes can be used to write text labels for sections.\"}]}"
+    },
+    {
+      "id": "q_68809484f9e7e97c347617bda184e898",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst has recently joined a new team that uses Databricks SQL, but the analyst has never used Databricks before. The analyst wants to know where in Databricks SQL they can write and execute S",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking you can write SQL directly on the Data page instead of the SQL Editor."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing the Queries page is where you author new SQL rather than just viewing saved ones."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking you can write SQL directly on the Data page instead of the SQL Editor.\"},{\"option\":\"C\",\"misconception\":\"Believing the Queries page is where you author new SQL rather than just viewing saved ones.\"}]}"
+    },
+    {
+      "id": "q_0d96fc837f88beeec656ae36b5994cb9",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "Which of the following is a benefit of the Databricks Lakehouse Platform embracing open source technologies?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing open source inherently simplifies governance rather than enabling portability"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking storage scaling is a direct result of using open source technologies"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming workload scaling is the primary benefit of adopting open source formats"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing open source inherently simplifies governance rather than enabling portability\"},{\"option\":\"C\",\"misconception\":\"thinking storage scaling is a direct result of using open source technologies\"},{\"option\":\"D\",\"misconception\":\"assuming workload scaling is the primary benefit of adopting open source formats\"}]}"
+    },
+    {
+      "id": "q_d5c6336980e2f96b3791a0af721111e5",
+      "node": "managed_vs_external",
+      "domain": "securing_data",
+      "stem": "A database was created in Databricks SQL using the following statement:CREATE SCHEMA accounting LOCATION ' dbfs:/accounting/data ' ;Where will data for this database be stored?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Belief that the schema name automatically appends to the location path as a subdirectory."
+        },
+        {
+          "option": "C",
+          "misconception": "Belief that the location path is modified by appending a .db extension."
+        },
+        {
+          "option": "D",
+          "misconception": "Belief that the default warehouse directory is used regardless of an explicit LOCATION clause."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Belief that the schema name automatically appends to the location path as a subdirectory.\"},{\"option\":\"C\",\"misconception\":\"Belief that the location path is modified by appending a .db extension.\"},{\"option\":\"D\",\"misconception\":\"Belief that the default warehouse directory is used regardless of an explicit LOCATION clause.\"}]}"
+    },
+    {
+      "id": "q_d4c3e3c7ed71f9739cc0f86fadd67c25",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "A data organization has a team of engineers developing data pipelines following the medallion architecture using Delta Live Tables. While the data analysis team working on a project is using gold-laye",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking that 'Last-mile' alone is the specific term for analyst-side processing on gold tables, ignoring the required 'ETL' component."
+        },
+        {
+          "option": "A",
+          "misconception": "Believing that combining data sources defines the post-gold layer processing needed before analysis."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming that validating data quality is the same as performing additional business logic processing on gold tables."
+        },
+        {
+          "option": "E",
+          "misconception": "Confusing general data enrichment concepts with the specific industry term for final analyst processing steps."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking that 'Last-mile' alone is the specific term for analyst-side processing on gold tables, ignoring the required 'ETL' component.\"},{\"option\":\"A\",\"misconception\":\"Believing that combining data sources defines the post-gold layer processing needed before analysis.\"},{\"option\":\"C\",\"misconception\":\"Assuming that validating data quality is the same as performing additional business logic processing on gold tables.\"},{\"option\":\"E\",\"misconception\":\"Confusing general data enrichment concepts with the specific industry term for final analyst processing steps.\"}]}"
+    },
+    {
+      "id": "q_fbc7a344a5dd364da50b418fdf3008b4",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst has written and saved a series of queries that reveal trends that need to be monitored by several stakeholders. Which tool should the data analyst use to share the results of all of the",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking the compute engine itself is the tool for sharing visual results."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing a history log serves as a live shared view for stakeholders."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming a single query's visualization tab can display multiple queries together."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking the compute engine itself is the tool for sharing visual results.\"},{\"option\":\"B\",\"misconception\":\"Believing a history log serves as a live shared view for stakeholders.\"},{\"option\":\"D\",\"misconception\":\"Assuming a single query's visualization tab can display multiple queries together.\"}]}"
+    },
+    {
+      "id": "q_3fd369d77b3bf3eea3951239c5d4fbf1",
+      "node": "sql_query_basics",
+      "domain": "executing_queries",
+      "stem": "A data analyst has created a user-defined function using the following line of code:CREATE FUNCTION price(spend DOUBLE, units DOUBLE)RETURNS DOUBLERETURN spend / units; Which of the following code blo",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking function arguments can be listed without parentheses or commas like column names."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing a user-defined function automatically returns a single scalar value for the entire table without arguments."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming a custom wrapper named 'function' is required to invoke a user-defined function."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinking an explicit type cast like 'double()' is needed before calling a function that already returns DOUBLE."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking function arguments can be listed without parentheses or commas like column names.\"},{\"option\":\"B\",\"misconception\":\"Believing a user-defined function automatically returns a single scalar value for the entire table without arguments.\"},{\"option\":\"C\",\"misconception\":\"Assuming a custom wrapper named 'function' is required to invoke a user-defined function.\"},{\"option\":\"D\",\"misconception\":\"Thinking an explicit type cast like 'double()' is needed before calling a function that already returns DOUBLE.\"}]}"
+    },
+    {
+      "id": "q_5a063720d6ecbcb533767476669da975",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "Which of the following layers of the medallion architecture is most commonly used by data analysts?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing data analysts primarily work with aggregated business data meant for BI reports rather than detailed analytical datasets."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking raw, unprocessed source data is suitable for direct analysis instead of cleaned and enriched intermediate data."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing data analysts primarily work with aggregated business data meant for BI reports rather than detailed analytical datasets.\"},{\"option\":\"E\",\"misconception\":\"Thinking raw, unprocessed source data is suitable for direct analysis instead of cleaned and enriched intermediate data.\"}]}"
+    },
+    {
+      "id": "q_a347b496da16d53ebb88833ae7871a39",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "A data analyst wants to create a Databricks SQL dashboard with multiple data visualizations and multiple counters. What must be completed before adding the data visualizations and counters to the dash",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking you must activate a SQL warehouse before creating visualizations, ignoring that queries can be created without an active warehouse and visuals are just query results."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing a markdown tile is mandatory to name the dashboard, when it is merely optional content added after the core elements exist."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming ownership of the visualizations requires owning the underlying queries, whereas Databricks allows sharing query results with different owners."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking you must activate a SQL warehouse before creating visualizations, ignoring that queries can be created without an active warehouse and visuals are just query results.\"},{\"option\":\"C\",\"misconception\":\"Believing a markdown tile is mandatory to name the dashboard, when it is merely optional content added after the core elements exist.\"},{\"option\":\"D\",\"misconception\":\"Assuming ownership of the visualizations requires owning the underlying queries, whereas Databricks allows sharing query results with different owners.\"}]}"
+    },
+    {
+      "id": "q_1b978e60c25b6d2437debd1de8dd53e4",
+      "node": "genie_trusted_assets",
+      "domain": "genie",
+      "stem": "Which Genie configuration most directly stops a specific trusted question from ever being answered incorrectly again?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking increasing storage capacity improves answer accuracy instead of just holding more data."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that refreshing data samples ensures correctness rather than just updating freshness."
+        },
+        {
+          "option": "C",
+          "misconception": "Assuming filtering visible rows fixes the wrong answer instead of just hiding incorrect data."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking increasing storage capacity improves answer accuracy instead of just holding more data.\"},{\"option\":\"B\",\"misconception\":\"Believing that refreshing data samples ensures correctness rather than just updating freshness.\"},{\"option\":\"C\",\"misconception\":\"Assuming filtering visible rows fixes the wrong answer instead of just hiding incorrect data.\"}]}"
+    },
+    {
+      "id": "q_600329620889f71eda6500b65f9a7038",
+      "node": "genie_agents",
+      "domain": "genie",
+      "stem": "A developer wants an AI assistant inside notebooks and pipelines to write and explain transformation code. Which Genie product fits that need?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Genie One is the coding assistant rather than the business-user data interface."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking a Genie space serves developers for code instead of providing natural-language Q&A for business users."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming an AI/BI dashboard provides transformation code assistance instead of offering visualizations."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Genie One is the coding assistant rather than the business-user data interface.\"},{\"option\":\"C\",\"misconception\":\"Thinking a Genie space serves developers for code instead of providing natural-language Q&A for business users.\"},{\"option\":\"D\",\"misconception\":\"Assuming an AI/BI dashboard provides transformation code assistance instead of offering visualizations.\"}]}"
+    },
+    {
+      "id": "q_a515e521cc2cd9997c534c75b92777f3",
+      "node": "genie_agents",
+      "domain": "genie",
+      "stem": "Which product provides a single simplified interface where business users browse data assets and ask questions in natural language?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking this tool is for business users to browse data and ask questions instead of being a coding assistant for developers."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing this product offers a simplified natural language interface for browsing assets rather than being an engineering pipeline tool."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming this solution provides a single front door for business users to query data instead of serving as a governance and metadata management system."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking this tool is for business users to browse data and ask questions instead of being a coding assistant for developers.\"},{\"option\":\"B\",\"misconception\":\"Believing this product offers a simplified natural language interface for browsing assets rather than being an engineering pipeline tool.\"},{\"option\":\"D\",\"misconception\":\"Assuming this solution provides a single front door for business users to query data instead of serving as a governance and metadata management system.\"}]}"
+    },
+    {
+      "id": "q_b3ea7ae3661883951236a0498e8bb4df",
+      "node": "ingest_methods",
+      "domain": "importing_data",
+      "stem": "A team must ingest a new SaaS source and wants the least ongoing engineering effort. Following Databricks guidance on the layers of the ingestion stack, which should they start with?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing that Auto Loader is more managed than a fully managed connector because it handles file drops automatically."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking that scheduling COPY INTO manually reduces effort compared to using a fully managed service."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that Auto Loader is more managed than a fully managed connector because it handles file drops automatically.\"},{\"option\":\"C\",\"misconception\":\"Thinking that scheduling COPY INTO manually reduces effort compared to using a fully managed service.\"}]}"
+    },
+    {
+      "id": "q_fd34e9b0d59646f2f840061dda9fb723",
+      "node": "auto_loader",
+      "domain": "importing_data",
+      "stem": "What does Auto Loader persist in the checkpoint location so that each file is processed exactly once?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing the system stores actual file copies instead of just metadata to avoid excessive storage costs."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking lineage tracking is used for processing state rather than governance and data provenance."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming a Delta table manages file checksums instead of a scalable RocksDB key-value store."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing the system stores actual file copies instead of just metadata to avoid excessive storage costs.\"},{\"option\":\"C\",\"misconception\":\"Thinking lineage tracking is used for processing state rather than governance and data provenance.\"},{\"option\":\"D\",\"misconception\":\"Assuming a Delta table manages file checksums instead of a scalable RocksDB key-value store.\"}]}"
+    },
+    {
+      "id": "q_359a51632c2fe6e4307a441bb8428d62",
+      "node": "auto_loader",
+      "domain": "importing_data",
+      "stem": "A pipeline must ingest billions of files from cloud storage and the team wants to avoid paying for repeated directory listings. Which Auto Loader capability addresses that cost directly?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing that re-listing directories is the solution rather than the problem to be avoided."
+        },
+        {
+          "option": "B",
+          "misconception": "Thinking that inferring schemas reduces the cost of directory listings instead of just read operations."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming running pipelines less frequently solves listing costs without changing the discovery mechanism."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that re-listing directories is the solution rather than the problem to be avoided.\"},{\"option\":\"B\",\"misconception\":\"Thinking that inferring schemas reduces the cost of directory listings instead of just read operations.\"},{\"option\":\"D\",\"misconception\":\"Assuming running pipelines less frequently solves listing costs without changing the discovery mechanism.\"}]}"
+    },
+    {
+      "id": "q_ac918eda572f98e9194072e5da0d98b2",
+      "node": "data_sharing_security",
+      "domain": "securing_data",
+      "stem": "What level of access do recipients have to data shared with them, and what control does the provider retain?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing that access cannot be revoked once granted to recipients."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking recipients have write permissions and revocation requires deleting tables."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that access cannot be revoked once granted to recipients.\"},{\"option\":\"C\",\"misconception\":\"Thinking recipients have write permissions and revocation requires deleting tables.\"}]}"
+    },
+    {
+      "id": "q_ab712d7cf63c035f08944e7a791164b7",
+      "node": "dashboard_refresh_alerts",
+      "domain": "dashboards",
+      "stem": "Stakeholders want a published dashboard delivered to their inbox each morning without signing in to Databricks. What should be configured?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Thinking an alert can replace a recurring daily delivery."
+        },
+        {
+          "option": "C",
+          "misconception": "Believing code synchronization sends data to email."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming embedding requires no login for the recipient."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking an alert can replace a recurring daily delivery.\"},{\"option\":\"C\",\"misconception\":\"Believing code synchronization sends data to email.\"},{\"option\":\"D\",\"misconception\":\"Assuming embedding requires no login for the recipient.\"}]}"
+    },
+    {
+      "id": "q_e5ba9e0a324d5bb34f75e4696eb96722",
+      "node": "ai_bi_dashboards",
+      "domain": "dashboards",
+      "stem": "What defines the tables, views, or custom queries that power an AI/BI dashboard's visualizations?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking the Genie space provides the underlying data tables for visualizations instead of serving as a natural language Q&A interface."
+        },
+        {
+          "option": "B",
+          "misconception": "Believing that applying a filter at the widget level creates or defines the source data rather than just restricting existing results."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the dashboard theme determines the data sources powering the charts instead of controlling only the visual appearance and styling."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking the Genie space provides the underlying data tables for visualizations instead of serving as a natural language Q&A interface.\"},{\"option\":\"B\",\"misconception\":\"Believing that applying a filter at the widget level creates or defines the source data rather than just restricting existing results.\"},{\"option\":\"D\",\"misconception\":\"Assuming the dashboard theme determines the data sources powering the charts instead of controlling only the visual appearance and styling.\"}]}"
+    },
+    {
+      "id": "q_d3d9438a81238c93e7b6168d20aa58c9",
+      "node": "photon",
+      "domain": "analyzing_queries",
+      "stem": "A team enables Photon but measures no meaningful improvement on their workload. Which workload characteristic best explains that?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing Photon cannot handle hash joins despite it being a key optimization for join operations."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking writing to Delta Lake prevents Photon from improving query performance on data writes."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming scanning Parquet files does not benefit from Photon's execution engine optimizations."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing Photon cannot handle hash joins despite it being a key optimization for join operations.\"},{\"option\":\"C\",\"misconception\":\"Thinking writing to Delta Lake prevents Photon from improving query performance on data writes.\"},{\"option\":\"D\",\"misconception\":\"Assuming scanning Parquet files does not benefit from Photon's execution engine optimizations.\"}]}"
+    },
+    {
+      "id": "q_cc508ca51813338a6388795ad57a1f4d",
+      "node": "photon",
+      "domain": "analyzing_queries",
+      "stem": "Which workload does Photon NOT support?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "Believing Photon supports DataFrame API transformations written in Python."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Photon supports DataFrame API transformations written in Python.\"}]}"
+    },
+    {
+      "id": "q_052e2050a4a19d88f4d616b6974d42e7",
+      "node": "query_profile",
+      "domain": "analyzing_queries",
+      "stem": "An analyst wants to see what percentage of a query's task time ran on Photon. Where is that shown?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "The user mistakenly believes that a high-level summary of past query runs contains specific breakdowns of compute time spent on Photon."
+        },
+        {
+          "option": "C",
+          "misconception": "The user incorrectly assumes that editing the data source for a dashboard reveals the internal execution metrics of a specific query."
+        },
+        {
+          "option": "D",
+          "misconception": "The user erroneously thinks that viewing the data lineage graph provides information about the runtime performance distribution across different compute engines."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"The user mistakenly believes that a high-level summary of past query runs contains specific breakdowns of compute time spent on Photon.\"},{\"option\":\"C\",\"misconception\":\"The user incorrectly assumes that editing the data source for a dashboard reveals the internal execution metrics of a specific query.\"},{\"option\":\"D\",\"misconception\":\"The user erroneously thinks that viewing the data lineage graph provides information about the runtime performance distribution across different compute engines.\"}]}"
+    },
+    {
+      "id": "q_ed887b8ab35c78392a15ed6a00ab5144",
+      "node": "dbx_platform",
+      "domain": "platform",
+      "stem": "Databricks SQL is best described as:",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing it is primarily an in-memory business intelligence tool rather than a cloud data warehouse"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking it functions as a Spark cluster manager for resource orchestration"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming it stores data as unstructured documents instead of relational tables on Delta"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing it is primarily an in-memory business intelligence tool rather than a cloud data warehouse\"},{\"option\":\"C\",\"misconception\":\"thinking it functions as a Spark cluster manager for resource orchestration\"},{\"option\":\"D\",\"misconception\":\"assuming it stores data as unstructured documents instead of relational tables on Delta\"}]}"
+    },
+    {
+      "id": "q_55aee6fdea1463e004792d64ba5b9781",
+      "node": "delta_lake_basics",
+      "domain": "platform",
+      "stem": "How is a Databricks table physically stored?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing Databricks tables are stored as simple CSV files instead of columnar Parquet format."
+        },
+        {
+          "option": "B",
+          "misconception": "Thinking Delta Lake uses JSON documents for storage rather than Parquet files."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming Databricks tables reside on SQL Server databases instead of cloud object storage."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing Databricks tables are stored as simple CSV files instead of columnar Parquet format.\"},{\"option\":\"B\",\"misconception\":\"Thinking Delta Lake uses JSON documents for storage rather than Parquet files.\"},{\"option\":\"D\",\"misconception\":\"Assuming Databricks tables reside on SQL Server databases instead of cloud object storage.\"}]}"
+    },
+    {
+      "id": "q_e71b83ff648be4004e9a44e4f4d2d57f",
+      "node": "sql_warehouses",
+      "domain": "executing_queries",
+      "stem": "You need SQL compute that starts in seconds and is fully managed for production dashboards. Which SQL warehouse type should you use?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing that Pro warehouses offer instant startup and full management like serverless options"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing that Pro warehouses offer instant startup and full management like serverless options\"}]}"
+    },
+    {
+      "id": "q_a7b07b32dce1d2c9ebea641e59cfd931",
+      "node": "data_cleaning_sql",
+      "domain": "managing_data",
+      "stem": "A report shows duplicate customers. Which approach keeps one deterministic row per customer in Databricks SQL?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing distinct removes duplicates based on customer identity rather than exact row match"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking grouping collapses rows into a single summary instead of preserving one full record per key"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming limiting the result set returns one row for every group instead of just one total row"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing distinct removes duplicates based on customer identity rather than exact row match\"},{\"option\":\"C\",\"misconception\":\"thinking grouping collapses rows into a single summary instead of preserving one full record per key\"},{\"option\":\"D\",\"misconception\":\"assuming limiting the result set returns one row for every group instead of just one total row\"}]}"
+    },
+    {
+      "id": "q_20e61c4580325e73b46c449c201077da",
+      "node": "auto_loader",
+      "domain": "importing_data",
+      "stem": "New files continuously land in a cloud storage path and only new files must load on each run. What should you use?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing COPY INTO can automatically skip already loaded files during continuous runs without manual checkpoint management."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking a user interface upload tool can automatically detect and ingest new files appearing in a cloud storage path."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming Delta Sharing is a mechanism for ingesting new files from a storage path rather than sharing data between users."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing COPY INTO can automatically skip already loaded files during continuous runs without manual checkpoint management.\"},{\"option\":\"C\",\"misconception\":\"Thinking a user interface upload tool can automatically detect and ingest new files appearing in a cloud storage path.\"},{\"option\":\"D\",\"misconception\":\"Assuming Delta Sharing is a mechanism for ingesting new files from a storage path rather than sharing data between users.\"}]}"
+    },
+    {
+      "id": "q_24e89eff6e0922f4624f52f4961ec8f8",
+      "node": "delta_sharing",
+      "domain": "importing_data",
+      "stem": "You must let another organization query your live Delta data without copying it. What should you use?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing Auto Loader can share live data across organizations instead of just ingesting files."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking a Marketplace upload allows live in-place querying rather than publishing a static copy."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming DBFS export enables cross-org access without copying the data out."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing Auto Loader can share live data across organizations instead of just ingesting files.\"},{\"option\":\"C\",\"misconception\":\"Thinking a Marketplace upload allows live in-place querying rather than publishing a static copy.\"},{\"option\":\"D\",\"misconception\":\"Assuming DBFS export enables cross-org access without copying the data out.\"}]}"
+    },
+    {
+      "id": "q_edb60a44d27a1a2d3b684059ce3aa7b7",
+      "node": "sql_views_tables",
+      "domain": "executing_queries",
+      "stem": "You need to recreate a table while retaining existing privileges and history. Which statement should you use?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing dropping and recreating preserves grants and history"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking renaming a table counts as recreating it"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming truncating rows is equivalent to recreating the table"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing dropping and recreating preserves grants and history\"}, {\"option\":\"C\",\"misconception\":\"thinking renaming a table counts as recreating it\"}, {\"option\":\"D\",\"misconception\":\"assuming truncating rows is equivalent to recreating the table\"}]}"
+    },
+    {
+      "id": "q_2e47e693cad0a15c6f8e1b75ab32b53d",
+      "node": "delta_time_travel",
+      "domain": "executing_queries",
+      "stem": "An analyst wants a table's contents as they were three updates ago. What enables this?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "VACUUM cleans up old data files and can prevent accessing historical versions instead of enabling it."
+        },
+        {
+          "option": "C",
+          "misconception": "Liquid Clustering organizes physical storage for performance rather than preserving or querying historical table states."
+        },
+        {
+          "option": "D",
+          "misconception": "Photon is a query execution engine that processes current data, not a mechanism for retrieving past versions."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"VACUUM cleans up old data files and can prevent accessing historical versions instead of enabling it.\"},{\"option\":\"C\",\"misconception\":\"Liquid Clustering organizes physical storage for performance rather than preserving or querying historical table states.\"},{\"option\":\"D\",\"misconception\":\"Photon is a query execution engine that processes current data, not a mechanism for retrieving past versions.\"}]}"
+    },
+    {
+      "id": "q_1f2293c46b0b55a08a65eaf3a4ddf3bc",
+      "node": "sql_views_tables",
+      "domain": "executing_queries",
+      "stem": "Which object is best for frequent, complex queries against mostly static data?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing a standard view is efficient because it simplifies queries without realizing it recalculates every time."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking a streaming table handles static data well due to its ability to store large datasets."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming a temporary view persists results for frequent use instead of being session-specific."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing a standard view is efficient because it simplifies queries without realizing it recalculates every time.\"},{\"option\":\"C\",\"misconception\":\"Thinking a streaming table handles static data well due to its ability to store large datasets.\"},{\"option\":\"D\",\"misconception\":\"Assuming a temporary view persists results for frequent use instead of being session-specific.\"}]}"
+    },
+    {
+      "id": "q_87731593125bd0d64c319fd177336f86",
+      "node": "query_profile",
+      "domain": "analyzing_queries",
+      "stem": "A query is slow. Which tool shows the execution plan and the bottleneck operator?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing query history reveals execution plans and bottlenecks"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking catalog explorer displays query performance metrics"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming genie provides detailed operator timing data"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing query history reveals execution plans and bottlenecks\"}, {\"option\":\"C\",\"misconception\":\"thinking catalog explorer displays query performance metrics\"}, {\"option\":\"D\",\"misconception\":\"assuming genie provides detailed operator timing data\"}]}"
+    },
+    {
+      "id": "q_f366d56624bf7f8cd8d93f2695dee7a9",
+      "node": "photon",
+      "domain": "analyzing_queries",
+      "stem": "Which Databricks engine uses vectorized, native (C++) execution to accelerate SQL?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "confusing Delta storage format with the SQL execution engine"
+        },
+        {
+          "option": "C",
+          "misconception": "mistaking physical clustering method for the query engine"
+        },
+        {
+          "option": "D",
+          "misconception": "attributing governance metadata features to the execution engine"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"confusing Delta storage format with the SQL execution engine\"},{\"option\":\"C\",\"misconception\":\"mistaking physical clustering method for the query engine\"},{\"option\":\"D\",\"misconception\":\"attributing governance metadata features to the execution engine\"}]}"
+    },
+    {
+      "id": "q_5189613e14b9d6ccbd2dca12ea20adae",
+      "node": "dashboard_parameters",
+      "domain": "dashboards",
+      "stem": "A dashboard has a date-range parameter. To actually filter the data, the parameter should feed:",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing that updating the chart title is sufficient to filter the underlying data"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking that connecting a parameter to a text box will apply any data filtering logic"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming that linking a parameter to the page name will restrict the dataset results"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing that updating the chart title is sufficient to filter the underlying data\"}, {\"option\":\"C\",\"misconception\":\"thinking that connecting a parameter to a text box will apply any data filtering logic\"}, {\"option\":\"D\",\"misconception\":\"assuming that linking a parameter to the page name will restrict the dataset results\"}]}"
+    },
+    {
+      "id": "q_f2badd56558431a45d65d27952ae0ef4",
+      "node": "dashboard_sharing",
+      "domain": "dashboards",
+      "stem": "You share a dashboard 'Can Run' with a group. What can those users do?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Users might think 'Can Run' allows editing queries, but it only permits viewing and filtering."
+        },
+        {
+          "option": "C",
+          "misconception": "Users might believe they can drop underlying tables when sharing a dashboard, which requires data-level privileges."
+        },
+        {
+          "option": "D",
+          "misconception": "Users may assume they can change permissions with 'Can Run', but that requires owner or manage roles."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Users might think 'Can Run' allows editing queries, but it only permits viewing and filtering.\"},{\"option\":\"C\",\"misconception\":\"Users might believe they can drop underlying tables when sharing a dashboard, which requires data-level privileges.\"},{\"option\":\"D\",\"misconception\":\"Users may assume they can change permissions with 'Can Run', but that requires owner or manage roles.\"}]}"
+    },
+    {
+      "id": "q_86e3d89dff263ac5e0c4cbdd341357fb",
+      "node": "genie_agents",
+      "domain": "genie",
+      "stem": "Before Genie can answer natural-language questions, a Genie Agent needs:",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing that simply providing a model name is sufficient to configure a Genie Agent without data or instructions."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking that attaching a notebook is the required setup step for enabling natural-language question answering."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming that setting up a Delta share is the specific configuration needed for the Genie Agent to function."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that simply providing a model name is sufficient to configure a Genie Agent without data or instructions.\"},{\"option\":\"C\",\"misconception\":\"Thinking that attaching a notebook is the required setup step for enabling natural-language question answering.\"},{\"option\":\"D\",\"misconception\":\"Assuming that setting up a Delta share is the specific configuration needed for the Genie Agent to function.\"}]}"
+    },
+    {
+      "id": "q_d05a7ffd056cf69deb3542b9036964c9",
+      "node": "genie_governance",
+      "domain": "genie",
+      "stem": "How does Genie enforce access to data?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Believing Genie bypasses or ignores all permission checks."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking data access relies solely on dashboard sharing settings."
+        },
+        {
+          "option": "D",
+          "misconception": "Assessing access levels based on the number of rows returned."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing Genie bypasses or ignores all permission checks.\"},{\"option\":\"C\",\"misconception\":\"Thinking data access relies solely on dashboard sharing settings.\"},{\"option\":\"D\",\"misconception\":\"Assessing access levels based on the number of rows returned.\"}]}"
+    },
+    {
+      "id": "q_7fef83e02481d533a18b10dc4546a40a",
+      "node": "genie_trusted_assets",
+      "domain": "genie",
+      "stem": "Genie answers are frequently inaccurate for a key question. What improves accuracy?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Deleting data removes information rather than improving answer accuracy."
+        },
+        {
+          "option": "C",
+          "misconception": "Changing chart size does not affect the correctness of generated answers."
+        },
+        {
+          "option": "D",
+          "misconception": "Disabling governance tools like Unity Catalog reduces reliability instead of fixing accuracy."
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Deleting data removes information rather than improving answer accuracy.\"},{\"option\":\"C\",\"misconception\":\"Changing chart size does not affect the correctness of generated answers.\"},{\"option\":\"D\",\"misconception\":\"Disabling governance tools like Unity Catalog reduces reliability instead of fixing accuracy.\"}]}"
+    },
+    {
+      "id": "q_8316100cfc2ab78c7a57a779288fc2a5",
+      "node": "star_schema",
+      "domain": "data_modeling",
+      "stem": "Which schema is the default choice for analytic performance in Databricks SQL?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing normalized dimensions improve speed over denormalized ones"
+        },
+        {
+          "option": "C",
+          "misconception": "thinking agile history tracking is the standard for analytics"
+        },
+        {
+          "option": "D",
+          "misconception": "assuming a single wide table is the default dimensional model"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing normalized dimensions improve speed over denormalized ones\"},{\"option\":\"C\",\"misconception\":\"thinking agile history tracking is the standard for analytics\"},{\"option\":\"D\",\"misconception\":\"assuming a single wide table is the default dimensional model\"}]}"
+    },
+    {
+      "id": "q_52286f87102db6a7d10e086056a9d0d8",
+      "node": "medallion",
+      "domain": "data_modeling",
+      "stem": "In the medallion architecture, which layer holds business-level aggregates served to BI?",
+      "tags": [
+        {
+          "option": "B",
+          "misconception": "believing silver holds business-level aggregates instead of cleansed detail"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing silver holds business-level aggregates instead of cleansed detail\"}]}"
+    },
+    {
+      "id": "q_3531fd962b8a485f0eb54b530344a23a",
+      "node": "managed_vs_external",
+      "domain": "securing_data",
+      "stem": "Dropping an external table:",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "believing dropping an external table deletes the underlying data files"
+        },
+        {
+          "option": "C",
+          "misconception": "believing dropping a table removes the entire database catalog"
+        },
+        {
+          "option": "D",
+          "misconception": "believing dropping a table automatically revokes all select privileges"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"believing dropping an external table deletes the underlying data files\"}, {\"option\":\"C\",\"misconception\":\"believing dropping a table removes the entire database catalog\"}, {\"option\":\"D\",\"misconception\":\"believing dropping a table automatically revokes all select privileges\"}]}"
+    },
+    {
+      "id": "q_3e474505213e298f8d0e9e41894bf9d2",
+      "node": "uc_privileges",
+      "domain": "securing_data",
+      "stem": "Which privilege must a user have to query a table in Unity Catalog?",
+      "tags": [
+        {
+          "option": "A",
+          "misconception": "Thinking you need write permissions to read data"
+        },
+        {
+          "option": "C",
+          "misconception": "Believing object creation rights allow querying"
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming catalog access alone grants query privileges"
+        }
+      ],
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking you need write permissions to read data\"}, {\"option\":\"C\",\"misconception\":\"Believing object creation rights allow querying\"}, {\"option\":\"D\",\"misconception\":\"Assuming catalog access alone grants query privileges\"}]}"
+    }
+  ],
+  "summary": {
+    "items": 98,
+    "tags": 287,
+    "failures": 0
+  }
+}
