@@ -78,8 +78,14 @@ DP-700 still have a verification queue (see §7).
   `node engine/scripts/build_coach.mjs DATABRICKSDA dist`; a new build with the same filename in the
   same folder keeps the learner's progress.
 - **The browser-shaped work runs on its own box (log 164)** — CT **202 `certs`** (192.168.1.35) on
-  `pve`: the console on :8920 (unit `cert-coach-web.service`), Chrome + Playwright, node 22, and
-  `certs.pablolujan.com` waiting on one Cloudflare tunnel token. See `deploy/certs-lxc/README.md`.
+  `pve`: the console on :8920 (unit `cert-coach-web@<CERT>`, one cert at a time), Chrome + Playwright,
+  node 22; **`certs.pablolujan.com` is live** through the tunnel `certs` (log 165). See
+  `deploy/certs-lxc/README.md`.
+- **Direction (owner, 2026-11-25): the standalone distribution is the preferred surface** — *"i like it
+  more the standalone distribution than the online dashboard app style"*. The console stays as the working
+  surface (state owner, Playwright harness); the single-file HTML is the product to hand out. Consequence:
+  the plan's export/backend item (`docs/plan-2026-11-25/05`) is the one to push first, standalone-first; the
+  box could serve the built standalones instead of the console.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.
