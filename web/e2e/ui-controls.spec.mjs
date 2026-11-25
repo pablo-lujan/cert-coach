@@ -80,9 +80,10 @@ test.describe("study controls and option types", () => {
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
 
-    // Opening the console auto-starts a practice question (by design), so the
-    // idle menu is reached by stopping the loop, not by reloading.
+    // The console lands on the Map (docs/plan-2026-11-25/01); the idle menu is
+    // reached by opening Practice, not by reloading.
     await page.goto(url);
+    await page.locator('.side-nav button[data-tab="study"]').click();
     await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"].some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
     await api("POST", "/api/stop", {});
     await expect(page.locator("#idle-card")).toBeVisible();
@@ -324,6 +325,8 @@ test("the exam tab stays hidden until 80% coverage", async ({ page }) => {
     const url = out.match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+/)[0];
 
     await page.goto(url);
+    await page.locator('.side-nav button[data-tab="study"]').click();
+    await page.locator("#start").click();
     await expect(page.locator("#question-card")).toBeVisible();
     // Fresh workspace: coverage is ~0, so the tab is hidden and the tooltip says why.
     await expect(page.locator('.side-nav button[data-tab="exam"]')).toBeHidden();
@@ -360,6 +363,8 @@ test("chat rail and Logs tab are hidden by default (opt-in only)", async ({ page
     const url = out.match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+/)[0];
 
     await page.goto(url);
+    await page.locator('.side-nav button[data-tab="study"]').click();
+    await page.locator("#start").click();
     await expect(page.locator("#question-card")).toBeVisible();
     // the rail (teaching chat + coach log) is gone, and the study column widens
     await expect(page.locator(".rail")).toBeHidden();

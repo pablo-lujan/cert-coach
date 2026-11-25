@@ -1,15 +1,21 @@
 /**
- * The non-study views: Path (blueprint route), Dashboard (readiness), Theory
- * (per-node reference) and Logs (study_log.md), plus the command-center strip.
+ * The non-study views: Map (the landing — the whole certification, foundations
+ * first), Priming (what to expect before you're asked), Dashboard (readiness),
+ * Theory (per-node reference + Drill) and Logs (study_log.md), plus the
+ * command-center strip.
  *
- * Every loader reads the same /api/status or /api/theory endpoints and never
- * mutates progress.
+ * Every loader reads /api/status, /api/prime, /api/theory or /api/log and never
+ * mutates progress. The console opens on the Map, never on a question
+ * (docs/plan-2026-11-25/01 §Step 0).
  */
 import { el } from "./spa-dom.js";
 import { store } from "./spa-store.js";
 import { api } from "./spa-api.js";
 import { renderMarkdownInto } from "./spa-mermaid.js";
 import { safeHttpUrl } from "./spa-logic.js";
+import { orderNodesByDeps, nodeBadges, lastSeenLine } from "./spa-map.js";
+
+const pct = (x) => `${Math.round((Number(x) || 0) * 100)}%`;
 
 function stat(k, v) {
   const d = document.createElement("div");
@@ -69,37 +75,38 @@ export function setView(name) {
   for (const b of document.querySelectorAll(".nav button, .side-nav button")) b.classList.toggle("active", b.dataset.tab === name);
   el.studyView.hidden = name !== "study";
   el.pathView.hidden = name !== "path";
+  el.primeView.hidden = name !== "prime";
   el.dashboardView.hidden = name !== "dashboard";
   el.theoryView.hidden = name !== "theory";
   el.logsView.hidden = name !== "logs";
   el.examView.hidden = name !== "exam";
-  if (name === "path") void loadPath();
+  if (name === "path") void loadMap();
+  if (name === "prime") void loadPrime();
   if (name === "dashboard") void loadDashboard();
   if (name === "theory") void loadTheory();
   if (name === "logs") void loadLogs();
 }
 
-export async function loadPath() {
+/**
+ * The Map — the landing. Every concept the certification covers, under its scored
+ * area, foundations first, with the learner's own progress on each row. Clicking a
+ * node opens its theory (which carries the Drill button).
+ */
+export async function loadMap() {
+  el.pathMeta.textContent = "";
   el.pathRoute.textContent = "Loading...";
-  el.pathDetail.textContent = "";
+  el.pathDetail.replaceChildren();
+  store.mapLoaded = true;
   try {
-    const data = await api("/api/status");
-    const p = data.plan || {};
+    const [status, dag] = await Promise.all([api("/api/status"), api("/api/dag").catch(() => ({ nodes: [] }))]);
+    const p = status.plan || {};
     const ret = p.retention || {};
-    const retText = ret.checks
-      ? `retention ${Math.round((ret.rate || 0) * 100)}% (${ret.correct}/${ret.checks} re-tests after ${ret.days}+ days)`
-      : `retention: no delayed re-tests yet (needs a question revisited after ${ret.days || 3}+ days)`;
-    el.pathMeta.textContent = (p.ready ? "target met" : `probe ${Math.min(p.seenQuestions || 0, p.probeSize || 20)}/${p.probeSize || 20} · target ${Math.round((p.target?.readiness || 0.85) * 100)}% readiness / ${Math.round((p.target?.coverage || 0.8) * 100)}% coverage`) + ` · ${retText}`;
+    const probeSize = p.probeSize || 20;
+    el.pathMeta.textContent =
+      (p.ready ? "target met" : `probe ${Math.min(p.seenQuestions || 0, probeSize)}/${probeSize} · target ${pct(p.target?.readiness || 0.85)} readiness / ${pct(p.target?.coverage || 0.8)} coverage`) +
+      ` · ${ret.checks ? `retention ${pct(ret.rate)} (${ret.correct}/${ret.checks} re-tests after ${ret.days}+ days)` : `retention: no delayed re-tests yet (needs a question revisited after ${ret.days || 3}+ days)`}`;
+
     el.pathRoute.replaceChildren();
-    const steps = document.createElement("div");
-    steps.className = "route-steps";
-    for (const step of p.steps || []) {
-      const d = document.createElement("div");
-      d.className = "route-step " + (step.state || "");
-      d.textContent = `${step.name} · ${step.state || ""}`;
-      steps.append(d);
-    }
-    el.pathRoute.append(steps);
     const callout = document.createElement("div");
     callout.className = "route-callout";
     const phase = document.createElement("h3");
@@ -108,65 +115,165 @@ export async function loadPath() {
     why.textContent = p.why || "";
     const next = document.createElement("p");
     next.textContent = "Next: " + (p.next || "");
-    const criteria = document.createElement("p");
-    criteria.className = "muted";
-    criteria.textContent = p.criteria || "";
-    callout.append(phase, why, next, criteria);
+    callout.append(phase, why, next);
     el.pathRoute.append(callout);
 
+    const grid = document.createElement("div");
+    grid.className = "stats";
+    grid.append(
+      stat("Readiness", pct(p.readiness?.value)),
+      stat("Coverage", pct(p.coverage)),
+      stat("Seen", String(p.seenQuestions ?? 0)),
+      stat("Due now", String(p.due ?? 0))
+    );
+    el.pathRoute.append(grid);
+
     el.pathDetail.replaceChildren();
+    const allNodes = (dag.nodes || []).map((n) => ({ id: n.id, deps: n.deps || [] }));
     for (const d of p.domains || []) {
       const section = document.createElement("section");
       section.className = "path-domain";
       const h = document.createElement("h3");
-      h.textContent = `${d.name} · ${Math.round((d.weight_min || 0) * 100)}–${Math.round((d.weight_max || 0) * 100)}% of exam`;
-      const summary = document.createElement("p");
-      summary.className = "muted";
-      summary.textContent = `${d.seen}/${d.total} questions seen · ${d.accuracy == null ? "no accuracy yet" : `${Math.round(d.accuracy * 100)}% accuracy`} · coverage ${Math.round((d.coverage || 0) * 100)}%`;
-      section.append(h, summary);
-      if (d.skills?.length) {
-        const skills = document.createElement("ul");
-        skills.className = "path-skills";
-        for (const s of d.skills) { const li = document.createElement("li"); li.textContent = s; skills.append(li); }
-        section.append(skills);
+      h.textContent = d.name;
+      const weight = document.createElement("span");
+      weight.className = "domain-weight";
+      weight.textContent = `${Math.round((d.weight_min || 0) * 100)}–${Math.round((d.weight_max || 0) * 100)}% of the exam · ${d.seen}/${d.total} seen · accuracy ${d.accuracy == null ? "—" : pct(d.accuracy)}`;
+      section.append(h, weight);
+      const rows = orderNodesByDeps(d.nodes || [], allNodes);
+      for (const n of rows) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "nrow";
+        b.dataset.node = n.id;
+        const title = document.createElement("span");
+        title.className = "nrow-title";
+        title.textContent = n.title || n.id;
+        const badges = document.createElement("span");
+        badges.className = "nrow-badges";
+        for (const bd of nodeBadges(n)) {
+          const s = document.createElement("span");
+          s.className = "badge" + (bd.kind ? " " + bd.kind : "");
+          s.textContent = bd.text;
+          badges.append(s);
+        }
+        const sub = document.createElement("span");
+        sub.className = "nrow-sub";
+        sub.textContent = n.summary || n.id;
+        b.append(title, badges, sub);
+        const echo = lastSeenLine(n);
+        if (echo) {
+          const e = document.createElement("span");
+          e.className = "nrow-sub nrow-echo";
+          e.textContent = echo;
+          b.append(e);
+        }
+        b.addEventListener("click", () => { void showNode(n.id); });
+        section.append(b);
       }
-      const table = document.createElement("table");
-      table.className = "node-table";
-      const head = document.createElement("tr");
-      for (const label of ["Node / subdomain", "Status", "Questions", "Accuracy", "Box"]) {
-        const th = document.createElement("th"); th.textContent = label; head.append(th);
+      if (!rows.length) {
+        const none = document.createElement("p");
+        none.className = "muted";
+        none.textContent = "No concepts in this area yet.";
+        section.append(none);
       }
-      table.append(head);
-      for (const n of d.nodes || []) {
-        const tr = document.createElement("tr");
-        const title = document.createElement("td");
-        title.className = "path-node-title";
-        title.textContent = n.title;
-        const small = document.createElement("small");
-        small.textContent = n.summary || n.id;
-        title.append(small);
-        const status = document.createElement("td");
-        const tag = document.createElement("span");
-        tag.className = "status-tag " + (n.status || "unseen");
-        tag.textContent = n.status || "unseen";
-        status.append(tag);
-        const qs = document.createElement("td");
-        qs.className = "num";
-        qs.textContent = `${n.seen}/${n.total}`;
-        const acc = document.createElement("td");
-        acc.className = "num";
-        acc.textContent = n.accuracy == null ? "—" : `${Math.round(n.accuracy * 100)}%`;
-        const box = document.createElement("td");
-        box.className = "num";
-        box.textContent = String(n.box ?? 0);
-        tr.append(title, status, qs, acc, box);
-        table.append(tr);
-      }
-      section.append(table);
       el.pathDetail.append(section);
     }
   } catch (e) {
     el.pathRoute.textContent = e.message;
+  }
+}
+
+/** A node row: open its theory. The Drill button lives on the theory view. */
+async function showNode(id) {
+  store.activeTheoryNode = id;
+  setView("theory");
+  await selectTheory(id);
+}
+
+/**
+ * Priming — the screen after the map. Shape first, then the discriminators each
+ * area uses, both precomputed: intros are authored per cert, rules are compiled
+ * from the bank's own explanations by the server (no model at run time).
+ */
+export async function loadPrime() {
+  el.primeMeta.textContent = "";
+  el.primeBody.textContent = "Loading...";
+  try {
+    const [status, prime] = await Promise.all([api("/api/status"), api("/api/prime")]);
+    const p = status.plan || {};
+    const intros = prime.intros || {};
+    const compiled = prime.nodes || {};
+    el.primeBody.replaceChildren();
+
+    const shape = document.createElement("section");
+    shape.className = "prime-block";
+    const sh = document.createElement("h2");
+    sh.textContent = "The shape of the exam";
+    shape.append(sh);
+    for (const d of p.domains || []) {
+      const row = document.createElement("div");
+      row.className = "prime-shape-row";
+      const name = document.createElement("span");
+      name.className = "prime-shape-name";
+      name.textContent = `${d.name} · ${Math.round((d.weight_min || 0) * 100)}–${Math.round((d.weight_max || 0) * 100)}%`;
+      const chips = document.createElement("span");
+      chips.className = "prime-chips";
+      for (const n of d.nodes || []) {
+        const c = document.createElement("span");
+        c.className = "chip";
+        c.textContent = n.title || n.id;
+        chips.append(c);
+      }
+      row.append(name, chips);
+      shape.append(row);
+    }
+    el.primeBody.append(shape);
+
+    for (const d of p.domains || []) {
+      const section = document.createElement("section");
+      section.className = "prime-block";
+      const h = document.createElement("h2");
+      h.textContent = `${d.name} — discriminators to expect`;
+      section.append(h);
+      const intro = document.createElement("p");
+      intro.className = "muted";
+      intro.textContent = intros[d.id] || "What this area covers follows the official skill list; the rules below are compiled from its verified questions.";
+      section.append(intro);
+      let any = false;
+      for (const n of d.nodes || []) {
+        const b = compiled[n.id];
+        const list = (b && (b.rules?.length ? b.rules : b.tells)) || [];
+        if (!list.length) continue;
+        any = true;
+        const nb = document.createElement("div");
+        nb.className = "prime-node";
+        nb.textContent = n.title || n.id;
+        section.append(nb);
+        const ul = document.createElement("ul");
+        ul.className = "prime-rules";
+        for (const r of list) {
+          const li = document.createElement("li");
+          li.textContent = r;
+          ul.append(li);
+        }
+        section.append(ul);
+      }
+      if (!any) {
+        const none = document.createElement("p");
+        none.className = "muted";
+        none.textContent = "No compiled rules yet for this area — it still gets probed.";
+        section.append(none);
+      }
+      el.primeBody.append(section);
+    }
+
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent =
+      "How this screen is built: the area intros are authored once per certification from the official skills outline; the rules are compiled automatically from the verified questions' own explanations. Nothing is generated at run time.";
+    el.primeBody.append(note);
+  } catch (e) {
+    el.primeBody.textContent = e.message;
   }
 }
 
@@ -234,7 +341,7 @@ export async function loadTheory() {
         el.theoryNodes.append(b);
       }
     }
-    const preferred = store.state?.q?.node || store.state?.teach?.node || store.theoryNodes[0]?.id;
+    const preferred = store.activeTheoryNode || store.state?.q?.node || store.state?.teach?.node || store.theoryNodes[0]?.id;
     if (preferred) await selectTheory(preferred);
   } catch (e) {
     el.theoryBody.textContent = e.message;
@@ -254,6 +361,21 @@ export async function selectTheory(node) {
     meta.className = "muted";
     meta.textContent = [t.domain, t.summary].filter(Boolean).join(" · ");
     el.theoryBody.append(h, meta);
+
+    // The map's own "what next": read the topic, then drill it. The decision
+    // stays with the learner (docs/plan-2026-11-25/01 §Step 3).
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const drill = document.createElement("button");
+    drill.type = "button";
+    drill.className = "primary";
+    drill.textContent = "Drill this node";
+    drill.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("coach:drill", { detail: { node } }));
+    });
+    actions.append(drill);
+    el.theoryBody.append(actions);
+
     const body = document.createElement("div");
     renderMarkdownInto(body, t.section || "No theory section yet.");
     el.theoryBody.append(body);

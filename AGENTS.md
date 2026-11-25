@@ -18,7 +18,8 @@ This repository prepares one learner for one certification at a time. Any coding
 - **Then read the cert's own context files**, if present — they carry the learner's situation and the decisions already taken, which the generic workflow cannot know:
   - `<CERT>/CONTEXT.md` — who the learner is, what has been decided and why, what is still open.
   - `<CERT>/GLOSSARY.md` — decode every short code used in that workspace (`P0.1`, `R1`, `L1`, node ids, `box 1`).
-- **The console opens on a question.** If the loop is idle at bootstrap the SPA auto-starts practice, so the first thing the learner sees is a question, not a menu. The idle menu is still reachable mid-session by stopping the loop.
+- **The console opens on the Map.** If the loop is idle at bootstrap the SPA lands on the **Map** — the whole certification, foundations first — and Priming and the probe are one click away. It deliberately does **not** open on a question any more (plan: `docs/plan-2026-11-25/01` §Step 0). An exam or a question already in flight still owns the screen. The TUI (`Start-Study.ps1`) is unchanged: one question at a time.
+- **The probe is the one batched surface.** Teaching stays one question, then the next; the diagnostic probe is a sheet — 20 questions at once, answered at the learner's pace. Same in both surfaces (plan: `docs/plan-2026-11-25/01`, "the rule amendment").
 - **The Exam tab is gated at 80% coverage** (`plan.examUnlocked`; env override `CERT_COACH_EXAM_GATE=off` for tests). A rehearsal score taken on an unseen bank is noise.
 - **Never use an undecoded code with the learner.** Lead with plain names; codes only where a file needs them. If you invent a new code, add it to `GLOSSARY.md` in the same edit.
 - New cert: read the certification-coach skill §1, then ask the four onboarding questions.

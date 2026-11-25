@@ -57,11 +57,12 @@ for (const spec of CASES) {
     page.on("pageerror", (e) => pageErrors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") pageErrors.push(m.text()); });
 
-    // Opening the console auto-starts a practice question; stop it to get the
-    // idle menu with the three start buttons.
+    // The console lands on the Map (docs/plan-2026-11-25/01); the idle menu with
+    // the three start buttons lives in Practice.
     await page.goto(url);
-    // The previous test may have left a question OR a mock summary on screen;
-    // wait for whichever card owns the session, then stop it to get the menu.
+    await page.locator('.side-nav button[data-tab="study"]').click();
+    // A previous test may have left a question OR a mock summary on screen; wait
+    // for whichever card owns the session, then stop it to get the menu.
     await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"].some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
     await api("/api/stop");
     await expect(page.locator("#idle-card")).toBeVisible({ timeout: 20_000 });

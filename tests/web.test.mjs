@@ -75,6 +75,7 @@ test("security headers and static assets are served", async () => {
     const modules = [
       "app.js", "spa-logic.js", "spa-render.js", "spa-dom.js", "spa-store.js",
       "spa-ui.js", "spa-mermaid.js", "spa-api.js", "spa-question.js", "spa-chat.js", "spa-views.js",
+      "spa-map.js",
     ];
     for (const name of modules) {
       const res = await fetch(base + name);

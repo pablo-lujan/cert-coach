@@ -47,9 +47,12 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     if (rule) pushUnique(b.rules, rule[1]);
     if (tell) pushUnique(b.tells, tell[1].replace(/\s+/g, " "));
   }
-  for (const b of byNode.values()) {
+  for (const [id, b] of [...byNode]) {
     b.rules = b.rules.slice(0, CAPS.rules);
     b.tells = b.tells.slice(0, CAPS.tells);
+    // A node nothing compiled for is dropped: the payload must not carry empty
+    // entries every consumer has to filter out.
+    if (!b.rules.length && !b.tells.length) byNode.delete(id);
   }
   const intros = {};
   {

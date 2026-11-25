@@ -6,7 +6,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CoreError, computeReadiness, loadCert, retention, teachingCard } from "../../engine/core/cert-core.mjs";
+import { CoreError, computeReadiness, isVerified, loadCert, retention, teachingCard } from "../../engine/core/cert-core.mjs";
+import { buildPrime } from "../../engine/scripts/build_prime.mjs";
 import { readStatus } from "./page-state.mjs";
 import { isAuthorized, sameToken, setAuthCookie, originAllowed } from "./auth.mjs";
 import { localAssetPath, proxyRemote } from "./assets.mjs";
@@ -238,6 +239,10 @@ function planSnapshot(root, loop) {
         attempts: 0,
         box: 0,
         due: null,
+        dueCount: 0,
+        lastSeen: 0,
+        lastOk: null,
+        deps: n.deps || [],
         accuracy: null,
         status: "unseen",
       });
@@ -257,6 +262,9 @@ function planSnapshot(root, loop) {
       row.attempts += Number(it.attempts || 0);
       row.box = Number(it.box || 0);
       row.due = it.due || null;
+      if (it.due && Date.parse(it.due) <= Date.now()) row.dueCount = Number(row.dueCount || 0) + 1;
+      const seenAt = Date.parse(it.last_seen || "") || 0;
+      if (seenAt > row.lastSeen) { row.lastSeen = seenAt; row.lastOk = it.lastCorrect === true; }
     }
   }
   const nodeRows = [...nodeMap.values()].map((row) => {
@@ -524,6 +532,14 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
         if (method === "GET" && url.pathname === "/api/dag") {
           const c = loadCert(root, loop.certCode);
           return sendJson(res, 200, { ok: true, cert: c.code, nodes: c.dag.nodes || [] });
+        }
+        if (method === "GET" && url.pathname === "/api/prime") {
+          const c = loadCert(root, loop.certCode);
+          let primingMd = "";
+          try { primingMd = fs.readFileSync(path.join(c.dir, "priming.md"), "utf8"); } catch { /* intros are optional */ }
+          const items = (c.bank || []).filter((q) => q.gradeable && isVerified(q));
+          const prime = buildPrime({ items, nodes: c.dag.nodes || [], primingMd });
+          return sendJson(res, 200, { ok: true, cert: c.code, ...prime });
         }
         if (method === "GET" && url.pathname === "/api/theory") {
           const c = loadCert(root, loop.certCode);

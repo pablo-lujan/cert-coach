@@ -38,7 +38,7 @@ async function refresh() {
 }
 
 /**
- * The Exam view is a rehearsal: hide its tab until 80% of the bank has been
+ * The Test view is a rehearsal: hide its tab until 80% of the bank has been
  * seen, otherwise the score means nothing. The server owns the rule
  * (`/api/status` → plan.examUnlocked) so the console and the CLI agree.
  */
@@ -48,7 +48,7 @@ function applyExamGate(plan) {
   store.examUnlocked = unlocked;
   for (const b of document.querySelectorAll('button[data-tab="exam"]')) {
     b.hidden = !unlocked;
-    b.title = unlocked ? "Timed rehearsal exam" : `Locked until 80% of the bank is seen (${pct}% so far)`;
+    b.title = unlocked ? "Timed rehearsal test" : `Locked until 80% of the bank is seen (${pct}% so far)`;
   }
   return pct;
 }
@@ -78,10 +78,19 @@ async function refreshExamGate() {
   }
 }
 
-/** Enter a study mode: practice, probe, or timed mock. */
-async function startPractice(mode = "practice") {
+/**
+ * Enter a study mode: practice (optionally drilled onto one node), probe, or
+ * timed mock. The Map and the Theory view reach this through `coach:drill`.
+ */
+async function startPractice(mode = "practice", opts = {}) {
   el.start.disabled = true;
   try {
+    // A drill targets one node, but /api/start only sets mode/node while the loop
+    // is stopped — so a drill over an open question stops it first instead of
+    // silently serving the question that was already on screen.
+    if (opts.node && store.state && String(store.state.phase || "") !== "idle") {
+      try { await api("/api/stop", {}); } catch { /* the loop may already be idle */ }
+    }
     // An empty choice means "use the exam's own shape": the server reads
     // cert_meta.exam (PL-300/DP-600 = 50 questions, 100 minutes) instead of a
     // number this UI invented. Sending 0 would mean untimed, which is different.
@@ -91,8 +100,9 @@ async function startPractice(mode = "practice") {
       ? { mode: "mock", ...(size != null ? { mock_size: size } : {}), ...(minutes != null ? { mock_minutes: minutes } : {}) }
       : mode === "probe"
         ? { mode: "probe", probe_size: 20 }
-        : { mode: "practice" };
+        : { mode: "practice", ...(opts.node ? { node: opts.node } : {}) };
     const data = await api("/api/start", body);
+    setView("study");
     renderState(data.state || await api("/api/state"));
   } catch (e) {
     showNotice(e.message);
@@ -120,7 +130,7 @@ async function submitAnswer() {
       seconds,
     });
     renderState(data.state || await api("/api/state"));
-    // Coverage moves as answers land; the exam gate follows it.
+    // Coverage moves as answers land; the test gate follows it.
     void refreshExamGate();
   } catch (e) {
     showNotice(e.message);
@@ -282,21 +292,16 @@ async function bootstrap() {
     renderChatHistory(data.chat?.messages || []);
     await loadCertPicker(data.cert);
     renderState(data.state);
-    // An exam owns the session: land on the Exam view instead of an empty Study
-    // card (which used to sit on the "Loading..." placeholder forever).
+    // The console opens on the Map — the whole certification, then Priming, then
+    // the probe (docs/plan-2026-11-25/01 §Step 0). Work already in flight still
+    // owns the screen: an exam goes to its view, an open question to Practice.
     const inExam = isExamState(data.state);
-    setView(inExam ? "exam" : "study");
+    const phase = String(data.state?.phase || "");
+    if (inExam) setView("exam");
+    else if (phase === "idle") setView("path");
+    else setView("study");
     await refreshExamGate();
     connectEvents();
-    // Opening the console should show a question, not a menu: if the loop is
-    // idle (fresh workspace, or stopped last time), start practice right away.
-    if (!inExam && String(data.state?.phase || "") === "idle") {
-      // Resume an interrupted probe rather than silently restarting it as
-      // practice: the learner had already answered part of it.
-      const pending = data.state?.meta?.probe;
-      const resumeProbe = data.state?.meta?.lastMode === "probe" && pending && !pending.done && pending.answered > 0;
-      await startPractice(resumeProbe ? "probe" : "practice");
-    }
   } catch (e) {
     only(el.loading);
     el.loading.textContent = e.message;
@@ -308,6 +313,12 @@ async function bootstrap() {
 el.submit.addEventListener("click", submitAnswer);
 el.next.addEventListener("click", nextQuestion);
 el.teachNext.addEventListener("click", nextQuestion);
+
+// The Map's node rows and the Theory view's Drill button ask for a practice run
+// on one node; the view code dispatches, this file owns the fetch calls.
+window.addEventListener("coach:drill", (e) => {
+  void startPractice("practice", { node: e.detail?.node });
+});
 
 el.certSelect.addEventListener("change", async () => {
   const code = el.certSelect.value;
@@ -373,7 +384,7 @@ for (const nav of [el.nav, el.sideNav]) {
     const b = e.target.closest("button[data-tab]");
     if (!b) return;
     // While an exam runs, the exam view owns the session; sending the learner to
-    // Study would show nothing (the study loop is not the active state).
+    // Practice would show nothing (the study loop is not the active state).
     if (b.dataset.tab === "study" && isExamState(store.state)) {
       setView("exam");
       renderExamState(store.state);
@@ -381,7 +392,7 @@ for (const nav of [el.nav, el.sideNav]) {
       return;
     }
     if (b.dataset.tab === "exam" && store.examUnlocked === false) {
-      showNotice("The exam unlocks at 80% coverage — see the Path view for how much of the bank you have seen.");
+      showNotice("The test unlocks at 80% coverage — see the Map for how much of the bank you have seen.");
       return;
     }
     setView(b.dataset.tab);

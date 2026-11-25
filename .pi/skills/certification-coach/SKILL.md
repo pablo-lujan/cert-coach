@@ -171,6 +171,7 @@ This is Tina Huang's pre-learning step, not a lesson.
 
 1. Show the landscape: the official domains, their weights, and a Mermaid graph of the DAG roots → sinks. Keep it small.
 2. Run a **pretest**: 8–12 items across all domains via `cert_ask({mode:"probe"})`. Frame it: "This is a map, not a test. Missing these is expected and useful."
+   - In the **console and the standalone** the same two layers are precomputed screens: the **Map** (the whole certification, foundations first, per-node badges) and **Priming** (per-area discriminators compiled from the bank own tells and rules, `GET /api/prime`). Point the learner there before any question; the probe sheet is one click away.
 3. Do not teach during the pretest. Record the pattern: which strands have a floor and which break.
 4. Give the user a one-paragraph orientation: what the exam rewards, what the bank covers well, what it barely covers.
 
@@ -178,7 +179,9 @@ Priming is cheap and it makes the later teaching stick. Do not skip it because t
 
 ### 3.2 Probe (find the edge)
 
-Use `cert_ask({mode:"probe"})` one item at a time. For each goal-relevant strand:
+Use `cert_ask({mode:"probe"})` one item at a time in the TUI. For each goal-relevant strand:
+
+**The one named exception to one-at-a-time:** the console and the standalone present the diagnostic probe as a **single sheet of 20** — every area represented, unseen first, each answer revealing its discriminators and, on a miss, the topic theory. Teaching stays one question at a time (docs/plan-2026-11-25/01, "the rule amendment").
 
 - **Bracket the edge:** you need a floor (they answer correctly) and a ceiling (they miss or say "don't know"). One side alone is not an edge.
 - **All correct is not done.** It means the questions are too easy. Escalate sharply until something breaks.

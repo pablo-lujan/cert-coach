@@ -30,6 +30,10 @@ test.afterAll(async () => {
 
 test("study, feedback, next, Path, chat tool card, live Mermaid", async ({ page }) => {
   await page.goto(url);
+  // The console lands on the Map (docs/plan-2026-11-25/01): a question is one
+  // Practice click away, and it has to be started while the loop is idle.
+  await page.locator('.side-nav button[data-tab="study"]').click();
+  await page.locator("#start").click();
   await expect(page.locator("#stem")).toContainText(/Question/i);
   await expect(page.locator("body")).not.toContainText(/Because [ABC]\./);
 

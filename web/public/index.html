@@ -27,24 +27,26 @@
     </header>
 
     <nav class="nav" aria-label="Sections">
-      <button type="button" data-tab="study" class="active">Study</button>
-      <button type="button" data-tab="path">Path</button>
-      <button type="button" data-tab="dashboard">Dashboard</button>
+      <button type="button" data-tab="path" class="active">Map</button>
+      <button type="button" data-tab="prime">Priming</button>
+      <button type="button" data-tab="study">Practice</button>
       <button type="button" data-tab="theory">Theory</button>
+      <button type="button" data-tab="dashboard">Dashboard</button>
       <button type="button" data-tab="logs">Logs</button>
-      <button type="button" data-tab="exam">Exam</button>
+      <button type="button" data-tab="exam">Test</button>
     </nav>
 
     <div id="notice" class="notice" hidden role="alert"></div>
 
     <div class="layout">
       <aside class="side-nav" aria-label="Sections">
-        <button type="button" class="side-item active" data-tab="study"><span class="side-icon">◈</span><span>Study</span></button>
-        <button type="button" class="side-item" data-tab="path"><span class="side-icon">↗</span><span>Path</span></button>
-        <button type="button" class="side-item" data-tab="dashboard"><span class="side-icon">▦</span><span>Dashboard</span></button>
+        <button type="button" class="side-item active" data-tab="path"><span class="side-icon">▦</span><span>Map</span></button>
+        <button type="button" class="side-item" data-tab="prime"><span class="side-icon">↗</span><span>Priming</span></button>
+        <button type="button" class="side-item" data-tab="study"><span class="side-icon">◈</span><span>Practice</span></button>
         <button type="button" class="side-item" data-tab="theory"><span class="side-icon">✦</span><span>Theory</span></button>
-        <button type="button" class="side-item" data-tab="logs"><span class="side-icon">≋</span><span>Logs</span></button>
-        <button type="button" class="side-item" data-tab="exam"><span class="side-icon">◉</span><span>Exam</span></button>
+        <button type="button" class="side-item" data-tab="dashboard"><span class="side-icon">≋</span><span>Dashboard</span></button>
+        <button type="button" class="side-item" data-tab="logs"><span class="side-icon">≡</span><span>Logs</span></button>
+        <button type="button" class="side-item" data-tab="exam"><span class="side-icon">◉</span><span>Test</span></button>
       </aside>
       <main class="main">
         <div id="study-view">
@@ -133,9 +135,14 @@
         </div>
 
         <section id="path-view" class="card view" hidden>
-          <div class="view-head"><h1>Probe → Plan → Progress</h1><span id="path-meta" class="muted"></span></div>
+          <div class="view-head"><h1>The map — what this exam is made of</h1><span id="path-meta" class="muted"></span></div>
           <div id="path-route"></div>
           <div id="path-detail"></div>
+        </section>
+
+        <section id="prime-view" class="card view" hidden>
+          <div class="view-head"><h1>Priming — what to expect before you're asked</h1><span id="prime-meta" class="muted"></span></div>
+          <div id="prime-body"></div>
         </section>
 
         <section id="dashboard-view" class="card view" hidden>
