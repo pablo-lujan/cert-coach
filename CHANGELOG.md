@@ -1142,6 +1142,15 @@ Note that Application Discovery Service and Snowball Edge now both state "no lon
 - **Files:** `engine/core/cert-core.mjs` (`planProbe`, the `dontKnow` path in `gradeAnswer`), `web/server/{loop,page-state,http}.mjs`, `web/public/{spa-probe.js,spa-views.js,spa-dom.js,app.js,index.html,styles.css}`, `tests/{probe-plan,probe-sheet}.test.mjs`, `package.json`.
 - **Not touched:** `bank.json`, `dag.json`, verification ledgers. **Next:** the browser specs still need a real browser to confirm, and the MSI tags pilot is next (docs/plan-2026-11-25/02).
 
+### 167. **The four stale browser specs are green, and the key-gate they tripped over is fixed** — done (2026-11-25).
+
+- **Owner's ask:** *"do the four stale e2e specs"*.
+- **Three of the four failed for one reason, and it was not the UI they blamed.** On a freshly spawned server a run already owns the screen, so `#start` sits inside a hidden card; Playwright then waits on a click that can never land (a bare 60 s timeout with no line). The recipe the passing specs already use — wait for whichever card owns the screen, `POST /api/stop`, then the idle menu — is now in `study.spec.mjs` and both `ui-controls` cases. `probe 20/20 · the fourth spec failed on its premise`: the probe is the one batched surface since log 162, so `ui-start`'s probe case had to stop expecting `#question-card` with a `probe n/20` counter; it is now its own test — the sheet opens, shows many questions at once, and the reveal lands in place with focus on the answered card (log 166).
+- **A real bug the work exposed: the documented chat escape hatch could never fire.** `detectProviderKey` gated `CERT_COACH_FORCE_CHAT` through `usable()`, which demands more than eight characters — while the accepted values are `1`, `true`, `yes`. So the hatch was unreachable and a keyless machine could not enable the chat the way its own error message tells it to. Fixed (`web/server/provider-key.mjs`) and guarded by a new unit test that fails on the old code.
+- **One more trap in the same spec:** with the chat key-gated off, the input is *disabled* and `fill()` waits until the test dies. The spec now asserts `#chat-input` is enabled first (10 s, clear message) and takes the hatch, driving the chat with the fake pi.
+- **Measured:** `npm test` **207/207** · Playwright on CT 202: **29 passed · 1 skipped · 0 failed** (was 24 / 1 / 4).
+- **Files:** `web/e2e/{study,ui-controls,ui-start}.spec.mjs`, `web/server/provider-key.mjs`, `tests/provider-key.test.mjs`.
+
 ### 166. **Answering a probe question no longer drops the focus to the top of the page** — done (2026-11-25).
 
 - **Reported, verbatim:** *"on probe when i click a answer it puts the focus on start of page again instead on card opened with answer"*.

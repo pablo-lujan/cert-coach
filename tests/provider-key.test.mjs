@@ -1,8 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { keyFromConfig, NO_KEY_REASON } from "../web/server/provider-key.mjs";
+import { keyFromConfig, NO_KEY_REASON, detectProviderKey } from "../web/server/provider-key.mjs";
 import { ChatBridge } from "../web/server/chat.mjs";
 import { makeWorkspace } from "./fixtures.mjs";
+
+test("the documented CERT_COACH_FORCE_CHAT escape hatch actually fires", () => {
+  // It used to be unreachable: the guard demanded more than eight characters while the
+  // accepted values are "1", "true" and "yes" — so a setup without a key could never
+  // enable the chat the way its own error message tells it to.
+  for (const flag of ["1", "true", "TRUE", "yes", " yes "]) {
+    assert.equal(detectProviderKey({ env: { CERT_COACH_FORCE_CHAT: flag }, dir: "/nonexistent" }).found,
+      true, `CERT_COACH_FORCE_CHAT=${JSON.stringify(flag)} must enable chat`);
+  }
+  for (const flag of ["", "0", "no", "maybe"]) {
+    assert.equal(detectProviderKey({ env: { CERT_COACH_FORCE_CHAT: flag }, dir: "/nonexistent" }).found,
+      false, `CERT_COACH_FORCE_CHAT=${JSON.stringify(flag)} must not`);
+  }
+});
 
 test("keyFromConfig finds a key in the environment", () => {
   assert.deepEqual(keyFromConfig({ env: { OPENROUTER_API_KEY: "sk-or-v1-abcdef123456" } }), {

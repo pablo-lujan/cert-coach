@@ -17,7 +17,15 @@ test.beforeAll(async () => {
     "--no-open", "--no-teach-gate", "--token", "playwrighttoken", "--pi", fake,
     // This spec covers the opt-in surfaces, so it asks for them explicitly.
     "--with-chat", "--with-logs",
-  ], { cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"] });
+  ], {
+    cwd: process.cwd(),
+    stdio: ["ignore", "pipe", "pipe"],
+    // The teaching chat is key-gated by design (web/server/provider-key.mjs): with no provider
+    // key the input is disabled and the spec's fill() would wait until the test timed out. This
+    // spec exists to exercise the opt-in surfaces, so it takes the documented escape hatch and
+    // drives the chat with the fake pi.
+    env: { ...process.env, CERT_COACH_FORCE_CHAT: "1" },
+  });
   let out = "";
   server.stdout.on("data", (d) => { out += d.toString(); });
   await expect.poll(() => out.match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9]+/)?.[0], { timeout: 15_000 }).toBeTruthy();
@@ -31,8 +39,15 @@ test.afterAll(async () => {
 test("study, feedback, next, Path, chat tool card, live Mermaid", async ({ page }) => {
   await page.goto(url);
   // The console lands on the Map (docs/plan-2026-11-25/01): a question is one
-  // Practice click away, and it has to be started while the loop is idle.
+  // Practice click away. A run can already own the screen (a fixture may seed
+  // one), so stop it before expecting the idle menu — otherwise #start is inside
+  // a hidden card and the click waits until the test times out.
   await page.locator('.side-nav button[data-tab="study"]').click();
+  await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"]
+    .some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
+  await page.evaluate(async () => { await fetch("/api/stop", { method: "POST", credentials: "same-origin" }); });
+  await expect(page.locator("#idle-card")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator("#start")).toBeEnabled();
   await page.locator("#start").click();
   await expect(page.locator("#stem")).toContainText(/Question/i);
   await expect(page.locator("body")).not.toContainText(/Because [ABC]\./);
@@ -62,6 +77,9 @@ test("study, feedback, next, Path, chat tool card, live Mermaid", async ({ page 
   await expect(page.locator("#logs-body")).not.toBeEmpty();
 
   await page.locator('.side-nav button[data-tab="study"]').click();
+  // Fail in ten seconds with a clear message if the chat is disabled, instead of
+  // hanging on a fill() that waits for an editable element until the test times out.
+  await expect(page.locator("#chat-input")).toBeEnabled({ timeout: 10_000 });
   await page.locator("#chat-input").fill("use a tool to teach me");
   await page.locator("#chat-send").click();
   await expect(page.locator(".chat-msg.assistant")).toContainText(/theory says/i);

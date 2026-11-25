@@ -43,7 +43,10 @@ export function agentDirPath(env = process.env) {
 
 /** Filesystem wrapper used by the server at boot. */
 export function detectProviderKey({ env = process.env, dir = agentDirPath(env) } = {}) {
-  if (usable(env.CERT_COACH_FORCE_CHAT) && ["1", "true", "yes"].includes(String(env.CERT_COACH_FORCE_CHAT).toLowerCase())) {
+  // The escape hatch is a flag, not a key: "1" / "true" / "yes" must pass, so it cannot go
+  // through usable() — which demands more than eight characters and made this unreachable.
+  const flag = String(env.CERT_COACH_FORCE_CHAT ?? "").trim().toLowerCase();
+  if (["1", "true", "yes"].includes(flag)) {
     return { found: true, source: "CERT_COACH_FORCE_CHAT" };
   }
   let models = null;

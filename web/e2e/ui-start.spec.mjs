@@ -21,7 +21,6 @@ let api;
 
 const CASES = [
   { button: "#start", mode: "practice", expect: { qmeta: /./, line: /practice/i } },
-  { button: "#start-probe", mode: "probe", expect: { qmeta: /probe \d+\/20/i, line: /probe/i } },
   { button: "#start-mock", mode: "mock", expect: { qmeta: /mock \d+\//i, line: /mock/i } },
 ];
 
@@ -49,6 +48,53 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   server?.kill("SIGTERM");
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* ignore */ }
+});
+
+/**
+ * The probe is not a mode of the practice loop any more: it is the one batched surface
+ * (docs/plan-2026-11-25/01) — every question on one page, in its own view. This spec used
+ * to expect `#question-card` with a `probe n/20` counter, which is why it sat red.
+ */
+test("the probe button opens the sheet, not a one-at-a-time question", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", (e) => pageErrors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") pageErrors.push(m.text()); });
+
+  await page.goto(url);
+  await page.locator('.side-nav button[data-tab="study"]').click();
+  await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"]
+    .some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
+  await api("/api/stop");
+  await expect(page.locator("#idle-card")).toBeVisible({ timeout: 20_000 });
+
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => r.url().includes("/api/probe/start"), { timeout: 20_000 }),
+    page.locator("#start-probe").click(),
+  ]);
+  expect(response.status(), "POST /api/probe/start accepted").toBeLessThan(300);
+
+  await expect(page.locator("#probe-view")).toBeVisible({ timeout: 20_000 });
+  const cards = page.locator(".qcard");
+  await expect(cards.first()).toBeVisible();
+  expect(await cards.count(), "the sheet shows many questions at once").toBeGreaterThan(1);
+  await expect(page.locator("#question-card")).toBeHidden();
+
+  // Answering reveals in place, and focus stays on the card that opened (CHANGELOG 166).
+  const idx = await page.evaluate(() => {
+    const all = [...document.querySelectorAll(".qcard")];
+    const singles = all
+      .map((c, i) => ({ i, ok: (c.querySelector(".qtop")?.textContent || "").includes("one answer") && c.querySelector(".option") }))
+      .filter((x) => x.ok).map((x) => x.i);
+    return singles.length ? singles[0] : -1;
+  });
+  if (idx >= 0) {
+    const card = cards.nth(idx);
+    await card.locator(".option").first().click();
+    await expect(card).toHaveClass(/done/);
+    expect(await card.locator(".verdict").count()).toBeGreaterThan(0);
+    expect(await card.evaluate((el) => el.contains(document.activeElement)), "focus stays on the answered card").toBe(true);
+  }
+  expect(pageErrors, "no page or console errors").toEqual([]);
 });
 
 for (const spec of CASES) {

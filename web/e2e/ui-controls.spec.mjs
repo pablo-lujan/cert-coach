@@ -326,6 +326,12 @@ test("the exam tab stays hidden until 80% coverage", async ({ page }) => {
 
     await page.goto(url);
     await page.locator('.side-nav button[data-tab="study"]').click();
+    // Wait for whichever card owns the screen, stop the run, then the idle menu owns it.
+    await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"]
+      .some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
+    await page.evaluate(async () => { await fetch("/api/stop", { method: "POST", credentials: "same-origin" }); });
+    await expect(page.locator("#idle-card")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("#start")).toBeEnabled();
     await page.locator("#start").click();
     await expect(page.locator("#question-card")).toBeVisible();
     // Fresh workspace: coverage is ~0, so the tab is hidden and the tooltip says why.
@@ -364,6 +370,12 @@ test("chat rail and Logs tab are hidden by default (opt-in only)", async ({ page
 
     await page.goto(url);
     await page.locator('.side-nav button[data-tab="study"]').click();
+    // Same in-hiding trap as above: on a fresh server a run can already own the screen.
+    await page.waitForFunction(() => ["question-card", "feedback-card", "teach-card", "mock-card", "idle-card"]
+      .some((id) => { const el = document.getElementById(id); return el && !el.hidden; }), null, { timeout: 25_000 });
+    await page.evaluate(async () => { await fetch("/api/stop", { method: "POST", credentials: "same-origin" }); });
+    await expect(page.locator("#idle-card")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("#start")).toBeEnabled();
     await page.locator("#start").click();
     await expect(page.locator("#question-card")).toBeVisible();
     // the rail (teaching chat + coach log) is gone, and the study column widens
