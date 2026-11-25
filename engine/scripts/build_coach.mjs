@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * build_coach.mjs — pack the coach into one self-contained HTML file.
- * The page behaves like the coach, not just a quiz: probe → path → practice with
+ * The page behaves like the coach: map → priming → probe → practice with
  * spaced repetition → timed test, plus the theory embedded.
  *
- * No server, no Node, no network. State lives in localStorage.
+ * No server, no Node, no network. State lives in localStorage (schema-versioned;
+ * a newer build reads the same key and migrates older data — see export/coach/app.js).
  *
  * This script is only a PACKER. The page it emits is assembled from
  * export/coach/shell.html + app.css + app.js (real, lintable files) plus a data
@@ -23,6 +24,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { buildPrime } from "./build_prime.mjs";
 
 const cert = String(process.argv[2] || "DP600").toUpperCase();
 const outDir = process.argv[3] || path.join(process.cwd(), "dist");
@@ -34,6 +36,7 @@ const dag = JSON.parse(read(path.join(dir, "dag.json")));
 const rawBank = JSON.parse(read(path.join(dir, "bank.json")));
 const bank = Array.isArray(rawBank) ? rawBank : Object.values(rawBank);
 const theoryMd = fs.existsSync(path.join(dir, "theory.md")) ? read(path.join(dir, "theory.md")) : "";
+const primingMd = fs.existsSync(path.join(dir, "priming.md")) ? read(path.join(dir, "priming.md")) : "";
 
 /* ── theory sections keyed by anchor ─────────────────────────────────── */
 const sections = {};
@@ -102,6 +105,7 @@ const nodes = (dag.nodes || []).map((n) => ({
   s: String(n.summary || "").slice(0, 240),
   a: n.anchor || n.id,
   u: String(n.doc_url || ""),
+  p: Array.isArray(n.deps) ? n.deps.map(String) : [],
 }));
 
 const domains = (meta.domains || []).map((d) => ({
@@ -125,6 +129,11 @@ for (const n of nodes) {
   };
 }
 
+// Priming: per-domain intros authored in <CERT>/priming.md + per-node "watch for"
+// rules compiled from the bank's own explanations (build_prime.mjs). No model.
+const prime = buildPrime({ items: usable, nodes: dag.nodes || [], primingMd });
+const primeRules = Object.values(prime.nodes).reduce((a, b) => a + b.rules.length, 0);
+
 const payload = {
   cert: meta.code || cert,
   title: meta.title || cert,
@@ -135,6 +144,7 @@ const payload = {
   items,
   theory: sections,
   blueprint,
+  prime,
   target: { readiness: 0.85, coverage: 0.8 },
   built: new Date().toISOString().slice(0, 10),
   dropped,
@@ -178,5 +188,5 @@ const outFile = path.join(outDir, cert + "-coach.html");
 }
 fs.writeFileSync(outFile, html, "utf8");
 const kb = Math.round(fs.statSync(outFile).size / 1024);
-console.log("items: " + items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length);
+console.log("items: " + items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length + " · priming rules: " + primeRules);
 console.log("wrote " + outFile + " (" + kb + " KB)");

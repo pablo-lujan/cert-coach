@@ -6,7 +6,7 @@
 - The binding rules live in **`AGENTS.md`** ("Non-negotiables"). This file links to them instead of copying them.
 - The folder-by-folder architecture audit lives in **`docs/ARCHITECTURE_AUDIT.md`**.
 
-Last verified: **2026-11-13** · **8 workspaces**, all `validate` PASS · **164 unit tests** ·
+Last verified: **2026-11-25** · **8 workspaces**, all `validate` PASS · **176 unit tests** ·
 steward 0 regressions (76 accepted) · `npm run audit` REVIEW OK · 8 coach exports built ·
 `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\10_projects\certs` (moved 2026-11-16 from `C:\palujan\files\projects\10_projects\cert-coach`).
@@ -32,18 +32,25 @@ a study loop that is honest about what it does not know.
 
 | Path | Lines | Role |
 |---|---:|---|
-| `engine/scripts/build_coach.mjs` | 182 | builds the data payload, asserts every placeholder is replaced, parses the emitted `<script>`, writes `dist/<CERT>-coach.html` |
-| `export/coach/shell.html` | 28 | page skeleton, 5 placeholders |
-| `export/coach/app.css` | 78 | stylesheet |
-| `export/coach/app.js` | 321 | helpers, state, grading predicates, Leitner, metrics, markdown |
-| `export/coach/app-views.js` | 397 | Path, Probe, Practice, Theory, Test, tabs, boot |
-| `tests/coach-export.test.mjs` | 4 tests | builds the page, parses the data back out, boots it in jsdom, answers a question |
+| `engine/scripts/build_coach.mjs` | 192 | builds the data payload, asserts every placeholder is replaced, parses the emitted `<script>`, writes `dist/<CERT>-coach.html` |
+| `engine/scripts/build_prime.mjs` | 91 | compiles the priming payload: domain intros from `<CERT>/priming.md`, per-node rules from the bank's own `The tell:` / `Rule to remember:` lines — no model |
+| `export/coach/shell.html` | 31 | page skeleton, 5 placeholders |
+| `export/coach/app.css` | 109 | stylesheet |
+| `export/coach/app.js` | 426 | helpers, state (schema v2 + forward migration), grading predicates, Leitner, metrics, markdown |
+| `export/coach/app-views.js` | 611 | Map (landing), Priming, Probe (20-at-once sheet), Practice, Theory, Test, ribbon, boot |
+| `tests/coach-export.test.mjs` | 9 tests | builds the page, parses the data back out, boots it in jsdom; map landing, probe sheet, theory-on-miss, schema migration, Databricks pilot |
 
 Why this exists: the client used to be ~1 400 lines inside a JavaScript template literal with no
 test that ever ran it, and a one-character escape shipped blank pages for every cert (log 125).
 The extraction was proved lossless — the emitted HTML was `cmp`-identical for AWSCORE and SAPC03
 before anything else changed (log 130). `build_standalone.mjs` was deleted: it was a strict subset
 of the coach.
+
+The flow (log 160): the page lands on the **map** (all nodes, foundations first, seen/accuracy/due
+badges), then **Priming** (discriminators to expect, compiled from the bank), then the **probe** —
+a single sheet of 20 with per-answer reveal and theory on a miss. Progress lives under one stable
+key per cert (`cc_<CERT>_coach_v1`); newer builds read older data and migrate it forward (schema
+v2), with a Save/Load progress kit for carrier moves (file moved, browser changed).
 
 ### 1.2 The eight workspaces
 
@@ -58,6 +65,10 @@ DP-700 still have a verification queue (see §7).
 
 ### 1.3 Where the last session stopped
 
+- **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
+  version-proof progress; `npm test` **176/176**, steward 0 findings; built for DATABRICKSDA (pilot,
+  97 items + 91 priming rules) and AWSCORE (63 + 63). Console changes are next per the build order
+  (docs/plan-2026-11-25/01+03). No bank, no `progress.json` touched.
 - **AWS-CORE stands at 46 of 63 items answered (2026-11-23)** — **73.0 % coverage**, **86.4 %
   readiness**. Every fundamentals node (`p0_*`, `p1_*`) plus the first design-pattern topic
   *Multi-AZ, multi-Region, HA vs fault tolerance vs DR* (3/3) is answered. The course resumes in the
@@ -102,7 +113,7 @@ extension in the TUI, `StudyLoop` in the console, separated by `.cert-coach/web.
 ## 3. How to run everything
 
 ```bash
-npm test                 # 164 tests + steward --fast
+npm test                 # 176 tests + steward --fast
 npm run audit            # read-only review of every workspace; exit 1 on a structural defect
 npm run audit -- SAPC03  # one cert
 npm run status           # regenerate the STATUS blocks in AGENTS.md + each CONTEXT.md
@@ -122,6 +133,7 @@ node engine/scripts/validate.mjs <CERT>          # exit 1 = blocked
 node engine/scripts/verify_queue.mjs <CERT>      # what is gradeable and still pending
 node engine/scripts/apply_verification.mjs <CERT> <batch.json>
 node engine/scripts/build_theory.mjs <CERT>      # theory.md from dag.json
+node engine/scripts/build_prime.mjs <CERT>       # preview the priming compile (build_coach imports it)
 node engine/scripts/build_coach.mjs <CERT> dist  # pack export/coach/ + data -> one .html
 ```
 

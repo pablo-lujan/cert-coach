@@ -8,6 +8,10 @@
  * one-character regex escape produced blank coaches for every cert and nothing
  * caught it. The code now lives in export/coach/*.js (real files) and this test
  * fails if the packed page stops working.
+ *
+ * 2026-11-25 — extended for the new flow (docs/plan-2026-11-25/01+03): boots on
+ * the map, the priming compile, the 20-at-once probe with per-answer reveal and
+ * theory-on-miss, and the schema-versioned storage that migrates legacy progress.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -32,11 +36,16 @@ const html = build();
 const dataLine = html.match(/^const DATA = (.*);$/m);
 const DATA = JSON.parse(dataLine[1]);
 
-/** Boot the emitted page in a DOM with a real origin, so localStorage works. */
-function boot(source) {
-  const dom = new JSDOM(source, {
+/**
+ * Boot the emitted page in a DOM with a real origin, so localStorage works.
+ * `prelude` (optional JS source) runs in a script BEFORE the app script — used
+ * to seed legacy storage and prove the forward migration.
+ */
+function boot(source, prelude) {
+  const seeded = prelude ? source.replace("<script>", "<script>" + prelude + "</script><script>") : source;
+  const dom = new JSDOM(seeded, {
     runScripts: "dangerously",
-    url: "https://coach.test/DP700-coach.html",
+    url: "https://coach.test/AWS-CORE-coach.html",
     pretendToBeVisual: true,
   });
   return dom;
@@ -56,10 +65,14 @@ test("export: one self-contained file, no placeholder left behind", () => {
   assert.ok(html.startsWith("<!doctype html>"));
 });
 
-test("export: the data block carries the whole verified bank and the theory", () => {
+test("export: the data block carries the whole verified bank, the theory, and the priming compile", () => {
   assert.ok(DATA.items.length > 0);
   assert.equal(DATA.items.length, 63, "AWS-CORE ships all 63 doc-verified items");
   assert.equal(Object.keys(DATA.theory).length, 21, "one theory section per DAG node");
+  assert.ok(DATA.prime && typeof DATA.prime === "object", "prime section missing from the payload");
+  for (const n of DATA.nodes) {
+    assert.ok(Array.isArray(n.p), `${n.id}: dependency list missing (the map needs it for foundations-first order)`);
+  }
   for (const it of DATA.items) {
     assert.ok(it.id.startsWith("q_"), "stable md5 id");
     assert.ok(it.s.trim().length > 10, `${it.id}: empty stem`);
@@ -70,27 +83,62 @@ test("export: the data block carries the whole verified bank and the theory", ()
   }
 });
 
-test("export: boots, renders the path, and answers one practice question", () => {
+test("export: the priming compiler produces intros and rules for the Databricks pilot", () => {
+  const dHtml = build("DATABRICKSDA");
+  const dData = JSON.parse(dHtml.match(/^const DATA = (.*);$/m)[1]);
+  assert.equal(Object.keys(dData.prime.intros).length, 9, "nine authored domain intros");
+  const dl = dData.prime.nodes["delta_lake_basics"] || { rules: [], tells: [] };
+  assert.ok(dl.rules.length + dl.tells.length >= 1, "delta_lake_basics has compiled discriminator material");
+  const totalRules = Object.values(dData.prime.nodes).reduce((a, b) => a + b.rules.length, 0);
+  assert.ok(totalRules > 20, `expected a useful number of compiled rules, got ${totalRules}`);
+});
+
+test("export: the Databricks pilot coach boots and its probe serves a full sheet of 20", () => {
+  const dHtml = build("DATABRICKSDA");
+  const dom = boot(dHtml);
+  const { window } = dom;
+  const doc = window.document;
+  assert.match(doc.title, /DATABRICKS-DA/);
+  click(window, button(doc, "Probe"));
+  const start = button(doc, "Start the probe");
+  assert.ok(start, "no probe start on the pilot coach");
+  click(window, start);
+  const cards = [...doc.querySelectorAll(".qcard")];
+  assert.equal(cards.length, 20, "the pilot probe is one sheet of 20");
+  for (const c of cards) {
+    assert.ok(c.querySelector("button.opt, .blist, select, .svg-frame"), "a probe card rendered without an answer affordance");
+  }
+});
+
+test("export: boots on the map — the landing is the certification, not a question", () => {
+  const dom = boot(html);
+  const { window } = dom;
+  const doc = window.document;
+  assert.match(doc.title, /AWS-CORE/);
+  assert.equal(doc.querySelectorAll(".rail button").length, 6, "six ribbon entries");
+  const main = doc.querySelector("#main");
+  assert.match(main.textContent, /The map/);
+  assert.equal(doc.querySelectorAll(".nrow").length, DATA.nodes.length, "every node is on the map");
+  assert.equal(doc.querySelectorAll(".carry").length, 0, "no carry note on a fresh boot");
+});
+
+test("export: practice works from the ribbon, and only attempt state is persisted", () => {
   const dom = boot(html);
   const { window } = dom;
   const doc = window.document;
 
-  // 1. The shell rendered: title and at least one tab.
-  assert.match(doc.title, /AWS-CORE/);
-  assert.ok(doc.querySelectorAll(".tabs button").length > 0, "no tabs rendered");
-
-  // 2. Practice is reachable from the path view.
+  // 1. Practice is reachable from the ribbon.
   const practice = button(doc, "Practice");
-  assert.ok(practice, "no Practice button on the path view");
+  assert.ok(practice, "no Practice button");
   click(window, practice);
 
-  // 3. A question is on screen with selectable options.
+  // 2. A question is on screen with selectable options.
   const stem = doc.querySelector("h2.stem");
   assert.ok(stem && stem.textContent.trim().length > 10, "no question stem rendered");
   const options = [...doc.querySelectorAll("button.opt")];
   assert.ok(options.length >= 2, "no options rendered");
 
-  // 4. Select, then check. The verdict and the explanation must both appear.
+  // 3. Select, then check. The verdict and the explanation must both appear.
   click(window, options[0]);
   const check = button(doc, "Check answer");
   assert.ok(check, "no Check answer button");
@@ -102,14 +150,80 @@ test("export: boots, renders the path, and answers one practice question", () =>
   assert.match(verdict.textContent, /^(Correct|Incorrect)$/);
   assert.match(doc.querySelector(".expl").textContent, /^Answer: /);
 
-  // 5. The attempt was persisted, and only as attempt state (never the key).
+  // 4. The attempt was persisted — schema-versioned, attempts only, never the key.
   const raw = window.localStorage.getItem("cc_AWS-CORE_coach_v1");
   assert.ok(raw, "nothing written to localStorage");
   const saved = JSON.parse(raw);
+  assert.equal(saved.schema, 2, "the save carries the schema stamp");
+  assert.ok(saved.built, "the save carries the build stamp");
   const touched = Object.values(saved.items).filter((r) => r.attempts > 0);
   assert.equal(touched.length, 1, "expected exactly one recorded attempt");
   assert.equal(typeof touched[0].box, "number");
   assert.ok(!("a" in touched[0]) && !("answer" in touched[0]), "the key must not be stored with progress");
+});
+
+test("export: the probe is one sheet of 20, reveals per answer, opens the theory on a miss, and records a run", () => {
+  const dom = boot(html);
+  const { window } = dom;
+  const doc = window.document;
+
+  click(window, button(doc, "Probe"));
+  const start = button(doc, "Start the probe");
+  assert.ok(start, "no probe start button");
+  click(window, start);
+
+  const cards = [...doc.querySelectorAll(".qcard")];
+  assert.equal(cards.length, 20, "all twenty questions render at once");
+
+  // Answer the first card with "I don't know" → immediate reveal + theory block.
+  const first = cards[0];
+  const dk = [...first.querySelectorAll("button")].find((b) => b.textContent.trim() === "I don't know");
+  assert.ok(dk, "no I-don't-know button on the first card");
+  click(window, dk);
+  assert.ok(first.querySelector(".verdict"), "no verdict revealed after answering");
+  assert.ok(first.querySelector("details.theory"), "a miss must open the topic's theory");
+  assert.match(doc.querySelector("#probeCount").textContent, /1 of 20/);
+
+  // Answer the remaining cards the same way, so finishing needs no confirm().
+  for (const card of cards) {
+    const b = [...card.querySelectorAll("button")].find((x) => x.textContent.trim() === "I don't know");
+    if (b) click(window, b);
+  }
+  assert.match(doc.querySelector("#probeCount").textContent, /20 of 20/);
+
+  click(window, button(doc, "Finish & calibrate"));
+  assert.ok(doc.querySelector(".big"), "summary score missing after finishing");
+  const saved = JSON.parse(window.localStorage.getItem("cc_AWS-CORE_coach_v1"));
+  assert.equal(saved.schema, 2);
+  assert.equal(saved.probe.done, true, "probe run not marked done");
+  assert.equal(saved.probe.runs.length, 1, "the run is not in the history");
+  assert.equal(saved.probe.runs[0].total, 20);
+  assert.equal(saved.probe.runs[0].correct, 0, "20 × I-don't-know is zero correct");
+});
+
+test("export: legacy progress (schema 1, no build stamp) migrates forward and shows the carry note", () => {
+  const id = DATA.items[0].id;
+  const legacy = JSON.stringify({
+    items: { [id]: { box: 1, attempts: 2, correct: 1, wrong: 1, due: null, last: false, seen: Date.now() - 5000 } },
+    probe: { done: false, answered: 0, at: null },
+    runs: [],
+  });
+  const prelude = `window.localStorage.setItem("cc_AWS-CORE_coach_v1", ${JSON.stringify(legacy)});`;
+  const dom = boot(html, prelude);
+  const { window } = dom;
+  const doc = window.document;
+
+  const carry = doc.querySelector(".carry");
+  assert.ok(carry, "carry note missing when booting over legacy data");
+  assert.match(carry.textContent, /earlier build/);
+
+  // A save through the normal path stamps the new schema and keeps the old record.
+  click(window, button(doc, "Practice"));
+  click(window, doc.querySelectorAll("button.opt")[0]);
+  click(window, button(doc, "Check answer"));
+  const saved = JSON.parse(window.localStorage.getItem("cc_AWS-CORE_coach_v1"));
+  assert.equal(saved.schema, 2, "migration did not stamp schema 2");
+  assert.ok(saved.items[id] && saved.items[id].attempts === 2, "legacy record did not survive the migration");
 });
 
 test("export: a missing asset fails the build instead of shipping a broken page", () => {

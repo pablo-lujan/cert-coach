@@ -1,139 +1,403 @@
 /* ── cert-coach single-file app · views ───────────────────────────────
- * Second half: Path, Probe, Practice, Theory, Test, tab wiring and boot.
- * Concatenated after app.js into one <script> by build_coach.mjs, so its
- * top-level declarations share a scope with app.js. Order matters: keep this
- * file last, because it ends by calling renderPath().
+ * Second half: ribbon, Map (the landing), Priming, the probe sheet, Practice,
+ * Theory, Test, the progress kit, and boot. Concatenated after app.js into one
+ * <script> by build_coach.mjs, so its top-level declarations share a scope with
+ * app.js. Order matters: keep this file last, because it ends by calling boot().
  */
-/* ── PATH ──────────────────────────────────────────────────────────── */
-function renderPath() {
+let theoryNode = null;
+let run = null;
+
+/* ── RIBBON ────────────────────────────────────────────────────────── */
+function setRibbon(active) {
+  const M = metrics();
+  const rail = $("#rail");
+  if (!rail) return;
+  rail.replaceChildren();
+  const dueCount = DATA.items.filter((q) => { const r = S.items[q.id]; return r?.due && Date.parse(r.due) <= Date.now(); }).length;
+  const entries = [
+    ["map", "Map"], ["prime", "Priming"], ["probe", "Probe"],
+    ["practice", "Practice"], ["theory", "Theory"], ["test", "Test"],
+  ];
+  for (const [id, label] of entries) {
+    const b = el("button", id === active ? "on" : "");
+    b.type = "button";
+    b.append(el("span", null, label));
+    if (id === "map") b.append(el("span", "cnt", pct(M.coverage, 1) + "%"));
+    if (id === "probe" && S.probe.runs.length) b.append(el("span", "cnt", String(S.probe.runs.length)));
+    if (id === "practice" && dueCount) b.append(el("span", "cnt", dueCount + " due"));
+    if (id === "test" && M.coverage < DATA.target.coverage) {
+      b.classList.add("off");
+      b.title = "Locked until " + pct(DATA.target.coverage, 1) + "% coverage";
+    }
+    b.addEventListener("click", () => {
+      if (id === "map") return renderMap();
+      if (id === "prime") return renderPrime();
+      if (id === "probe") return probeEntry();
+      if (id === "practice") return startPractice(null);
+      if (id === "theory") return renderTheory(theoryNode);
+      if (id === "test") {
+        if (metrics().coverage < DATA.target.coverage) {
+          alert("The test unlocks at " + pct(DATA.target.coverage, 1) + "% coverage — " + metrics().totalSeen + " of " + DATA.items.length + " questions seen so far.");
+          return;
+        }
+        return testIntro();
+      }
+    });
+    rail.append(b);
+  }
+}
+
+/* ── MAP — the landing ─────────────────────────────────────────────── */
+function renderMap() {
+  setRibbon("map");
   const m = $("#main"); m.replaceChildren();
   const M = metrics();
-  const probe = S.probe;
-  const needProbe = !probe.done;
 
-  if (needProbe) {
-    const c = el("section", "card");
-    c.append(el("h2", null, "Start with the probe"));
-    c.append(el("p", "lead", "Twenty questions across all three domains, drawn from what you have not seen. It is a map, not a test: missing them is expected and useful, because it shows where your floor is."));
-    const b = el("button", "primary", "Run the 20-question probe"); b.type = "button";
-    b.addEventListener("click", startProbe);
-    const row = el("div", "row"); row.append(b);
-    c.append(row);
-    if (M.totalSeen > 0) c.append(el("p", "note", M.totalSeen + " question(s) already answered from earlier practice."));
-    m.append(c);
-  }
+  if (CARRY) m.append(el("div", "carry", "Your progress carried over from build " + CARRY + " — nothing was lost. This build reads the same storage and migrates older data forward."));
 
-  const stats = el("section", "card");
-  stats.append(el("h2", null, "Where you stand"));
+  const hero = el("section", "card");
+  hero.append(el("h2", null, "The map — what this exam is made of"));
+  hero.append(el("p", "lead", "Every scored area with its blueprint weight and every concept the bank covers, foundations first. Grey means untouched; click any topic for its theory and a drill."));
   const grid = el("div", "stats");
   grid.append(statBox("Readiness", pct(M.readiness, 1) + "%", "blueprint-weighted accuracy, attempted items only"));
   grid.append(statBox("Coverage", pct(M.coverage, 1) + "%", M.totalSeen + " of " + DATA.items.length + " questions seen"));
-  grid.append(statBox("Probe", probe.done ? "done" : "pending", probe.done ? "20 questions answered" : "not started yet"));
+  const last = S.probe.runs.length ? S.probe.runs[S.probe.runs.length - 1] : null;
+  grid.append(statBox("Probe", S.probe.runs.length ? String(S.probe.runs.length) : "—", last ? "last: " + String(last.at || "").slice(0, 10) + " · " + last.correct + "/" + last.total : "calibrate any time"));
   grid.append(statBox("Retention", M.retention.checks ? pct(M.retention.rate, 1) + "%" : "—",
     M.retention.checks
       ? M.retention.correct + "/" + M.retention.checks + " still right after " + M.retention.days + "+ days"
       : "no re-tests after " + M.retention.days + "+ days yet"));
-  stats.append(grid);
-  stats.append(progressBar(M.coverage, M.coverage >= DATA.target.coverage));
-  stats.append(el("p", "note", "Target: readiness ≥ " + pct(DATA.target.readiness, 1) + "% and coverage ≥ " + pct(DATA.target.coverage, 1) + "%. Readiness under low coverage is a floor, not a forecast."));
-  stats.append(el("p", "note", "Retention is the only number here about memory rather than performance: it counts only answers that came back after " + M.retention.days + " or more days, so same-session repeats do not flatter it. It stays empty until such a re-test happens."));
-  m.append(stats);
-
-  const per = el("section", "card");
-  per.append(el("h2", null, "By section"));
-  const t = el("table");
-  const hr = el("tr"); ["Section", "Weight", "Seen", "Accuracy", "Coverage"].forEach((h) => hr.append(el("th", null, h))); t.append(hr);
-  M.per.forEach((p) => {
-    const tr = el("tr");
-    tr.append(el("td", null, p.name), el("td", "num", pct(p.w, 1) + "%"),
-      el("td", "num", p.seen + "/" + p.total),
-      el("td", "num", p.accuracy == null ? "—" : pct(p.accuracy, 1) + "%"),
-      el("td", "num", pct(p.coverage, 1) + "%"));
-    t.append(tr);
-  });
-  per.append(t);
-  if (M.weakNodes.length) {
-    per.append(el("h3", null, "Weakest topics"));
-    M.weakNodes.slice(0, 6).forEach((n) => {
-      const b = el("button", "nodebtn");
-      b.type = "button";
-      b.append(el("span", null, n.title + " — " + pct(n.accuracy, 1) + "% of " + n.seen + " seen"), el("span", "pill bad", "drill"));
-      b.addEventListener("click", () => startPractice(n.id));
-      per.append(b);
-    });
-  } else if (M.totalSeen > 6) {
-    per.append(el("p", "note", "No topic is below 70% accuracy yet."));
-  }
-  m.append(per);
-
-  const go = el("section", "card");
-  go.append(el("h2", null, "Next"));
-  const row = el("div", "row");
-  const p = el("button", "primary", "Practice"); p.type = "button"; p.addEventListener("click", () => startPractice(null));
-  row.append(p);
+  hero.append(grid);
+  hero.append(progressBar(M.coverage, M.coverage >= DATA.target.coverage));
+  hero.append(el("p", "note", "Target: readiness ≥ " + pct(DATA.target.readiness, 1) + "% and coverage ≥ " + pct(DATA.target.coverage, 1) + "%. Readiness under low coverage is a floor, not a forecast."));
+  const row = el("div", "row"); row.style.marginTop = "12px";
+  const pr = el("button", "primary", "Practice"); pr.type = "button"; pr.addEventListener("click", () => startPractice(null));
+  const cb = el("button", "ghost", "Calibrate — 20 questions"); cb.type = "button"; cb.addEventListener("click", probeEntry);
   const locked = M.coverage < DATA.target.coverage;
   const tb = el("button", "ghost", locked ? "Test locked until " + pct(DATA.target.coverage, 1) + "% coverage" : "Timed test");
   tb.type = "button"; tb.disabled = locked;
   if (!locked) tb.addEventListener("click", testIntro);
-  row.append(tb);
-  go.append(row);
-  if (locked) go.append(el("p", "note", "The test is a rehearsal. Until most of the bank has been seen it measures very little, so it stays shut — same rule as the desktop coach."));
-  // Progress travels with the person, not the file. A new build keeps the same
-  // storage key, but a file opened from a different path or a different browser
-  // starts empty, so give them a way to carry it across.
-  const exportBtn = el("button", "ghost", "Save my progress…"); exportBtn.type = "button";
-  exportBtn.style.marginLeft = "auto";
-  exportBtn.addEventListener("click", () => {
-    const payload = { schema: 1, cert: DATA.cert, key: KEY, exportedAt: new Date().toISOString(), items: S.items, probe: S.probe, runs: S.runs };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = DATA.cert.replace(/[^A-Za-z0-9]/g, "") + "-progress.json";
-    a.click();
+  row.append(pr, cb, tb);
+  hero.append(row);
+  if (S.probe.runs.length) {
+    hero.append(el("p", "note", "Probe history: " + S.probe.runs.slice(-3).map((r) => String(r.at || "").slice(0, 10) + " · " + r.correct + "/" + r.total).join("   ·   ")));
+  }
+  m.append(hero);
+
+  const layers = nodeLayers();
+  const stats = new Map(nodeStats().map((x) => [x.id, x]));
+  DATA.domains.forEach((d) => {
+    const sec = el("section", "card dsec");
+    const per = M.per.find((p) => p.id === d.id) || {};
+    const head = el("div", "dhead");
+    head.append(el("h2", null, d.name), el("span", "w", pct(d.w, 1) + "% of scored content · " + (per.seen || 0) + "/" + (per.total || 0) + " seen"));
+    sec.append(head);
+    const nodesHere = DATA.nodes
+      .map((n, i) => ({ n, i }))
+      .filter(({ n }) => n.d === d.id)
+      .sort((a, b) => ((layers[a.n.id] || 0) - (layers[b.n.id] || 0)) || (a.i - b.i));
+    nodesHere.forEach(({ n }) => {
+      const st = stats.get(n.id) || { total: 0, seen: 0, accuracy: null, due: 0, lastSeen: 0, lastOk: null };
+      const b = el("button", "nrow");
+      b.type = "button";
+      const top = el("div", "top");
+      top.append(el("span", null, n.t));
+      const badges = el("div", "b");
+      if (!st.total) badges.append(el("span", "pill warn", "no questions yet"));
+      else {
+        badges.append(el("span", "pill", st.seen + "/" + st.total + " seen"));
+        if (st.accuracy != null) badges.append(el("span", "pill " + (st.accuracy >= 0.7 ? "good" : "bad"), pct(st.accuracy, 1) + "% right"));
+        if (st.due) badges.append(el("span", "pill warn", st.due + " due"));
+      }
+      top.append(badges);
+      b.append(top);
+      if (st.lastSeen) {
+        const days = Math.max(0, Math.round((Date.now() - st.lastSeen) / DAY));
+        const when = days === 0 ? "earlier today" : days + " day" + (days === 1 ? "" : "s") + " ago";
+        b.append(el("span", "sub", "last seen " + when + " — " + (st.lastOk ? "got it right" : "missed it") + (n.s ? " · " + n.s : "")));
+      } else if (n.s) {
+        b.append(el("span", "sub", n.s));
+      }
+      b.addEventListener("click", () => renderTheory(n.id));
+      sec.append(b);
+    });
+    m.append(sec);
   });
+
+  const kit = el("section", "card");
+  kit.append(el("h2", null, "Your progress — this file"));
+  kit.append(el("p", "lead", "It lives in this browser's local storage, keyed to this certification. A newer build opened with the same filename in the same folder keeps it; if the file moves or you switch browser, carry it with Save / Load below."));
+  const row2 = el("div", "row");
+  const exportBtn = el("button", "ghost", "Save my progress…"); exportBtn.type = "button";
+  exportBtn.addEventListener("click", exportProgress);
   const importBtn = el("button", "ghost", "Load progress…"); importBtn.type = "button";
   const fileInput = document.createElement("input");
   fileInput.type = "file"; fileInput.accept = "application/json,.json"; fileInput.style.display = "none";
-  fileInput.addEventListener("change", () => {
-    const f = fileInput.files && fileInput.files[0];
-    if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try {
-        const incoming = JSON.parse(String(rd.result || "{}"));
-        if (!incoming || typeof incoming.items !== "object") throw new Error("not a progress file");
-        let merged = 0, kept = 0;
-        for (const [id, it] of Object.entries(incoming.items)) {
-          if (!byId.has(id)) { kept++; continue; }          // question no longer in this build
-          const cur = S.items[id];
-          // Keep whichever record has more attempts; never lose a session.
-          if (!cur || (it.attempts || 0) > (cur.attempts || 0)) { S.items[id] = it; merged++; }
-        }
-        if (!S.probe?.done && incoming.probe?.done) S.probe = incoming.probe;
-        save(); renderPath();
-        alert("Loaded " + merged + " question record(s)." + (kept ? " " + kept + " referred to questions that are not in this build and were skipped." : ""));
-      } catch (e) {
-        alert("That file could not be read as a progress export: " + (e.message || e));
-      }
-    };
-    rd.readAsText(f);
-  });
-  row.append(exportBtn, importBtn, fileInput);
+  fileInput.addEventListener("change", () => { const f = fileInput.files && fileInput.files[0]; if (f) importProgress(f); });
+  importBtn.addEventListener("click", () => fileInput.click());
   const reset = el("button", "ghost", "Reset my progress"); reset.type = "button";
-  reset.addEventListener("click", () => { if (confirm("Clear everything this file remembers on this browser?")) { S = { items: {}, probe: { done: false, answered: 0, at: null }, runs: [] }; save(); renderPath(); } });
-  row.append(reset);
-  m.append(go);
-  setTabs("path");
+  reset.addEventListener("click", () => {
+    if (confirm("Clear everything this file remembers on this browser?")) {
+      S = { schema: SCHEMA, items: {}, probe: { done: false, answered: 0, at: null, runs: [] }, runs: [] };
+      save();
+      renderMap();
+    }
+  });
+  row2.append(exportBtn, importBtn, fileInput, reset);
+  kit.append(row2);
+  m.append(kit);
 }
 
-/* ── PROBE ─────────────────────────────────────────────────────────── */
+/* ── progress kit: one stable key, schema-versioned, merge on import ── */
+function exportProgress() {
+  const payload = { schema: SCHEMA, cert: DATA.cert, key: KEY, built: BUILD, exportedAt: new Date().toISOString(), items: S.items, probe: S.probe, runs: S.runs };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = DATA.cert.replace(/[^A-Za-z0-9]/g, "") + "-progress.json";
+  a.click();
+}
+function importProgress(f) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const incoming = JSON.parse(String(rd.result || "{}"));
+      if (!incoming || typeof incoming.items !== "object") throw new Error("not a progress file");
+      let merged = 0, kept = 0;
+      for (const [id, it] of Object.entries(incoming.items)) {
+        if (!byId.has(id)) { kept++; continue; }            // question no longer in this build
+        const cur = S.items[id];
+        // Keep whichever record has more attempts; never lose a session.
+        if (!cur || (it.attempts || 0) > (cur.attempts || 0)) { S.items[id] = it; merged++; }
+      }
+      if (incoming.probe) {
+        const runs = (S.probe.runs || []).concat(Array.isArray(incoming.probe.runs) ? incoming.probe.runs : []);
+        const seen = new Set();
+        S.probe.runs = runs.filter((r) => { const k = String(r && r.at); if (seen.has(k)) return false; seen.add(k); return true; })
+          .sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-10);
+        if (!S.probe.done && incoming.probe.done) {
+          S.probe.done = true;
+          S.probe.answered = incoming.probe.answered || 0;
+          S.probe.at = incoming.probe.at || null;
+        }
+      }
+      save();
+      renderMap();
+      alert("Loaded " + merged + " question record(s)." + (kept ? " " + kept + " referred to questions that are not in this build and were skipped." : ""));
+    } catch (e) {
+      alert("That file could not be read as a progress export: " + (e.message || e));
+    }
+  };
+  rd.readAsText(f);
+}
+
+/* ── PRIMING ───────────────────────────────────────────────────────── */
+function renderPrime() {
+  setRibbon("prime");
+  const m = $("#main"); m.replaceChildren();
+
+  const intro = el("section", "card");
+  intro.append(el("h2", null, "Priming — what to expect before you're asked"));
+  intro.append(el("p", "lead", "The shape of the exam first, then the discriminators each area uses — so the probe reads as patterns, not surprises. Read it once at the start; reopen it any time from the ribbon."));
+  m.append(intro);
+
+  const shape = el("section", "card");
+  shape.append(el("h2", null, "The shape of the exam"));
+  DATA.domains.forEach((d) => {
+    const p = el("p", "pintro");
+    const t = el("b", null, d.name + " · " + pct(d.w, 1) + "%");
+    p.append(t);
+    shape.append(p);
+    const chips = el("div");
+    DATA.nodes.filter((n) => n.d === d.id).forEach((n) => chips.append(el("span", "dchip", n.t)));
+    shape.append(chips);
+  });
+  m.append(shape);
+
+  DATA.domains.forEach((d) => {
+    const sec = el("section", "card");
+    sec.append(el("h2", null, d.name + " — discriminators to expect"));
+    const text = DATA.prime && DATA.prime.intros ? DATA.prime.intros[d.id] : null;
+    sec.append(el("p", "pintro", text || "What this area covers follows the official skill list; the rules below come from its verified questions."));
+    let any = false;
+    DATA.nodes.filter((n) => n.d === d.id).forEach((n) => {
+      const b = DATA.prime && DATA.prime.nodes ? DATA.prime.nodes[n.id] : null;
+      const rules = b && b.rules && b.rules.length ? b.rules : null;
+      const tells = b && b.tells && b.tells.length ? b.tells : null;
+      if (!rules && !tells) return;
+      any = true;
+      sec.append(el("div", "pnode", n.t));
+      const ul = el("ul", "pb");
+      (rules || tells).forEach((r) => ul.append(el("li", null, r)));
+      sec.append(ul);
+    });
+    if (!any) sec.append(el("p", "note", "No compiled rules yet for this area — it still gets probed."));
+    m.append(sec);
+  });
+
+  const note = el("section", "card");
+  note.append(el("p", "note", "How this screen is built: the area intros are authored once per certification (from the official skills outline); the rules are compiled automatically from the verified questions' own explanations. Nothing is generated at run time."));
+  m.append(note);
+}
+
+/* ── PROBE — 20 questions, all on one page ─────────────────────────── */
+let probeRun = null;
+function probeEntry() {
+  setRibbon("probe");
+  const m = $("#main"); m.replaceChildren();
+  const c = el("section", "card");
+  c.append(el("h2", null, "Calibration probe — 20 questions, all on one page"));
+  c.append(el("p", "lead", "Every area of the exam gets questions, so the run reads a floor and a ceiling per area. Unseen questions come first; run it whenever you want a fresh read. It takes about 20–30 minutes — starting is deliberate."));
+  c.append(el("p", "note", "Each answer reveals its discriminators right there: the tell, why the other options lose, and the rule. Miss one and the topic's theory opens below it. Answers count as real attempts."));
+  const row = el("div", "row"); row.style.marginTop = "12px";
+  const b = el("button", "primary", "Start the probe"); b.type = "button"; b.addEventListener("click", startProbe);
+  const back = el("button", "ghost", "Back to the map"); back.type = "button"; back.addEventListener("click", renderMap);
+  row.append(b, back);
+  c.append(row);
+  m.append(c);
+}
 function startProbe() {
-  const seen = new Set(Object.keys(S.items));
-  let pool = DATA.items.filter((q) => !seen.has(q.id));
-  if (pool.length < 20) pool = DATA.items.filter((q) => !seen.has(q.id)).concat(shuffle(DATA.items.filter((q) => seen.has(q.id))));
-  const items = shuffle(pool).slice(0, 20).map(withOrder);
-  run = { kind: "probe", items, idx: 0, answers: items.map((it) => initialSel(it)), checked: false, sel: [] };
-  renderQuestion();
+  const items = pickProbeSet(20);
+  probeRun = { at: new Date().toISOString(), items, st: {} };
+  items.forEach((it) => { probeRun.st[it.id] = { sel: initialSel(it), answered: false, ok: null, dk: false }; });
+  renderProbeSheet();
+}
+function renderProbeSheet() {
+  setRibbon("probe");
+  const m = $("#main"); m.replaceChildren();
+  const done = () => probeRun.items.filter((it) => probeRun.st[it.id].answered).length;
+  const top = el("div", "sheet-top");
+  const count = el("span", "note"); count.id = "probeCount"; count.style.marginTop = "0";
+  count.textContent = "Probe · 0 of " + probeRun.items.length + " answered";
+  top.append(count);
+  const row = el("div", "row");
+  const fin = el("button", "primary", "Finish & calibrate"); fin.type = "button";
+  fin.addEventListener("click", () => {
+    const d = done();
+    if (d < probeRun.items.length && !confirm("You answered " + d + " of " + probeRun.items.length + " — finish anyway?")) return;
+    finishProbe();
+  });
+  const back = el("button", "ghost", "Back to the map"); back.type = "button";
+  back.addEventListener("click", () => { if (confirm("Leave the probe? Answered questions are already saved as attempts.")) renderMap(); });
+  row.append(fin, back);
+  top.append(row);
+  m.append(top);
+  const upd = () => { count.textContent = "Probe · " + done() + " of " + probeRun.items.length + " answered"; };
+  probeRun.items.forEach((it, i) => {
+    const card = el("section", "qcard");
+    m.append(card);
+    paintProbeCard(card, it, i, upd);
+  });
+}
+function paintProbeCard(card, it, idx, upd) {
+  card.replaceChildren();
+  const st = probeRun.st[it.id];
+  card.classList.toggle("done", st.answered);
+  const qtop = el("div", "qtop");
+  qtop.append(el("span", null, "Question " + (idx + 1) + " of " + probeRun.items.length + " · " + domName(it.d)));
+  qtop.append(el("span", null, st.answered ? (st.ok ? "✓" : "✗") : (it.t === "multi" ? "select all that apply" : "one answer")));
+  card.append(qtop);
+  card.append(el("h2", "stem", it.s));
+  renderAnswerArea(card, it, st.sel, (next) => {
+    if (st.answered) return;
+    st.sel = next;
+    if (!isInteractive(it) && it.t !== "multi") { answerProbe(card, it, idx, upd); return; }
+    paintProbeCard(card, it, idx, upd);
+  }, st.answered, st.answered ? { right: it.a } : null);
+  if (!st.answered) {
+    const row = el("div", "row");
+    if (isInteractive(it) || it.t === "multi") {
+      const ck = el("button", "primary", "Check answer"); ck.type = "button"; ck.disabled = !isComplete(it, st.sel);
+      ck.addEventListener("click", () => answerProbe(card, it, idx, upd));
+      row.append(ck);
+    }
+    const dk = el("button", "ghost dk", "I don't know"); dk.type = "button";
+    dk.addEventListener("click", () => { st.dk = true; st.sel = []; answerProbe(card, it, idx, upd); });
+    row.append(dk);
+    card.append(row);
+  } else {
+    const ok = st.ok;
+    card.append(el("p", "verdict " + (ok ? "good" : "bad"), ok ? "Correct" : (st.dk ? "Marked as \u201cI don't know\u201d" : "Incorrect")));
+    card.append(el("p", "expl", "Answer: " + answerText(it) + (it.e ? "\n\n" + it.e : "")));
+    if (it.u) { const a = el("a", "src", "Source: " + it.u); a.href = it.u; a.target = "_blank"; a.rel = "noreferrer"; card.append(a); }
+    if (!ok) {
+      const det = document.createElement("details");
+      det.className = "theory";
+      det.open = true;
+      det.append(el("summary", null, "Theory — " + (nodeOf(it.n)?.t || it.n)));
+      const body = DATA.theory[nodeOf(it.n)?.a || it.n] || DATA.theory[it.n];
+      const div = el("div", "body");
+      div.innerHTML = body ? md(body) : "<p class='note'>No theory section is embedded for this topic.</p>";
+      det.append(div);
+      card.append(det);
+    } else {
+      const row = el("div", "row");
+      const th = el("button", "ghost", "Read the theory"); th.type = "button"; th.addEventListener("click", () => renderTheory(it.n));
+      const dr = el("button", "ghost", "Drill this topic"); dr.type = "button"; dr.addEventListener("click", () => startPractice(it.n));
+      row.append(th, dr);
+      card.append(row);
+    }
+  }
+}
+function answerProbe(card, it, idx, upd) {
+  const st = probeRun.st[it.id];
+  if (st.answered) return;
+  st.ok = grade(it, st.sel);
+  st.answered = true;
+  record(it, st.ok);            // committed as you answer — the same graded path as practice
+  paintProbeCard(card, it, idx, upd);
+  upd();
+}
+function finishProbe() {
+  const rows = probeRun.items.map((it) => ({ it, st: probeRun.st[it.id], ok: !!probeRun.st[it.id].ok }));
+  const answered = rows.filter((r) => r.st.answered);
+  const correct = answered.filter((r) => r.ok).length;
+  const byArea = {};
+  for (const r of answered) { const a = byArea[r.it.d] || (byArea[r.it.d] = { ok: 0, total: 0 }); a.total++; if (r.ok) a.ok++; }
+  pushProbeRun({ at: probeRun.at, total: answered.length, correct, byArea });
+  probeRun = null;
+  renderProbeSummary(rows, correct);
+}
+function renderProbeSummary(rows, correct) {
+  setRibbon("probe");
+  const m = $("#main"); m.replaceChildren();
+  const n = rows.filter((r) => r.st.answered).length;
+  const c = el("section", "card");
+  c.append(el("h2", null, "Calibration result"));
+  c.append(el("div", "big", pct(correct, n) + "%"));
+  c.append(el("p", "lead", correct + " of " + n + " correct. This is a map of where you are — the misses are the useful part."));
+  const t = el("table");
+  const hr = el("tr"); ["Section", "Correct", "Score"].forEach((h) => hr.append(el("th", null, h))); t.append(hr);
+  DATA.domains.forEach((d) => {
+    const rs = rows.filter((r) => r.it.d === d.id && r.st.answered);
+    if (!rs.length) return;
+    const ok = rs.filter((r) => r.ok).length;
+    const tr = el("tr"); tr.append(el("td", null, d.name), el("td", "num", ok + "/" + rs.length), el("td", "num", pct(ok, rs.length) + "%"));
+    t.append(tr);
+  });
+  c.append(t);
+  const misses = rows.filter((r) => r.st.answered && !r.ok);
+  if (misses.length) {
+    c.append(el("h3", null, "What missed (" + misses.length + ")"));
+    misses.forEach((r) => {
+      const box = el("div", "miss");
+      box.append(el("h2", "stem", r.it.s));
+      box.append(el("p", "verdict bad", "Correct: " + answerText(r.it) + (r.st.dk ? " · you: didn't know" : " · you: " + (r.st.sel.map((v) => labelFor(r.it, v)).join(", ") || "—"))));
+      if (r.it.e) box.append(el("p", "expl", r.it.e));
+      const row = el("div", "row");
+      const dr = el("button", "ghost", "Drill this topic"); dr.type = "button"; dr.addEventListener("click", () => startPractice(r.it.n));
+      const th = el("button", "ghost", "Read the theory"); th.type = "button"; th.addEventListener("click", () => renderTheory(r.it.n));
+      row.append(dr, th);
+      box.append(row);
+      c.append(box);
+    });
+  }
+  const row = el("div", "row"); row.style.marginTop = "16px";
+  const again = el("button", "primary", "Calibrate again"); again.type = "button"; again.addEventListener("click", startProbe);
+  const back = el("button", "ghost", "Back to the map"); back.type = "button"; back.addEventListener("click", renderMap);
+  row.append(again, back);
+  c.append(row);
+  m.append(c);
 }
 
 /* ── PRACTICE ──────────────────────────────────────────────────────── */
@@ -151,48 +415,18 @@ function startPractice(nodeFilter) {
   run = { kind: "practice", it, sel: initialSel(it), checked: false, nodeFilter };
   renderQuestion();
 }
-
-/* ── question rendering (probe + practice) ─────────────────────────── */
-let run = null;
 function renderQuestion() {
   const m = $("#main"); m.replaceChildren();
   const card = el("section", "card");
-  const isProbe = run.kind === "probe";
-  const it = isProbe ? run.items[run.idx] : run.it;
+  const it = run.it;
   const head = el("div", "qhead");
-  const left = el("span", null, isProbe
-    ? "Probe · question " + (run.idx + 1) + " of " + run.items.length + " · " + domName(it.d)
-    : domName(it.d) + " · " + (nodeOf(it.n)?.t || it.n));
-  head.append(left, el("span", null, it.t === "multi" ? "select all that apply" : "one answer"));
+  head.append(el("span", null, domName(it.d) + " · " + (nodeOf(it.n)?.t || it.n)), el("span", null, it.t === "multi" ? "select all that apply" : "one answer"));
   card.append(head);
   card.append(el("h2", "stem", it.s));
-
-  const sel = isProbe ? run.answers[run.idx] : run.sel;
-  const checked = !isProbe && run.checked;
-  const verdict = checked ? { right: it.a } : null;
-  renderAnswerArea(card, it, sel, (next) => {
-    if (isProbe) run.answers[run.idx] = next; else run.sel = next;
-    renderQuestion();
-  }, checked, verdict);
-
+  renderAnswerArea(card, it, run.sel, (next) => { run.sel = next; renderQuestion(); }, run.checked, run.checked ? { right: it.a } : null);
   const row = el("div", "row"); row.style.marginTop = "12px";
-  if (isProbe) {
-    const next = el("button", "primary", run.idx === run.items.length - 1 ? "Finish probe" : "Next →");
-    next.type = "button";
-    next.disabled = !isComplete(it, sel);
-    next.addEventListener("click", () => {
-      const cur = run.items[run.idx];
-      record(cur, grade(cur, run.answers[run.idx]));
-      if (run.idx === run.items.length - 1) { S.probe = { done: true, answered: run.items.length, at: new Date().toISOString() }; save(); run = null; renderPath(); }
-      else { run.idx++; renderQuestion(); }
-    });
-    const prev = el("button", "ghost", "← Previous"); prev.type = "button"; prev.disabled = run.idx === 0;
-    prev.addEventListener("click", () => { run.idx--; renderQuestion(); });
-    row.append(prev, next);
-    card.append(row);
-    card.append(el("p", "note", "The probe does not tell you whether you were right — that would turn a map into a test. Answers and explanations appear afterwards in Practice."));
-  } else if (!checked) {
-    const b = el("button", "primary", "Check answer"); b.type = "button"; b.disabled = !isComplete(it, sel);
+  if (!run.checked) {
+    const b = el("button", "primary", "Check answer"); b.type = "button"; b.disabled = !isComplete(it, run.sel);
     b.addEventListener("click", () => {
       run.ok = grade(it, run.sel);
       record(it, run.ok);
@@ -221,11 +455,10 @@ function renderQuestion() {
     if (why2) card.append(why2);
   }
   m.append(card);
-  setTabs(run.kind);
+  setRibbon("practice");
 }
 
 /* ── THEORY ────────────────────────────────────────────────────────── */
-let theoryNode = null;
 function renderTheory(nodeId) {
   theoryNode = nodeId || theoryNode || DATA.nodes[0].id;
   const m = $("#main"); m.replaceChildren();
@@ -259,7 +492,7 @@ function renderTheory(nodeId) {
   const row = el("div", "row"); row.style.marginTop = "14px"; row.append(drill);
   sec.append(row);
   m.append(sec);
-  setTabs("theory");
+  setRibbon("theory");
 }
 
 /* ── TEST ──────────────────────────────────────────────────────────── */
@@ -280,7 +513,7 @@ function testIntro() {
   card.append(row);
   card.append(el("p", "note", "Time scales with length: a full test is " + DATA.exam.size + " questions in " + DATA.exam.minutes + " minutes."));
   m.append(card);
-  setTabs("test");
+  setRibbon("test");
 }
 function startTest(n) {
   const chosen = shuffle(DATA.items).slice(0, Math.min(n, DATA.items.length)).map(withOrder);
@@ -319,7 +552,7 @@ function renderTest() {
   });
   card.append(pal);
   m.append(card);
-  setTabs("test");
+  setRibbon("test");
 }
 function finishTest(timedOut) {
   test.finished = true;
@@ -361,25 +594,7 @@ function finishTest(timedOut) {
   card.append(row);
   m.append(card);
   test.finished = false;
-  setTabs("test");
-}
-
-/* ── tabs ──────────────────────────────────────────────────────────── */
-const TABS = [["path", "Path"], ["practice", "Practice"], ["theory", "Theory"], ["test", "Test"]];
-function setTabs(active) {
-  const M = metrics();
-  const bar = $("#tabs"); bar.replaceChildren();
-  TABS.forEach(([id, label]) => {
-    const b = el("button", id === active ? "on" : "", label); b.type = "button";
-    if (id === "test" && M.coverage < DATA.target.coverage) { b.classList.add("off"); b.title = "Locked until " + pct(DATA.target.coverage, 1) + "% coverage"; }
-    b.addEventListener("click", () => {
-      if (id === "path") return renderPath();
-      if (id === "practice") return startPractice(null);
-      if (id === "theory") return renderTheory(theoryNode);
-      if (id === "test") { if (metrics().coverage < DATA.target.coverage) { renderPath(); alert("The test unlocks at " + pct(DATA.target.coverage, 1) + "% coverage — " + metrics().totalSeen + " of " + DATA.items.length + " questions seen so far."); return; } return testIntro(); }
-    });
-    bar.append(b);
-  });
+  setRibbon("test");
 }
 
 /* ── boot ──────────────────────────────────────────────────────────── */
@@ -389,8 +604,8 @@ $("#foot").innerHTML =
   "Built " + DATA.built + " from a verified bank: " + DATA.items.length + " of " + DATA.bankTotal + " items are gradeable here — only answers confirmed against official documentation are included" +
   (DATA.dropped ? ", and " + DATA.dropped + " were left out because they depend on an exhibit image this file does not carry" : "") + ".<br>" +
   "<b>The answers and the theory are inside this file.</b> Anyone can read them with a text editor, so treat it as a study coach and calibration tool, not a proctored exam.<br>" +
+  "Your progress lives in this browser's local storage under one stable key per certification; newer builds read it and migrate older data forward — open a new build with the <b>same filename in the same folder</b> and nothing is lost. " +
+  "If the file moves or you switch browser, use <b>Save my progress…</b> / <b>Load progress…</b> on the Map. " +
   "Readiness is blueprint-weighted accuracy over the questions you have attempted (domains you have not touched are excluded and the rest renormalised), and coverage is attempted ÷ total. " +
-  "Your progress lives in this browser's local storage — nothing leaves the machine. A newer build of this file reads the same storage " +
-  "when it is opened from the same place in the same browser; if you switch browser, or the file moves to a different path, use " +
-  "<b>Save my progress…</b> and <b>Load progress…</b> on the Path tab to carry it across. " + (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
-renderPath();
+  (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
+renderMap();

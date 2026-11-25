@@ -3,10 +3,17 @@
  * engine/scripts/build_coach.mjs, after the DATA block it reads. Kept as a real
  * file so it can be linted and driven by a DOM test (tests/coach-export.test.mjs)
  * instead of hiding inside a template literal.
+ *
+ * Storage: ONE key per cert ("cc_<CERT>_coach_v1") and a schema-versioned payload.
+ * The key never changes — a newer build reads what older builds wrote and migrates
+ * it forward. Unknown top-level fields are preserved on save, so this build does
+ * not destroy what a newer one saved.
  */
 const $ = (s, r = document) => r.querySelector(s);
 const el = (t, cls, txt) => { const n = document.createElement(t); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 const KEY = "cc_" + DATA.cert + "_coach_v1";
+const SCHEMA = 2;
+const BUILD = DATA.built;
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -17,16 +24,39 @@ const nodeOf = (id) => DATA.nodes.find((n) => n.id === id);
 const byId = new Map(DATA.items.map((q) => [q.id, q]));
 const withOrder = (it) => Object.assign({}, it, { o: shuffle(it.o) });
 
-/* ── state ─────────────────────────────────────────────────────────── */
+/* ── state (schema-versioned; migrates forward, never sideways) ─────── */
+const MANAGED_KEYS = ["schema", "built", "cert", "items", "probe", "runs"];
+let EXTRA = {};          // unknown top-level fields found on disk — preserved on save
+let CARRY = null;        // set when this build booted over data from an older one
 function load() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (raw && raw.items) return raw;
-  } catch {}
-  return { items: {}, probe: { done: false, answered: 0, at: null }, runs: [] };
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  let s;
+  if (raw && typeof raw === "object" && raw.items && typeof raw.items === "object") {
+    s = raw;
+    for (const k of Object.keys(raw)) if (!MANAGED_KEYS.includes(k)) EXTRA[k] = raw[k];
+    if (Object.keys(raw.items).length > 0 && raw.built !== BUILD) CARRY = raw.built || "an earlier build";
+    if (!s.schema) s.schema = 1;
+    // Forward migrations go here, chained oldest → newest. v1 → v2 is identity
+    // (the shape {items, probe, runs} already matched); v2 stamps schema + built.
+    if (s.schema < SCHEMA) s.schema = SCHEMA;
+  } else {
+    s = { schema: SCHEMA, items: {}, probe: { done: false, answered: 0, at: null, runs: [] }, runs: [] };
+  }
+  s.probe = Object.assign({ done: false, answered: 0, at: null, runs: [] }, s.probe || {});
+  if (!Array.isArray(s.probe.runs)) s.probe.runs = [];
+  if (!Array.isArray(s.runs)) s.runs = [];
+  return s;
 }
 let S = load();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const save = () => {
+  try {
+    S.schema = Math.max(Number(S.schema) || 0, SCHEMA);
+    S.built = BUILD;
+    S.cert = DATA.cert;
+    localStorage.setItem(KEY, JSON.stringify(Object.assign({}, EXTRA, S)));
+  } catch {}
+};
 const rec = (id) => S.items[id] || (S.items[id] = { box: 0, attempts: 0, correct: 0, wrong: 0, due: null, last: null, seen: null });
 const INTERVALS = { 0: 1, 1: 1, 2: 3, 3: 14 };
 
@@ -202,6 +232,43 @@ function record(it, ok) {
   save();
 }
 
+/* ── probe history ──────────────────────────────────────────────────── */
+function pushProbeRun(run) {
+  S.probe.runs = (S.probe.runs || []).concat([run]).slice(-10);
+  S.probe.done = true;
+  S.probe.answered = run.total;
+  S.probe.at = run.at || new Date().toISOString();
+  save();
+}
+
+/* ── probe selection: every domain represented (a floor/ceiling read per
+ * area), unseen first, then least-recently-seen; blueprint weight decides
+ * which domains get the extra slots. Deterministic rules, no model. ──── */
+function pickProbeSet(n = 20) {
+  const total = Math.min(n, DATA.items.length);
+  const doms = DATA.domains.map((d) => d.id);
+  const quota = {};
+  const base = Math.floor(total / Math.max(1, doms.length));
+  let rem = total - base * doms.length;
+  doms.forEach((id) => { quota[id] = base; });
+  const byWeight = DATA.domains.slice().sort((a, b) => (b.w - a.w) || String(a.id).localeCompare(String(b.id)));
+  for (let i = 0; i < rem; i++) quota[byWeight[i % byWeight.length].id]++;
+  const picked = [];
+  for (const id of doms) {
+    const pool = DATA.items.filter((q) => q.d === id);
+    const unseen = pool.filter((q) => !((S.items[q.id]?.attempts || 0) > 0));
+    const order = unseen.length
+      ? shuffle(unseen)
+      : shuffle(pool).sort((a, b) => ((S.items[a.id]?.seen || 0) - (S.items[b.id]?.seen || 0)));
+    picked.push(...order.slice(0, quota[id]));
+  }
+  if (picked.length < total) {
+    const have = new Set(picked.map((q) => q.id));
+    picked.push(...shuffle(DATA.items.filter((q) => !have.has(q.id))).slice(0, total - picked.length));
+  }
+  return picked.slice(0, total).map(withOrder);
+}
+
 /* ── metrics: blueprint-weighted accuracy + coverage ───────────────── */
 function metrics() {
   const per = DATA.domains.map((d) => {
@@ -235,6 +302,45 @@ function metrics() {
              accuracy: seen.length ? right.length / seen.length : null };
   }).filter((n) => n.seen > 0 && n.accuracy < 0.7).sort((a, b) => a.accuracy - b.accuracy);
   return { per, totalSeen, coverage, readiness, weakNodes, retention };
+}
+
+/* ── per-node stats for the map ─────────────────────────────────────── */
+function nodeStats() {
+  return DATA.nodes.map((n) => {
+    const its = DATA.items.filter((q) => q.n === n.id);
+    const seen = its.filter((q) => (S.items[q.id]?.attempts || 0) > 0);
+    const right = seen.filter((q) => S.items[q.id]?.last === true);
+    const due = its.filter((q) => { const r = S.items[q.id]; return r?.due && Date.parse(r.due) <= Date.now(); }).length;
+    let lastSeen = 0, lastOk = null;
+    for (const q of seen) {
+      const r = S.items[q.id];
+      if ((r?.seen || 0) > lastSeen) { lastSeen = r.seen || 0; lastOk = !!r.last; }
+    }
+    return { id: n.id, title: n.t, domain: n.d, total: its.length, seen: seen.length,
+             accuracy: seen.length ? right.length / seen.length : null, due, lastSeen, lastOk };
+  });
+}
+
+/* ── dependency layers: foundations first ("axiom up") ──────────────── */
+let __layers = null;
+function nodeLayers() {
+  if (__layers) return __layers;
+  const nodeById = new Map(DATA.nodes.map((n) => [n.id, n]));
+  const memo = {};
+  const depth = (id, guard) => {
+    if (memo[id] != null) return memo[id];
+    guard = guard || new Set();
+    if (guard.has(id)) return 0;                       // cycle guard; broken data must not hang the page
+    guard.add(id);
+    const n = nodeById.get(id);
+    let d = 0;
+    for (const p of (n?.p || [])) d = Math.max(d, 1 + depth(p, new Set(guard)));
+    memo[id] = d;
+    return d;
+  };
+  DATA.nodes.forEach((n) => depth(n.id));
+  __layers = memo;
+  return memo;
 }
 
 /* ── minimal markdown → HTML (headings, bold, code, links, lists, tables) ── */
