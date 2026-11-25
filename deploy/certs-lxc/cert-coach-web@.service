@@ -1,0 +1,22 @@
+[Unit]
+Description=cert-coach web console (%i) on certs.pablolujan.com
+Documentation=file:/opt/cert-coach/deploy/certs-lxc/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cert
+Group=cert
+WorkingDirectory=/opt/cert-coach
+# One console per workspace: the server refuses to start while another instance holds
+# <workspace>/.cert-coach/web.lock, so exactly one cert-coach-web@<CERT> runs at a time
+# and the port stays 8920 — the Cloudflare tunnel target never moves. Switch with
+# deploy/certs-lxc/use-cert.sh <CERT>.
+EnvironmentFile=/etc/cert-coach/%i.env
+ExecStart=/usr/local/bin/node /opt/cert-coach/web/server/main.mjs --cert %i --workspace /opt/cert-coach --port 8920 --host 0.0.0.0 --no-open
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
