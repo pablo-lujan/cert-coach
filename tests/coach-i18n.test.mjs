@@ -40,19 +40,43 @@ const targets = fs.readdirSync(ROOT, { withFileTypes: true })
 assert.ok(targets.length > 0, "no workspace carries an overlay — did <CERT>/i18n/<lang>.json get deleted?");
 
 function build(cert, lang) {
+  return buildDir(cert, lang).html;
+}
+/** Build into a fresh dir and return the emitted files, so a test can see the whole
+ *  set (a bank that needs pictures ships as the daily file + a companion). */
+function buildDir(cert, lang) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), `coach-i18n-${cert}-`));
   const args = [path.join(ROOT, "engine/scripts/build_coach.mjs"), cert, out];
   if (lang) args.push("--lang", lang);
   execFileSync(process.execPath, args, { cwd: ROOT, stdio: "pipe" });
-  return fs.readFileSync(path.join(out, `${cert}-coach${lang ? "." + lang : ""}.html`), "utf8");
+  const files = fs.readdirSync(out).filter((f) => f.endsWith(".html"));
+  const mainName = `${cert}-coach${lang ? "." + lang : ""}.html`;
+  return {
+    dir: out,
+    files,
+    mainName,
+    html: fs.readFileSync(path.join(out, mainName), "utf8"),
+  };
 }
+const dataOf = (html) => JSON.parse(html.match(/^const DATA = (.*);$/m)[1]);
 
+const forEachTarget = [];
 for (const { cert, lang } of targets) {
   const overlay = JSON.parse(fs.readFileSync(path.join(ROOT, cert, "i18n", `${lang}.json`), "utf8"));
-  const html = build(cert, lang);
-  const DATA = JSON.parse(html.match(/^const DATA = (.*);$/m)[1]);
+  const builtDir = buildDir(cert, lang);
+  const html = builtDir.html;
+  const DATA = dataOf(html);
   const tr = overlay.ui || {};
+  const enDir = buildDir(cert, null);
+  forEachTarget.push({
+    cert, lang, overlay, builtDir, html, DATA, tr,
+    enData: dataOf(enDir.html),
+    // Every file the English build emitted, together: the whole buildable set.
+    enTotalItems: enDir.files.reduce((a, f) => a + dataOf(fs.readFileSync(path.join(enDir.dir, f), "utf8")).items.length, 0),
+  });
+}
 
+for (const { cert, lang, overlay, builtDir, html, DATA, tr, enData, enTotalItems } of forEachTarget) {
   test(`${cert}/${lang}: one file, declares the language, and carries the overlay as data`, () => {
     for (const token of ["@@CSS@@", "@@APP@@", "@@DATA@@", "@@CERT@@", "@@TITLE@@"]) {
       assert.ok(!html.includes(token), `unreplaced token ${token}`);
@@ -68,8 +92,8 @@ for (const { cert, lang } of targets) {
   });
 
   test(`${cert}/${lang}: the same bank as the English build, every item translated`, () => {
-    const en = JSON.parse(build(cert, null).match(/^const DATA = (.*);$/m)[1]);
-    assert.equal(DATA.items.length, en.items.length, "a language build must not lose items");
+    assert.equal(DATA.items.length, enData.items.length, "a language build must not lose items");
+    assert.equal(enData.items.length, DATA.items.length, "the English build must carry the same items");
     const gaps = DATA.items.filter((it) => !it.s || !it.e || it.o.some((o) => !o.x));
     assert.equal(gaps.length, 0, `${gaps.length} item(s) still English, e.g. ${gaps.slice(0, 3).map((g) => g.id).join(", ")}`);
     assert.equal(DATA.nodes.filter((n) => !n.t).length, 0, "a concept title is untranslated");
@@ -92,7 +116,26 @@ for (const { cert, lang } of targets) {
     }
     assert.ok(rendered.includes(String(overlay.html.note).slice(0, 20)), "the machine-draft disclosure is rendered");
 
-    const en = JSON.parse(build(cert, null).match(/^const DATA = (.*);$/m)[1]);
-    assert.equal(en.lang, undefined, "the English build must not be localised");
+    assert.equal(enData.lang, undefined, "the English build must not be localised");
+  });
+
+  test(`${cert}/${lang}: the picture questions travel in a companion file`, () => {
+    const mainName = builtDir.mainName;
+    const companionName = builtDir.files.find((f) => f.includes(".exhibits"));
+    if (!companionName) {
+      assert.ok(!DATA.companion, "no companion file was built, so the page must not advertise one");
+      assert.ok(DATA.items.every((it) => !it.g), "no companion, so no picture may ride in the daily file");
+      return;
+    }
+    const C = dataOf(fs.readFileSync(path.join(builtDir.dir, companionName), "utf8"));
+    assert.equal(DATA.companion.file, companionName, "the page names the companion it was built with");
+    assert.equal(C.companionOf, mainName, "the companion names the file it belongs to");
+    assert.equal(DATA.companion.count, C.items.length, "the advertised count is the companion's item count");
+    assert.ok(C.storeSuffix, "the companion must not share the daily file's progress key");
+    assert.ok(C.items.length > 0 && C.items.every((it) => it.g && it.g.length), "every companion item carries its image inside the file");
+    assert.ok(DATA.items.every((it) => !it.g), "no picture rides in the daily file");
+    assert.equal(DATA.items.length + C.items.length, enTotalItems, "the two files together are the whole bank's buildable set");
+    const gaps = C.items.filter((it) => !it.s || !it.e || it.o.some((o) => !o.x));
+    assert.equal(gaps.length, 0, `${gaps.length} companion item(s) still English`);
   });
 }

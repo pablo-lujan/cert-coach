@@ -32,13 +32,10 @@ playwright-report/
 cert-coach-*.zip
 
 # generated artifacts (standalone builds, bundles)
-# Build output stays out of git — except the standalones the owner shares by hand:
-# dist/*-coach.html is the tester-facing single-file page (plan 2026-11-25), in the
-# languages it was built in (a language build is <CERT>-coach.<lang>.html).
+# Build output is NEVER committed: git carries the source, not the artefacts. The
+# single-file standalones are produced by engine/scripts/build_coach.mjs and handed
+# out from the downloads page on the box (certs.pablolujan.com).
 dist/*
-!dist/DATABRICKSDA-coach.html
-!dist/PL300-coach.html
-!dist/PL300-coach.es.html
 
 # local repair backups and one-off archives — never committed
 *.bak-*

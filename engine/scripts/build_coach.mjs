@@ -92,7 +92,7 @@ const TYPE = (q) => {
   if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen"].includes(t)) return t;
   return (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq";
 };
-const items = usable.map((q) => {
+const itemPayload = (q, imgs) => {
   const t = TYPE(q);
   const base = {
     id: q.id,
@@ -105,9 +105,10 @@ const items = usable.map((q) => {
     e: String(q.explanation || "").trim(),
     u: String(q.verification?.source_url || ""),
   };
-  // Exhibit images, inlined. `hasLocalImage` above decided whether the item may ship;
-  // this is what the page actually renders.
-  const imgs = localImages(q);
+  // Exhibit images, inlined. An item that needs a picture goes to the COMPANION file,
+  // which is built with its own copies: a page opened from disk cannot read a file
+  // next to it (file:// has no CORS), so the pictures must travel with the page that
+  // shows them — and the daily file stays small because they travel apart.
   if (imgs.length) base.g = imgs;
   // Interactive extras, only when the item actually uses them.
   if (t === "dropdown" && Array.isArray(q.blanks) && q.blanks.length) {
@@ -120,7 +121,13 @@ const items = usable.map((q) => {
     base.actions = (q.actions || []).map(String);
   }
   return base;
-});
+};
+
+/* Read each item's images once, then split. Text-only items stay in the file the
+ * learner opens every day; picture items go to the companion. */
+const imgsFor = new Map(usable.map((q) => [q.id, localImages(q)]));
+const textItems = usable.filter((q) => !imgsFor.get(q.id).length);
+const pictureItems = usable.filter((q) => imgsFor.get(q.id).length);
 
 const nodes = (dag.nodes || []).map((n) => ({
   id: n.id,
@@ -158,14 +165,14 @@ for (const n of nodes) {
 const prime = buildPrime({ items: usable, nodes: dag.nodes || [], primingMd });
 const primeRules = Object.values(prime.nodes).reduce((a, b) => a + b.rules.length, 0);
 
-const payload = {
+/* ── the shared payload: everything that does not depend on which items a file carries ── */
+const COMMON = {
   cert: meta.code || cert,
   title: meta.title || cert,
   vendor: meta.vendor || "",
   exam: { minutes: Number(exam.minutes) || 100, pass: Number(exam.passing_score) || null, scale: Number(exam.score_scale) || null, size: examSize },
   domains,
   nodes,
-  items,
   theory: sections,
   blueprint,
   prime,
@@ -175,52 +182,29 @@ const payload = {
   bankTotal: bank.length,
 };
 
-/* ── language overlay: a translation DRAFT, merged as data ──────────── */
+/* ── language overlay: a translation DRAFT, merged as data ────────────
+ * The shared parts (areas, concepts, theory, priming) are translated ONCE, here.
+ * The items are per file, so they are merged inside emit(). */
+let overlay = null;
 if (lang !== "en") {
   const i18nPath = path.join(dir, "i18n", lang + ".json");
   if (!fs.existsSync(i18nPath)) throw new Error(`build_coach: --lang ${lang} but ${path.relative(process.cwd(), i18nPath)} does not exist (run engine/tools/authoring/translate_draft.mjs)`);
-  const ov = JSON.parse(read(i18nPath));
-  payload.lang = lang;
-  payload.ui = ov.ui || {};
-  payload.uiRules = ov.uiRules || [];
-  payload.html = ov.html || {};
-  // The footer is injected as HTML, so a placeholder written with angle brackets
-  // would be swallowed as an unknown tag. The overlay uses {tokens}; the build
-  // substitutes the real numbers, exactly like the English footer states them.
-  if (payload.html.foot) {
-    const vars = {
-      built: payload.built, n: payload.items.length, total: payload.bankTotal,
-      bankTotal: payload.bankTotal, dropped: payload.dropped, vendor: payload.vendor,
-      pass: payload.exam.pass ?? "", scale: payload.exam.scale ?? "",
-    };
-    payload.html.foot = payload.html.foot.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
-  }
-  // A translated edition must say, in its own language, that it is a machine draft.
-  // The sentence lives in the overlay (data), never hard-coded per language here.
-  if (payload.html.foot && payload.html.note) payload.html.foot = payload.html.foot + " " + payload.html.note;
-  const miss = { domains: 0, nodes: 0, items: 0, theory: 0, prime: 0 };
-  for (const d of payload.domains) { const t = ov.domains && ov.domains[d.id]; if (t) d.name = t; else miss.domains++; }
-  for (const n of payload.nodes) { const t = ov.nodes && ov.nodes[n.id]; if (t) { if (t.t) n.t = t.t; if (t.s) n.s = t.s; } else miss.nodes++; }
-  for (const it of payload.items) {
-    const t = ov.items && ov.items[it.id];
-    if (!t) { miss.items++; continue; }
-    if (t.s) it.s = t.s;
-    if (t.e) it.e = t.e;
-    if (t.o) for (const o of it.o) if (t.o[o.v]) o.x = t.o[o.v];
-    if (t.bl) it.bl = t.bl;
-    if (t.tg) it.tg = t.tg;
-  }
-  for (const k of Object.keys(payload.theory)) { const t = ov.theory && ov.theory[k]; if (t) payload.theory[k] = t; else miss.theory++; }
-  if (ov.prime) {
-    for (const d of Object.keys(payload.prime.intros || {})) { const t = ov.prime.intros && ov.prime.intros[d]; if (t) payload.prime.intros[d] = t; else miss.prime++; }
-    for (const nid of Object.keys(payload.prime.nodes || {})) {
-      const t = ov.prime.nodes && ov.prime.nodes[nid];
-      if (t && Array.isArray(t.rules)) payload.prime.nodes[nid].rules = t.rules; else miss.prime++;
+  overlay = JSON.parse(read(i18nPath));
+  COMMON.lang = lang;
+  COMMON.ui = overlay.ui || {};
+  COMMON.uiRules = overlay.uiRules || [];
+  const miss = { domains: 0, nodes: 0, theory: 0, prime: 0 };
+  for (const d of COMMON.domains) { const t = overlay.domains && overlay.domains[d.id]; if (t) d.name = t; else miss.domains++; }
+  for (const n of COMMON.nodes) { const t = overlay.nodes && overlay.nodes[n.id]; if (t) { if (t.t) n.t = t.t; if (t.s) n.s = t.s; } else miss.nodes++; }
+  for (const k of Object.keys(COMMON.theory)) { const t = overlay.theory && overlay.theory[k]; if (t) COMMON.theory[k] = t; else miss.theory++; }
+  if (overlay.prime) {
+    for (const d of Object.keys(COMMON.prime.intros || {})) { const t = overlay.prime.intros && overlay.prime.intros[d]; if (t) COMMON.prime.intros[d] = t; else miss.prime++; }
+    for (const nid of Object.keys(COMMON.prime.nodes || {})) {
+      const t = overlay.prime.nodes && overlay.prime.nodes[nid];
+      if (t && Array.isArray(t.rules)) COMMON.prime.nodes[nid].rules = t.rules; else miss.prime++;
     }
   }
-  payload.uiUntranslated = Object.values(payload.ui).length;
-  const gaps = Object.entries(miss).filter(([, v]) => v > 0).map(([k, v]) => k + ":" + v).join(" ") || "none";
-  console.log(`lang ${lang} — content gaps: ${gaps} · overlay ui strings: ${Object.keys(payload.ui).length} · html blocks: ${Object.keys(payload.html).length}`);
+  COMMON.sharedGaps = miss;
 }
 
 /* ── read the page assets (real files, not string literals) ─────────── */
@@ -234,32 +218,71 @@ const shell = asset("shell.html");
 const css = asset("app.css");
 const app = [asset("app.js"), asset("app-views.js")].join("\n");
 
-/* ── assemble: data block + assets into the shell ───────────────────── */
-const html = shell
-  .replace("@@CSS@@", () => css)
-  .replace('<html lang="en">', `<html lang="${lang}">`)
-  .replaceAll("@@CERT@@", payload.cert)
-  .replaceAll("@@TITLE@@", payload.title)
-  .replace("@@DATA@@", () => "const DATA = " + JSON.stringify(payload) + ";")
-  .replace("@@APP@@", () => app.replace(/\n+$/, ""))
-  .trimEnd() + "\n";
-
-for (const token of ["@@CSS@@", "@@CERT@@", "@@TITLE@@", "@@DATA@@", "@@APP@@"]) {
-  if (html.includes(token)) throw new Error("build_coach: unreplaced token " + token + " in the shell");
-}
-
+/* ── emit one page ──────────────────────────────────────────────────── */
 fs.mkdirSync(outDir, { recursive: true });
-const outFile = path.join(outDir, cert + "-coach" + (lang === "en" ? "" : "." + lang) + ".html");
-// Guard: the emitted page is still one big string, so parse its <script> before
-// writing. A syntax error must fail the build instead of shipping a blank page.
-{
-  const open = html.indexOf("<script>");
-  const close = html.lastIndexOf("</script>");
-  if (open < 0 || close < 0) throw new Error("build_coach: no <script> block found");
-  try { new Function(html.slice(open + 8, close)); }
-  catch (e) { throw new Error("build_coach: generated script has a syntax error -> " + e.message); }
+function emit(list, fileName, extra = {}) {
+  const payload = Object.assign({}, COMMON, { items: list.map((q) => itemPayload(q, imgsFor.get(q.id) || [])) }, extra);
+  if (overlay) {
+    const miss = Object.assign({}, COMMON.sharedGaps, { items: 0 });
+    for (const it of payload.items) {
+      const t = overlay.items && overlay.items[it.id];
+      if (!t) { miss.items++; continue; }
+      if (t.s) it.s = t.s;
+      if (t.e) it.e = t.e;
+      if (t.o) for (const o of it.o) if (t.o[o.v]) o.x = t.o[o.v];
+      if (t.bl) it.bl = t.bl;
+      if (t.tg) it.tg = t.tg;
+    }
+    // The footer is injected as HTML and counts THIS file's items, so its {tokens}
+    // are substituted here, per file, not once for the batch.
+    const vars = {
+      built: payload.built, n: payload.items.length, total: payload.bankTotal,
+      bankTotal: payload.bankTotal, dropped: payload.dropped, vendor: payload.vendor,
+      pass: payload.exam.pass ?? "", scale: payload.exam.scale ?? "",
+    };
+    let foot = String((overlay.html && overlay.html.foot) || "").replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+    if (foot && overlay.html && overlay.html.note) foot = foot + " " + overlay.html.note;
+    payload.html = foot ? { foot, note: (overlay.html && overlay.html.note) || "" } : (overlay.html || {});
+    const gaps = Object.entries(miss).filter(([, v]) => v > 0).map(([k, v]) => k + ":" + v).join(" ") || "none";
+    console.log(`${fileName} [${lang}] — content gaps: ${gaps}`);
+  }
+
+  const html = shell
+    .replace("@@CSS@@", () => css)
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replaceAll("@@CERT@@", payload.cert)
+    .replaceAll("@@TITLE@@", payload.title)
+    .replace("@@DATA@@", () => "const DATA = " + JSON.stringify(payload) + ";")
+    .replace("@@APP@@", () => app.replace(/\n+$/, ""))
+    .trimEnd() + "\n";
+
+  for (const token of ["@@CSS@@", "@@CERT@@", "@@TITLE@@", "@@DATA@@", "@@APP@@"]) {
+    if (html.includes(token)) throw new Error("build_coach: unreplaced token " + token + " in the shell");
+  }
+  // Guard: the emitted page is still one big string, so parse its <script> before
+  // writing. A syntax error must fail the build instead of shipping a blank page.
+  {
+    const open = html.indexOf("<script>");
+    const close = html.lastIndexOf("</script>");
+    if (open < 0 || close < 0) throw new Error("build_coach: no <script> block found");
+    try { new Function(html.slice(open + 8, close)); }
+    catch (e) { throw new Error("build_coach: generated script has a syntax error -> " + e.message); }
+  }
+  const outFile = path.join(outDir, fileName);
+  fs.writeFileSync(outFile, html, "utf8");
+  const kb = Math.round(fs.statSync(outFile).size / 1024);
+  console.log("  items: " + payload.items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length + " · priming rules: " + primeRules);
+  console.log("  wrote " + outFile + " (" + kb + " KB)");
+  return { file: fileName, items: payload.items.length, kb, hasImages: list.some((q) => (imgsFor.get(q.id) || []).length) };
 }
-fs.writeFileSync(outFile, html, "utf8");
-const kb = Math.round(fs.statSync(outFile).size / 1024);
-console.log("items: " + items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length + " · priming rules: " + primeRules);
-console.log("wrote " + outFile + " (" + kb + " KB)");
+
+/* ── one file, or two when the bank needs pictures ──────────────────── */
+const suffix = lang === "en" ? "" : "." + lang;
+const mainName = cert + "-coach" + suffix + ".html";
+const exhibitsName = cert + "-coach.exhibits" + suffix + ".html";
+const emitted = [];
+emitted.push(emit(textItems, mainName, pictureItems.length ? { companion: { file: exhibitsName, count: pictureItems.length } } : {}));
+if (pictureItems.length) {
+  emitted.push(emit(pictureItems, exhibitsName, { companionOf: mainName, storeSuffix: ".exhibits" }));
+}
+if (process.env.CERT_COACH_BUILD_JSON) fs.writeFileSync(process.env.CERT_COACH_BUILD_JSON, JSON.stringify(emitted, null, 2) + "\n", "utf8");

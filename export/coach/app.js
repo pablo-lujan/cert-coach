@@ -32,7 +32,7 @@ const localize = (s) => {
 };
 const localizeHtml = (key) => (DATA.lang === "es" && DATA.html && DATA.html[key]) ? DATA.html[key] : "";
 const el = (t, cls, txt) => { const n = document.createElement(t); if (cls) n.className = cls; if (txt != null) n.textContent = localize(txt); return n; };
-const KEY = "cc_" + DATA.cert + "_coach_v1";
+const KEY = "cc_" + DATA.cert + "_coach_v1" + (DATA.storeSuffix || "");
 const SCHEMA = 2;
 const BUILD = DATA.built;
 const clone = (o) => JSON.parse(JSON.stringify(o));

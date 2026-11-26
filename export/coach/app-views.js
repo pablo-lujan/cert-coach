@@ -154,7 +154,7 @@ function exportProgress() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = DATA.cert.replace(/[^A-Za-z0-9]/g, "") + "-progress.json";
+  a.download = DATA.cert.replace(/[^A-Za-z0-9]/g, "") + (DATA.storeSuffix || "").replace(".", "-") + "-progress.json";
   a.click();
 }
 function importProgress(f) {
@@ -637,4 +637,15 @@ $("#foot").innerHTML = localizeHtml("foot") || (
   "If the file moves or you switch browser, use <b>Save my progress…</b> / <b>Load progress…</b> on the Map. " +
   "Readiness is blueprint-weighted accuracy over the questions you have attempted (domains you have not touched are excluded and the rest renormalised), and coverage is attempted ÷ total. " +
   (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.");
+// A bank that needs exhibit images ships as two files: the daily page and a companion
+// carrying the picture questions with their pictures inside. Say which one this is and
+// where the other went, in the page's own language.
+if (DATA.companion || DATA.companionOf) {
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = DATA.companion
+    ? localize(DATA.companion.count + " questions need an exhibit image and travel in " + DATA.companion.file + ".")
+    : localize("This is the companion file: it carries the questions that need an exhibit image.");
+  $("#foot").append(p);
+}
 renderMap();
