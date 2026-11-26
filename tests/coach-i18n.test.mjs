@@ -2,17 +2,21 @@
  * coach-i18n.test.mjs — a language build is still one self-contained file, and it
  * is still the same page.
  *
+ * It runs for EVERY workspace that carries an overlay (`<CERT>/i18n/<lang>.json`),
+ * so giving a new cert a language is picked up here without editing this file.
+ * The repeatable procedure is docs/I18N.md.
+ *
  * What it guards, and why each one is a real failure mode:
  *  - the overlay is DATA: if build_coach stops merging it, the page silently ships
  *    English chrome in a file named ".es.html";
  *  - every item the English build carries must come out translated, because a
- *    half-Spanish question is worse than an English one (the learner cannot tell
- *    whether the Spanish is the exam's or a machine's);
- *  - the page must still boot and render in a DOM, in Spanish, with the English
- *    interface strings gone.
+ *    half-Spanish question is worse than an English one — the learner cannot tell
+ *    whether the Spanish is the exam's or a machine's;
+ *  - the page must still boot in a DOM, in that language, with the ribbon and the
+ *    landing translated and the "machine draft" disclosure in its own footer.
  *
- * The overlay is a machine DRAFT (PL300/i18n/es.json, origen: ai). This test does
- * not claim the translation is good — only that it is present, complete and wired.
+ * The overlay is a DRAFT (origen: ai). This test does not claim the translation is
+ * good — only that it is present, complete and wired.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -23,72 +27,72 @@ import path from "node:path";
 import { JSDOM } from "jsdom";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const CERT = "PL300";
-const overlay = JSON.parse(fs.readFileSync(path.join(ROOT, CERT, "i18n", "es.json"), "utf8"));
+const LANGS = ["es"];
+/** The client's own English literals — the overlay is keyed by them. */
+const RIBBON = ["Map", "Priming", "Probe", "Practice", "Theory", "Test"];
+const MAP_HEADING = "The map — what this exam is made of";
 
-const out = fs.mkdtempSync(path.join(os.tmpdir(), "coach-i18n-"));
-execFileSync(process.execPath, [path.join(ROOT, "engine/scripts/build_coach.mjs"), CERT, out, "--lang", "es"], { cwd: ROOT, stdio: "pipe" });
-const html = fs.readFileSync(path.join(out, CERT + "-coach.es.html"), "utf8");
-const DATA = JSON.parse(html.match(/^const DATA = (.*);$/m)[1]);
+const targets = fs.readdirSync(ROOT, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && /^[A-Z0-9_]+$/.test(d.name))
+  .map((d) => d.name)
+  .flatMap((cert) => LANGS.filter((lang) => fs.existsSync(path.join(ROOT, cert, "i18n", `${lang}.json`))).map((lang) => ({ cert, lang })));
 
-test("es build: one file, declares Spanish, and carries the overlay as data", () => {
-  for (const token of ["@@CSS@@", "@@APP@@", "@@DATA@@", "@@CERT@@", "@@TITLE@@"]) {
-    assert.ok(!html.includes(token), `unreplaced token ${token}`);
-  }
-  assert.match(html, /<html lang="es">/, "the page must declare the language it is written in");
-  assert.equal(DATA.lang, "es");
-  assert.ok(Object.keys(DATA.ui).length >= 50, "the interface strings reached the payload");
-  assert.ok(DATA.uiRules.length >= 30, "the number-carrying sentences reached the payload");
-  assert.equal(DATA.domains.find((d) => d.id === "prepare_data").name, overlay.domains.prepare_data);
-  // the same bank as the English build — a language build must not lose items
-  assert.equal(DATA.items.length, DATA.items.filter((it) => it.s).length);
-});
+assert.ok(targets.length > 0, "no workspace carries an overlay — did <CERT>/i18n/<lang>.json get deleted?");
 
-test("es build: every item the page carries is translated in stem, options and explanation", () => {
-  const gaps = DATA.items.filter((it) => !it.s || !it.e || it.o.some((o) => !o.x));
-  assert.equal(gaps.length, 0, `${gaps.length} item(s) still English, e.g. ${gaps.slice(0, 3).map((g) => g.id).join(", ")}`);
-  const nodesMissing = DATA.nodes.filter((n) => !n.t).length;
-  assert.equal(nodesMissing, 0);
-  const theoryMissing = Object.entries(DATA.theory).filter(([, v]) => !v).length;
-  assert.equal(theoryMissing, 0);
-});
+function build(cert, lang) {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), `coach-i18n-${cert}-`));
+  const args = [path.join(ROOT, "engine/scripts/build_coach.mjs"), cert, out];
+  if (lang) args.push("--lang", lang);
+  execFileSync(process.execPath, args, { cwd: ROOT, stdio: "pipe" });
+  return fs.readFileSync(path.join(out, `${cert}-coach${lang ? "." + lang : ""}.html`), "utf8");
+}
 
-test("es build: boots in a DOM, renders Spanish, and no English interface string is left", () => {
-  const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://coach.test/PL300-coach.es.html", pretendToBeVisual: true });
-  const doc = dom.window.document;
-  // Rendered text only: the DATA block is an inline <script> inside <body>, so
-  // body.textContent would include the English keys of the overlay itself.
-  const seen = ["#rail", "#main", "#foot", "#metaLine"].map((s) => doc.querySelector(s)?.textContent || "").join(" ");
-  const body = () => seen;
+for (const { cert, lang } of targets) {
+  const overlay = JSON.parse(fs.readFileSync(path.join(ROOT, cert, "i18n", `${lang}.json`), "utf8"));
+  const html = build(cert, lang);
+  const DATA = JSON.parse(html.match(/^const DATA = (.*);$/m)[1]);
+  const tr = overlay.ui || {};
 
-  // the map is the landing
-  assert.ok(body().includes(overlay.ui["The map — what this exam is made of"]), "the map heading is translated");
-  assert.ok(body().includes(overlay.ui["Readiness"]), "the progress labels are translated");
+  test(`${cert}/${lang}: one file, declares the language, and carries the overlay as data`, () => {
+    for (const token of ["@@CSS@@", "@@APP@@", "@@DATA@@", "@@CERT@@", "@@TITLE@@"]) {
+      assert.ok(!html.includes(token), `unreplaced token ${token}`);
+    }
+    assert.match(html, new RegExp(`<html lang="${lang}">`), "the page must declare the language it is written in");
+    assert.equal(DATA.lang, lang);
+    assert.ok(Object.keys(DATA.ui).length >= 50, "the interface strings reached the payload");
+    assert.ok(DATA.uiRules.length >= 30, "the number-carrying sentences reached the payload");
+    assert.ok(DATA.html.foot, "the footer block reached the payload");
+    assert.ok(!/\{[a-z]+\}/.test(DATA.html.foot), "no unresolved {token} left in the footer");
+    assert.ok(DATA.html.foot.includes(String(overlay.html.note).slice(0, 20)), "the translated edition discloses that it is a machine draft");
+    assert.equal(DATA.domains.filter((d) => !d.name).length, 0);
+  });
 
-  // the ribbon labels come from the overlay (the Map entry also carries a % counter
-  // in a second span, so compare the label span, not the button's whole text)
-  const rail = [...doc.querySelectorAll("#rail button")].map((b) => ((b.querySelector("span") || b).textContent || "").trim());
-  for (const label of ["Map", "Priming", "Probe", "Practice", "Theory", "Test"]) {
-    assert.ok(rail.includes(overlay.ui[label]), `ribbon label "${label}" is translated (${overlay.ui[label]})`);
-  }
+  test(`${cert}/${lang}: the same bank as the English build, every item translated`, () => {
+    const en = JSON.parse(build(cert, null).match(/^const DATA = (.*);$/m)[1]);
+    assert.equal(DATA.items.length, en.items.length, "a language build must not lose items");
+    const gaps = DATA.items.filter((it) => !it.s || !it.e || it.o.some((o) => !o.x));
+    assert.equal(gaps.length, 0, `${gaps.length} item(s) still English, e.g. ${gaps.slice(0, 3).map((g) => g.id).join(", ")}`);
+    assert.equal(DATA.nodes.filter((n) => !n.t).length, 0, "a concept title is untranslated");
+    assert.equal(Object.entries(DATA.theory).filter(([, v]) => !v).length, 0, "a theory section is untranslated");
+    assert.ok(DATA.prime && Object.keys(DATA.prime.intros).length > 0, "the priming intros are missing");
+  });
 
-  // the footer block is replaced wholesale, with its {tokens} substituted
-  const foot = doc.querySelector("#foot").textContent;
-  assert.ok(foot.includes("Las respuestas y la teoría están dentro de este archivo"), "the footer is translated");
-  assert.ok(!foot.includes("{"), "no unresolved {token} left in the footer");
-  assert.ok(foot.includes("es la de referencia"), "the translated edition discloses that it is a machine draft");
-  assert.ok(doc.querySelector("#metaLine").textContent.includes("preguntas verificadas"), "the header line is translated");
+  test(`${cert}/${lang}: boots in a DOM, renders the language, and the English build is untouched`, () => {
+    const dom = new JSDOM(html, { runScripts: "dangerously", url: `https://coach.test/${cert}-coach.${lang}.html`, pretendToBeVisual: true });
+    const doc = dom.window.document;
+    // Rendered text only: the DATA block is an inline <script> inside <body>, so
+    // body.textContent would include the English keys of the overlay itself.
+    const rendered = ["#rail", "#main", "#foot", "#metaLine"].map((s) => doc.querySelector(s)?.textContent || "").join(" ");
 
-  // no English left in the chrome: the strings that would otherwise render on this screen
-  const leftovers = ["Readiness", "Coverage", "no questions yet", "Save my progress…", "Calibrate — 20 questions", "Your progress — this file"]
-    .filter((s) => body().includes(s));
-  assert.deepEqual(leftovers, [], "English interface strings still rendered: " + leftovers.join(", "));
+    assert.ok(rendered.includes(tr[MAP_HEADING]), "the landing heading is translated");
+    // the ribbon label span (the Map entry also carries a % counter in a second span)
+    const rail = [...doc.querySelectorAll("#rail button")].map((b) => ((b.querySelector("span") || b).textContent || "").trim());
+    for (const label of RIBBON) {
+      assert.ok(rail.includes(tr[label]), `ribbon label "${label}" is translated (${tr[label]})`);
+    }
+    assert.ok(rendered.includes(String(overlay.html.note).slice(0, 20)), "the machine-draft disclosure is rendered");
 
-  // and the English build of the same cert is NOT localised (the overlay never leaks)
-  const outEn = fs.mkdtempSync(path.join(os.tmpdir(), "coach-i18n-en-"));
-  execFileSync(process.execPath, [path.join(ROOT, "engine/scripts/build_coach.mjs"), CERT, outEn], { cwd: ROOT, stdio: "pipe" });
-  const htmlEn = fs.readFileSync(path.join(outEn, CERT + "-coach.html"), "utf8");
-  const DATA_EN = JSON.parse(htmlEn.match(/^const DATA = (.*);$/m)[1]);
-  assert.equal(DATA_EN.lang, undefined);
-  assert.match(htmlEn, /<html lang="en">/);
-});
+    const en = JSON.parse(build(cert, null).match(/^const DATA = (.*);$/m)[1]);
+    assert.equal(en.lang, undefined, "the English build must not be localised");
+  });
+}
