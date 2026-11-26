@@ -10,7 +10,28 @@
  * not destroy what a newer one saved.
  */
 const $ = (s, r = document) => r.querySelector(s);
-const el = (t, cls, txt) => { const n = document.createElement(t); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+/* ── language ─────────────────────────────────────────────────────────
+ * The page is written in English. A build may carry an overlay in the DATA
+ * block: DATA.lang ("en" | "es"), DATA.ui (exact English string → translation),
+ * DATA.uiRules ([regex, replacement] for sentences with numbers in them) and
+ * DATA.html (whole blocks whose English is assembled from parts, e.g. the
+ * footer). Every user-visible string goes through el() or one of the call sites
+ * below, so the overlay has a single seam. A string the overlay does not carry
+ * falls through unchanged — an untranslated label is a visible gap, never a
+ * blank page, and the build never has to be edited to add a translation.
+ */
+const localize = (s) => {
+  if (DATA.lang !== "es" || s == null) return s;
+  const t = String(s);
+  if (DATA.ui && Object.prototype.hasOwnProperty.call(DATA.ui, t)) return DATA.ui[t];
+  for (const [re, out] of DATA.uiRules || []) {
+    const rx = new RegExp(re);
+    if (rx.test(t)) return t.replace(rx, out);
+  }
+  return t;
+};
+const localizeHtml = (key) => (DATA.lang === "es" && DATA.html && DATA.html[key]) ? DATA.html[key] : "";
+const el = (t, cls, txt) => { const n = document.createElement(t); if (cls) n.className = cls; if (txt != null) n.textContent = localize(txt); return n; };
 const KEY = "cc_" + DATA.cert + "_coach_v1";
 const SCHEMA = 2;
 const BUILD = DATA.built;
@@ -403,8 +424,8 @@ function whyLine(nodeId) {
   const b = DATA.blueprint[nodeId];
   if (!b) return null;
   const p = el("p", "note");
-  p.append(el("b", null, "Why the exam asks this: "));
-  p.append(document.createTextNode(b.section + " is " + b.weight + " of the scored content, and this topic is one of the tasks it tests."));
+  p.append(el("b", null, localize("Why the exam asks this: ")));
+  p.append(document.createTextNode(localize(b.section + " is " + b.weight + " of the scored content, and this topic is one of the tasks it tests.")));
   return p;
 }
 
@@ -414,8 +435,8 @@ function historyLine(itemId) {
   if (!r || !r.seen) return null;
   const days = Math.max(0, Math.round((Date.now() - r.seen) / 86400000));
   const p = el("p", "note");
-  p.textContent = days === 0 ? "You worked on this earlier today." :
-    "You last saw this " + days + " day" + (days === 1 ? "" : "s") + " ago — " + (r.last ? "you got it right." : "you got it wrong.");
+  p.textContent = localize(days === 0 ? "You worked on this earlier today." :
+    "You last saw this " + days + " day" + (days === 1 ? "" : "s") + " ago — " + (r.last ? "you got it right." : "you got it wrong."));
   return p;
 }
 

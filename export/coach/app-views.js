@@ -27,7 +27,7 @@ function setRibbon(active) {
     if (id === "practice" && dueCount) b.append(el("span", "cnt", dueCount + " due"));
     if (id === "test" && M.coverage < DATA.target.coverage) {
       b.classList.add("off");
-      b.title = "Locked until " + pct(DATA.target.coverage, 1) + "% coverage";
+      b.title = localize("Locked until " + pct(DATA.target.coverage, 1) + "% coverage");
     }
     b.addEventListener("click", () => {
       if (id === "map") return renderMap();
@@ -37,7 +37,7 @@ function setRibbon(active) {
       if (id === "theory") return renderTheory(theoryNode);
       if (id === "test") {
         if (metrics().coverage < DATA.target.coverage) {
-          alert("The test unlocks at " + pct(DATA.target.coverage, 1) + "% coverage — " + metrics().totalSeen + " of " + DATA.items.length + " questions seen so far.");
+          alert(localize("The test unlocks at " + pct(DATA.target.coverage, 1) + "% coverage — " + metrics().totalSeen + " of " + DATA.items.length + " questions seen so far."));
           return;
         }
         return testIntro();
@@ -137,7 +137,7 @@ function renderMap() {
   importBtn.addEventListener("click", () => fileInput.click());
   const reset = el("button", "ghost", "Reset my progress"); reset.type = "button";
   reset.addEventListener("click", () => {
-    if (confirm("Clear everything this file remembers on this browser?")) {
+    if (confirm(localize("Clear everything this file remembers on this browser?"))) {
       S = { schema: SCHEMA, items: {}, probe: { done: false, answered: 0, at: null, runs: [] }, runs: [] };
       save();
       renderMap();
@@ -183,9 +183,9 @@ function importProgress(f) {
       }
       save();
       renderMap();
-      alert("Loaded " + merged + " question record(s)." + (kept ? " " + kept + " referred to questions that are not in this build and were skipped." : ""));
+      alert(localize("Loaded " + merged + " question record(s)." + (kept ? " " + kept + " referred to questions that are not in this build and were skipped." : "")));
     } catch (e) {
-      alert("That file could not be read as a progress export: " + (e.message || e));
+      alert(localize("That file could not be read as a progress export: " + (e.message || e)));
     }
   };
   rd.readAsText(f);
@@ -268,21 +268,21 @@ function renderProbeSheet() {
   const done = () => probeRun.items.filter((it) => probeRun.st[it.id].answered).length;
   const top = el("div", "sheet-top");
   const count = el("span", "note"); count.id = "probeCount"; count.style.marginTop = "0";
-  count.textContent = "Probe · 0 of " + probeRun.items.length + " answered";
+  count.textContent = localize("Probe · 0 of " + probeRun.items.length + " answered");
   top.append(count);
   const row = el("div", "row");
   const fin = el("button", "primary", "Finish & calibrate"); fin.type = "button";
   fin.addEventListener("click", () => {
     const d = done();
-    if (d < probeRun.items.length && !confirm("You answered " + d + " of " + probeRun.items.length + " — finish anyway?")) return;
+    if (d < probeRun.items.length && !confirm(localize("You answered " + d + " of " + probeRun.items.length + " — finish anyway?"))) return;
     finishProbe();
   });
   const back = el("button", "ghost", "Back to the map"); back.type = "button";
-  back.addEventListener("click", () => { if (confirm("Leave the probe? Answered questions are already saved as attempts.")) renderMap(); });
+  back.addEventListener("click", () => { if (confirm(localize("Leave the probe? Answered questions are already saved as attempts."))) renderMap(); });
   row.append(fin, back);
   top.append(row);
   m.append(top);
-  const upd = () => { count.textContent = "Probe · " + done() + " of " + probeRun.items.length + " answered"; };
+  const upd = () => { count.textContent = localize("Probe · " + done() + " of " + probeRun.items.length + " answered"); };
   probeRun.items.forEach((it, i) => {
     const card = el("section", "qcard");
     card.tabIndex = -1; // focusable: the repaint hands focus back here, never to <body>
@@ -618,14 +618,14 @@ function finishTest(timedOut) {
 }
 
 /* ── boot ──────────────────────────────────────────────────────────── */
-$("#metaLine").textContent = DATA.items.length + " verified questions · " + DATA.nodes.length + " theory sections · " +
-  (DATA.exam.pass ? "pass mark " + DATA.exam.pass + "/" + DATA.exam.scale + " (scaled)" : "no published pass mark");
-$("#foot").innerHTML =
+$("#metaLine").textContent = localize(DATA.items.length + " verified questions · " + DATA.nodes.length + " theory sections · " +
+  (DATA.exam.pass ? "pass mark " + DATA.exam.pass + "/" + DATA.exam.scale + " (scaled)" : "no published pass mark"));
+$("#foot").innerHTML = localizeHtml("foot") || (
   "Built " + DATA.built + " from a verified bank: " + DATA.items.length + " of " + DATA.bankTotal + " items are gradeable here — only answers confirmed against official documentation are included" +
   (DATA.dropped ? ", and " + DATA.dropped + " were left out because they depend on an exhibit image this file does not carry" : "") + ".<br>" +
   "<b>The answers and the theory are inside this file.</b> Anyone can read them with a text editor, so treat it as a study coach and calibration tool, not a proctored exam.<br>" +
   "Your progress lives in this browser's local storage under one stable key per certification; newer builds read it and migrate older data forward — open a new build with the <b>same filename in the same folder</b> and nothing is lost. " +
   "If the file moves or you switch browser, use <b>Save my progress…</b> / <b>Load progress…</b> on the Map. " +
   "Readiness is blueprint-weighted accuracy over the questions you have attempted (domains you have not touched are excluded and the rest renormalised), and coverage is attempted ÷ total. " +
-  (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.";
+  (DATA.vendor ? DATA.vendor + "'s " : "The official ") + (DATA.exam.pass ? DATA.exam.pass + "/" + DATA.exam.scale : "score") + " is a scaled score; a raw percentage cannot reproduce it.");
 renderMap();

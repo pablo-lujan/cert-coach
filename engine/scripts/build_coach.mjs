@@ -20,14 +20,26 @@
  *  - the test is gated at 80% coverage, exactly like the console;
  *  - the footer states that the answers and the theory are inside the file.
  *
- * Usage: node engine/scripts/build_coach.mjs DP600 [outDir]
+ * Usage: node engine/scripts/build_coach.mjs DP600 [outDir] [--lang es]
+ *
+ * Language: the page is English. `--lang es` overlays <CERT>/i18n/es.json, a
+ * translation DRAFT (see engine/tools/authoring/translate_draft.mjs), onto the
+ * payload and writes <CERT>-coach.es.html. Strings the overlay does not carry
+ * stay English — the overlay is data, never a fork of the client.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { buildPrime } from "./build_prime.mjs";
 
-const cert = String(process.argv[2] || "DP600").toUpperCase();
-const outDir = process.argv[3] || path.join(process.cwd(), "dist");
+const argv = process.argv.slice(2);
+const flag = (name, dflt) => {
+  const i = argv.indexOf("--" + name);
+  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : dflt;
+};
+const positional = argv.filter((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--")));
+const cert = String(positional[0] || "DP600").toUpperCase();
+const outDir = positional[1] || path.join(process.cwd(), "dist");
+const lang = String(flag("lang", "en")).toLowerCase();
 const dir = path.join(process.cwd(), cert);
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
 
@@ -151,6 +163,54 @@ const payload = {
   bankTotal: bank.length,
 };
 
+/* ── language overlay: a translation DRAFT, merged as data ──────────── */
+if (lang !== "en") {
+  const i18nPath = path.join(dir, "i18n", lang + ".json");
+  if (!fs.existsSync(i18nPath)) throw new Error(`build_coach: --lang ${lang} but ${path.relative(process.cwd(), i18nPath)} does not exist (run engine/tools/authoring/translate_draft.mjs)`);
+  const ov = JSON.parse(read(i18nPath));
+  payload.lang = lang;
+  payload.ui = ov.ui || {};
+  payload.uiRules = ov.uiRules || [];
+  payload.html = ov.html || {};
+  // The footer is injected as HTML, so a placeholder written with angle brackets
+  // would be swallowed as an unknown tag. The overlay uses {tokens}; the build
+  // substitutes the real numbers, exactly like the English footer states them.
+  if (payload.html.foot) {
+    const vars = {
+      built: payload.built, n: payload.items.length, total: payload.bankTotal,
+      bankTotal: payload.bankTotal, dropped: payload.dropped, vendor: payload.vendor,
+      pass: payload.exam.pass ?? "", scale: payload.exam.scale ?? "",
+    };
+    payload.html.foot = payload.html.foot.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  }
+  // A translated edition must say, in its own language, that it is a machine draft.
+  // The sentence lives in the overlay (data), never hard-coded per language here.
+  if (payload.html.foot && payload.html.note) payload.html.foot = payload.html.foot + " " + payload.html.note;
+  const miss = { domains: 0, nodes: 0, items: 0, theory: 0, prime: 0 };
+  for (const d of payload.domains) { const t = ov.domains && ov.domains[d.id]; if (t) d.name = t; else miss.domains++; }
+  for (const n of payload.nodes) { const t = ov.nodes && ov.nodes[n.id]; if (t) { if (t.t) n.t = t.t; if (t.s) n.s = t.s; } else miss.nodes++; }
+  for (const it of payload.items) {
+    const t = ov.items && ov.items[it.id];
+    if (!t) { miss.items++; continue; }
+    if (t.s) it.s = t.s;
+    if (t.e) it.e = t.e;
+    if (t.o) for (const o of it.o) if (t.o[o.v]) o.x = t.o[o.v];
+    if (t.bl) it.bl = t.bl;
+    if (t.tg) it.tg = t.tg;
+  }
+  for (const k of Object.keys(payload.theory)) { const t = ov.theory && ov.theory[k]; if (t) payload.theory[k] = t; else miss.theory++; }
+  if (ov.prime) {
+    for (const d of Object.keys(payload.prime.intros || {})) { const t = ov.prime.intros && ov.prime.intros[d]; if (t) payload.prime.intros[d] = t; else miss.prime++; }
+    for (const nid of Object.keys(payload.prime.nodes || {})) {
+      const t = ov.prime.nodes && ov.prime.nodes[nid];
+      if (t && Array.isArray(t.rules)) payload.prime.nodes[nid].rules = t.rules; else miss.prime++;
+    }
+  }
+  payload.uiUntranslated = Object.values(payload.ui).length;
+  const gaps = Object.entries(miss).filter(([, v]) => v > 0).map(([k, v]) => k + ":" + v).join(" ") || "none";
+  console.log(`lang ${lang} — content gaps: ${gaps} · overlay ui strings: ${Object.keys(payload.ui).length} · html blocks: ${Object.keys(payload.html).length}`);
+}
+
 /* ── read the page assets (real files, not string literals) ─────────── */
 const assetsDir = path.join(process.cwd(), "export", "coach");
 const asset = (name) => {
@@ -165,6 +225,7 @@ const app = [asset("app.js"), asset("app-views.js")].join("\n");
 /* ── assemble: data block + assets into the shell ───────────────────── */
 const html = shell
   .replace("@@CSS@@", () => css)
+  .replace('<html lang="en">', `<html lang="${lang}">`)
   .replaceAll("@@CERT@@", payload.cert)
   .replaceAll("@@TITLE@@", payload.title)
   .replace("@@DATA@@", () => "const DATA = " + JSON.stringify(payload) + ";")
@@ -176,7 +237,7 @@ for (const token of ["@@CSS@@", "@@CERT@@", "@@TITLE@@", "@@DATA@@", "@@APP@@"])
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-const outFile = path.join(outDir, cert + "-coach.html");
+const outFile = path.join(outDir, cert + "-coach" + (lang === "en" ? "" : "." + lang) + ".html");
 // Guard: the emitted page is still one big string, so parse its <script> before
 // writing. A syntax error must fail the build instead of shipping a blank page.
 {
