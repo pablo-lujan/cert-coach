@@ -25,8 +25,9 @@ async function setup() {
   return { root, bank, loop, api, base: addr.url, port: addr.port };
 }
 
-async function login(base) {
-  const res = await fetch(base + "?token=" + encodeURIComponent(TOKEN));
+async function login(base, path = "/console") {
+  // The door at `/` is the downloads page now; the console SPA lives at /console.
+  const res = await fetch(base.replace(/\/$/, "") + path + "?token=" + encodeURIComponent(TOKEN));
   assert.equal(res.status, 200);
   const cookie = (res.headers.get("set-cookie") || "").split(";")[0];
   assert.ok(cookie.startsWith("cc_token="), "expected auth cookie");

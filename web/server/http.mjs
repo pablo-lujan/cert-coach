@@ -6,7 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CoreError, computeReadiness, isVerified, loadCert, retention, teachingCard } from "../../engine/core/cert-core.mjs";
+import { CoreError, computeReadiness, isVerified, loadCert, retention, teachingCard, writeJsonAtomic } from "../../engine/core/cert-core.mjs";
 import { buildPrime } from "../../engine/scripts/build_prime.mjs";
 import { readStatus } from "./page-state.mjs";
 import { isAuthorized, sameToken, setAuthCookie, originAllowed } from "./auth.mjs";
@@ -380,6 +380,84 @@ function planSnapshot(root, loop) {
   };
 }
 
+/* ── the door: a downloads page, and the console behind it ────────────
+ * The public host serves the artefact people actually use — the single-file study
+ * page — and keeps the console one click away for the two things only a server can
+ * do: grade through the shared loop, and hold progress across machines. Progress
+ * crosses between them as a file: the page saves one, this page loads it. */
+
+/** What build_coach has produced, newest listing first. */
+function distFiles(root) {
+  const dir = path.join(root, "dist");
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".html"))
+    .map((f) => {
+      const st = fs.statSync(path.join(dir, f));
+      return { name: f, bytes: st.size, at: new Date(st.mtimeMs).toISOString().slice(0, 10) };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function downloadsPage(root, certCode) {
+  const rows = distFiles(root).map((f) => `<tr><td><a href="/download/${encodeURIComponent(f.name)}">${f.name}</a></td><td class="n">${(f.bytes / 1048576).toFixed(1)} MB</td><td class="n">${f.at}</td></tr>`).join("")
+    || `<tr><td colspan="3" class="note">No build has been produced yet. On the box: <code>node engine/scripts/build_coach.mjs &lt;CERT&gt;</code></td></tr>`;
+  const dl = JSON.stringify(String(certCode || "coach").replace(/[^A-Za-z0-9]/g, "") + "-console-progress.json");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cert-coach — downloads</title>
+<style>
+:root{--ink:#1c1a17;--ink2:#57503f;--rule:#e7e0d2;--bg:#faf7f0;--card:#fff;--accent:#8a5a2b}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:840px;margin:0 auto;padding:38px 20px 64px}
+h1{font-size:23px;margin:0 0 6px}h2{font-size:16px;margin:28px 0 8px}p{color:var(--ink2);margin:6px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);font-size:14px}
+th{background:#f3ece0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+a{color:var(--accent)}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-top:10px}
+button{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--rule);background:#fff;cursor:pointer}
+.note{font-size:13px;color:var(--ink2)}code{background:#f3ece0;padding:1px 5px;border-radius:4px}
+</style></head><body><main>
+<h1>cert-coach — downloads</h1>
+<p>The single-file study pages. Open one in a browser: no server, no network, no account. The questions, the theory and the answers are inside the file, and your progress stays in that browser.</p>
+<h2>The builds</h2>
+<table><thead><tr><th>File</th><th class="n">Size</th><th class="n">Built</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="note"><code>.exhibits.html</code> is a companion file: the questions that need a picture, with the picture inside it. Without it those questions are simply not in the main file.</p>
+<h2>Carry your progress</h2>
+<div class="box">
+<p><b>Save my progress…</b> inside a study page writes a <code>*-progress.json</code>. Load it here so the console and the page share one record.</p>
+<p><button id="exp">Download the console's progress</button> <span id="expmsg" class="note"></span></p>
+<p><label>Load a progress file into the console:<br><input type="file" id="imp" accept="application/json,.json"></label> <span id="impmsg" class="note"></span></p>
+<p class="note">Loading merges: a question keeps whichever record has more attempts, so a session is never lost. The console reads it on its next question.</p>
+</div>
+<h2>The console</h2>
+<p><a href="/console">Open the console</a>${certCode ? ` — the working surface for the current workspace (<b>${certCode}</b>)` : ""}.</p>
+<script>
+const say = (id, t) => { document.getElementById(id).textContent = t; };
+document.getElementById("exp").addEventListener("click", async () => {
+  say("expmsg", "…");
+  const r = await fetch("/api/progress/export");
+  if (!r.ok) return say("expmsg", "failed: HTTP " + r.status);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(await r.blob());
+  a.download = ${dl};
+  a.click();
+  say("expmsg", "downloaded");
+});
+document.getElementById("imp").addEventListener("change", async (ev) => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  say("impmsg", "…");
+  const r = await fetch("/api/progress/import", { method: "POST", headers: { "content-type": "application/json" }, body: await f.text() });
+  const j = await r.json().catch(() => ({}));
+  say("impmsg", r.ok ? "loaded — " + (j.merged || 0) + " record(s) merged, " + (j.kept || 0) + " belong to another workspace" : "failed: " + (j.error || r.status));
+});
+</script>
+</main></body></html>`;
+}
+
 export function createStudyServer({ root, loop, token = "", chat = null, runtime = null, switchCert = null, ui = null }) {
   // Library/tests keep the full UI; the CLI decides via --with-chat/--with-logs.
   const uiPrefs = { chat: ui?.chat !== false, logs: ui?.logs !== false };
@@ -392,15 +470,32 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
       const loop = rt.loop;
       const chat = rt.chat;
 
-      // Static SPA. A token in the URL is exchanged for an HttpOnly cookie.
-      if (method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
-        const qToken = url.searchParams.get("token");
-        const tokenLogin = Boolean(qToken && token && sameToken(qToken, token));
-        if (tokenLogin) setAuthCookie(res, token);
-        if (token && !tokenLogin && !isAuthorized(req, token)) {
-          return sendText(res, 401, "Open the token URL printed by cert-coach-web in your terminal.");
-        }
+      // The door. A token in the URL is exchanged for an HttpOnly cookie; one gate
+      // covers the downloads page, the console and the builds themselves.
+      const qToken = url.searchParams.get("token");
+      const tokenLogin = Boolean(qToken && token && sameToken(qToken, token));
+      if (tokenLogin) setAuthCookie(res, token);
+      const doorOpen = () => (token ? Boolean(tokenLogin || isAuthorized(req, token)) : true);
+      const doorClosed = () => sendText(res, 401, "Open the token URL printed by cert-coach-web in your terminal.");
+
+      // `/` is the downloads page — the artefact the learner actually uses, one click
+      // from the console. The console moved to `/console`.
+      if (method === "GET" && (url.pathname === "/" || url.pathname === "/downloads")) {
+        if (!doorOpen()) return doorClosed();
+        return sendText(res, 200, downloadsPage(root, rt.loop?.certCode || ""), "text/html; charset=utf-8");
+      }
+      if (method === "GET" && (url.pathname === "/console" || url.pathname === "/console/" || url.pathname === "/index.html")) {
+        if (!doorOpen()) return doorClosed();
         return sendFile(res, path.join(PUBLIC, "index.html"), "text/html; charset=utf-8");
+      }
+      // A build, by name. The pattern cannot leave dist/: no slashes, no inner dots.
+      if (method === "GET" && url.pathname.startsWith("/download/")) {
+        if (!doorOpen()) return doorClosed();
+        const name = path.basename(decodeURIComponent(url.pathname.slice("/download/".length)));
+        if (!/^[A-Za-z0-9._-]+\.html$/.test(name)) return sendText(res, 404, "No such build.");
+        const file = path.join(root, "dist", name);
+        if (!fs.existsSync(file)) return sendText(res, 404, "No such build yet — build it with: node engine/scripts/build_coach.mjs <CERT>");
+        return sendFile(res, file, "text/html; charset=utf-8");
       }
       if (method === "GET" && (url.pathname === "/preview" || url.pathname === "/preview/")) {
         return sendFile(res, path.join(PUBLIC, "preview.html"), "text/html; charset=utf-8");
@@ -434,6 +529,56 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
         if (!requireAuth(req, res, token)) return;
         if (method === "POST" && !originAllowed(req)) {
           return sendJson(res, 403, { ok: false, code: "ORIGIN", error: "Cross-site request rejected." });
+        }
+
+        // Progress crosses between the surfaces as a file: a study page saves one,
+        // the downloads page loads it here. The console's ledger is re-read from disk
+        // on the loop's next operation, so this write is picked up without a restart.
+        if (method === "GET" && url.pathname === "/api/progress/export") {
+          const c = loadCert(root, loop.certCode);
+          const name = String(c.code || "coach").replace(/[^A-Za-z0-9]/g, "") + "-console-progress.json";
+          res.writeHead(200, {
+            "content-type": "application/json; charset=utf-8",
+            "content-disposition": `attachment; filename="${name}"`,
+            "cache-control": "no-store",
+          });
+          return res.end(JSON.stringify(c.progress, null, 2));
+        }
+        if (method === "POST" && url.pathname === "/api/progress/import") {
+          let incoming;
+          try {
+            incoming = await readBody(req);
+          } catch (e) {
+            return sendJson(res, statusFor(e), { ok: false, code: e?.code || "BAD_JSON", error: String(e?.message || e) });
+          }
+          if (!incoming || typeof incoming.items !== "object" || incoming.items === null) {
+            return sendJson(res, 400, { ok: false, error: "That file is not a progress export (no items map)." });
+          }
+          const c = loadCert(root, loop.certCode);
+          const inThisBank = new Set((c.bank || []).map((q) => q.id));
+          let merged = 0;
+          let kept = 0;
+          for (const [id, rec] of Object.entries(incoming.items)) {
+            if (!inThisBank.has(id)) { kept++; continue; }
+            const cur = c.progress.items[id];
+            // Keep whichever record has more attempts — never lose a session.
+            if (!cur || Number(rec?.attempts || 0) > Number(cur.attempts || 0)) {
+              c.progress.items[id] = Object.assign({}, cur || {}, {
+                box: Number(rec?.box) || Number(cur?.box) || 0,
+                attempts: Number(rec?.attempts) || 0,
+                correct: Number(rec?.correct) || 0,
+                wrong: Number(rec?.wrong) || 0,
+                due: rec?.due || null,
+                last_seen: rec?.seen || rec?.last_seen || null,
+                node: cur?.node ?? rec?.node,
+                domain: cur?.domain ?? rec?.domain,
+              });
+              merged++;
+            }
+          }
+          c.progress.updated_at = new Date().toISOString();
+          writeJsonAtomic(path.join(c.dir, "progress.json"), c.progress);
+          return sendJson(res, 200, { ok: true, merged, kept, cert: c.code });
         }
 
         if (method === "GET" && url.pathname === "/api/certs") {
