@@ -1,0 +1,587 @@
+{
+  "origen": "ai",
+  "note": "DRAFT stem repairs proposed by a model (OCR damage in the source dump). Review every before/after pair, then run apply_stem_repairs.mjs.",
+  "cert": "PL300",
+  "model": "deepseek/deepseek-v4-flash",
+  "provider": "openrouter",
+  "at": "2026-11-26T10:53:28.149Z",
+  "items": [
+    {
+      "id": "q_d702a660c73a76f5c4105d846bef948b",
+      "node": "table_design_load",
+      "flagged": [
+        "mangled token Countnes",
+        "mangled token DiM",
+        "mangled token m a report"
+      ],
+      "before": "You have a table named DiMCountries that contains a column named Country as shown in the following table. You plan to use DiMCountnes as a dimension m a report. You new to ensure that the Country column in DiMCountnes lists each country only once. Which two actions should you perform on the Country column? Each correct answer presents part of the solution.NOTE: Each correct answer is worth one point.",
+      "after": "You have a table named DimCountries that contains a column named Country as shown in the following table. You plan to use DimCountries as a dimension in a report. You need to ensure that the Country column in DimCountries lists each country only once. Which two actions should you perform on the Country column? Each correct answer presents part of the solution.NOTE: Each correct answer is worth one point.",
+      "changes": [
+        {
+          "from": "DiMCountries",
+          "to": "DimCountries",
+          "why": "OCR damage: 'DiM' corrected to 'Dim' (standard table name casing)."
+        },
+        {
+          "from": "DiMCountnes",
+          "to": "DimCountries",
+          "why": "OCR damage: 'DiMCountnes' corrected to 'DimCountries' (missing 'r' and casing)."
+        },
+        {
+          "from": "m",
+          "to": "in",
+          "why": "OCR damage: 'm' corrected to 'in' (preposition)."
+        },
+        {
+          "from": "new",
+          "to": "need",
+          "why": "OCR damage: 'new' corrected to 'need' (typo)."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_61afd749f92753e870bbdcbeb5c89b71",
+      "node": "visual_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)",
+        "mangled token Dashbo"
+      ],
+      "before": "You have a Power BI report named Report ' and a dashboard named Dashboard ' . Report1 contains a line chart named Sales by month. You pin the Sales by month visual to Dashboard1. In Report1, you change the Sales by month visual to a bar chart. You need to ensure that the bar chart displays on Dashboard ' ,What should you do?",
+      "after": "You have a Power BI report named Report1 and a dashboard named Dashboard1. Report1 contains a line chart named Sales by month. You pin the Sales by month visual to Dashboard1. In Report1, you change the Sales by month visual to a bar chart. You need to ensure that the bar chart displays on Dashboard1. What should you do?",
+      "changes": [
+        {
+          "from": "Report '",
+          "to": "Report1",
+          "why": "OCR damage: stray apostrophe and missing digit '1'"
+        },
+        {
+          "from": "Dashboard '",
+          "to": "Dashboard1",
+          "why": "OCR damage: stray apostrophe and missing digit '1'"
+        },
+        {
+          "from": "Dashboard ' ,",
+          "to": "Dashboard1.",
+          "why": "OCR damage: stray apostrophe, missing digit '1', and comma instead of period"
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_1baaec2deb4eee145b04eb650d4465e3",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI app that contains a report named Report1. You add a new page to Report1. You need to ensure that users can view the new page. The solution must minimize administrative effort. What should you do?",
+      "after": "You have a Power BI app that contains a report named Report1. You add a new page to Report1. You need to ensure that users can view the new page. The solution must minimize administrative effort. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_4494f012caeb4e1a6aa66f1fc4cb8124",
+      "node": "relationships",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You remove the CityID column from the Sales table. Does this meet the goal?",
+      "after": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You remove the CityID column from the Sales table. Does this meet the goal?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_41f93ec6b75688e8923ac2e17920d1b8",
+      "node": "gateway_refresh",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a semantic model named Model1 that contains sales data. You need to ensure that Model1 is refreshed on the first day of each month to include last month ' s sales data. What should you configure?",
+      "after": "You have a semantic model named Model1 that contains sales data. You need to ensure that Model1 is refreshed on the first day of each month to include last month's sales data. What should you configure?",
+      "changes": [
+        {
+          "from": "last month ' s",
+          "to": "last month's",
+          "why": "Remove spaces around the apostrophe to correct OCR damage."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_0c80c8b38a5612e30ca8ee8d36e11de4",
+      "node": "report_design",
+      "flagged": [
+        "mangled token Dashbo"
+      ],
+      "before": "You have a dashboard that contains tiles pinned from a single report as shown in the Original Dashboard exhibit. You need to modify the dashboard to appear a s shown in the Modified Dashboard exhibit. What should you do?",
+      "after": "You have a dashboard that contains tiles pinned from a single report as shown in the Original Dashboard exhibit. You need to modify the dashboard to appear as shown in the Modified Dashboard exhibit. What should you do?",
+      "changes": [
+        {
+          "from": "a s",
+          "to": "as",
+          "why": "OCR damage: space inserted into 'as'"
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_b0991e2b3bbf8c9fb6cd448c4c315c65",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI app named App1. The privacy for the App1 workspace is set to Private.A user named User1 reports that App1 does not appear in the My organization AppSource. App1 appears in the My organization AppSource for your account. You need to ensure that User sees App1 from the My organization AppSource. What should you do?",
+      "after": "You have a Power BI app named App1. The privacy for the App1 workspace is set to Private.A user named User1 reports that App1 does not appear in the My organization AppSource. App1 appears in the My organization AppSource for your account. You need to ensure that User sees App1 from the My organization AppSource. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_77f07ab01d8d42e62759462dcfad9ef0",
+      "node": "connectors_parameters",
+      "flagged": [
+        "apostrophe where a digit was (Report ' for Report1)"
+      ],
+      "before": "You use Power BI Desktop to open a PBIX file that contains a Microsoft Excel data source. You attempt to refresh the data and receive the following error message. Expression. Error: The Colum 'cost' of the table wasn't found. What is a possible cause of the error?",
+      "after": "You use Power BI Desktop to open a PBIX file that contains a Microsoft Excel data source. You attempt to refresh the data and receive the following error message. Expression. Error: The Column 'cost' of the table wasn't found. What is a possible cause of the error?",
+      "changes": [
+        {
+          "from": "Colum",
+          "to": "Column",
+          "why": "Corrected OCR damage: 'Colum' should be 'Column'."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_930b4849d13401d36763664cd50dc212",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You embed a Power BI report in a Microsoft SharePoint Online page.A user name User1 can access the SharePoint Online page, but the Power BI web part displays the following error message: \"This content isn't available\".User1 is unable to view the report. You verify that you can access the SharePoint Online page and that the Power BI report displays as expected. You need to ensure that User1 can view the report from SharePoint Online. What should you do?",
+      "after": "You embed a Power BI report in a Microsoft SharePoint Online page.A user name User1 can access the SharePoint Online page, but the Power BI web part displays the following error message: \"This content isn't available\".User1 is unable to view the report. You verify that you can access the SharePoint Online page and that the Power BI report displays as expected. You need to ensure that User1 can view the report from SharePoint Online. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_96a56248b24f0938544341644357387f",
+      "node": "connectors_parameters",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You use Power BI Desktop to create a report named RPT1 that loads data from a Microsoft Excel file named File1. File1 is located in a network share. File1 Is moved to a different folder. When you open RPT1 in Power BI Desktop, you discover that the report displays outdated data. You need to ensure that the data in File1 refreshes properly. What should you do?",
+      "after": "You use Power BI Desktop to create a report named RPT1 that loads data from a Microsoft Excel file named File1. File1 is located in a network share. File1 is moved to a different folder. When you open RPT1 in Power BI Desktop, you discover that the report displays outdated data. You need to ensure that the data in File1 refreshes properly. What should you do?",
+      "changes": [
+        {
+          "from": "File1 Is",
+          "to": "File1 is",
+          "why": "Correct capitalization of 'is' from uppercase 'I' to lowercase, likely OCR damage."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_dba6ebc9ecd14199cdc1c98992a9f215",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Fabric workspace named Workspace1 that contains two Power BI reports named Report1 and Report2. You create a workspace app that contains both reports. You need to ensure that the app meets the following requirements:; Report1 must be visible to all the users in your organization.; Report2 must be visible to only a security group named Group1. What should you do next?",
+      "after": "You have a Fabric workspace named Workspace1 that contains two Power BI reports named Report1 and Report2. You create a workspace app that contains both reports. You need to ensure that the app meets the following requirements:; Report1 must be visible to all the users in your organization.; Report2 must be visible to only a security group named Group1. What should you do next?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_48446dcb7d1ee74e080e667d2013d603",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Fabric workspace named Workspace1 and a group named Group1. You need to ensure that the members of Group1 are notified when there are issues in Workspace1. The solution must follow the principle of least privilege. What should you do?",
+      "after": "You have a Fabric workspace named Workspace1 and a group named Group1. You need to ensure that the members of Group1 are notified when there are issues in Workspace1. The solution must follow the principle of least privilege. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_53633ee2e3bfd2781fd794c5ac2b253d",
+      "node": "model_performance",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You create a Power BI report1 named Summary1 You discover that Summary1 is slow. You run Performance analyzer to identify performance metrics for Summary1 Which two metrics display the execution duration in Performance analyzer* Each correct answer present part of the solution. NOTE: Each correct answer is worth one point.",
+      "after": "You create a Power BI report named Summary1. You discover that Summary1 is slow. You run Performance analyzer to identify performance metrics for Summary1. Which two metrics display the execution duration in Performance analyzer? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+      "changes": [
+        {
+          "from": "report1",
+          "to": "report",
+          "why": "OCR damage: 'report1' should be 'report' (the '1' is a stray character from the name 'Summary1' following it)."
+        },
+        {
+          "from": "present",
+          "to": "presents",
+          "why": "OCR damage: 'present' should be 'presents' to match the original text."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_06d80087997286b44118be44591f6a5b",
+      "node": "report_design",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI semantic model that contains a table named Table1. Table1 contains the following columns:* WebsiteName* URLYou need to create a report named Report1 that will contain a table visual. The solution must meet the following requirements.* Display the website name* Enable users to navigate to the website's URL by selecting the website name. What should you use?",
+      "after": "You have a Power BI semantic model that contains a table named Table1. Table1 contains the following columns:* WebsiteName* URLYou need to create a report named Report1 that will contain a table visual. The solution must meet the following requirements.* Display the website name* Enable users to navigate to the website's URL by selecting the website name. What should you use?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_606d08106dff29819a399d39ee666b66",
+      "node": "model_performance",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You summarize the data in the Sales table by SalesPersonID. Does this meet the goal?",
+      "after": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You summarize the data in the Sales table by SalesPersonID. Does this meet the goal?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_26111d67676f63da768639de03bd264c",
+      "node": "visual_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "Vou have a Microsoft Power BI Desktop report named Report1 that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1. You need to simplify the connection to the data source for User1. Which type of file should you create?",
+      "after": "You have a Microsoft Power BI Desktop report named Report1 that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1. You need to simplify the connection to the data source for User1. Which type of file should you create?",
+      "changes": [
+        {
+          "from": "Vou",
+          "to": "You",
+          "why": "OCR error: 'V' should be 'Y' to form the correct word 'You'."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_3a86ef81b913e7588a3e0589e975c2bd",
+      "node": "report_interactions",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Microsoft Power BI semantic model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province) - \" Kentucky \"Role2 contains the following filter, Date[Calendar Year] = 2020If a user is a member of both Role1 and Role2. what data will they see in a report that uses the model?",
+      "after": "You have a Microsoft Power BI semantic model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province] = \"Kentucky\" Role2 contains the following filter. Date[Calendar Year] = 2020 If a user is a member of both Role1 and Role2, what data will they see in a report that uses the model?",
+      "changes": [
+        {
+          "from": "City[State Province) - \" Kentucky \"",
+          "to": "City[State Province] = \"Kentucky\"",
+          "why": "Fixed mismatched bracket, replaced dash with equals sign, and removed extra spaces around Kentucky to correct the filter syntax."
+        },
+        {
+          "from": "Role2 contains the following filter, Date[Calendar Year] = 2020If",
+          "to": "Role2 contains the following filter. Date[Calendar Year] = 2020 If",
+          "why": "Added period after 'filter' and space before 'If' to separate sentences properly, matching the structure of the first role description."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_7dc88efc60664b192877038cd21b97b3",
+      "node": "relationships",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You remove the Salesperson table. Does this meet the goal?",
+      "after": "The tables have the following relationships. You have 100 salespeople in 10,000 cities. Each salesperson sells in multiple cities. You import one million rows into the Sales table. You need to reduce the size of Model1. The solution must ensure that you can analyze the total number of sales by salesperson per city. Solution: You remove the Salesperson table. Does this meet the goal?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_04083657c7eb2b0822a7871ba24a7456",
+      "node": "rls_security",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a semantic model named Model1. You need to ensure that users can verify that the data in Model1 meets corporate standards. What should you do?",
+      "after": "You have a semantic model named Model1. You need to ensure that users can verify that the data in Model1 meets corporate standards. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_b47edb1c25c002c75f7291059d29411b",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "Vow have a Power BI semantic model named Model1 that runs in Import storage mode. Vou need to reduce the size of Model 1. The solution must NOT increase report query response times. What should you do?",
+      "after": "You have a Power BI semantic model named Model1 that runs in Import storage mode. You need to reduce the size of Model1. The solution must NOT increase report query response times. What should you do?",
+      "changes": [
+        {
+          "from": "Vow",
+          "to": "You",
+          "why": "OCR damage: 'V' should be 'Y' and 'o' should be 'o' to form 'You'"
+        },
+        {
+          "from": "Vou",
+          "to": "You",
+          "why": "OCR damage: 'V' should be 'Y' and 'o' should be 'o' to form 'You'"
+        },
+        {
+          "from": "Model 1",
+          "to": "Model1",
+          "why": "OCR damage: space removed to match the model name as originally given"
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_1f28e2d6bae97a18230db71e582a7363",
+      "node": "report_interactions",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Microsoft Power BI data model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province] = \" Kentucky \"Role2 contains the following filter. Date[Calendar Year] = 2020If a user is a member of both Role1 and Role2, what data will they see in a report that uses the model?",
+      "after": "You have a Microsoft Power BI data model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province] = \" Kentucky \"Role2 contains the following filter. Date[Calendar Year] = 2020If a user is a member of both Role1 and Role2, what data will they see in a report that uses the model?",
+      "changes": [
+        {
+          "from": "City[State Province] = \" Kentucky \"Role2",
+          "to": "City[State Province] = \" Kentucky \" Role2",
+          "why": "Added missing space before 'Role2' to separate the filter string from the next role name, correcting OCR damage."
+        },
+        {
+          "from": "2020If",
+          "to": "2020 If",
+          "why": "Added missing space between '2020' and 'If' to separate the filter value from the following word, correcting OCR damage."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_2e89d3338bcd4dc30454abf43f653d26",
+      "node": "connectors_parameters",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Microsoft Power BI Desktop report named Report1 that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1. You need to simplify the connection to the data source for User1. Which type of file should you create?",
+      "after": "You have a Microsoft Power BI Desktop report named Report1 that uses an Azure SQL database as a data source. A user named User1 plans to create a report by using the same data source as Report1. You need to simplify the connection to the data source for User1. Which type of file should you create?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_bbf4047b27eebf56ddb66c957a389ef5",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You plan to create a Power BI semantic model named Model1 that will contain data from an Azure SQL database named DB1. Model1 must show updated data within two minutes of the data being updated in DB1. You need to select a connectivity mode for the connection to DB1. What should you choose?",
+      "after": "You plan to create a Power BI semantic model named Model1 that will contain data from an Azure SQL database named DB1. Model1 must show updated data within two minutes of the data being updated in DB1. You need to select a connectivity mode for the connection to DB1. What should you choose?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_4b0875f2ecce73f7970105e90b65128e",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI semantic model named Model1 that runs in Import storage mode. You need to reduce the size of Model1. The solution must NOT increase report query response times. What should you do?",
+      "after": "You have a Power BI semantic model named Model1 that runs in Import storage mode. You need to reduce the size of Model1. The solution must NOT increase report query response times. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_3deba996078f6bc411560ee717b0c81b",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI semantic model named Model1 that runs in Import storage mode. You need to reduce the size of Model1. Which two actions should you perform? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
+      "after": "You have a Power BI semantic model named Model1 that runs in Import storage mode. You need to reduce the size of Model1. Which two actions should you perform? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_37d5e9caa7a1583e5ae961f6bb4ecf71",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Microsoft Fabric eventhouse named Eventhouse1 that contains high-velocity and high-volume data from IoT devices. Eventhouse1 can be queried to deliver data to reports in near-real-time (NRT). You plan to use Power BI Desktop to create a report that will contain both historical and live data. You need to connect to Eventhouse1. The solution must minimize development effort. What should you do?",
+      "after": "You have a Microsoft Fabric eventhouse named Eventhouse1 that contains high-velocity and high-volume data from IoT devices. Eventhouse1 can be queried to deliver data to reports in near-real-time (NRT). You plan to use Power BI Desktop to create a report that will contain both historical and live data. You need to connect to Eventhouse1. The solution must minimize development effort. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_1e77a7327a7632e688d9a40e530dd50d",
+      "node": "report_interactions",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Microsoft Power BI data model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province] = \"Kentucky\" Role2 contains the following filter. Date[Calendar Year] = 2020 - If a user is a member of both Role1 and Role2, what data will they see in a report that uses the model?",
+      "after": "You have a Microsoft Power BI data model that contains three tables named Orders, Date, and City. There is a one-to-many relationship between Date and Orders and between City and Orders. The model contains two row-level security (RLS) roles named Role1 and Role2. Role1 contains the following filter. City[State Province] = \"Kentucky\" Role2 contains the following filter. Date[Calendar Year] = 2020 - If a user is a member of both Role1 and Role2, what data will they see in a report that uses the model?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_836898e8e6c9a5ce9d966fa4517b06a4",
+      "node": "model_performance",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You create a Power BI report named Summary1. You discover that Summary1 is slow. You run Performance analyzer to identify performance metrics for Summary1. Which two metrics display the execution duration in Performance analyzer? Each correct answer present part of the solution. NOTE: Each correct answer is worth one point.",
+      "after": "You create a Power BI report named Summary1. You discover that Summary1 is slow. You run Performance analyzer to identify performance metrics for Summary1. Which two metrics display the execution duration in Performance analyzer? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+      "changes": [
+        {
+          "from": "present",
+          "to": "presents",
+          "why": "Correcting OCR damage: 'present' should be 'presents' to match singular subject 'Each correct answer'."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_46f05a455dd975bef2a242ddcbcd87e0",
+      "node": "visual_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)",
+        "mangled token Dashbo"
+      ],
+      "before": "You have a Power BI report named Report1 and a dashboard named Dashboard1. Report1 contains a line chart named Sales by month. You pin the Sales by month visual to Dashboard1. In Report1, you change the Sales by month visual to a bar chart. You need to ensure that the bar chart displays on Dashboard1. What should you do?",
+      "after": "You have a Power BI report named Report1 and a dashboard named Dashboard1. Report1 contains a line chart named Sales by month. You pin the Sales by month visual to Dashboard1. In Report1, you change the Sales by month visual to a bar chart. You need to ensure that the bar chart displays on Dashboard1. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_b28c857bed1a6a00f9a78d92cb5a8dcb",
+      "node": "report_design",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI semantic model that contains a table named Table1. Table1 contains the following columns: • WebsiteName • URL You need to create a report named Report1 that will contain a table visual. The solution must meet the following requirements: • Display the website name. • Enable users to navigate to the website's URL by selecting the website name. What should you use?",
+      "after": "You have a Power BI semantic model that contains a table named Table1. Table1 contains the following columns: • WebsiteName • URL You need to create a report named Report1 that will contain a table visual. The solution must meet the following requirements: • Display the website name. • Enable users to navigate to the website's URL by selecting the website name. What should you use?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_3c32bac1d25c26ea35819f97fb23606a",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You create a Power BI workspace named Workspace1. You publish a semantic model and a report to Workspace1. You need to configure Workspace1 to meet the following requirements: • Provide access to a group named Sales. • Ensure that Sales can invite other users to Workspace1. • Follow the principle of least privilege. Which role should you assign to Sales?",
+      "after": "You create a Power BI workspace named Workspace1. You publish a semantic model and a report to Workspace1. You need to configure Workspace1 to meet the following requirements: • Provide access to a group named Sales. • Ensure that Sales can invite other users to Workspace1. • Follow the principle of least privilege. Which role should you assign to Sales?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_59238ae7292a8f112c583584826a62fb",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power BI tenant that contains a workspace named WS1. WS1 contains the following items: • A semantic model named SM1. • A report named RPT1 that is connected to SM1. • A report named RPT2 that is connected to SM1. • A report named RPT3 that is connected to SM1. • A dashboard named DB1 that contains content from RPT1 and RPT2. You need to grant workspace access to a group named Group1. The solution must meet the following requirements: • Group1 must be able to view RPT1, RPT2, and DB1. • Group1 must be prevented from viewing RPT3. • Group1 must be prevented from creating new reports and dashboards by using SM1. • Group1 must be prevented from sharing the reports and dashboards to other users. • Administrative effort must be minimized. What should you do?",
+      "after": "You have a Power BI tenant that contains a workspace named WS1. WS1 contains the following items: • A semantic model named SM1. • A report named RPT1 that is connected to SM1. • A report named RPT2 that is connected to SM1. • A report named RPT3 that is connected to SM1. • A dashboard named DB1 that contains content from RPT1 and RPT2. You need to grant workspace access to a group named Group1. The solution must meet the following requirements: • Group1 must be able to view RPT1, RPT2, and DB1. • Group1 must be prevented from viewing RPT3. • Group1 must be prevented from creating new reports and dashboards by using SM1. • Group1 must be prevented from sharing the reports and dashboards to other users. • Administrative effort must be minimized. What should you do?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_56e5337fa04f8c253f2a55ad15182e56",
+      "node": "relationships",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to design the data model to meet the report requirements.\nWhat should you do in Power BI Desktop?",
+      "after": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to design the data model to meet the report requirements.\nWhat should you do in Power BI Desktop?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_c9e3788738363fca45eff2c69aa7f565",
+      "node": "report_interactions",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power B1 report that contains three pages named Page1, Page2, and Page3. All the pages have the same slicers.\nYou need to ensure that all the filters applied to Page1 apply to Page1 and Page3 only. What should you do?",
+      "after": "You have a Power BI report that contains three pages named Page1, Page2, and Page3. All the pages have the same slicers.\nYou need to ensure that all the filters applied to Page1 apply to Page1 and Page3 only. What should you do?",
+      "changes": [
+        {
+          "from": "Power B1",
+          "to": "Power BI",
+          "why": "OCR damage: 'B1' should be 'BI'."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_c11b59daa0855dd98aa41916fc091742",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You embed a Power BI report in a Microsoft SharePoint Online page. A user name User1 can access the SharePoint Online page, but the Power BI web part displays the following error message: \"This content isn't available\".\nUser1 is unable to view the report.\nYou verify that you can access the SharePoint Online page and that the Power BI report displays as expected.\nYou need to ensure that User1 can view the report form SharePoint Online.\nWhat should you do?",
+      "after": "You embed a Power BI report in a Microsoft SharePoint Online page. A user named User1 can access the SharePoint Online page, but the Power BI web part displays the following error message: \"This content isn't available\".\nUser1 is unable to view the report.\nYou verify that you can access the SharePoint Online page and that the Power BI report displays as expected.\nYou need to ensure that User1 can view the report from SharePoint Online.\nWhat should you do?",
+      "changes": [
+        {
+          "from": "a user name User1",
+          "to": "a user named User1",
+          "why": "Corrected OCR damage: 'name' should be 'named' to match standard phrasing."
+        },
+        {
+          "from": "form SharePoint Online",
+          "to": "from SharePoint Online",
+          "why": "Corrected OCR damage: 'form' should be 'from' to fix the preposition."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_7387e830cdc6086998ddbb41a80450fe",
+      "node": "connectors_parameters",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to create the dataset. Which dataset mode should you use?",
+      "after": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to create the dataset. Which dataset mode should you use?",
+      "changes": [],
+      "suspicious": false
+    },
+    {
+      "id": "q_6392847e12c2a6b615c379eeba886bdd",
+      "node": "workspaces_apps",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "You have a Power Bl workspace named Workspace1 that contains a dataset named DS1 and a report named RPT1.\nA user wants to create a report by using the data In DS1 and publish the report to another workspace.\nYou need to provide the user with the appropriate access. The solution must minimize the number of access permissions granted to the user.\nWhat should you do?",
+      "after": "You have a Power BI workspace named Workspace1 that contains a dataset named DS1 and a report named RPT1.\nA user wants to create a report by using the data in DS1 and publish the report to another workspace.\nYou need to provide the user with the appropriate access. The solution must minimize the number of access permissions granted to the user.\nWhat should you do?",
+      "changes": [
+        {
+          "from": "Bl",
+          "to": "BI",
+          "why": "OCR damage: 'Bl' should be 'BI' in 'Power BI'."
+        },
+        {
+          "from": "In",
+          "to": "in",
+          "why": "OCR damage: capital 'I' should be lowercase 'i' in 'data in DS1'."
+        }
+      ],
+      "suspicious": false
+    },
+    {
+      "id": "q_2cb3e2e5d2fa7ea5a555e3211171031e",
+      "node": "storage_mode_selection",
+      "flagged": [
+        "digit glued to a word (Dashboar1)"
+      ],
+      "before": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to create the semantic model.\nWhich storage mode should you use for the tables in the semantic model?",
+      "after": "Case Study 3 - Northwind Traders\nOverview. General Overview\nNorthwind Traders is a specialty food import company.\nThe company recently implemented Power BI to better understand its top customers, products, and suppliers.\nOverview. Business Issues\nThe sales department relies on the IT department to generate reports in Microsoft SQL Server Reporting Services (SSRS). The IT department takes too long to generate the reports and often misunderstands the report requirements.\nExisting Environment. Data Sources\nNorthwind Traders uses the data sources shown in the following table.\nSource2 is exported daily from a third-party system and stored in Microsoft SharePoint Online.\nExisting Environment. Customer Worksheet\nSource2 contains a single worksheet named Customer Details. The first 11 rows of the worksheet are shown in the following table.\nAll the fields in Source2 are mandatory.\nThe Address column in Customer Details is the billing address, which can differ from the shipping address.\nExisting Environment. Azure SQL Database\nSource1 contains the following table:\nOrders\nProducts\nSuppliers\nCategories\nOrder Details\nSales Employees\nThe Orders table contains the following columns.\nThe Order Details table contains the following columns.\nThe address in the Orders table is the shipping address, which can differ from the billing address.\nThe Products table contains the following columns.\nThe Categories table contains the following columns.\nThe Suppliers table contains the following columns.\nThe Sales Employees table contains the following columns.\nEach employee in the Sales Employees table is assigned to one sales region. Multiple employees can be assigned to each region.\nRequirements. Report Requirements\nNorthwind Traders requires the following reports:\nTop Products\nTop Customers\nOn-Time Shipping\nThe Top Customers report will show the top 20 customers based on the highest sales amounts in a selected order month or quarter, product category, and sales region.\nThe Top Products report will show the top 20 products based on the highest sales amounts sold in a selected order month or quarter, sales region, and product category. The report must also show which suppliers provide the top products.\nThe On-Time Shipping report will show the following metrics for a selected shipping month or quarter:\nThe percentage of orders that were shipped late by country and shipping region\nCustomers that had multiple late shipments during the last quarter\nNorthwind Traders defines late orders as those shipped after the required shipping date.\nThe warehouse shipping department must be notified if the percentage of late orders within the current month exceeds 5%.\nThe reports must show historical data for the current calendar year and the last three calendar years.\nRequirements. Technical Requirements\nNorthwind Traders identifies the following technical requirements:\nA single dataset must support all three reports.\nThe reports must be stored in a single Power BI workspace.\nReport data must be current as of 7 AM Pacific Time each day.\nThe reports must provide fast response times when users interact with a visualization.\nThe data model must minimize the size of the dataset as much as possible, while meeting the\nreport requirements and the technical requirements.\nRequirements. Security Requirements\nAccess to the reports must be granted to Azure Active Directory (Azure AD) security groups only.\nAn Azure AD security group exists for each department.\nThe sales department must be able to perform the following tasks in Power BI:\nCreate, edit, and delete content in the reports.\nManage permissions for workspaces, datasets, and report.\nPublish, unpublish, update, and change the permissions for an app.\nAssign Azure AD groups role-based access to the reports workspace.\nUsers in the sales department must be able to access only the data of the sales region to which they are assigned in the Sales Employees table.\nPower BI has the following row-level security (RLS) Table filter DAX expression for the Sales Employees table.\n[EmailAddress] = USERNAME()\nRLS will be applied only to the sales department users. Users in all other departments must be able to view all the data.\nYou need to create the semantic model.\nWhich storage mode should you use for the tables in the semantic model?",
+      "changes": [],
+      "suspicious": false
+    }
+  ],
+  "summary": {
+    "scanned": 38,
+    "proposed": 14,
+    "failures": 0
+  }
+}

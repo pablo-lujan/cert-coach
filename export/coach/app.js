@@ -113,6 +113,20 @@ function isComplete(it, sel) {
 }
 /** Render the answer area for any type. setSel receives the new selection. */
 function renderAnswerArea(card, it, sel, setSel, locked, verdict) {
+  // Exhibit images live INSIDE the file as data URIs, so a question that depends on
+  // a picture still opens with no network. One seam: every card that asks a question
+  // goes through here (practice, the probe sheet, the timed test).
+  if (it.g && it.g.length) {
+    const wrap = el("div", "assets");
+    for (const src of it.g) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "";
+      img.loading = "lazy";
+      wrap.append(img);
+    }
+    card.append(wrap);
+  }
   const safeSvg = (raw) => String(raw || "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")   // drop inline handlers

@@ -5,8 +5,9 @@
   "lang": "es",
   "model": "deepseek/deepseek-v4-flash",
   "provider": "openrouter",
-  "at": "2026-11-26T09:47:18.048Z",
+  "at": "2026-11-26T12:00:28.481Z",
   "ui": {
+    "See why": "Ver por qué",
     "— select —": "— seleccionar —",
     "— match —": "— coincidir —",
     "Put the steps in the correct order with the arrows.": "Coloque los pasos en el orden correcto con las flechas.",
@@ -3396,6 +3397,16 @@
         "D": "una columna calculada"
       },
       "e": "Respuesta: (C) una jerarquía\n\nLa pista: \"crear rápidamente desgloses desde unidad de negocio hasta producto\" → una ruta de desglose necesita un orden de niveles definido, y una jerarquía es exactamente ese orden expuesto como un campo en el objeto visual.\n\nPor qué los otros son incorrectos:\n  (A) un grupo — los grupos organizan objetos en el lienzo; no tienen orden de niveles.\n  (B) una tabla calculada — crea una nueva tabla; no proporciona una ruta de desglose al objeto visual.\n  (D) una columna calculada — añade una sola columna, mientras que el desglose necesita un campo con niveles.\n\nRegla para recordar: Las rutas de desglose provienen de jerarquías (Unidad de Negocio a Categoría de Producto a Producto), no de columnas adicionales.\n\nNota: este caso práctico hace referencia a tablas que no están incluidas en el elemento."
+    },
+    "q_5ee6214c3234340e7ce04dc51b88efb3": {
+      "s": "Está creando un informe de ventas en Power BI para el territorio de ventas de la región NorthWest de su empresa. Los datos provendrán de una vista en una base de datos de Microsoft SQL Server. En la tabla siguiente se muestra una muestra de los datos: El informe facilitará el siguiente análisis:; El recuento de pedidos y la suma de ventas totales por fecha de pedido; El recuento de clientes que realizaron un pedido; La cantidad media por pedido. Necesita reducir los tiempos de actualización de datos y los tiempos de consulta del informe. ¿Qué dos acciones debe realizar? Cada respuesta correcta presenta una parte de la solución. NOTA: Cada selección correcta vale un punto.",
+      "o": {
+        "A": "Filtrar los datos solo al territorio de ventas de la región NorthWest.",
+        "B": "Eliminar las columnas CustomerKey y ProductKey.",
+        "C": "Eliminar las columnas TaxAmt y Freight.",
+        "D": "Establecer el tipo de datos de SalesOrderNumber en Decimal Number."
+      },
+      "e": "Respuestas: (A) Filtrar los datos solo al territorio de ventas de la región NorthWest; (C) Eliminar las columnas TaxAmt y Freight\n\nLa clave: \"reducir los tiempos de actualización de datos y los tiempos de consulta del informe\" → importe solo las filas que necesita (filtrar por región) y elimine las columnas no utilizadas (TaxAmt, Freight).\n\nPor qué las otras son incorrectas:\n  (B) Eliminar CustomerKey/ProductKey — rompe las claves necesarias para contar clientes y relacionar tablas.\n  (D) SalesOrderNumber a Decimal — un número de pedido es un identificador, no un número; la conversión no aporta valor.\n\nRegla a recordar: Reduzca el tiempo de actualización/consulta filtrando filas y eliminando columnas no utilizadas — pero mantenga las claves necesarias para relaciones y recuentos."
     }
   }
 }

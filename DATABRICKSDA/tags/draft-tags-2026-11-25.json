@@ -2,9 +2,9 @@
   "origen": "ai",
   "note": "DRAFT misconception tags written by a LOCAL model (MSI). Not verified: nothing here may enter bank.json or set a verification status without a documented check.",
   "cert": "DATABRICKSDA",
-  "model": "qwen3.5:9b-64k",
-  "base": "http://100.113.248.17:11434",
-  "at": "2026-11-25T19:53:23.394Z",
+  "model": "deepseek/deepseek-v4-flash",
+  "base": "https://openrouter.ai/api/v1",
+  "at": "2026-11-26T10:50:28.471Z",
   "items": [
     {
       "id": "q_aae4e9df4dc5bef4d2aacf1f9ba9b258",
@@ -40,9 +40,21 @@
         {
           "option": "B",
           "misconception": "believing Notebooks provide serverless SQL and dashboard capabilities instead of just code execution"
+        },
+        {
+          "option": "A",
+          "misconception": "Believes Delta Lake is a query and dashboard service, but it is only a storage and table format."
+        },
+        {
+          "option": "C",
+          "misconception": "Assumes Tableau is a Databricks Lakehouse Platform service, but it is a third-party BI tool."
+        },
+        {
+          "option": "D",
+          "misconception": "Mistakes Databricks Machine Learning for a SQL analytics and dashboard capability, but it is for ML workloads."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing Notebooks provide serverless SQL and dashboard capabilities instead of just code execution\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes Delta Lake is a query and dashboard service, but it is only a storage and table format.\"},{\"option\":\"B\",\"misconception\":\"Thinks Databricks Notebooks can serve as a serverless SQL and dashboard tool, but it is a code environment.\"},{\"option\":\"C\",\"misconception\":\"Assumes Tableau is a Databricks Lakehouse Platform service, but it is a third-party BI tool.\"},{\"option\":\"D\",\"misconception\":\"Mistakes Databricks Machine Learning for a SQL analytics and dashboard capability, but it is for ML workloads.\"}]}"
     },
     {
       "id": "q_387eb02f3e24b62d3a9f781a298815c3",
@@ -61,9 +73,13 @@
         {
           "option": "D",
           "misconception": "Assuming the Alerts page allows you to write and execute SQL queries for setting up notifications."
+        },
+        {
+          "option": "A",
+          "misconception": "Believes the Data page allows writing and running SQL queries, but it only lets you browse data assets."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking you can write new SQL queries directly on the Dashboards page instead of using the SQL Editor.\"},{\"option\":\"C\",\"misconception\":\"Believing the Queries page is where you compose and run new SQL statements rather than just viewing saved ones.\"},{\"option\":\"D\",\"misconception\":\"Assuming the Alerts page allows you to write and execute SQL queries for setting up notifications.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes the Data page allows writing and running SQL queries, but it only lets you browse data assets.\"},{\"option\":\"B\",\"misconception\":\"Thinks the Dashboards page is where you write and execute SQL, but it only displays saved query results.\"},{\"option\":\"C\",\"misconception\":\"Assumes the Queries page is for writing new SQL, but it only lists and manages already saved queries.\"},{\"option\":\"D\",\"misconception\":\"Thinks the Alerts page can be used to write and run SQL, but it only configures alert notifications.\"}]}"
     },
     {
       "id": "q_fd50a47382e6fdfb7c576b81bb0fcb99",
@@ -124,9 +140,17 @@
         {
           "option": "B",
           "misconception": "Thinking satellites capture relationships between hubs instead of storing historical attributes for them."
+        },
+        {
+          "option": "A",
+          "misconception": "Believes a Hub table captures relationships between business entities, but it only stores unique business keys."
+        },
+        {
+          "option": "D",
+          "misconception": "Assumes a Reference table models relationships, but it is used for shared reference data, not connections between hubs."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking satellites capture relationships between hubs instead of storing historical attributes for them.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes a Hub table captures relationships between business entities, but it only stores unique business keys.\"},{\"option\":\"B\",\"misconception\":\"Thinks a Satellite table handles many-to-many relationships, but it only stores descriptive attributes and history.\"},{\"option\":\"D\",\"misconception\":\"Assumes a Reference table models relationships, but it is used for shared reference data, not connections between hubs.\"}]}"
     },
     {
       "id": "q_38a7cad029fec80a0a3073af84e53900",
@@ -158,9 +182,17 @@
         {
           "option": "B",
           "misconception": "User mistakenly believes data labels cannot be formatted in the Visualization Editor."
+        },
+        {
+          "option": "C",
+          "misconception": "Thinking that colors cannot be changed in the Visualization Editor"
+        },
+        {
+          "option": "E",
+          "misconception": "Assuming that tooltips cannot be formatted in the Visualization Editor"
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"User mistakenly believes data labels cannot be formatted in the Visualization Editor.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that data labels cannot be formatted in the Visualization Editor\"},{\"option\":\"C\",\"misconception\":\"Thinking that colors cannot be changed in the Visualization Editor\"},{\"option\":\"E\",\"misconception\":\"Assuming that tooltips cannot be formatted in the Visualization Editor\"}]}"
     },
     {
       "id": "q_a2cd3c6f960d70355108fefb175a16a0",
@@ -171,9 +203,21 @@
         {
           "option": "B",
           "misconception": "Thinking that setting a dependency means the upstream task must fail before the downstream one starts."
+        },
+        {
+          "option": "A",
+          "misconception": "Believes Depends On is for replacing tasks rather than ordering them."
+        },
+        {
+          "option": "C",
+          "misconception": "Assumes Depends On manages shared library dependencies between tasks."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinks Depends On controls compute resource allocation for tasks."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking that setting a dependency means the upstream task must fail before the downstream one starts.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes Depends On is for replacing tasks rather than ordering them.\"},{\"option\":\"B\",\"misconception\":\"Thinks Depends On triggers on task failure instead of success.\"},{\"option\":\"C\",\"misconception\":\"Assumes Depends On manages shared library dependencies between tasks.\"},{\"option\":\"D\",\"misconception\":\"Thinks Depends On controls compute resource allocation for tasks.\"}]}"
     },
     {
       "id": "q_3f3cae0a7f043abd997a13fc3c62d35b",
@@ -249,7 +293,7 @@
           "misconception": "Belief that INSERT INTO ... TABLE is invalid syntax because it looks like a swap or requires different keywords."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Belief that INSERT INTO ... TABLE is invalid syntax because it looks like a swap or requires different keywords.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believes the INSERT INTO ... TABLE syntax is invalid or incorrectly written, when it is actually valid Databricks SQL.\"}]}"
     },
     {
       "id": "q_4cdf05557bbf5e8d28ab852d08ee4e61",
@@ -620,9 +664,13 @@
         {
           "option": "D",
           "misconception": "Thinking Photon accelerates performance by automatically adding more worker nodes to the cluster."
+        },
+        {
+          "option": "A",
+          "misconception": "Thinks Photon rewrites query plans in Catalyst, but Catalyst still plans and Photon executes."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Photon speeds up queries by storing full result sets on disk rather than using native execution.\"},{\"option\":\"D\",\"misconception\":\"Thinking Photon accelerates performance by automatically adding more worker nodes to the cluster.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believes Photon caches entire result sets in disk cache, but it is a native execution engine.\"},{\"option\":\"A\",\"misconception\":\"Thinks Photon rewrites query plans in Catalyst, but Catalyst still plans and Photon executes.\"},{\"option\":\"D\",\"misconception\":\"Assumes Photon adds worker nodes automatically, but it replaces the execution engine.\"}]}"
     },
     {
       "id": "q_4ea2a80d515bf6eea67fbfeec2b3a20e",
@@ -897,9 +945,17 @@
         {
           "option": "B",
           "misconception": "Believing Apache Spark itself provides the ACID transactions and governance layer that defines a lakehouse."
+        },
+        {
+          "option": "A",
+          "misconception": "Believing MLflow is the open-source project that adds reliability and governance to data lake architectures."
+        },
+        {
+          "option": "D",
+          "misconception": "Confusing Databricks SQL, a commercial product, with the open-source storage project that enables lakehouse features."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Apache Spark itself provides the ACID transactions and governance layer that defines a lakehouse.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing MLflow is the open-source project that adds reliability and governance to data lake architectures.\"},{\"option\":\"B\",\"misconception\":\"Thinking Apache Spark itself provides the storage-layer ACID transactions and governance for a lakehouse.\"},{\"option\":\"D\",\"misconception\":\"Confusing Databricks SQL, a commercial product, with the open-source storage project that enables lakehouse features.\"}]}"
     },
     {
       "id": "q_17f751072fad3ca1e577b9e160c52041",
@@ -1117,7 +1173,7 @@
           "misconception": "Believing Delta Lake stores owner account information alongside data files."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Delta Lake stores visualizations and owner account info alongside data files.\"},{\"option\":\"D\",\"misconception\":\"Believing Delta Lake stores data summary visualizations with its data files.\"},{\"option\":\"E\",\"misconception\":\"Believing Delta Lake stores owner account information alongside data files.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believes Delta Lake stores data summary visualizations and owner account information alongside data files, not just metadata.\"},{\"option\":\"D\",\"misconception\":\"Thinks Delta Lake stores data summary visualizations as part of its storage alongside data files.\"},{\"option\":\"E\",\"misconception\":\"Assumes owner account information is stored alongside data files in Delta Lake.\"}]}"
     },
     {
       "id": "q_bf252b71b604417cb00702adbdc093d0",
@@ -1199,9 +1255,17 @@
         {
           "option": "D",
           "misconception": "Thinking that reducing cluster size is the method to stop the warehouse from running when not needed."
+        },
+        {
+          "option": "A",
+          "misconception": "Believing that matching endpoints reduces runtime, but it only ensures compatibility."
+        },
+        {
+          "option": "E",
+          "misconception": "Thinking excluding the endpoint from queries stops it, but it doesn't affect runtime."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that using a serverless endpoint automatically stops the warehouse after use to minimize running time.\"},{\"option\":\"D\",\"misconception\":\"Thinking that reducing cluster size is the method to stop the warehouse from running when not needed.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing that matching endpoints reduces runtime, but it only ensures compatibility.\"},{\"option\":\"B\",\"misconception\":\"Thinking serverless automatically stops the endpoint when idle, but it doesn't.\"},{\"option\":\"D\",\"misconception\":\"Assuming reducing cluster size stops the endpoint, but it only lowers cost per hour.\"},{\"option\":\"E\",\"misconception\":\"Thinking excluding the endpoint from queries stops it, but it doesn't affect runtime.\"}]}"
     },
     {
       "id": "q_e18157a2c872a84a06aa1cc1407a692c",
@@ -1241,9 +1305,17 @@
         {
           "option": "C",
           "misconception": "Believing the Queries page is where you author new SQL rather than just viewing saved ones."
+        },
+        {
+          "option": "B",
+          "misconception": "Thinks Dashboards page lets you write SQL to create visualizations directly."
+        },
+        {
+          "option": "D",
+          "misconception": "Thinks Alerts page allows writing SQL to define alert conditions."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Thinking you can write SQL directly on the Data page instead of the SQL Editor.\"},{\"option\":\"C\",\"misconception\":\"Believing the Queries page is where you author new SQL rather than just viewing saved ones.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes the Data page allows writing SQL queries because it lists database objects.\"},{\"option\":\"B\",\"misconception\":\"Thinks Dashboards page lets you write SQL to create visualizations directly.\"},{\"option\":\"C\",\"misconception\":\"Assumes the Queries page is where you write and run SQL queries.\"},{\"option\":\"D\",\"misconception\":\"Thinks Alerts page allows writing SQL to define alert conditions.\"}]}"
     },
     {
       "id": "q_0d96fc837f88beeec656ae36b5994cb9",
@@ -1262,9 +1334,13 @@
         {
           "option": "D",
           "misconception": "assuming workload scaling is the primary benefit of adopting open source formats"
+        },
+        {
+          "option": "A",
+          "misconception": "Believing cloud-specific integrations are a benefit of open source, but they actually contradict openness and portability."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing open source inherently simplifies governance rather than enabling portability\"},{\"option\":\"C\",\"misconception\":\"thinking storage scaling is a direct result of using open source technologies\"},{\"option\":\"D\",\"misconception\":\"assuming workload scaling is the primary benefit of adopting open source formats\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing cloud-specific integrations are a benefit of open source, but they actually contradict openness and portability.\"},{\"option\":\"B\",\"misconception\":\"Thinking simplified governance is a direct benefit of open source, but governance is not inherently tied to open source.\"},{\"option\":\"C\",\"misconception\":\"Assuming the ability to scale storage is a benefit of open source, but scaling is unrelated to openness.\"},{\"option\":\"D\",\"misconception\":\"Assuming the ability to scale workloads is a benefit of open source, but scaling is unrelated to openness.\"}]}"
     },
     {
       "id": "q_d5c6336980e2f96b3791a0af721111e5",
@@ -1371,9 +1447,17 @@
         {
           "option": "E",
           "misconception": "Thinking raw, unprocessed source data is suitable for direct analysis instead of cleaned and enriched intermediate data."
+        },
+        {
+          "option": "A",
+          "misconception": "Belief that data analysts never use any medallion architecture layers."
+        },
+        {
+          "option": "C",
+          "misconception": "Belief that all medallion layers are used equally by data analysts."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing data analysts primarily work with aggregated business data meant for BI reports rather than detailed analytical datasets.\"},{\"option\":\"E\",\"misconception\":\"Thinking raw, unprocessed source data is suitable for direct analysis instead of cleaned and enriched intermediate data.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Belief that data analysts never use any medallion architecture layers.\"},{\"option\":\"B\",\"misconception\":\"Belief that the Gold layer is the primary layer for data analysts, but it's for business analysts.\"},{\"option\":\"C\",\"misconception\":\"Belief that all medallion layers are used equally by data analysts.\"},{\"option\":\"E\",\"misconception\":\"Belief that the Bronze layer (raw data) is commonly used directly by data analysts.\"}]}"
     },
     {
       "id": "q_a347b496da16d53ebb88833ae7871a39",
@@ -1472,9 +1556,13 @@
         {
           "option": "C",
           "misconception": "Thinking that scheduling COPY INTO manually reduces effort compared to using a fully managed service."
+        },
+        {
+          "option": "A",
+          "misconception": "Believes a hand-written parser is the easiest because it's custom, but it requires the most ongoing engineering effort."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that Auto Loader is more managed than a fully managed connector because it handles file drops automatically.\"},{\"option\":\"C\",\"misconception\":\"Thinking that scheduling COPY INTO manually reduces effort compared to using a fully managed service.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes a hand-written parser is the easiest because it's custom, but it requires the most ongoing engineering effort.\"},{\"option\":\"B\",\"misconception\":\"Thinks Auto Loader is fully managed, but it still requires more ongoing work than a fully managed connector.\"},{\"option\":\"C\",\"misconception\":\"Assumes a scheduled COPY INTO is low effort, but it's less managed and requires manual scheduling.\"}]}"
     },
     {
       "id": "q_fd34e9b0d59646f2f840061dda9fb723",
@@ -1531,9 +1619,13 @@
         {
           "option": "C",
           "misconception": "Thinking recipients have write permissions and revocation requires deleting tables."
+        },
+        {
+          "option": "A",
+          "misconception": "Believes recipients can have read-write access and that only the recipient can revoke, but actually access is read-only and provider controls revocation."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing that access cannot be revoked once granted to recipients.\"},{\"option\":\"C\",\"misconception\":\"Thinking recipients have write permissions and revocation requires deleting tables.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believes recipients can have read-write access and that only the recipient can revoke, but actually access is read-only and provider controls revocation.\"},{\"option\":\"B\",\"misconception\":\"Thinks access is read-only but cannot be revoked once granted, whereas the provider can revoke on demand.\"},{\"option\":\"C\",\"misconception\":\"Assumes read-write access and that revocation requires deleting shared tables, but access is read-only and provider revokes without deletion.\"}]}"
     },
     {
       "id": "q_ab712d7cf63c035f08944e7a791164b7",
@@ -1609,7 +1701,7 @@
           "misconception": "Believing Photon supports DataFrame API transformations written in Python."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Photon supports DataFrame API transformations written in Python.\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Believing Photon does not support Python DataFrame API transformations.\"}]}"
     },
     {
       "id": "q_052e2050a4a19d88f4d616b6974d42e7",
@@ -1683,9 +1775,17 @@
         {
           "option": "B",
           "misconception": "believing that Pro warehouses offer instant startup and full management like serverless options"
+        },
+        {
+          "option": "A",
+          "misconception": "Believing classic SQL warehouses are fully managed and start in seconds like serverless."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming an all-purpose cluster is a SQL warehouse that starts quickly and is fully managed."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing that Pro warehouses offer instant startup and full management like serverless options\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"A\",\"misconception\":\"Believing classic SQL warehouses are fully managed and start in seconds like serverless.\"},{\"option\":\"B\",\"misconception\":\"Thinking 'Pro' is a serverless SQL warehouse type, but it's a classic-type SKU.\"},{\"option\":\"D\",\"misconception\":\"Assuming an all-purpose cluster is a SQL warehouse that starts quickly and is fully managed.\"}]}"
     },
     {
       "id": "q_a7b07b32dce1d2c9ebea641e59cfd931",
@@ -1990,9 +2090,17 @@
         {
           "option": "B",
           "misconception": "believing silver holds business-level aggregates instead of cleansed detail"
+        },
+        {
+          "option": "A",
+          "misconception": "Believing bronze contains business-level aggregates, but it only stores raw ingested data."
+        },
+        {
+          "option": "D",
+          "misconception": "Assuming the landing layer holds business aggregates, but it is just an initial staging area."
         }
       ],
-      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"believing silver holds business-level aggregates instead of cleansed detail\"}]}"
+      "raw": "{\"tags\":[{\"option\":\"B\",\"misconception\":\"Thinking silver holds business-level aggregates for BI, but it actually holds cleansed detail.\"},{\"option\":\"A\",\"misconception\":\"Believing bronze contains business-level aggregates, but it only stores raw ingested data.\"},{\"option\":\"D\",\"misconception\":\"Assuming the landing layer holds business aggregates, but it is just an initial staging area.\"}]}"
     },
     {
       "id": "q_3531fd962b8a485f0eb54b530344a23a",
@@ -2039,7 +2147,13 @@
   ],
   "summary": {
     "items": 98,
-    "tags": 287,
-    "failures": 0
-  }
+    "wrongOptions": 324,
+    "tagged": 314,
+    "coverage": 0.9691,
+    "completeItems": 92,
+    "partialItems": 6,
+    "newTagsThisRun": 27,
+    "failures": 2
+  },
+  "provider": "openrouter"
 }

@@ -403,7 +403,16 @@ function renderProbeSummary(rows, correct) {
       const box = el("div", "miss");
       box.append(el("h2", "stem", r.it.s));
       box.append(el("p", "verdict bad", "Correct: " + answerText(r.it) + (r.st.dk ? " · you: didn't know" : " · you: " + (r.st.sel.map((v) => labelFor(r.it, v)).join(", ") || "—"))));
-      if (r.it.e) box.append(el("p", "expl", r.it.e));
+      // The learner read the explanation when they answered — do not print it twice.
+      // The summary carries the receipt; the why is one click away, and it carries
+      // only this item's own explanation, not the whole topic's theory.
+      if (r.it.e) {
+        const det = document.createElement("details");
+        det.className = "why";
+        det.append(el("summary", null, "See why"));
+        det.append(el("p", "expl", localize("Answer: ") + answerText(r.it) + "\n\n" + r.it.e));
+        box.append(det);
+      }
       const row = el("div", "row");
       const dr = el("button", "ghost", "Drill this topic"); dr.type = "button"; dr.addEventListener("click", () => startPractice(r.it.n));
       const th = el("button", "ghost", "Read the theory"); th.type = "button"; th.addEventListener("click", () => renderTheory(r.it.n));

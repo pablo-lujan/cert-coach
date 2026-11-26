@@ -74,6 +74,14 @@ const hasLocalImage = (q) => {
 const usable = bank.filter((q) => q.gradeable && verified(q) && hasLocalImage(q));
 const dropped = bank.filter((q) => q.gradeable && verified(q) && !hasLocalImage(q)).length;
 
+/* Exhibit images, inlined as data URIs. The page is one file and must open with no
+ * network and no folder next to it, so an item that needs a picture carries it. */
+const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const localImages = (q) => (q.assets || [])
+  .map((a) => path.join(dir, "vision_assets", q.id, path.basename(String(a))))
+  .filter((f) => fs.existsSync(f))
+  .map((f) => "data:" + (MIME[path.extname(f).toLowerCase()] || "application/octet-stream") + ";base64," + fs.readFileSync(f).toString("base64"));
+
 const exam = meta.exam || {};
 const band = String(exam.question_count || "").match(/(\d+)\s*[-–]\s*(\d+)/);
 const examSize = Number(exam.sim_size) || (band ? Math.round((Number(band[1]) + Number(band[2])) / 2) : 50);
@@ -97,6 +105,10 @@ const items = usable.map((q) => {
     e: String(q.explanation || "").trim(),
     u: String(q.verification?.source_url || ""),
   };
+  // Exhibit images, inlined. `hasLocalImage` above decided whether the item may ship;
+  // this is what the page actually renders.
+  const imgs = localImages(q);
+  if (imgs.length) base.g = imgs;
   // Interactive extras, only when the item actually uses them.
   if (t === "dropdown" && Array.isArray(q.blanks) && q.blanks.length) {
     base.bl = q.blanks.map((b) => (b?.options || []).map(opt));
