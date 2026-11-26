@@ -81,6 +81,14 @@ DP-700 still have a verification queue (see §7).
   `pve`: the console on :8920 (unit `cert-coach-web@<CERT>`, one cert at a time), Chrome + Playwright,
   node 22; **`certs.pablolujan.com` is live** through the tunnel `certs` (log 165). See
   `deploy/certs-lxc/README.md`.
+- **The AWSCORE console is public through a Cloudflare quick tunnel (log 173)** — unit
+  `cert-coach-tunnel.service` (user scope, enabled, `Restart=always`) runs
+  `cloudflared tunnel --url http://192.168.1.27:8920` because the console binds that LAN address, not
+  loopback. The URL is a `*.trycloudflare.com` name printed into
+  `~/.hermes/profiles/coach/cache/scratch/cc-tunnel.log` and **changes on every restart**;
+  `Ω/00.llm/bin/cert-coach-url.sh` prints the current one with the token. No Cloudflare API token or
+  `cert.pem` exists on any node, so a permanent hostname (`certs`-style) still needs one dashboard
+  step. Edge check: `401` without the token, `200` with it, `cf-ray … MAD`.
 - **Direction (owner, 2026-11-25): the standalone distribution is the preferred surface** — *"i like it
   more the standalone distribution than the online dashboard app style"*. The console stays as the working
   surface (state owner, Playwright harness); the single-file HTML is the product to hand out. Consequence:

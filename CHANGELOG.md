@@ -1236,7 +1236,7 @@ Owner's answers to the open list, verbatim: *"1. put the 'see why' toggle · 2. 
 - **Measured:** `node engine/scripts/build_prime.mjs <CERT>` compiles for all eight — intros match the domain count in each `cert_meta` (3 · 5 · 4 · 4 · 3 · 3 · 4 · 9) and Databricks' rule count is unchanged (91). `PL300` still builds (237 of 592 items; 46 dropped for exhibit images this file does not carry). `npm test` **199/199**, steward 0 findings after `npm run index`.
 - **Files:** `.gitignore`, `dist/DATABRICKSDA-coach.html` (now tracked), `{AWSCORE,SAPC03,SAAC03,CLFC02,DP600,DP700,PL300}/priming.md`, `docs/SCRIPTS.md`.
 
-### 172. **The console is reachable from the internet — Cloudflare quick tunnel (2026-11-26)** — done (2026-11-26).
+### 173. **The console is reachable from the internet — Cloudflare quick tunnel (2026-11-26)** — done (2026-11-26).
 
 - **Owner's ask, verbatim:** *"make it open to internet with cloudflare"*.
 - **What was run:** the AWSCORE console on `pi-vault` (bound `192.168.1.27:8920`, not loopback) is now fronted by `cloudflared tunnel --url http://192.168.1.27:8920` in the user unit **`cert-coach-tunnel.service`** — `enabled`, `Restart=always`, `RestartSec=5`, log appended to `~/.hermes/profiles/coach/cache/scratch/cc-tunnel.log`. `cloudflared` 2026.9.1 was already at `~/.local/bin`; `loginctl` linger is on, so the unit survives logout and reboot.
