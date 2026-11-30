@@ -1,6 +1,6 @@
 # What CertiAce does that we could borrow
 
-Read 2026-11-30 from `https://certiace.com` (owner: *"check the … page and get inspirations"* + *"how to get all the questions"*). Findings below are **measured in a real browser**, not inferred. Evidence: `DP700/research/certiace/free-sample-2026-11-30.json`.
+Read 2026-11-30 from `https://certiace.com` (owner: *"check the … page and get inspirations"* + *"how to get all the questions"*). Findings below are **measured in a real browser**, not inferred. Evidence: `DP700/raw/certiace_free_sample.json`.
 
 ## What it is
 
@@ -73,7 +73,7 @@ Measured: one fetch yields **10** question objects (all with `sourceUrl`; most w
 
 So the remaining questions **never reach the browser** without a paid account. There is no client-side API that serves the whole bank (the JS bundles expose only `/api/checkout` and `/api/checkout/exam-pass`); the questions are rendered server-side, one batch at a time, behind the subscription.
 
-**Consequence for us:** the free sample (10 items, module 1) is harvestable and is saved under `DP700/research/certiace/`. Getting the full set means a **paid Pro subscription**, and scraping a paywalled commercial product is a different act from ingesting the public freecram/examprepper dumps we already use — the owner should decide that, not me.
+**Consequence for us:** the free sample (10 items, module 1) is harvestable and is saved as a raw dump at `DP700/raw/certiace_free_sample.json` (ingested as `pending`). Getting the full set means a **paid Pro subscription**, and scraping a paywalled commercial product is a different act from ingesting the public freecram/examprepper dumps we already use — the owner should decide that, not me.
 
 ## If we act on this
 
