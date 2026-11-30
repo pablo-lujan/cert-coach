@@ -59,6 +59,8 @@ test("door: a build downloads, and the route cannot leave dist/", async () => {
   try {
     const ok = await fetch(base + "/download/DP600-coach.html", { headers: { cookie } });
     assert.equal(ok.status, 200);
+    // A download, not a preview: the browser must save it, not render it in place.
+    assert.match(ok.headers.get("content-disposition") || "", /attachment; filename="DP600-coach\.html"/);
     assert.match(await ok.text(), /standalone/);
 
     for (const bad of ["/download/nope.html", "/download/..%2f..%2fAGENTS.md", "/download/a..b.html"]) {

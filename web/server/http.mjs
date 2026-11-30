@@ -50,7 +50,7 @@ function sendText(res, code, body, type = "text/plain; charset=utf-8") {
   res.end(body);
 }
 
-function sendFile(res, file, type, cache = "no-store") {
+function sendFile(res, file, type, cache = "no-store", extra = {}) {
   let buf;
   try {
     buf = fs.readFileSync(file);
@@ -58,7 +58,7 @@ function sendFile(res, file, type, cache = "no-store") {
     return sendText(res, 404, "not found");
   }
   security(res);
-  res.writeHead(200, { "content-type": type, "cache-control": cache });
+  res.writeHead(200, { "content-type": type, "cache-control": cache, ...extra });
   res.end(buf);
 }
 
@@ -495,7 +495,11 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
         if (!/^[A-Za-z0-9._-]+\.html$/.test(name)) return sendText(res, 404, "No such build.");
         const file = path.join(root, "dist", name);
         if (!fs.existsSync(file)) return sendText(res, 404, "No such build yet — build it with: node engine/scripts/build_coach.mjs <CERT>");
-        return sendFile(res, file, "text/html; charset=utf-8");
+        // A download, not a preview: send it as an attachment so the browser saves
+        // the file instead of rendering it in place.
+        return sendFile(res, file, "text/html; charset=utf-8", "no-store", {
+          "content-disposition": `attachment; filename="${name}"`,
+        });
       }
       if (method === "GET" && (url.pathname === "/preview" || url.pathname === "/preview/")) {
         return sendFile(res, path.join(PUBLIC, "preview.html"), "text/html; charset=utf-8");
