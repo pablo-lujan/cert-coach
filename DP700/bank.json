@@ -54,10 +54,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/security/how-to-common-data-architectures",
+      "note": "\"Business analysts (sometimes call data analysts) query data through SQL to answer business questions. Use the share button to share the lakehouse with the business analysts. Check the Read all SQL endpoint data box in the dialog. This setting gives business analysts access to the data in the SQL analytics endpoint of a Lakehouse, but not to see the underlying OneLake files.\"",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -172,10 +174,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/deploy-pipelines",
+      "note": "Microsoft Fabric pipelines provide a streamlined way to change warehouse schemas across workspaces such as Dev to Test to Production. Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence. (Also: Fabric uses DacFx to perform this comparison ... and identifies differences such as new tables, modified columns, constraints, or dependency changes.)",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -237,10 +241,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability",
+      "note": "\"When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the *Apply to existing tables* option, to include historic backfill.\" — both new and existing data (D).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -298,10 +304,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/understand-best-practices-fabric-cicd",
+      "note": "Execute API calls as a service principal whenever possible. This is especially important when CI/CD workflow automation logic executes in a cloud-based platform, such as Azure Pipelines or GitHub Actions.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -314,7 +322,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 and an Amazon S3 bucket named storage2. You have the Delta Parquet files shown in the following table. You have a Fabric workspace named Workspace1 that has the cache for shortcuts enabled. Workspace1 contains a lakehouse named Lakehouse1. Lakehouse1 has the following shortcuts: A shortcut to ProductFile aliased as Products A shortcut to StoreFile aliased as Stores A shortcut to TripsFile aliased as Trips The data from which shortcuts will be retrieved from the cache?",
     "options": [
       {
@@ -366,10 +374,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Stem references a table of Delta Parquet files and their storage locations (which files are in the ADLS Gen2 account vs the S3 bucket) that is missing from the provided input. The OneLake shortcuts caching rule (caching supports GCS, S3, S3 compatible, and on-premises data gateway shortcuts) is documented, but without the per-file location table there is no way to determine which of Products/Stores/Trips resolve to a cacheable source, so the answer cannot be settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -471,10 +481,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores",
+      "note": "Comparison table, Lakehouse column: Write operations = 'Spark (PySpark, Spark SQL, Scala, R), Python'; Read operations = 'T-SQL2, Spark (PySpark, Spark SQL, Scala, R), Python, KQL3'; Semi-structured data = supported (check mark). Note 3: 'Lakehouses expose an eventhouse endpoint, which supports read-only KQL operations.' — i.e. a lakehouse is written by Spark and read with T-SQL, Spark and KQL.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -486,7 +498,7 @@
     "node": "security_governance",
     "classification_score": 7,
     "classification_overridden": false,
-    "type": "multi",
+    "type": "mcq",
     "gradeable": true,
     "stem": "You have a Fabric workspace named Workspace1 that contains a warehouse named DW1 and a data pipeline named Pipeline1. You plan to add a user named User3 to Workspace1. You need to ensure that User3 can perform the following actions: View all the items in Workspace1. Update the tables in DW1. The solution must follow the principle of least privilege. You already assigned the appropriate object-level permissions to DW1. Which workspace role should you assign to User3?",
     "options": [
@@ -508,19 +520,23 @@
       }
     ],
     "answer": [
-      "C",
       "D"
     ],
     "explanation": "Copilot said: The correct answer is Viewer. ✅ Reasoning: The requirement is that User3 can view all items in Workspace1. User3 must also be able to update tables in DW1. The question explicitly states that you already assigned the appropriate object-level permissions to DW1. In Fabric, a Viewer workspace role can: See all items in the workspace. Connect to and read warehouse content. Not modify workspace items. Since the necessary object-level permissions on the warehouse have already been granted, User3 can perform the required table updates through those SQL permissions without needing elevated workspace permissions. Assigning Contributor, Member, or Admin would also work, but they would grant unnecessary permissions (such as modifying workspace items, pipelines, warehouses, etc.), violating the principle of least privilege.",
     "assets": [],
     "flags": [
-      "multi_select"
+      "multi_select",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 14,
       "domain": null,
-      "correct_raw": "C,D"
+      "correct_raw": "C,D",
+      "answer_before_verification": [
+        "C",
+        "D"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -535,10 +551,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/workspace-roles",
+      "note": "\"Contributor | Grants the user CONTROL access for each Warehouse and SQL analytics endpoint within the workspace, providing them with full read/write permissions\" while \"Viewer | Grants the user CONNECT and ReadData permissions for each Warehouse and SQL analytics endpoint within the workspace. Viewers have SQL permissions to read data from tables/views using T-SQL.\" A Viewer cannot update tables (Write is granted only to Admin/Member/Contributor and is not shareable), so the least-privileged role is Contributor — bank held C and D.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -596,10 +614,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/security/how-to-common-data-architectures",
+      "note": "\"Check the Read all SQL endpoint data box in the dialog. This setting gives business analysts access to the data in the SQL analytics endpoint of a Lakehouse, but not to see the underlying OneLake files.\" Sharing the lakehouse item directly (not a workspace role) grants read of table data via SQL while blocking Spark/OneLake file access and all other workspace items.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -700,7 +720,7 @@
     "classification_score": 4,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have two Fabric workspaces named Workspace1 and Workspace2. You have a Fabric deployment pipeline named deployPipeline1 that deploys items from Workspace1 to Workspace2. DeployPipeline1 contains all the items in Workspace1. You recently modified the items in Workspaces1. The workspaces currently contain the items shown in the following table. Items in Workspace1 that have the same name as items in Workspace2 are currently paired. You need to ensure that the items in Workspace1 overwrite the corresponding items in Workspace2. The solution must minimize effort. What should you do?",
     "options": [
       {
@@ -745,10 +765,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+      "note": "Stem depends on 'the items shown in the following table' (Workspace1 vs Workspace2 item list and pairing) which is not present in the item; the correctness of running the pipeline without modifying Workspace2 cannot be judged without the table.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -850,10 +872,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/how-to-access-on-premises-data",
+      "note": "Under 'Use on-premises data in a pipeline': 'In this example, you'll create and run a pipeline to load data from an on-premises data source into a cloud destination.' Steps: 'create a pipeline ... select Copy data and then Use copy assistant. Add a new source to the activity ... then select the connection you created in the previous step.' — a data pipeline (Copy activity) is the item used to copy from an on-premises SQL Server (via gateway) to a warehouse.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -866,7 +890,7 @@
     "classification_score": 3,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 is loaded by using a notebook named Notebook1. You need to identify which version of Delta was used when Notebook1 was executed. What should you use?",
     "options": [
       {
@@ -915,10 +939,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "No Microsoft Learn page states that a notebook run's details (monitoring hub / 'Fabric Monitor') display the Delta version. The Spark application detail page (spark-detail-monitoring) only says the summary panel shows 'application details' (contents shown solely in a screenshot), and the runtime page (data-engineering/runtime) maps runtime->Delta but not where to read it per run. Docs do not settle D.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -996,16 +1022,21 @@
       }
     ],
     "answer": [
-      "B"
+      "D"
     ],
     "explanation": "The correct answer is: B. Monitoring hub In Microsoft Fabric, the Monitoring hub is the appropriate tool to dynamically execute and monitor the refresh progress of semantic models like Model1. It provides visibility into refresh operations, including status, duration, and any errors encountered. Here’s why the other options are not suitable: • A. Dynamic management views in SSMS: These are used for SQL Server databases, not for monitoring semantic model refreshes in Fabric. • C. Dynamic management views in Azure Data Studio: Similar to SSMS, these are for database-level diagnostics, not for semantic model refresh tracking in Fabric. • D. A semantic link in a notebook: Semantic links allow querying semantic models from notebooks but do not provide monitoring capabilities for refresh operations. Ref: https://learn.microsoft.com/en-us/fabric/data-factory/semantic-model-refresh-activity",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "answer_corrected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": 26,
       "domain": null,
-      "correct_raw": "B"
+      "correct_raw": "B",
+      "answer_before_verification": [
+        "B"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -1020,10 +1051,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/python/api/semantic-link-sempy/sempy.fabric.semantic_model?view=semantic-link-python",
+      "note": "Semantic Link sempy.fabric.semantic_model: 'refresh_semantic_model - Refresh a semantic model synchronously with options to visualize the refresh progress and collect SSAS traces.' and 'get_refresh_execution_details - Poll the status for a specific refresh requests using Enhanced refresh with the Power BI REST API.' Semantic Link therefore both executes and monitors refresh progress, while Monitoring hub is a passive observability pane ('The hub displays refresh activities for all semantic models including the status of its most recent refresh') that does not execute a refresh — bank held B (Monitoring hub).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1036,7 +1069,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a Fabric eventstream that loads data into a table named Bike_Location in a KQL database. The table contains the following columns: BikepointID Street Neighbourhood No_Bikes No_Empty_Docks Timestamp You need to apply transformation and filter logic to prepare the data for consumption. The solution must return data for a neighbourhood named Sands End when No_Bikes is at least 15. The results must be ordered by No_Bikes in ascending order. Solution: You use the following code segment: Does this meet the goal?",
     "options": [
       {
@@ -1073,10 +1106,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "The stem ends with 'Solution: You use the following code segment:' but the referenced code segment (the exhibit) is absent from the item text, so no official page can settle whether the missing code meets the goal.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1089,7 +1124,7 @@
     "classification_score": 7,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview Litware, Inc. is a publishing company that has an online bookstore and several retail bookstores worldwide. Litware also manages an online advertising business for the authors it represents. Existing Environment. Fabric Environment Litware has a Fabric workspace named Workspace1. High concurrency is enabled for Workspace1. The company has a data engineering team that uses Python for data processing. Existing Environment. Data Processing The retail bookstores send sales data at the end of each business day, while the online bookstore constantly provides logs and sales data to a central enterprise resource planning (ERP) system. Litware implements a medallion architecture by using the following three layers: bronze, silver, and gold. The sales data is ingested from the ERP system as Parquet files that land in the Files folder in a lakehouse. Notebooks are used to transform the files in a Delta table for the bronze and silver layers. The gold layer is in a warehouse that has V-Order disabled. Litware has image files of book covers in Azure Blob Storage. The files are loaded into the Files folder. Existing Environment. Sales Data Month-end sales data is processed on the first calendar day of each month. Data that is older than one month never changes. In the source system, the sales data refreshes every six hours starting at midnight each day. The sales data is captured in a Dataflow Gen1 dataflow. When the dataflow runs, new and historical data is captured. The dataflow captures the following fields of the source: • Sales Date • Author • Price • Units • SKU A table named AuthorSales stores the sales data that relates to each author. The table contains a column named AuthorEmail. Authors authenticate to a guest Fabric tenant by using their email address. Existing Environment. Security Groups Litware has the following security groups: • Sales • Fabric Admins • Streaming Admins Existing Environment. Performance Issues Business users perform ad-hoc queries against the warehouse. The business users indicate that reports against the warehouse sometimes run for two hours and fail to load as expected. Upon further investigation, the data engineering team receives the following error message when the reports fail to load: “The SQL query failed while running.” The data engineering team wants to debug the issue and find queries that cause more than one failure. When the authors have new book releases, there is often an increase in sales activity. This increase slows the data ingestion process. The company’s sales team reports that during the last month, the sales data has NOT been up-to-date when they arrive at work in the morning. Requirements. Planned Changes Litware recently signed a contract to receive book reviews. The provider of the reviews exposes the data in Amazon Simple Storage Service (Amazon S3) buckets. Litware plans to manage Search Engine Optimization (SEO) for the authors. The SEO data will be streamed from a REST API. Requirements. Version Control Litware plans to implement a version control solution in Fabric that will use GitHub integration and follow the principle of least privilege. Requirements. Governance Requirements To control data platform costs, the data platform must use only Fabric services and items. Additional Azure resources must NOT be provisioned. Requirements. Data Requirements Litware identifies the following data requirements: • Process the SEO data in near-real-time (NRT). • Make the book reviews available in the lakehouse without making a copy of the data. • When a new book cover image arrives in the Files folder, process the image as soon as possible. You need to ensure that processes for the bronze and silver layers run in isolation. How should you configure the Apache Spark settings?",
     "options": [
       {
@@ -1134,10 +1169,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "note": "Official Microsoft pages describe high concurrency mode as sharing one Spark session across workloads and custom Spark pools as tailoring compute per workload, but no learn.microsoft.com page states which Spark setting isolates the bronze and silver layers. Published answers split between 'Disable high concurrency' and 'Create a custom pool'; the docs do not settle it.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1231,10 +1268,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
+      "note": "\"getSecret returns an Azure Key Vault secret for a given Azure Key Vault endpoint and secret name. The call uses your current user credentials to authenticate against Key Vault.\"",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1284,10 +1323,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
+      "note": "\"putSecret | putSecret(akvName: String, secretName: String, secretValue: String): String | Stores a secret in the specified Azure Key Vault.\" putSecret stores a secret; it does not retrieve one, so it does not meet the goal.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1337,10 +1378,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
+      "note": "\"getSecret | getSecret(akvName: String, secret: String): String | Returns the value of a secret from the specified Azure Key Vault.\" The signature takes the Key Vault name and the secret name — not the name of a linked service — so it does not meet the goal.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1580,10 +1623,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/endorsement-promote-certify",
+      "note": "\"Currently it's possible to promote or certify all Fabric and Power BI items except Power BI dashboards.\" So Report1, Model1 and Lakehouse1 can be endorsed, Dashboard1 cannot.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1641,10 +1686,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
+      "note": "GitHub Repos fine-grained token permissions table: 'Commit workspace changes to Git | Contents= Access: Read and write' (Contents Read and write only is sufficient; Actions permissions are not required to commit).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1704,10 +1751,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
+      "note": "specify the following details about the branch you want to connect to: Organization, Project, Git repository, Branch (Select an existing branch...), Folder (If you leave the folder name blank, content is created in the root folder). Organization, project, repository and branch are required; the Git folder is optional.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1719,7 +1768,7 @@
     "node": "orchestration",
     "classification_score": 10,
     "classification_overridden": false,
-    "type": "mcq",
+    "type": "multi",
     "gradeable": true,
     "stem": "You have a Fabric workspace that contains a lakehouse and a semantic model named Model1. You use a notebook named Notebook1 to ingest and transform data from an external data source. You need to execute Notebook1 as part of a data pipeline named Pipeline1. The process must meet the following requirements: • Run daily at 07:00 AM UTC. • Attempt to retry Notebook1 twice if the notebook fails. • After Notebook1 executes successfully, refresh Model1. Which three actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
@@ -1749,16 +1798,23 @@
       }
     ],
     "answer": [
-      "A"
+      "A",
+      "B",
+      "C"
     ],
     "explanation": "@{pipeline().parameters.param1} This syntax correctly references the parameter param1 and ensures that it is treated as an integer value within the pipeline expression.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "answer_corrected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": 40,
       "domain": null,
-      "correct_raw": "A"
+      "correct_raw": "A",
+      "answer_before_verification": [
+        "A"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -1773,10 +1829,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "note": "\"On the Schedule configuration page, you can specify a schedule type, schedule frequency, start and end dates and times, and time zone.\" — bank held only A; the three required actions are A (place the Semantic model refresh activity after the Notebook activity and link them On success), B (set the Pipeline1 schedule time zone to UTC), and C (set the Notebook activity Retry to 2). Retry quote (fabric/data-factory/activity-retries): \"Set the Retry field to the number of retry attempts.\"",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1788,7 +1846,7 @@
     "node": "performance_optimization",
     "classification_score": 5,
     "classification_overridden": false,
-    "type": "multi",
+    "type": "mcq",
     "gradeable": true,
     "stem": "You have a Fabric F32 capacity that contains a workspace. The workspace contains a warehouse named DW1 that is modelled by using MD5 hash surrogate keys. DW1 contains a single fact table that has grown from 200 million rows to 500 million rows during the past year. You have Microsoft Power BI reports that are based on Direct Lake. The reports show year-over-year values. Users report that the performance of some of the reports has degraded over time and some visuals show errors. You need to resolve the performance issues. The solution must meet the following requirements: Provide the best query performance. Minimize operational costs. Which should you do?",
     "options": [
@@ -1814,19 +1872,23 @@
       }
     ],
     "answer": [
-      "B",
-      "C"
+      "B"
     ],
     "explanation": "The best option to address performance degradation while minimizing operational costs is C. Enable V-Order. Here’s why: V-Order is a storage format optimization for Delta Lake tables (used by Direct Lake mode in Power BI). It improves data skipping, which enables faster query performance by reducing the amount of data scanned. Especially with large fact tables like yours (500 million rows), enabling V-Order can have a significant impact on performance without increasing costs. It’s a low-cost, high-impact optimization since it doesn’t require more compute resources (unlike increasing capacity). Why not Improve Capacity? Effective, but it increases costs. Only do this if V-Order and other optimizations don’t solve the problem.",
     "assets": [],
     "flags": [
-      "multi_select"
+      "multi_select",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 41,
       "domain": null,
-      "correct_raw": "B,C"
+      "correct_raw": "B,C",
+      "answer_before_verification": [
+        "B",
+        "C"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -1841,10 +1903,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+      "note": "Fabric capacity requirements table: 'F32 | 1,000 | 1,000 | 300 | 40 | 10' (300 million rows per table for F32). 'No single table in the semantic model exceeds guardrail limits ... Number of rows is within limit' is required to stay in Direct Lake mode; the 500M-row fact table exceeds the F32 limit, so increasing the capacity is the fix. V-Order is enabled by default for the warehouse and does not reduce row count, so enabling it changes nothing. — bank held B,C.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1902,10 +1966,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/parameters",
+      "note": "\"@pipeline().parameters.myNumber\" | Returns `42` as a number. ... \"@{pipeline().parameters.myNumber}\" | Returns `42` as a string. (Only the @-expression form returns the int; the @{} interpolation form returns a string.)",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1963,10 +2029,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/transform-data",
+      "note": "'Pipelines offer rich data orchestration capabilities to compose flexible data workflows that meet your enterprise needs.' And 'Schedule pipeline execution: Once you finish developing and testing your pipeline, you can schedule it to run automatically.' — a data pipeline orchestrates a Dataflow Gen2, a notebook and a copy activity in sequence and can be scheduled (interval-based schedules support 15-minute intervals).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -1979,7 +2047,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You are building a Fabric notebook named MasterNotebook1 in a workspace. MasterNotebook1 contains the following code. You need to ensure that the notebooks are executed in the following sequence: 1. Notebook_03 2. Notebook_01 3. Notebook_02 Which two actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
       {
@@ -2032,10 +2100,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "The stem says MasterNotebook1 'contains the following code' but no code/DAG definition is included, so the current activity declarations and dependencies are unknown. The docs (fabric/data-engineering/notebookutils/notebookutils-notebook-run) explain that runMultiple DAG order is controlled by 'dependencies', but which two options are correct cannot be settled without the missing code.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2048,7 +2118,7 @@
     "classification_score": 5,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace that contains a data pipeline named Pipeline1 as shown in the exhibit. (Click the Exhibit tab.) What will occur the next time Pipeline1 runs?",
     "options": [
       {
@@ -2101,10 +2171,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "The question references an exhibit ('Pipeline1 as shown in the exhibit') that is not provided. Without seeing the pipeline's activity conditions (On success/On failure/On completion), the docs cannot settle whether Copy_kdi runs and Execute procedure1 is skipped.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2116,7 +2188,7 @@
     "node": "lifecycle_version_control",
     "classification_score": 8,
     "classification_overridden": false,
-    "type": "mcq",
+    "type": "multi",
     "gradeable": true,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview. Company Overview Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics. Overview. IT Structure The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems. The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data. The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL. Existing Environment. Fabric Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items. Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode. Existing Environment. Source Systems Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website. The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint. Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions. Existing Environment. Product Data POS1 contains a product list and related data. The data comes from the following three tables: • Products • ProductCategories • ProductSubcategories In the data, products are related to product subcategories, and subcategories are related to product categories. Existing Environment. Azure Contoso has a Microsoft Entra tenant that has the following mail-enabled security groups: • DataAnalysts: Contains the data analysts • DataEngineers: Contains the data engineers Contoso has an Azure subscription. The company has an existing Azure DevOps organization and creates a new project for repositories that relate to Fabric. Existing Environment. User Problems The VP of marketing at Contoso requires analysis on the effectiveness of different types of email content. It typically takes a week to manually compile and analyze the data. Contoso wants to reduce the time to less than one day by using Fabric. The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail. Requirements. Planned Changes Contoso plans to create the following two lakehouses: • Lakehouse1: Will store both raw and cleansed data from the sources • Lakehouse2: Will serve data in a dimensional model to users for analytical queries Additional items will be added to facilitate data ingestion and transformation. Contoso plans to use Azure Repos for source control in Fabric. Requirements. Technical Requirements The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization. Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers. Data imports must run simultaneously, when possible. The use of email data from the Amazon S3 bucket must meet the following requirements: • Minimize egress costs associated with cross-cloud data access. • Prevent saving a copy of the raw data in the lakehouses. Items that relate to data ingestion must meet the following requirements: • The items must be source controlled alongside other workspace items. • Ingested data must land in the bronze layer of Lakehouse1 in the Delta format. • No changes other than changes to the file formats must be implemented before the data lands in the bronze layer. • Development effort must be minimized and a built-in connection must be used to import the source data. • In the event of a connectivity error, the ingestion processes must attempt the connection again. Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic models, reports, and dataflows must be stored in WorkspaceB. Once a week, old files that are no longer referenced by a Delta table log must be removed. Requirements. Data Transformation In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1. Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer. Requirements. Data Security Security in Fabric must meet the following requirements: • The data engineers must have read and write access to all the lakehouses, including the underlying files. • The data analysts must only have read access to the Delta tables in the gold layer. • The data analysts must NOT have access to the data in the bronze and silver layers. • The data engineers must be able to commit changes to source control in WorkspaceA. You need to ensure that WorkspaceA can be configured for source control. Which two actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
@@ -2138,16 +2210,22 @@
       }
     ],
     "answer": [
-      "A"
+      "A",
+      "D"
     ],
     "explanation": "(A) https://learn.microsoft.com/en-us/fabric/admin/git-integration-admin-settings?utm_source=chatgpt.com#users-can-synchronize-workspace-items-with-their-git-repositories (D) https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started?utm_source=chatgpt.com&tabs=azure-devops%2CAzure%2Ccommit-to-git#prerequisites",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "answer_corrected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": 46,
       "domain": null,
-      "correct_raw": "A"
+      "correct_raw": "A",
+      "answer_before_verification": [
+        "A"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -2162,10 +2240,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
+      "note": "To access the Git integration feature, you need a Fabric capacity. ... the following tenant switches must be enabled in ... Tenant settings: Users can synchronize workspace items with their Git repositories. WorkspaceA is on Pro license mode, so it must be assigned to a Fabric capacity (Cap1). — bank held A only, but the stem asks for two actions ('Which two actions should you perform?').",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2311,10 +2391,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/deploy-pipelines",
+      "note": "Microsoft Fabric pipelines provide a streamlined way to change warehouse schemas across workspaces such as Dev to Test to Production. Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2415,7 +2497,7 @@
     "classification_score": 6,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace named Workspace1 that is connected to a GitHub repository named repo1. Workspace1 contains the items shown in the following table. You modify Semanticmodel1, Semanticmodel2, and Report2. You need to commit the changes to repo1. What is the minimum number of commits you should perform?",
     "options": [
       {
@@ -2460,10 +2542,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration",
+      "note": "Stem depends on 'the items shown in the following table' (the workspace item list used to count commits) which is not present in the item, so the minimum number of commits cannot be settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2521,10 +2605,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
+      "note": "\"Implement RLS by using the CREATE SECURITY POLICY Transact-SQL statement, and predicates created as inline table-valued functions.\" The predicate function is created first, then the security policy.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2650,7 +2736,7 @@
     "node": "lifecycle_version_control",
     "classification_score": 10,
     "classification_overridden": false,
-    "type": "multi",
+    "type": "mcq",
     "gradeable": true,
     "stem": "You have a Fabric workspace named Workspace1 that uses version control. Workspace1 and Azure DevOps are integrated. In Azure DevOps, developers create a branch named Branch1 to test extract, transform, and load (ETL) updates. You need to connect Workspace1 to Branch1. The solution must ensure that all the existing content in Branch1 is available in Workspace1. What should you do?",
     "options": [
@@ -2672,19 +2758,23 @@
       }
     ],
     "answer": [
-      "A",
-      "D"
+      "B"
     ],
     "explanation": "The correct answer is A. From Workspace1, select Source control, and then select Sync. To ensure that the existing content in a remote branch is available within your Fabric workspace, you must perform a Sync operation . This action pulls remote updates from the integrated Git repository into the workspace . In contrast, a Commit (Option B) would send changes from the workspace to the repository , and Branch out to new workspace (Option D) would create an entirely new workspace rather than updating the current one.",
     "assets": [],
     "flags": [
-      "multi_select"
+      "multi_select",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 56,
       "domain": null,
-      "correct_raw": "A,D"
+      "correct_raw": "A,D",
+      "answer_before_verification": [
+        "A",
+        "D"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -2699,10 +2789,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
+      "note": "Switch branch ... Syncs the workspace with another new or existing branch and overrides all items in the workspace with the content of the selected branch. Changing the connected branch to Branch1 is what makes Branch1's existing content available in Workspace1 (option B); plain Sync (A) only syncs the currently connected branch, and Branch out to new workspace (D) creates a separate new workspace. — bank held A,D.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2970,10 +3062,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/configure-high-concurrency-session-notebooks",
+      "note": "\"If you already have a high concurrency session running, you could attach notebooks to the high concurrency session getting a spark session instantly to run the queries and achieve a greater session utilization rate.\" (High concurrency mode is what lets a second notebook attach to the same Spark session.)",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -2985,7 +3079,7 @@
     "node": "security_governance",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "mcq",
+    "type": "multi",
     "gradeable": true,
     "stem": "You have a Fabric workspace named Workspace1 that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables: Orders Customer Employee The Employee table contains Personally Identifiable Information (PII). A data engineer is building a workflow that requires writing data to the Customer table, however, the user does NOT have the elevated permissions required to view the contents of the Employee table. You need to ensure that the data engineer can write data to the Customer table without reading data from the Employee table. Which three actions should you perform? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
@@ -3015,16 +3109,23 @@
       }
     ],
     "answer": [
-      "D"
+      "D",
+      "E",
+      "F"
     ],
     "explanation": "The three correct actions to take are: E. Migrate the Employee table from Lakehouse1 to Lakehouse2 — This isolates sensitive data (Employee table) from the data engineer’s access. D. Assign the data engineer the Contributor role for Workspace1 — This allows the data engineer to write to the Customer table in Lakehouse1. F. Create a new workspace named Workspace2 that contains a new lakehouse named Lakehouse2 — This action is a result of migrating the Employee table to Lakehouse2 in a separate workspace (Workspace2) to ensure restricted access to sensitive data (PII). Why Option A is Incorrect: A. Share Lakehouse1 with the data engineer: Sharing only gives read access to the lakehouse, which is not sufficient for the data engineer to write data to the Customer table in Lakehouse1. They need write permissions to modify the table, so Contributor role for Workspace1 is the correct option.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "answer_corrected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": 64,
       "domain": null,
-      "correct_raw": "D"
+      "correct_raw": "D",
+      "answer_before_verification": [
+        "D"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -3039,10 +3140,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-roles-lakehouse",
+      "note": "\"In a lakehouse, the users with Admin, Member, and Contributor roles can perform all CRUD (create, read, update, and delete) operations on all data.\" Writing to Customer requires Contributor on Workspace1 (D); because a Contributor also sees every item in the workspace, the PII Employee table must be moved to a new lakehouse in a new workspace (E, F). This is a select-three item — bank held D only.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3100,10 +3203,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/create-s3-shortcut",
+      "note": "\"S3 shortcuts give you read-only access to data in your S3 buckets in any file format, without copying or converting the data.\"",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3161,10 +3266,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/transform-and-stream-real-time-events-to-lakehouse",
+      "note": "\"This tutorial shows you how to use the Microsoft Fabric event streams feature to ingest, filter, and transform real-time events and send them in Delta Lake format from your Azure event hub to a lakehouse.\" — eventstream (B) ingests from an event hub, filters, and writes to a lakehouse.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3221,7 +3328,7 @@
     "classification_score": 3,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format. Reference contains reference data in the following format. Both tables contain millions of rows. You have the following KQL queryset. You need to reduce how long it takes to run the KQL queryset. Solution: You change the join type to kind=outer. Does this meet the goal?",
     "options": [
       {
@@ -3258,10 +3365,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Stem references 'the following KQL queryset' and table formats that are not present in the item, so whether changing the join type reduces runtime cannot be settled from the docs.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3323,10 +3432,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/power-query/dataflows/incremental-refresh",
+      "note": "\"A good alternative is incremental refresh, which provides the following benefits for dataflows: - Refresh occurs faster: Only data that's changed needs to be refreshed.\" and \"Store/refresh rows from the past: ... we define a refresh policy to store five years of data in total and incrementally refresh 10 days of data.\" Because data older than one month never changes, refreshing rows from the past 1 month minimizes the data transferred.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3339,7 +3450,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format. Reference contains reference data in the following format. Both tables contain millions of rows. You have the following KQL queryset. You need to reduce how long it takes to run the KQL queryset. Solution: You move the filter to line 02. Does this meet the goal?",
     "options": [
       {
@@ -3376,10 +3487,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Stem references 'the following KQL queryset' (with numbered lines) that is not present in the item, so whether moving the filter to line 02 reduces runtime cannot be settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3392,7 +3505,7 @@
     "classification_score": 99,
     "classification_overridden": true,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format. Reference contains reference data in the following format. Both tables contain millions of rows. You have the following KQL queryset. You need to reduce how long it takes to run the KQL queryset. Solution: You add the make_list() function to the output columns. Does this meet the goal?",
     "options": [
       {
@@ -3429,10 +3542,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Stem references 'the following KQL queryset' that is not present in the item, so whether adding make_list() to the output columns reduces runtime cannot be settled.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3474,19 +3589,24 @@
       }
     ],
     "answer": [
-      "C",
-      "D"
+      "D",
+      "F"
     ],
     "explanation": "For “process the image as soon as it arrives in the Files folder” within Fabric only, the best two components are: F. Reflex item – Event‑driven trigger in Fabric that fires immediately when a new file lands in OneLake/Files. No extra Azure resources. E. Notebook using Apache Spark Structured Streaming – Executes the processing logic (e.g., image validation, metadata extraction, resizing, tagging) in near‑real‑time once Reflex triggers it. Why this pair fits the requirements Principle of least privilege & Fabric‑only: Reflex + Notebook are native Fabric items—no external services needed.",
     "assets": [],
     "flags": [
-      "multi_select"
+      "multi_select",
+      "answer_corrected"
     ],
     "duplicate_of": null,
     "legacy": {
       "id": 74,
       "domain": null,
-      "correct_raw": "C,D"
+      "correct_raw": "C,D",
+      "answer_before_verification": [
+        "C",
+        "D"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -3501,10 +3621,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/tutorial-build-event-driven-data-pipelines",
+      "note": "\"These events can be consumed by Activator that can trigger Fabric items (for example, pipelines or notebooks).\" To process a book cover image 'as soon as possible' when it lands in the Files folder, the workflow needs a data pipeline (D) plus an Activator/Reflex item (F). Bank held C (a blob storage action) and D; 'a blob storage action' is not a Fabric item, so C is wrong and F is missing.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3562,10 +3684,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
+      "note": "\"Use the eventstreams feature in Microsoft Fabric Real-Time Intelligence to bring real-time events into Fabric, transform them, and then send them to various destinations without writing any code.\" Eventstream is the Fabric-only, no-Azure-resource way to ingest a real-time stream in NRT (D); custom-endpoint sources let an app push streamed events in.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3843,10 +3967,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/training/modules/design-implement-data-modeling-unity-catalog/6-choose-slowly-changing-dimension-type",
+      "note": "'SCD Type 2 preserves complete history by inserting new rows for each version of a dimension member.' and 'Type 2 is appropriate when: Historical accuracy matters: Analyzing sales by the customer's location at the time of purchase.' — with ValidFrom/ValidTo columns, Type 2 supports analysing historical sales by location at the time of sale.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -3948,10 +4074,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
+      "note": "\"Tumbling windows are a series of fixed-sized, non-overlapping and contiguous time intervals.\" and (windowing-azure-stream-analytics) \"An event can't belong to more than one tumbling window.\" — non-overlapping contiguous 1-minute windows with each event in exactly one window = tumbling (C).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4097,10 +4225,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two",
+      "note": "'Logic to identify changes ... Here are a few ways to compare these tables: ... Using Hashing techniques to create lookup fields ... This tutorial uses a hashing technique. You'll create a single value in both tables for a JOIN, also known as a Merge operation, to compare records between the two tables.' — hashing the tracked attributes (rather than comparing all 100 columns directly) is the documented resource-minimizing change-detection technique; bank held A ('a hash function to compare the attributes in the source table').",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4170,7 +4300,7 @@
     "classification_score": 7,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Case Study - This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study - To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview. Company Overview - Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics. Overview. IT Structure - The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems. The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data. The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL. Existing Environment. Fabric - Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items. Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode. Existing Environment. Source Systems Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website. The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint. Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions. Existing Environment. Product Data POS1 contains a product list and related data. The data comes from the following three tables: • Products • ProductCategories • ProductSubcategories In the data, products are related to product subcategories, and subcategories are related to product categories. Existing Environment. Azure - Contoso has a Microsoft Entra tenant that has the following mail-enabled security groups: • DataAnalysts: Contains the data analysts • DataEngineers: Contains the data engineers Contoso has an Azure subscription. The company has an existing Azure DevOps organization and creates a new project for repositories that relate to Fabric. Existing Environment. User Problems The VP of marketing at Contoso requires analysis on the effectiveness of different types of email content. It typically takes a week to manually compile and analyze the data. Contoso wants to reduce the time to less than one day by using Fabric. The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail. Requirements. Planned Changes - Contoso plans to create the following two lakehouses: • Lakehouse1: Will store both raw and cleansed data from the sources • Lakehouse2: Will serve data in a dimensional model to users for analytical queries Additional items will be added to facilitate data ingestion and transformation. Contoso plans to use Azure Repos for source control in Fabric. Requirements. Technical Requirements The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization. Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers. Data imports must run simultaneously, when possible. The use of email data from the Amazon S3 bucket must meet the following requirements: • Minimize egress costs associated with cross-cloud data access. • Prevent saving a copy of the raw data in the lakehouses. Items that relate to data ingestion must meet the following requirements: • The items must be source controlled alongside other workspace items. • Ingested data must land in the bronze layer of Lakehouse1 in the Delta format. • No changes other than changes to the file formats must be implemented before the data lands in the bronze layer. • Development effort must be minimized and a built-in connection must be used to import the source data. • In the event of a connectivity error, the ingestion processes must attempt the connection again. Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic models, reports, and dataflows must be stored in WorkspaceB. Once a week, old files that are no longer referenced by a Delta table log must be removed. Requirements. Data Transformation In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1. Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer. Requirements. Data Security - Security in Fabric must meet the following requirements: • The data engineers must have read and write access to all the lakehouses, including the underlying files. • The data analysts must only have read access to the Delta tables in the gold layer. • The data analysts must NOT have access to the data in the bronze and silver layers. • The data engineers must be able to commit changes to source control in WorkspaceA. You need to recommend a solution to resolve the MAR1 connectivity issues. The solution must minimize development effort. What should you recommend?",
     "options": [
       {
@@ -4215,10 +4345,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Case-study item; the provided stem is truncated at the case-study narrative and does not include the business/technical requirements the question depends on, so the correct activity/option cannot be settled from the visible text.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4231,7 +4363,7 @@
     "classification_score": 8,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview. Company Overview Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics. Overview. IT Structure The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems. The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data. The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL. Existing Environment. Fabric Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items. Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode. Existing Environment. Source Systems Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website. The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint. Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions. Existing Environment. Product Data POS1 contains a product list and related data. The data comes from the following three tables: • Products • ProductCategories • ProductSubcategories In the data, products are related to product subcategories, and subcategories are related to product categories. Existing Environment. Azure Contoso has a Microsoft Entra tenant that has the following mail-enabled security groups: • DataAnalysts: Contains the data analysts • DataEngineers: Contains the data engineers Contoso has an Azure subscription. The company has an existing Azure DevOps organization and creates a new project for repositories that relate to Fabric. Existing Environment. User Problems The VP of marketing at Contoso requires analysis on the effectiveness of different types of email content. It typically takes a week to manually compile and analyze the data. Contoso wants to reduce the time to less than one day by using Fabric. The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail. Requirements. Planned Changes Contoso plans to create the following two lakehouses: • Lakehouse1: Will store both raw and cleansed data from the sources • Lakehouse2: Will serve data in a dimensional model to users for analytical queries Additional items will be added to facilitate data ingestion and transformation. Contoso plans to use Azure Repos for source control in Fabric. Requirements. Technical Requirements The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization. Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers. Data imports must run simultaneously, when possible. The use of email data from the Amazon S3 bucket must meet the following requirements: • Minimize egress costs associated with cross-cloud data access. • Prevent saving a copy of the raw data in the lakehouses. Items that relate to data ingestion must meet the following requirements: • The items must be source controlled alongside other workspace items. • Ingested data must land in the bronze layer of Lakehouse1 in the Delta format. • No changes other than changes to the file formats must be implemented before the data lands in the bronze layer. • Development effort must be minimized and a built-in connection must be used to import the source data. • In the event of a connectivity error, the ingestion processes must attempt the connection again. Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic models, reports, and dataflows must be stored in WorkspaceB. Once a week, old files that are no longer referenced by a Delta table log must be removed. Requirements. Data Transformation In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1. Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer. Requirements. Data Security Security in Fabric must meet the following requirements: • The data engineers must have read and write access to all the lakehouses, including the underlying files. • The data analysts must only have read access to the Delta tables in the gold layer. • The data analysts must NOT have access to the data in the bronze and silver layers. • The data engineers must be able to commit changes to source control in WorkspaceA. You need to recommend a solution for handling old files. The solution must meet the technical requirements. What should you include in the recommendation?",
     "options": [
       {
@@ -4276,10 +4408,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Case-study item; the provided stem is truncated and omits the case-study requirements the question (VACUUM vs OPTIMIZE vs Copy/Delete activity) depends on, so the correct option cannot be settled from the visible text.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4380,7 +4514,7 @@
     "classification_score": 6,
     "classification_overridden": false,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview. Company Overview Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics. Overview. IT Structure The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems. The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data. The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL. Existing Environment. Fabric Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items. Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode. Existing Environment. Source Systems Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website. The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint. Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions. Existing Environment. Product Data POS1 contains a product list and related data. The data comes from the following three tables: Products ProductCategories ProductSubcategories In the data, products are related to product subcategories, and subcategories are related to product categories. Existing Environment. Azure Contoso has a Microsoft Entra tenant that has the following mail-enabled security groups: DataAnalysts: Contains the data analysts DataEngineers: Contains the data engineers Contoso has an Azure subscription. The company has an existing Azure DevOps organization and creates a new project for repositories that relate to Fabric. Existing Environment. User Problems The VP of marketing at Contoso requires analysis on the effectiveness of different types of email content. It typically takes a week to manually compile and analyze the data. Contoso wants to reduce the time to less than one day by using Fabric. The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail. Requirements. Planned Changes Contoso plans to create the following two lakehouses: Lakehouse1: Will store both raw and cleansed data from the sources Lakehouse2: Will serve data in a dimensional model to users for analytical queries Additional items will be added to facilitate data ingestion and transformation. Contoso plans to use Azure Repos for source control in Fabric. Requirements. Technical Requirements The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization. Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers. Data imports must run simultaneously, when possible. The use of email data from the Amazon S3 bucket must meet the following requirements: Minimize egress costs associated with cross-cloud data access. Prevent saving a copy of the raw data in the lakehouses. Items that relate to data ingestion must meet the following requirements: The items must be source controlled alongside other workspace items. Ingested data must land in the bronze layer of Lakehouse1 in the Delta format. No changes other than changes to the file formats must be implemented before the data lands in the bronze layer. Development effort must be minimized and a built-in connection must be used to import the source data. In the event of a connectivity error, the ingestion processes must attempt the connection again. Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic models, reports, and dataflows must be stored in WorkspaceB. Once a week, old files that are no longer referenced by a Delta table log must be removed. Requirements. Data Transformation In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1. Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer. Requirements. Data Security Security in Fabric must meet the following requirements: The data engineers must have read and write access to all the lakehouses, including the underlying files. The data analysts must only have read access to the Delta tables in the gold layer. The data analysts must NOT have access to the data in the bronze and silver layers. The data engineers must be able to commit changes to source control in WorkspaceA. You need to ensure that usage of the data in the Amazon S3 bucket meets the technical requirements. What should you do?",
     "options": [
       {
@@ -4428,10 +4562,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Case-study item; the provided stem is truncated and omits the case-study requirements the multi-select question (workspace identity vs shortcut / caching) depends on, so the correct option set cannot be settled from the visible text.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4489,10 +4625,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/configure-settings",
+      "note": "\"For the retention setting, specify the duration for which the incoming data needs to be retained. The default retention period is one day. ... The maximum value for this setting is 90 days.\" An eventstream (A) can be configured to retain data for the required two days.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4504,7 +4642,7 @@
     "node": "orchestration",
     "classification_score": 7,
     "classification_overridden": false,
-    "type": "mcq",
+    "type": "multi",
     "gradeable": true,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview Litware, Inc. is a publishing company that has an online bookstore and several retail bookstores worldwide. Litware also manages an online advertising business for the authors it represents. Existing Environment. Fabric Environment Litware has a Fabric workspace named Workspace1. High concurrency is enabled for Workspace1. The company has a data engineering team that uses Python for data processing. Existing Environment. Data Processing The retail bookstores send sales data at the end of each business day, while the online bookstore constantly provides logs and sales data to a central enterprise resource planning (ERP) system. Litware implements a medallion architecture by using the following three layers: bronze, silver, and gold. The sales data is ingested from the ERP system as Parquet files that land in the Files folder in a lakehouse. Notebooks are used to transform the files in a Delta table for the bronze and silver layers. The gold layer is in a warehouse that has V-Order disabled. Litware has image files of book covers in Azure Blob Storage. The files are loaded into the Files folder. Existing Environment. Sales Data Month-end sales data is processed on the first calendar day of each month. Data that is older than one month never changes. In the source system, the sales data refreshes every six hours starting at midnight each day. The sales data is captured in a Dataflow Gen2 dataflow. When the dataflow runs, new and historical data is captured. The dataflow captures the following fields of the source: • Sales Date • Author • Price • Units • SKU A table named AuthorSales stores the sales data that relates to each author. The table contains a column named AuthorEmail. Authors authenticate to a guest Fabric tenant by using their email address. Existing Environment. Security Groups Litware has the following security groups: • Sales • Fabric Admins • Streaming Admins Existing Environment. Performance Issues Business users perform ad-hoc queries against the warehouse. The business users indicate that reports against the warehouse sometimes run for two hours and fail to load as expected. Upon further investigation, the data engineering team receives the following error message when the reports fail to load: “The SQL query failed while running.” The data engineering team wants to debug the issue and find queries that cause more than one failure. When the authors have new book releases, there is often an increase in sales activity. This increase slows the data ingestion process. The company’s sales team reports that during the last month, the sales data has NOT been up-to-date when they arrive at work in the morning. Requirements. Planned Changes Litware recently signed a contract to receive book reviews. The provider of the reviews exposes the data in Amazon Simple Storage Service (Amazon S3) buckets. Litware plans to manage Search Engine Optimization (SEO) for the authors. The SEO data will be streamed from a REST API. Requirements. Version Control Litware plans to implement a version control solution in Fabric that will use GitHub integration and follow the principle of least privilege. Requirements. Governance Requirements To control data platform costs, the data platform must use only Fabric services and items. Additional Azure resources must NOT be provisioned. Requirements. Data Requirements Litware identifies the following data requirements: • Process the SEO data in near-real-time (NRT). • Make the book reviews available in the lakehouse without making a copy of the data. • When a new book cover image arrives in the Files folder, process the image as soon as possible. You need to create a workflow for the new book cover images. Which two components should you include in the workflow? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
@@ -4534,16 +4672,22 @@
       }
     ],
     "answer": [
-      "A"
+      "A",
+      "B"
     ],
     "explanation": "A. an activator item and E. a streaming dataflow. Why These Choices? - Activator Item (A) → Acts as a trigger that detects when a new book cover image arrives in the Files folder and initiates processing. - Streaming Dataflow (E) → Enables real-time data processing, ensuring the image is handled immediately upon arrival.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "answer_corrected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": 94,
       "domain": null,
-      "correct_raw": "A"
+      "correct_raw": "A",
+      "answer_before_verification": [
+        "A"
+      ]
     },
     "source": {
       "kind": "examprepper",
@@ -4558,10 +4702,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "corrected",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "note": "\"Triggers use Fabric platform features including eventstreams and Data Activator alerts... choose the workspace to store the trigger items, pipeline name, pipeline action, and name your trigger as a Reflex item.\" Same book-cover workflow question as q_1e7e...; the two components are an activator item (A) and a data pipeline (B). Bank held only A, so B is missing.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4873,10 +5019,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/onelake-shortcuts",
+      "note": "\"OneLake shortcuts in a KQL database let you query data in internal Fabric items and external storage without moving the data.\" A OneLake shortcut created in DB1 (D) exposes the frequently-updated Delta table for NRT KQL queries via external_table().",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -4889,7 +5037,7 @@
     "classification_score": 9,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview. Company Overview Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics. Overview. IT Structure The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems. The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data. The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL. Existing Environment. Fabric Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items. Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode. Existing Environment. Source Systems Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website. The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint. Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions. Existing Environment. Product Data POS1 contains a product list and related data. The data comes from the following three tables: Products ProductCategories ProductSubcategories In the data, products are related to product subcategories, and subcategories are related to product categories. Existing Environment. Azure Contoso has a Microsoft Entra tenant that has the following mail-enabled security groups: DataAnalysts: Contains the data analysts DataEngineers: Contains the data engineers Contoso has an Azure subscription. The company has an existing Azure DevOps organization and creates a new project for repositories that relate to Fabric. Existing Environment. User Problems The VP of marketing at Contoso requires analysis on the effectiveness of different types of email content. It typically takes a week to manually compile and analyze the data. Contoso wants to reduce the time to less than one day by using Fabric. The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail. Requirements. Planned Changes Contoso plans to create the following two lakehouses: Lakehouse1: Will store both raw and cleansed data from the sources Lakehouse2: Will serve data in a dimensional model to users for analytical queries Additional items will be added to facilitate data ingestion and transformation. Contoso plans to use Azure Repos for source control in Fabric. Requirements. Technical Requirements The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization. Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers. Data imports must run simultaneously, when possible. The use of email data from the Amazon S3 bucket must meet the following requirements: Minimize egress costs associated with cross-cloud data access. Prevent saving a copy of the raw data in the lakehouses. Items that relate to data ingestion must meet the following requirements: The items must be source controlled alongside other workspace items. Ingested data must land in the bronze layer of Lakehouse1 in the Delta format. No changes other than changes to the file formats must be implemented before the data lands in the bronze layer. Development effort must be minimized and a built-in connection must be used to import the source data. In the event of a connectivity error, the ingestion processes must attempt the connection again. Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic models, reports, and dataflows must be stored in WorkspaceB. Once a week, old files that are no longer referenced by a Delta table log must be removed. Requirements. Data Transformation In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1. Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer. Requirements. Data Security Security in Fabric must meet the following requirements: The data engineers must have read and write access to all the lakehouses, including the underlying files. The data analysts must only have read access to the Delta tables in the gold layer. The data analysts must NOT have access to the data in the bronze and silver layers. The data engineers must be able to commit changes to source control in WorkspaceA. You need to populate the MAR1 data in the bronze layer. Which two types of activities should you include in the pipeline? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
       {
@@ -4934,10 +5082,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "Case-study item; the provided stem is truncated and omits the case-study requirements the question (ForEach / Copy data / WebHook / Stored procedure) depends on, so the correct option cannot be settled from the visible text.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5171,10 +5321,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics",
+      "note": "\"To achieve optimal query performance, it is important to have accurate statistics.\" V-Order cannot be re-enabled once disabled on a warehouse, so creating/updating statistics is the viable query-optimization action.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5187,7 +5339,7 @@
     "classification_score": 4,
     "classification_overridden": false,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace that contains a semantic model named Model1. You need to monitor the refresh history of Model1 and visualize the refresh history in a chart. What should you use?",
     "options": [
       {
@@ -5235,10 +5387,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+      "note": "No official page settles a single item for 'monitor the refresh history of Model1 and visualize the refresh history in a chart.' learn.microsoft.com describes the refresh history in the semantic model settings (a status list) and separately shows a Fabric notebook using semantic link / the REST API to retrieve refresh history, but does not state which item is used to visualize it in a chart. The item also gives no single- vs multi-select indication, so the docs do not settle the expected answer.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5296,10 +5450,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/v-order",
+      "note": "'Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. Staging tables are often dropped and recreated (or truncated) to process new data. These staging tables might then be read only once or twice, which might not justify the ingestion time added by applying V-Order.'",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5461,7 +5617,7 @@
     "classification_score": 6,
     "classification_overridden": false,
     "type": "multi",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "You have a Fabric workspace that contains a data pipeline named Pipeline1 and a notebook named Notebook1. Pipeline1 contains an activity that is used to run Notebook1. Pipeline1 is scheduled to run every 10 minutes. You receive an alert that Pipeline1 failed during the notebook execution activity. You need to identify in which cell the failure occurred. What should you do from Monitor in the Fabric admin center?",
     "options": [
       {
@@ -5509,10 +5665,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs",
+      "note": "No Microsoft Learn page settles which single action (or pair) identifies the failing notebook cell from 'Monitor'. spark-detail-monitoring describes a Logs tab ('full logs for Livy, Prelaunch, and Driver processes') and an Item snapshots tab ('snapshot of the code and parameter values at execution time') but does not state either is used to locate the failing cell; an SAP-workload page describes the notebook snapshot showing per-cell output, which conflicts. The 'Fabric admin center Monitor' surface for this task is not documented, so A+B cannot be confirmed or corrected.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5570,10 +5728,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/invoke-pipeline-activity",
+      "note": "\"The Fabric Invoke pipeline activity can execute another Microsoft Fabric pipeline. You can use it to orchestrate the execution of one or multiple pipelines from within a single pipeline.\" This is the parent-pipeline-calls-child-pipelines pattern the case study's sequencing + email-on-failure requirements need.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -5898,10 +6058,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/tune-file-size",
+      "note": "The OPTIMIZE command rewrites small files as larger files to improve the layout of data in Delta tables. (OPTIMIZE is the operation that addresses 2,000 small Parquet files; V-Order should stay enabled, so only option C — OPTIMIZE and VACUUM — contains the correct compaction step.)",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -11644,10 +11806,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
+      "note": "Tumbling: \"Tumbling windows are a series of fixed-sized, non-overlapping and contiguous time intervals.\" Sliding (sliding-window-azure-stream-analytics): \"outputs events only for those points in time when the content of the window actually changes, in other words when an event entered or exits the window.\" Session (session-window-azure-stream-analytics): \"A session window begins when the first event occurs. If another event occurs within the specified timeout from the last ingested event, then the window extends to include the new event. Otherwise if no events occur within the timeout, then the window is closed at the timeout.\" -> fixed 5-min each-once = tumbling; trailing 10-min on enter/exit = sliding; 2-min idle close = session (A,B,C).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -11749,10 +11913,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/session-window-azure-stream-analytics",
+      "note": "\"A session window begins when the first event occurs. If another event occurs within the specified timeout from the last ingested event, then the window extends to include the new event. Otherwise if no events occur within the timeout, then the window is closed at the timeout.\" -> session window (A) with a 5-minute timeout.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -11810,10 +11976,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/use-aggregation-functions?view=microsoft-fabric",
+      "note": "\"Use make_set() to turn a selection of rows in a table into an array of unique values.\" The tutorial's own example uses the StormEvents deaths-by-state scenario with make_set(EventType) by State.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -11871,10 +12039,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
+      "note": "\"By default, tumbling windows are inclusive in the end of the window and exclusive in the beginning ... The Offset parameter can be used to change this behavior and include the events in the beginning of the window and exclude the ones that happened in the end.\" The offset shifts the window boundaries (a positive 2-minute offset moves each window 2 minutes later), matching option A.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -11976,10 +12146,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/materialized-views/materialized-view-create",
+      "note": "\"Creation might take a long while to complete ... The view isn't available for queries until backfill is complete. ... When you're using this option, the create command must be `async`. You can monitor execution by using the `.show operations` command.\" -> expected behavior; track with .show operations (A).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -12049,10 +12221,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/route-events-based-on-content",
+      "note": "\"Expand: Expand an array value and create a new row for each value within an array.\" \"Union: Connect two or more data streams with shared fields of the same name and data type into one data stream.\" \"Filter: Select or filter specific rows from the data stream based on a condition.\" (Join is \"Combine data from two streams based on a matching condition\", so B is wrong.) -> Expand, Union, Filter (A,C,D).",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   },
   {
@@ -12130,7 +12304,7 @@
     "classification_score": 3,
     "classification_overridden": false,
     "type": "mcq",
-    "gradeable": true,
+    "gradeable": false,
     "stem": "The exhibit shows a Fabric Data Factory pipeline. The Lookup activity `Check new rows` completes successfully and returns the following row: ```json { \"batch_id\": \"2026-07-28\", \"new_rows\": 0, \"last_load_utc\": \"2026-07-28T02:00:00Z\" } ``` You run the pipeline. What happens?",
     "options": [
       {
@@ -12175,10 +12349,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "pending",
-      "source_url": null,
-      "note": null,
-      "checked_at": null
+      "status": "unverifiable",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-shortcuts",
+      "note": "The stem explicitly refers to an exhibit ('The exhibit shows a Fabric Data Factory pipeline') that is not provided; the branching logic of the If Condition activity (which branch runs for new_rows = 0) cannot be determined without the exhibit.",
+      "confidence": "medium",
+      "checked_at": "2026-11-30T15:54:19.168Z",
+      "pass": "docs-first-pass"
     }
   }
 ]
