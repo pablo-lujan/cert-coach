@@ -203,6 +203,9 @@
         if (m) { user = m[1]; points = Number(m[2]); ago = m[3]; body = m[4]; }
       }
       body = body.replace(/\s*(?:Hide|Show)\s+Answer\s*$/i, "").trim();
+      // The commenter's own vote line is metadata, not reasoning: drop it so the
+      // stored body (which becomes the item's explanation) starts at the argument.
+      body = body.replace(/^(?:Selected|Correct)\s+Answers?\s*:\s*[A-F](?:\s*,\s*[A-F])*\s*/i, "").trim();
       out.push({ user: String(user || "").slice(0, 40), points, ago: String(ago || "").slice(0, 40), text: body.slice(0, 1200) });
       if (out.length >= 40) break;
     }
@@ -236,7 +239,7 @@
     const bodies = parts.map((p) => p
       .split("\n")
       .map((l) => l.trim())
-      .filter((l) => l && !/^\d+\s+points?$/i.test(l) && !/^(about|almost|over|more than|less than)?\s*\d+\s+(year|month|week|day|hour)s?\s+ago$/i.test(l))
+      .filter((l) => l && !/^\d+\s+points?$/i.test(l) && !/^(about|almost|over|more than|less than)?\s*\d+\s+(year|month|week|day|hour)s?\s+ago$/i.test(l) && !/^(?:Selected|Correct)\s+Answers?\s*:/i.test(l))
       .slice(1)                       // drop the username line
       .join(" ")
       .trim()
@@ -244,7 +247,6 @@
     if (!bodies.length) return "";
     return bodies.sort((a, b) => b.length - a.length)[0].slice(0, 3000);
   }
-  // ── PURE TEXT PARSING (END) ──
 
   const ERROR_TEXT = /\b429\b|too many requests|rate limit|too many attempts/i;
 
@@ -261,12 +263,24 @@
 
     const stemLines = [];
     let options = [];
+    // Some pages split a choice across two nodes, so the letter arrives on its own
+    // line ("A.") and the text on the next one — the DP-700 page prints options as
+    // a two-column table, which flattens to exactly that. Remember the bare letter
+    // and bind it to the following line instead of dropping both.
+    const BARE_OPT = /^([A-F])[.)\]:\-]?$/;
+    let pendingLetter = null;
     for (const line of mainPart) {
+      const bare = line.match(BARE_OPT);
+      if (bare) { pendingLetter = bare[1]; continue; }
       const o = line.match(OPT_LINE);
-      if (o && clean(o[2]).length > 0) { options.push({ value: o[1], text: clean(o[2]) }); continue; }
+      if (o && clean(o[2]).length > 0) { options.push({ value: o[1], text: clean(o[2]) }); pendingLetter = null; continue; }
+      if (pendingLetter) { options.push({ value: pendingLetter, text: clean(line) }); pendingLetter = null; continue; }
       if (options.length) { options[options.length - 1].text = clean(options[options.length - 1].text + " " + line); continue; }
       stemLines.push(line);
     }
+    // "Show Answer" / "Hide Answer" sits right after the last choice, so it lands in
+    // that option's text. Strip it, exactly as the stem is stripped below.
+    for (const o of options) o.text = o.text.replace(/\s*(?:Hide|Show)\s+Answer\s*$/i, "").trim();
     let stem = clean(stemLines.join(" ")).replace(/\s*(?:Hide|Show)\s+Answer\s*$/i, "").trim();
     if (options.length < 2) {
       const candidates = stem.split(/\s+(?=[A-F][.)]\s)/).map((s) => s.trim()).filter((s) => /^[A-F][.)]\s/.test(s));
@@ -285,6 +299,7 @@
     const explanation = explIdx >= 0 ? clean(tail.slice(explIdx).replace(/^explanation\s*[:\-]?\s*/i, "")).slice(0, 4000) : "";
     return { question: stem, options, answer, explanation };
   }
+  // ── PURE TEXT PARSING (END) ──
 
   function answerFromDom(el) {
     const text = clean(el.innerText || "");

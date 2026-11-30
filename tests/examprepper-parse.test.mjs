@@ -22,7 +22,11 @@ const begin = src.indexOf("// ── PURE TEXT PARSING (BEGIN)");
 const end = src.indexOf("// ── PURE TEXT PARSING (END)");
 assert.ok(begin > 0 && end > begin, "PURE TEXT PARSING markers must exist in the extractor");
 const block = src.slice(begin, end);
-const { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel } = new Function(`${block}; return { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel };`)();
+// parseQuestionText reads `clean` and `OPT_LINE`, which are defined just above the
+// block — slice those two lines from the same source so there is still one copy.
+const cleanDef = src.match(/^[ \t]*const clean = .*$/m)[0];
+const optLineDef = src.match(/^[ \t]*const OPT_LINE = .*$/m)[0];
+const { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel, parseQuestionText } = new Function(`${cleanDef}\n${optLineDef}\n${block}; return { votesFromText, pickAnswer, bestComment, threadFromText, interactiveType, stripInteractiveLabel, parseQuestionText };`)();
 
 const PAGE = `
 Question 346
@@ -199,3 +203,131 @@ test("stripInteractiveLabel: leaves a readable stem", () => {
   assert.equal(stripInteractiveLabel("HOTSPOT - You plan to create a model."), "You plan to create a model.");
   assert.equal(stripInteractiveLabel("DRAG DROP - Move the items."), "Move the items.");
 });
+
+// ── DP-700 regression fixture ────────────────────────────────────────────────
+// Built from the owner's print-to-PDF of https://www.examprepper.co/exam/73/1
+// (page 1 of 23, captured 2026-11-30) — the page the DP-700 crawl will run on.
+// Same comment shape as the SAA-C03 fixture above, so the parser is proven on
+// this exam's real text before the crawl is launched.
+const DP700_PAGE = `
+Question 1
+
+You have a Fabric workspace named WorkspaceA and a workspace named WorkspaceB.
+
+You need to ensure that the data analysts can access the gold layer.
+
+What should you do?
+
+A.
+
+Add the DataAnalyst group to the Viewer role for WorkspaceA.
+
+B.
+
+Share the lakehouse with the DataAnalysts group and grant the Build reports on the default semantic model permission.
+
+C.
+
+Share the lakehouse with the DataAnalysts group and grant the Read all SQL Endpoint data permission.
+
+D.
+
+Share the lakehouse with the DataAnalysts group and grant the Read all Apache Spark permission.
+
+Hide Answer
+
+[-]
+
+alqazqzy.asseel
+2 points
+about 2 months ago
+Selected Answer: C
+
+Endpoint data permission.
+
+[-]
+
+juamd
+2 points
+7 months ago
+Selected Answer: C
+
+The system as a whole will follow the medallion architecture, bronze and silver will be in lakehouse1 and gold will be in lakehouse2, so the data analysts must have access only to this one and only though SQL
+
+[-]
+
+Josekonoor
+1 point
+9 months ago
+Selected Answer: C
+
+read all sql end point
+
+[-]
+
+Wipag
+1 point
+over 1 year ago
+Selected Answer: C
+
+This question centers on controlled access to data layers in Fabric. The gold layer is typically exposed through the SQL analytics endpoint of the lakehouse.
+`;
+
+test("DP-700: community votes resolve to the gold-layer answer (C)", () => {
+  const v = votesFromText(DP700_PAGE);
+  assert.equal(v.C, 4, "four Selected Answer: C votes");
+  const r = pickAnswer(v, new Set(["A", "B", "C", "D"]));
+  assert.deepEqual(r.answer, ["C"]);
+  assert.ok(r.agreement === 1, `unanimous, agreement was ${r.agreement}`);
+});
+
+test("DP-700: the thread parses into user / points / age / body", () => {
+  const t = threadFromText(DP700_PAGE);
+  assert.equal(t.length, 4);
+  assert.equal(t[0].user, "alqazqzy.asseel");
+  assert.equal(t[0].points, 2);
+  assert.match(t[0].ago, /ago$/);
+  assert.equal(t[0].text, "Endpoint data permission.");
+  assert.ok(!JSON.stringify(t).includes("What should you do?"), "the stem must not leak into the thread");
+});
+
+test("DP-700: HOTSPOT items (page 1 Q3) are recognised", () => {
+  const t = interactiveType("Question 3 HOTSPOT\n\nYou have a Fabric workspace named Workspace1_DEV that contains the following items:");
+  assert.equal(t, "HOTSPOT");
+});
+
+test("DP-700: bestComment drops the vote line and keeps the reasoning", () => {
+  const c = bestComment(DP700_PAGE);
+  assert.ok(c.length > 40, "picks a real comment");
+  assert.ok(!c.includes("Selected Answer"), "the vote line is metadata, not reasoning");
+  assert.ok(!/^\d+\s+points?$/i.test(c));
+});
+
+// The DP-700 page prints each choice as a two-column table, so the letter and the
+// text arrive on separate lines. Both used to be dropped, which left the item with
+// no options and misclassified it as interactive.
+test("DP-700: a choice split across two lines (letter, then text) still parses", () => {
+  const raw = `Question 4
+
+You have a Fabric deployment pipeline that uses three workspaces named Dev, Test, and Prod.
+
+You need to deploy an eventhouse as part of the deployment process.
+
+What should you use to add the eventhouse to the deployment process?
+
+A.
+GitHub Actions
+B.
+a deployment pipeline
+C.
+an Azure DevOps pipeline
+
+Hide Answer`;
+  const r = parseQuestionText(raw);
+  assert.deepEqual(r.options.map((o) => o.value), ["A", "B", "C"]);
+  assert.equal(r.options[0].text, "GitHub Actions");
+  assert.equal(r.options[2].text, "an Azure DevOps pipeline");
+  assert.match(r.question, /What should you use to add the eventhouse/);
+  assert.ok(!r.question.includes("GitHub Actions"), "options must not leak into the stem");
+});
+
