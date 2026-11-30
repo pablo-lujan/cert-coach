@@ -94,6 +94,35 @@ export function markdownFragment(doc, text) {
       i++;
       continue;
     }
+    // Table: a run of lines that each start with "|". The first row is the
+    // header, a separator row (| --- |) is skipped, the rest are body rows.
+    // Mirrors the standalone's renderer so both surfaces show the same table.
+    if (/^\|/.test(line.trim())) {
+      flush();
+      const rowCells = (r) =>
+        r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const table = doc.createElement("table");
+      table.className = "md-table";
+      const thead = doc.createElement("thead");
+      const tbody = doc.createElement("tbody");
+      let header = true;
+      while (i < lines.length && /^\s*\|/.test(lines[i])) {
+        const rt = lines[i].trim();
+        i++;
+        if (/^\|[\s:|-]+\|$/.test(rt)) continue; // separator row
+        const tr = doc.createElement("tr");
+        for (const c of rowCells(rt)) {
+          const cell = doc.createElement(header ? "th" : "td");
+          cell.append(inlineNodes(doc, c));
+          tr.append(cell);
+        }
+        (header ? thead : tbody).append(tr);
+        header = false;
+      }
+      table.append(thead, tbody);
+      frag.append(table);
+      continue;
+    }
     if (!line.trim()) {
       flush();
       i++;

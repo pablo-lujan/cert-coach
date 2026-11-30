@@ -58,3 +58,25 @@ test("markdownFragment renders raw HTML as text (no script/img injection)", () =
   assert.equal(div.querySelector("img"), null);
   assert.ok(div.textContent.includes("<script>"));
 });
+
+test("markdownFragment renders a pipe table as a real table", () => {
+  const md = "| Tool | Shows | Use it for |\n|---|---|---|\n| Column quality | % valid | Finding nulls |\n| Column profile | histogram | Column shape |";
+  const div = render(md);
+  const table = div.querySelector("table.md-table");
+  assert.ok(table, "a table.md-table is produced");
+  // separator row is dropped, not rendered as data
+  assert.equal(table.querySelectorAll("thead tr").length, 1);
+  assert.equal(table.querySelectorAll("thead th").length, 3);
+  assert.equal(table.querySelector("thead th").textContent, "Tool");
+  assert.equal(table.querySelectorAll("tbody tr").length, 2);
+  assert.equal(table.querySelectorAll("tbody td").length, 6);
+  assert.equal(table.querySelectorAll("tbody tr:nth-child(2) td").length, 3);
+  // the pipes do not leak into the text
+  assert.ok(!div.textContent.includes("|"));
+});
+
+test("markdownFragment stops a table at the first non-pipe line", () => {
+  const div = render("| A | B |\n|---|---|\n| 1 | 2 |\n\nafter the table");
+  assert.equal(div.querySelectorAll("tbody tr").length, 1);
+  assert.ok(div.querySelector("p").textContent.includes("after the table"));
+});

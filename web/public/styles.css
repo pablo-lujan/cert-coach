@@ -392,6 +392,12 @@ a:hover { color: #183677; }
 .node-table th, .node-table td { text-align: left; padding: 6px 7px; border-top: 1px solid var(--rule); vertical-align: top; }
 .node-table th { color: var(--ink-3); font-weight: 750; text-transform: uppercase; letter-spacing: .07em; font-size: 9px; }
 .node-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Tables written in markdown (theory, explanations, chat) — rendered by
+   spa-render.js. Distinct from .node-table, which the Path view builds itself. */
+.md-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 10px 0; }
+.md-table th, .md-table td { text-align: left; padding: 6px 9px; border: 1px solid var(--rule); vertical-align: top; }
+.md-table th { color: var(--ink-3); font-weight: 750; text-transform: uppercase; letter-spacing: .06em; font-size: 9.5px; background: var(--surface-2); }
+.md-table tr:nth-child(even) td { background: var(--surface-2); }
 .status-tag { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--rule); color: var(--ink-3); }
 .status-tag.gap { color: #a63a48; border-color: #e7b7bd; background: var(--coral-soft); }
 .status-tag.mastered { color: var(--success); border-color: #b9dfd1; background: #f2fbf7; }
