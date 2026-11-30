@@ -78,7 +78,7 @@ const DUMP = {
   ],
 };
 
-function makeWorkspace({ overrides } = {}) {
+function makeWorkspace({ overrides, questions } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "cert-ingest-"));
   const dir = path.join(root, "INGTEST");
   fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
@@ -100,7 +100,7 @@ function makeWorkspace({ overrides } = {}) {
       ],
     })
   );
-  fs.writeFileSync(path.join(dir, "raw", "dump.json"), JSON.stringify(DUMP));
+  fs.writeFileSync(path.join(dir, "raw", "dump.json"), JSON.stringify({ questions: questions || DUMP.questions }));
   if (overrides) fs.writeFileSync(path.join(dir, "overrides.json"), JSON.stringify(overrides));
   return { root, dir };
 }
@@ -151,6 +151,58 @@ test("ingest: parses a multi-select answer", () => {
   assert.equal(q.type, "multi");
   assert.deepEqual(q.answer, ["A", "C"]);
   assert.equal(q.gradeable, true);
+});
+
+test("ingest: strips the commenter's vote marker from a community dump's explanation", () => {
+  // Real incident (2026-11-30): examprepper has no answer key — its "explanation" is the
+  // top comment verbatim, and that comment opens with the commenter's own vote. 85 of
+  // DP-700's 127 harvested items read "Selected Answer: C Option C is the best choice…"
+  // to the learner. The marker is metadata, not reasoning; the argument must survive.
+  const questions = [
+    {
+      md5: "f".repeat(32),
+      domain: "d1",
+      question: "community vote one alpha beta",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+        { value: "C", text: "gamma" },
+      ],
+      correct: "C",
+      explanation: "Selected Answer: C Option C is the best choice among the given options.",
+    },
+    {
+      md5: "0".repeat(32),
+      domain: "d1",
+      question: "community vote two alpha beta",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+        { value: "C", text: "gamma" },
+      ],
+      correct: "A,C",
+      explanation: "Selected Answer: AC Because both alpha and gamma are needed.",
+    },
+    {
+      md5: "1".repeat(32),
+      domain: "d1",
+      question: "community vote three alpha beta",
+      options: [
+        { value: "A", text: "alpha" },
+        { value: "B", text: "beta" },
+        { value: "C", text: "gamma" },
+      ],
+      correct: "B",
+      // A single letter followed by a word that also starts with A–H must be read as
+      // "the letter B, then the word Best" — not as the multi-select set "BB".
+      explanation: "Selected Answer: B Best practice says otherwise.",
+    },
+  ];
+  const { root, dir } = makeWorkspace({ questions });
+  ingest(root);
+  assert.equal(itemFrom(dir, "f".repeat(32)).explanation, "Option C is the best choice among the given options.");
+  assert.equal(itemFrom(dir, "0".repeat(32)).explanation, "Because both alpha and gamma are needed.");
+  assert.equal(itemFrom(dir, "1".repeat(32)).explanation, "Best practice says otherwise.");
 });
 
 test("ingest: preserves the verification ledger on re-ingest", () => {

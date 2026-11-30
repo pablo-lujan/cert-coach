@@ -132,6 +132,19 @@ const squash = (s) => String(s || "").replace(/\r/g, "\n").replace(/[ \t]+/g, " 
 
 function cleanExplanation(raw) {
   let s = squash(raw);
+  // A community dump's "explanation" is the top comment verbatim, and on
+  // examprepper that comment opens with the commenter's own vote
+  // ("Selected Answer: C Option C is the best choice…"). That marker is
+  // metadata, not reasoning, and 85 of DP-700's 127 harvested items carried it
+  // — the first thing the learner read. Strip the leading marker (plus the
+  // stray ✅/· the site renders after it) so the text starts at the argument.
+  // Runs before the global "Correct Answer:" strip below, which would otherwise
+  // leave a dangling "." where the marker's letter was.
+  // "Selected Answer: BCF - …" and "Selected Answer: C Option C is …" are the two
+  // shapes: multi-select runs are written with no separator, single answers with
+  // one. Match a run of A–H first so "B Best…" is read as the letter B followed
+  // by the word "Best", not as the set "BB".
+  s = s.replace(/^(?:Selected|Correct)\s+Answers?\s*:\s*(?:[A-H]{2,}|[A-H](?:\s*[,/]\s*[A-H])*)\b[\s,✅✓·.:;\-–—]*/i, "");
   s = s.replace(/Correct Answers?:\s*[A-H,;\s]*/gi, "");
   s = s.replace(/Vote an answer/gi, "");
   s = s.replace(/^\s*[e]?xplanation\s*:\s*/i, "");
