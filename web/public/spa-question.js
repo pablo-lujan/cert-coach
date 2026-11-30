@@ -120,6 +120,7 @@ const TYPE_HINT = {
   dropdown: "Choose a value for every blank · Enter submit",
   "build-list": "Reorder with the arrows · Enter submit",
   "drag-drop": "Match every row to a target · Enter submit",
+  "yes_no_table": "Choose an answer for every statement · Enter submit",
   "hot-area": "Click the correct area on the image · Enter submit",
   "active-screen": "Click the controls in the order you would use them · Enter submit",
 };

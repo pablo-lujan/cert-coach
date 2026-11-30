@@ -496,7 +496,7 @@ export class StudyLoop extends EventEmitter {
       const answerId = String(params.answerId || crypto.randomUUID());
       return { selected: sel, confidence, seconds, note: params.note ? String(params.note) : "", answerId };
     }
-    if (itype === "build-list" || itype === "drag-drop" || itype === "dropdown") {
+    if (itype === "build-list" || itype === "drag-drop" || itype === "dropdown" || itype === "yes_no_table") {
       // Ordered formats: keep the order, don't dedupe, and check against the
       // right value set (targets for drag-drop, per-blank union for dropdowns
       // that give each blank its own menu, options otherwise).
@@ -520,6 +520,11 @@ export class StudyLoop extends EventEmitter {
       if (!sel.length) throw new CoreError("INVALID_ANSWER", "No option selected.");
       const unknown = sel.filter((x) => !canonical.has(String(x).toUpperCase()));
       if (unknown.length) throw new CoreError("INVALID_ANSWER", `Unknown option(s): ${unknown.join(", ")}.`);
+      // A matrix item is one judgement per statement: a partial table is not a
+      // partially-correct answer, it is an unfinished one.
+      if (itype === "yes_no_table" && sel.length !== (s.q.rows || []).length) {
+        throw new CoreError("INVALID_ANSWER", `This question takes one answer for each of its ${(s.q.rows || []).length} statements.`);
+      }
       const confidence = Number.isFinite(params.confidence) ? Number(params.confidence) : null;
       const seconds = Number.isFinite(params.seconds) ? Math.max(0, Number(params.seconds)) : null;
       const answerId = String(params.answerId || crypto.randomUUID());
@@ -944,7 +949,7 @@ export class StudyLoop extends EventEmitter {
     const from = this.examIndex;
     if (selected !== undefined) {
       const q = this._findQuestion(c, this.examItems[from]?.qid);
-      const ordered = q && ["build-list", "drag-drop", "dropdown", "active-screen"].includes(q.type);
+      const ordered = q && ["build-list", "drag-drop", "dropdown", "active-screen", "yes_no_table"].includes(q.type);
       const diagram = q && q.type === "hot-area";
       const raw = (Array.isArray(selected) ? selected : []).map((x) => String(x).trim()).filter(Boolean);
       // Ordered formats must keep the click order; hot-area/active-screen ids

@@ -50,3 +50,33 @@ test("validate: fails when a required workspace file is missing", () => {
   fs.rmSync(path.join(dir, "dag.json"));
   assert.equal(runValidate(root).status, 1);
 });
+
+test("validate: a yes_no_table item passes when its rows and answers line up", () => {
+  const { root, dir } = makeWorkspace();
+  const bank = readJson(path.join(dir, "bank.json"));
+  bank[0].type = "yes_no_table";
+  bank[0].rows = ["first statement", "second statement"];
+  bank[0].options = [
+    { value: "yes", text: "Yes" },
+    { value: "no", text: "No" },
+  ];
+  bank[0].answer = ["yes", "no"];
+  writeJson(path.join(dir, "bank.json"), bank);
+  const r = runValidate(root);
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+});
+
+test("validate: fails when a yes_no_table answer does not match its rows", () => {
+  const { root, dir } = makeWorkspace();
+  const bank = readJson(path.join(dir, "bank.json"));
+  bank[0].type = "yes_no_table";
+  bank[0].rows = ["first statement", "second statement", "third statement"];
+  bank[0].options = [
+    { value: "yes", text: "Yes" },
+    { value: "no", text: "No" },
+  ];
+  // One judgement short: the rows and the key would grade against the wrong row.
+  bank[0].answer = ["yes", "no"];
+  writeJson(path.join(dir, "bank.json"), bank);
+  assert.equal(runValidate(root).status, 1);
+});

@@ -591,6 +591,17 @@ export function evaluateAnswer(q, selected) {
     const correct = sel.length === ans.length && sel.every((s, i) => s === ans[i]);
     return { correct, answer: [...(q.answer || [])], selected: sel, explanation: q.explanation || "", source: q.verification?.source_url };
   }
+  if (type === "yes_no_table") {
+    // A matrix item ("select one answer per row"): one judgement per statement,
+    // so the answer is a positional array aligned to q.rows and the row count is
+    // part of the contract — an answer shorter or longer than the table is wrong,
+    // not partially right. Case-insensitive, never sorted or deduped.
+    const sel = (Array.isArray(selected) ? selected : []).map((s) => String(s).trim().toLowerCase()).filter(Boolean);
+    const ans = (q.answer || []).map((s) => String(s).trim().toLowerCase());
+    const rows = (q.rows || []).length;
+    const correct = rows > 0 && sel.length === rows && sel.length === ans.length && sel.every((s, i) => s === ans[i]);
+    return { correct, answer: [...(q.answer || [])], selected: sel, explanation: q.explanation || "", source: q.verification?.source_url };
+  }
   const normalized = normalizeSelected(q, selected);
   const expected = (q.answer || []).map((s) => String(s).toUpperCase()).sort();
   const correct = normalized.length === expected.length && normalized.every((s, i) => s === expected[i]);
@@ -794,7 +805,7 @@ export function toCard(c, q) {
   const targets = (q.targets || []).map((o) => ({ value: String(o?.value ?? ""), text: String(o?.text ?? "") }));
   const blanks = (q.blanks || []).map((b) => ({ options: (b?.options || []).map((o) => ({ value: String(o?.value ?? ""), text: String(o?.text ?? "") })) }));
   const type = String(q.type || (Array.isArray(q.answer) && q.answer.length > 1 ? "multi" : "mcq"));
-  const interactive = type === "build-list" || type === "drag-drop" || type === "dropdown" || type === "hot-area" || type === "active-screen";
+  const interactive = type === "build-list" || type === "drag-drop" || type === "dropdown" || type === "hot-area" || type === "active-screen" || type === "yes_no_table";
   const diagram = type === "hot-area" || type === "active-screen";
   return {
     id: q.id || "",
@@ -816,6 +827,8 @@ export function toCard(c, q) {
     svg: diagram ? String(q.svg || "") : "",
     areas: type === "hot-area" ? (q.areas || []).map((a) => String(a)) : [],
     actions: type === "active-screen" ? (q.actions || []).map((a) => String(a)) : [],
+    // Matrix rows: the statements to judge, one answer per row. Never the key.
+    rows: type === "yes_no_table" ? (q.rows || []).map((r) => String(r)) : [],
   };
 }
 

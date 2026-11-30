@@ -1,15 +1,16 @@
 /**
- * Interactive question formats: build-list (order), drag-drop (match) and
- * dropdown (fill the blank). Each renders its controls into a container and
- * reads the user's ordered answer back from the DOM, so the study and exam
- * cards share one implementation.
+ * Interactive question formats: build-list (order), drag-drop (match),
+ * dropdown (fill the blank), yes_no_table (one judgement per row) and the
+ * diagram formats. Each renders its controls into a container and reads the
+ * user's ordered answer back from the DOM, so the study and exam cards share
+ * one implementation.
  *
  * The "selection" for these formats is an ORDERED ARRAY of values (position
  * matters), unlike the mcq/multi Set in store.selected.
  */
 
 export function isInteractive(type) {
-  return type === "build-list" || type === "drag-drop" || type === "dropdown" || type === "hot-area" || type === "active-screen";
+  return type === "build-list" || type === "drag-drop" || type === "dropdown" || type === "hot-area" || type === "active-screen" || type === "yes_no_table";
 }
 
 function shuffle(arr) {
@@ -119,6 +120,25 @@ function renderDragDrop(container, q, seed) {
     label.className = "q";
     label.textContent = o.text;
     const select = makeSelect(targets, Array.isArray(seed) ? seed[i] : "");
+    row.append(label, select);
+    wrap.append(row);
+  });
+  container.append(wrap);
+}
+
+/** yes_no_table: "select one answer per row" — a statement per row, one judgement each. */
+function renderYesNoTable(container, q, seed) {
+  const rows = (q.rows || []).map((r) => String(r));
+  const choices = (q.options || []).map((o) => ({ value: String(o.value), text: String(o.text) }));
+  const wrap = document.createElement("div");
+  wrap.className = "dd-list";
+  rows.forEach((text, i) => {
+    const row = document.createElement("div");
+    row.className = "dd-row";
+    const label = document.createElement("span");
+    label.className = "q";
+    label.textContent = text;
+    const select = makeSelect(choices, Array.isArray(seed) ? seed[i] : "");
     row.append(label, select);
     wrap.append(row);
   });
@@ -239,6 +259,7 @@ export function renderInteractive(container, q, seed) {
   container.append(prompt);
   if (q.type === "build-list") renderBuildList(container, q, sel);
   else if (q.type === "drag-drop") renderDragDrop(container, q, sel);
+  else if (q.type === "yes_no_table") renderYesNoTable(container, q, sel);
   else if (q.type === "hot-area") renderHotArea(container, q, sel);
   else if (q.type === "active-screen") renderActiveScreen(container, q, sel);
 }
@@ -253,6 +274,12 @@ export function collectInteractive(container, q) {
   }
   if (q.type === "active-screen") {
     return [...container.querySelectorAll(".as-seq .as-chip")].map((el) => el.dataset.action);
+  }
+  if (q.type === "yes_no_table") {
+    // One value per row, deliberately NOT filtered: a blank row must keep its
+    // position, or a half-filled table would collect into a shorter array and
+    // grade against the wrong rows.
+    return [...container.querySelectorAll(".dd-select")].map((el) => el.value);
   }
   return [...container.querySelectorAll(".dd-select")].map((el) => el.value).filter(Boolean);
 }

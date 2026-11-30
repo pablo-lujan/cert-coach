@@ -89,7 +89,7 @@ const examSize = Number(exam.sim_size) || (band ? Math.round((Number(band[1]) + 
 const opt = (o) => ({ v: String(o.value), x: String(o.text ?? o.value ?? "") });
 const TYPE = (q) => {
   const t = String(q.type || "");
-  if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen"].includes(t)) return t;
+  if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen", "yes_no_table"].includes(t)) return t;
   return (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq";
 };
 const itemPayload = (q, imgs) => {
@@ -115,6 +115,8 @@ const itemPayload = (q, imgs) => {
     base.bl = q.blanks.map((b) => (b?.options || []).map(opt));
   }
   if (t === "drag-drop" && Array.isArray(q.targets)) base.tg = q.targets.map(opt);
+  // Matrix: the statements to judge. The choices ride in `o`, the key in `a`.
+  if (t === "yes_no_table") base.rows = (q.rows || []).map((r) => String(r));
   if ((t === "hot-area" || t === "active-screen") && q.svg) {
     base.svg = String(q.svg);
     base.areas = (q.areas || []).map(String);

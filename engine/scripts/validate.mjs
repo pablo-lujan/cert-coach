@@ -166,7 +166,7 @@ for (const q of bank) {
   const actionVals = new Set((q.actions || []).map((a) => String(a)));
   const blankVals = (q.blanks || []).map((b) => new Set((b?.options || []).map((o) => String(o.value))));
   const hasText = (q.options || []).length >= 2 && (q.options || []).every((o) => (o.text || "").trim().length > 0);
-  const GRADEABLE_TYPES = ["mcq", "multi", "build-list", "drag-drop", "dropdown", "hot-area", "active-screen"];
+  const GRADEABLE_TYPES = ["mcq", "multi", "build-list", "drag-drop", "dropdown", "hot-area", "active-screen", "yes_no_table"];
   const isDiagram = q.type === "hot-area" || q.type === "active-screen";
   const valueSet = q.type === "drag-drop" ? tgtVals : q.type === "hot-area" ? areaVals : q.type === "active-screen" ? actionVals : optVals;
   const ansOk =
@@ -185,6 +185,15 @@ for (const q of bank) {
     if ((q.type === "build-list" || q.type === "drag-drop") && q.answer.length !== (q.options || []).length) err(`${q.id}: ${q.type} answer length ${q.answer.length} != options ${(q.options || []).length}`);
     if (q.type === "dropdown" && (q.stem.match(/\[(\d+)\]/g) || []).length !== q.answer.length) err(`${q.id}: dropdown blanks vs answer length mismatch`);
     if ((q.type === "hot-area" || q.type === "active-screen") && !(q.areas || q.actions || []).length) err(`${q.id}: ${q.type} has no clickable regions/controls`);
+    // A matrix item is only gradeable when every statement has exactly one
+    // judgement: rows and answers are positionally aligned, so a mismatch means
+    // the key would silently grade the wrong row.
+    if (q.type === "yes_no_table") {
+      const rows = q.rows || [];
+      if (!rows.length) err(`${q.id}: yes_no_table has no rows`);
+      if (rows.some((r) => !String(r || "").trim())) err(`${q.id}: yes_no_table has an empty row`);
+      if (rows.length !== q.answer.length) err(`${q.id}: yes_no_table has ${rows.length} row(s) but ${q.answer.length} answer(s)`);
+    }
   } else if (GRADEABLE_TYPES.includes(q.type) && q.verification?.status !== "unverifiable") {
     err(`${q.id}: not gradeable but type=${q.type}`);
   }

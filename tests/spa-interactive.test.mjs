@@ -27,11 +27,48 @@ const ACTION_DIAGRAM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200
 </svg>`;
 
 test("isInteractive recognises every interactive format", () => {
-  for (const t of ["build-list", "drag-drop", "dropdown", "hot-area", "active-screen"]) {
+  for (const t of ["build-list", "drag-drop", "dropdown", "hot-area", "active-screen", "yes_no_table"]) {
     assert.equal(isInteractive(t), true, t);
   }
   assert.equal(isInteractive("mcq"), false);
   assert.equal(isInteractive("multi"), false);
+});
+
+test("yes_no_table renders one control per row and collects them in row order", () => {
+  const c = fresh();
+  const q = {
+    type: "yes_no_table",
+    stem: "For each statement, select Yes or No.",
+    rows: ["first statement", "second statement", "third statement"],
+    options: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }],
+    answer: ["yes", "no", "yes"],
+  };
+  renderInteractive(c, q, []);
+  const selects = [...c.querySelectorAll(".dd-select")];
+  assert.equal(selects.length, 3, "one control per statement");
+  assert.deepEqual(selects.map((s) => s.value), ["", "", ""], "nothing chosen yet");
+  assert.equal(isInteractiveComplete(c, q), false);
+
+  // A partly-filled table is not submittable, and the blanks keep their row.
+  selects[0].value = "yes";
+  selects[0].dispatchEvent(new Event("change", { bubbles: true }));
+  assert.equal(isInteractiveComplete(c, q), false, "one of three answered");
+  assert.deepEqual(collectInteractive(c, q), ["yes", "", ""], "blank rows keep their position");
+
+  selects[1].value = "no";
+  selects[2].value = "yes";
+  assert.equal(isInteractiveComplete(c, q), true);
+  assert.deepEqual(collectInteractive(c, q), ["yes", "no", "yes"]);
+});
+
+test("yes_no_table restores a prior answer from the seed", () => {
+  const c = fresh();
+  const q = {
+    type: "yes_no_table", stem: "s", rows: ["a", "b"],
+    options: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }],
+  };
+  renderInteractive(c, q, ["no", "yes"]);
+  assert.deepEqual(collectInteractive(c, q), ["no", "yes"]);
 });
 
 test("renderInteractive strips scripts and inline handlers from an authored diagram", () => {

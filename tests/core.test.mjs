@@ -535,6 +535,42 @@ test("evaluateAnswer grades hot-area as a set and active-screen by order", () =>
   assert.equal(core.evaluateAnswer(as, ["file", "publish"]).correct, false, "incomplete sequence is wrong");
 });
 
+test("evaluateAnswer: yes_no_table is one judgement per row, positionally", () => {
+  const t = {
+    type: "yes_no_table",
+    rows: ["statement one", "statement two", "statement three"],
+    options: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }],
+    answer: ["yes", "no", "yes"],
+  };
+  assert.equal(core.evaluateAnswer(t, ["yes", "no", "yes"]).correct, true);
+  // Case-insensitive like the rest of the engine: the format is a judgement, not a spelling test.
+  assert.equal(core.evaluateAnswer(t, ["Yes", "No", "Yes"]).correct, true);
+  // The array is aligned to the rows, so a swapped judgement is a wrong answer.
+  assert.equal(core.evaluateAnswer(t, ["no", "yes", "yes"]).correct, false, "order is the row order");
+  // A short or long table is unfinished, never partially right.
+  assert.equal(core.evaluateAnswer(t, ["yes", "no"]).correct, false, "short answer is wrong");
+  assert.equal(core.evaluateAnswer(t, ["yes", "no", "yes", "no"]).correct, false, "long answer is wrong");
+  // No rows means nothing to grade: never accidentally correct.
+  assert.equal(core.evaluateAnswer({ type: "yes_no_table", rows: [], answer: [] }, []).correct, false);
+});
+
+test("toCard carries the matrix rows but never the answer key", () => {
+  const { root } = makeCert();
+  const c = loadCert(root, "DP600");
+  const card = toCard(c, {
+    id: "q_yn", domain: "prepare_data", node: "n", type: "yes_no_table",
+    stem: "For each statement, select Yes or No.",
+    rows: ["first", "second"],
+    options: [{ value: "yes", text: "Yes" }, { value: "no", text: "No" }],
+    answer: ["yes", "no"], explanation: "because", verification: { status: "confirmed" },
+  });
+  assert.equal(card.type, "yes_no_table");
+  assert.deepEqual(card.rows, ["first", "second"]);
+  assert.deepEqual(card.options.map((o) => o.value), ["yes", "no"]);
+  assert.equal("answer" in card, false);
+  assert.equal("explanation" in card, false);
+});
+
 test("toCard exposes diagram fields but never the answer key", () => {
   const { root, dir } = makeCert();
   const c = loadCert(root, "DP600");

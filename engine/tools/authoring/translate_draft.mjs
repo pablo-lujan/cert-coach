@@ -72,7 +72,7 @@ for (const part of theoryMd.split(/^### /m).slice(1)) {
   sections[anchor] = part.slice(nl + 1).trim();
 }
 const prime = buildPrime({ items, nodes: dag.nodes || [], primingMd });
-const TYPE = (q) => { const t = String(q.type || ""); if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen"].includes(t)) return t; return (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq"; };
+const TYPE = (q) => { const t = String(q.type || ""); if (["dropdown", "build-list", "drag-drop", "hot-area", "active-screen", "yes_no_table"].includes(t)) return t; return (q.answer || []).length > 1 || q.multi === true ? "multi" : "mcq"; };
 
 /* ── the user-visible interface strings (the seam is t()/localize() in the client):
  *    exact strings, and rules for sentences that carry numbers ───────────── */

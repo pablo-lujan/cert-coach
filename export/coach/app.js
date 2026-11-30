@@ -81,7 +81,7 @@ const save = () => {
 const rec = (id) => S.items[id] || (S.items[id] = { box: 0, attempts: 0, correct: 0, wrong: 0, due: null, last: null, seen: null });
 const INTERVALS = { 0: 1, 1: 1, 2: 3, 3: 14 };
 
-const ORDERED = ["build-list", "drag-drop", "dropdown", "active-screen"];
+const ORDERED = ["build-list", "drag-drop", "dropdown", "active-screen", "yes_no_table"];
 function grade(it, sel) {
   if (ORDERED.includes(it.t)) {
     return sel.length === it.a.length && sel.every((v, i) => v === it.a[i]);
@@ -95,6 +95,7 @@ function initialSel(it) {
   if (it.t === "build-list") return shuffle(it.o.map((o) => o.v));
   if (it.t === "dropdown") return it.bl ? new Array(it.bl.length).fill("") : [""];
   if (it.t === "drag-drop") return it.o.map(() => "");
+  if (it.t === "yes_no_table") return new Array((it.rows || []).length).fill("");
   return []; // hot-area, active-screen
 }
 /** Human label for an answer value (build-list answers are keys like "A"). */
@@ -109,6 +110,7 @@ function isComplete(it, sel) {
   if (it.t === "build-list") return sel.length === it.o.length && sel.length > 0;
   if (it.t === "hot-area") return sel.length === 1;
   if (it.t === "active-screen") return sel.length > 0;
+  if (it.t === "yes_no_table") return sel.length > 0 && sel.length === (it.rows || []).length && sel.every((v) => v);
   return sel.length > 0 && sel.every((v) => v);
 }
 /** Render the answer area for any type. setSel receives the new selection. */
@@ -208,6 +210,28 @@ function renderAnswerArea(card, it, sel, setSel, locked, verdict) {
       list.append(line);
     });
     card.append(list);
+    return;
+  }
+  if (it.t === "yes_no_table") {
+    // "Select one answer per row": the statement on the left, one judgement on
+    // the right. Rendered as a row of selects, the same shape as drag-drop, so
+    // the reading order matches the answer array.
+    const table = el("div", "blist");
+    (it.rows || []).forEach((text, i) => {
+      const line = el("div", "brow");
+      line.append(el("span", "x", text));
+      const s2 = document.createElement("select");
+      s2.className = "sel";
+      const blank = document.createElement("option"); blank.value = ""; blank.textContent = "— select —"; s2.append(blank);
+      it.o.forEach((o) => { const op = document.createElement("option"); op.value = o.v; op.textContent = o.x || o.v; s2.append(op); });
+      if (sel[i]) s2.value = sel[i];
+      s2.disabled = !!locked;
+      s2.addEventListener("change", () => { const next = sel.slice(); next[i] = s2.value; setSel(next); });
+      line.append(s2);
+      table.append(line);
+    });
+    card.append(table);
+    if (!locked) card.append(el("p", "note", "Choose an answer for every statement."));
     return;
   }
   if (it.t === "hot-area" || it.t === "active-screen") {
