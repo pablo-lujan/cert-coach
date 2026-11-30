@@ -277,12 +277,21 @@ function emit(list, fileName, extra = {}) {
 }
 
 /* ── one file, or two when the bank needs pictures ──────────────────── */
+/* Default: the daily page (text items) plus a companion for the picture items,
+ * so the page the learner opens every day stays small. `--combined` instead puts
+ * every item in one file — the same content the console serves — named
+ * <CERT>-coach.full[.lang].html so it never overwrites the split pair. */
 const suffix = lang === "en" ? "" : "." + lang;
-const mainName = cert + "-coach" + suffix + ".html";
+const combined = argv.includes("--combined");
+const mainName = cert + "-coach" + (combined ? ".full" : "") + suffix + ".html";
 const exhibitsName = cert + "-coach.exhibits" + suffix + ".html";
 const emitted = [];
-emitted.push(emit(textItems, mainName, pictureItems.length ? { companion: { file: exhibitsName, count: pictureItems.length } } : {}));
-if (pictureItems.length) {
-  emitted.push(emit(pictureItems, exhibitsName, { companionOf: mainName, storeSuffix: ".exhibits" }));
+if (combined) {
+  emitted.push(emit(usable, mainName));
+} else {
+  emitted.push(emit(textItems, mainName, pictureItems.length ? { companion: { file: exhibitsName, count: pictureItems.length } } : {}));
+  if (pictureItems.length) {
+    emitted.push(emit(pictureItems, exhibitsName, { companionOf: mainName, storeSuffix: ".exhibits" }));
+  }
 }
 if (process.env.CERT_COACH_BUILD_JSON) fs.writeFileSync(process.env.CERT_COACH_BUILD_JSON, JSON.stringify(emitted, null, 2) + "\n", "utf8");
