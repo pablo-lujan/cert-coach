@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 183.` on the next change.
+Newest last. Add `### 184.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1358,3 +1358,19 @@ The 107 items the examprepper crawl added entered as `pending` (repo rule 1 — 
 - **The 18 unverifiable are the dump's lost exhibits**, not doc failures: deployment-pipeline item tables, KQL query sets and DAG codes absent from the stem, an If-Condition branching diagram, and one item (charting refresh history) no Learn page settles.
 - **New finding for the bank:** `q_1e7e1c21` and `q_deaf210f` carry an **identical 5,358-character stem and the same option set** with two different keys. `duplicate_stem` does not flag them yet; they need an `overrides.json` exclusion or a merge.
 - **Measured:** `validate.mjs DP700` PASS (4 warnings, unchanged in kind: the page-16 gap, the one pre-existing freecram duplicate, `monitor_optimize` under-covered, and **50 verified items carrying medium/low confidence** — the honest cost of a bulk pass, and the next targeted work). `AGENTS.md` STATUS now reads `DP700 … 208 | 98 | 98 | 81 | 29 | 10 | 1:1`. The standalone page grew **49 → 95 items (173 → 290 KB)** because the graded pool nearly doubled. `npm test` **236/236**, `steward --fast` **0 findings**. Files: `DP700/bank.json`, `AGENTS.md`, `CHANGELOG.md`.
+
+### 183. **DP-700 duplicate pair merged — the same question twice with two different answers** (2026-11-30)
+
+The docs pass of entry 182 left two items holding the same question with different keys:
+
+- `q_1e7e1c21…` — answer **D,F**, citing the real-time-hub event-driven-pipelines tutorial.
+- `q_deaf210f…` — answer **A,B**, citing pipeline-runs.
+
+They carry an **identical 5,358-character stem and the same six options in a different order** (one offers "an activator item", the other "a reflex item" — Microsoft renamed Data Activator to Activator while the item type stays the Reflex item), which is exactly what defeats a naive stem dedupe. `duplicate_stem` never flagged the pair. Both were live and verified, so the learner could be served the same question twice with **two different answers** — the one thing a bank must never do.
+
+- **The two keys agree in substance** — the activator/reflex item plus a data pipeline — which is what makes this a merge rather than a correction.
+- **Kept `q_1e7e1c21…`**, excluded the twin via `overrides.json` `{ "exclude": true }`. Tiebreak, stated so it can be overturned: the kept copy's citation is the page that actually describes *this* scenario (a file landing in Files and being processed as soon as possible); the excluded one cited pipeline-runs, which is about run history. Either copy would have taught the same thing.
+- **`ingest` refused the removal at first** — *"REFUSING TO WRITE: 1 verified item(s) would be removed because their source is no longer in raw/."* That guard is right and was not worked around silently: the removal is intended, so it was re-run with `--force`.
+- **Bank: 208 → 207 items**, gradeable 98 → 97, corrected 13 → 12. `validate.mjs DP700` PASS. Warnings now 4, with the medium/low-confidence count falling 50 → 49 (the removed twin was one of them).
+
+Files: `DP700/overrides.json`, `DP700/bank.json`.

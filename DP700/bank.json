@@ -526,6 +526,7 @@
     "assets": [],
     "flags": [
       "multi_select",
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -1027,6 +1028,7 @@
     "explanation": "The correct answer is: B. Monitoring hub In Microsoft Fabric, the Monitoring hub is the appropriate tool to dynamically execute and monitor the refresh progress of semantic models like Model1. It provides visibility into refresh operations, including status, duration, and any errors encountered. Here’s why the other options are not suitable: • A. Dynamic management views in SSMS: These are used for SQL Server databases, not for monitoring semantic model refreshes in Fabric. • C. Dynamic management views in Azure Data Studio: Similar to SSMS, these are for database-level diagnostics, not for semantic model refresh tracking in Fabric. • D. A semantic link in a notebook: Semantic links allow querying semantic models from notebooks but do not provide monitoring capabilities for refresh operations. Ref: https://learn.microsoft.com/en-us/fabric/data-factory/semantic-model-refresh-activity",
     "assets": [],
     "flags": [
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -1805,6 +1807,7 @@
     "explanation": "@{pipeline().parameters.param1} This syntax correctly references the parameter param1 and ensures that it is treated as an integer value within the pipeline expression.",
     "assets": [],
     "flags": [
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -1878,6 +1881,7 @@
     "assets": [],
     "flags": [
       "multi_select",
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -2216,6 +2220,7 @@
     "explanation": "(A) https://learn.microsoft.com/en-us/fabric/admin/git-integration-admin-settings?utm_source=chatgpt.com#users-can-synchronize-workspace-items-with-their-git-repositories (D) https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started?utm_source=chatgpt.com&tabs=azure-devops%2CAzure%2Ccommit-to-git#prerequisites",
     "assets": [],
     "flags": [
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -2764,6 +2769,7 @@
     "assets": [],
     "flags": [
       "multi_select",
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -3116,6 +3122,7 @@
     "explanation": "The three correct actions to take are: E. Migrate the Employee table from Lakehouse1 to Lakehouse2 — This isolates sensitive data (Employee table) from the data engineer’s access. D. Assign the data engineer the Contributor role for Workspace1 — This allows the data engineer to write to the Customer table in Lakehouse1. F. Create a new workspace named Workspace2 that contains a new lakehouse named Lakehouse2 — This action is a result of migrating the Employee table to Lakehouse2 in a separate workspace (Workspace2) to ensure restricted access to sensitive data (PII). Why Option A is Incorrect: A. Share Lakehouse1 with the data engineer: Sharing only gives read access to the lakehouse, which is not sufficient for the data engineer to write data to the Customer table in Lakehouse1. They need write permissions to modify the table, so Contributor role for Workspace1 is the correct option.",
     "assets": [],
     "flags": [
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -3596,6 +3603,7 @@
     "assets": [],
     "flags": [
       "multi_select",
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -4628,83 +4636,6 @@
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/configure-settings",
       "note": "\"For the retention setting, specify the duration for which the incoming data needs to be retained. The default retention period is one day. ... The maximum value for this setting is 90 days.\" An eventstream (A) can be configured to retain data for the required two days.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
-    }
-  },
-  {
-    "id": "q_deaf210fb2dc6f2e02622c9e082786d9",
-    "md5": "deaf210fb2dc6f2e02622c9e082786d9",
-    "cert": "DP-700",
-    "exam_version": "examprepper exam 73",
-    "domain": "analytics_solution",
-    "node": "orchestration",
-    "classification_score": 7,
-    "classification_overridden": false,
-    "type": "multi",
-    "gradeable": true,
-    "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided. To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study. At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section. To start the case study To display the first question in this case study, click the Next button. Use the buttons in the left pane to explore the content of the case study before you answer the questions. Clicking these buttons displays information such as business requirements, existing environment, and problem statements. If the case study has an All Information tab, note that the information displayed is identical to the information displayed on the subsequent tabs. When you are ready to answer a question, click the Question button to return to the question. Overview Litware, Inc. is a publishing company that has an online bookstore and several retail bookstores worldwide. Litware also manages an online advertising business for the authors it represents. Existing Environment. Fabric Environment Litware has a Fabric workspace named Workspace1. High concurrency is enabled for Workspace1. The company has a data engineering team that uses Python for data processing. Existing Environment. Data Processing The retail bookstores send sales data at the end of each business day, while the online bookstore constantly provides logs and sales data to a central enterprise resource planning (ERP) system. Litware implements a medallion architecture by using the following three layers: bronze, silver, and gold. The sales data is ingested from the ERP system as Parquet files that land in the Files folder in a lakehouse. Notebooks are used to transform the files in a Delta table for the bronze and silver layers. The gold layer is in a warehouse that has V-Order disabled. Litware has image files of book covers in Azure Blob Storage. The files are loaded into the Files folder. Existing Environment. Sales Data Month-end sales data is processed on the first calendar day of each month. Data that is older than one month never changes. In the source system, the sales data refreshes every six hours starting at midnight each day. The sales data is captured in a Dataflow Gen2 dataflow. When the dataflow runs, new and historical data is captured. The dataflow captures the following fields of the source: • Sales Date • Author • Price • Units • SKU A table named AuthorSales stores the sales data that relates to each author. The table contains a column named AuthorEmail. Authors authenticate to a guest Fabric tenant by using their email address. Existing Environment. Security Groups Litware has the following security groups: • Sales • Fabric Admins • Streaming Admins Existing Environment. Performance Issues Business users perform ad-hoc queries against the warehouse. The business users indicate that reports against the warehouse sometimes run for two hours and fail to load as expected. Upon further investigation, the data engineering team receives the following error message when the reports fail to load: “The SQL query failed while running.” The data engineering team wants to debug the issue and find queries that cause more than one failure. When the authors have new book releases, there is often an increase in sales activity. This increase slows the data ingestion process. The company’s sales team reports that during the last month, the sales data has NOT been up-to-date when they arrive at work in the morning. Requirements. Planned Changes Litware recently signed a contract to receive book reviews. The provider of the reviews exposes the data in Amazon Simple Storage Service (Amazon S3) buckets. Litware plans to manage Search Engine Optimization (SEO) for the authors. The SEO data will be streamed from a REST API. Requirements. Version Control Litware plans to implement a version control solution in Fabric that will use GitHub integration and follow the principle of least privilege. Requirements. Governance Requirements To control data platform costs, the data platform must use only Fabric services and items. Additional Azure resources must NOT be provisioned. Requirements. Data Requirements Litware identifies the following data requirements: • Process the SEO data in near-real-time (NRT). • Make the book reviews available in the lakehouse without making a copy of the data. • When a new book cover image arrives in the Files folder, process the image as soon as possible. You need to create a workflow for the new book cover images. Which two components should you include in the workflow? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
-    "options": [
-      {
-        "value": "A",
-        "text": "an activator item"
-      },
-      {
-        "value": "B",
-        "text": "a data pipeline"
-      },
-      {
-        "value": "C",
-        "text": "a blob storage action"
-      },
-      {
-        "value": "D",
-        "text": "a time-based schedule"
-      },
-      {
-        "value": "E",
-        "text": "a streaming dataflow"
-      },
-      {
-        "value": "F",
-        "text": "a notebook that uses Apache Spark Structured Streaming"
-      }
-    ],
-    "answer": [
-      "A",
-      "B"
-    ],
-    "explanation": "A. an activator item and E. a streaming dataflow. Why These Choices? - Activator Item (A) → Acts as a trigger that detects when a new book cover image arrives in the Files folder and initiates processing. - Streaming Dataflow (E) → Enables real-time data processing, ensuring the image is handled immediately upon arrival.",
-    "assets": [],
-    "flags": [
-      "answer_corrected"
-    ],
-    "duplicate_of": null,
-    "legacy": {
-      "id": 94,
-      "domain": null,
-      "correct_raw": "A",
-      "answer_before_verification": [
-        "A"
-      ]
-    },
-    "source": {
-      "kind": "examprepper",
-      "kinds": [
-        "examprepper"
-      ],
-      "answerSource": "community-vote",
-      "ref": "deaf210fb2dc6f2e02622c9e082786d9",
-      "files": [
-        "DP700_examprepper_questions.json"
-      ],
-      "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
-    },
-    "verification": {
-      "status": "corrected",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
-      "note": "\"Triggers use Fabric platform features including eventstreams and Data Activator alerts... choose the workspace to store the trigger items, pipeline name, pipeline action, and name your trigger as a Reflex item.\" Same book-cover workflow question as q_1e7e...; the two components are an activator item (A) and a data pipeline (B). Bank held only A, so B is missing.",
       "confidence": "medium",
       "checked_at": "2026-11-30T15:54:19.168Z",
       "pass": "docs-first-pass"
