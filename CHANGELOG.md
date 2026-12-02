@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 184.` on the next change.
+Newest last. Add `### 185.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1374,3 +1374,15 @@ They carry an **identical 5,358-character stem and the same six options in a dif
 - **Bank: 208 → 207 items**, gradeable 98 → 97, corrected 13 → 12. `validate.mjs DP700` PASS. Warnings now 4, with the medium/low-confidence count falling 50 → 49 (the removed twin was one of them).
 
 Files: `DP700/overrides.json`, `DP700/bank.json`.
+
+### 184. **DP-700 second docs pass — and it overturned a correction I had made myself** (2026-12-02)
+
+The 49 items the first pass had left at medium confidence were re-verified independently, in five batches, each child told to accept only `learn.microsoft.com` and to be willing to overturn a first-pass "confirmed".
+
+- **48 confirmed, 1 corrected.** The single change was a **reversal of my own first-pass correction**: `q_406fe6eb` (workspace roles, "least privilege") went `[C,D] → [D]` in the first pass and is now `[C]` — **Viewer**.
+- I had reasoned that Viewer cannot update tables, so the role must be Contributor. That ignored the stem's own sentence — *"You already assigned the appropriate object-level permissions to DW1"* — whose only purpose is to take the update off the workspace role. Checked against the primary pages myself: the granular-permissions page says *"define the permissions in SQL first. Then give them access by assigning a workspace role"*, and the workspace-roles page says Viewer *"Grants the user CONNECT and ReadData permissions"* — enough to connect, with the pre-assigned object-level GRANT supplying the UPDATE. My first-pass source was the **sharing** table, which governs item permissions, not the T-SQL GRANT path the stem names.
+- **The confidence flag is nearly clear: 50 → 1.** All 49 were raised to `high` except `q_cb22b0c5`, which is genuinely contested (Fabric's Eventhouse-based feature is also called "workspace monitoring") and stays `medium` rather than being flattered.
+- Three children noted cited pages that had been rewritten since the first pass; each substituted an official page rather than keeping a dead citation.
+- **Bank: 207 items, 97 gradeable** — `confirmed 92 · corrected 5 · pending 81 · unverifiable 29`. `validate` PASS, warnings 4 → 4 (the medium/low one now reads 1).
+
+Files: `DP700/bank.json`.

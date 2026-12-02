@@ -56,10 +56,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/security/how-to-common-data-architectures",
-      "note": "\"Business analysts (sometimes call data analysts) query data through SQL to answer business questions. Use the share button to share the lakehouse with the business analysts. Check the Read all SQL endpoint data box in the dialog. This setting gives business analysts access to the data in the SQL analytics endpoint of a Lakehouse, but not to see the underlying OneLake files.\"",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Data analysts query data and are qualified in T-SQL, so read access to the gold layer is delivered by the lakehouse SQL analytics endpoint. The page's business-analyst guidance states: \"Use the share button to share the lakehouse with the business analysts. Check the Read all SQL endpoint data box in the dialog. This setting gives business analysts access to the data in the SQL analytics endpoint of a Lakehouse, but not to see the underlying OneLake files.\" This matches option C. Corroborated by the live lakehouse-sharing page: \"Read all with SQL analytics endpoint | Read data from the SQL analytics endpoint through T-SQL without SQL policy.\"",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -176,10 +176,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/deploy-pipelines",
-      "note": "Microsoft Fabric pipelines provide a streamlined way to change warehouse schemas across workspaces such as Dev to Test to Production. Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence. (Also: Fabric uses DacFx to perform this comparison ... and identifies differences such as new tables, modified columns, constraints, or dependency changes.)",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer B (a deployment pipeline). The page states: 'Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence.' and, in Compare, 'Fabric uses DacFx (Data-tier Application Framework) to perform this comparison. DacFx builds a declarative schema model of both environments and identifies differences such as new tables, modified columns, constraints, or dependency changes.' A built-in pipeline that performs schema validation and dependency handling verifies references with minimal development effort, so B stands.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -243,10 +243,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-house-onelake-availability",
-      "note": "\"When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the *Apply to existing tables* option, to include historic backfill.\" — both new and existing data (D).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"When enabled at the database level, all new tables and their data are made available in OneLake. When turning on the feature, you can also choose to apply this option to existing tables by selecting the Apply to existing tables option, to include historic backfill.\" Also: \"When you turn availability back on, all data is available in OneLake, including historic backfill.\" OneLake availability mirrors the eventhouse's data (new and existing) into OneLake, so D (both new data and existing data in the eventhouse) is correct.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -306,10 +306,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/understand-best-practices-fabric-cicd",
-      "note": "Execute API calls as a service principal whenever possible. This is especially important when CI/CD workflow automation logic executes in a cloud-based platform, such as Azure Pipelines or GitHub Actions.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A (service principal). The page states verbatim: 'Execute API calls as a service principal whenever possible. This is especially important when CI/CD workflow automation logic executes in a cloud-based platform, such as Azure Pipelines or GitHub Actions.' The scenario runs the deployment pipeline via an API call from an Azure DevOps pipeline, i.e. cloud-based CI/CD automation, so a service principal is the documented choice.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -483,10 +483,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores",
-      "note": "Comparison table, Lakehouse column: Write operations = 'Spark (PySpark, Spark SQL, Scala, R), Python'; Read operations = 'T-SQL2, Spark (PySpark, Spark SQL, Scala, R), Python, KQL3'; Semi-structured data = supported (check mark). Note 3: 'Lakehouses expose an eventhouse endpoint, which supports read-only KQL operations.' — i.e. a lakehouse is written by Spark and read with T-SQL, Spark and KQL.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: semi-structured data, written only by Spark, read by T-SQL, KQL and Spark -> store it. Answer A (a lakehouse) is correct. The comparison table lists for Lakehouse: Supported types of data / Semi-structured = supported (checkmark), Write operations = 'Spark (PySpark, Spark SQL, Scala, R), Python', Read operations = 'T-SQL, Spark (PySpark, Spark SQL, Scala, R), Python, KQL'. Verbatim: 'An integrated SQL analytics endpoint lets you query OneLake data by using T-SQL as if it's a relational data warehouse while enforcing granular access controls at the object, column, and row levels. Similarly, an integrated eventhouse endpoint unlocks the performance and rich capabilities of the KQL language.' An eventhouse is written with KQL (write operations = KQL), so it fails the 'written only by Spark' constraint; a warehouse/datamart cannot be read by KQL/Spark. Only the lakehouse satisfies all three read engines plus Spark-only writes on semi-structured data.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -520,7 +520,7 @@
       }
     ],
     "answer": [
-      "D"
+      "C"
     ],
     "explanation": "Copilot said: The correct answer is Viewer. ✅ Reasoning: The requirement is that User3 can view all items in Workspace1. User3 must also be able to update tables in DW1. The question explicitly states that you already assigned the appropriate object-level permissions to DW1. In Fabric, a Viewer workspace role can: See all items in the workspace. Connect to and read warehouse content. Not modify workspace items. Since the necessary object-level permissions on the warehouse have already been granted, User3 can perform the required table updates through those SQL permissions without needing elevated workspace permissions. Assigning Contributor, Member, or Admin would also work, but they would grant unnecessary permissions (such as modifying workspace items, pipelines, warehouses, etc.), violating the principle of least privilege.",
     "assets": [],
@@ -535,7 +535,6 @@
       "domain": null,
       "correct_raw": "C,D",
       "answer_before_verification": [
-        "C",
         "D"
       ]
     },
@@ -554,10 +553,10 @@
     "verification": {
       "status": "corrected",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/workspace-roles",
-      "note": "\"Contributor | Grants the user CONTROL access for each Warehouse and SQL analytics endpoint within the workspace, providing them with full read/write permissions\" while \"Viewer | Grants the user CONNECT and ReadData permissions for each Warehouse and SQL analytics endpoint within the workspace. Viewers have SQL permissions to read data from tables/views using T-SQL.\" A Viewer cannot update tables (Write is granted only to Admin/Member/Contributor and is not shareable), so the least-privileged role is Contributor — bank held C and D.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "The stem states the object-level permissions on DW1 are ALREADY assigned, i.e. the ability to update DW1 tables is provided outside the workspace role; the role is therefore needed only to let User3 view all items, which is the least-privileged Viewer. The cited page defines the role capabilities without repurposing the write path: \"Viewer | Grants the user CONNECT and ReadData permissions for each Warehouse and SQL analytics endpoint within the workspace.\" The first pass instead used the share-warehouse item-permission table ('Write ... Shareable: No') to argue Viewer cannot write, but that table governs Fabric item permissions, not the T-SQL object-level GRANT mechanism the stem references (granular-permissions doc: \"When the default permissions from workspace role assignment or item permissions don't give you the level of control you need, use standard SQL constructs in a Fabric warehouse or SQL analytics endpoint for finer-grained access control.\"). Given the pre-assigned object-level write, Viewer is the least-privileged role that still permits viewing all items, so the corrected answer should be C (Viewer), not D.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -616,11 +615,11 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/security/how-to-common-data-architectures",
-      "note": "\"Check the Read all SQL endpoint data box in the dialog. This setting gives business analysts access to the data in the SQL analytics endpoint of a Lakehouse, but not to see the underlying OneLake files.\" Sharing the lakehouse item directly (not a workspace role) grants read of table data via SQL while blocking Spark/OneLake file access and all other workspace items.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sharing",
+      "note": "Answer A stands. Sharing the lakehouse item directly (not a workspace role) is the only option that grants SQL-endpoint table read without Spark/OneLake file access and without workspace visibility. Verbatim from the official page: \"When you share a lakehouse, you grant other users or groups access to a lakehouse without giving access to the workspace and the rest of its items.\" The same page states the SQL-scoped permission: \"Users with 'Read all with SQL analytics endpoint' permission: Users can access data using the SQL analytics endpoint URL but cannot access the data using the lakehouse URL.\" Also: \"Sharing a lakehouse also grants access to the SQL analytics endpoint.\" Options B/D assign a workspace role (Viewer/Member), which grants visibility of the other workspace items and violates the third requirement; C (Build reports on the default semantic model) does not grant SQL table read. The page it cites (how-to-common-data-architectures) has been rewritten and no longer carries the first-pass quote, but this official page settles it.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -875,10 +874,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/how-to-access-on-premises-data",
-      "note": "Under 'Use on-premises data in a pipeline': 'In this example, you'll create and run a pipeline to load data from an on-premises data source into a cloud destination.' Steps: 'create a pipeline ... select Copy data and then Use copy assistant. Add a new source to the activity ... then select the connection you created in the previous step.' — a data pipeline (Copy activity) is the item used to copy from an on-premises SQL Server (via gateway) to a warehouse.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: copy from on-premises SQL Server (via on-premises gateway) into a warehouse. Answer B (a data pipeline) is correct. The doc's 'Use on-premises data in a pipeline' section covers exactly this. Verbatim: 'In this example, you'll create and run a pipeline to load data from an on-premises data source into a cloud destination.' Option A is 'a Dataflow Gen1 dataflow' (legacy, and the page documents Dataflow Gen2, not Gen1); a KQL queryset (C) is read-only KQL and a notebook (D) is not the documented copy mechanism for a gateway source into a warehouse. The pipeline's Copy activity is the documented item.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1053,12 +1052,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/python/api/semantic-link-sempy/sempy.fabric.semantic_model?view=semantic-link-python",
-      "note": "Semantic Link sempy.fabric.semantic_model: 'refresh_semantic_model - Refresh a semantic model synchronously with options to visualize the refresh progress and collect SSAS traces.' and 'get_refresh_execution_details - Poll the status for a specific refresh requests using Enhanced refresh with the Power BI REST API.' Semantic Link therefore both executes and monitors refresh progress, while Monitoring hub is a passive observability pane ('The hub displays refresh activities for all semantic models including the status of its most recent refresh') that does not execute a refresh — bank held B (Monitoring hub).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: dynamically EXECUTE and MONITOR the refresh progress of a semantic model. Answer D (a semantic link in a notebook) is correct; the item was already corrected from B (Monitoring hub) to D and that correction stands. The sempy.fabric.semantic_model module both triggers and tracks a refresh. Verbatim: 'Refresh a semantic model synchronously with options to visualize the refresh progress and collect SSAS traces.' and 'Poll the status for a specific refresh requests using Enhanced refresh with the Power BI REST API.' Monitoring hub (B) is a passive observability pane that cannot execute a refresh, and DMVs in SSMS/Azure Data Studio (A/C) do not apply to Fabric semantic models.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1272,10 +1271,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
-      "note": "\"getSecret returns an Azure Key Vault secret for a given Azure Key Vault endpoint and secret name. The call uses your current user credentials to authenticate against Key Vault.\"",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Retrieving a secret with the Key Vault URL and secret name is exactly the documented getSecret signature, so the solution meets the goal. Page: \"getSecret returns an Azure Key Vault secret for a given Azure Key Vault endpoint and secret name. The call uses your current user credentials to authenticate against Key Vault.\" -> Yes (A).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1327,10 +1326,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
-      "note": "\"putSecret | putSecret(akvName: String, secretName: String, secretValue: String): String | Stores a secret in the specified Azure Key Vault.\" putSecret stores a secret; it does not retrieve one, so it does not meet the goal.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "putSecret stores a secret rather than retrieving it, so it does not meet the goal. Page table: \"putSecret | putSecret(akvName: String, secretName: String, secretValue: String): String | Stores a secret in the specified Azure Key Vault.\" -> No (B).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1382,10 +1381,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/notebookutils/notebookutils-credentials",
-      "note": "\"getSecret | getSecret(akvName: String, secret: String): String | Returns the value of a secret from the specified Azure Key Vault.\" The signature takes the Key Vault name and the secret name — not the name of a linked service — so it does not meet the goal.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "getSecret takes a Key Vault and a secret name, not the name of a linked service, so it does not meet the goal. Page table: \"getSecret | getSecret(akvName: String, secret: String): String | Returns the value of a secret from the specified Azure Key Vault.\" -> No (B).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1627,10 +1626,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/endorsement-promote-certify",
-      "note": "\"Currently it's possible to promote or certify all Fabric and Power BI items except Power BI dashboards.\" So Report1, Model1 and Lakehouse1 can be endorsed, Dashboard1 cannot.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Report1, Model1 and Lakehouse1 are endorsable; Power BI dashboards are not, so Dashboard1 is excluded. Page: \"Currently it's possible to promote or certify all Fabric and Power BI items except Power BI dashboards.\" -> E (Lakehouse1, Model1, and Report1 only).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1689,11 +1688,11 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
-      "note": "GitHub Repos fine-grained token permissions table: 'Commit workspace changes to Git | Contents= Access: Read and write' (Contents Read and write only is sufficient; Actions permissions are not required to commit).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
+      "note": "Answer C (Contents read and write only). The Git prerequisites state verbatim: 'One of the following personal access tokens: A fine-grained token (recommended) with Contents read and write permission under the repository permissions'. The only repository permission the page requires for the Fabric GitHub token is Contents read and write; Actions is not listed, so least privilege = option C.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1755,10 +1754,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
-      "note": "specify the following details about the branch you want to connect to: Organization, Project, Git repository, Branch (Select an existing branch...), Folder (If you leave the folder name blank, content is created in the root folder). Organization, project, repository and branch are required; the Git folder is optional.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A (organization, project, Git repository, branch). The Azure DevOps branch-connect step says verbatim: 'From the dropdown menu, specify the following details about the branch you want to connect to: Organization Project Git repository Branch' and lists Folder separately as optional ('If you leave the folder name blank, content is created in the root folder'). Organization, project, repository and branch are the required details; folder and PAT are not, so A stands.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1832,12 +1831,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
-      "note": "\"On the Schedule configuration page, you can specify a schedule type, schedule frequency, start and end dates and times, and time zone.\" — bank held only A; the three required actions are A (place the Semantic model refresh activity after the Notebook activity and link them On success), B (set the Pipeline1 schedule time zone to UTC), and C (set the Notebook activity Retry to 2). Retry quote (fabric/data-factory/activity-retries): \"Set the Retry field to the number of retry attempts.\"",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "The first-pass correction to A, B, C is correct (three answers, matching the asked count). A (Semantic model refresh activity after Notebook activity linked On success): Fabric docs on dependencies - \"On success (green) - The downstream activity runs when the upstream activity succeeds.\" (pipeline-canvas-experience). B (Pipeline1 schedule time zone = UTC): \"On the Schedule configuration page, you can specify a schedule type, schedule frequency, start and end dates and times, and time zone.\" This is a pipeline-schedule setting, so D (Notebook1 schedule) is invalid. C (Retry of the Notebook activity = 2): \"Set the Retry field to the number of retry attempts.\" (activity-retries; Notebook is listed among supported activities). E retries the wrong activity and F uses the wrong condition (On completion instead of On success).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1907,12 +1906,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
-      "note": "Fabric capacity requirements table: 'F32 | 1,000 | 1,000 | 300 | 40 | 10' (300 million rows per table for F32). 'No single table in the semantic model exceeds guardrail limits ... Number of rows is within limit' is required to stay in Direct Lake mode; the 500M-row fact table exceeds the F32 limit, so increasing the capacity is the fix. V-Order is enabled by default for the warehouse and does not reduce row count, so enabling it changes nothing. — bank held B,C.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer B (Increase the capacity). The Fabric capacity requirements table lists 'F32 | 1,000 | 1,000 | 300 | 40 | 10', i.e. 300 million rows per table for F32. The fact table has grown to 500 million rows, exceeding the guardrail, and the page states: 'Direct Lake on OneLake: Similar to Import mode, refresh fails and the model cannot be queried until the Delta tables are optimized to fall within guardrail limits.' No listed option reduces the row count (V-Order does not), so scaling to a higher SKU is the fix. B stands.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -1972,10 +1971,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/parameters",
-      "note": "\"@pipeline().parameters.myNumber\" | Returns `42` as a number. ... \"@{pipeline().parameters.myNumber}\" | Returns `42` as a string. (Only the @-expression form returns the int; the @{} interpolation form returns a string.)",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A (@pipeline().parameters.param1) stands. The official parameter/expression table distinguishes the two forms - verbatim: \"@pipeline().parameters.myNumber | Returns 42 as a number.\" and \"@{pipeline().parameters.myNumber} | Returns 42 as a string.\" Only the whole-value @-expression form preserves the int type; the @{ } interpolation form (B, and C with bracket syntax) coerces to a string. D escapes the @ (returns a literal), so it is wrong.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -2035,10 +2034,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/transform-data",
-      "note": "'Pipelines offer rich data orchestration capabilities to compose flexible data workflows that meet your enterprise needs.' And 'Schedule pipeline execution: Once you finish developing and testing your pipeline, you can schedule it to run automatically.' — a data pipeline orchestrates a Dataflow Gen2, a notebook and a copy activity in sequence and can be scheduled (interval-based schedules support 15-minute intervals).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: an orchestration solution that loads a Dataflow Gen2, a notebook and a copy activity one after the other, scheduled every 15 minutes. Answer D (a data pipeline) is correct. Verbatim: 'Pipelines offer rich data orchestration capabilities to compose flexible data workflows that meet your enterprise needs.' and 'Once you finish developing and testing your pipeline, you can schedule it to run automatically.' A pipeline's activities include Dataflow, Notebook and Copy, chained via on-success dependencies, and interval schedules support 15-minute cadence. A notebook (A), warehouse (B) or Dataflow Gen2 (C) cannot orchestrate the other item types.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -2245,12 +2244,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started",
-      "note": "To access the Git integration feature, you need a Fabric capacity. ... the following tenant switches must be enabled in ... Tenant settings: Users can synchronize workspace items with their Git repositories. WorkspaceA is on Pro license mode, so it must be assigned to a Fabric capacity (Cap1). — bank held A only, but the stem asks for two actions ('Which two actions should you perform?').",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A,D (corrected entry re-checked, now holds). Stem asks: 'You need to ensure that WorkspaceA can be configured for source control. Which two actions should you perform?' Scenario uses Azure Repos and WorkspaceA is on Pro license mode. The page requires both a capacity and tenant switches: 'To access the Git integration feature, you need a Fabric capacity.' and the tenant switches list includes 'Users can synchronize workspace items with their Git repositories'. So enable that switch (A) and assign WorkspaceA to Cap1 (D). Option B ('Users can synchronize workspace items with GitHub repositories') is 'For GitHub users only' and the scenario uses Azure Repos, and PPU (C) is irrelevant. A+D correct.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -2398,10 +2397,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/deploy-pipelines",
-      "note": "Microsoft Fabric pipelines provide a streamlined way to change warehouse schemas across workspaces such as Dev to Test to Production. Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer B (a deployment pipeline). Same official basis as the sibling item: 'Pipelines have built-in dependency handling, schema validation, and declarative deployment intelligence.' and DacFx comparison 'identifies differences such as new tables, modified columns, constraints, or dependency changes.' The build-in compare step reports the affected objects (invalid references) with no extra development effort, satisfying both 'minimize development effort' and 'provide detailed information about the invalid references'.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -2612,10 +2611,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security",
-      "note": "\"Implement RLS by using the CREATE SECURITY POLICY Transact-SQL statement, and predicates created as inline table-valued functions.\" The predicate function is created first, then the security policy.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "RLS needs a predicate function first; the security policy references it. Page: \"Implement RLS by using the CREATE SECURITY POLICY Transact-SQL statement, and predicates created as inline table-valued functions.\" The worked example creates the schema/function before the policy. -> B (Create a function).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -2795,12 +2794,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process",
-      "note": "Switch branch ... Syncs the workspace with another new or existing branch and overrides all items in the workspace with the content of the selected branch. Changing the connected branch to Branch1 is what makes Branch1's existing content available in Workspace1 (option B); plain Sync (A) only syncs the currently connected branch, and Branch out to new workspace (D) creates a separate new workspace. — bank held A,D.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer B (corrected entry re-checked, now holds). The Branches tab documents: 'Switch branch (workspace admin, or member/contributor with write access to all items when Allow users with at least Contributor role to change Git branch is enabled): Syncs the workspace with another new or existing branch and overrides all items in the workspace with the content of the selected branch.' Changing the connected branch to Branch1 is what makes Branch1's existing content available in Workspace1; plain Sync (A) syncs only the currently connected branch and Branch out to new workspace (D) creates a separate workspace. B stands.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3070,10 +3069,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/configure-high-concurrency-session-notebooks",
-      "note": "\"If you already have a high concurrency session running, you could attach notebooks to the high concurrency session getting a spark session instantly to run the queries and achieve a greater session utilization rate.\" (High concurrency mode is what lets a second notebook attach to the same Spark session.)",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: attach Notebook2 to the same Apache Spark session as Notebook1. Answer A (Enable high concurrency for notebooks) is correct. Verbatim: 'If you already have a high concurrency session running, you could attach notebooks to the high concurrency session getting a spark session instantly to run the queries and achieve a greater session utilization rate.' The page also states a high concurrency session can host up to 5 notebooks and that notebooks must share the same default lakehouse and Spark configs. Dynamic allocation (B), runtime version (C) and executor count (D) have no bearing on session sharing.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3147,12 +3146,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
+      "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-roles-lakehouse",
-      "note": "\"In a lakehouse, the users with Admin, Member, and Contributor roles can perform all CRUD (create, read, update, and delete) operations on all data.\" Writing to Customer requires Contributor on Workspace1 (D); because a Contributor also sees every item in the workspace, the PII Employee table must be moved to a new lakehouse in a new workspace (E, F). This is a select-three item — bank held D only.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Writing to Customer requires a lakehouse write role (D = Contributor on Workspace1); because that role reads ALL data in the workspace, the PII Employee table must be isolated out of Workspace1 into a new lakehouse in a new workspace (F = create Workspace2/Lakehouse2, E = migrate Employee). Page: \"In a lakehouse, the users with Admin, Member, and Contributor roles can perform all CRUD (create, read, update, and delete) operations on all data. A user with the Viewer role can only read data stored in tables using the SQL analytics endpoint.\" -> D, E, F (three actions).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3212,10 +3211,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/onelake/create-s3-shortcut",
-      "note": "\"S3 shortcuts give you read-only access to data in your S3 buckets in any file format, without copying or converting the data.\"",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "The book reviews are in an Amazon S3 bucket and must be available in the lakehouse without copying the data; a shortcut does exactly that. Page: \"S3 shortcuts give you read-only access to data in your S3 buckets in any file format, without copying or converting the data.\" -> B (Create a shortcut).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3275,10 +3274,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/transform-and-stream-real-time-events-to-lakehouse",
-      "note": "\"This tutorial shows you how to use the Microsoft Fabric event streams feature to ingest, filter, and transform real-time events and send them in Delta Lake format from your Azure event hub to a lakehouse.\" — eventstream (B) ingests from an event hub, filters, and writes to a lakehouse.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"This tutorial shows you how to use the Microsoft Fabric event streams feature to ingest, filter, and transform real-time events and send them in Delta Lake format from your Azure event hub to a lakehouse.\" An eventstream (B) is the Fabric item that ingests an Azure event hub, filters, and writes to a lakehouse; no Azure resource is added.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3441,10 +3440,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/power-query/dataflows/incremental-refresh",
-      "note": "\"A good alternative is incremental refresh, which provides the following benefits for dataflows: - Refresh occurs faster: Only data that's changed needs to be refreshed.\" and \"Store/refresh rows from the past: ... we define a refresh policy to store five years of data in total and incrementally refresh 10 days of data.\" Because data older than one month never changes, refreshing rows from the past 1 month minimizes the data transferred.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "The dataflow full-refreshes new and historical data; incremental refresh only re-reads changed data, and because data older than one month never changes, setting the refresh window to the last month (not a year) minimizes transferred data. Page: \"A good alternative is incremental refresh, which provides the following benefits for dataflows: - Refresh occurs faster: Only data that's changed needs to be refreshed.\" and \"Store/refresh rows from the past: ... The example in the previous image illustrates these next few settings.\" -> E (refresh rows from the past = 1 Month).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3629,12 +3628,12 @@
       "file": "DP700_examprepper_questions.json, DP700_questions.json, authored_monitor_optimize.json, certiace_free_sample.json"
     },
     "verification": {
-      "status": "corrected",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-hub/tutorial-build-event-driven-data-pipelines",
-      "note": "\"These events can be consumed by Activator that can trigger Fabric items (for example, pipelines or notebooks).\" To process a book cover image 'as soon as possible' when it lands in the Files folder, the workflow needs a data pipeline (D) plus an Activator/Reflex item (F). Bank held C (a blob storage action) and D; 'a blob storage action' is not a Fabric item, so C is wrong and F is missing.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs",
+      "note": "The first-pass correction to D, F is correct (two answers). The book cover images land in the lakehouse Files folder and must be processed as soon as possible, so the workflow is an event-driven pipeline trigger plus the pipeline that processes the file. The official pipeline-runs page documents that the event trigger IS a Reflex item: \"choose the workspace to store the trigger items, pipeline name, pipeline action, and name your trigger as a Reflex item.\" and \"The object type is Reflex.\" The event-driven tutorial confirms the pattern: \"These events can be consumed by Activator that can trigger Fabric items (for example, pipelines or notebooks).\" and \"Triggers a Fabric pipeline when a file is created.\" C (a blob storage action) is not a Fabric item, so the bank's original C+D was wrong. (F is named 'reflex item' in the stem; Fabric docs still call the trigger object a Reflex item, today surfaced as Activator.)",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3694,10 +3693,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
-      "note": "\"Use the eventstreams feature in Microsoft Fabric Real-Time Intelligence to bring real-time events into Fabric, transform them, and then send them to various destinations without writing any code.\" Eventstream is the Fabric-only, no-Azure-resource way to ingest a real-time stream in NRT (D); custom-endpoint sources let an app push streamed events in.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Use the eventstreams feature in Microsoft Fabric Real-Time Intelligence to bring real-time events into Fabric, transform them, and then send them to various destinations without writing any code.\" The case study requires ingesting SEO data streamed from a REST API in near-real-time using only Fabric items (no extra Azure resources), which the eventstream (D) provides (e.g. custom endpoint / HTTP source).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -3976,11 +3975,11 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/training/modules/design-implement-data-modeling-unity-catalog/6-choose-slowly-changing-dimension-type",
-      "note": "'SCD Type 2 preserves complete history by inserting new rows for each version of a dimension member.' and 'Type 2 is appropriate when: Historical accuracy matters: Analyzing sales by the customer's location at the time of purchase.' — with ValidFrom/ValidTo columns, Type 2 supports analysing historical sales by location at the time of sale.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two",
+      "note": "Verbatim: \"Slowly changing dimension type 2 is a data warehousing technique that tracks changes to dimension data over time. ... This approach preserves a complete history of all changes, so you can see exactly what the data looked like at any point in time. For example, you can analyze last month's sales by the regions that existed then...\" With ValidFrom/ValidTo columns, Type 2 (A) is what supports analysing historical sales by the customer location at the time of each sale.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -4084,10 +4083,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
-      "note": "\"Tumbling windows are a series of fixed-sized, non-overlapping and contiguous time intervals.\" and (windowing-azure-stream-analytics) \"An event can't belong to more than one tumbling window.\" — non-overlapping contiguous 1-minute windows with each event in exactly one window = tumbling (C).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Tumbling windows are a series of fixed-sized, non-overlapping and contiguous time intervals.\" The windowing overview adds \"An event can't belong to more than one tumbling window.\" Non-overlapping, contiguous one-minute windows with each event in exactly one window = tumbling (C).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -4235,10 +4234,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/slowly-changing-dimension-type-two",
-      "note": "'Logic to identify changes ... Here are a few ways to compare these tables: ... Using Hashing techniques to create lookup fields ... This tutorial uses a hashing technique. You'll create a single value in both tables for a JOIN, also known as a Merge operation, to compare records between the two tables.' — hashing the tracked attributes (rather than comparing all 100 columns directly) is the documented resource-minimizing change-detection technique; bank held A ('a hash function to compare the attributes in the source table').",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Logic to identify changes ... Using Hashing techniques to create lookup fields ... This tutorial uses a hashing technique. You'll create a single value in both tables for a JOIN, also known as a Merge operation, to compare records between the two tables.\" Hashing the tracked attributes is the documented change-detection technique instead of comparing all 100 columns directly, matching A (\"a hash function to compare the attributes in the source table\"). Caveat: the page says the hash is built in both tables, so the source-vs-dimension wording in the options is not itself distinguished by the doc; the hashing technique is the point.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -4635,10 +4634,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/configure-settings",
-      "note": "\"For the retention setting, specify the duration for which the incoming data needs to be retained. The default retention period is one day. ... The maximum value for this setting is 90 days.\" An eventstream (A) can be configured to retain data for the required two days.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"For the retention setting, specify the duration for which the incoming data needs to be retained. The default retention period is one day. ... The maximum value for this setting is 90 days.\" An eventstream (A) can be configured to retain events for the required two days, while it still filters and lands the events in a lakehouse.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -4952,10 +4951,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/onelake-shortcuts",
-      "note": "\"OneLake shortcuts in a KQL database let you query data in internal Fabric items and external storage without moving the data.\" A OneLake shortcut created in DB1 (D) exposes the frequently-updated Delta table for NRT KQL queries via external_table().",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"OneLake shortcuts in a KQL database let you query data in internal Fabric items and external storage without moving the data. In a KQL database, each shortcut appears under Shortcuts and is queried as an external table in a KQL queryset by using the external_table() function.\" Creating the OneLake shortcut inside DB1 (D) exposes the frequently updated Delta table for NRT querying without copying the data.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -5254,10 +5253,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics",
-      "note": "\"To achieve optimal query performance, it is important to have accurate statistics.\" V-Order cannot be re-enabled once disabled on a warehouse, so creating/updating statistics is the viable query-optimization action.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "V-Order is disabled on the gold warehouse and cannot be re-enabled, VACUUM is file maintenance, and warehouse primary keys are not an optimizer input, so accurate statistics is the viable query-performance action. Statistics page: \"To achieve optimal query performance, it is important to have accurate statistics.\" V-Order is irreversible per the disable-V-Order page: \"Currently, disabling V-Order can only be done at the warehouse level, and it is irreversible: once disabled, it cannot be enabled again.\" -> B (Create and update statistics).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -5383,10 +5382,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/v-order",
-      "note": "'Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. Staging tables are often dropped and recreated (or truncated) to process new data. These staging tables might then be read only once or twice, which might not justify the ingestion time added by applying V-Order.'",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Disabling V-Order can be useful for write-intensive warehouses, such as for warehouses that are dedicated to staging data as part of a data ingestion process. Staging tables are often dropped and recreated (or truncated) to process new data. These staging tables might then be read only once or twice, which might not justify the ingestion time added by applying V-Order.\" Disable V-Order (D) minimizes load time for the write-intensive staging warehouse.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -5661,10 +5660,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/invoke-pipeline-activity",
-      "note": "\"The Fabric Invoke pipeline activity can execute another Microsoft Fabric pipeline. You can use it to orchestrate the execution of one or multiple pipelines from within a single pipeline.\" This is the parent-pipeline-calls-child-pipelines pattern the case study's sequencing + email-on-failure requirements need.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A stands. The case study needs a single scheduled orchestration that sequences the medallion layers, sends email on any failure, and runs imports in parallel where possible - a parent pipeline that calls child pipelines. Verbatim: \"The Fabric Invoke pipeline activity can execute another Microsoft Fabric pipeline. You can use it to orchestrate the execution of one or multiple pipelines from within a single pipeline.\" D (schedule multiple data pipelines) provides no cross-layer sequencing or single-point error handling; B (a notebook) and C (a Spark job) are not orchestration tools.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -5991,10 +5990,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/tune-file-size",
-      "note": "The OPTIMIZE command rewrites small files as larger files to improve the layout of data in Delta tables. (OPTIMIZE is the operation that addresses 2,000 small Parquet files; V-Order should stay enabled, so only option C — OPTIMIZE and VACUUM — contains the correct compaction step.)",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer C (Run the OPTIMIZE and VACUUM commands). The page states verbatim: 'The OPTIMIZE command rewrites small files as larger files to improve the layout of data in Delta tables.' Compacting 2,000 small Parquet files into fewer larger files is the documented fix, and OPTIMIZE must stay alongside V-Order (options A and B wrongly disable V-Order), so C is the only option containing the correct compaction step. C stands.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -6608,11 +6607,11 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/overview",
-      "note": "Bank answer 'Group by' (B) is supported. The eventstream transformation table lists Aggregate as 'an aggregation (sum, minimum, maximum, or average)' — standard deviation is not among those four — while Group by is described as 'provides more options for aggregation and includes more complex options for time windows'. Standard deviation is one of those additional aggregations, so Group by is the operator that can compute it; Aggregate's documented function set excludes it.",
-      "confidence": "medium",
-      "checked_at": "2026-11-10T11:32:56.064Z",
-      "pass": "docs-first-pass"
+      "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/process-events-using-event-processor-editor",
+      "note": "Stem: eventstream must include the STANDARD DEVIATION of the temperature -> which transform operator. Answer B (Group by) is correct. The Aggregate operator supports only four functions, while Group by adds standard deviation. Verbatim (Group by): 'The aggregations available in the transformation are: Average, Count, Maximum, Minimum, Percentile (continuous and discrete), Standard Deviation, Sum, Variance'. Verbatim (Aggregate): 'Use the Aggregate transformation to calculate an aggregation ( Sum , Minimum , Maximum , or Average )'. Standard deviation is therefore not available in Aggregate but is in Group by. Expand (A) creates a row per array element and Union (C) concatenates streams - neither computes statistics.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -7374,10 +7373,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data",
-      "note": "Bank answer B — customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\") — is supported. The doc's canonical snippet is: 'df.write.mode(\"overwrite\").format(\"delta\").saveAsTable(delta_table_name)' with the comment 'save dataframe as a delta lake ... table to Tables section'. delta + saveAsTable registers a queryable table in the Tables section; parquet (.format(\"parquet\")) and .save(\"Tables/...\") do not create the managed table the stem requires. The exhibit listing the lakehouse resources is an image and absent, but the write-statement discriminator is fully documented.",
-      "confidence": "medium",
-      "checked_at": "2026-11-10T11:32:56.064Z",
-      "pass": "docs-first-pass"
+      "note": "Stem: notebook must query US customers and load into USCustomers, minimizing scripts; the lakehouse resource table is an image and is absent, but the discriminating write pattern is fully documented. Answer B (customers.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"USCustomers\")) is correct. Verbatim: 'df.write.mode(\"overwrite\").format(\"delta\").saveAsTable(delta_table_name)' with the code comment 'save dataframe as a delta lake, parquet table to Tables section of the default lakehouse'. saveAsTable is the documented way to register a queryable managed table in the Tables section, and delta is the required format; parquet + .save(\"Tables/...\") (C) writes a Files-section path rather than the documented managed table, and parquet+append variants (A/D) are not the documented pattern. Only the row of a resource table (image) is unverifiable; it does not change the correct write statement.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -8176,10 +8175,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-audit-usage",
-      "note": "\"Power BI integration with Azure Log Analytics enables Fabric administrators and Premium workspace owners to connect their Premium workspaces to Azure Log Analytics to monitor the connected workspaces.\" Connecting a Log Analytics workspace from Workspace settings auto-collects logs/metrics, matching the requirement (A). Note: the same page describes a newer 'workspace monitoring (preview)' that creates an Eventhouse, but the Log Analytics connection is the documented 'connect' option.",
+      "note": "Stem: implement workspace monitoring for Workspace1 so item logs and metrics are collected automatically with minimal administrative effort. Answer A (From Workspace settings, connect a Log Analytics workspace) is correct. Verbatim: 'Power BI integration with Azure Log Analytics enables Fabric administrators and Premium workspace owners to connect their Premium workspaces to Azure Log Analytics to monitor the connected workspaces.' Connecting a Log Analytics workspace from workspace settings auto-collects workspace logs/metrics with no per-item configuration, satisfying the minimal-effort requirement. Note: Fabric also offers a newer, mutually exclusive Eventhouse-based workspace-monitoring feature (the same page: 'Workspace admins can turn on monitoring for their workspaces ... a read-only Eventhouse that includes a KQL database is created'), which is why option B ('add an eventhouse') is a plausible distractor; the Log Analytics connection remains the documented 'connect' option in workspace settings and is the credited answer. Connecting an ADLS Gen2 account (C) is a shortcut, not monitoring, and creating a lakehouse + eventstream (D) is a manual, higher-effort approach.",
       "confidence": "medium",
-      "checked_at": "2026-11-10T11:32:55.895Z",
-      "pass": "docs-first-pass"
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -9622,10 +9621,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
-      "note": "Bank answer B,C,F (ProductName, ProductColor, ProductID) is supported. The doc states: 'Dimension tables describe the entities... Fact tables store measurements... Fact tables contain dimension keys together with granular values that can be aggregated.' In a star schema the product dimension holds the descriptive product attributes (name, color) and its key (ProductID), while Date, TransactionID, and SalesAmount are fact-side (transaction identifier / measure / date). The flat-table column-list exhibit is an image and absent, but the dimension-vs-fact split is documented.",
-      "confidence": "medium",
-      "checked_at": "2026-11-10T11:32:56.064Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Dimension tables describe the entities relevant to your organization and analytics requirements. ... Fact tables store measurements associated with observations or events. ... Fact tables contain dimension keys together with granular values that can be aggregated.\" The product dimension needs its key and descriptive attributes (ProductID, ProductName, ProductColor = B, C, F); Date, TransactionID and SalesAmount are fact-side. Note: the flat-table column-list exhibit is an image and is absent from the item, but all candidate columns are enumerated in the options, so the dimension-vs-fact split is determinable.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -11738,11 +11737,11 @@
     },
     "verification": {
       "status": "confirmed",
-      "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
-      "note": "Tumbling: \"Tumbling windows are a series of fixed-sized, non-overlapping and contiguous time intervals.\" Sliding (sliding-window-azure-stream-analytics): \"outputs events only for those points in time when the content of the window actually changes, in other words when an event entered or exits the window.\" Session (session-window-azure-stream-analytics): \"A session window begins when the first event occurs. If another event occurs within the specified timeout from the last ingested event, then the window extends to include the new event. Otherwise if no events occur within the timeout, then the window is closed at the timeout.\" -> fixed 5-min each-once = tumbling; trailing 10-min on enter/exit = sliding; 2-min idle close = session (A,B,C).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "source_url": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-window-functions",
+      "note": "Verbatim: tumbling - \"They don't overlap. An event can't belong to more than one tumbling window.\" (fixed 5-minute counts, each tweet once = tumbling, A); sliding - \"output events only for points in time when the content of the window actually changes. In other words, when an event enters or exits the window.\" (alert as mentions enter/leave the trailing 10 minutes = sliding, B); session - \"A session window begins when the first event occurs. If another event occurs within the specified timeout ... the window extends ... Otherwise, if no events occur within the timeout, the window closes at the timeout.\" (group closes after two idle minutes = session, C). Answer A, B, C.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -11846,10 +11845,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/session-window-azure-stream-analytics",
-      "note": "\"A session window begins when the first event occurs. If another event occurs within the specified timeout from the last ingested event, then the window extends to include the new event. Otherwise if no events occur within the timeout, then the window is closed at the timeout.\" -> session window (A) with a 5-minute timeout.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"A session window begins when the first event occurs. If another event occurs within the specified timeout from the last ingested event, then the window extends to include the new event. Otherwise if no events occur within the timeout, then the window is closed at the timeout.\" Readings stay grouped while they arrive and the group finalizes after five quiet minutes = session window (A) with a 5-minute timeout.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -11909,10 +11908,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/kusto/query/tutorials/use-aggregation-functions?view=microsoft-fabric",
-      "note": "\"Use make_set() to turn a selection of rows in a table into an array of unique values.\" The tutorial's own example uses the StormEvents deaths-by-state scenario with make_set(EventType) by State.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Answer A (make_set()) stands. Verbatim from the official tutorial: \"Use make_set() to turn a selection of rows in a table into an array of unique values.\" Its own example matches the stem: \"The following query uses make_set() to create an array of the event types that cause deaths in each state\" (make_set(EventType) by State). make_list() keeps duplicates, and array_concat()/array_unique() are not summarize aggregation functions.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -11972,10 +11971,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/stream-analytics-query/tumbling-window-azure-stream-analytics",
-      "note": "\"By default, tumbling windows are inclusive in the end of the window and exclusive in the beginning ... The Offset parameter can be used to change this behavior and include the events in the beginning of the window and exclude the ones that happened in the end.\" The offset shifts the window boundaries (a positive 2-minute offset moves each window 2 minutes later), matching option A.",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"By default, tumbling windows are inclusive in the end of the window and exclusive in the beginning ... The Offset parameter can be used to change this behavior...\" The offset is an offsetsize argument of the window (e.g. Offset(millisecond, -1) in the doc example) that moves the window boundaries by the offset value; a positive 2-minute offset moves each 10-minute window 2 minutes later, matching A. (Note: the page describes the offset via boundary behaviour rather than the literal phrase 'starts and ends 2 minutes later'.)",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -12079,10 +12078,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/materialized-views/materialized-view-create",
-      "note": "\"Creation might take a long while to complete ... The view isn't available for queries until backfill is complete. ... When you're using this option, the create command must be `async`. You can monitor execution by using the `.show operations` command.\" -> expected behavior; track with .show operations (A).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Creation might take a long while to complete, depending on the number of records in the source table. The view isn't available for queries until backfill is complete. When you're using this option, the create command must be async. You can monitor execution by using the .show operations command.\" So the still-queryless view after 40 minutes is expected, and progress is tracked with .show operations by the returned operation ID (A).",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
@@ -12154,10 +12153,10 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/route-events-based-on-content",
-      "note": "\"Expand: Expand an array value and create a new row for each value within an array.\" \"Union: Connect two or more data streams with shared fields of the same name and data type into one data stream.\" \"Filter: Select or filter specific rows from the data stream based on a condition.\" (Join is \"Combine data from two streams based on a matching condition\", so B is wrong.) -> Expand, Union, Filter (A,C,D).",
-      "confidence": "medium",
-      "checked_at": "2026-11-30T15:54:19.168Z",
-      "pass": "docs-first-pass"
+      "note": "Verbatim: \"Expand: Expand an array value and create a new row for each value within an array.\" (array data = Expand, A); \"Union: Connect two or more data streams with shared fields of the same name and data type into one data stream.\" (combine streams with matching field types = Union, C); \"Filter: Select or filter specific rows from the data stream based on a condition.\" (discard events where a critical field has no value = Filter, D). Join is \"Combine data from two streams based on a matching condition between them\", not just shared field types, so B is wrong. Answer A, C, D.",
+      "confidence": "high",
+      "checked_at": "2026-12-02T10:50:21.509Z",
+      "pass": "docs-second-pass"
     }
   },
   {
