@@ -109,3 +109,37 @@ Microsoft Learn, each self-contained (no exhibit), each with a verbatim `doc_quo
 **Result:** `monitor_optimize` 4 → **20 gradeable items** (27.5% of the bank, up from 12%),
 split monitoring 8 / error resolution 5 / performance 7. All 52 gradeable items in the bank are
 answer-verified; `verify_queue` reports 0 pending.
+
+## 3. The judgement tables — checked against the docs, and none can be graded (2026-12-02)
+
+Ten items have a *"For each of the following statements, select Yes… Otherwise, select No"* stem
+and no rows, no options and no answer — all `interactive`, all ungradeable. The statements sat in a
+table or code block the crawl never captured, and the **14 referenced exhibit images are absent
+from disk** (`assets` refs present, 0 files).
+
+The statements themselves are partly recoverable: the raw dump's `explanation` and `discussion`
+fields — which `ingest` does not carry into the bank — enumerate them for 6 of the 10. Each
+recovered statement was then checked against Microsoft Learn. **The check settles the rules; it
+cannot settle these items**, because the stems also lost their **scenario tables** (*"the workspaces
+shown in the following table"*, *"the domains shown in the following table"*). A statement like
+*"User3 has Viewer role access to Workspace3"* cannot be judged true or false without the table that
+says who holds which role. Authoring them would mean publishing answers derived from a community
+majority against a scenario nobody can see — so none were authored, and an engine change to carry
+`rows` through `ingest` was **not** needed.
+
+Per item, after the docs check:
+
+| Item | Statements | Why it still cannot be graded |
+|---|---|---|
+| `80ea78c3` domains | recovered **verbatim** | Rows 1 and 3 depend on the missing workspace table. Row 2 rests on the doc's own hedge — members *"generally"* become domain contributors — so it is not deterministic. |
+| `8c832cab` deployment | **paraphrased** only | The three "options" are community commentary, not options, and the statements were never quoted. Also contested: the docs say refresh schedules are *not* copied, while the community explanation says they are. |
+| `6d607149` row_rank | recovered | All three verdicts are a function of a missing `datatable`. The docs settle only the mechanism. |
+| `36901fe3`, `162ebc83`, `95423e7c` | **not found** | The notebook code segment is lost *and* the statements were never quoted or enumerated — only explained. No paraphrase was substituted. |
+
+What the check did establish, for whenever the exhibits are recovered: deployment pipelines do not
+copy data (*"Data isn't copied. Only metadata is copied"*) nor refresh schedules; Dataflow Gen1
+**is** carried by deployment pipelines; domain assignment *"doesn't affect item visibility or
+accessibility for tenant users"*; `row_rank_dense` starts at 1 and `sort` defaults to `desc`.
+
+**Unblocked by:** the exhibit images, from a signed-in browser session on the source site — the same
+trip that would close the page-16 gap.
