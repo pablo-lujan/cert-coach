@@ -1,10 +1,11 @@
 /**
  * door.test.mjs — what certs.pablolujan.com serves.
  *
- * The owner's decision (2026-11-26): the page is the default and the console is one
- * click away ("the page is the default and you can download with progress or upload
- * progress to console"). So `/` is the downloads page, `/console` is the work surface,
- * and progress crosses between them as a file.
+ * The owner's decision (2026-12-02): the standalone study page IS the product, so the
+ * door (`/`) advertises the builds and nothing else — the console link is gone. The
+ * `/console` route itself stays live (it is the state owner and the Playwright harness);
+ * it is simply not put in front of the learner. Progress still crosses between them as
+ * a file ("download with progress / upload progress").
  *
  * These are the failure modes worth a test: the download route escaping dist/, the
  * import clobbering a longer record, and the page advertising a build that is not
@@ -43,7 +44,7 @@ test("door: `/` is the downloads page, gated by the same token as the console", 
 
     assert.match(first, /cert-coach — downloads/);
     assert.match(first, /\/download\/DP600-coach\.html/, "it links the build that exists");
-    assert.match(first, /href="\/console"/, "and the console");
+    assert.ok(!/href="\/console"/.test(first), "the console is not advertised — the standalone is the product (owner, 2026-12-02)");
     assert.ok(!first.includes("@@"), "no template token left in the page");
 
     const console_ = await fetch(base + "/console", { headers: { cookie } });

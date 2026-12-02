@@ -1400,3 +1400,32 @@ Both pages were rebuilt from the bank as it stands after the merge (183) and the
 - **`dist/` is not committed** — build output stays out of git, as `.gitignore` requires. Only `DP700/i18n/es.json` (source) changed.
 
 Files: `DP700/i18n/es.json`.
+
+### 186. **The door goes standalone-only, and every build links back to it** (2026-12-02)
+
+Owner's decision, verbatim: *"i decided that the [study] interface is the correct and i will go forward with that one
+so remove the command option"* — the single-file study page is the product he hands out, so the console
+(which only exists after a command is run) is no longer advertised on the door. Nothing was deleted: the
+`/console` route, its token and the Playwright harness are untouched, so the working surface still works —
+it is simply not put in front of the learner any more.
+
+- **The door (`/`, `web/server/http.mjs`) advertises the builds and nothing else.** The *"The console"*
+  section and its `href="/console"` link are gone; the *Carry your progress* box stays (the export/import
+  still bridges a page's progress and the workspace's `progress.json`) but no longer says *console*.
+- **Each standalone links back to the door.** `build_coach` now carries `portal` in the DATA block
+  (`--portal` / `CERT_COACH_PORTAL`, default `https://certs.pablolujan.com/`), and `app-views.js` renders
+  it in the footer as a button — *"Get the newest builds — the downloads page →"*. Absolute on purpose:
+  a page opened from `file://` cannot resolve a relative link. The default is the **permanent** name, never
+  a `trycloudflare` host that changes on restart.
+- **All ten builds were rebuilt** (AWSCORE, DATABRICKSDA, DP700 en+es, PL300 en+es / `.exhibits` / `.full`).
+- **Tests and steward green:** `npm test` **237/237** (one new assertion in `coach-export.test.mjs`: the
+  footer must carry an absolute `a.portal`; `door.test.mjs` now asserts the door does **not** link
+  `/console` while `/console` itself stays 200). `steward --fast` clean.
+- **Shipped to both doors, verified at the edge, not asserted:** CT 202 (`/opt/cert-coach` re-synced,
+  `dist/` copied, `cert-coach-web@AWSCORE` restarted) — `certs.pablolujan.com/?token=…` title *cert-coach
+  — downloads*, no `href="/console"`, `/console` **200**, `/download/DP700-coach.html` carries
+  `"portal":"https://certs.pablolujan.com/"`. This host's console (`cert-coach-web.service`, user scope)
+  restarted the same way, so the quick tunnel serves the identical page.
+
+Files: `web/server/http.mjs`, `engine/scripts/build_coach.mjs`, `export/coach/app-views.js`,
+`export/coach/app.css`, `tests/door.test.mjs`, `tests/coach-export.test.mjs`, `docs/SCRIPTS.md` (regenerated).

@@ -120,6 +120,12 @@ test("export: boots on the map — the landing is the certification, not a quest
   assert.match(main.textContent, /The map/);
   assert.equal(doc.querySelectorAll(".nrow").length, DATA.nodes.length, "every node is on the map");
   assert.equal(doc.querySelectorAll(".carry").length, 0, "no carry note on a fresh boot");
+  // The footer carries the one link back to the newest builds (owner, 2026-12-02),
+  // and it must be absolute: the page is opened from file://, where "/" goes nowhere.
+  const portal = doc.querySelector("#foot a.portal");
+  assert.ok(portal, "the footer must link the downloads page");
+  assert.equal(portal.getAttribute("href"), DATA.portal);
+  assert.ok(DATA.portal.startsWith("https://"), "the portal link must be absolute");
 });
 
 test("export: practice works from the ribbon, and only attempt state is persisted", () => {

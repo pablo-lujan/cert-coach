@@ -648,4 +648,18 @@ if (DATA.companion || DATA.companionOf) {
     : localize("This is the companion file: it carries the questions that need an exhibit image.");
   $("#foot").append(p);
 }
+// The page is a file someone was handed; the one link back to whatever is current
+// lives here, as a button — not buried in the prose above.
+if (DATA.portal) {
+  const row = document.createElement("p");
+  row.className = "portal-row";
+  const a = document.createElement("a");
+  a.className = "portal";
+  a.href = DATA.portal;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = localize("Get the newest builds — the downloads page →");
+  row.append(a);
+  $("#foot").append(row);
+}
 renderMap();

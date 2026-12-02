@@ -42,6 +42,10 @@ const outDir = positional[1] || path.join(process.cwd(), "dist");
 const lang = String(flag("lang", "en")).toLowerCase();
 const dir = path.join(process.cwd(), cert);
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+// Where a newer build can be fetched. The page is a file handed to someone; this is
+// the one link back to whatever is current. Overridable per host with --portal or
+// CERT_COACH_PORTAL; defaults to the permanent public door, never a trycloudflare name.
+const portal = String(flag("portal", process.env.CERT_COACH_PORTAL || "https://certs.pablolujan.com/")).trim();
 
 const meta = JSON.parse(read(path.join(dir, "cert_meta.json")));
 const dag = JSON.parse(read(path.join(dir, "dag.json")));
@@ -179,6 +183,7 @@ const COMMON = {
   blueprint,
   prime,
   target: { readiness: 0.85, coverage: 0.8 },
+  portal,
   built: new Date().toISOString().slice(0, 10),
   dropped,
   bankTotal: bank.length,
