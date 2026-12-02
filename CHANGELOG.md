@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 185.` on the next change.
+Newest last. Add `### 186.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1386,3 +1386,17 @@ The 49 items the first pass had left at medium confidence were re-verified indep
 - **Bank: 207 items, 97 gradeable** — `confirmed 92 · corrected 5 · pending 81 · unverifiable 29`. `validate` PASS, warnings 4 → 4 (the medium/low one now reads 1).
 
 Files: `DP700/bank.json`.
+
+### 185. **The DP-700 standalone, rebuilt in both languages** (2026-12-02)
+
+Both pages were rebuilt from the bank as it stands after the merge (183) and the second docs pass (184):
+**94 items**, bank 207, 10 theory sections, pass mark 700/1000.
+
+- **English** — `dist/DP700-coach.html`, 284 KB. It now carries today's corrections, including the reversed `q_406fe6eb`.
+- **Spanish** — `dist/DP700-coach.es.html`, 327 KB. The overlay covered **49 of 94 items** before this; it now covers **94 of 94**, with `build_coach` reporting **"content gaps: none"**.
+- **The local model failed on long stems.** On the MSI's `qwen3.5:9b-64k`, 10 items came back with malformed JSON (*"Expected ',' or '}' after property value"*) — **all 10 were case-study items**, whose stems are the longest in the bank. The re-runs recovered most; the last 6, then 2, then 1 were finished on a larger model over OpenRouter. No item was left half-translated to make the count look clean.
+- **Both pages were booted in a DOM, not assumed**: no JS errors, the full UI renders, and the Spanish page shows Spanish ("Mapa", "Preparación previa", "Calibración", "94 preguntas verificadas").
+- **The disclosure travels with the translation**, per the i18n rule: *"Esta edición es una traducción automática (borrador, sin revisión humana): la edición en inglés es la de referencia."* Nothing in `bank.json`, `dag.json` or `theory.md` was touched by the translator.
+- **`dist/` is not committed** — build output stays out of git, as `.gitignore` requires. Only `DP700/i18n/es.json` (source) changed.
+
+Files: `DP700/i18n/es.json`.
