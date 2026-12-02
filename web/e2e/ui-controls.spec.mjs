@@ -113,14 +113,12 @@ test.describe("study controls and option types", () => {
     expect(errors).toEqual([]);
   });
 
-  test("layout switches and side-nav tabs", async ({ page }) => {
+  test("the console is single-layout and the side-nav tabs switch", async ({ page }) => {
     await page.goto(url);
-    await page.locator('[data-app-layout="command"]').click();
-    await expect(page.locator("#app")).toHaveAttribute("data-layout", "command");
-    await expect(page.locator("#command-strip")).toBeVisible();
-    await page.locator('[data-app-layout="triptych"]').click();
+    // No Studio/Command switch any more: one layout, the triptych.
+    await expect(page.locator("[data-app-layout]")).toHaveCount(0);
     await expect(page.locator("#app")).toHaveAttribute("data-layout", "triptych");
-    await expect(page.locator("#command-strip")).toBeHidden();
+    await expect(page.locator("#cert-download")).toBeVisible();
 
     // Logs is opt-in (--with-logs); this server does not ask for it, so the
     // sweep covers the always-on views and asserts Logs is absent.

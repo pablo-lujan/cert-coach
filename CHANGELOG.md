@@ -1429,3 +1429,33 @@ it is simply not put in front of the learner any more.
 
 Files: `web/server/http.mjs`, `engine/scripts/build_coach.mjs`, `export/coach/app-views.js`,
 `export/coach/app.css`, `tests/door.test.mjs`, `tests/coach-export.test.mjs`, `docs/SCRIPTS.md` (regenerated).
+
+### 187. **The console loses the Command option and gains a Download button; the door keeps the console** (2026-12-02)
+
+Owner corrected 186: *"whare is the bottom to download? i use the console but i want to be able to download to
+share. keep the console studio version and remove the command, thats the studio command option."* — "remove
+the command option" was the **Studio / Command layout toggle inside the console**, not the console itself.
+He studies in the console and hands the standalone to internal users; both stay. 186's downloads-page change
+is reverted.
+
+- **Command option gone from the console.** `index.html` drops the `Studio` / `Command` `.layout-switch` and
+  the `#command-strip` section; the console is one layout (triptych). Removed with it: `setLayout`
+  (`spa-ui.js`), `updateCommandStrip` (`spa-views.js`), the `layoutButtons`/`cmd*` DOM handles, the
+  `activeLayout` store field, the `certCoachLayout` localStorage key, the `.app[data-layout="command"]` and
+  `.command-*` CSS, and the layout wiring in `app.js` / `spa-question.js`. The design **preview** page keeps
+  its own toggle (it is not the console).
+- **Download button added.** `#cert-download` sits in the console header next to **+ New** and opens the
+  downloads page (`/`) in a new tab, so any standalone can be grabbed and shared. This is the "button to go
+  to the download page" from 186's ask, which belonged in the console, not instead of it.
+- **The door keeps the console.** `web/server/http.mjs` restores the *"The console"* section and the original
+  *Carry your progress* wording; `door.test.mjs` asserts `href="/console"` is present again. The standalone
+  footer button back to the door (186) stays — it is useful either way.
+- **e2e specs realigned** (`study.spec.mjs`, `ui-controls.spec.mjs`): no `[data-app-layout]`, no
+  `#command-strip`; assert the single triptych layout and the `#cert-download` button instead.
+- **Evidence:** `npm test` green (0 fail), `steward --fast` 0 findings. Deployed to both doors and verified at
+  the edge (CT 202 `certs.pablolujan.com` and this host's console), console restarts included.
+
+Files: `web/public/index.html`, `web/public/app.js`, `web/public/spa-dom.js`, `web/public/spa-ui.js`,
+`web/public/spa-views.js`, `web/public/spa-question.js`, `web/public/spa-store.js`, `web/public/styles.css`,
+`web/e2e/study.spec.mjs`, `web/e2e/ui-controls.spec.mjs`, `web/server/http.mjs`, `tests/door.test.mjs`,
+`docs/SCRIPTS.md` (regenerated).

@@ -6,11 +6,11 @@
 import { el } from "./spa-dom.js";
 import { store } from "./spa-store.js";
 import { api } from "./spa-api.js";
-import { only, setConnection, showNotice, setLayout, appendStatus } from "./spa-ui.js";
+import { only, setConnection, showNotice, appendStatus } from "./spa-ui.js";
 import { renderState as renderStudyState, toggleOption, updateSelectionUI } from "./spa-question.js";
 import { renderExamState, examToggleOption } from "./spa-exam.js";
 import { isInteractive, collectInteractive, isInteractiveComplete } from "./spa-interactive.js";
-import { setView, updateCommandStrip, loadProbe } from "./spa-views.js";
+import { setView, loadProbe } from "./spa-views.js";
 import { handleChatEvent, renderChatHistory, sendChat, abortChat, syncChatControls } from "./spa-chat.js";
 
 /**
@@ -285,7 +285,6 @@ async function bootstrap() {
     const data = await api("/api/bootstrap");
     applyUiPrefs(data.ui);
     el.certLine.textContent = `${data.cert || "cert"} · ${data.title || ""}`;
-    setLayout(localStorage.getItem("certCoachLayout") || "triptych");
     store.chat.enabled = Boolean(data.chat?.enabled);
     store.chat.reason = data.chat?.status?.error || "";
     syncChatControls();
@@ -443,13 +442,6 @@ for (const nav of [el.nav, el.sideNav]) {
       if (!isExamState(store.state)) void examBegin();
       else renderExamState(store.state);
     }
-  });
-}
-
-for (const b of el.layoutButtons) {
-  b.addEventListener("click", () => {
-    setLayout(b.dataset.appLayout);
-    if (store.activeLayout === "command") void updateCommandStrip();
   });
 }
 

@@ -132,13 +132,12 @@ test("design preview toggles Editorial Triptych and Command Center", async ({ pa
   await expect(page.locator(".side-nav")).toBeVisible();
 });
 
-test("app Appearance switches Studio Triptych and Command Center", async ({ page }) => {
+test("the console has no Command toggle and offers a Download button", async ({ page }) => {
   await page.goto(url);
-  await page.locator('[data-app-layout="command"]').click();
-  await expect(page.locator("#app")).toHaveAttribute("data-layout", "command");
-  await expect(page.locator("#command-strip")).toBeVisible();
-  await page.locator('[data-app-layout="triptych"]').click();
+  // The single-file study page is the share artefact; the console has one layout.
+  await expect(page.locator("[data-app-layout]")).toHaveCount(0);
   await expect(page.locator("#app")).toHaveAttribute("data-layout", "triptych");
-  await expect(page.locator(".side-nav")).toBeVisible();
-  await expect(page.locator("#command-strip")).toBeHidden();
+  const dl = page.locator("#cert-download");
+  await expect(dl).toBeVisible();
+  await expect(dl).toHaveAttribute("href", "/");
 });

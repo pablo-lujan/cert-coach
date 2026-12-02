@@ -94,11 +94,13 @@ DP-700 still have a verification queue (see §7).
   surface (state owner, Playwright harness); the single-file HTML is the product to hand out. Consequence:
   the plan's export/backend item (`docs/plan-2026-11-25/05`) is the one to push first, standalone-first; the
   box could serve the built standalones instead of the console.
-- **Closed 2026-12-02: the door is standalone-only.** Owner: *"i decided that the [study] interface is the
-  correct and i will go forward with that one so remove the command option"*. The downloads page (`/`) no
-  longer advertises the console — it lists the builds and nothing else — and every standalone carries a
-  footer button back to the door (`portal`, default `https://certs.pablolujan.com/`). The `/console` route
-  stays live (state owner + harness), just not put in front of the learner. Log 186.
+- **Corrected 2026-12-02: the console is the study surface; the standalone is the share artefact.** Owner:
+  *"i use the console and use the standalone to share to other internal users"* — and his "remove the command
+  option" meant the **Studio / Command layout toggle inside the console**, not the console itself. So the
+  console keeps its place on the door (`/` still links `/console`), and the console itself now: (a) has **no
+  Command option** — one layout, the triptych, with `#command-strip` and all the command-center code gone;
+  (b) carries a **⤓ Download** button in its header that opens the downloads page (`/`) so a standalone can be
+  grabbed and handed to someone else. Log 187.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.

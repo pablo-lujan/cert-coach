@@ -248,8 +248,7 @@ body { background-attachment: fixed; }
 .connection { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(184,121,18,.12); }
 .connection.live { background: var(--success); box-shadow: 0 0 0 4px rgba(22,122,85,.12); }
 .connection.down { background: var(--coral); box-shadow: 0 0 0 4px rgba(217,92,106,.12); }
-.layout-switch.app-layout-switch { margin-left: 2px; }
-.layout-switch.app-layout-switch button { padding: 7px 9px; font-size: 10px; }
+a.cert-new { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
 
 /* nav + side rail */
 .nav { display: none; gap: 3px; margin: 12px 0 0; padding: 0 6px; border-bottom: 1px solid var(--rule); }
@@ -257,10 +256,6 @@ body { background-attachment: fixed; }
 .nav button:hover { color: var(--ink); }
 .nav button.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
 .layout { display: grid; grid-template-columns: 76px minmax(0,1fr) 360px; gap: 18px; align-items: start; padding-top: 18px; }
-.app[data-layout="triptych"] .nav { display: none; }
-.app[data-layout="command"] .nav { display: flex; }
-.app[data-layout="command"] .layout { grid-template-columns: minmax(0,1fr) 360px; }
-.app[data-layout="command"] .side-nav { display: none; }
 .side-nav { position: sticky; top: 18px; display: grid; gap: 4px; padding: 9px 7px; border: 1px solid var(--rule); border-radius: 16px; background: rgba(255,253,248,.78); }
 .side-nav .side-item { display: grid; place-items: center; gap: 3px; width: 100%; padding: 9px 3px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-3); font-size: 9px; font-weight: 750; }
 .side-nav .side-item:hover { background: var(--surface-2); color: var(--ink); }
@@ -353,17 +348,7 @@ a:hover { color: #183677; }
 .status-line:first-child { border-left-color: var(--cobalt); }
 .status-line:first-child::before { background: var(--cobalt); }
 
-/* command center strip */
-.command-strip { display: none; margin-top: 18px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
-.app[data-layout="command"] .command-strip { display: block; }
-.command-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 11px; }
-.command-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; }
-.command-stat { border: 1px solid var(--rule); border-radius: 10px; padding: 9px 11px; background: var(--surface-2); }
-.command-stat > span:first-child { display: block; color: var(--ink-3); font-size: 9px; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; }
-.command-stat strong { display: block; margin: 2px 0 5px; font-size: 21px; color: var(--ink); }
 .stat-note { color: var(--ink-3); font-size: 10px; }
-.command-domains { margin-top: 10px; }
-.command-domains .domain-row { grid-template-columns: 150px 1fr 42px; }
 
 /* dashboard */
 .dash-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
@@ -505,8 +490,7 @@ pre.diagram.mermaid-error { border-color: #e7b7bd; color: #8d2f3b; }
 @media (max-width: 1180px) {
   .app { padding: 13px 14px 24px; }
   .topbar { flex-wrap: wrap; }
-  .layout, .app[data-layout="command"] .layout { grid-template-columns: 64px minmax(0,1fr) 330px; }
-  .app[data-layout="command"] .layout { grid-template-columns: minmax(0,1fr) 330px; }
+  .layout { grid-template-columns: 64px minmax(0,1fr) 330px; }
   .side-nav .side-item span:last-child { display: none; }
   .side-nav { padding-inline: 5px; }
 }
@@ -514,14 +498,13 @@ pre.diagram.mermaid-error { border-color: #e7b7bd; color: #8d2f3b; }
   .topbar { gap: 10px; }
   .brandblock { min-width: 0; }
   .topmeta { justify-content: flex-start; }
-  .layout, .app[data-layout="command"] .layout { grid-template-columns: minmax(0,1fr); }
+  .layout { grid-template-columns: minmax(0,1fr); }
   .side-nav { display: none; }
   .nav { display: flex; overflow-x: auto; }
-  .app[data-layout="triptych"] .nav { display: flex; }
-  .rail, .app[data-layout="command"] .rail { position: static; max-height: none; grid-column: 1; }
+  .rail { position: static; max-height: none; grid-column: 1; }
   .chat-panel { height: 38vh; min-height: 260px; }
   .status-panel { max-height: 220px; }
-  .command-grid, .dash-grid { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr 1fr; }
   .theory-layout { grid-template-columns: 1fr; }
   .theory-nodes { max-height: 180px; }
   .node-table th:nth-child(3), .node-table td:nth-child(3) { display: none; }

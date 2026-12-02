@@ -16,13 +16,10 @@
       <div class="topmeta">
         <select id="cert-select" class="cert-select" aria-label="Certification"></select>
         <button id="cert-new" class="cert-new" type="button" title="Create a certification workspace">+ New</button>
+        <a id="cert-download" class="cert-new" href="/" target="_blank" rel="noopener" title="Download a standalone study page to share with someone else">⤓ Download</a>
         <span id="phase-pill" class="pill">idle</span>
         <span id="readiness" class="muted"></span>
         <span id="connection" class="connection" title="live connection"></span>
-      </div>
-      <div class="layout-switch app-layout-switch" role="group" aria-label="Appearance">
-        <button type="button" data-app-layout="triptych" class="active">Studio</button>
-        <button type="button" data-app-layout="command">Command</button>
       </div>
     </header>
 
@@ -243,17 +240,6 @@
         </section>
       </div>
     </div>
-
-    <section id="command-strip" class="command-strip" aria-label="Progress snapshot">
-      <div class="command-head"><span class="eyebrow">PROGRESS SNAPSHOT</span><span class="muted">Ready at 85% readiness / 80% coverage</span></div>
-      <div class="command-grid">
-        <div class="command-stat"><span>Readiness</span><strong id="cmd-readiness">—</strong><div class="meter"><i id="cmd-readiness-bar" style="--value:0%"></i></div></div>
-        <div class="command-stat"><span>Coverage</span><strong id="cmd-coverage">—</strong><div class="meter"><i id="cmd-coverage-bar" style="--value:0%"></i></div></div>
-        <div class="command-stat"><span>Due now</span><strong id="cmd-due">—</strong><span class="stat-note">Review queue</span></div>
-        <div class="command-stat"><span>Weakest</span><strong id="cmd-weak">—</strong><span class="stat-note" id="cmd-weak-note">No attempts yet</span></div>
-      </div>
-      <div id="cmd-domains" class="command-domains"></div>
-    </section>
   </div>
   <script type="module" src="/app.js"></script>
 </body>

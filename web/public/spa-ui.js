@@ -1,11 +1,10 @@
 /**
  * Leaf UI helpers: connection dot, notice bar, card switching, phase pill,
- * layout toggle, and the coach status log.
+ * and the coach status log.
  *
  * No feature logic lives here, so every module can depend on these freely.
  */
 import { el } from "./spa-dom.js";
-import { store } from "./spa-store.js";
 
 export function setConnection(kind) {
   el.connection.classList.remove("live", "down");
@@ -33,14 +32,6 @@ export function only(card) {
 
 export function setPhase(phase) {
   el.phasePill.textContent = phase || "idle";
-}
-
-export function setLayout(name) {
-  store.activeLayout = ["triptych", "command"].includes(name) ? name : "triptych";
-  el.app.dataset.layout = store.activeLayout;
-  for (const b of el.layoutButtons) b.classList.toggle("active", b.dataset.appLayout === store.activeLayout);
-  localStorage.setItem("certCoachLayout", store.activeLayout);
-  return store.activeLayout;
 }
 
 /** Prepend coach log lines (newest first) and cap the list at 80. */

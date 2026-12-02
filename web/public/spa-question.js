@@ -9,7 +9,6 @@ import { store, toggleSelection, timerLabel, stemClass, mockSummary, phaseCard, 
 import { only, setPhase } from "./spa-ui.js";
 import { renderMarkdownInto } from "./spa-mermaid.js";
 import { safeHttpUrl, imageSrc } from "./spa-logic.js";
-import { updateCommandStrip } from "./spa-views.js";
 import { renderInteractive, isInteractive, isInteractiveComplete } from "./spa-interactive.js";
 
 function renderImages(images) {
@@ -262,5 +261,4 @@ export function renderState(s) {
   else if (card === "teach") renderTeach(s);
   else if (card === "mock") renderMock(s);
   else renderIdle(s);
-  if (store.activeLayout === "command") void updateCommandStrip();
 }

@@ -427,11 +427,13 @@ button{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--ru
 <p class="note"><code>.exhibits.html</code> is a companion file: the questions that need a picture, with the picture inside it. Without it those questions are simply not in the main file.</p>
 <h2>Carry your progress</h2>
 <div class="box">
-<p><b>Save my progress…</b> inside a study page writes a <code>*-progress.json</code>. Load it here so the coach and the page share one record.</p>
-<p><button id="exp">Download the coach's progress</button> <span id="expmsg" class="note"></span></p>
-<p><label>Load a progress file into the coach:<br><input type="file" id="imp" accept="application/json,.json"></label> <span id="impmsg" class="note"></span></p>
-<p class="note">Loading merges: a question keeps whichever record has more attempts, so a session is never lost. The coach reads it on its next question.</p>
+<p><b>Save my progress…</b> inside a study page writes a <code>*-progress.json</code>. Load it here so the console and the page share one record.</p>
+<p><button id="exp">Download the console's progress</button> <span id="expmsg" class="note"></span></p>
+<p><label>Load a progress file into the console:<br><input type="file" id="imp" accept="application/json,.json"></label> <span id="impmsg" class="note"></span></p>
+<p class="note">Loading merges: a question keeps whichever record has more attempts, so a session is never lost. The console reads it on its next question.</p>
 </div>
+<h2>The console</h2>
+<p><a href="/console">Open the console</a>${certCode ? ` — the working surface for the current workspace (<b>${certCode}</b>)` : ""}.</p>
 <script>
 const say = (id, t) => { document.getElementById(id).textContent = t; };
 document.getElementById("exp").addEventListener("click", async () => {

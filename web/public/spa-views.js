@@ -1,8 +1,7 @@
 /**
  * The non-study views: Map (the landing — the whole certification, foundations
  * first), Priming (what to expect before you're asked), Dashboard (readiness),
- * Theory (per-node reference + Drill) and Logs (study_log.md), plus the
- * command-center strip.
+ * Theory (per-node reference + Drill) and Logs (study_log.md).
  *
  * Every loader reads /api/status, /api/prime, /api/theory or /api/log and never
  * mutates progress. The console opens on the Map, never on a question
@@ -29,44 +28,6 @@ function stat(k, v) {
   vv.textContent = String(v);
   d.append(kk, vv);
   return d;
-}
-
-/** Compact readiness/domains strip shown in the command-center layout. */
-export async function updateCommandStrip() {
-  try {
-    const data = await api("/api/status");
-    const d = data.dashboard || {};
-    const p = data.plan || {};
-    const r = d.readiness || {};
-    const readiness = Math.round((r.value || 0) * 100);
-    const coverage = Math.round((r.coverage || 0) * 100);
-    el.cmdReadiness.textContent = `${readiness}%`;
-    el.cmdCoverage.textContent = `${coverage}%`;
-    el.cmdDue.textContent = String(d.due || 0);
-    const weak = (p.weakNodes || [])[0];
-    el.cmdWeak.textContent = weak?.domain || "—";
-    el.cmdWeakNote.textContent = weak ? `${weak.title} · ${Math.round((weak.accuracy || 0) * 100)}%` : "No attempts yet";
-    el.cmdReadinessBar.style.setProperty("--value", `${readiness}%`);
-    el.cmdCoverageBar.style.setProperty("--value", `${coverage}%`);
-    el.cmdDomains.replaceChildren();
-    for (const dom of p.domains || []) {
-      const row = document.createElement("div");
-      row.className = "domain-row";
-      const name = document.createElement("span");
-      name.textContent = dom.name;
-      const meter = document.createElement("div");
-      meter.className = "domain-meter";
-      const fill = document.createElement("i");
-      fill.style.setProperty("--value", `${Math.round((dom.accuracy || 0) * 100)}%`);
-      meter.append(fill);
-      const val = document.createElement("b");
-      val.textContent = `${Math.round((dom.accuracy || 0) * 100)}%`;
-      row.append(name, meter, val);
-      el.cmdDomains.append(row);
-    }
-  } catch {
-    /* command strip is optional */
-  }
 }
 
 export function setView(name) {

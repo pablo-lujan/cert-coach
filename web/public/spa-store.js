@@ -27,7 +27,7 @@ export const store = {
   theoryNodes: null,
   activeTheoryNode: "",
   activeView: "study",
-  activeLayout: "triptych",
+  // (no activeLayout: the console has one layout, the triptych)
 
   chat: {
     enabled: false,
