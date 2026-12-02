@@ -16,11 +16,39 @@ import path from "node:path";
 
 const RULE_RE = /^Rule to remember:\s*(.+)$/m;
 const TELL_RE = /^The tell:\s*([\s\S]*?)(?=\n\s*\n|$)/m;
-const CAPS = { rules: 6, tells: 4 };
+// Caps bound how much one node shows. They must not silently drop a *distinct*
+// discriminator: the two largest nodes in a cert (spark_notebooks here) carry more
+// than the old 6/4, and were losing tips. High enough for the busiest node, low
+// enough that the screen stays readable.
+const CAPS = { rules: 10, tells: 8 };
+// Near-duplicate collapse: two items in the same node often state the same rule in
+// slightly different words (three "DESCRIBE HISTORY" tips, three "summary()" tips).
+// Collapse them when they are token-similar. Short strings (a handful of words) are
+// never merged — a coincidence there is not a duplicate.
+const SIM_MIN_TOKENS = 6;
+const SIM_THRESHOLD = 0.6;
 
-function pushUnique(list, value) {
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const toks = (s) => new Set(norm(s).split(" ").filter((w) => w.length > 2));
+function jaccard(a, b) {
+  if (a.size < SIM_MIN_TOKENS || b.size < SIM_MIN_TOKENS) return 0;
+  let inter = 0;
+  for (const x of a) if (b.has(x)) inter++;
+  const uni = a.size + b.size - inter;
+  return uni ? inter / uni : 0;
+}
+
+/** Add `value` unless it repeats an existing entry (exactly or near-duplicate). */
+function pushUnique(bucket, key, value) {
   const v = String(value || "").trim();
-  if (v && !list.includes(v)) list.push(v);
+  if (!v) return;
+  const n = norm(v);
+  if (bucket.norms[key].has(n)) return;
+  const tk = toks(v);
+  for (const prev of bucket.toks[key]) if (jaccard(prev, tk) >= SIM_THRESHOLD) return;
+  bucket[key].push(v);
+  bucket.norms[key].add(n);
+  bucket.toks[key].push(tk);
 }
 
 /**
@@ -33,7 +61,13 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
   const nodeIds = new Set(nodes.map((n) => n && n.id).filter(Boolean));
   const byNode = new Map();
   const bucket = (id) => {
-    if (!byNode.has(id)) byNode.set(id, { rules: [], tells: [] });
+    if (!byNode.has(id)) {
+      byNode.set(id, {
+        rules: [], tells: [],
+        norms: { rules: new Set(), tells: new Set() },
+        toks: { rules: [], tells: [] },
+      });
+    }
     return byNode.get(id);
   };
   for (const q of items) {
@@ -44,8 +78,8 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     const rule = e.match(RULE_RE);
     const tell = e.match(TELL_RE);
     const b = bucket(id);
-    if (rule) pushUnique(b.rules, rule[1]);
-    if (tell) pushUnique(b.tells, tell[1].replace(/\s+/g, " "));
+    if (rule) pushUnique(b, "rules", rule[1]);
+    if (tell) pushUnique(b, "tells", tell[1].replace(/\s+/g, " "));
   }
   for (const [id, b] of [...byNode]) {
     b.rules = b.rules.slice(0, CAPS.rules);
@@ -53,6 +87,8 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     // A node nothing compiled for is dropped: the payload must not carry empty
     // entries every consumer has to filter out.
     if (!b.rules.length && !b.tells.length) byNode.delete(id);
+    // Drop the dedup scratch (Sets / token lists) so the payload is plain JSON.
+    else byNode.set(id, { rules: b.rules, tells: b.tells });
   }
   const intros = {};
   {

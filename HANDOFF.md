@@ -101,6 +101,11 @@ DP-700 still have a verification queue (see §7).
   Command option** — one layout, the triptych, with `#command-strip` and all the command-center code gone;
   (b) carries a **⤓ Download** button in its header that opens the downloads page (`/`) so a standalone can be
   grabbed and handed to someone else. Log 187.
+- **Priming reviewed for DP-600 (2026-12-02, log 188).** `build_prime.mjs` caps raised 6/4 → 10/8 (a node was
+  losing tips to truncation) and the eight DP-600 items that stated the same rule in different words now share
+  one identical rule/tell line, so the compiled list dedupes. DP-600: 38/38 nodes with content, 76 rules /
+  76 tells, none truncated. 36 DP-600 items are verified but keyless (interactive) and so contribute no tip —
+  they need a key-recovery pass, not an invented rule.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.

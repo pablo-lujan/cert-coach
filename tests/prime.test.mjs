@@ -33,9 +33,31 @@ test("priming: rules and tells are compiled from the bank's own explanations", (
 });
 
 test("priming: the lists are capped so the screen stays readable", () => {
-  const items = Array.from({ length: 9 }, (_, i) => ({ node: "n1", explanation: `Rule to remember: rule ${i}.` }));
+  const items = Array.from({ length: 14 }, (_, i) => ({ node: "n1", explanation: `Rule to remember: rule ${i}.` }));
   const prime = buildPrime({ items, nodes: [{ id: "n1" }] });
-  assert.equal(prime.nodes.n1.rules.length, 6, "rules cap at 6");
+  assert.equal(prime.nodes.n1.rules.length, 10, "rules cap at 10");
+});
+
+test("priming: dedup ignores case and punctuation", () => {
+  const prime = buildPrime({
+    items: [
+      { node: "n1", explanation: "Rule to remember: keep the semantic model thin." },
+      { node: "n1", explanation: "Rule to remember: Keep the semantic model THIN" },
+    ],
+    nodes: [{ id: "n1" }],
+  });
+  assert.equal(prime.nodes.n1.rules.length, 1, "the same rule re-punctuated is one bullet");
+});
+
+test("priming: a paraphrase of the same rule collapses to one bullet", () => {
+  const prime = buildPrime({
+    items: [
+      { node: "n1", explanation: "Rule to remember: use DESCRIBE HISTORY to see whether OPTIMIZE and VACUUM maintenance ran on the Delta table." },
+      { node: "n1", explanation: "Rule to remember: use DESCRIBE HISTORY to see whether the OPTIMIZE and VACUUM maintenance ran on that Delta table." },
+    ],
+    nodes: [{ id: "n1" }],
+  });
+  assert.equal(prime.nodes.n1.rules.length, 1, "near-duplicate rules collapse");
 });
 
 test("priming: an item without the house-style lines contributes nothing", () => {

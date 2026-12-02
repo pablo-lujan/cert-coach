@@ -205,7 +205,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → REFRESH TABLE only refreshes cached table metadata; it does not reveal the table's operation history.\n\nWhy the others are wrong:\n  (A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\n\nRule to remember: To see whether maintenance ran on a Delta table, use DESCRIBE HISTORY; REFRESH TABLE only refreshes metadata.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1219,7 +1219,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → DESCRIBE DETAIL returns table metadata (schema, size, files), not the operation history where OPTIMIZE/VACUUM appear.\n\nWhy the others are wrong:\n  (A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\n\nRule to remember: Use DESCRIBE HISTORY to see operations run on a Delta table; DESCRIBE DETAIL only shows metadata.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1798,7 +1798,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → EXPLAIN TABLE shows a query's execution plan, not the table's maintenance history.\n\nWhy the others are wrong:\n  (A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\n\nRule to remember: Maintenance history lives in DESCRIBE HISTORY, not in EXPLAIN.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1863,7 +1863,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) PARTITION BY SalesOrderID\n\nThe tell: \"percentage of the total order quantity represented by each product in the same sales order\" → the window must PARTITION BY SalesOrderID so each product's denominator is its own order's total.\n\nWhy the others are wrong:\n  (B) ORDER BY ProductID — only orders rows, no per-order grouping.\n  (C) ORDER BY SalesOrderID — ordering does not compute per-order totals.\n  (D) PARTITION BY ProductID — divides by per-product totals instead.\n\nRule to remember: For \"share of each group's total\", PARTITION BY the group key in the window function.",
+    "explanation": "Answer: (A) PARTITION BY SalesOrderID\n\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\n\nWhy the others are wrong:\n  (B) ORDER BY ProductID — only orders rows, no per-order grouping.\n  (C) ORDER BY SalesOrderID — ordering does not compute per-order totals.\n  (D) PARTITION BY ProductID — divides by per-product totals instead.\n\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_99_9cb65f6c51edfe3b.jpg"
     ],
@@ -3004,7 +3004,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → these are summary statistics, which df.explain() does not compute.\n\nWhy the others are wrong:\n  (A) Yes — df.explain() prints the query's physical/logical execution plan, not column statistics.\n\nRule to remember: df.summary()/df.describe() compute statistics; df.explain() and df.show() only reveal plan/rows.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (A) Yes — df.explain() prints the query's physical/logical execution plan, not column statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5177,7 +5177,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Yes\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" + \"df.summary()\" → summary() returns count/mean/stddev/min/max (and quartiles) for numeric and string columns.\n\nWhy the others are wrong:\n  (B) No — df.summary() is exactly the built-in that produces those statistics.\n\nRule to remember: df.summary() (or df.describe()) = built-in statistics; df.explain()/df.show() don't compute stats.",
+    "explanation": "Answer: (A) Yes\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (B) No — df.summary() is exactly the built-in that produces those statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -5735,7 +5735,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" + \"df.show()\" → show() prints rows, not statistics.\n\nWhy the others are wrong:\n  (A) Yes — df.show() displays a sample of the DataFrame, not aggregate statistics.\n\nRule to remember: df.show() = preview rows; use df.summary()/df.describe() for statistics.",
+    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (A) Yes — df.show() displays a sample of the DataFrame, not aggregate statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6762,7 +6762,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) SUM(OrderQty) OVER (PARTITION BY SalesOrderID)\n\nThe tell: \"proportion of the total quantity of each sales order ... within the sales order\" → the denominator must be each order's total, so partition (group) by SalesOrderID.\n\nWhy the others are wrong:\n  (A) ORDER BY ProductID — a running total ordered by product, not a per-order total; no grouping.\n  (B) PARTITION BY ProductID — totals per product across all orders, not per sales order.\n  (D) ORDER BY SalesOrderID — a running total by order, not the fixed per-order denominator.\n\nRule to remember: A \"proportion within X\" needs SUM(...) OVER (PARTITION BY X); ORDER BY makes a running total, PARTITION BY a different key makes the wrong denominator.",
+    "explanation": "Answer: (C) SUM(OrderQty) OVER (PARTITION BY SalesOrderID)\n\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\n\nWhy the others are wrong:\n  (A) ORDER BY ProductID — a running total ordered by product, not a per-order total; no grouping.\n  (B) PARTITION BY ProductID — totals per product across all orders, not per sales order.\n  (D) ORDER BY SalesOrderID — a running total by order, not the fixed per-order denominator.\n\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_429_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_430_9cb65f6c51edfe3b.jpg",

@@ -1459,3 +1459,36 @@ Files: `web/public/index.html`, `web/public/app.js`, `web/public/spa-dom.js`, `w
 `web/public/spa-views.js`, `web/public/spa-question.js`, `web/public/spa-store.js`, `web/public/styles.css`,
 `web/e2e/study.spec.mjs`, `web/e2e/ui-controls.spec.mjs`, `web/server/http.mjs`, `tests/door.test.mjs`,
 `docs/SCRIPTS.md` (regenerated).
+
+### 188. **DP-600 priming: exhaustive review — duplicates collapsed, no tip silently dropped** (2026-12-02)
+
+Owner: *"revisit the priming tips, do a exhaustive review of discriminators to appear on priming for DP-600."*
+Priming is compiled, not authored (`build_prime.mjs`): each node's bullets come from the bank's own
+`The tell:` / `Rule to remember:` lines. Reviewing the DP-600 output as a set found three real defects.
+
+- **Silent truncation.** The per-node caps were 6 rules / 4 tells. `spark_notebooks` is the busiest node
+  (12 gradeable items) and its 9 distinct rules and 9 distinct tells were being cut to 6 and 4 — three rules
+  and five tips the learner never saw. Caps raised to **10 / 8**, high enough for the busiest node in the
+  estate.
+- **The same discriminator shown two or three times.** Exact-string dedup missed paraphrases: `spark_notebooks`
+  had three rules and three tells all saying *"summary()/describe(), not show()/explain()"*; `t_sql_surface`
+  two saying *"proportion within a group → PARTITION BY the group key"*; `vorder_optimize_vacuum` three saying
+  *"maintenance history → DESCRIBE HISTORY"*. Fixed at the source: the eight affected items now carry the
+  **identical** rule and tell line for that family (answer, options and *Why the others are wrong* untouched),
+  so exact dedup collapses them. An automatic Jaccard collapse was tried and **rejected** — it would have
+  merged `xmla_endpoint`'s "scripted changes = Tabular Editor" with "manage partitions via XMLA", two
+  genuinely different tips (similarity 0.50). The compiler keeps a conservative near-duplicate guard
+  (token-similar **and** long enough), so it never merges short coincidences.
+- **Coverage.** All **38 of 38** nodes carry at least one tip; the per-domain intros (3) are unchanged.
+  Note the honest limit: **36 DP-600 items are verified but not gradeable** (interactive types with no
+  recovered key) and therefore contribute no discriminator — a "pick Y" rule for a keyless item would be an
+  invented answer, which the house rules forbid. Those need a key-recovery pass first, not a tip.
+- **Numbers.** DP-600 now compiles **76 rules · 76 tells**, none truncated. Before the pass the screen showed
+  78 rules / 74 tells *including* the duplicates above.
+- **Evidence:** `validate.mjs DP600` PASS · `npm test` **238/238** (two new `prime.test.mjs` cases: dedup
+  ignores case/punctuation, and a paraphrase collapses) · `steward --fast` clean · all ten standalones rebuilt
+  so the embedded priming matches (DP-600 ships as console-only). The console computes `/api/prime` live, so
+  DP-600 is correct after a deploy + restart, no rebuild.
+
+Files: `engine/scripts/build_prime.mjs`, `tests/prime.test.mjs`, `DP600/bank.json` (8 items: rule+tell lines
+only), `docs/SCRIPTS.md` (regenerated).
