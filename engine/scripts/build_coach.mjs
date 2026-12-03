@@ -209,6 +209,9 @@ if (lang !== "en") {
     for (const nid of Object.keys(COMMON.prime.nodes || {})) {
       const t = overlay.prime.nodes && overlay.prime.nodes[nid];
       if (t && Array.isArray(t.rules)) COMMON.prime.nodes[nid].rules = t.rules; else miss.prime++;
+      // The confusors may also be translated by the overlay; when it carries none the
+      // compiled (English) ones stay — better the bait than a blank.
+      if (t && Array.isArray(t.baits)) COMMON.prime.nodes[nid].baits = t.baits;
     }
   }
   COMMON.sharedGaps = miss;

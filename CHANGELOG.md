@@ -1492,3 +1492,30 @@ Priming is compiled, not authored (`build_prime.mjs`): each node's bullets come 
 
 Files: `engine/scripts/build_prime.mjs`, `tests/prime.test.mjs`, `DP600/bank.json` (8 items: rule+tell lines
 only), `docs/SCRIPTS.md` (regenerated).
+
+### 189. **Confusors on Priming — the tempting wrong answers, and the truncation bug behind them** (2026-12-03)
+
+Owner: *"Put the confusors on Priming too? do it."* Priming carried only the tell/rule; it now carries a second
+list per topic.
+
+- **The confusors.** Each wrong option of a topic's verified questions, rendered as *`<option>` — why it loses*
+  (e.g. *"ORDER BY ProductID — a running total ordered by product, not a per-order total"*). Compiled by
+  `build_prime.mjs` from the bank's own `Why the others are wrong:` block, deduped, and the key is never listed
+  (a multi-select's `— CORRECT` line is skipped). Shown in the console (`spa-views.js`) and the standalone
+  (`app-views.js`) under a muted *"Confusors — the tempting wrong answers"* label; styles `.prime-baits` /
+  `.pbaits`.
+- **A real bug found on the way.** All three extraction regexes (`Rule to remember:`, `The tell:`, the new
+  confusor block) carried the `/m` flag, so `$` matched at **every line end** and each capture stopped after its
+  first line: a multi-line tell was cut to one line, and **only the first wrong option of each question was ever
+  read**. Anchored with `(?:^|\n)` and no `/m`. DP-600 confusors went **80 → 219**; tells are no longer truncated.
+- **Bait identity.** Two questions baiting with the same option label (*ORDER BY ProductID*) are one confusor —
+  the fuller reason wins. Labels that are not self-describing (*Yes*, *No*, *exec_connections*) are keyed by their
+  full text, so two different baits never merge into one.
+- **Cap.** `baits: 20` — above the busiest node in the estate on purpose: a guard against a pathological node,
+  not a budget. DP-600: **38 nodes · 76 rules · 76 tells · 219 confusors**, nothing truncated.
+- Evidence: two new `prime.test.mjs` cases (confusors compiled, key excluded; the same bait label collapses) ·
+  `npm test` **240/240** · steward 0 findings · all ten standalones rebuilt and each now carries its confusors.
+
+Files: `engine/scripts/build_prime.mjs`, `engine/scripts/build_coach.mjs` (es overlay may translate baits),
+`tests/prime.test.mjs`, `web/public/spa-views.js`, `web/public/styles.css`, `export/coach/app-views.js`,
+`export/coach/app.css`.

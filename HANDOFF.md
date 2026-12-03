@@ -106,6 +106,12 @@ DP-700 still have a verification queue (see §7).
   one identical rule/tell line, so the compiled list dedupes. DP-600: 38/38 nodes with content, 76 rules /
   76 tells, none truncated. 36 DP-600 items are verified but keyless (interactive) and so contribute no tip —
   they need a key-recovery pass, not an invented rule.
+- **Confusors on Priming (2026-12-03, log 189).** Priming now carries a second list per topic — the *confusors*
+  (each wrong option, as "<option> — why it loses"), compiled from the bank's own "Why the others are wrong:"
+  block, key excluded, deduped by option label, cap 20. DP-600: 38 nodes · 76 rules · 76 tells · 219 confusors,
+  nothing truncated. Fixing this exposed a **latent extraction bug**: the tell/rule/confusor regexes carried
+  `/m`, so `$` matched at every line end and each capture stopped after its first line — multi-line tells were
+  cut and only the *first* wrong option of each question was read (that is why the count went 80 → 219).
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.

@@ -14,13 +14,21 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const RULE_RE = /^Rule to remember:\s*(.+)$/m;
-const TELL_RE = /^The tell:\s*([\s\S]*?)(?=\n\s*\n|$)/m;
+// Note: no /m flag. With /m, `$` matches at every line end and each capture stops
+// after its first line — silently dropping the rest of a multi-line tell or the
+// remaining wrong-option lines. The header is anchored with (?:^|\n) instead.
+const RULE_RE = /(?:^|\n)Rule to remember:[ \t]*([^\n]*)/;
+const TELL_RE = /(?:^|\n)The tell:[ \t]*([\s\S]*?)(?=\n[ \t]*\n|$)/;
+// Confusors: the per-option "why this loses" lines. Priming showed only the tell/rule;
+// the learner also needs to recognise the baits. Each line looks like "  (B) ORDER BY … — reason".
+const BAIT_RE = /(?:^|\n)Why the others are wrong:[ \t]*\n([\s\S]*?)(?=\n[ \t]*\n|$)/;
+const BAIT_LINE = /^\s*\(([A-Z])\)\s*(.+?)\s*$/;
 // Caps bound how much one node shows. They must not silently drop a *distinct*
 // discriminator: the two largest nodes in a cert (spark_notebooks here) carry more
 // than the old 6/4, and were losing tips. High enough for the busiest node, low
-// enough that the screen stays readable.
-const CAPS = { rules: 10, tells: 8 };
+// enough that the screen stays readable. `baits` is set above the largest node in
+// the estate on purpose — a guard against a pathological node, not a budget.
+const CAPS = { rules: 10, tells: 8, baits: 20 };
 // Near-duplicate collapse: two items in the same node often state the same rule in
 // slightly different words (three "DESCRIBE HISTORY" tips, three "summary()" tips).
 // Collapse them when they are token-similar. Short strings (a handful of words) are
@@ -29,6 +37,15 @@ const SIM_MIN_TOKENS = 6;
 const SIM_THRESHOLD = 0.6;
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+// A bait is identified by the option it names — the part before its "— reason". Two
+// questions baiting with "ORDER BY ProductID" are one confusor on the screen. Labels
+// that are not self-describing ("Yes", "No", "exec_connections") are not used as keys,
+// so two different baits are never merged into one.
+const baitLabel = (s) => norm(String(s).split(/\s+[\u2014\u2013-]\s+/)[0] || "");
+const baitKey = (s) => {
+  const label = baitLabel(s);
+  return label.split(" ").filter(Boolean).length >= 3 ? "L:" + label : "T:" + norm(s);
+};
 const toks = (s) => new Set(norm(s).split(" ").filter((w) => w.length > 2));
 function jaccard(a, b) {
   if (a.size < SIM_MIN_TOKENS || b.size < SIM_MIN_TOKENS) return 0;
@@ -63,7 +80,8 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
   const bucket = (id) => {
     if (!byNode.has(id)) {
       byNode.set(id, {
-        rules: [], tells: [],
+        rules: [], tells: [], baits: [],
+        baitIdx: new Map(),
         norms: { rules: new Set(), tells: new Set() },
         toks: { rules: [], tells: [] },
       });
@@ -80,15 +98,30 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     const b = bucket(id);
     if (rule) pushUnique(b, "rules", rule[1]);
     if (tell) pushUnique(b, "tells", tell[1].replace(/\s+/g, " "));
+    const baitBlock = e.match(BAIT_RE);
+    if (baitBlock) {
+      for (const line of baitBlock[1].split("\n")) {
+        const m = line.match(BAIT_LINE);
+        if (!m) continue;
+        const txt = m[2].replace(/^[-\u2013\u2014]\s*/, "").trim();
+        // A correct option in a multi-select carries "— CORRECT": that is the key, not a bait.
+        if (!txt || /\bCORRECT\b/i.test(txt)) continue;
+        const key = baitKey(txt);
+        const cur = b.baitIdx.get(key);
+        if (cur === undefined) { b.baitIdx.set(key, b.baits.length); b.baits.push(txt); }
+        else if (txt.length > b.baits[cur].length) b.baits[cur] = txt; // keep the fuller reason
+      }
+    }
   }
   for (const [id, b] of [...byNode]) {
     b.rules = b.rules.slice(0, CAPS.rules);
     b.tells = b.tells.slice(0, CAPS.tells);
+    b.baits = b.baits.slice(0, CAPS.baits);
     // A node nothing compiled for is dropped: the payload must not carry empty
     // entries every consumer has to filter out.
-    if (!b.rules.length && !b.tells.length) byNode.delete(id);
+    if (!b.rules.length && !b.tells.length && !b.baits.length) byNode.delete(id);
     // Drop the dedup scratch (Sets / token lists) so the payload is plain JSON.
-    else byNode.set(id, { rules: b.rules, tells: b.tells });
+    else byNode.set(id, { rules: b.rules, tells: b.tells, baits: b.baits });
   }
   const intros = {};
   {
@@ -122,7 +155,8 @@ if (process.argv[1] && process.argv[1].endsWith("build_prime.mjs")) {
   const prime = buildPrime({ items, nodes: dag.nodes || [], primingMd });
   const nRules = Object.values(prime.nodes).reduce((a, b) => a + b.rules.length, 0);
   const nTells = Object.values(prime.nodes).reduce((a, b) => a + b.tells.length, 0);
-  console.log(`intros: ${Object.keys(prime.intros).length} · nodes with content: ${Object.keys(prime.nodes).length} · rules: ${nRules} · tells: ${nTells}`);
+  const nBaits = Object.values(prime.nodes).reduce((a, b) => a + (b.baits ? b.baits.length : 0), 0);
+  console.log(`intros: ${Object.keys(prime.intros).length} · nodes with content: ${Object.keys(prime.nodes).length} · rules: ${nRules} · tells: ${nTells} · confusors: ${nBaits}`);
   for (const n of dag.nodes || []) {
     const b = prime.nodes[n.id];
     if (b && b.rules.length) console.log(`  ${n.id}: ${b.rules.length} rule(s)`);

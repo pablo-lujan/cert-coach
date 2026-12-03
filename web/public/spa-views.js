@@ -235,6 +235,21 @@ export async function loadPrime() {
           ul.append(li);
         }
         section.append(ul);
+        const baits = (b && b.baits) || [];
+        if (baits.length) {
+          const cap = document.createElement("div");
+          cap.className = "prime-baits-label";
+          cap.textContent = "Confusors — the tempting wrong answers";
+          section.append(cap);
+          const bl = document.createElement("ul");
+          bl.className = "prime-baits";
+          for (const x of baits) {
+            const li = document.createElement("li");
+            li.textContent = x;
+            bl.append(li);
+          }
+          section.append(bl);
+        }
       }
       if (!any) {
         const none = document.createElement("p");
@@ -248,7 +263,7 @@ export async function loadPrime() {
     const note = document.createElement("p");
     note.className = "muted";
     note.textContent =
-      "How this screen is built: the area intros are authored once per certification from the official skills outline; the rules are compiled automatically from the verified questions' own explanations. Nothing is generated at run time.";
+      "How this screen is built: the area intros are authored once per certification from the official skills outline; the rules and the confusors are compiled automatically from the verified questions' own explanations. Nothing is generated at run time.";
     el.primeBody.append(note);
   } catch (e) {
     el.primeBody.textContent = e.message;

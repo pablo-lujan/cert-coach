@@ -224,19 +224,28 @@ function renderPrime() {
       const b = DATA.prime && DATA.prime.nodes ? DATA.prime.nodes[n.id] : null;
       const rules = b && b.rules && b.rules.length ? b.rules : null;
       const tells = b && b.tells && b.tells.length ? b.tells : null;
-      if (!rules && !tells) return;
+      const baits = b && b.baits && b.baits.length ? b.baits : null;
+      if (!rules && !tells && !baits) return;
       any = true;
       sec.append(el("div", "pnode", n.t));
-      const ul = el("ul", "pb");
-      (rules || tells).forEach((r) => ul.append(el("li", null, r)));
-      sec.append(ul);
+      if (rules || tells) {
+        const ul = el("ul", "pb");
+        (rules || tells).forEach((r) => ul.append(el("li", null, r)));
+        sec.append(ul);
+      }
+      if (baits) {
+        sec.append(el("div", "pbaits-label", "Confusors — the tempting wrong answers"));
+        const bl = el("ul", "pbaits");
+        baits.forEach((x) => bl.append(el("li", null, x)));
+        sec.append(bl);
+      }
     });
     if (!any) sec.append(el("p", "note", "No compiled rules yet for this area — it still gets probed."));
     m.append(sec);
   });
 
   const note = el("section", "card");
-  note.append(el("p", "note", "How this screen is built: the area intros are authored once per certification (from the official skills outline); the rules are compiled automatically from the verified questions' own explanations. Nothing is generated at run time."));
+  note.append(el("p", "note", "How this screen is built: the area intros are authored once per certification (from the official skills outline); the rules and the confusors are compiled automatically from the verified questions' own explanations. Nothing is generated at run time."));
   m.append(note);
 }
 

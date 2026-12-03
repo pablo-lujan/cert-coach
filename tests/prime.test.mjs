@@ -94,3 +94,32 @@ test("priming: /api/prime serves the compiled screen — no model, no network", 
     await api.close();
   }
 });
+
+test("priming: confusors are compiled from the wrong-option lines, never the key", () => {
+  const expl =
+    "Answer: (B) one.\n" +
+    "The tell: the group key decides the denominator.\n" +
+    "Why the others are wrong:\n" +
+    "  (A) ORDER BY ProductID — only orders rows, no per-order grouping.\n" +
+    "  (B) SUM(...) OVER (PARTITION BY SalesOrderID) — CORRECT\n" +
+    "  (C) COUNT(*) — counts rows, it is not a share.\n" +
+    "Rule to remember: a share partitions by the group key.";
+  const prime = buildPrime({ items: [{ node: "n1", explanation: expl }], nodes: [{ id: "n1" }] });
+  assert.equal(prime.nodes.n1.baits.length, 2, "two wrong options, the key excluded");
+  assert.match(prime.nodes.n1.baits[0], /^ORDER BY ProductID/);
+  assert.ok(!prime.nodes.n1.baits.some((b) => /CORRECT/.test(b)), "a correct option is never a confusor");
+});
+
+test("priming: the same bait label from two questions is one confusor", () => {
+  const expl = (reason) =>
+    `Answer: (B) x.\nThe tell: t.\nWhy the others are wrong:\n  (A) ORDER BY ProductID — ${reason}\nRule to remember: r.`;
+  const prime = buildPrime({
+    items: [
+      { node: "n1", explanation: expl("only orders rows.") },
+      { node: "n1", explanation: expl("a running total ordered by product, not a per-order total; no grouping.") },
+    ],
+    nodes: [{ id: "n1" }],
+  });
+  assert.equal(prime.nodes.n1.baits.length, 1, "one bait label collapses to one line");
+  assert.match(prime.nodes.n1.baits[0], /no grouping/, "the fuller reason is kept");
+});
