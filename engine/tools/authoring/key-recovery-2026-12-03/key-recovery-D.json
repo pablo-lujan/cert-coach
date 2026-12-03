@@ -1,0 +1,282 @@
+[
+  {
+    "id": "q_37abe0dc7bb5e978412bae0fdf5e6e85",
+    "encodable": true,
+    "type": "yes_no_table",
+    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.\n\nSELECT e.[WWI Employee ID],\n       e.Employee,\n       e.[Preferred Name],\n       gdr.[WWI Employee ID] AS [Direct Report ID],\n       gdr.Employee AS [Direct Report]\nFROM Dimension.Employee AS e\nOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
+    "blanks": null,
+    "rows": [
+      "Dimension.GetDirectReports is a scalar T-SQL function.",
+      "The Dimension.GetDirectReports function will run only once when the query runs.",
+      "The output rows will include at least one row for each row in the Dimension.Employee table."
+    ],
+    "options": [
+      {
+        "value": "Yes",
+        "text": "Yes"
+      },
+      {
+        "value": "No",
+        "text": "No"
+      }
+    ],
+    "targets": null,
+    "answer": [
+      "No",
+      "No",
+      "Yes"
+    ],
+    "see_exhibit": "Query: FROM Dimension.Employee AS e / OUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;  Statements: (1) 'Dimension.GetDirectReports is a scalar T-SQL function.' (2) 'The Dimension.GetDirectReports function will run only once when the query runs.' (3) 'The output rows will include at least one row for each row in the Dimension.Employee table.'  Selected key shown No / No / Yes.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "OUTER APPLY takes a table-valued function, not a scalar function (No); the TVF runs once per left-table row, not once for the whole query (No); OUTER APPLY preserves every left row so each Dimension.Employee row appears at least once (Yes). Matches recorded answer_text 'No; No; Yes'."
+  },
+  {
+    "id": "q_6bf91674a8e82ad5ca538a24d6f9b7ac",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.\n\ndf = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\")\ndf2 = [1](\"pickupDate\",df['tpepPickupDateTime'] [2] \\\n[3]",
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "df.withColumn",
+            "text": "df.withColumn"
+          },
+          {
+            "value": "df.columns",
+            "text": "df.columns"
+          },
+          {
+            "value": "df.select",
+            "text": "df.select"
+          },
+          {
+            "value": "df.withColumnsRenamed",
+            "text": "df.withColumnsRenamed"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": ".cast('date')",
+            "text": ".cast('date')"
+          },
+          {
+            "value": ".alias('date')",
+            "text": ".alias('date')"
+          },
+          {
+            "value": ".cast('pickupDate')",
+            "text": ".cast('pickupDate')"
+          },
+          {
+            "value": ".getfield('date')",
+            "text": ".getfield('date')"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": ".filter(\"fareAmount > 0 AND fareAmount < 100\")",
+            "text": ".filter(\"fareAmount > 0 AND fareAmount < 100\")"
+          },
+          {
+            "value": ".filter(col(\"fareAmount\").contains(\"1..100\"))",
+            "text": ".filter(col(\"fareAmount\").contains(\"1..100\"))"
+          },
+          {
+            "value": ".when(df.fareAmount > 0 AND fareAmount < 100)",
+            "text": ".when(df.fareAmount > 0 AND fareAmount < 100)"
+          },
+          {
+            "value": ".where(df.fareAmount.isin([1,100]))",
+            "text": ".where(df.fareAmount.isin([1,100]))"
+          }
+        ]
+      }
+    ],
+    "rows": null,
+    "options": null,
+    "targets": null,
+    "answer": [
+      "df.withColumn",
+      ".cast('date')",
+      ".filter(\"fareAmount > 0 AND fareAmount < 100\")"
+    ],
+    "see_exhibit": "Final answer area: df2 = df.withColumn (\"pickupDate\",df['tpepPickupDateTime'] .cast('date') \\ .filter(\"fareAmount > 0 AND fareAmount < 100\"). Dropdown 1 menu: df.withColumn / df.columns / df.select / df.withColumnsRenamed; Dropdown 2: .cast('date') / .alias('date') / .cast('pickupDate') / .getfield('date'); Dropdown 3: .filter(\"fareAmount > 0 AND fareAmount < 100\") / .filter(col(\"fareAmount\").contains(\"1..100\")) / .when(df.fareAmount > 0 AND fareAmount < 100) / .where(df.fareAmount.isin([1,100])).",
+    "conflict": null,
+    "confidence": "high",
+    "why": "withColumn adds the pickupDate column; .cast('date') takes only the date portion of the timestamp column; the single .filter keeps fareAmount strictly between 0 and 100. The freecram menus echo the selected option as a duplicate top row, so options are de-duplicated by text; the selected value is unambiguous and agrees with answer_text."
+  },
+  {
+    "id": "q_6f06ea4ef6b03f8c92524cdbe881b985",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSelect d.IsHoliday,\n[1] as MilesPerTrip\nfrom dbo.Trips t\ninner join dbo.Date d on t.dateID = d.DateID\n[2] d.IsHoliday",
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "(sum(t.tripDistance)/count(t.tripID))",
+            "text": "(sum(t.tripDistance)/count(t.tripID))"
+          },
+          {
+            "value": "(count(t.tripID)/sum(t.tripDistance))",
+            "text": "(count(t.tripID)/sum(t.tripDistance))"
+          },
+          {
+            "value": "Sum(t.tripDistance/t.tripID)",
+            "text": "Sum(t.tripDistance/t.tripID)"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "group by",
+            "text": "group by"
+          },
+          {
+            "value": "order by",
+            "text": "order by"
+          },
+          {
+            "value": "where",
+            "text": "where"
+          }
+        ]
+      }
+    ],
+    "rows": null,
+    "options": null,
+    "targets": null,
+    "answer": [
+      "(sum(t.tripDistance)/count(t.tripID))",
+      "group by"
+    ],
+    "see_exhibit": "Final answer area: Select d.IsHoliday, (sum(t.tripDistance)/count(t.tripID)) as MilesPerTrip from dbo.Trips t inner join dbo.Date d on t.dateID = d.DateID group by d.IsHoliday. Dropdown 1 menu: (sum(t.tripDistance)/count(t.tripID)) / (count(t.tripID)/sum(t.tripDistance)) / (sum(t.tripDistance)/count(t.tripID)) / Sum(t.tripDistance/t.tripID). Dropdown 2 menu: group by / order by / where.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Average miles per trip = total distance / trip count, so (sum(t.tripDistance)/count(t.tripID)); the aggregate must be grouped by d.IsHoliday, so 'group by'. The first menu lists the selected expression twice (freecram echo artifact) — de-duplicated to unique text; the selected value is clear and agrees with answer_text."
+  },
+  {
+    "id": "q_a22351052753bcc0b7fc49bdfae0fc3b",
+    "encodable": true,
+    "type": "drag-drop",
+    "stem": "You are implementing a medallion architecture in a single Fabric workspace. You have a lakehouse that contains the Bronze and Silver layers and a warehouse that contains the Gold layer. You create the items required to populate the layers as shown in the following table. You need to ensure that the layers are populated daily in sequential order such that Silver is populated only after Bronze is complete, and Gold is populated only after Silver is complete. The solution must minimize development effort and complexity. What should you use to execute each set of items? To answer, drag the appropriate options to the correct items. Each option may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content NOTE: Each correct selection is worth one point.\n\nLayer | Data integration tool\nBronze | Pipelines with Copy activities\nSilver | Dataflows\nGold | Stored procedures",
+    "blanks": null,
+    "rows": null,
+    "options": [
+      {
+        "value": "Orchestration pipeline",
+        "text": "Orchestration pipeline"
+      },
+      {
+        "value": "Bronze layer",
+        "text": "Bronze layer"
+      },
+      {
+        "value": "Silver layer",
+        "text": "Silver layer"
+      },
+      {
+        "value": "Gold layer",
+        "text": "Gold layer"
+      }
+    ],
+    "targets": [
+      {
+        "value": "A pipeline Copy activity",
+        "text": "A pipeline Copy activity"
+      },
+      {
+        "value": "A pipeline Dataflow activity",
+        "text": "A pipeline Dataflow activity"
+      },
+      {
+        "value": "A pipeline Stored procedure activity",
+        "text": "A pipeline Stored procedure activity"
+      },
+      {
+        "value": "A schedule",
+        "text": "A schedule"
+      },
+      {
+        "value": "A Spark job definition",
+        "text": "A Spark job definition"
+      },
+      {
+        "value": "An invoke pipeline activity",
+        "text": "An invoke pipeline activity"
+      }
+    ],
+    "answer": [
+      "An invoke pipeline activity",
+      "A pipeline Copy activity",
+      "A pipeline Dataflow activity",
+      "A pipeline Stored procedure activity"
+    ],
+    "see_exhibit": "Table: Bronze | Pipelines with Copy activities; Silver | Dataflows; Gold | Stored procedures. Execution methods: A pipeline Copy activity; A pipeline Dataflow activity; A pipeline Stored procedure activity; A schedule; A Spark job definition; An invoke pipeline activity. Answer area: Orchestration pipeline = An invoke pipeline activity; Bronze layer = A pipeline Copy activity; Silver layer = A pipeline Dataflow activity; Gold layer = A pipeline Stored procedure activity.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "The answer-area rows are the four targets (Orchestration pipeline, Bronze/Silver/Gold layers); each is matched to its execution method. Row order (options) drives the answer position: Orchestration->An invoke pipeline activity, Bronze->A pipeline Copy activity, Silver->A pipeline Dataflow activity, Gold->A pipeline Stored procedure activity, per the table. 'A schedule' and 'A Spark job definition' are unused distractors. Agrees with answer_text."
+  },
+  {
+    "id": "q_54952c00b4c7e3b7424eea00a60439a6",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT [1](SO.ModifiedDate) AS OrderDate,\nP.Name AS ProductName,\nSUM(SO.OrderQty) AS OrderQty\nFROM [dbo].[SalesOrderDetail] SO\nINNER JOIN [dbo].[Product] P\nON P.ProductID = SO.ProductID\nGROUP BY\n[2]\nORDER BY OrderDate",
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "YEAR",
+            "text": "YEAR"
+          },
+          {
+            "value": "CAST",
+            "text": "CAST"
+          },
+          {
+            "value": "CONVERT",
+            "text": "CONVERT"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "ROLLUP(YEAR(SO.ModifiedDate), P.Name)",
+            "text": "ROLLUP(YEAR(SO.ModifiedDate), P.Name)"
+          },
+          {
+            "value": "CUBE(YEAR(SO.ModifiedDate), P.Name)",
+            "text": "CUBE(YEAR(SO.ModifiedDate), P.Name)"
+          },
+          {
+            "value": "GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate)))",
+            "text": "GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate)))"
+          },
+          {
+            "value": "YEAR(SO.ModifiedDate), P.Name",
+            "text": "YEAR(SO.ModifiedDate), P.Name"
+          }
+        ]
+      }
+    ],
+    "rows": null,
+    "options": null,
+    "targets": null,
+    "answer": [
+      "YEAR",
+      "ROLLUP(YEAR(SO.ModifiedDate), P.Name)"
+    ],
+    "see_exhibit": "Final answer area: SELECT YEAR (SO.ModifiedDate) AS OrderDate, P.Name AS ProductName, SUM(SO.OrderQty) AS OrderQty FROM [dbo].[SalesOrderDetail] SO INNER JOIN [dbo].[Product] P ON P.ProductID = SO.ProductID GROUP BY ROLLUP(YEAR(SO.ModifiedDate), P.Name) ORDER BY OrderDate. Dropdown 1 menu: YEAR / CAST / CONVERT / YEAR. Dropdown 2 menu: ROLLUP(YEAR(SO.ModifiedDate), P.Name) / CUBE(YEAR(SO.ModifiedDate), P.Name) / GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate))) / ROLLUP(YEAR(SO.ModifiedDate), P.Name) / YEAR(SO.ModifiedDate), P.Name.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "YEAR() extracts the year for the OrderDate column; ROLLUP(YEAR(SO.ModifiedDate), P.Name) yields each product per year plus the yearly subtotal across all products (CUBE would add all-year product subtotals; a plain GROUP BY has no subtotal). Both menus echo the selected option as a duplicate row (freecram artifact) — de-duplicated by text. Agrees with answer_text 'YEAR(SO.ModifiedDate); ROLLUP(YEAR(SO.ModifiedDate), P.Name)'."
+  }
+]

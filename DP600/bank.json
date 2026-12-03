@@ -70,12 +70,15 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null. You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null. You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\nSelect\n    C.CustomerID,\n    C.CustomerName,\n    C.CompanyName,\n    SR.SalesRegion,\n    A.City,\n    A.StateProvince,\n    A.CountryRegion,\n    A.PostalCode\nfrom SalesLT.Customer C\n[1] SalesLT.SalesRegion SR on C.SalesRegionID = SR.SalesRegionID\ninner join [SalesLT].[CustomerAddress] CA on CA.customerid = C.customerid\ninner join [SalesLT].[Address] A on [2]\nwhere CA.AddressType = 'Main Office'",
     "options": [],
-    "answer": [],
-    "explanation": "The goal is to denormalize the data into a customer dimension with one row per distinct CustomerID, minimizing query processing time and resources. Since each customer is associated with a single SalesRegion and a single CustomerAddress, and all foreign key values are non-null, a left outer join is appropriate to ensure all customers from the Customer table are included, even if there are any unexpected missing addresses (though the problem states each customer has a single address). However, given the non-null foreign key constraint, an inner join could also work, but left outer join is safer and aligns with denormalization to ensure completeness.The join condition should link the Customer table (C) with the CustomerAddress table (CA) using CustomerID, as this ensures each customer ' s address data is included.The join with SalesRegion (SR) on SalesRegionID is already included in the query, and since each customer has a single SalesRegion, it fits the denormalization requirement.The where CA.AddressType = ' Main Office ' filter ensures only the main office address is included, which is a valid constraint for a customer dimension.Thus, the completed T-SQL statement would effectively denormalize the data while minimizing resource use by leveraging the existing relationships and constraints.",
+    "answer": [
+      "left outer join",
+      "A.AddressID = CA.AddressID"
+    ],
+    "explanation": "The goal is to denormalize the data into a customer dimension with one row per distinct CustomerID, minimizing query processing time and resources. Since each customer is associated with a single SalesRegion and a single CustomerAddress, and all foreign key values are non-null, a left outer join is appropriate to ensure all customers from the Customer table are included, even if there are any unexpected missing addresses (though the problem states each customer has a single address). However, given the non-null foreign key constraint, an inner join could also work, but left outer join is safer and aligns with denormalization to ensure completeness.The join condition should link the Customer table (C) with the CustomerAddress table (CA) using CustomerID, as this ensures each customer ' s address data is included.The join with SalesRegion (SR) on SalesRegionID is already included in the query, and since each customer has a single SalesRegion, it fits the denormalization requirement.The where CA.AddressType = ' Main Office ' filter ensures only the main office address is included, which is a valid constraint for a customer dimension.Thus, the completed T-SQL statement would effectively denormalize the data while minimizing resource use by leveraging the existing relationships and constraints.\n\nCORRECTED the previously recorded key ('C.CustomerID = A.CustomerID'), which is impossible against the sheet's own schema: the Address table has no CustomerID column, and the join is between Address and CustomerAddress, so the predicate is A.AddressID = CA.AddressID.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_583_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_585_9cb65f6c51edfe3b.jpg",
@@ -86,7 +89,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -109,18 +113,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Table shows Customer/CustomerAddress/Address/SalesRegion keys. Answer area selects 'left outer join' and 'C.CustomerID = A.CustomerID'.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel. CORRECTED the previously recorded key ('C.CustomerID = A.CustomerID'), which is impossible against the sheet's own schema: the Address table has no CustomerID column, and the join is between Address and CustomerAddress, so the predicate is A.AddressID = CA.AddressID.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "left outer join; join predicate C.CustomerID = A.CustomerID",
       "summary": "Table shows Customer/CustomerAddress/Address/SalesRegion keys. Answer area selects 'left outer join' and 'C.CustomerID = A.CustomerID'.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "left outer join",
+            "text": "left outer join"
+          },
+          {
+            "value": "full outer join",
+            "text": "full outer join"
+          },
+          {
+            "value": "inner join",
+            "text": "inner join"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "A.AddressID = CA.AddressID",
+            "text": "A.AddressID = CA.AddressID"
+          },
+          {
+            "value": "C.AddressID = CA.AddressID",
+            "text": "C.AddressID = CA.AddressID"
+          },
+          {
+            "value": "C.CustomerID = A.CustomerID",
+            "text": "C.CustomerID = A.CustomerID"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_0f7bc6c9000bff7e0be9245c67728acc",
@@ -131,11 +171,15 @@
     "node": "dataflows_gen2",
     "classification_score": 4,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine. How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine. How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.\nlet\n    Source = Sql.Databases(\n        \"server.database.windows.net\"\n    ),\n    Database = Source{[Name = \"db\"]}[Data],\n    Query = [1]. [2](\n        Database,\n        \"SELECT * FROM customer WHERE country IN ('USA', 'UK')\",\n        null,\n        [ [3] = true]\n    )\nin\n    Query",
     "options": [],
-    "answer": [],
+    "answer": [
+      "Table",
+      "NativeQuery",
+      "EnableFolding"
+    ],
     "explanation": "You should complete the code as follows:TableNativeQueryEnableFoldingIn Power Query, using Table before the SQL statement ensures that the result of the SQL query is treated as a table. NativeQuery allows a native database query to be passed through from Power Query to the source database. The EnableFolding option ensures that any subsequent transformations that can be folded will be sent back and executed at the source database (Microsoft SQL Server engine in this case).",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_275_9cb65f6c51edfe3b.jpg",
@@ -145,7 +189,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -168,18 +213,118 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview",
-      "note": "Answer area drags Table and NativeQuery into the query and sets EnableFolding = true.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Table.NativeQuery(..., [EnableFolding = true])",
       "summary": "Answer area drags Table and NativeQuery into the query and sets EnableFolding = true.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "EnableFolding",
+            "text": "EnableFolding"
+          },
+          {
+            "value": "NativeQuery",
+            "text": "NativeQuery"
+          },
+          {
+            "value": "Optimize",
+            "text": "Optimize"
+          },
+          {
+            "value": "Record",
+            "text": "Record"
+          },
+          {
+            "value": "StopFolding",
+            "text": "StopFolding"
+          },
+          {
+            "value": "Table",
+            "text": "Table"
+          },
+          {
+            "value": "Value",
+            "text": "Value"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "EnableFolding",
+            "text": "EnableFolding"
+          },
+          {
+            "value": "NativeQuery",
+            "text": "NativeQuery"
+          },
+          {
+            "value": "Optimize",
+            "text": "Optimize"
+          },
+          {
+            "value": "Record",
+            "text": "Record"
+          },
+          {
+            "value": "StopFolding",
+            "text": "StopFolding"
+          },
+          {
+            "value": "Table",
+            "text": "Table"
+          },
+          {
+            "value": "Value",
+            "text": "Value"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "EnableFolding",
+            "text": "EnableFolding"
+          },
+          {
+            "value": "NativeQuery",
+            "text": "NativeQuery"
+          },
+          {
+            "value": "Optimize",
+            "text": "Optimize"
+          },
+          {
+            "value": "Record",
+            "text": "Record"
+          },
+          {
+            "value": "StopFolding",
+            "text": "StopFolding"
+          },
+          {
+            "value": "Table",
+            "text": "Table"
+          },
+          {
+            "value": "Value",
+            "text": "Value"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_361135c3ba1aeb0b06c9a357dfc4fc43",
@@ -374,11 +519,14 @@
     "node": "eventhouse_kql",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData that stores the following data. You need to create a column named FirstPickupDateTime that will contain the first value of each hour from tpep_pickup_datetime partitioned by payment_type.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData that stores the following data. You need to create a column named FirstPickupDateTime that will contain the first value of each hour from tpep_pickup_datetime partitioned by payment_type.NOTE: Each correct selection is worth one point.\nTaxiData\n| sort by tpep_pickup_datetime asc, payment_type asc\n| extend FirstPickupDateTime = [1](tpep_pickup_datetime, 1h, 0m, payment_type [2] prev(payment_type))",
     "options": [],
-    "answer": [],
+    "answer": [
+      "Row_rank_min",
+      "=="
+    ],
     "explanation": "Comprehensive Detailed ExplanationWe have a KQL table (TaxiData) with columns:VendorIDtpep_pickup_datetime (timestamp)payment_typetotal_amountThe requirement:Create a new column FirstPickupDateTimeIt should contain the first pickup timestamp per hourPartitioning should be done by payment_typeStep 1: Which windowing function?row_cumsum # running cumulative sum (not needed here).row_rank_dense # assigns ranks without gaps, but does not guarantee minimum value only.row_rank_min # gives the first/minimum value in each window partition. # Correct.row_window_session # sessionization of events, not required.So, the correct function is row_rank_min.Step 2: Which comparison operator?We need to select the row where the rank = 1 (the first per partition).So the correct operator is == (equals).Step 3: PartitioningThe KQL query should partition by:bin(tpep_pickup_datetime, 1h) # buckets data into 1-hour windowspayment_type # partitions further by payment typeCompleted KQL QueryTaxiData| sort by tpep_pickup_datetime asc, payment_type asc| extend FirstPickupDateTime = row_rank_min(tpep_pickup_datetime, 1h, 0m, payment_type)| where FirstPickupDateTime == 1This assigns a rank within each 1-hour, per-payment-type window, then keeps the first pickup timestamp.Why This Worksrow_rank_min # ensures we capture the first occurrence in each hour.== # filters only the first row per partition.bin(..., 1h) ensures grouping is by hour.ReferencesKusto row_rank_min() functionKQL window functions",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_100_9cb65f6c51edfe3b.jpg",
@@ -390,7 +538,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -413,18 +562,58 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/real-time-analytics/overview",
-      "note": "KQL answer area selects Row_rank_min, the equality operator, hour bin + payment_type partitioning, and prev(payment_type).",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Row_rank_min; ==; bin(tpep_pickup_datetime, 1h, 0m), payment_type; prev(payment_type)",
       "summary": "KQL answer area selects Row_rank_min, the equality operator, hour bin + payment_type partitioning, and prev(payment_type).",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "Row_rank_min",
+            "text": "Row_rank_min"
+          },
+          {
+            "value": "Row_cumsum",
+            "text": "Row_cumsum"
+          },
+          {
+            "value": "Row_rank_dense",
+            "text": "Row_rank_dense"
+          },
+          {
+            "value": "Row_window_session",
+            "text": "Row_window_session"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "==",
+            "text": "=="
+          },
+          {
+            "value": "<=",
+            "text": "<="
+          },
+          {
+            "value": ">=",
+            "text": ">="
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_6839e62e3e9385c410416c2039c068db",
@@ -435,11 +624,14 @@
     "node": "onelake_catalog",
     "classification_score": 6,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You need to recommend a solution to group the Research division workspaces. What should you include in the recommendation? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You need to recommend a solution to group the Research division workspaces. What should you include in the recommendation? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.\nGrouping method: [1]\nTool: [2]",
     "options": [],
-    "answer": [],
+    "answer": [
+      "Domain",
+      "OneLake data hub"
+    ],
     "explanation": "Comprehensive Detailed ExplanationThe requirement is to logically group the Research division workspaces and support filtering in the OneLake data hub.Why Domain?Microsoft Fabric allows you to assign workspace domains (e.g., Finance, HR, Research).This provides a logical grouping of workspaces within the organization.Domains are the only supported way to enable filtering in OneLake data hub by department.Capacity or tenant grouping would not allow filtering by department in OneLake.Why OneLake data hub?The OneLake data hub is the centralized interface to browse and discover data assets across the organization.With workspace domains configured, users can filter directly in the OneLake data hub by domain (e.g.,\"Research\").The Fabric Admin portal and Entra admin center are used for administration, not for workspace filtering in data discovery.Correct Selection for the HotspotGrouping method: DomainTool: OneLake data hubReferencesWorkspace domains in Microsoft FabricDiscover and filter data in OneLake data hubFinal Answer:Grouping method = DomainTool = OneLake data hub",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_33_9cb65f6c51edfe3b.jpg",
@@ -450,7 +642,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -473,18 +666,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces",
-      "note": "Answer area selects Domain as the grouping method and OneLake data hub as the tool.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Grouping method: Domain; Tool: OneLake data hub",
       "summary": "Answer area selects Domain as the grouping method and OneLake data hub as the tool.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "Domain",
+            "text": "Domain"
+          },
+          {
+            "value": "Capacity",
+            "text": "Capacity"
+          },
+          {
+            "value": "Tenant",
+            "text": "Tenant"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "OneLake data hub",
+            "text": "OneLake data hub"
+          },
+          {
+            "value": "The Fabric Admin portal",
+            "text": "The Fabric Admin portal"
+          },
+          {
+            "value": "The Microsoft Entra admin center",
+            "text": "The Microsoft Entra admin center"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_097c9048da8424a6d013ec9a4d4ecb4a",
@@ -837,11 +1066,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a warehouse named Warehouse1. Warehouse1 contains three schemas named schemaA, schemaB. and schemaC You need to ensure that a user named User1 can truncate tables in schemaA only. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a warehouse named Warehouse1. Warehouse1 contains three schemas named schemaA, schemaB. and schemaC You need to ensure that a user named User1 can truncate tables in schemaA only. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.\nGRANT [1] ON [2] TO User1;",
     "options": [],
-    "answer": [],
+    "answer": [
+      "ALTER",
+      "SCHEMA :: schemaA"
+    ],
     "explanation": "GRANT ALTER ON SCHEMA::schemaA TO User1;The ALTER permission allows a user to modify the schema of an object, and granting ALTER on a schema will allow the user to perform operations like TRUNCATE TABLE on any object within that schema. It is the correct permission to grant to User1 for truncating tables in schemaA.References =GRANT Schema PermissionsPermissions That Can Be Granted on a Schema",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_467_9cb65f6c51edfe3b.jpg",
@@ -852,7 +1084,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -875,18 +1108,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects ALTER and SCHEMA::schemaA.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "GRANT ALTER ON SCHEMA::schemaA TO User1",
       "summary": "Answer area selects ALTER and SCHEMA::schemaA.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "ALTER",
+            "text": "ALTER"
+          },
+          {
+            "value": "CONNECT",
+            "text": "CONNECT"
+          },
+          {
+            "value": "EXECUTE",
+            "text": "EXECUTE"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "SCHEMA :: schemaA",
+            "text": "SCHEMA :: schemaA"
+          },
+          {
+            "value": "DATABASE :: schemaA",
+            "text": "DATABASE :: schemaA"
+          },
+          {
+            "value": "OBJECT :: schemaA",
+            "text": "OBJECT :: schemaA"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_e1a39c1b3bd56d287fb4ac9d3f3695cd",
@@ -1333,11 +1602,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT OrderID, CustomerID,\n    [1](month, OrderDate) AS PeriodDate,\n    DATENAME([2], OrderDate) AS DayName\nFROM Sales.Orders;",
     "options": [],
-    "answer": [],
+    "answer": [
+      "DATEFROMPARTS",
+      "weekday"
+    ],
     "explanation": "For the PeriodDate that returns the first day of the month for OrderDate, you should use DATEFROMPARTS as it allows you to construct a date from its individual components (year, month, day).For the DayName that returns the name of the day for OrderDate, you should use DATENAME with the weekday date part to get the full name of the weekday.The complete SQL query should look like this:SELECT OrderID, CustomerID,DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1) AS PeriodDate,DATENAME(weekday, OrderDate) AS DayNameFROM Sales.OrdersSelect DATEFROMPARTS for the PeriodDate and weekday for the DayName in the answer area.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_521_9cb65f6c51edfe3b.jpg",
@@ -1350,7 +1622,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1373,18 +1646,58 @@
     "verification": {
       "status": "confirmed",
       "source_url": null,
-      "note": "Answer area selects DATEFROMPARTS for PeriodDate and weekday for DayName.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "DATEFROMPARTS(YEAR(OrderDate), MONTH(OrderDate), 1); DATENAME(weekday, OrderDate)",
       "summary": "Answer area selects DATEFROMPARTS for PeriodDate and weekday for DayName.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "DATEFROMPARTS",
+            "text": "DATEFROMPARTS"
+          },
+          {
+            "value": "DATE_BUCKET",
+            "text": "DATE_BUCKET"
+          },
+          {
+            "value": "DATEPART",
+            "text": "DATEPART"
+          },
+          {
+            "value": "DATETRUNC",
+            "text": "DATETRUNC"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "weekday",
+            "text": "weekday"
+          },
+          {
+            "value": "day",
+            "text": "day"
+          },
+          {
+            "value": "dayofyear",
+            "text": "dayofyear"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_d5a73496345dad8cca0f472d4c3809c7",
@@ -2206,12 +2519,15 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a data warehouse that contains the following tables: You have a T-SQL query named Query1 that contains the following statements. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a data warehouse that contains the following tables. You have a T-SQL query named Query1 that contains the following statements. How should you complete the query? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nWITH CUSTOMERBASE AS (\n    SELECT [CustomerID]\n    ,[CustomerName]\n    ,[PostalCode]\n    ,[LastUpdated]\n    ,X = [1] OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC)\n    FROM [LakehousePOC].[dbo].[CustomerChanges]\n)\nSELECT CustomerID, CustomerName, PostalCode, LastUpdated\nFROM CUSTOMERBASE\n[2]",
     "options": [],
-    "answer": [],
-    "explanation": "",
+    "answer": [
+      "ROW_NUMBER()",
+      "WHERE X = 1"
+    ],
+    "explanation": "Answer: ROW_NUMBER() and WHERE X = 1\n\nThe tell: keep the latest row per key → number the rows per key, newest first, then keep only the first of each.\n\nWhy the others are wrong:\n  (A) RANK() / DENSE_RANK() — they give ties the same number, so two rows updated in the same instant would both survive.\n  (B) Keeping the whole result — it returns every version, not the latest per key.\n\nRule to remember: latest-row-per-key = ROW_NUMBER() OVER (PARTITION BY <key> ORDER BY <date> DESC) and keep rows WHERE the row number = 1.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_177_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_178_9cb65f6c51edfe3b.jpg",
@@ -2223,7 +2539,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2246,18 +2563,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": null,
-      "note": "Answer area selects ROW_NUMBER() and WHERE X = 1.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC); WHERE X = 1",
       "summary": "Answer area selects ROW_NUMBER() and WHERE X = 1.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "LAST_VALUE()",
+            "text": "LAST_VALUE()"
+          },
+          {
+            "value": "NTILE()",
+            "text": "NTILE()"
+          },
+          {
+            "value": "ROW_NUMBER()",
+            "text": "ROW_NUMBER()"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "Having Max(LastUpdated) = 1",
+            "text": "Having Max(LastUpdated) = 1"
+          },
+          {
+            "value": "WHERE LastUpdated = Max(LastUpdated)",
+            "text": "WHERE LastUpdated = Max(LastUpdated)"
+          },
+          {
+            "value": "WHERE X = 1",
+            "text": "WHERE X = 1"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_0b6114a78d1076d99749e0b77a83e77b",
@@ -2411,11 +2764,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.\n\nSELECT ProductID,\n    [1] (ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice,\n    [2] (AgentPrice, WholesalePrice, ListPrice) AS TradePrice\nFROM Sales.Products",
     "options": [],
-    "answer": [],
+    "answer": [
+      "GREATEST",
+      "COALESCE"
+    ],
     "explanation": "For the HighestSellingPrice, you should use the GREATEST function to find the highest value from the given price columns. However, T-SQL does not have a GREATEST function as found in some other SQL dialects, so you would typically use a CASE statement or an IIF statement with nested MAX functions. Since neither of those are provided in the options, you should select MAX as a placeholder to indicate the function that would be used to find the highest value if combining multiple MAX functions or a similar logic was available.For the TradePrice, you should use the COALESCE function, which returns the first non-null value in a list.The COALESCE function is the correct choice as it will return AgentPrice if it ' s not null; if AgentPrice is null, it will check WholesalePrice, and if that is also null, it will return ListPrice.The complete code with the correct SQL functions would look like this:SELECT ProductID,MAX(ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice, -- MAX is used as a placeholder COALESCE(AgentPrice, WholesalePrice, ListPrice) AS TradePrice FROM Sales.Products Select MAX for HighestSellingPrice and COALESCE for TradePrice in the answer area.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_126_9cb65f6c51edfe3b.jpg",
@@ -2427,7 +2783,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2450,18 +2807,62 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects GREATEST and COALESCE. T-SQL 2022+ supports GREATEST; the explanation's 'no GREATEST' claim is outdated.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "GREATEST(ListPrice, WholesalePrice, AgentPrice); COALESCE(AgentPrice, WholesalePrice, ListPrice)",
       "summary": "Answer area selects GREATEST and COALESCE. T-SQL 2022+ supports GREATEST; the explanation's 'no GREATEST' claim is outdated.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "GREATEST",
+            "text": "GREATEST"
+          },
+          {
+            "value": "COALESCE",
+            "text": "COALESCE"
+          },
+          {
+            "value": "IIF",
+            "text": "IIF"
+          },
+          {
+            "value": "MAX",
+            "text": "MAX"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "COALESCE",
+            "text": "COALESCE"
+          },
+          {
+            "value": "CHOOSE",
+            "text": "CHOOSE"
+          },
+          {
+            "value": "IIF",
+            "text": "IIF"
+          },
+          {
+            "value": "MAX",
+            "text": "MAX"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
@@ -2472,11 +2873,14 @@
     "node": "t_sql_surface",
     "classification_score": 3,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dho schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dho schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nCREATE PROCEDURE dbo.usp_GetPerson\nAS\n[1]\nSELECT [2] PersonID, FirstName, LastName\nFROM dbo.SignInData\nEND",
     "options": [],
-    "answer": [],
+    "answer": [
+      "BEGIN",
+      "DISTINCT"
+    ],
     "explanation": "Scenario RecapFabric tenant # Workspace1Contains:Lakehouse LH1 (with table signindata in schema dho)Warehouse DW1Task: Create a stored procedure in DW1 that deduplicates rows in signindata.Step 1: Stored procedure structureIn T-SQL, stored procedures begin with:ASBEGIN-- logicENDSo the correct option for the first blank is BEGIN.BEGIN DISTRIBUTED TRANSACTION is not needed because we are not spanning multiple servers or needing distributed transactions.SET is not the right way to start the logic block.Step 2: Deduplication logicTo remove duplicates from signindata, the query should return unique rows.The simplest way is:SELECT DISTINCT PersonID, FirstName, LastNameFROM dho.signindata;Thus the correct choice for the second blank is DISTINCT.GROUP BY could also deduplicate but is less efficient here since no aggregation is requested.TOP 100 PERCENT WITH TIES is irrelevant.Step 3: Final T-SQL stored procedureCREATE PROCEDURE dbo.usp_GetPersonASBEGINSELECT DISTINCT PersonID, FirstName, LastNameFROM dho.signindata;END;Why this is correctBEGIN # correct stored procedure structure.DISTINCT # ensures deduplication of rows from signindata.ReferencesCREATE PROCEDURE (Transact-SQL)DISTINCT (Transact-SQL)",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_201_9cb65f6c51edfe3b.jpg",
@@ -2487,7 +2891,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2510,18 +2915,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects BEGIN and DISTINCT; BEGIN DISTRIBUTED TRANSACTION is unnecessary.",
-      "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
+      "confidence": "medium",
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "BEGIN; SELECT DISTINCT",
       "summary": "Answer area selects BEGIN and DISTINCT; BEGIN DISTRIBUTED TRANSACTION is unnecessary.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "BEGIN",
+            "text": "BEGIN"
+          },
+          {
+            "value": "BEGIN DISTRIBUTED TRANSACTION",
+            "text": "BEGIN DISTRIBUTED TRANSACTION"
+          },
+          {
+            "value": "SET",
+            "text": "SET"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "DISTINCT",
+            "text": "DISTINCT"
+          },
+          {
+            "value": "GROUP BY",
+            "text": "GROUP BY"
+          },
+          {
+            "value": "TOP (100) PERCENT WITH TIES",
+            "text": "TOP (100) PERCENT WITH TIES"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_bb79b93278ac02887efd2deee585bc28",
@@ -3290,11 +3731,14 @@
     "node": "onelake_foundation",
     "classification_score": 3,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage \" !. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storage1 in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage1. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storage1 in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
     "options": [],
-    "answer": [],
+    "answer": [
+      "abfss",
+      "dfs"
+    ],
     "explanation": "When creating a shortcut to an Azure Data Lake Storage Gen2 account in a lakehouse, you should use the abfss (Azure Blob File System Secure) connection string and the dfs (Data Lake File System) endpoint. The abfss is used for secure access to Azure Data Lake Storage, and the dfs endpoint indicates that the Data Lake Storage Gen2 capabilities are to be used.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_402_9cb65f6c51edfe3b.jpg",
@@ -3305,7 +3749,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3328,18 +3773,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/onelake",
-      "note": "Answer area selects abfss and dfs.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Connection: abfss; Endpoint: dfs",
       "summary": "Answer area selects abfss and dfs.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "abfss",
+            "text": "abfss"
+          },
+          {
+            "value": "abfs",
+            "text": "abfs"
+          },
+          {
+            "value": "https",
+            "text": "https"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "dfs",
+            "text": "dfs"
+          },
+          {
+            "value": "blob",
+            "text": "blob"
+          },
+          {
+            "value": "file",
+            "text": "file"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_2f98604b8bb4fc1e0264c30ba763e936",
@@ -3699,11 +4180,14 @@
     "node": "delta_parquet",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains the same eight columns and two additional columns. You create a Spark DataFrame and assign the DataFrame to a variable named df. The DataFrame contains the new data. You need to add the new data to the Delta table to meet the following requirements:* Keep all the existing rows.* Ensure that all the new data is added to the table. How should you complete the code? To answer, select the appropriate options in the answer area.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains the same eight columns and two additional columns. You create a Spark DataFrame and assign the DataFrame to a variable named df. The DataFrame contains the new data. You need to add the new data to the Delta table to meet the following requirements:\n* Keep all the existing rows.\n* Ensure that all the new data is added to the table.\nHow should you complete the code? To answer, select the appropriate options in the answer area.\n\ndf.write.format(\"delta\").mode( [1] ) \\\n.option( [2] ) \\\n.saveAsTable(\"table\")",
     "options": [],
-    "answer": [],
+    "answer": [
+      "append",
+      "\"mergeSchema\",\"true\""
+    ],
     "explanation": "o add new data to the Delta table while meeting the specified requirements:You should use the append mode to ensure that all new data is added to the table without affecting the existing rows.You should set the mergeSchema option to true to allow the schema of the Delta table to be updated with the new columns found in the DataFrame.The completed code would look like this:df.write.format( \" delta \" ).mode( \" append \" )option( \" mergeSchema \" , \" true \" )saveAsTable( \" Lakehouse1.TableName \" )",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_568_9cb65f6c51edfe3b.jpg",
@@ -3714,7 +4198,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3737,18 +4222,66 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake",
-      "note": "Answer area selects append and mergeSchema true.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "mode('append'); option('mergeSchema','true'); saveAsTable('Lakehouse1.TableName')",
       "summary": "Answer area selects append and mergeSchema true.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "append",
+            "text": "append"
+          },
+          {
+            "value": "error",
+            "text": "error"
+          },
+          {
+            "value": "errorifexists",
+            "text": "errorifexists"
+          },
+          {
+            "value": "ignore",
+            "text": "ignore"
+          },
+          {
+            "value": "overwrite",
+            "text": "overwrite"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "\"mergeSchema\",\"true\"",
+            "text": "\"mergeSchema\",\"true\""
+          },
+          {
+            "value": "\"mergeSchema\",\"false\"",
+            "text": "\"mergeSchema\",\"false\""
+          },
+          {
+            "value": "\"overwriteSchema\",\"false\"",
+            "text": "\"overwriteSchema\",\"false\""
+          },
+          {
+            "value": "\"overwriteSchema\",\"true\"",
+            "text": "\"overwriteSchema\",\"true\""
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_88e3553df5d4a157f8bdfe2a98850211",
@@ -3900,12 +4433,16 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\nSELECT [1]\ncompany AS TaxiCompany,\nsum(passengerCount) AS TotalPassengers,\nsum(tripDistance) TotalDistance\nFROM [Warehouse1].[dbo].[TaxiTrips]\n[2]\n[3] DESC;\n\nNOTE: Each correct selection is worth one point.",
     "options": [],
-    "answer": [],
-    "explanation": "",
+    "answer": [
+      "Top (3)",
+      "GROUP BY company",
+      "ORDER BY sum(tripDistance)"
+    ],
+    "explanation": "\n\nBlank 3's option set is partially legible in the exhibit; its two distractors are read literally and the selected value (ORDER BY sum(tripDistance)) is literal from the final statement. Marked medium confidence.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_491_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_493_9cb65f6c51edfe3b.jpg",
@@ -3916,7 +4453,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3939,18 +4477,70 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects Top (3), GROUP BY company, and ORDER BY sum(tripDistance) DESC.",
-      "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel. Blank 3's option set is partially legible in the exhibit; its two distractors are read literally and the selected value (ORDER BY sum(tripDistance)) is literal from the final statement. Marked medium confidence.",
+      "confidence": "medium",
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "TOP (3); GROUP BY company; ORDER BY SUM(tripDistance) DESC",
       "summary": "Answer area selects Top (3), GROUP BY company, and ORDER BY sum(tripDistance) DESC.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "FETCH NEXT 3 ROWS ONLY",
+            "text": "FETCH NEXT 3 ROWS ONLY"
+          },
+          {
+            "value": "Limit (3)",
+            "text": "Limit (3)"
+          },
+          {
+            "value": "Top (3)",
+            "text": "Top (3)"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "GROUP BY company",
+            "text": "GROUP BY company"
+          },
+          {
+            "value": "GROUP BY TaxiCompany",
+            "text": "GROUP BY TaxiCompany"
+          },
+          {
+            "value": "ORDER BY tripDistance",
+            "text": "ORDER BY tripDistance"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "GROUP BY sum(tripDistance)",
+            "text": "GROUP BY sum(tripDistance)"
+          },
+          {
+            "value": "ORDER BY tripDistance",
+            "text": "ORDER BY tripDistance"
+          },
+          {
+            "value": "ORDER BY sum(tripDistance)",
+            "text": "ORDER BY sum(tripDistance)"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_d21380a8f7fd19490f4f236ab07d000a",
@@ -3961,11 +4551,24 @@
     "node": "spark_notebooks",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
+    "type": "yes_no_table",
+    "gradeable": true,
     "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1,2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
-    "options": [],
-    "answer": [],
+    "options": [
+      {
+        "value": "Yes",
+        "text": "Yes"
+      },
+      {
+        "value": "No",
+        "text": "No"
+      }
+    ],
+    "answer": [
+      "Yes",
+      "No",
+      "Yes"
+    ],
     "explanation": "The Spark engine will read only the ' SalesOrderNumber ' , ' OrderDate ' , ' CustomerName ' , ' UnitPrice ' columns from Sales_raw.csv. - Yes Removing the partition will reduce the execution time of the query. - No Adding inferSchema= ' true ' to the options will increase the execution time of the query. - Yes The code specifies the selection of certain columns, which means only those columns will be read into the DataFrame. Partitions in Spark are a way to optimize the execution of queries by organizing the data into parts that can be processed in parallel. Removing the partition could potentially increase the execution time because Spark would no longer be able to process the data in parallel efficiently. The inferSchema option allows Spark to automatically detect the column data types, which can increase the execution time of the initial read operation because it requires Spark to read through the data to infer the schema.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_576_9cb65f6c51edfe3b.jpg",
@@ -3977,7 +4580,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4000,18 +4604,25 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook",
-      "note": "The select reads only the four named columns (Yes); removing partitionBy does not reduce time (No); inferSchema adds a scan (Yes).",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Yes; No; Yes",
       "summary": "The select reads only the four named columns (Yes); removing partitionBy does not reduce time (No); inferSchema adds a scan (Yes).",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "rows": [
+      "The Spark engine will read only the 'SalesOrderNumber','OrderDate','CustomerName', 'UnitPrice' columns from Sales_raw.csv.",
+      "Removing the partition will reduce the execution time of the query.",
+      "Adding inferSchema='true' to the options will increase the execution time of the query."
+    ]
   },
   {
     "id": "q_c21dc961daa4ef6376463bb488a58c33",
@@ -4091,11 +4702,14 @@
     "node": "dataflows_gen2",
     "classification_score": 4,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains two lakehouses. You are building a dataflow that will combine data from the lakehouses. The applied steps from one of the queries in the dataflow is shown in the following exhibit. Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic. NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains two lakehouses. You are building a dataflow that will combine data from the lakehouses. The applied steps from one of the queries in the dataflow is shown in the following exhibit. Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\n\n[1] of the transformation steps in the query will fold.\n\nThe Added custom step will be performed in [2].\n\nNOTE: Each correct selection is worth one point.",
     "options": [],
-    "answer": [],
+    "answer": [
+      "Some",
+      "the Microsoft Power Query engine"
+    ],
     "explanation": "Folding in Power Query refers to operations that can be translated into source queries. In this case, \" some \" of the steps can be folded, which means that some transformations will be executed at the data source level. The steps that cannot be folded will be executed within the Power Query engine. Custom steps, especially those that are not standard query operations, are usually executed within Power Query engine rather than being pushed down to the source system.References =Query folding in Power QueryPower Query M formula language",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_382_9cb65f6c51edfe3b.jpg",
@@ -4107,7 +4721,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4130,18 +4745,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview",
-      "note": "Answer area selects Some folding and the Power Query engine for the custom step.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Some; the Microsoft Power Query engine",
       "summary": "Answer area selects Some folding and the Power Query engine for the custom step.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "Some",
+            "text": "Some"
+          },
+          {
+            "value": "All",
+            "text": "All"
+          },
+          {
+            "value": "None",
+            "text": "None"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "the Microsoft Power Query engine",
+            "text": "the Microsoft Power Query engine"
+          },
+          {
+            "value": "each lakehouse's query engine",
+            "text": "each lakehouse's query engine"
+          },
+          {
+            "value": "the source lakehouse query engine",
+            "text": "the source lakehouse query engine"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_eaaff441d3707d6334628f07e03d604d",
@@ -4400,12 +5051,34 @@
     "node": "dataflows_gen2",
     "classification_score": 4,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
+    "type": "build-list",
+    "gradeable": true,
     "stem": "You have a Fabric workspace that contains a Dataflow Gen2 query. The query returns the following data. You need to filter the results to ensure that only the latest version of each customer ' s record is retained. The solution must ensure that no new columns are loaded to the semantic model. Which four actions should you perform in sequence in Power Query Editor? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
-    "options": [],
-    "answer": [],
-    "explanation": "Comprehensive Detailed ExplanationWe have a table with:CustomerID # unique IDCustomerName # customer's nameVersionDate # timestamp representing version historyThe requirement:Keep only the latest record per customer.Ensure no new technical columns (like max version date) remain in the semantic model.Step 1: Identify latest version per customerWe need to determine the latest VersionDate for each CustomerID.Use Group By CustomerID and calculate Max of VersionDate.This creates a mapping of CustomerID # latest VersionDate.Step 2: Filter to keep only latest recordsJoin or filter original data so that only rows with VersionDate = Max(VersionDate) are retained.This ensures that only the most recent record is kept per customer.Step 3: Remove the helper columnThe column holding Max VersionDate is only needed for filtering.It must be removed because the requirement is that no new columns are loaded to the semantic model.Step 4: Remove duplicatesAs a final safeguard, remove duplicates by CustomerID, ensuring that each customer appears only once.Final Ordered ActionsGroup by CustomerID and calculate the max version date per customer ID.Filter the query where the version date value equals the max version date value.Remove the max version date column.Remove duplicates based on CustomerID.",
+    "options": [
+      {
+        "value": "Group by CustomerID and calculate the max version date per customer ID.",
+        "text": "Group by CustomerID and calculate the max version date per customer ID."
+      },
+      {
+        "value": "Filter the query where the version date value equals the max version date value.",
+        "text": "Filter the query where the version date value equals the max version date value."
+      },
+      {
+        "value": "Remove duplicates based on CustomerID.",
+        "text": "Remove duplicates based on CustomerID."
+      },
+      {
+        "value": "Remove the max version date column.",
+        "text": "Remove the max version date column."
+      }
+    ],
+    "answer": [
+      "Group by CustomerID and calculate the max version date per customer ID.",
+      "Filter the query where the version date value equals the max version date value.",
+      "Remove duplicates based on CustomerID.",
+      "Remove the max version date column."
+    ],
+    "explanation": "Comprehensive Detailed ExplanationWe have a table with:CustomerID # unique IDCustomerName # customer's nameVersionDate # timestamp representing version historyThe requirement:Keep only the latest record per customer.Ensure no new technical columns (like max version date) remain in the semantic model.Step 1: Identify latest version per customerWe need to determine the latest VersionDate for each CustomerID.Use Group By CustomerID and calculate Max of VersionDate.This creates a mapping of CustomerID # latest VersionDate.Step 2: Filter to keep only latest recordsJoin or filter original data so that only rows with VersionDate = Max(VersionDate) are retained.This ensures that only the most recent record is kept per customer.Step 3: Remove the helper columnThe column holding Max VersionDate is only needed for filtering.It must be removed because the requirement is that no new columns are loaded to the semantic model.Step 4: Remove duplicatesAs a final safeguard, remove duplicates by CustomerID, ensuring that each customer appears only once.Final Ordered ActionsGroup by CustomerID and calculate the max version date per customer ID.Filter the query where the version date value equals the max version date value.Remove the max version date column.Remove duplicates based on CustomerID.\n\nTwo of the offered actions are never used: \"Expand the All Rows detail column.\" and \"Group by CustomerID, use the All Rows operation, and calculate the max version date per customer ID.\".",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_443_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_444_9cb65f6c51edfe3b.jpg",
@@ -4416,7 +5089,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4439,17 +5113,19 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview",
-      "note": "Answer area order matches that sequence.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Group by CustomerID + max version date; filter version date = max; remove duplicates by CustomerID; remove max version date column",
       "summary": "Answer area order matches that sequence.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
     }
   },
   {
@@ -4533,12 +5209,15 @@
     "node": "star_schema_dimensional",
     "classification_score": 6,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehousel for a sales dataset. Lakehousel will contain the following tables:* Sales: Contains sales transactions* Stores: Contains a unique list of store names and locations* Loyalty: Contains a list of customers and their preferred stores* Customers: Contains a unique list of customer names and addresses* Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehousel. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehousel for a sales dataset. Lakehousel will contain the following tables:* Sales: Contains sales transactions* Stores: Contains a unique list of store names and locations* Loyalty: Contains a list of customers and their preferred stores* Customers: Contains a unique list of customer names and addresses* Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehousel. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.\n\nFact table: [1]\nRelationship: [2]\n\nNOTE: Each correct selection is worth one point.",
     "options": [],
-    "answer": [],
-    "explanation": "",
+    "answer": [
+      "Sales",
+      "Many-to-one"
+    ],
+    "explanation": "Answer: Fact table = Sales; relationship = Many-to-one\n\nThe tell: which table holds the transactions, and how it relates to a dimension → the fact table (Sales) joins to a dimension many-to-one (many fact rows to one dimension row).\n\nWhy the others are wrong:\n  (A) A dimension as the fact table — Stores/Customers describe entities, they do not hold the transactions.\n  (B) One-to-many — the direction is backwards: it is the fact side that is the 'many'.\n\nRule to remember: a star schema puts the transactions in the fact table, and the fact relates to each dimension many-to-one.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_56_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_58_9cb65f6c51edfe3b.jpg",
@@ -4548,7 +5227,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4571,18 +5251,58 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
-      "note": "Answer area selects Sales and Many-to-one.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Fact table: Sales; relationship: Many-to-one",
       "summary": "Answer area selects Sales and Many-to-one.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "Customers",
+            "text": "Customers"
+          },
+          {
+            "value": "Products",
+            "text": "Products"
+          },
+          {
+            "value": "Sales",
+            "text": "Sales"
+          },
+          {
+            "value": "Stores",
+            "text": "Stores"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "Many-to-one",
+            "text": "Many-to-one"
+          },
+          {
+            "value": "One-to-one",
+            "text": "One-to-one"
+          },
+          {
+            "value": "One-to-many",
+            "text": "One-to-many"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_cc52c209ee84d4f8309105cac060371f",
@@ -4593,11 +5313,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1 and a warehouse named Warehouse1. You need to create a new table in Warehouse1 named POSCustomers by querying the customer table in Lakehouse1. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1 and a warehouse named Warehouse1. You need to create a new table in Warehouse1 named POSCustomers by querying the customer table in Lakehouse1. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\n[1]\nDISTINCT customerid,\ncustomer,\npostalcode,\ncategory\n[2]\n\nNOTE: Each correct selection is worth one point.",
     "options": [],
-    "answer": [],
+    "answer": [
+      "CREATE TABLE dbo.POSCustomers AS SELECT",
+      "FROM lakehouse1.dbo.customer"
+    ],
     "explanation": "Step 1 - Creating the new table from a queryTo create a table in a SQL warehouse using a query, the correct syntax is:CREATE TABLE < table_name > AS SELECT ...So we must select:CREATE TABLE dbo.POSCustomers AS SELECTStep 2 - Selecting the source tableSince the data source is the Lakehouse1 table Customer, the fully qualified name is:lakehouse1.dbo.CustomerFinal Answer:CREATE TABLE dbo.POSCustomers AS SELECTpostalcode,categoryFROM lakehouse1.dbo.Customer;References:CREATE TABLE AS SELECT (CTAS) in Fabric WarehouseFabric Lakehouse and Warehouse interoperability",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_239_9cb65f6c51edfe3b.jpg",
@@ -4608,7 +5331,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4631,18 +5355,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects CTAS and the lakehouse1.dbo.customer source.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "CREATE TABLE dbo.POSCustomers AS SELECT ... FROM lakehouse1.dbo.customer",
       "summary": "Answer area selects CTAS and the lakehouse1.dbo.customer source.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "CREATE TABLE dbo.POSCustomers AS SELECT",
+            "text": "CREATE TABLE dbo.POSCustomers AS SELECT"
+          },
+          {
+            "value": "CREATE TABLE dbo.POSCustomers",
+            "text": "CREATE TABLE dbo.POSCustomers"
+          },
+          {
+            "value": "CREATE TABLE dbo.POSCustomers AS CLONE OF",
+            "text": "CREATE TABLE dbo.POSCustomers AS CLONE OF"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "FROM lakehouse1.dbo.customer",
+            "text": "FROM lakehouse1.dbo.customer"
+          },
+          {
+            "value": "FROM dbo.Customer",
+            "text": "FROM dbo.Customer"
+          },
+          {
+            "value": "FROM dbo.POSCustomers",
+            "text": "FROM dbo.POSCustomers"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_eb425dd303a025c35fd96884da4b2ed1",
@@ -5518,11 +6278,24 @@
     "node": "star_schema_dimensional",
     "classification_score": 4,
     "classification_overridden": false,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
-    "options": [],
-    "answer": [],
+    "type": "yes_no_table",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.\n\nSELECT e.[WWI Employee ID],\n       e.Employee,\n       e.[Preferred Name],\n       gdr.[WWI Employee ID] AS [Direct Report ID],\n       gdr.Employee AS [Direct Report]\nFROM Dimension.Employee AS e\nOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
+    "options": [
+      {
+        "value": "Yes",
+        "text": "Yes"
+      },
+      {
+        "value": "No",
+        "text": "No"
+      }
+    ],
+    "answer": [
+      "No",
+      "No",
+      "Yes"
+    ],
     "explanation": "We are analyzing the query:SELECT e.[WWI Employee ID],e.Employee,e.[Preferred Name],gdr.[WWI Employee ID] AS [Direct Report ID] ,gdr.Employee AS [Direct Report]FROM Dimension.Employee AS eOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;Key concepts:APPLY operator: Used to join a table with a table-valued function.OUTER APPLY ensures all rows from the left (Employee) are returned, even if the function returns no rows (similar to LEFT JOIN).Table-valued function (TVF): Returns a set of rows (unlike scalar functions, which return a single value).The function executes once per row from the left table, not once for the whole query.Evaluating each statement:\" Dimension.GetDirectReports is a scalar T-SQL function. \"No # It must be a table-valued function, because OUTER APPLY requires a table expression.\" The Dimension.GetDirectReports function will run only once when the query runs. \" No # With APPLY, the function runs for each row of Dimension.Employee.\" The output rows will include at least one row for each row in the Dimension.Employee table. \" Yes # Because of OUTER APPLY, every employee row is included, even if there are no direct reports (in that case, the columns from gdr will be NULL).Final Answer:Scalar function # NoRuns once per query # NoAt least one row per Employee # YesReferences:APPLY operator in T-SQLTable-valued functions",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_284_9cb65f6c51edfe3b.jpg",
@@ -5534,7 +6307,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5557,18 +6331,25 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
-      "note": "OUTER APPLY uses a table-valued function (No scalar), it runs per left row (No once), and every employee yields at least one output row (Yes).",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "No; No; Yes",
       "summary": "OUTER APPLY uses a table-valued function (No scalar), it runs per left row (No once), and every employee yields at least one output row (Yes).",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "rows": [
+      "Dimension.GetDirectReports is a scalar T-SQL function.",
+      "The Dimension.GetDirectReports function will run only once when the query runs.",
+      "The output rows will include at least one row for each row in the Dimension.Employee table."
+    ]
   },
   {
     "id": "q_912a541a40e217211bc33357c4633640",
@@ -5639,11 +6420,15 @@
     "node": "spark_notebooks",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements:* Add a column named pickupDate that will contain only the date portion of pickupDateTime.* Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.\n\ndf = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\")\ndf2 = [1](\"pickupDate\",df['tpepPickupDateTime'] [2] \\\n[3]",
     "options": [],
-    "answer": [],
+    "answer": [
+      "df.withColumn",
+      ".cast('date')",
+      ".filter(\"fareAmount > 0 AND fareAmount < 100\")"
+    ],
     "explanation": "Add the pickupDate column: .withColumn( \" pickupDate \" , df[ \" pickupDateTime \" ].cast( \" date \" )) Filter the DataFrame: .filter( \" fareAmount > 0 AND fareAmount < 100 \" ) In PySpark, you can add a new column to a DataFrame using the .withColumn method, where the first argument is the new column name and the second argument is the expression to generate the content of the new column. Here, we use the .cast( \" date \" ) function to extract only the date part from a timestamp. To filter the DataFrame, you use the .filter method with a condition that selects rows where fareAmount is greater than0 and less than 100, thus ensuring only positive values less than 100 are included.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_73_9cb65f6c51edfe3b.jpg",
@@ -5655,7 +6440,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5678,18 +6464,82 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook",
-      "note": "Answer area selects withColumn + cast('date') and the combined fareAmount filter.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": ".withColumn('pickupDate', df['tpepPickupDateTime'].cast('date')); .filter('fareAmount > 0 AND fareAmount < 100')",
       "summary": "Answer area selects withColumn + cast('date') and the combined fareAmount filter.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "df.withColumn",
+            "text": "df.withColumn"
+          },
+          {
+            "value": "df.columns",
+            "text": "df.columns"
+          },
+          {
+            "value": "df.select",
+            "text": "df.select"
+          },
+          {
+            "value": "df.withColumnsRenamed",
+            "text": "df.withColumnsRenamed"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": ".cast('date')",
+            "text": ".cast('date')"
+          },
+          {
+            "value": ".alias('date')",
+            "text": ".alias('date')"
+          },
+          {
+            "value": ".cast('pickupDate')",
+            "text": ".cast('pickupDate')"
+          },
+          {
+            "value": ".getfield('date')",
+            "text": ".getfield('date')"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": ".filter(\"fareAmount > 0 AND fareAmount < 100\")",
+            "text": ".filter(\"fareAmount > 0 AND fareAmount < 100\")"
+          },
+          {
+            "value": ".filter(col(\"fareAmount\").contains(\"1..100\"))",
+            "text": ".filter(col(\"fareAmount\").contains(\"1..100\"))"
+          },
+          {
+            "value": ".when(df.fareAmount > 0 AND fareAmount < 100)",
+            "text": ".when(df.fareAmount > 0 AND fareAmount < 100)"
+          },
+          {
+            "value": ".where(df.fareAmount.isin([1,100]))",
+            "text": ".where(df.fareAmount.isin([1,100]))"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_91b508cca82c755e5285432e21ff2204",
@@ -6151,11 +7001,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSelect d.IsHoliday,\n[1] as MilesPerTrip\nfrom dbo.Trips t\ninner join dbo.Date d on t.dateID = d.DateID\n[2] d.IsHoliday",
     "options": [],
-    "answer": [],
+    "answer": [
+      "(sum(t.tripDistance)/count(t.tripID))",
+      "group by"
+    ],
     "explanation": "Comprehensive Detailed ExplanationStep 1: RequirementWe need to compare the average miles per trip for:Statutory holidays (when IsHoliday = 1)Non-statutory holidays (when IsHoliday = 0)Step 2: Formula for average miles per tripAverage miles per trip = total miles ÷ number of tripsTotal miles # SUM(t.tripDistance)Number of trips # COUNT(t.tripID)So the calculation is:(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTripStep 3: GroupingWe need a comparison by holiday status.So we must group the results by:GROUP BY d.IsHolidayThis ensures we get two rows: one for IsHoliday = 1 and one for IsHoliday = 0.Step 4: Final QuerySELECTd.IsHoliday,(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTripFROM DimDate dINNER JOIN Trips t ON d.DateID = t.DateIDGROUP BY d.IsHoliday;Why This is CorrectThe formula ensures average miles per trip.Grouping ensures comparison between holidays vs non-holidays.Efficient aggregation, minimal computation.ReferencesAggregate functions in T-SQLGROUP BY clause",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_361_9cb65f6c51edfe3b.jpg",
@@ -6168,7 +7021,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6191,18 +7045,54 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects the distance/count expression and GROUP BY d.IsHoliday.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "(SUM(t.tripDistance) / COUNT(t.tripID)) AS MilesPerTrip; GROUP BY d.IsHoliday",
       "summary": "Answer area selects the distance/count expression and GROUP BY d.IsHoliday.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "(sum(t.tripDistance)/count(t.tripID))",
+            "text": "(sum(t.tripDistance)/count(t.tripID))"
+          },
+          {
+            "value": "(count(t.tripID)/sum(t.tripDistance))",
+            "text": "(count(t.tripID)/sum(t.tripDistance))"
+          },
+          {
+            "value": "Sum(t.tripDistance/t.tripID)",
+            "text": "Sum(t.tripDistance/t.tripID)"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "group by",
+            "text": "group by"
+          },
+          {
+            "value": "order by",
+            "text": "order by"
+          },
+          {
+            "value": "where",
+            "text": "where"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_54e403d735ab5bc080e5b0c023da922b",
@@ -6343,11 +7233,33 @@
     "node": "pipelines_copy_activity",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You are implementing a medallion architecture in a single Fabric workspace. You have a lakehouse that contains the Bronze and Silver layers and a warehouse that contains the Gold layer. You create the items required to populate the layers as shown in the following table. You need to ensure that the layers are populated daily in sequential order such that Silver is populated only after Bronze is complete, and Gold is populated only after Silver is complete. The solution must minimize development effort and complexity. What should you use to execute each set of items? To answer, drag the appropriate options to the correct items. Each option may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content NOTE: Each correct selection is worth one point.",
-    "options": [],
-    "answer": [],
+    "type": "drag-drop",
+    "gradeable": true,
+    "stem": "You are implementing a medallion architecture in a single Fabric workspace. You have a lakehouse that contains the Bronze and Silver layers and a warehouse that contains the Gold layer. You create the items required to populate the layers as shown in the following table. You need to ensure that the layers are populated daily in sequential order such that Silver is populated only after Bronze is complete, and Gold is populated only after Silver is complete. The solution must minimize development effort and complexity. What should you use to execute each set of items? To answer, drag the appropriate options to the correct items. Each option may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content NOTE: Each correct selection is worth one point.\n\nLayer | Data integration tool\nBronze | Pipelines with Copy activities\nSilver | Dataflows\nGold | Stored procedures",
+    "options": [
+      {
+        "value": "Orchestration pipeline",
+        "text": "Orchestration pipeline"
+      },
+      {
+        "value": "Bronze layer",
+        "text": "Bronze layer"
+      },
+      {
+        "value": "Silver layer",
+        "text": "Silver layer"
+      },
+      {
+        "value": "Gold layer",
+        "text": "Gold layer"
+      }
+    ],
+    "answer": [
+      "An invoke pipeline activity",
+      "A pipeline Copy activity",
+      "A pipeline Dataflow activity",
+      "A pipeline Stored procedure activity"
+    ],
     "explanation": "To execute each set of items in sequential order with minimized development effort and complexity, you should use the following options:Orchestration pipeline: Use a pipeline with an Invoke pipeline activity. This allows for orchestrating and scheduling the execution of other pipelines, ensuring they run in the correct sequence.Bronze layer: Implement a pipeline Copy activity. This aligns with the table indicating that the Bronze layer uses pipelines with Copy activities for data integration.Silver layer: Implement a pipeline Dataflow activity. The table specifies that Dataflows are used for the Silver layer.Gold layer: Implement a pipeline Stored procedure activity. Stored procedures are specified for the Gold layer according to the table.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_324_9cb65f6c51edfe3b.jpg",
@@ -6358,7 +7270,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6381,18 +7294,46 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipelines-overview",
-      "note": "Answer area maps each layer to its execution method.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "Orchestration: Invoke pipeline; Bronze: Copy activity; Silver: Dataflow activity; Gold: Stored procedure activity",
       "summary": "Answer area maps each layer to its execution method.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "targets": [
+      {
+        "value": "A pipeline Copy activity",
+        "text": "A pipeline Copy activity"
+      },
+      {
+        "value": "A pipeline Dataflow activity",
+        "text": "A pipeline Dataflow activity"
+      },
+      {
+        "value": "A pipeline Stored procedure activity",
+        "text": "A pipeline Stored procedure activity"
+      },
+      {
+        "value": "A schedule",
+        "text": "A schedule"
+      },
+      {
+        "value": "A Spark job definition",
+        "text": "A Spark job definition"
+      },
+      {
+        "value": "An invoke pipeline activity",
+        "text": "An invoke pipeline activity"
+      }
+    ]
   },
   {
     "id": "q_54952c00b4c7e3b7424eea00a60439a6",
@@ -6403,11 +7344,14 @@
     "node": "t_sql_surface",
     "classification_score": 99,
     "classification_overridden": true,
-    "type": "interactive",
-    "gradeable": false,
-    "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "type": "dropdown",
+    "gradeable": true,
+    "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT [1](SO.ModifiedDate) AS OrderDate,\nP.Name AS ProductName,\nSUM(SO.OrderQty) AS OrderQty\nFROM [dbo].[SalesOrderDetail] SO\nINNER JOIN [dbo].[Product] P\nON P.ProductID = SO.ProductID\nGROUP BY\n[2]\nORDER BY OrderDate",
     "options": [],
-    "answer": [],
+    "answer": [
+      "YEAR",
+      "ROLLUP(YEAR(SO.ModifiedDate), P.Name)"
+    ],
     "explanation": "Comprehensive Detailed ExplanationWe need to write a query that summarizes order quantities by year and product, and also include the yearly total for all products in each row.Step 1: What the query needsExtract the year from SalesOrderDetail.ModifiedDate.Join with the Product table to get the product name.Aggregate with SUM(OrderQty).Return grouped data by year and product, with an additional subtotal row per year (all products combined).Step 2: Evaluate the SELECT ClauseWe must extract the year using:YEAR(so.ModifiedDate) AS OrderDateThis converts the ModifiedDate column into a year value for grouping.Step 3: Evaluate the GROUP BY optionsCUBE(YEAR, P.Name) # Produces all combinations of year totals, product totals, and grand totals. Too many combinations, not required.GROUPING SETS # Could achieve the result but requires explicitly listing the sets. Less direct.ROLLUP(YEAR, P.Name) # Produces grouping by (Year, Product) and then a subtotal per Year. Exactly what is required.YEAR only # Would group only by year, losing per-product breakdown.Correct: ROLLUP(YEAR(so.ModifiedDate), P.Name)Step 4: Completed QuerySELECTYEAR(so.ModifiedDate) AS OrderDate,p.Name,SUM(so.OrderQty) AS OrderQtyFROM dbo.SalesOrderDetail soINNER JOIN dbo.Product pON p.ProductID = so.ProductIDGROUP BY ROLLUP(YEAR(so.ModifiedDate), p.Name);Why This WorksYEAR(so.ModifiedDate) extracts year for grouping.ROLLUP(YEAR, P.Name) provides both product-level totals and yearly subtotals.Ensures the requirement: \"include the yearly sum of order quantities for all the products in each row.\" References GROUP BY ROLLUP in T-SQL Aggregate functions in Microsoft Fabric warehouses",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_91_9cb65f6c51edfe3b.jpg",
@@ -6419,7 +7363,8 @@
       "has_images",
       "needs_vision",
       "interactive_item",
-      "explanation_noise"
+      "explanation_noise",
+      "reconstructed_from_vision"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6442,18 +7387,58 @@
     "verification": {
       "status": "confirmed",
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/t-sql-surface",
-      "note": "Answer area selects YEAR and ROLLUP for the yearly subtotal.",
+      "note": "Answer area rebuilt from the item's exhibit contact sheet by a vision pass (2026-12-03); the key is the final-state selection shown in the sheet's last panel.",
       "confidence": "high",
-      "checked_at": "2026-10-21T14:15:21.392Z",
-      "pass": "vision"
+      "checked_at": "2026-12-03T13:33:34.752Z",
+      "pass": "vision-key-recovery"
     },
     "vision": {
       "status": "confirmed",
       "answer_text": "YEAR(SO.ModifiedDate); ROLLUP(YEAR(SO.ModifiedDate), P.Name)",
       "summary": "Answer area selects YEAR and ROLLUP for the yearly subtotal.",
-      "reconstructed_options": false,
-      "checked_at": "2026-10-21T14:15:21.392Z"
-    }
+      "reconstructed_options": true,
+      "checked_at": "2026-10-21T14:15:21.392Z",
+      "source": "sheet contact sheet",
+      "at": "2026-12-03T13:33:34.752Z"
+    },
+    "blanks": [
+      {
+        "options": [
+          {
+            "value": "YEAR",
+            "text": "YEAR"
+          },
+          {
+            "value": "CAST",
+            "text": "CAST"
+          },
+          {
+            "value": "CONVERT",
+            "text": "CONVERT"
+          }
+        ]
+      },
+      {
+        "options": [
+          {
+            "value": "ROLLUP(YEAR(SO.ModifiedDate), P.Name)",
+            "text": "ROLLUP(YEAR(SO.ModifiedDate), P.Name)"
+          },
+          {
+            "value": "CUBE(YEAR(SO.ModifiedDate), P.Name)",
+            "text": "CUBE(YEAR(SO.ModifiedDate), P.Name)"
+          },
+          {
+            "value": "GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate)))",
+            "text": "GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate)))"
+          },
+          {
+            "value": "YEAR(SO.ModifiedDate), P.Name",
+            "text": "YEAR(SO.ModifiedDate), P.Name"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "q_72be8ba00e9fbe5b920f1fd65f99ed0e",

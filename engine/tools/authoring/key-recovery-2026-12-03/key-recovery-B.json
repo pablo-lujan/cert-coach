@@ -1,0 +1,164 @@
+[
+  {
+    "id": "q_e2ed42da033c55639bd92d59588a05e7",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT OrderID, CustomerID,\n    [1](month, OrderDate) AS PeriodDate,\n    DATENAME([2], OrderDate) AS DayName\nFROM Sales.Orders;",
+    "blanks": [
+      [
+        {"value": "DATEFROMPARTS", "text": "DATEFROMPARTS"},
+        {"value": "DATE_BUCKET", "text": "DATE_BUCKET"},
+        {"value": "DATEPART", "text": "DATEPART"},
+        {"value": "DATETRUNC", "text": "DATETRUNC"}
+      ],
+      [
+        {"value": "weekday", "text": "weekday"},
+        {"value": "day", "text": "day"},
+        {"value": "dayofyear", "text": "dayofyear"}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["DATEFROMPARTS", "weekday"],
+    "see_exhibit": "Final-state exhibit: 'SELECT OrderID, CustomerID, DATEFROMPARTS (month, OrderDate) AS PeriodDate, DATENAME( weekday , OrderDate) AS DayName FROM Sales.Orders;'. Open dropdown #1 options: DATEFROMPARTS / DATE_BUCKET / DATEPART / DATETRUNC. Open dropdown #2 options: weekday / day / dayofyear.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Both selects are unambiguous and agree with answer_text (DATEFROMPARTS..., DATENAME(weekday,...)) and the note. The fixed argument text after [1] renders as '(month, OrderDate)' in the exhibit (slightly odd for DATEFROMPARTS, and partially obscured by the watermark) but it does not affect the answer values. Duplicate 'DATEFROMPARTS'/'weekday' entries seen in OCR are the selected-value echo above each open list; deduped to the distinct choices."
+  },
+  {
+    "id": "q_79b30101faf0857faf4421d5ffc26734",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a data warehouse that contains the following tables. You have a T-SQL query named Query1 that contains the following statements. How should you complete the query? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nWITH CUSTOMERBASE AS (\n    SELECT [CustomerID]\n    ,[CustomerName]\n    ,[PostalCode]\n    ,[LastUpdated]\n    ,X = [1] OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC)\n    FROM [LakehousePOC].[dbo].[CustomerChanges]\n)\nSELECT CustomerID, CustomerName, PostalCode, LastUpdated\nFROM CUSTOMERBASE\n[2]",
+    "blanks": [
+      [
+        {"value": "LAST_VALUE()", "text": "LAST_VALUE()"},
+        {"value": "NTILE()", "text": "NTILE()"},
+        {"value": "ROW_NUMBER()", "text": "ROW_NUMBER()"}
+      ],
+      [
+        {"value": "Having Max(LastUpdated) = 1", "text": "Having Max(LastUpdated) = 1"},
+        {"value": "WHERE LastUpdated = Max(LastUpdated)", "text": "WHERE LastUpdated = Max(LastUpdated)"},
+        {"value": "WHERE X = 1", "text": "WHERE X = 1"}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["ROW_NUMBER()", "WHERE X = 1"],
+    "see_exhibit": "Final-state exhibit: 'WITH CUSTOMERBASE AS ( SELECT [CustomerID], [CustomerName], [PostalCode], [LastUpdated], X = ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC) FROM [LakehousePOC].[dbo].[CustomerChanges] ) SELECT CustomerID, CustomerName, PostalCode, LastUpdated FROM CUSTOMERBASE WHERE X = 1'. Dropdown #1 options: LAST_VALUE() / NTILE() / ROW_NUMBER(). Dropdown #2 options: Having Max(LastUpdated) = 1 / WHERE LastUpdated = Max(LastUpdated) / WHERE X = 1.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Answer values agree with answer_text ('ROW_NUMBER() OVER (...); WHERE X = 1') and the note. Note: the packet stem's 'select Yes if the statement is true. Otherwise, select No' phrasing does not match this exhibit, which is a code-completion dropdown; the stem was rewritten to the dropdown context while keeping the original wording."
+  },
+  {
+    "id": "q_378907aa07fead50db850cc7c2e08346",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.\n\nSELECT ProductID,\n    [1] (ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice,\n    [2] (AgentPrice, WholesalePrice, ListPrice) AS TradePrice\nFROM Sales.Products",
+    "blanks": [
+      [
+        {"value": "GREATEST", "text": "GREATEST"},
+        {"value": "COALESCE", "text": "COALESCE"},
+        {"value": "IIF", "text": "IIF"},
+        {"value": "MAX", "text": "MAX"}
+      ],
+      [
+        {"value": "COALESCE", "text": "COALESCE"},
+        {"value": "CHOOSE", "text": "CHOOSE"},
+        {"value": "IIF", "text": "IIF"},
+        {"value": "MAX", "text": "MAX"}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["GREATEST", "COALESCE"],
+    "see_exhibit": "Final-state exhibit: 'SELECT ProductID, GREATEST (ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice, COALESCE (AgentPrice, WholesalePrice, ListPrice) AS TradePrice FROM'. Dropdown #1 options: GREATEST / COALESCE / IIF / MAX. Dropdown #2 options: COALESCE / CHOOSE / IIF / MAX.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Selects agree with answer_text (GREATEST(...); COALESCE(...)) and the note. The trailing 'FROM' is cut off in the exhibit; 'FROM Sales.Products' completes it from the stem's own table name. Duplicate GREATEST/COALESCE seen in OCR is the selected-value echo; deduped to the distinct choices."
+  },
+  {
+    "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dho schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nCREATE PROCEDURE dbo.usp_GetPerson\nAS\n[1]\nSELECT [2] PersonID, FirstName, LastName\nFROM dbo.SignInData\nEND",
+    "blanks": [
+      [
+        {"value": "BEGIN", "text": "BEGIN"},
+        {"value": "BEGIN DISTRIBUTED TRANSACTION", "text": "BEGIN DISTRIBUTED TRANSACTION"},
+        {"value": "SET", "text": "SET"}
+      ],
+      [
+        {"value": "DISTINCT", "text": "DISTINCT"},
+        {"value": "GROUP BY", "text": "GROUP BY"},
+        {"value": "TOP (100) PERCENT WITH TIES", "text": "TOP (100) PERCENT WITH TIES"}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["BEGIN", "DISTINCT"],
+    "see_exhibit": "Final-state exhibit: 'CREATE PROCEDURE dbo.usp_GetPerson AS BEGIN SELECT DISTINCT PersonID, FirstName, LastName FROM dbo.SignInDate END'. Blank #1 (after AS) open dropdown options: BEGIN / BEGIN DISTRIBUTED TRANSACTION / SET. Blank #2 (after SELECT) open dropdown options: DISTINCT / GROUP BY / TOP (100) PERCENT WITH TIES.",
+    "conflict": null,
+    "confidence": "medium",
+    "why": "Two dropdowns, answer values BEGIN and DISTINCT agree with answer_text ('BEGIN; SELECT DISTINCT') and the note. The FROM table line ('FROM dbo.SignInDate' / rendered 'FROM LH...') is fixed skeleton text, not a blank, so it is not part of the answer. Residual uncertainty: the watermark and overlapping dropdown overlays obscure parts of the skeleton (e.g. the FROM/END lines); the FROM target is inconsistent between the final image and the stem but does not affect the graded values."
+  },
+  {
+    "id": "q_f4bb163d3e929d040c77bb7efb331820",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage1. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storage1 in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
+    "blanks": [
+      [
+        {"value": "abfss", "text": "abfss"},
+        {"value": "abfs", "text": "abfs"},
+        {"value": "https", "text": "https"}
+      ],
+      [
+        {"value": "dfs", "text": "dfs"},
+        {"value": "blob", "text": "blob"},
+        {"value": "file", "text": "file"}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["abfss", "dfs"],
+    "see_exhibit": "Exhibit 'Answer Area': 'Connection:' and 'Endpoint:' dropdowns. Open Connection options: abfss / abfs / https. Open Endpoint options: dfs / blob / file. Final selected state: Connection = abfss, Endpoint = dfs.",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Selects agree with answer_text ('Connection: abfss; Endpoint: dfs') and the note. Duplicate abfss/dfs seen in OCR is the selected-value echo; deduped to the distinct choices."
+  },
+  {
+    "id": "q_72b3eea4c0170701bac9dd9666d3d7bd",
+    "encodable": true,
+    "type": "dropdown",
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains the same eight columns and two additional columns. You create a Spark DataFrame and assign the DataFrame to a variable named df. The DataFrame contains the new data. You need to add the new data to the Delta table to meet the following requirements:\n* Keep all the existing rows.\n* Ensure that all the new data is added to the table.\nHow should you complete the code? To answer, select the appropriate options in the answer area.\n\ndf.write.format(\"delta\").mode( [1] ) \\\n.option( [2] ) \\\n.saveAsTable(\"table\")",
+    "blanks": [
+      [
+        {"value": "append", "text": "append"},
+        {"value": "error", "text": "error"},
+        {"value": "errorifexists", "text": "errorifexists"},
+        {"value": "ignore", "text": "ignore"},
+        {"value": "overwrite", "text": "overwrite"}
+      ],
+      [
+        {"value": "\"mergeSchema\",\"true\"", "text": "\"mergeSchema\",\"true\""},
+        {"value": "\"mergeSchema\",\"false\"", "text": "\"mergeSchema\",\"false\""},
+        {"value": "\"overwriteSchema\",\"false\"", "text": "\"overwriteSchema\",\"false\""},
+        {"value": "\"overwriteSchema\",\"true\"", "text": "\"overwriteSchema\",\"true\""}
+      ]
+    ],
+    "rows": [],
+    "options": [],
+    "targets": [],
+    "answer": ["append", "\"mergeSchema\",\"true\""],
+    "see_exhibit": "Final-state exhibit: 'df.write.format(\"delta\").mode(\"append\") \\.option(\"mergeSchema\",\"true\") \\.saveAsTable(\"table\")'. Mode dropdown options: append / error / errorifexists / ignore / overwrite. Option dropdown options: \"mergeSchema\",\"true\" / \"mergeSchema\",\"false\" / \"overwriteSchema\",\"false\" / \"overwriteSchema\",\"true\".",
+    "conflict": null,
+    "confidence": "high",
+    "why": "Selects agree with answer_text (mode('append'); option('mergeSchema','true')) and the note. saveAsTable(\"table\") is fixed skeleton text in the exhibit (answer_text refers to 'Lakehouse1.TableName' conceptually). Duplicate \"mergeSchema\",\"true\" seen in OCR is the selected-value echo; deduped to the distinct choices."
+  }
+]

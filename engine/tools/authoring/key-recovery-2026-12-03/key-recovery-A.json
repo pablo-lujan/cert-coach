@@ -1,0 +1,377 @@
+[
+ {
+  "id": "q_a1faf58ca05fe9692341548685f5e943",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null. You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\nSelect\n    C.CustomerID,\n    C.CustomerName,\n    C.CompanyName,\n    SR.SalesRegion,\n    A.City,\n    A.StateProvince,\n    A.CountryRegion,\n    A.PostalCode\nfrom SalesLT.Customer C\n[1] SalesLT.SalesRegion SR on C.SalesRegionID = SR.SalesRegionID\ninner join [SalesLT].[CustomerAddress] CA on CA.customerid = C.customerid\ninner join [SalesLT].[Address] A on [2]\nwhere CA.AddressType = 'Main Office'",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "left outer join",
+      "text": "left outer join"
+     },
+     {
+      "value": "full outer join",
+      "text": "full outer join"
+     },
+     {
+      "value": "inner join",
+      "text": "inner join"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "A.AddressID = CA.AddressID",
+      "text": "A.AddressID = CA.AddressID"
+     },
+     {
+      "value": "C.AddressID = CA.AddressID",
+      "text": "C.AddressID = CA.AddressID"
+     },
+     {
+      "value": "C.CustomerID = A.CustomerID",
+      "text": "C.CustomerID = A.CustomerID"
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "left outer join",
+   "C.CustomerID = A.CustomerID"
+  ],
+  "see_exhibit": "from SalesLT.Customer C | [1] SalesLT.SalesRegion SR on C.SalesRegionID = SR.SalesRegionID | inner join [SalesLT].[CustomerAddress] CA on CA.customerid = C.customerid | inner join [SalesLT].[Address] A on [2] | where CA.AddressType = 'Main Office'. Dropdown 1 options: left outer join (selected) / full outer join / inner join. Dropdown 2 options: A.AddressID = CA.AddressID / C.AddressID = CA.AddressID / C.CustomerID = A.CustomerID (selected).",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Two dropdown selects sit directly in the T-SQL code: the join type after 'from SalesLT.Customer C' and the ON predicate after 'Address A on'. Options transcribed verbatim from the expanded dropdowns; selected values match the recorded answer_text (left outer join; C.CustomerID = A.CustomerID)."
+ },
+ {
+  "id": "q_0f7bc6c9000bff7e0be9245c67728acc",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine. How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.\nlet\n    Source = Sql.Databases(\n        \"server.database.windows.net\"\n    ),\n    Database = Source{[Name = \"db\"]}[Data],\n    Query = [1]. [2](\n        Database,\n        \"SELECT * FROM customer WHERE country IN ('USA', 'UK')\",\n        null,\n        [ [3] = true]\n    )\nin\n    Query",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "EnableFolding",
+      "text": "EnableFolding"
+     },
+     {
+      "value": "NativeQuery",
+      "text": "NativeQuery"
+     },
+     {
+      "value": "Optimize",
+      "text": "Optimize"
+     },
+     {
+      "value": "Record",
+      "text": "Record"
+     },
+     {
+      "value": "StopFolding",
+      "text": "StopFolding"
+     },
+     {
+      "value": "Table",
+      "text": "Table"
+     },
+     {
+      "value": "Value",
+      "text": "Value"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "EnableFolding",
+      "text": "EnableFolding"
+     },
+     {
+      "value": "NativeQuery",
+      "text": "NativeQuery"
+     },
+     {
+      "value": "Optimize",
+      "text": "Optimize"
+     },
+     {
+      "value": "Record",
+      "text": "Record"
+     },
+     {
+      "value": "StopFolding",
+      "text": "StopFolding"
+     },
+     {
+      "value": "Table",
+      "text": "Table"
+     },
+     {
+      "value": "Value",
+      "text": "Value"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "EnableFolding",
+      "text": "EnableFolding"
+     },
+     {
+      "value": "NativeQuery",
+      "text": "NativeQuery"
+     },
+     {
+      "value": "Optimize",
+      "text": "Optimize"
+     },
+     {
+      "value": "Record",
+      "text": "Record"
+     },
+     {
+      "value": "StopFolding",
+      "text": "StopFolding"
+     },
+     {
+      "value": "Table",
+      "text": "Table"
+     },
+     {
+      "value": "Value",
+      "text": "Value"
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "Table",
+   "NativeQuery",
+   "EnableFolding"
+  ],
+  "see_exhibit": "Values list: EnableFolding / NativeQuery / Optimize / Record / StopFolding / Table / Value. Code targets: Query = [1]. [2]( ... [ [3] = true] ). Completed: Query = Table.NativeQuery( Database, \"SELECT * FROM customer WHERE country IN ('USA', 'UK')\", null, [ EnableFolding = true] ).",
+  "conflict": null,
+  "confidence": "high",
+  "why": "The original is a 'drag values into code targets' item, which the drag-drop renderer (option->target) cannot grade positionally. Encoded as a dropdown with three [n] markers in the M code; blank 1 = module (Table), blank 2 = function (NativeQuery), blank 3 = record field (EnableFolding). Each blank carries the full verbatim Values list. Answer matches the recorded answer_text."
+ },
+ {
+  "id": "q_e11c07c3f83957b847d2e931b4060344",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData that stores the following data. You need to create a column named FirstPickupDateTime that will contain the first value of each hour from tpep_pickup_datetime partitioned by payment_type.NOTE: Each correct selection is worth one point.\nTaxiData\n| sort by tpep_pickup_datetime asc, payment_type asc\n| extend FirstPickupDateTime = [1](tpep_pickup_datetime, 1h, 0m, payment_type [2] prev(payment_type))",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "Row_rank_min",
+      "text": "Row_rank_min"
+     },
+     {
+      "value": "Row_cumsum",
+      "text": "Row_cumsum"
+     },
+     {
+      "value": "Row_rank_dense",
+      "text": "Row_rank_dense"
+     },
+     {
+      "value": "Row_window_session",
+      "text": "Row_window_session"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "==",
+      "text": "=="
+     },
+     {
+      "value": "<=",
+      "text": "<="
+     },
+     {
+      "value": ">=",
+      "text": ">="
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "Row_rank_min",
+   "=="
+  ],
+  "see_exhibit": "TaxiData | sort by tpep_pickup_datetime asc, payment_type asc | extend FirstPickupDateTime = [1](tpep_pickup_datetime, 1h, 0m, payment_type [2] prev(payment_type)). Dropdown 1 options: Row_rank_min (selected) / Row_cumsum / Row_rank_dense / Row_window_session. Dropdown 2 options: == (selected) / <= / >=.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Two dropdown selects sit inside the KQL extend statement: the window function name and the comparison operator before prev(payment_type). Options and selected values transcribed verbatim; answer matches the recorded answer_text (Row_rank_min; ==)."
+ },
+ {
+  "id": "q_6839e62e3e9385c410416c2039c068db",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You need to recommend a solution to group the Research division workspaces. What should you include in the recommendation? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.\nGrouping method: [1]\nTool: [2]",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "Domain",
+      "text": "Domain"
+     },
+     {
+      "value": "Capacity",
+      "text": "Capacity"
+     },
+     {
+      "value": "Tenant",
+      "text": "Tenant"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "OneLake data hub",
+      "text": "OneLake data hub"
+     },
+     {
+      "value": "The Fabric Admin portal",
+      "text": "The Fabric Admin portal"
+     },
+     {
+      "value": "The Microsoft Entra admin center",
+      "text": "The Microsoft Entra admin center"
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "Domain",
+   "OneLake data hub"
+  ],
+  "see_exhibit": "Answer Area — Grouping method: Domain (selected) / Capacity / Domain / Tenant. Tool: OneLake data hub (selected) / The Fabric Admin portal / The Microsoft Entra admin center.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Two labelled dropdowns ('Grouping method' and 'Tool') form the answer area; carried into the stem as [1]/[2] after the original wording. Options and selected values transcribed verbatim; answer matches the recorded answer_text (Grouping method: Domain; Tool: OneLake data hub)."
+ },
+ {
+  "id": "q_d3c20820622bc5e26df20650ced21b66",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric tenant that contains a warehouse named Warehouse1. Warehouse1 contains three schemas named schemaA, schemaB. and schemaC You need to ensure that a user named User1 can truncate tables in schemaA only. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.\nGRANT [1] ON [2] TO User1;",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "ALTER",
+      "text": "ALTER"
+     },
+     {
+      "value": "CONNECT",
+      "text": "CONNECT"
+     },
+     {
+      "value": "EXECUTE",
+      "text": "EXECUTE"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "SCHEMA :: schemaA",
+      "text": "SCHEMA :: schemaA"
+     },
+     {
+      "value": "DATABASE :: schemaA",
+      "text": "DATABASE :: schemaA"
+     },
+     {
+      "value": "OBJECT :: schemaA",
+      "text": "OBJECT :: schemaA"
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "ALTER",
+   "SCHEMA :: schemaA"
+  ],
+  "see_exhibit": "GRANT [1] ON [2] TO User1;  Dropdown 1 (after GRANT): ALTER (selected) / CONNECT / EXECUTE. Dropdown 2 (after ON): SCHEMA :: schemaA (selected) / DATABASE :: schemaA / OBJECT :: schemaA. Final: GRANT ALTER ON SCHEMA :: schemaA TO User1;",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Two dropdown selects sit directly in the GRANT statement (permission after GRANT, securable after ON). Options and selected values transcribed verbatim; answer matches the recorded answer_text (GRANT ALTER ON SCHEMA::schemaA TO User1)."
+ },
+ {
+  "id": "q_bb0e804a5fb168f9f36e7e007d2d4551",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet. You have a Fabric tenant that contains a workspace named Workspace1. Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer. How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.\ndf = spark.read.parquet(\"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\")\ndf.write.mode(\"overwrite\").format(\"[1]\").saveAsTable(\"[2]\")",
+  "blanks": [
+   {
+    "options": [
+     {
+      "value": "delta",
+      "text": "delta"
+     },
+     {
+      "value": "csv",
+      "text": "csv"
+     },
+     {
+      "value": "parquet",
+      "text": "parquet"
+     }
+    ]
+   },
+   {
+    "options": [
+     {
+      "value": "files/sales",
+      "text": "files/sales"
+     },
+     {
+      "value": "sales",
+      "text": "sales"
+     },
+     {
+      "value": "tables/sales",
+      "text": "tables/sales"
+     }
+    ]
+   }
+  ],
+  "rows": null,
+  "options": [],
+  "targets": null,
+  "answer": [
+   "delta",
+   "tables/sales"
+  ],
+  "see_exhibit": "df = spark.read.parquet(\"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\") | df.write.mode(\"overwrite\").format(\"[1]\").saveAsTable(\"[2]\"). Dropdown 1 options: delta (selected) / csv / parquet. Dropdown 2 options: files/sales (selected in the captured attempt) / sales / tables/sales.",
+  "conflict": "The captured exhibit shows 'files/sales' selected in the saveAsTable dropdown, but the item's recorded answer_text and the bank explanation both say the correct answer is 'tables/sales' (the Files path is a wrong attempt; a Fabric Lakehouse table must be written under the Tables area as Delta). Proposed answer follows the recorded answer_text.",
+  "confidence": "low",
+  "why": "Two dropdown selects sit inside .format(...) and .saveAsTable(...). Options transcribed verbatim. The exhibit's shown selection for blank 2 (files/sales) contradicts the recorded key (tables/sales), so conflict is flagged and confidence lowered pending human review."
+ }
+]

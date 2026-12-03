@@ -117,6 +117,12 @@ DP-700 still have a verification queue (see §7).
   Eight mcq items authored, each grounded in a named Microsoft Learn page, entering through
   `DP600/raw/generated_subskills_2026-12-03.json` + the md5→node map in `overrides.json`. DP-600 gradeable
   81 → 89; Priming 84 rules / 84 tells / 242 confusors. Caveat: agent-authored + doc-checked, **not** human-reviewed.
+- **22 of the 23 interactive Prepare-data questions are now gradeable (2026-12-03, log 191).** Their answer
+  areas live only in exhibit images; a vision pass rebuilt each structure (18 dropdown, 2 yes_no_table, 1
+  build-list, 1 drag-drop) with the option lists transcribed verbatim. Two findings: one **recorded key was
+  wrong** (`q_a1faf58c`'s join predicate is `A.AddressID = CA.AddressID`, not `C.CustomerID = A.CustomerID` —
+  corrected) and **one item is held** (`q_bb0e80`: exhibit and note disagree). DP-600 gradeable 89 → 111.
+  The recovered items still carry dump prose, so they add no Priming tip yet.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.

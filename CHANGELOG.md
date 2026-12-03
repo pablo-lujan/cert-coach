@@ -1563,3 +1563,44 @@ owner's review, not silently certified.
 
 Files: `DP600/raw/generated_subskills_2026-12-03.json`, `DP600/overrides.json` (8 md5→node), `DP600/bank.json`,
 `DP600/progress.json`, `DP600/ingest_report.json`, `AGENTS.md` (regenerated STATUS).
+
+### 191. **DP-600: 22 of the 23 interactive Prepare-data questions get a gradeable answer area** (2026-12-03)
+
+Owner: *"Recover the keys for the 23 silent questions — do it."* The keys were **already recorded** — the
+2026-10-21 vision pass wrote each one into `verification.note` (and `vision_pass.json`'s `answer_text`) — but
+only as prose, with the item left `type: interactive`, `options: []`, `gradeable: false`. The dump's own
+`Correct Answer:` line is **empty**, so the answer area exists only inside the exhibit images.
+
+A vision pass rebuilt each item's structure from its contact sheet (option lists transcribed verbatim) and
+**22 of 23 were applied**, as `dropdown` (18), `yes_no_table` (2), `build-list` (1) and `drag-drop` (1).
+
+**Two findings worth the owner's eye:**
+
+1. **One recorded key was wrong.** `q_a1faf58c`'s note said the join predicate is `C.CustomerID = A.CustomerID`
+   — impossible against the sheet's *own* schema (the Address table has no `CustomerID`; the join is
+   Address↔CustomerAddress on `AddressID`). The exhibit's final-state panel shows `A.AddressID = CA.AddressID`.
+   Corrected, and the correction is recorded in the item's note.
+2. **`q_bb0e80` is HELD, not applied.** Its exhibit shows `files/sales` selected while the recorded note says
+   the correct value is the managed `tables/sales` path. Two sources disagree and neither is decisive → it stays
+   study-only. (Best candidate for a five-minute human call.)
+
+Also: `q_1b350b26` and `q_f2c50cdf` came back without structured blanks — their option lists had been recorded
+verbatim in the draft's evidence and were rebuilt from there; `f2c50cdf`'s third option set is only partially
+legible and is marked medium confidence. The two items whose dump carried **no explanation** were given a
+house-style one from the recovered key.
+
+**Guards.** Every applied item passes structural checks (answer length == blanks/rows; every answer value is
+one of the option's values; the stem's `[n]` markers match the blanks). Each carries
+`flags: [..., "reconstructed_from_vision"]` + `vision.reconstructed_options`, which is what makes `ingest.mjs`
+preserve the rebuild across a future re-ingest (line 452). A certification script
+(`engine/tools/authoring/key-recovery-2026-12-03/`) and the four draft batches are committed as provenance.
+
+**Effect:** DP-600 verified + gradeable **89 → 111** (77 mcq, 18 dropdown, 12 multi, 2 yes_no_table, 1
+build-list, 1 drag-drop); Priming **86 rules · 86 tells · 244 confusors**. `validate` PASS · `npm test`
+**240/240** · steward 0 findings.
+
+**Honest gap:** the 22 recovered items still carry their dump prose as the explanation, so (except the two
+filled) they contribute no Priming tip. Rewriting them into the house style is a separate pass.
+
+Files: `DP600/bank.json`, `engine/tools/authoring/key-recovery-2026-12-03/` (4 drafts + the apply/certify tool),
+`AGENTS.md` (regenerated STATUS).

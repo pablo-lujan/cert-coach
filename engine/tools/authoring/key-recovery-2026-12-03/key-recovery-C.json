@@ -1,0 +1,161 @@
+[
+ {
+  "id": "q_f2c50cdf134a72ef3afe107782049fad",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\nSELECT [1]\ncompany AS TaxiCompany,\nsum(passengerCount) AS TotalPassengers,\nsum(tripDistance) TotalDistance\nFROM [Warehouse1].[dbo].[TaxiTrips]\n[2]\n[3] DESC;\n\nNOTE: Each correct selection is worth one point.",
+  "blanks": [
+   [
+    {"value": "TOP (3)", "text": "TOP (3)"},
+    {"value": "FETCH NEXT 3 ROWS ONLY", "text": "FETCH NEXT 3 ROWS ONLY"},
+    {"value": "Limit (3)", "text": "Limit (3)"}
+   ],
+   [
+    {"value": "GROUP BY company", "text": "GROUP BY company"},
+    {"value": "GROUP BY TaxiCompany", "text": "GROUP BY TaxiCompany"},
+    {"value": "ORDER BY tripDistance", "text": "ORDER BY tripDistance"}
+   ],
+   [
+    {"value": "ORDER BY sum(tripDistance)", "text": "ORDER BY sum(tripDistance)"},
+    {"value": "GROUP BY sum(tripDistance)", "text": "GROUP BY sum(tripDistance)"},
+    {"value": "ORDER BY tripDistance", "text": "ORDER BY tripDistance"}
+   ]
+  ],
+  "rows": null,
+  "options": null,
+  "targets": null,
+  "answer": ["TOP (3)", "GROUP BY company", "ORDER BY sum(tripDistance)"],
+  "see_exhibit": "SELECT Top (3) company AS TaxiCompany, sum(passengerCount) AS TotalPassengers, sum(tripDistance) TotalDistance FROM [Warehouse1].[dbo].[TaxiTrips] GROUP BY company ORDER BY sum(tripDistance) DESC;   (dropdown 1 list: FETCH NEXT 3 ROWS ONLY / Limit (3) / Top (3); dropdown 2 list: GROUP BY company / GROUP BY TaxiCompany / ORDER BY tripDistance)",
+  "conflict": null,
+  "confidence": "medium",
+  "why": "Final completed statement and all three selected values are unambiguous and agree with answer_text (TOP (3); GROUP BY company; ORDER BY sum(tripDistance)). Stem template restored literally from the exhibit. Dropdown 1 and 2 option lists are read cleanly; dropdown 3's option set is only partially legible in the open menu (two entries read literally as 'GROUP BY sum(tripDistance)' and 'ORDER BY tripDistance'; the selected value 'ORDER BY sum(tripDistance)' must be an option) so the third option set is reconstructed by symmetry and marked medium. Stem table's first column is written 'Company' in the exhibit though the query aliases it."
+ },
+ {
+  "id": "q_d21380a8f7fd19490f4f236ab07d000a",
+  "encodable": true,
+  "type": "yes_no_table",
+  "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1,2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+  "blanks": null,
+  "rows": [
+   "The Spark engine will read only the 'SalesOrderNumber','OrderDate','CustomerName', 'UnitPrice' columns from Sales_raw.csv.",
+   "Removing the partition will reduce the execution time of the query.",
+   "Adding inferSchema='true' to the options will increase the execution time of the query."
+  ],
+  "options": [
+   {"value": "Yes", "text": "Yes"},
+   {"value": "No", "text": "No"}
+  ],
+  "targets": null,
+  "answer": ["Yes", "No", "Yes"],
+  "see_exhibit": "Code: from pyspark.sql.functions import year; spark.read.format(\"csv\").option(\"header\", 'true').load(\"Files/sales_raw.csv\").select('SalesOrderNumber','OrderDate','CustomerName', 'UnitPrice').withColumn(\"Year\",year('OrderDate')).write.partitionBy('Year').saveAsTable(\"sales\"). Final selections shown: statement 1 = Yes, statement 2 = No, statement 3 = Yes.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Three Yes/No statement rows transcribed literally and the recorded final selections (Yes; No; Yes) agree with answer_text. Code block and statement wording read cleanly."
+ },
+ {
+  "id": "q_78a05519cbac1856079f4f57da890643",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric tenant that contains two lakehouses. You are building a dataflow that will combine data from the lakehouses. The applied steps from one of the queries in the dataflow is shown in the following exhibit. Use the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\n\n[1] of the transformation steps in the query will fold.\n\nThe Added custom step will be performed in [2].\n\nNOTE: Each correct selection is worth one point.",
+  "blanks": [
+   [
+    {"value": "Some", "text": "Some"},
+    {"value": "All", "text": "All"},
+    {"value": "None", "text": "None"}
+   ],
+   [
+    {"value": "the Microsoft Power Query engine", "text": "the Microsoft Power Query engine"},
+    {"value": "each lakehouse's query engine", "text": "each lakehouse's query engine"},
+    {"value": "the source lakehouse query engine", "text": "the source lakehouse query engine"}
+   ]
+  ],
+  "rows": null,
+  "options": null,
+  "targets": null,
+  "answer": ["Some", "the Microsoft Power Query engine"],
+  "see_exhibit": "[1] of the transformation steps in the query will fold. Options: Some / All / None.   The Added custom step will be performed in [2]. Options: the Microsoft Power Query engine / each lakehouse's query engine / the source lakehouse query engine. Applied steps pane (query Customers1): Source, Navigation 1, Capitalized each word, Appended query, Changed column type, Filtered rows. Final selections: Some and the Microsoft Power Query engine.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Two statement sentences and both full option lists are legible; final selections agree with answer_text ('Some; the Microsoft Power Query engine'). No inline query template - the answer area is two labelled statement sentences, transcribed with markers."
+ },
+ {
+  "id": "q_0e2185cce390807eac4f0b4a2eb50610",
+  "encodable": true,
+  "type": "build-list",
+  "stem": "You have a Fabric workspace that contains a Dataflow Gen2 query. The query returns the following data. You need to filter the results to ensure that only the latest version of each customer ' s record is retained. The solution must ensure that no new columns are loaded to the semantic model. Which four actions should you perform in sequence in Power Query Editor? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+  "blanks": null,
+  "rows": null,
+  "options": [
+   {"value": "Expand the All Rows detail column.", "text": "Expand the All Rows detail column."},
+   {"value": "Group by CustomerID and calculate the max version date per customer ID.", "text": "Group by CustomerID and calculate the max version date per customer ID."},
+   {"value": "Group by CustomerID, use the All Rows operation, and calculate the max version date per customer ID.", "text": "Group by CustomerID, use the All Rows operation, and calculate the max version date per customer ID."},
+   {"value": "Filter the query where the version date value equals the max version date value.", "text": "Filter the query where the version date value equals the max version date value."},
+   {"value": "Remove duplicates based on CustomerID.", "text": "Remove duplicates based on CustomerID."},
+   {"value": "Remove the max version date column.", "text": "Remove the max version date column."}
+  ],
+  "targets": null,
+  "answer": [
+   "Group by CustomerID and calculate the max version date per customer ID.",
+   "Filter the query where the version date value equals the max version date value.",
+   "Remove duplicates based on CustomerID.",
+   "Remove the max version date column."
+  ],
+  "see_exhibit": "Actions box: Expand the All Rows detail column. / Group by CustomerID, use the All Rows operation, and calculate the max version date per customer ID. / Group by CustomerID and calculate the max version date per customer ID. / Filter the query where the version date value equals the max version date value. / Remove duplicates based on CustomerID. / Remove the max version date column.   Answer Area (final): 1. Group by CustomerID and calculate the max version date per customer ID. 2. Filter the query where the version date value equals the max version date value. 3. Remove duplicates based on CustomerID. 4. Remove the max version date column.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "All six candidate actions and the four-step correct order are legible and agree with answer_text. Table schema (CustomerID/CustomerName/VersionDate) transcribed from the exhibit."
+ },
+ {
+  "id": "q_d01e59366d1990a2df5eaf6e70452970",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehousel for a sales dataset. Lakehousel will contain the following tables:* Sales: Contains sales transactions* Stores: Contains a unique list of store names and locations* Loyalty: Contains a list of customers and their preferred stores* Customers: Contains a unique list of customer names and addresses* Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehousel. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.\n\nFact table: [1]\nRelationship: [2]\n\nNOTE: Each correct selection is worth one point.",
+  "blanks": [
+   [
+    {"value": "Customers", "text": "Customers"},
+    {"value": "Products", "text": "Products"},
+    {"value": "Sales", "text": "Sales"},
+    {"value": "Stores", "text": "Stores"}
+   ],
+   [
+    {"value": "Many-to-one", "text": "Many-to-one"},
+    {"value": "One-to-one", "text": "One-to-one"},
+    {"value": "One-to-many", "text": "One-to-many"}
+   ]
+  ],
+  "rows": null,
+  "options": null,
+  "targets": null,
+  "answer": ["Sales", "Many-to-one"],
+  "see_exhibit": "Answer Area - Fact table: list Customers / Products / Sales / Stores. Relationship: list Many-to-one / One-to-one / One-to-many. Final selections: Fact table: Sales; Relationship: Many-to-one.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Both labelled dropdowns and their full option lists are legible; final selections agree with answer_text (Fact table: Sales; relationship: Many-to-one). The answer area is two labelled drops (Fact table / Relationship), so the stem was rewritten to carry them as [1]/[2]; original wording otherwise preserved."
+ },
+ {
+  "id": "q_cc52c209ee84d4f8309105cac060371f",
+  "encodable": true,
+  "type": "dropdown",
+  "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1 and a warehouse named Warehouse1. You need to create a new table in Warehouse1 named POSCustomers by querying the customer table in Lakehouse1. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\n[1]\nDISTINCT customerid,\ncustomer,\npostalcode,\ncategory\n[2]\n\nNOTE: Each correct selection is worth one point.",
+  "blanks": [
+   [
+    {"value": "CREATE TABLE dbo.POSCustomers AS SELECT", "text": "CREATE TABLE dbo.POSCustomers AS SELECT"},
+    {"value": "CREATE TABLE dbo.POSCustomers", "text": "CREATE TABLE dbo.POSCustomers"},
+    {"value": "CREATE TABLE dbo.POSCustomers AS CLONE OF", "text": "CREATE TABLE dbo.POSCustomers AS CLONE OF"}
+   ],
+   [
+    {"value": "FROM lakehouse1.dbo.customer", "text": "FROM lakehouse1.dbo.customer"},
+    {"value": "FROM dbo.Customer", "text": "FROM dbo.Customer"},
+    {"value": "FROM dbo.POSCustomers", "text": "FROM dbo.POSCustomers"}
+   ]
+  ],
+  "rows": null,
+  "options": null,
+  "targets": null,
+  "answer": ["CREATE TABLE dbo.POSCustomers AS SELECT", "FROM lakehouse1.dbo.customer"],
+  "see_exhibit": "[1] DISTINCT customerid, customer, postalcode, category [2]   (dropdown 1 list: CREATE TABLE dbo.POSCustomers AS SELECT / CREATE TABLE dbo.POSCustomers / CREATE TABLE dbo.POSCustomers AS CLONE OF; dropdown 2 list: FROM lakehouse1.dbo.customer / FROM dbo.Customer / FROM dbo.POSCustomers). Final completed: CREATE TABLE dbo.POSCustomers AS SELECT DISTINCT customerid, customer, postalcode, category FROM lakehouse1.dbo.customer.",
+  "conflict": null,
+  "confidence": "high",
+  "why": "Both dropdown option lists and the static column text are legible; the completed statement and selections agree with answer_text (CTAS from lakehouse1.dbo.customer). The DISTINCT keyword is part of the static text after marker [1]."
+ }
+]
