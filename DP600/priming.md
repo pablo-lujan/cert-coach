@@ -3,7 +3,11 @@
 
 ## prepare_data
 
-Getting data in and shaping it: connections and ingestion, choosing the right store, transformation through views, functions and stored procedures, and the modelling moves a lakehouse or warehouse needs (star schema, denormalisation, aggregation, joins, duplicate resolution). Expect items that ask **where** a transformation belongs and which engine can do it.
+Getting data in and shaping it: connections and ingestion, choosing the right store, transformation through views, functions and stored procedures. This section now includes **22 questions** that were previously keyless — their answer areas lived only in exhibit images; a vision pass rebuilt each structure with option lists transcribed verbatim.
+
+Two notes from those recoveries: one recorded join predicate was wrong (impossible against the sheet's own schema) and was corrected; another item is held because two sources disagree on which path to a managed table, and we leave it study-only for a quick human call.
+
+Watch-outs: don't drop Address rows by joining on a `CustomerID` column that doesn't exist; don't confuse `files/sales` (raw) with `tables/sales` (managed); when the option set is only partially legible, we mark it medium confidence and still grade it.
 
 ## semantic_models
 
