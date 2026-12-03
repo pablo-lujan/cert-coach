@@ -1,0 +1,250 @@
+[
+  {
+    "md5": "fdfea99610d37edf65860f8af4bfd95e",
+    "node": "vorder_optimize_vacuum",
+    "question": "You have a new Fabric workspace whose notebooks ingest large volumes of data in a write-heavy pipeline. You want the fastest possible write throughput today. What should you do about V-order?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Enable V-order by setting spark.sql.parquet.vorder.default to true."
+      },
+      {
+        "value": "B",
+        "text": "Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time."
+      },
+      {
+        "value": "C",
+        "text": "Create each Delta table with TBLPROPERTIES(\"delta.parquet.vorder.enabled\" = \"true\")."
+      },
+      {
+        "value": "D",
+        "text": "Switch the workspace to the readHeavyforSpark resource profile."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Answer: (B) Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time.\n\nThe tell: \"fastest possible write throughput\" in a write-heavy pipeline → V-order is a read optimization that makes writes longer (about 15% on average), and Fabric disables it by default in new workspaces for exactly this reason.\n\nWhy the others are wrong:\n  (A) Setting the session config to true — that turns V-order ON, which is the opposite of what a write-heavy workload wants.\n  (C) The table property — it also enables V-order for INSERT/UPDATE/MERGE, adding write time.\n  (D) readHeavyforSpark — a read-focused resource profile that enables V-order automatically; it is for read-heavy, not write-heavy, workloads.\n\nRule to remember: V-order is a write-time Parquet optimization that speeds up reads and slows writes; it is OFF by default in new Fabric workspaces, and you opt in per session, per table property, or per write.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Doc says: 'V-order is disabled by default for all newly created workspaces to optimize performance for write-heavy data engineering workloads' and 'Writes might take longer (often around 15% on average)'. Authored from the V-order article on 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "9386f72f180d6ea686fcb5ce8d83120e",
+    "node": "vorder_optimize_vacuum",
+    "question": "A Lakehouse Delta table in Fabric is queried repeatedly for dashboards and interactive analytics, and reads are slow. You want V-order applied to the files that already exist. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Set spark.sql.parquet.vorder.default to true and re-run the dashboard queries."
+      },
+      {
+        "value": "B",
+        "text": "Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order."
+      },
+      {
+        "value": "C",
+        "text": "Set the write option parquet.vorder.enabled to true and re-run the queries."
+      },
+      {
+        "value": "D",
+        "text": "Read the table with the readHeavyforSpark resource profile."
+      }
+    ],
+    "correct": "B",
+    "explanation": "Answer: (B) Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order.\n\nThe tell: \"the files that already exist\" → session settings and write options only affect FUTURE writes; existing Parquet files keep the layout they were created with, so the files must be rewritten — which is what OPTIMIZE (compaction) does.\n\nWhy the others are wrong:\n  (A) spark.sql.parquet.vorder.default — a session default for new writes; it does not rewrite existing files.\n  (C) parquet.vorder.enabled — a per-write option; again only future writes.\n  (D) readHeavyforSpark — a resource profile that enables V-order for new writes; it does not reorganize existing files.\n\nRule to remember: settings and write options change FUTURE writes only; to change an existing Delta table's physical layout you must rewrite it — OPTIMIZE (compaction), which can apply V-order automatically.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Doc says 'Parquet files keep the ordering used when it was created. To change the current physical structure to apply or remove V-order, read Table compaction.' and 'V-order can be applied automatically during Delta optimization with OPTIMIZE'. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "0ee660b834b8497232ca9f9615570805",
+    "node": "t_sql_surface",
+    "question": "Consumers must query a complex monthly-sales aggregation in a Fabric warehouse without rewriting the joins each time, and the results must always reflect the latest data without a separate refresh step. What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A view created with CREATE VIEW."
+      },
+      {
+        "value": "B",
+        "text": "A staging table that a pipeline loads on a schedule."
+      },
+      {
+        "value": "C",
+        "text": "A materialized view, which stores a refreshed copy of the results."
+      },
+      {
+        "value": "D",
+        "text": "A stored procedure that the consumers run with EXEC."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Answer: (A) A view created with CREATE VIEW.\n\nThe tell: \"reuse without rewriting the joins\" + \"always reflects the latest data without a refresh\" → that is exactly what a view is: stored query logic, no stored data.\n\nWhy the others are wrong:\n  (B) A staging table — it stores a copy, so it is stale until reloaded.\n  (C) A materialized view — it persists and refreshes a copy of the results, which is the separate refresh step the requirement rules out.\n  (D) A stored procedure — consumers must run it with EXEC; it is not queryable like a table and is meant for parameterized processing.\n\nRule to remember: a view stores the QUERY, not the data — reuse it like a table and it always shows the current rows; a table or materialized view stores a copy and needs loading or refreshing.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+      "note": "Doc says 'Fabric Data Warehouse supports T-SQL tables, views, stored procedures, functions, permissions, and security roles', and the MSLearn lab: 'Views let you encapsulate complex query logic so consumers can reuse it ... Because views don't store data, the results always reflect the current state'. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "996fbdb88571e5bd05167f1f1594a672",
+    "node": "t_sql_surface",
+    "question": "You need repeatable, parameterized processing in a Fabric warehouse: one command must drop and recreate an aggregate table, then load it from the fact and dimension tables on demand. What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A stored procedure created with CREATE PROCEDURE and run with EXEC."
+      },
+      {
+        "value": "B",
+        "text": "A view created with CREATE VIEW."
+      },
+      {
+        "value": "C",
+        "text": "A common table expression (CTE)."
+      },
+      {
+        "value": "D",
+        "text": "A Fabric notebook attached to the warehouse."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Answer: (A) A stored procedure created with CREATE PROCEDURE and run with EXEC.\n\nThe tell: \"a sequence of statements, run on demand, parameterized\" → that is a stored procedure; a view holds one query and a CTE lives inside a single statement.\n\nWhy the others are wrong:\n  (B) A view — a single SELECT over existing tables; it cannot create and load a table.\n  (C) A CTE — a named result set inside one statement, not a stored, repeatable, executable unit.\n  (D) A notebook — the multi-statement DDL/DML belongs in warehouse T-SQL; the question is about the warehouse object, not a Spark notebook.\n\nRule to remember: multi-statement, parameterized processing you run on demand = a stored procedure, invoked with EXEC.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+      "note": "Doc says Fabric Warehouse supports stored procedures, and the MSLearn tutorial creates a parameterized procedure to transform a warehouse table and runs it with EXEC. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "c2af247242024347af8f7c8c411d6003",
+    "node": "t_sql_surface",
+    "question": "You are creating a table in a Fabric warehouse to store a customer name that may contain Unicode characters. Which data type should you use for the column?",
+    "options": [
+      {
+        "value": "A",
+        "text": "nvarchar"
+      },
+      {
+        "value": "B",
+        "text": "varchar, with a UTF-8 collation"
+      },
+      {
+        "value": "C",
+        "text": "char, with a non-Unicode collation"
+      },
+      {
+        "value": "D",
+        "text": "text"
+      }
+    ],
+    "correct": "B",
+    "explanation": "Answer: (B) varchar, with a UTF-8 collation.\n\nThe tell: \"Unicode text\" → Fabric Warehouse does not support nchar/nvarchar (Parquet has no matching Unicode type); Unicode is stored in varchar/char under a UTF-8 collation.\n\nWhy the others are wrong:\n  (A) nvarchar — not a supported type for persisted tables in the warehouse (it can appear in variables or parameters, but not as a stored column type).\n  (C) char with a non-Unicode collation — char is fixed-length and would not be a UTF-8 collation here.\n  (D) text — deprecated; the doc says use varchar instead.\n\nRule to remember: in a Fabric warehouse, use varchar/char with a UTF-8 collation for Unicode text; nvarchar/nchar and text are not supported for stored columns.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types",
+      "note": "Doc says 'nchar and nvarchar | Use char and varchar respectively, as there's no similar unicode data type in Parquet'. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "df4a65dbedf7728501f6f430643afaae",
+    "node": "t_sql_surface",
+    "question": "You must find the rows in a Fabric warehouse fact table that share the same values across a set of business columns that should be unique together (for example InvoiceID plus StockItemKey). Which T-SQL shape finds those rows?",
+    "options": [
+      {
+        "value": "A",
+        "text": "SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1."
+      },
+      {
+        "value": "B",
+        "text": "SELECT DISTINCT over the columns."
+      },
+      {
+        "value": "C",
+        "text": "SELECT TOP 1 over the columns, ordered by the first column."
+      },
+      {
+        "value": "D",
+        "text": "SELECT the rows WHERE InvoiceID = StockItemKey."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Answer: (A) SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1.\n\nThe tell: \"rows that share the same values across a set of columns that should be unique\" → group by those columns and keep only the groups with more than one row.\n\nWhy the others are wrong:\n  (B) SELECT DISTINCT — it HIDES the duplicates instead of revealing them.\n  (C) TOP 1 — returns a single row; it cannot show which combinations repeat.\n  (D) InvoiceID = StockItemKey — compares two columns to each other, which is not the key definition at all.\n\nRule to remember: to find duplicates, GROUP BY the business key and filter with HAVING COUNT(*) > 1.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/validate-data",
+      "note": "Doc shows the duplicate check as 'GROUP BY WWIInvoiceID, StockItemKey HAVING COUNT(*) > 1'. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "c62fe5484fa78093a251fa9c308f94b1",
+    "node": "visual_query_editor",
+    "question": "A Power Query query has a column exported from a spreadsheet in which each value applies only to the rows beneath it, with blanks where the value repeats. You must replace the blanks with the value from the row above. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Select the column and use Fill > Down."
+      },
+      {
+        "value": "B",
+        "text": "Select the column and use Remove duplicates."
+      },
+      {
+        "value": "C",
+        "text": "Select the column and use Replace values, replacing blank with null."
+      },
+      {
+        "value": "D",
+        "text": "Select the column and use Group by."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Answer: (A) Select the column and use Fill > Down.\n\nThe tell: \"replace the blanks with the value from the row above\" → that is Fill > Down, which carries the last non-empty value into the following null rows.\n\nWhy the others are wrong:\n  (B) Remove duplicates — deletes repeated rows; it does not fill blanks.\n  (C) Replace blank with null — only converts empty cells to null; it does not copy the value down.\n  (D) Group by — aggregates rows into summaries, losing the row-level value.\n\nRule to remember: Fill > Down copies the last non-empty value into the nulls below it; Fill > Up does the same upwards.",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/power-query/fill-values-column",
+      "note": "Doc says 'The fill down operation takes a column and traverses through the values in it to fill any null values in the next rows until it finds a new value'. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "md5": "aeb73a74f44583b3fc8dfd03333d0892",
+    "node": "visual_query_editor",
+    "question": "In the visual query editor you have a sales table and a city dimension table. You need to add the city and country columns from the dimension to each sales row, matching on the shared CityKey column. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Use Combine > Merge queries as new, joining the two tables on CityKey."
+      },
+      {
+        "value": "B",
+        "text": "Use Transform > Group by on CityKey."
+      },
+      {
+        "value": "C",
+        "text": "Use Combine > Append queries as new."
+      },
+      {
+        "value": "D",
+        "text": "Use Reduce rows > Keep top rows."
+      }
+    ],
+    "correct": "A",
+    "explanation": "Answer: (A) Use Combine > Merge queries as new, joining the two tables on CityKey.\n\nThe tell: \"add the dimension's columns to each sales row, matching on a shared key\" → a join, which the visual query editor calls Merge queries as new.\n\nWhy the others are wrong:\n  (B) Group by — aggregates rows; it collapses sales rows and loses the detail.\n  (C) Append queries as new — stacks rows (union), it does not match on a key or add columns.\n  (D) Keep top rows — limits the row count; it adds no columns.\n\nRule to remember: Merge queries as new = a join (add columns by matching a key); Append queries as new = a union (stack rows).",
+    "_authored": {
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor",
+      "note": "Doc shows DimCity and FactSale combined with 'Merge queries as new' joined on the common key CityKey. Authored 2026-12-03.",
+      "checked_at": "2026-12-03T12:40:11.357Z",
+      "pass": "docs-first-pass"
+    }
+  }
+]

@@ -1519,3 +1519,47 @@ list per topic.
 Files: `engine/scripts/build_prime.mjs`, `engine/scripts/build_coach.mjs` (es overlay may translate baits),
 `tests/prime.test.mjs`, `web/public/spa-views.js`, `web/public/styles.css`, `export/coach/app-views.js`,
 `export/coach/app.css`.
+
+### 190. **DP-600: the missing Prepare-data sub-skills get questions (authored, doc-checked)** (2026-12-03)
+
+Owner: *"Author the missing sub-skills — do it."* A census against the official skill list showed sub-skills the
+bank had **no question for**, so Priming (which compiles from questions) could say nothing about them:
+
+| Sub-skill | items before |
+|---|---|
+| V-Order | **0** |
+| Enrich data | **0** |
+| Create views / functions | **0** |
+| Convert data types | 1 (no key) |
+| Resolve duplicates / missing data / nulls | 6 (1 with a key) |
+| Stored procedures | 4 (1 with a key) |
+
+**Eight mcq items authored**, in the house explanation style and each grounded in a named Microsoft Learn page
+(the quoted sentence is in the item's `verification.note`):
+
+- **V-order ×2** (`vorder_optimize_vacuum`) — it is off by default in new workspaces for write-heavy workloads
+  (and adds ~15% write time); and to apply it to *existing* files you must rewrite them (OPTIMIZE/compaction),
+  because session settings and write options only affect future writes.
+- **Views** (`t_sql_surface`) — a view stores the query, not the data, so it is reusable and always current;
+  a table or materialized view stores a copy and needs loading/refresh.
+- **Stored procedures** (`t_sql_surface`) — multi-statement, parameterized, run on demand with `EXEC`.
+- **Data types** (`t_sql_surface`) — `nvarchar`/`nchar` are unsupported for stored columns; Unicode text goes in
+  `varchar`/`char` with a UTF-8 collation.
+- **Duplicate detection** (`t_sql_surface`) — `GROUP BY` the business key `HAVING COUNT(*) > 1`.
+- **Null filling** (`visual_query_editor`) — Power Query *Fill > Down* carries the last non-empty value down.
+- **Enrichment** (`visual_query_editor`) — *Merge queries as new* joins a dimension onto the fact rows.
+
+**How they enter the bank:** `DP600/raw/generated_subskills_2026-12-03.json` (the pipeline's authored-items
+input) → `ingest.mjs` (which reads `question`/`options`/`correct` and applies the md5→node map from
+`overrides.json`) → `apply_verification.mjs` (new items are seeded `pending`; the docs batch marks them
+`confirmed`, `pass: docs-first-pass`).
+
+**Effect:** DP-600 verified + gradeable **81 → 89**; Priming **76 → 84 rules · 76 → 84 tells · 219 → 242
+confusors**. `validate.mjs DP600` PASS · `npm test` **240/240**.
+
+**Honest caveat:** these eight were authored by the agent with a documentation check — they do **not** carry
+`reviewed_by: human` the way the earlier nineteen authored items do. They are doc-grounded and flagged for the
+owner's review, not silently certified.
+
+Files: `DP600/raw/generated_subskills_2026-12-03.json`, `DP600/overrides.json` (8 md5→node), `DP600/bank.json`,
+`DP600/progress.json`, `DP600/ingest_report.json`, `AGENTS.md` (regenerated STATUS).

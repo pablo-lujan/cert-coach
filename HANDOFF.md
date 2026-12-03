@@ -112,6 +112,11 @@ DP-700 still have a verification queue (see §7).
   nothing truncated. Fixing this exposed a **latent extraction bug**: the tell/rule/confusor regexes carried
   `/m`, so `$` matched at every line end and each capture stopped after its first line — multi-line tells were
   cut and only the *first* wrong option of each question was read (that is why the count went 80 → 219).
+- **The missing Prepare-data sub-skills authored (2026-12-03, log 190).** V-Order, enrich, views, data types,
+  duplicate detection, null filling and stored procedures had no question — Priming could say nothing about them.
+  Eight mcq items authored, each grounded in a named Microsoft Learn page, entering through
+  `DP600/raw/generated_subskills_2026-12-03.json` + the md5→node map in `overrides.json`. DP-600 gradeable
+  81 → 89; Priming 84 rules / 84 tells / 242 confusors. Caveat: agent-authored + doc-checked, **not** human-reviewed.
 - **The standalone coach v2 is built and green (2026-11-25, log 160)** — map → priming → probe +
   version-proof progress; built for DATABRICKSDA (pilot, 97 items + 91 priming rules) and AWSCORE
   (63 + 63). No bank, no `progress.json` touched by either slice.

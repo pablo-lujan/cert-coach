@@ -28,10 +28,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) the PySpark library in a Fabric notebook\n\nThe tell: \"Use parallel processing\" → PySpark runs distributed across a Spark cluster, which can process one billion rows in parallel; pandas is single-node and Power BI only visualizes.\n\nWhy the others are wrong:\n  (A) Power BI report — visualizes and shares, but does not transform data or run anomaly detection at this scale.\n  (C) pandas — single-node and in-memory, so it cannot efficiently handle one billion rows in parallel.\n\nRule to remember: In Fabric, choose PySpark when a task needs distributed/parallel processing over very large data; choose Power BI for visualization and sharing only.",
+    "explanation": "Answer: (B) the PySpark library in a Fabric notebook\nThe tell: \"Use parallel processing\" → PySpark runs distributed across a Spark cluster, which can process one billion rows in parallel; pandas is single-node and Power BI only visualizes.\nWhy the others are wrong:\n(A) Power BI report — visualizes and shares, but does not transform data or run anomaly detection at this scale.\n(C) pandas — single-node and in-memory, so it cannot efficiently handle one billion rows in parallel.\nRule to remember: In Fabric, choose PySpark when a task needs distributed/parallel processing over very large data; choose Power BI for visualization and sharing only.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -49,7 +50,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -103,7 +104,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -162,7 +163,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -205,10 +206,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
+    "explanation": "Answer: (B) No\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -226,7 +228,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -270,10 +272,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) display\n\nThe tell: \"make the data available in the Chart view\" → display() renders a DataFrame as an interactive table and exposes the Chart view in a Fabric notebook.\n\nWhy the others are wrong:\n  (A) displayMTML — a typo for displayHTML, which renders HTML strings, not a Chart view.\n  (B) show — prints rows as text and does not open the Chart view.\n  (C) write — writes data to a sink; it does not visualize.\n\nRule to remember: In Fabric notebooks, call display(df) to explore a DataFrame interactively, including the Chart view.",
+    "explanation": "Answer: (D) display\nThe tell: \"make the data available in the Chart view\" → display() renders a DataFrame as an interactive table and exposes the Chart view in a Fabric notebook.\nWhy the others are wrong:\n(A) displayMTML — a typo for displayHTML, which renders HTML strings, not a Chart view.\n(B) show — prints rows as text and does not open the Chart view.\n(C) write — writes data to a sink; it does not visualize.\nRule to remember: In Fabric notebooks, call display(df) to explore a DataFrame interactively, including the Chart view.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -291,7 +294,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -344,7 +347,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -405,7 +408,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -465,7 +468,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -526,7 +529,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -582,7 +585,7 @@
       "C",
       "E"
     ],
-    "explanation": "Answers: (C) item permissions on LH1; (E) OneLake data access controls\n\nThe tell: \"access only the files in RegionA\" + \"least privilege\" → share the lakehouse item (C) and scope a OneLake data access role to /Files/RegionA (E); workspace roles and SQL endpoint security cannot limit access to one folder.\n\nWhy the others are wrong:\n  (A) workspace role — grants access across the whole workspace, broader than one folder.\n  (B) column-level security — limits columns, not folder/file scope.\n  (D) row-level security — limits rows in SQL results, not OneLake files.\n\nRule to remember: For folder-scoped OneLake access, combine lakehouse item permissions with a OneLake data access role on that folder.",
+    "explanation": "Answers: (C) item permissions on LH1; (E) OneLake data access controls\nThe tell: \"access only the files in RegionA\" + \"least privilege\" → share the lakehouse item (C) and scope a OneLake data access role to /Files/RegionA (E); workspace roles and SQL endpoint security cannot limit access to one folder.\nWhy the others are wrong:\n(A) workspace role — grants access across the whole workspace, broader than one folder.\n(B) column-level security — limits columns, not folder/file scope.\n(D) row-level security — limits rows in SQL results, not OneLake files.\nRule to remember: For folder-scoped OneLake access, combine lakehouse item permissions with a OneLake data access role on that folder.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -610,7 +613,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -663,7 +666,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -714,10 +717,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) a shortcut\n\nThe tell: \"minimize development effort\" for a CSV in external Azure Storage → a shortcut exposes the external file in the lakehouse without copying data or building ETL.\n\nWhy the others are wrong:\n  (A) Dataflow Gen2 — builds Power Query ETL, more effort than exposing a file.\n  (C) copy job — physically copies data and needs setup and execution.\n  (D) pipeline — orchestrates work, overkill for simply accessing a file.\n\nRule to remember: To reference external storage inside Fabric with the least effort and no data copy, use a OneLake shortcut.",
+    "explanation": "Answer: (B) a shortcut\nThe tell: \"minimize development effort\" for a CSV in external Azure Storage → a shortcut exposes the external file in the lakehouse without copying data or building ETL.\nWhy the others are wrong:\n(A) Dataflow Gen2 — builds Power Query ETL, more effort than exposing a file.\n(C) copy job — physically copies data and needs setup and execution.\n(D) pipeline — orchestrates work, overkill for simply accessing a file.\nRule to remember: To reference external storage inside Fabric with the least effort and no data copy, use a OneLake shortcut.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -735,7 +739,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -779,7 +783,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) descriptive\n\nThe tell: the code/output shown is a histogram → a histogram summarizes a dataset's distribution, which is descriptive analytics (\"what happened\").\n\nWhy the others are wrong:\n  (A) predictive — forecasts future outcomes.\n  (C) prescriptive — recommends actions to take.\n  (D) diagnostic — explains why something happened.\n\nRule to remember: Histograms and summary statistics are descriptive analytics.",
+    "explanation": "Answer: (B) descriptive\nThe tell: the code/output shown is a histogram → a histogram summarizes a dataset's distribution, which is descriptive analytics (\"what happened\").\nWhy the others are wrong:\n(A) predictive — forecasts future outcomes.\n(C) prescriptive — recommends actions to take.\n(D) diagnostic — explains why something happened.\nRule to remember: Histograms and summary statistics are descriptive analytics.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_371_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_372_9cb65f6c51edfe3b.jpg"
@@ -787,7 +791,8 @@
     "flags": [
       "has_images",
       "needs_vision",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -805,7 +810,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -865,7 +870,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -925,7 +930,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -976,10 +981,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) For Capacity1, set XMLA Endpoint to Read Write.\n\nThe tell: \"publish changes to Model1 directly from Tabular Editor\" → Tabular Editor connects through the XMLA endpoint, which must be set to Read Write (not read-only) to deploy changes.\n\nWhy the others are wrong:\n  (A) Git integration — version-controls items but does not open the XMLA endpoint.\n  (B) managed private endpoint — connects to external data sources, not XMLA.\n  (C) external sharing — controls who can access, not publishing.\n\nRule to remember: External tools like Tabular Editor publish to a semantic model only when the capacity's XMLA endpoint is Read Write.",
+    "explanation": "Answer: (D) For Capacity1, set XMLA Endpoint to Read Write.\nThe tell: \"publish changes to Model1 directly from Tabular Editor\" → Tabular Editor connects through the XMLA endpoint, which must be set to Read Write (not read-only) to deploy changes.\nWhy the others are wrong:\n(A) Git integration — version-controls items but does not open the XMLA endpoint.\n(B) managed private endpoint — connects to external data sources, not XMLA.\n(C) external sharing — controls who can access, not publishing.\nRule to remember: External tools like Tabular Editor publish to a semantic model only when the capacity's XMLA endpoint is Read Write.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -997,7 +1003,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1062,7 +1068,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -1114,7 +1120,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1176,7 +1182,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -1219,10 +1225,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
+    "explanation": "Answer: (B) No\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1240,7 +1247,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1284,10 +1291,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Build reports by using the default dataset.\n\nThe tell: \"assign User1 the default permissions for DW1\" → default warehouse sharing grants Read plus Build (the Build checkbox is on by default), so User1 can build reports on the default semantic model.\n\nWhy the others are wrong:\n  (B) OneLake Parquet — requires ReadAll, an extra permission.\n  (C) TDS endpoint — the TDS/XMLA endpoint belongs to the default semantic model; it is not the warehouse's data connection.\n  (D) read tables — requires ReadData or a T-SQL GRANT, not granted by default.\n\nRule to remember: Sharing a Fabric warehouse with default settings gives Build on the default semantic model; reading tables (ReadData) and OneLake files (ReadAll) are extra options.",
+    "explanation": "Answer: (A) Build reports by using the default dataset.\nThe tell: \"assign User1 the default permissions for DW1\" → default warehouse sharing grants Read plus Build (the Build checkbox is on by default), so User1 can build reports on the default semantic model.\nWhy the others are wrong:\n(B) OneLake Parquet — requires ReadAll, an extra permission.\n(C) TDS endpoint — the TDS/XMLA endpoint belongs to the default semantic model; it is not the warehouse's data connection.\n(D) read tables — requires ReadData or a T-SQL GRANT, not granted by default.\nRule to remember: Sharing a Fabric warehouse with default settings gives Build on the default semantic model; reading tables (ReadData) and OneLake files (ReadAll) are extra options.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1305,7 +1313,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1360,7 +1368,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1411,10 +1419,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Add a unique field to each row.\n\nThe tell: \"rows... grouped automatically and duplicate rows are NOT displayed\" → a Power BI Python visual aggregates on identical rows; adding a unique field to each row stops the grouping.\n\nWhy the others are wrong:\n  (A) reference by index — changes how columns are addressed, not grouping.\n  (B) Sort Column By — changes sort order, not row aggregation.\n  (D) Summarize By — changes the aggregation type, not whether rows are kept.\n\nRule to remember: To make all rows appear in a Power BI Python visual, add a column that makes each row unique.",
+    "explanation": "Answer: (C) Add a unique field to each row.\nThe tell: \"rows... grouped automatically and duplicate rows are NOT displayed\" → a Power BI Python visual aggregates on identical rows; adding a unique field to each row stops the grouping.\nWhy the others are wrong:\n(A) reference by index — changes how columns are addressed, not grouping.\n(B) Sort Column By — changes sort order, not row aggregation.\n(D) Summarize By — changes the aggregation type, not whether rows are kept.\nRule to remember: To make all rows appear in a Power BI Python visual, add a column that makes each row unique.",
     "assets": [],
     "flags": [
       "explanation_noise",
+      "explanation_protected",
       "answer_protected",
       "answer_corrected"
     ],
@@ -1437,7 +1446,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -1481,10 +1490,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse\n\nThe tell: \"rows added to the Orders table during refreshes must be minimized\" → an incremental refresh loads only rows above the current maximum OrderID, so retrieve the maximum, and a dataflow (not a stored procedure) works against the lakehouse.\n\nWhy the others are wrong:\n  (A) dataflow, minimum — minimum is the wrong value; you need the maximum already loaded.\n  (B) stored procedure, maximum — a stored procedure activity cannot query a lakehouse.\n  (D) stored procedure, minimum — wrong value and wrong activity type.\n\nRule to remember: For incremental loads, fetch the maximum already-loaded key, then load only rows greater than it.",
+    "explanation": "Answer: (C) an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse\nThe tell: \"rows added to the Orders table during refreshes must be minimized\" → an incremental refresh loads only rows above the current maximum OrderID, so retrieve the maximum, and a dataflow (not a stored procedure) works against the lakehouse.\nWhy the others are wrong:\n(A) dataflow, minimum — minimum is the wrong value; you need the maximum already loaded.\n(B) stored procedure, maximum — a stored procedure activity cannot query a lakehouse.\n(D) stored procedure, minimum — wrong value and wrong activity type.\nRule to remember: For incremental loads, fetch the maximum already-loaded key, then load only rows greater than it.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1502,7 +1512,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1546,10 +1556,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) At the semantic model level, set Large dataset storage format to On.\n\nThe tell: \"enable scale-out for a semantic model\" → query scale-out requires the Large dataset (semantic model) storage format to be enabled first.\n\nWhy the others are wrong:\n  (A) set to Off — disables the format, preventing scale-out.\n  (B) Create/use Metrics — unrelated tenant setting.\n  (D) Data Activator — unrelated alerting feature.\n\nRule to remember: Large semantic model storage format must be On before you can enable scale-out.",
+    "explanation": "Answer: (C) At the semantic model level, set Large dataset storage format to On.\nThe tell: \"enable scale-out for a semantic model\" → query scale-out requires the Large dataset (semantic model) storage format to be enabled first.\nWhy the others are wrong:\n(A) set to Off — disables the format, preventing scale-out.\n(B) Create/use Metrics — unrelated tenant setting.\n(D) Data Activator — unrelated alerting feature.\nRule to remember: Large semantic model storage format must be On before you can enable scale-out.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1567,7 +1578,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1611,10 +1622,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Dataflow\n\nThe tell: \"must support Power Query M formula language expressions\" → the Dataflow activity runs Power Query, which is based on the M formula language.\n\nWhy the others are wrong:\n  (B) Notebook — runs Spark/Python/Scala/SQL, not M.\n  (C) Copy data — moves data without M transformations.\n  (D) Script — runs scripts, not Power Query M.\n\nRule to remember: When a pipeline activity must support Power Query M, choose Dataflow.",
+    "explanation": "Answer: (A) Dataflow\nThe tell: \"must support Power Query M formula language expressions\" → the Dataflow activity runs Power Query, which is based on the M formula language.\nWhy the others are wrong:\n(B) Notebook — runs Spark/Python/Scala/SQL, not M.\n(C) Copy data — moves data without M transformations.\n(D) Script — runs scripts, not Power Query M.\nRule to remember: When a pipeline activity must support Power Query M, choose Dataflow.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1632,7 +1644,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1676,7 +1688,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Import\n\nThe tell: \"fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations\" → Import caches data in-memory, giving the fastest queries and full DAX flexibility.\n\nWhy the others are wrong:\n  (A) Composite Mode — mixes modes, unnecessary for a single-mode requirement.\n  (B) Direct Lake — near-import speed but depends on OneLake Delta tables.\n  (D) DirectQuery — round-trips to the source, higher latency.\n\nRule to remember: For maximum query speed and DAX flexibility without a real-time freshness requirement, choose Import mode.",
+    "explanation": "Answer: (C) Import\nThe tell: \"fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations\" → Import caches data in-memory, giving the fastest queries and full DAX flexibility.\nWhy the others are wrong:\n(A) Composite Mode — mixes modes, unnecessary for a single-mode requirement.\n(B) Direct Lake — near-import speed but depends on OneLake Delta tables.\n(D) DirectQuery — round-trips to the source, higher latency.\nRule to remember: For maximum query speed and DAX flexibility without a real-time freshness requirement, choose Import mode.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1697,7 +1709,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1741,7 +1753,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Configure a data source rule for the paginated report.\n\nThe tell: \"paginated report in Test still returns data from the semantic model in Development\" → a data source rule on the paginated report re-binds its connection to the Test workspace's semantic model after deployment.\n\nWhy the others are wrong:\n  (A) selective deployment — controls which items deploy, not bindings.\n  (B) rule on semantic model — changes the model's source, not the report's binding.\n  (D) reassign workspace — does not fix the report's data source.\n\nRule to remember: Fix stale bindings after pipeline deployment with a data source rule on the reporting item, not on the model.",
+    "explanation": "Answer: (C) Configure a data source rule for the paginated report.\nThe tell: \"paginated report in Test still returns data from the semantic model in Development\" → a data source rule on the paginated report re-binds its connection to the Test workspace's semantic model after deployment.\nWhy the others are wrong:\n(A) selective deployment — controls which items deploy, not bindings.\n(B) rule on semantic model — changes the model's source, not the report's binding.\n(D) reassign workspace — does not fix the report's data source.\nRule to remember: Fix stale bindings after pipeline deployment with a data source rule on the reporting item, not on the model.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1762,7 +1774,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1798,10 +1810,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\n\nWhy the others are wrong:\n  (A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\n\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
+    "explanation": "Answer: (B) No\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1819,7 +1832,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1863,7 +1876,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) PARTITION BY SalesOrderID\n\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\n\nWhy the others are wrong:\n  (B) ORDER BY ProductID — only orders rows, no per-order grouping.\n  (C) ORDER BY SalesOrderID — ordering does not compute per-order totals.\n  (D) PARTITION BY ProductID — divides by per-product totals instead.\n\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
+    "explanation": "Answer: (A) PARTITION BY SalesOrderID\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\nWhy the others are wrong:\n(B) ORDER BY ProductID — only orders rows, no per-order grouping.\n(C) ORDER BY SalesOrderID — ordering does not compute per-order totals.\n(D) PARTITION BY ProductID — divides by per-product totals instead.\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_99_9cb65f6c51edfe3b.jpg"
     ],
@@ -1888,7 +1901,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -1939,10 +1952,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) A dynamic format string\n\nThe tell: \"formatted to use the correct currency symbol\" → a dynamic format string applies the right currency format based on the selected currency.\n\nWhy the others are wrong:\n  (B) WINDOW — windowing calculations, not formatting.\n  (C) linguistic schema — Q&A natural language, not formatting.\n  (D) field parameter — swaps fields, not currency formatting.\n\nRule to remember: Use a dynamic format string to vary a measure's format (e.g., currency symbol) by context.",
+    "explanation": "Answer: (A) A dynamic format string\nThe tell: \"formatted to use the correct currency symbol\" → a dynamic format string applies the right currency format based on the selected currency.\nWhy the others are wrong:\n(B) WINDOW — windowing calculations, not formatting.\n(C) linguistic schema — Q&A natural language, not formatting.\n(D) field parameter — swaps fields, not currency formatting.\nRule to remember: Use a dynamic format string to vary a measure's format (e.g., currency symbol) by context.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -1960,7 +1974,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2009,11 +2023,12 @@
       "A",
       "E"
     ],
-    "explanation": "Answers: (A) Enable the Users can try Microsoft Fabric paid features option for specific security groups; (E) Enable the Users can create Fabric items option for specific security groups.\n\nThe tell: \"prepare the tenant for the PoC\" (trial capacity, controlled group) → scope both the paid-features trial and Fabric item creation to the PoC's security groups, not the whole org.\n\nWhy the others are wrong:\n  (B) guest users — grants external access, not PoC trial features.\n  (C) exclude specific groups — blocks the PoC users, opposite of intent.\n  (D) entire organization — too broad, defeats a controlled PoC.\n\nRule to remember: For a controlled trial, scope trial/paid features and item creation to the participating security groups.",
+    "explanation": "Answers: (A) Enable the Users can try Microsoft Fabric paid features option for specific security groups; (E) Enable the Users can create Fabric items option for specific security groups.\nThe tell: \"prepare the tenant for the PoC\" (trial capacity, controlled group) → scope both the paid-features trial and Fabric item creation to the PoC's security groups, not the whole org.\nWhy the others are wrong:\n(B) guest users — grants external access, not PoC trial features.\n(C) exclude specific groups — blocks the PoC users, opposite of intent.\n(D) entire organization — too broad, defeats a controlled PoC.\nRule to remember: For a controlled trial, scope trial/paid features and item creation to the participating security groups.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2031,7 +2046,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2075,10 +2090,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) localSettings.json\n\nThe tell: \"prevent the data values from the data sources from being pushed\" → localSettings.json holds local/credential settings, including data source connection data, and should be git-ignored.\n\nWhy the others are wrong:\n  (A) unappliedChanges.json — tracks unsaved changes, not data values.\n  (B) model.bim — the model schema/metadata, which must be versioned.\n  (C) cache.abf — Analysis Services cache, not source-controlled.\n\nRule to remember: In a Power BI Project (.pbip), git-ignore localSettings.json to keep data source values out of the repo.",
+    "explanation": "Answer: (D) localSettings.json\nThe tell: \"prevent the data values from the data sources from being pushed\" → localSettings.json holds local/credential settings, including data source connection data, and should be git-ignored.\nWhy the others are wrong:\n(A) unappliedChanges.json — tracks unsaved changes, not data values.\n(B) model.bim — the model schema/metadata, which must be versioned.\n(C) cache.abf — Analysis Services cache, not source-controlled.\nRule to remember: In a Power BI Project (.pbip), git-ignore localSettings.json to keep data source values out of the repo.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2096,7 +2112,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2141,11 +2157,13 @@
       "A",
       "B"
     ],
-    "explanation": "Answers: (A) user-defined aggregations; (B) automatic aggregation\n\nThe tell: \"DirectQuery semantic model ... 500 million rows ... reduce the query execution time for the visuals\" → aggregations pre-summarize the source so visuals read a small aggregate instead of scanning 500M rows, and both aggregation types work on DirectQuery.\n\nWhy the others are wrong:\n  (C) query caching — Import-only; not applicable to a DirectQuery model.\n  (D) OneLake integration — requires an Import model; DirectQuery tables can't be exported.\n\nRule to remember: query caching and OneLake integration are Import-only; for DirectQuery, cut query time with user-defined or automatic aggregations.",
+    "explanation": "Answers: (A) user-defined aggregations; (B) automatic aggregation\nThe tell: \"DirectQuery semantic model ... 500 million rows ... reduce the query execution time for the visuals\" → aggregations pre-summarize the source so visuals read a small aggregate instead of scanning 500M rows, and both aggregation types work on DirectQuery.\nWhy the others are wrong:\n(C) query caching — Import-only; not applicable to a DirectQuery model.\n(D) OneLake integration — requires an Import model; DirectQuery tables can't be exported.\nRule to remember: query caching and OneLake integration are Import-only; for DirectQuery, cut query time with user-defined or automatic aggregations.",
     "assets": [],
     "flags": [
       "multi_select",
       "explanation_noise",
+      "explanation_protected",
+      "answer_protected",
       "answer_corrected"
     ],
     "duplicate_of": null,
@@ -2168,7 +2186,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -2223,7 +2241,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2274,14 +2292,15 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Reduce the number of visuals in Report1.\n\nThe tell: the duration breakdown is dominated by \"Other\" → \"Other\" is time visuals spend queued/waiting on a crowded page, so the greatest reduction comes from removing visuals.\n\nWhy the others are wrong:\n  (A) change visual type — the slowness is page crowding, not the chart type.\n  (B) automatic page refresh — refreshes data and adds load, it does not help.\n  (C) DAX Studio — DAX query time is already small; \"Other\" dominates.\n\nRule to remember: When Performance Analyzer shows \"Other\" dominating, reduce the number of visuals, not the DAX.",
+    "explanation": "Answer: (D) Reduce the number of visuals in Report1.\nThe tell: the duration breakdown is dominated by \"Other\" → \"Other\" is time visuals spend queued/waiting on a crowded page, so the greatest reduction comes from removing visuals.\nWhy the others are wrong:\n(A) change visual type — the slowness is page crowding, not the chart type.\n(B) automatic page refresh — refreshes data and adds load, it does not help.\n(C) DAX Studio — DAX query time is already small; \"Other\" dominates.\nRule to remember: When Performance Analyzer shows \"Other\" dominating, reduce the number of visuals, not the DAX.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_60_9cb65f6c51edfe3b.jpg"
     ],
     "flags": [
       "has_images",
       "needs_vision",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2299,7 +2318,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2350,10 +2369,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Model view\n\nThe tell: \"create a diagram of the model... only the Sales table and related tables\" → Model view shows the tables and relationships so you can focus a diagram on Sales and its related tables.\n\nWhy the others are wrong:\n  (A) data categories — categorize columns, not diagram relationships.\n  (B) Data view — shows table rows, not a relationship diagram.\n  (D) DAX query view — writes DAX queries, not diagrams.\n\nRule to remember: Model view in Power BI Desktop is where you diagram table relationships.",
+    "explanation": "Answer: (C) Model view\nThe tell: \"create a diagram of the model... only the Sales table and related tables\" → Model view shows the tables and relationships so you can focus a diagram on Sales and its related tables.\nWhy the others are wrong:\n(A) data categories — categorize columns, not diagram relationships.\n(B) Data view — shows table rows, not a relationship diagram.\n(D) DAX query view — writes DAX queries, not diagrams.\nRule to remember: Model view in Power BI Desktop is where you diagram table relationships.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2371,7 +2391,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2425,7 +2445,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2485,7 +2505,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2544,7 +2564,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2595,7 +2615,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) A Fabric data agent\n\nThe tell: \"answers grounded in Model1\" + \"reusable outside a single Power BI report\" → a Fabric data agent answers plain-English questions over a semantic model and is consumable via its API.\n\nWhy the others are wrong:\n  (A) Copilot in Power BI — scoped to the report canvas, not reusable outside it.\n  (C) Dataflow Gen2 — moves/transforms data, does not answer questions.\n  (D) Fabric pipeline — orchestrates data work, not Q&A.\n\nRule to remember: For reusable plain-English Q&A over a semantic model, use a Fabric data agent.",
+    "explanation": "Answer: (B) A Fabric data agent\nThe tell: \"answers grounded in Model1\" + \"reusable outside a single Power BI report\" → a Fabric data agent answers plain-English questions over a semantic model and is consumable via its API.\nWhy the others are wrong:\n(A) Copilot in Power BI — scoped to the report canvas, not reusable outside it.\n(C) Dataflow Gen2 — moves/transforms data, does not answer questions.\n(D) Fabric pipeline — orchestrates data work, not Q&A.\nRule to remember: For reusable plain-English Q&A over a semantic model, use a Fabric data agent.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2616,7 +2636,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2660,7 +2680,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) sys.dm_exec_requests\n\nThe tell: \"identify what is preventing the report query from completing\" → sys.dm_exec_requests lists currently running requests in a Fabric warehouse, surfacing the query stuck for 45 minutes.\n\nWhy the others are wrong:\n  (B) exec_connections — lists connections, not running requests.\n  (C) exec_sessions — lists sessions, not the running request.\n  (D) pdw_exec_requests — Synapse dedicated SQL pool DMV, not Fabric warehouse.\n\nRule to remember: In Fabric warehouse, use sys.dm_exec_requests to inspect running queries.",
+    "explanation": "Answer: (A) sys.dm_exec_requests\nThe tell: \"identify what is preventing the report query from completing\" → sys.dm_exec_requests lists currently running requests in a Fabric warehouse, surfacing the query stuck for 45 minutes.\nWhy the others are wrong:\n(B) exec_connections — lists connections, not running requests.\n(C) exec_sessions — lists sessions, not the running request.\n(D) pdw_exec_requests — Synapse dedicated SQL pool DMV, not Fabric warehouse.\nRule to remember: In Fabric warehouse, use sys.dm_exec_requests to inspect running queries.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2681,7 +2701,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2725,7 +2745,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)\n\nThe tell: \"minimize data shuffling\" → broadcasting the smaller customers DataFrame to every node avoids a shuffle-based join.\n\nWhy the others are wrong:\n  (B) .distinct() — adds an unnecessary dedup pass and does not reduce shuffle.\n  (C) plain join — may shuffle data, ignoring the broadcast hint.\n  (D) crossJoin — builds a Cartesian product then filters, far more work.\n\nRule to remember: Use F.broadcast(small_df) in a join to avoid shuffling when one side is small.",
+    "explanation": "Answer: (A) transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)\nThe tell: \"minimize data shuffling\" → broadcasting the smaller customers DataFrame to every node avoids a shuffle-based join.\nWhy the others are wrong:\n(B) .distinct() — adds an unnecessary dedup pass and does not reduce shuffle.\n(C) plain join — may shuffle data, ignoring the broadcast hint.\n(D) crossJoin — builds a Cartesian product then filters, far more work.\nRule to remember: Use F.broadcast(small_df) in a join to avoid shuffling when one side is small.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_216_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_218_9cb65f6c51edfe3b.jpg",
@@ -2741,6 +2761,7 @@
       "interactive_item",
       "answer_dropped_interactive",
       "explanation_noise",
+      "explanation_protected",
       "reconstructed_from_vision"
     ],
     "duplicate_of": null,
@@ -2759,7 +2780,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2820,7 +2841,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -2871,10 +2892,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Table.Profile\n\nThe tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step.\n\nWhy the others are wrong:\n  (A) Table.MaxN — returns the top N rows, not per-column maximums.\n  (B) Table.Max — returns one column's max value, not all numeric columns.\n  (C) Table.Range — returns a slice of rows, not statistics.\n\nRule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
+    "explanation": "Answer: (D) Table.Profile\nThe tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step.\nWhy the others are wrong:\n(A) Table.MaxN — returns the top N rows, not per-column maximums.\n(B) Table.Max — returns one column's max value, not all numeric columns.\n(C) Table.Range — returns a slice of rows, not statistics.\nRule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2892,7 +2914,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -2946,11 +2968,12 @@
       "D",
       "E"
     ],
-    "explanation": "Answers: (A) Build permission to the production semantic models; (D) Viewer access to the Production workspace; (E) Contributor access to the Development and Test workspaces\n\nThe tell: \"Prevent the developers from deploying items to the workspace for Production\" + \"principle of least privilege\" → write access belongs only on Dev/Test; Production is view + build only.\n\nWhy the others are wrong:\n  (B) Admin access to the deployment pipeline — a pipeline-management role (share/edit/delete, assign workspaces), not workspace access, and more than least privilege needs.\n  (C) Viewer access to the Development and Test workspaces — Viewer can't deploy; they need Contributor to push items into those stages.\n  (F) Contributor access to the Production workspace — would let them deploy to Production, breaking the requirement.\n\nRule to remember: To deploy via a pipeline a user needs Contributor (or higher) on the source and target workspaces; \"see but don't change\" in production = Viewer role + Build permission on the semantic model.",
+    "explanation": "Answers: (A) Build permission to the production semantic models; (D) Viewer access to the Production workspace; (E) Contributor access to the Development and Test workspaces\nThe tell: \"Prevent the developers from deploying items to the workspace for Production\" + \"principle of least privilege\" → write access belongs only on Dev/Test; Production is view + build only.\nWhy the others are wrong:\n(B) Admin access to the deployment pipeline — a pipeline-management role (share/edit/delete, assign workspaces), not workspace access, and more than least privilege needs.\n(C) Viewer access to the Development and Test workspaces — Viewer can't deploy; they need Contributor to push items into those stages.\n(F) Contributor access to the Production workspace — would let them deploy to Production, breaking the requirement.\nRule to remember: To deploy via a pipeline a user needs Contributor (or higher) on the source and target workspaces; \"see but don't change\" in production = Viewer role + Build permission on the semantic model.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -2968,7 +2991,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3004,10 +3027,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (A) Yes — df.explain() prints the query's physical/logical execution plan, not column statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
+    "explanation": "Answer: (B) No\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\nWhy the others are wrong:\n(A) Yes — df.explain() prints the query's physical/logical execution plan, not column statistics.\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3025,7 +3049,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3073,10 +3097,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Query folding is NOT occurring.\n\nThe tell: \"refresh fails after running out of resources\" → when folding doesn't happen, incremental refresh pulls the whole table and partitions it in memory, exhausting resources.\n\nWhy the others are wrong:\n  (A) Query folding is occurring. — folding is what prevents the blow-up, so it can't be the cause.\n  (B) Only refresh complete days is selected. — narrows the data and reduces load; it wouldn't exhaust resources.\n  (C) XMLA Endpoint is set to Read Only. — affects write access via XMLA, not refresh resource usage.\n  (E) The data type of the column used to partition the data has changed. — breaks the partition filter (a different error), it doesn't explain resource exhaustion.\n\nRule to remember: Incremental refresh depends on query folding; a non-folding source forces a full in-memory load.",
+    "explanation": "Answer: (D) Query folding is NOT occurring.\nThe tell: \"refresh fails after running out of resources\" → when folding doesn't happen, incremental refresh pulls the whole table and partitions it in memory, exhausting resources.\nWhy the others are wrong:\n(A) Query folding is occurring. — folding is what prevents the blow-up, so it can't be the cause.\n(B) Only refresh complete days is selected. — narrows the data and reduces load; it wouldn't exhaust resources.\n(C) XMLA Endpoint is set to Read Only. — affects write access via XMLA, not refresh resource usage.\n(E) The data type of the column used to partition the data has changed. — breaks the partition filter (a different error), it doesn't explain resource exhaustion.\nRule to remember: Incremental refresh depends on query folding; a non-folding source forces a full in-memory load.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3094,7 +3119,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3147,7 +3172,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3204,7 +3229,7 @@
       "B",
       "E"
     ],
-    "explanation": "Answers: (A) Enable column profile; (B) Show column quality details; (E) Show column value distribution\n\nThe tell: \"view column information as shown in the following exhibit\" → requires the three data-profiling toggles (profile, quality, distribution).\n\nWhy the others are wrong:\n  (C) Show column profile in details pane — shows only the selected column's stats pane, not the quality and distribution views.\n  (D) Enable details pane — turning on the pane alone doesn't surface quality/distribution metrics.\n\nRule to remember: Power Query profiling = three switches: column quality, column profile, column distribution.",
+    "explanation": "Answers: (A) Enable column profile; (B) Show column quality details; (E) Show column value distribution\nThe tell: \"view column information as shown in the following exhibit\" → requires the three data-profiling toggles (profile, quality, distribution).\nWhy the others are wrong:\n(C) Show column profile in details pane — shows only the selected column's stats pane, not the quality and distribution views.\n(D) Enable details pane — turning on the pane alone doesn't surface quality/distribution metrics.\nRule to remember: Power Query profiling = three switches: column quality, column profile, column distribution.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_536_9cb65f6c51edfe3b.jpg"
     ],
@@ -3213,6 +3238,7 @@
       "needs_vision",
       "multi_select",
       "explanation_noise",
+      "explanation_protected",
       "answer_protected",
       "answer_corrected"
     ],
@@ -3237,7 +3263,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -3297,7 +3323,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3348,10 +3374,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Tabular Editor\n\nThe tell: \"programmatically change each column that ends in the word Key\" → bulk, scripted model edits = Tabular Editor's C# scripting over TMSL.\n\nWhy the others are wrong:\n  (A) Microsoft Power BI Desktop — manual UI, no bulk scripted property changes.\n  (C) ALM Toolkit — compares/deploys model differences, doesn't edit column properties.\n  (D) DAX Studio — queries/benchmarks DAX, doesn't write model metadata.\n\nRule to remember: Programmatic/scripted semantic-model changes = Tabular Editor (via XMLA/TMSL).",
+    "explanation": "Answer: (B) Tabular Editor\nThe tell: \"programmatically change each column that ends in the word Key\" → bulk, scripted model edits = Tabular Editor's C# scripting over TMSL.\nWhy the others are wrong:\n(A) Microsoft Power BI Desktop — manual UI, no bulk scripted property changes.\n(C) ALM Toolkit — compares/deploys model differences, doesn't edit column properties.\n(D) DAX Studio — queries/benchmarks DAX, doesn't write model metadata.\nRule to remember: Programmatic/scripted semantic-model changes = Tabular Editor (via XMLA/TMSL).",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3369,7 +3396,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3413,11 +3440,12 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Add a managed identity to App1.\n\nThe tell: \"use a service account to access the model\" → the identity is attached to the app, then granted access to the model via the XMLA endpoint.\n\nWhy the others are wrong:\n  (A) Add a managed identity to the workspace. — workspaces don't host managed identities; the app does.\n  (C) Upgrade the workspace to Premium capacity. — PPU already supports XMLA read/write.\n  (D) Modify the XMLA Endpoint setting. — alone provides no identity; authentication must come from the service principal.\n\nRule to remember: For service-principal/automation access to XMLA, attach a managed identity to the calling app and grant it access — never to the workspace.",
+    "explanation": "Answer: (B) Add a managed identity to App1.\nThe tell: \"use a service account to access the model\" → the identity is attached to the app, then granted access to the model via the XMLA endpoint.\nWhy the others are wrong:\n(A) Add a managed identity to the workspace. — workspaces don't host managed identities; the app does.\n(C) Upgrade the workspace to Premium capacity. — PPU already supports XMLA read/write.\n(D) Modify the XMLA Endpoint setting. — alone provides no identity; authentication must come from the service principal.\nRule to remember: For service-principal/automation access to XMLA, attach a managed identity to the calling app and grant it access — never to the workspace.",
     "assets": [],
     "flags": [
       "ocr_suspect",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3435,7 +3463,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3479,10 +3507,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) CREATE TABLE AS SELECT (CTAS)\n\nThe tell: \"minimize the number of operations required to create the new table\" → CTAS creates and populates in one statement and inherits the source column types.\n\nWhy the others are wrong:\n  (B) INSERT INTO — requires the table to already exist (an extra CREATE step).\n  (C) CREATE MATERIALIZED VIEW AS SELECT — keeps results continuously updated, heavier than a one-shot PIT table.\n  (D) CREATE TABLE AS CLONE OF — clones a single existing table's metadata; it can't join two tables.\n\nRule to remember: In a Fabric warehouse, CTAS is the one-step \"new table from a query\" (it also inherits column types).",
+    "explanation": "Answer: (A) CREATE TABLE AS SELECT (CTAS)\nThe tell: \"minimize the number of operations required to create the new table\" → CTAS creates and populates in one statement and inherits the source column types.\nWhy the others are wrong:\n(B) INSERT INTO — requires the table to already exist (an extra CREATE step).\n(C) CREATE MATERIALIZED VIEW AS SELECT — keeps results continuously updated, heavier than a one-shot PIT table.\n(D) CREATE TABLE AS CLONE OF — clones a single existing table's metadata; it can't join two tables.\nRule to remember: In a Fabric warehouse, CTAS is the one-step \"new table from a query\" (it also inherits column types).",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3500,7 +3529,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3544,7 +3573,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")\n\nThe tell: \"All data in lakehouses must be presented as managed tables in Lakehouse explorer\" → the shortcut is exposed as a table, read as lakehouse.table in Spark SQL.\n\nWhy the others are wrong:\n  (B) spark.read.format(\"delta\").load(\"Files/ResearchProduct\") — the Files/ path is for unmanaged files, not the managed-table/shortcut surface.\n  (C) spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\") — inserts a nonexistent productline1 schema level.\n  (D) external_table('Tables/ResearchProduct') — external_table is a SQL-endpoint function, not notebook Spark SQL, and the path is wrong.\n\nRule to remember: In a lakehouse, a shortcut appears as a table under the lakehouse and is read as lakehouse.table in Spark SQL.",
+    "explanation": "Answer: (A) spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")\nThe tell: \"All data in lakehouses must be presented as managed tables in Lakehouse explorer\" → the shortcut is exposed as a table, read as lakehouse.table in Spark SQL.\nWhy the others are wrong:\n(B) spark.read.format(\"delta\").load(\"Files/ResearchProduct\") — the Files/ path is for unmanaged files, not the managed-table/shortcut surface.\n(C) spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\") — inserts a nonexistent productline1 schema level.\n(D) external_table('Tables/ResearchProduct') — external_table is a SQL-endpoint function, not notebook Spark SQL, and the path is wrong.\nRule to remember: In a lakehouse, a shortcut appears as a table under the lakehouse and is read as lakehouse.table in Spark SQL.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_43_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_44_9cb65f6c51edfe3b.jpg",
@@ -3558,6 +3587,7 @@
       "interactive_item",
       "answer_dropped_interactive",
       "explanation_noise",
+      "explanation_protected",
       "reconstructed_from_vision"
     ],
     "duplicate_of": null,
@@ -3576,7 +3606,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3627,10 +3657,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Domain admin\n\nThe tell: \"Create a new domain. Create two subdomains ... Assign Workspace1 to subdomain1\" → domain creation, subdomains, and workspace assignment all require Domain admin.\n\nWhy the others are wrong:\n  (B) Domain contributor — works inside an existing domain; can't create domains/subdomains.\n  (C) Workspace Admin — controls one workspace's permissions, not domains.\n  (D) Fabric admin — tenant-wide power; violates least privilege.\n\nRule to remember: Domains are managed by Domain admins (create, subdomains, assign workspaces); Domain contributors can only act within an existing domain.",
+    "explanation": "Answer: (A) Domain admin\nThe tell: \"Create a new domain. Create two subdomains ... Assign Workspace1 to subdomain1\" → domain creation, subdomains, and workspace assignment all require Domain admin.\nWhy the others are wrong:\n(B) Domain contributor — works inside an existing domain; can't create domains/subdomains.\n(C) Workspace Admin — controls one workspace's permissions, not domains.\n(D) Fabric admin — tenant-wide power; violates least privilege.\nRule to remember: Domains are managed by Domain admins (create, subdomains, assign workspaces); Domain contributors can only act within an existing domain.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -3648,7 +3679,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3701,7 +3732,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3753,7 +3784,7 @@
       "A",
       "D"
     ],
-    "explanation": "Answers: (A) Split OrderDateTime into separate date and time columns; (D) Replace TotalSalesAmount with a measure.\n\nThe tell: \"reduce the memory used by Model1 and the time it takes to refresh\" → store less and cut cardinality, not store more.\n\nWhy the others are wrong:\n  (B) Replace TotalQuantity with a calculated column. — calculated columns are stored, so they add memory, not reduce it.\n  (C) Convert Quantity into the Text data type. — text costs more memory than numeric and breaks aggregation.\n\nRule to remember: To slim an Import model, prefer measures over calculated columns and reduce column cardinality (e.g., split date/time); don't store more or switch to text.",
+    "explanation": "Answers: (A) Split OrderDateTime into separate date and time columns; (D) Replace TotalSalesAmount with a measure.\nThe tell: \"reduce the memory used by Model1 and the time it takes to refresh\" → store less and cut cardinality, not store more.\nWhy the others are wrong:\n(B) Replace TotalQuantity with a calculated column. — calculated columns are stored, so they add memory, not reduce it.\n(C) Convert Quantity into the Text data type. — text costs more memory than numeric and breaks aggregation.\nRule to remember: To slim an Import model, prefer measures over calculated columns and reduce column cardinality (e.g., split date/time); don't store more or switch to text.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_303_9cb65f6c51edfe3b.jpg"
     ],
@@ -3762,6 +3793,7 @@
       "needs_vision",
       "multi_select",
       "explanation_noise",
+      "explanation_protected",
       "answer_protected",
       "answer_corrected"
     ],
@@ -3785,7 +3817,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -3827,7 +3859,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Move the filter steps before the transformation steps in Query1.\n\nThe tell: \"loads all the data before applying the transformations\" → a non-foldable step sits before the filter, blocking pushdown.\n\nWhy the others are wrong:\n  (A) Replace DB1 with a Microsoft SQL Server database. — Azure SQL already folds; the DB type isn't the blocker.\n  (C) Enable incremental refresh for Query1. — controls refresh windows, not whether filters fold.\n  (D) Remove unused columns from Query1. — reduces width, but the filter still won't push down.\n\nRule to remember: Query folding requires foldable steps first; put filters before any step that breaks folding.",
+    "explanation": "Answer: (B) Move the filter steps before the transformation steps in Query1.\nThe tell: \"loads all the data before applying the transformations\" → a non-foldable step sits before the filter, blocking pushdown.\nWhy the others are wrong:\n(A) Replace DB1 with a Microsoft SQL Server database. — Azure SQL already folds; the DB type isn't the blocker.\n(C) Enable incremental refresh for Query1. — controls refresh windows, not whether filters fold.\n(D) Remove unused columns from Query1. — reduces width, but the filter still won't push down.\nRule to remember: Query folding requires foldable steps first; put filters before any step that breaks folding.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3848,7 +3880,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3902,7 +3934,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -3963,7 +3995,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4032,7 +4064,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -4093,7 +4125,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4154,7 +4186,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4205,7 +4237,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Read Table3.\n\nThe tell: \"connect to Lakehouse1 by using its SQL endpoint\" → the lakehouse SQL analytics endpoint is read-only and only exposes managed Delta tables.\n\nWhy the others are wrong:\n  (B) Update the data in Table3. — the SQL analytics endpoint is read-only.\n  (C) Read Table2. — Spark external (non-Delta) tables aren't exposed through the endpoint.\n  (D) Update the data in Table1. — shortcut tables can be read, not written, and the endpoint is read-only.\n\nRule to remember: Lakehouse SQL endpoint = read-only queries over managed Delta tables (shortcuts readable; Spark external tables invisible).",
+    "explanation": "Answer: (A) Read Table3.\nThe tell: \"connect to Lakehouse1 by using its SQL endpoint\" → the lakehouse SQL analytics endpoint is read-only and only exposes managed Delta tables.\nWhy the others are wrong:\n(B) Update the data in Table3. — the SQL analytics endpoint is read-only.\n(C) Read Table2. — Spark external (non-Delta) tables aren't exposed through the endpoint.\n(D) Update the data in Table1. — shortcut tables can be read, not written, and the endpoint is read-only.\nRule to remember: Lakehouse SQL endpoint = read-only queries over managed Delta tables (shortcuts readable; Spark external tables invisible).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4226,7 +4258,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4280,7 +4312,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4341,7 +4373,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4402,7 +4434,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4458,11 +4490,12 @@
       "B",
       "D"
     ],
-    "explanation": "Answers: (B) the secret access key; (D) the access key ID\n\nThe tell: \"create a OneLake shortcut to bucket1\" (Amazon S3) → AWS authentication uses the access-key pair.\n\nWhy the others are wrong:\n  (A) the shared access signature (SAS) token — SAS is for Azure Storage, not S3.\n  (C) the access ID — wrong name; AWS calls it the access key ID.\n  (E) the certificate thumbprint — not used for S3 shortcut authentication.\n\nRule to remember: S3 shortcut authentication = AWS access key ID + secret access key.",
+    "explanation": "Answers: (B) the secret access key; (D) the access key ID\nThe tell: \"create a OneLake shortcut to bucket1\" (Amazon S3) → AWS authentication uses the access-key pair.\nWhy the others are wrong:\n(A) the shared access signature (SAS) token — SAS is for Azure Storage, not S3.\n(C) the access ID — wrong name; AWS calls it the access key ID.\n(E) the certificate thumbprint — not used for S3 shortcut authentication.\nRule to remember: S3 shortcut authentication = AWS access key ID + secret access key.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4480,7 +4513,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4533,7 +4566,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4593,7 +4626,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4644,7 +4677,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH)) RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)\n\nThe tell: \"evaluated only once per query\" → capture the repeated CALCULATE in a variable and reuse it.\n\nWhy the others are wrong:\n  (A) VAR SalesPriorYear = [Sales] — stores current sales, not the prior-year value, so the growth math is wrong.\n  (B) Two inline CALCULATEs — repeats the prior-year calculation twice (no variable).\n  (D) VAR SalesPriorYear = PARALLELPERIOD(...) — stores a shifted table, not the measure result, so it can't be divided.\n\nRule to remember: DAX variables evaluate once and cache their value — wrap a repeated expression in VAR to reuse it.",
+    "explanation": "Answer: (C) VAR SalesPriorYear = CALCULATE([Sales], PARALLELPERIOD('Date'[Date], -12, MONTH)) RETURN DIVIDE(([Sales] - SalesPriorYear), SalesPriorYear)\nThe tell: \"evaluated only once per query\" → capture the repeated CALCULATE in a variable and reuse it.\nWhy the others are wrong:\n(A) VAR SalesPriorYear = [Sales] — stores current sales, not the prior-year value, so the growth math is wrong.\n(B) Two inline CALCULATEs — repeats the prior-year calculation twice (no variable).\n(D) VAR SalesPriorYear = PARALLELPERIOD(...) — stores a shifted table, not the measure result, so it can't be divided.\nRule to remember: DAX variables evaluate once and cache their value — wrap a repeated expression in VAR to reuse it.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_162_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_163_9cb65f6c51edfe3b.jpg",
@@ -4676,7 +4709,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4727,10 +4760,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Create a pipeline that has dependencies between activities and schedule the pipeline.\n\nThe tell: \"executed in the appropriate sequence\" → ordered, dependent activities = a Fabric pipeline.\n\nWhy the others are wrong:\n  (B) Create and schedule a Spark job definition. — runs one job; no activity-level ordering across loads.\n  (C) Create a dataflow that has multiple steps and schedule the dataflow. — steps run in a single transform flow, not orchestrated stage dependencies.\n  (D) Create and schedule a Spark notebook. — a single notebook; no built-in dependency orchestration.\n\nRule to remember: Sequenced, scheduled multi-activity data movement = a Fabric pipeline with activity dependencies.",
+    "explanation": "Answer: (A) Create a pipeline that has dependencies between activities and schedule the pipeline.\nThe tell: \"executed in the appropriate sequence\" → ordered, dependent activities = a Fabric pipeline.\nWhy the others are wrong:\n(B) Create and schedule a Spark job definition. — runs one job; no activity-level ordering across loads.\n(C) Create a dataflow that has multiple steps and schedule the dataflow. — steps run in a single transform flow, not orchestrated stage dependencies.\n(D) Create and schedule a Spark notebook. — a single notebook; no built-in dependency orchestration.\nRule to remember: Sequenced, scheduled multi-activity data movement = a Fabric pipeline with activity dependencies.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4748,7 +4782,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4797,11 +4831,12 @@
       "A",
       "D"
     ],
-    "explanation": "Answers: (A) SECURITY POLICY; (D) FUNCTION\n\nThe tell: \"users can see only their respective data\" → RLS needs a predicate FUNCTION bound to the table by a SECURITY POLICY.\n\nWhy the others are wrong:\n  (B) STORED PROCEDURE — executes logic on demand, not row filtering.\n  (C) DATABASE ROLE — groups principals for access, but isn't the RLS filter itself.\n  (E) CONSTRAINT — enforces data integrity, not per-user row visibility.\n\nRule to remember: Fabric warehouse RLS = inline table-valued FUNCTION (predicate) + SECURITY POLICY that binds it to the table.",
+    "explanation": "Answers: (A) SECURITY POLICY; (D) FUNCTION\nThe tell: \"users can see only their respective data\" → RLS needs a predicate FUNCTION bound to the table by a SECURITY POLICY.\nWhy the others are wrong:\n(B) STORED PROCEDURE — executes logic on demand, not row filtering.\n(C) DATABASE ROLE — groups principals for access, but isn't the RLS filter itself.\n(E) CONSTRAINT — enforces data integrity, not per-user row visibility.\nRule to remember: Fabric warehouse RLS = inline table-valued FUNCTION (predicate) + SECURITY POLICY that binds it to the table.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -4819,7 +4854,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4863,7 +4898,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) a field parameter\n\nThe tell: \"select whether to display Quantity by Product Name or Quantity by Order Date ... minimize development effort\" → a field parameter exposes a switchable field list.\n\nWhy the others are wrong:\n  (A) a dynamic format string — changes how values are formatted, not which field is shown.\n  (B) a calculation group — swaps measure logic/format, not the dimension on the axis.\n  (D) a measure — a single calculation; it doesn't let users switch the chart's field.\n\nRule to remember: \"Let the user pick which column/measure a visual uses\" = field parameter.",
+    "explanation": "Answer: (C) a field parameter\nThe tell: \"select whether to display Quantity by Product Name or Quantity by Order Date ... minimize development effort\" → a field parameter exposes a switchable field list.\nWhy the others are wrong:\n(A) a dynamic format string — changes how values are formatted, not which field is shown.\n(B) a calculation group — swaps measure logic/format, not the dimension on the axis.\n(D) a measure — a single calculation; it doesn't let users switch the chart's field.\nRule to remember: \"Let the user pick which column/measure a visual uses\" = field parameter.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -4884,7 +4919,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -4949,7 +4984,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -4992,10 +5027,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) F\n\nThe tell: \"dedicated, on-demand capacity that has per-minute billing\" → Fabric's F SKU (pay-as-you-go, per-minute billing).\n\nWhy the others are wrong:\n  (A) EM — Power BI Embedded capacity, not the Fabric-native per-minute SKU.\n  (C) P — Premium capacity (reserved), not the Fabric SKU.\n  (D) A — Azure Analysis Services capacity tier.\n\nRule to remember: Fabric capacity = F SKU; P/EM are Power BI capacities, A is Azure Analysis Services.",
+    "explanation": "Answer: (B) F\nThe tell: \"dedicated, on-demand capacity that has per-minute billing\" → Fabric's F SKU (pay-as-you-go, per-minute billing).\nWhy the others are wrong:\n(A) EM — Power BI Embedded capacity, not the Fabric-native per-minute SKU.\n(C) P — Premium capacity (reserved), not the Fabric SKU.\n(D) A — Azure Analysis Services capacity tier.\nRule to remember: Fabric capacity = F SKU; P/EM are Power BI capacities, A is Azure Analysis Services.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5013,7 +5049,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5062,7 +5098,7 @@
       "B",
       "E"
     ],
-    "explanation": "Answers: (B) Tabular Editor; (E) Microsoft SQL Server Management Studio (SSMS)\n\nThe tell: \"enable partitioning to improve the query performance and manageability\" → partition authoring happens over the XMLA endpoint via TMSL.\n\nWhy the others are wrong:\n  (A) DAX Studio — queries and benchmarks, doesn't author partitions.\n  (C) the Microsoft Power BI service — no partition-management UI.\n  (D) Microsoft Power BI Desktop — no partition-authoring UI either.\n\nRule to remember: Manage semantic-model partitions via XMLA (TMSL) using Tabular Editor or SSMS.",
+    "explanation": "Answers: (B) Tabular Editor; (E) Microsoft SQL Server Management Studio (SSMS)\nThe tell: \"enable partitioning to improve the query performance and manageability\" → partition authoring happens over the XMLA endpoint via TMSL.\nWhy the others are wrong:\n(A) DAX Studio — queries and benchmarks, doesn't author partitions.\n(C) the Microsoft Power BI service — no partition-management UI.\n(D) Microsoft Power BI Desktop — no partition-authoring UI either.\nRule to remember: Manage semantic-model partitions via XMLA (TMSL) using Tabular Editor or SSMS.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -5084,7 +5120,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5120,10 +5156,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"the query returns a blank result\" and the solution is to \"create a role in the model\" → a role doesn't surface the user's UPN.\n\nWhy the others are wrong:\n  (A) Yes — RLS roles control who sees which rows; they don't make USERNAME() return the UPN. The fix is Entra UPN sync (and USERPRINCIPALNAME() in modern models).\n\nRule to remember: A blank USERNAME() under dynamic RLS is an identity/UPN problem (Entra sync, USERPRINCIPALNAME()), not a missing role.",
+    "explanation": "Answer: (B) No\nThe tell: \"the query returns a blank result\" and the solution is to \"create a role in the model\" → a role doesn't surface the user's UPN.\nWhy the others are wrong:\n(A) Yes — RLS roles control who sees which rows; they don't make USERNAME() return the UPN. The fix is Entra UPN sync (and USERPRINCIPALNAME() in modern models).\nRule to remember: A blank USERNAME() under dynamic RLS is an identity/UPN problem (Entra sync, USERPRINCIPALNAME()), not a missing role.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5141,7 +5178,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5177,10 +5214,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Yes\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (B) No — df.summary() is exactly the built-in that produces those statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
+    "explanation": "Answer: (A) Yes\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\nWhy the others are wrong:\n(B) No — df.summary() is exactly the built-in that produces those statistics.\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5198,7 +5236,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5243,11 +5281,12 @@
       "A",
       "C"
     ],
-    "explanation": "Answers: (A) Enable Git integration for Workspace1; (C) Save Model1 in Power BI Desktop as a PBIP file.\n\nThe tell: \"revert to previous versions\" + \"edit item definition files by using VS Code\" → Git versioning plus text-based PBIP definition files.\n\nWhy the others are wrong:\n  (B) Save Model1 ... as a PBIX file. — PBIX is a single binary; not diffable or editable in VS Code.\n  (D) Enable users to edit data models in the Power BI service. — service editing gives no Git versioning and no VS Code.\n\nRule to remember: For source control of a semantic model, use Git integration + PBIP (a folder of definition files), not PBIX.",
+    "explanation": "Answers: (A) Enable Git integration for Workspace1; (C) Save Model1 in Power BI Desktop as a PBIP file.\nThe tell: \"revert to previous versions\" + \"edit item definition files by using VS Code\" → Git versioning plus text-based PBIP definition files.\nWhy the others are wrong:\n(B) Save Model1 ... as a PBIX file. — PBIX is a single binary; not diffable or editable in VS Code.\n(D) Enable users to edit data models in the Power BI service. — service editing gives no Git versioning and no VS Code.\nRule to remember: For source control of a semantic model, use Git integration + PBIP (a folder of definition files), not PBIX.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5265,7 +5304,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5309,10 +5348,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Best Practice Analyzer in Tabular Editor\n\nThe tell: \"identify any surrogate key columns ... Summarize By ... other than None ... minimize effort\" → a bulk, automated scan = Best Practice Analyzer rules.\n\nWhy the others are wrong:\n  (A) DAX Formatter in DAX Studio — formats DAX text, doesn't audit model metadata.\n  (B) Model view in Power BI Desktop — manual, column-by-column inspection.\n  (C) Model explorer in Power BI Desktop — lists objects but doesn't run best-practice checks.\n\nRule to remember: Bulk property audits across a model = Tabular Editor's Best Practice Analyzer (scriptable).",
+    "explanation": "Answer: (D) Best Practice Analyzer in Tabular Editor\nThe tell: \"identify any surrogate key columns ... Summarize By ... other than None ... minimize effort\" → a bulk, automated scan = Best Practice Analyzer rules.\nWhy the others are wrong:\n(A) DAX Formatter in DAX Studio — formats DAX text, doesn't audit model metadata.\n(B) Model view in Power BI Desktop — manual, column-by-column inspection.\n(C) Model explorer in Power BI Desktop — lists objects but doesn't run best-practice checks.\nRule to remember: Bulk property audits across a model = Tabular Editor's Best Practice Analyzer (scriptable).",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5330,7 +5370,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5372,10 +5412,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Weekly\n\nThe tell: \"every four hours on Mondays and Fridays\" → day-of-week selection plus an interval lives under Weekly.\n\nWhy the others are wrong:\n  (A) Daily — runs every day, not just Monday and Friday.\n  (B) By the minute — minute-level interval with no day-of-week scoping.\n  (D) Hourly — hourly interval every day; can't be restricted to Mon/Fri.\n\nRule to remember: In pipeline scheduling, \"specific days of the week + a recurring interval\" = Weekly repeat.",
+    "explanation": "Answer: (C) Weekly\nThe tell: \"every four hours on Mondays and Fridays\" → day-of-week selection plus an interval lives under Weekly.\nWhy the others are wrong:\n(A) Daily — runs every day, not just Monday and Friday.\n(B) By the minute — minute-level interval with no day-of-week scoping.\n(D) Hourly — hourly interval every day; can't be restricted to Mon/Fri.\nRule to remember: In pipeline scheduling, \"specific days of the week + a recurring interval\" = Weekly repeat.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5393,7 +5434,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5458,7 +5499,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -5511,7 +5552,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5571,7 +5612,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5632,7 +5673,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5692,7 +5733,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5735,10 +5776,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\n\nWhy the others are wrong:\n  (A) Yes — df.show() displays a sample of the DataFrame, not aggregate statistics.\n\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
+    "explanation": "Answer: (B) No\nThe tell: \"calculate the min, max, mean, and standard deviation values\" → those are column statistics, so use df.summary()/df.describe(); df.show() only prints rows and df.explain() only shows the query plan.\nWhy the others are wrong:\n(A) Yes — df.show() displays a sample of the DataFrame, not aggregate statistics.\nRule to remember: df.summary()/df.describe() compute column statistics; df.show() prints rows and df.explain() shows the plan — neither computes statistics.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5756,7 +5798,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5801,11 +5843,12 @@
       "C",
       "D"
     ],
-    "explanation": "Answers: (C) Spark SQL; (D) PySpark\n\nThe tell: \"use the model to generate predictions by using the predict function in a Fabric notebook\" → PREDICT runs in the Spark engine, so the languages are PySpark and Spark SQL.\n\nWhy the others are wrong:\n  (A) T-SQL — runs in the warehouse/lakehouse SQL endpoint, not the notebook Spark predict path.\n  (B) DAX — belongs to semantic models, not notebook model scoring.\n\nRule to remember: Model scoring with PREDICT in Fabric = PySpark or Spark SQL (the Spark languages).",
+    "explanation": "Answers: (C) Spark SQL; (D) PySpark\nThe tell: \"use the model to generate predictions by using the predict function in a Fabric notebook\" → PREDICT runs in the Spark engine, so the languages are PySpark and Spark SQL.\nWhy the others are wrong:\n(A) T-SQL — runs in the warehouse/lakehouse SQL endpoint, not the notebook Spark predict path.\n(B) DAX — belongs to semantic models, not notebook model scoring.\nRule to remember: Model scoring with PREDICT in Fabric = PySpark or Spark SQL (the Spark languages).",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -5823,7 +5866,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -5875,7 +5918,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) full outer\n\nThe tell: \"returns all the rows that are present in both tables\" → the union of both sides = full outer join.\n\nWhy the others are wrong:\n  (A) left outer — all left rows + matches from the right.\n  (C) right outer — all right rows + matches from the left.\n  (D) left anti — left rows with no match in the right.\n  (E) right anti — right rows with no match in the left.\n  (F) inner — only rows that match in both tables.\n\nRule to remember: \"All rows from both tables\" = full outer join.",
+    "explanation": "Answer: (B) full outer\nThe tell: \"returns all the rows that are present in both tables\" → the union of both sides = full outer join.\nWhy the others are wrong:\n(A) left outer — all left rows + matches from the right.\n(C) right outer — all right rows + matches from the left.\n(D) left anti — left rows with no match in the right.\n(E) right anti — right rows with no match in the left.\n(F) inner — only rows that match in both tables.\nRule to remember: \"All rows from both tables\" = full outer join.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -5901,7 +5944,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "corrected",
@@ -5955,7 +5998,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6006,10 +6049,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Select Test as role to view the report as the HR manager.\n\nThe tell: \"HR managers only see the data of the department to which they are assigned\" → the filter is dynamic and depends on who the user is, so you must test as that specific user, not just as the role.\n\nWhy the others are wrong:\n  (A) Desktop report — Power BI Desktop can't reproduce the service-side dynamic RLS membership the manager experiences.\n  (B) HR role only — testing as the role ignores the user identity dynamic RLS evaluates, so it won't show the manager's filtered view.\n  (D) Manual filter — filtering to one department just recreates a slice; it doesn't validate what the manager actually sees.\n\nRule to remember: For dynamic RLS, validate with Test as role as the specific user; role-only testing misses user-dependent filters.",
+    "explanation": "Answer: (C) Select Test as role to view the report as the HR manager.\nThe tell: \"HR managers only see the data of the department to which they are assigned\" → the filter is dynamic and depends on who the user is, so you must test as that specific user, not just as the role.\nWhy the others are wrong:\n(A) Desktop report — Power BI Desktop can't reproduce the service-side dynamic RLS membership the manager experiences.\n(B) HR role only — testing as the role ignores the user identity dynamic RLS evaluates, so it won't show the manager's filtered view.\n(D) Manual filter — filtering to one department just recreates a slice; it doesn't validate what the manager actually sees.\nRule to remember: For dynamic RLS, validate with Test as role as the specific user; role-only testing misses user-dependent filters.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6027,7 +6071,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6080,7 +6124,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6142,7 +6186,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6193,10 +6237,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) License mode\n\nThe tell: \"Workspace1 uses Pro license mode ... ensure that Model1 supports XMLA connections\" → XMLA read/write requires Fabric (Premium) capacity, so the workspace license mode must change.\n\nWhy the others are wrong:\n  (A) Cache for Shortcuts — a shortcut caching feature, unrelated to XMLA connectivity.\n  (C) Strict access control — governs data connection access, not XMLA endpoint availability.\n  (D) Edit data models — a service setting that lets users edit models, not enable XMLA.\n\nRule to remember: XMLA endpoint connectivity is gated by capacity/license mode (Premium/Fabric), not by per-model or access settings.",
+    "explanation": "Answer: (B) License mode\nThe tell: \"Workspace1 uses Pro license mode ... ensure that Model1 supports XMLA connections\" → XMLA read/write requires Fabric (Premium) capacity, so the workspace license mode must change.\nWhy the others are wrong:\n(A) Cache for Shortcuts — a shortcut caching feature, unrelated to XMLA connectivity.\n(C) Strict access control — governs data connection access, not XMLA endpoint availability.\n(D) Edit data models — a service setting that lets users edit models, not enable XMLA.\nRule to remember: XMLA endpoint connectivity is gated by capacity/license mode (Premium/Fabric), not by per-model or access settings.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6214,7 +6259,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6279,7 +6324,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "unverifiable",
@@ -6331,7 +6376,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6392,7 +6437,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6443,7 +6488,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Create a dynamic format string for Measure1 that references the FORMAT measure.\n\nThe tell: \"must appear ... based on the selected value in the Currency column ... minimize logic duplication\" → a dynamic format string evaluates per cell against the filter context, so one measure supplies every symbol/format.\n\nWhy the others are wrong:\n  (A) Static Currency format — a fixed Currency format can't change symbol/format per selected Currency value.\n  (C) Copy the expression — copying the DAX into each measure duplicates logic instead of minimizing it.\n  (D) Country/Region category — a data category controls display/behavior, not dynamic currency formatting.\n\nRule to remember: When formatting must change with a selection, attach a dynamic format string (DAX) to the measure; static formats can't vary per value.",
+    "explanation": "Answer: (B) Create a dynamic format string for Measure1 that references the FORMAT measure.\nThe tell: \"must appear ... based on the selected value in the Currency column ... minimize logic duplication\" → a dynamic format string evaluates per cell against the filter context, so one measure supplies every symbol/format.\nWhy the others are wrong:\n(A) Static Currency format — a fixed Currency format can't change symbol/format per selected Currency value.\n(C) Copy the expression — copying the DAX into each measure duplicates logic instead of minimizing it.\n(D) Country/Region category — a data category controls display/behavior, not dynamic currency formatting.\nRule to remember: When formatting must change with a selection, attach a dynamic format string (DAX) to the measure; static formats can't vary per value.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6464,7 +6509,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6500,10 +6545,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) No\n\nThe tell: \"update the measure to use the USEROBJECT() function ... ensure that the measure returns the UPN\" → USEROBJECT() is not a real DAX function, so this change cannot fix the blank result.\n\nWhy the others are wrong:\n  (A) Yes — there is no USEROBJECT() function in DAX; USERPRINCIPALNAME() is what returns the UPN, so the solution doesn't meet the goal.\n\nRule to remember: DAX identity functions are USERNAME() (domain\\user) and USERPRINCIPALNAME() (UPN); any other USER... name is a distractor.",
+    "explanation": "Answer: (B) No\nThe tell: \"update the measure to use the USEROBJECT() function ... ensure that the measure returns the UPN\" → USEROBJECT() is not a real DAX function, so this change cannot fix the blank result.\nWhy the others are wrong:\n(A) Yes — there is no USEROBJECT() function in DAX; USERPRINCIPALNAME() is what returns the UPN, so the solution doesn't meet the goal.\nRule to remember: DAX identity functions are USERNAME() (domain\\user) and USERPRINCIPALNAME() (UPN); any other USER... name is a distractor.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6521,7 +6567,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6565,7 +6611,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Create parameters in Power Query.\n\nThe tell: \"enable incremental refresh for the Sales table ... first\" → incremental refresh is defined against two date/time parameters (RangeStart/RangeEnd), so they must exist before you can configure it.\n\nWhy the others are wrong:\n  (A) Dataflow Gen2 — automates data prep but isn't a prerequisite step for enabling incremental refresh on a table.\n  (B) Large model format — a storage-format setting, not required for incremental refresh.\n  (C) PPU workspace — incremental refresh doesn't require Premium Per User.\n\nRule to remember: Incremental refresh prerequisites = two Power Query datetime parameters (RangeStart/RangeEnd) plus a date filter on them; create the parameters first.",
+    "explanation": "Answer: (D) Create parameters in Power Query.\nThe tell: \"enable incremental refresh for the Sales table ... first\" → incremental refresh is defined against two date/time parameters (RangeStart/RangeEnd), so they must exist before you can configure it.\nWhy the others are wrong:\n(A) Dataflow Gen2 — automates data prep but isn't a prerequisite step for enabling incremental refresh on a table.\n(B) Large model format — a storage-format setting, not required for incremental refresh.\n(C) PPU workspace — incremental refresh doesn't require Premium Per User.\nRule to remember: Incremental refresh prerequisites = two Power Query datetime parameters (RangeStart/RangeEnd) plus a date filter on them; create the parameters first.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6586,7 +6632,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6631,11 +6677,12 @@
       "A",
       "D"
     ],
-    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\n\nThe tell: \"finance department users can create and edit items ... securely access storage1 ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\n\nWhy the others are wrong:\n  (B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n  (C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\n\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
+    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\nThe tell: \"finance department users can create and edit items ... securely access storage1 ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\nWhy the others are wrong:\n(B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n(C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
     "assets": [],
     "flags": [
       "multi_select",
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6653,7 +6700,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6697,10 +6744,11 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Upon Completion\n\nThe tell: \"a failure of the first activity will NOT block the second activity\" → only Upon Completion runs the downstream activity regardless of success or failure.\n\nWhy the others are wrong:\n  (B) Upon Success — runs downstream only if the first succeeds, so a failure blocks it.\n  (C) Upon Skip — runs downstream only if the first was skipped, not on failure.\n  (D) Upon Failure — runs downstream only if the first fails (opposite of the intent).\n\nRule to remember: Pipeline conditional paths — Success: only on success; Failure: only on failure; Skip: only on skip; Completion: always.",
+    "explanation": "Answer: (A) Upon Completion\nThe tell: \"a failure of the first activity will NOT block the second activity\" → only Upon Completion runs the downstream activity regardless of success or failure.\nWhy the others are wrong:\n(B) Upon Success — runs downstream only if the first succeeds, so a failure blocks it.\n(C) Upon Skip — runs downstream only if the first was skipped, not on failure.\n(D) Upon Failure — runs downstream only if the first fails (opposite of the intent).\nRule to remember: Pipeline conditional paths — Success: only on success; Failure: only on failure; Skip: only on skip; Completion: always.",
     "assets": [],
     "flags": [
-      "explanation_noise"
+      "explanation_noise",
+      "explanation_protected"
     ],
     "duplicate_of": null,
     "legacy": {
@@ -6718,7 +6766,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6762,7 +6810,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) SUM(OrderQty) OVER (PARTITION BY SalesOrderID)\n\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\n\nWhy the others are wrong:\n  (A) ORDER BY ProductID — a running total ordered by product, not a per-order total; no grouping.\n  (B) PARTITION BY ProductID — totals per product across all orders, not per sales order.\n  (D) ORDER BY SalesOrderID — a running total by order, not the fixed per-order denominator.\n\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
+    "explanation": "Answer: (C) SUM(OrderQty) OVER (PARTITION BY SalesOrderID)\nThe tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID.\nWhy the others are wrong:\n(A) ORDER BY ProductID — a running total ordered by product, not a per-order total; no grouping.\n(B) PARTITION BY ProductID — totals per product across all orders, not per sales order.\n(D) ORDER BY SalesOrderID — a running total by order, not the fixed per-order denominator.\nRule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_429_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_430_9cb65f6c51edfe3b.jpg",
@@ -6776,6 +6824,7 @@
       "interactive_item",
       "answer_dropped_interactive",
       "explanation_noise",
+      "explanation_protected",
       "reconstructed_from_vision"
     ],
     "duplicate_of": null,
@@ -6794,7 +6843,7 @@
       "files": [
         "questions.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6845,9 +6894,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) The data is stored in one tenant-wide OneLake logical lake built on ADLS Gen2; workspaces are containers.\n\nThe tell: \"where the physical data is stored\" → OneLake is a single logical data lake per tenant, physically on ADLS Gen2, with workspaces as organizing containers.\n\nWhy the others are wrong:\n  (A) Per-workspace lakes — workspaces don't each get their own OneLake instance or storage account.\n  (C) SQL endpoint only — the SQL analytics endpoint is a serving layer; physical data lives in OneLake.\n  (D) Model cache only — the semantic model cache isn't the physical store for tenant data.\n\nRule to remember: OneLake = one tenant-wide logical lake on ADLS Gen2; workspaces/items are containers, and every engine reads the same physical data.",
+    "explanation": "Answer: (B) The data is stored in one tenant-wide OneLake logical lake built on ADLS Gen2; workspaces are containers.\nThe tell: \"where the physical data is stored\" → OneLake is a single logical data lake per tenant, physically on ADLS Gen2, with workspaces as organizing containers.\nWhy the others are wrong:\n(A) Per-workspace lakes — workspaces don't each get their own OneLake instance or storage account.\n(C) SQL endpoint only — the SQL analytics endpoint is a serving layer; physical data lives in OneLake.\n(D) Model cache only — the semantic model cache isn't the physical store for tenant data.\nRule to remember: OneLake = one tenant-wide logical lake on ADLS Gen2; workspaces/items are containers, and every engine reads the same physical data.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -6864,7 +6915,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6910,9 +6961,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Parquet files plus a _delta_log transaction log.\n\nThe tell: \"How are Fabric lakehouse and warehouse tables physically stored\" → both are Delta tables: columnar Parquet data files plus a _delta_log directory for ACID/versioning.\n\nWhy the others are wrong:\n  (A) CSV + SQL log — CSV isn't the physical format; Delta uses Parquet.\n  (C) JSON + VertiPaq — JSON isn't the table format; VertiPaq is a semantic-model in-memory store.\n  (D) SQL Server files + XMLA — warehouse data isn't classic SQL Server files; XMLA is a protocol, not a log.\n\nRule to remember: Lakehouse and Warehouse tables = Delta (Parquet + _delta_log), giving ACID, schema enforcement, time travel, and metadata.",
+    "explanation": "Answer: (B) Parquet files plus a _delta_log transaction log.\nThe tell: \"How are Fabric lakehouse and warehouse tables physically stored\" → both are Delta tables: columnar Parquet data files plus a _delta_log directory for ACID/versioning.\nWhy the others are wrong:\n(A) CSV + SQL log — CSV isn't the physical format; Delta uses Parquet.\n(C) JSON + VertiPaq — JSON isn't the table format; VertiPaq is a semantic-model in-memory store.\n(D) SQL Server files + XMLA — warehouse data isn't classic SQL Server files; XMLA is a protocol, not a log.\nRule to remember: Lakehouse and Warehouse tables = Delta (Parquet + _delta_log), giving ACID, schema enforcement, time travel, and metadata.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -6929,7 +6982,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -6975,9 +7028,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Silver.\n\nThe tell: \"cleansed, conformed, deduplicated, and typed detail data\" → that is the Silver layer's definition.\n\nWhy the others are wrong:\n  (A) Bronze — raw, unprocessed ingestion.\n  (C) Gold — business-level aggregates and serving tables, not detail.\n  (D) Landing — a staging/ingestion area, not a medallion quality layer.\n\nRule to remember: Bronze = raw, Silver = cleaned/conformed detail, Gold = business-ready aggregates.",
+    "explanation": "Answer: (B) Silver.\nThe tell: \"cleansed, conformed, deduplicated, and typed detail data\" → that is the Silver layer's definition.\nWhy the others are wrong:\n(A) Bronze — raw, unprocessed ingestion.\n(C) Gold — business-level aggregates and serving tables, not detail.\n(D) Landing — a staging/ingestion area, not a medallion quality layer.\nRule to remember: Bronze = raw, Silver = cleaned/conformed detail, Gold = business-ready aggregates.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -6994,7 +7049,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7040,9 +7095,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Eventhouse with a KQL database.\n\nThe tell: \"time-series and log analytics with KQL\" → Eventhouse hosts KQL databases, the engine built for streaming/telemetry and log/time-series analysis.\n\nWhy the others are wrong:\n  (A) Warehouse T-SQL — relational engine, not KQL-based time-series/log analytics.\n  (C) Dataflow Gen2 — Power Query ETL, not a KQL analytics store.\n  (D) Power BI DAX — reporting/semantic layer, not KQL time-series analytics.\n\nRule to remember: KQL → Eventhouse/KQL database; T-SQL → Warehouse; Power Query → Dataflow Gen2; DAX → semantic model.",
+    "explanation": "Answer: (B) Eventhouse with a KQL database.\nThe tell: \"time-series and log analytics with KQL\" → Eventhouse hosts KQL databases, the engine built for streaming/telemetry and log/time-series analysis.\nWhy the others are wrong:\n(A) Warehouse T-SQL — relational engine, not KQL-based time-series/log analytics.\n(C) Dataflow Gen2 — Power Query ETL, not a KQL analytics store.\n(D) Power BI DAX — reporting/semantic layer, not KQL time-series analytics.\nRule to remember: KQL → Eventhouse/KQL database; T-SQL → Warehouse; Power Query → Dataflow Gen2; DAX → semantic model.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7059,7 +7116,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7105,9 +7162,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) It loads Delta Parquet column segments into VertiPaq at query time without import.\n\nThe tell: \"Direct Lake on OneLake\" → reads Delta Parquet column segments straight into VertiPaq memory at query time; no import and no SQL translation.\n\nWhy the others are wrong:\n  (A) Import copy — Direct Lake has no scheduled import refresh.\n  (B) SQL translation — DAX isn't translated to SQL; that's the SQL-analytics-endpoint variant's behavior.\n  (D) Composite aggregation — Direct Lake doesn't require an imported aggregation table.\n\nRule to remember: Direct Lake on OneLake = Delta Parquet → VertiPaq at query time, with no import refresh and no DirectQuery/SQL translation.",
+    "explanation": "Answer: (C) It loads Delta Parquet column segments into VertiPaq at query time without import.\nThe tell: \"Direct Lake on OneLake\" → reads Delta Parquet column segments straight into VertiPaq memory at query time; no import and no SQL translation.\nWhy the others are wrong:\n(A) Import copy — Direct Lake has no scheduled import refresh.\n(B) SQL translation — DAX isn't translated to SQL; that's the SQL-analytics-endpoint variant's behavior.\n(D) Composite aggregation — Direct Lake doesn't require an imported aggregation table.\nRule to remember: Direct Lake on OneLake = Delta Parquet → VertiPaq at query time, with no import refresh and no DirectQuery/SQL translation.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7124,7 +7183,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7170,9 +7229,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) It runs in DirectLakeOnly mode and fails rather than falling back.\n\nThe tell: \"fallback for Direct Lake on OneLake\" → the OneLake variant is DirectLakeOnly: when it can't serve Direct Lake, the query fails; there is no fallback.\n\nWhy the others are wrong:\n  (A) DirectQuery fallback — that fallback belongs to the SQL analytics endpoint variant, not OneLake.\n  (C) Always Import — Direct Lake never falls back to Import mode.\n  (D) Premium-only fallback — fallback isn't controlled by capacity SKU.\n\nRule to remember: Direct Lake on OneLake = DirectLakeOnly (fails on guardrail breach); Direct Lake on SQL analytics endpoint = DirectQuery fallback via DirectLakeBehavior.",
+    "explanation": "Answer: (B) It runs in DirectLakeOnly mode and fails rather than falling back.\nThe tell: \"fallback for Direct Lake on OneLake\" → the OneLake variant is DirectLakeOnly: when it can't serve Direct Lake, the query fails; there is no fallback.\nWhy the others are wrong:\n(A) DirectQuery fallback — that fallback belongs to the SQL analytics endpoint variant, not OneLake.\n(C) Always Import — Direct Lake never falls back to Import mode.\n(D) Premium-only fallback — fallback isn't controlled by capacity SKU.\nRule to remember: Direct Lake on OneLake = DirectLakeOnly (fails on guardrail breach); Direct Lake on SQL analytics endpoint = DirectQuery fallback via DirectLakeBehavior.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7189,7 +7250,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7235,9 +7296,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) A bridge table with one-to-many relationships.\n\nThe tell: \"explicit many-to-many relationship with controlled filtering\" → a bridge (factless) table with 1-to-many links gives explicit, controlled filtering without ambiguous paths.\n\nWhy the others are wrong:\n  (A) Bidirectional fact-fact — a direct many-to-many between fact tables creates ambiguous paths and unexpected totals.\n  (C) Inactive + USERELATIONSHIP — that activates an existing relationship; it doesn't model many-to-many.\n  (D) Calculated column — adds a column but doesn't create the many-to-many structure.\n\nRule to remember: Model explicit many-to-many with a bridge table (1-to-many on each side); avoid direct fact-to-fact many-to-many relationships.",
+    "explanation": "Answer: (B) A bridge table with one-to-many relationships.\nThe tell: \"explicit many-to-many relationship with controlled filtering\" → a bridge (factless) table with 1-to-many links gives explicit, controlled filtering without ambiguous paths.\nWhy the others are wrong:\n(A) Bidirectional fact-fact — a direct many-to-many between fact tables creates ambiguous paths and unexpected totals.\n(C) Inactive + USERELATIONSHIP — that activates an existing relationship; it doesn't model many-to-many.\n(D) Calculated column — adds a column but doesn't create the many-to-many structure.\nRule to remember: Model explicit many-to-many with a bridge table (1-to-many on each side); avoid direct fact-to-fact many-to-many relationships.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7254,7 +7317,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7300,9 +7363,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) A table that can act as Import or DirectQuery depending on the query.\n\nThe tell: \"Dual table in a composite model\" → Dual is a behavior: the table is served as Import or DirectQuery depending on what the query needs.\n\nWhy the others are wrong:\n  (A) Stored twice — Dual isn't a physical copy in both modes.\n  (C) Direct Lake only — Dual is about Import/DirectQuery, not Direct Lake.\n  (D) No storage mode — Dual is a real storage-mode setting, not a calculated table.\n\nRule to remember: Composite model storage modes — Import (cached), DirectQuery (live), Dual (acts as either per query); Dual is a behavior, not a second copy.",
+    "explanation": "Answer: (B) A table that can act as Import or DirectQuery depending on the query.\nThe tell: \"Dual table in a composite model\" → Dual is a behavior: the table is served as Import or DirectQuery depending on what the query needs.\nWhy the others are wrong:\n(A) Stored twice — Dual isn't a physical copy in both modes.\n(C) Direct Lake only — Dual is about Import/DirectQuery, not Direct Lake.\n(D) No storage mode — Dual is a real storage-mode setting, not a calculated table.\nRule to remember: Composite model storage modes — Import (cached), DirectQuery (live), Dual (acts as either per query); Dual is a behavior, not a second copy.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7319,7 +7384,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7365,9 +7430,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Sensitivity labels classify and can protect content; endorsement signals trust.\n\nThe tell: \"distinguishes sensitivity labels from endorsement\" → labels classify/protect; endorsement (Promoted/Certified) signals trust, not security.\n\nWhy the others are wrong:\n  (A) Certification grants access — certification is a trust signal, not an access grant.\n  (B) Promotion encrypts — promotion is endorsement, not encryption at rest/in transit.\n  (D) Endorsement is RLS — endorsement is not a row-level security feature.\n\nRule to remember: Sensitivity labels = classification + protection; endorsement (Promoted/Certified) = trust signal only; neither is a security boundary.",
+    "explanation": "Answer: (C) Sensitivity labels classify and can protect content; endorsement signals trust.\nThe tell: \"distinguishes sensitivity labels from endorsement\" → labels classify/protect; endorsement (Promoted/Certified) signals trust, not security.\nWhy the others are wrong:\n(A) Certification grants access — certification is a trust signal, not an access grant.\n(B) Promotion encrypts — promotion is endorsement, not encryption at rest/in transit.\n(D) Endorsement is RLS — endorsement is not a row-level security feature.\nRule to remember: Sensitivity labels = classification + protection; endorsement (Promoted/Certified) = trust signal only; neither is a security boundary.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7384,7 +7451,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7430,9 +7497,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Item-level upstream sources and downstream dependents.\n\nThe tell: \"What does Fabric lineage show\" → lineage tracks item-to-item data flow: upstream sources and downstream dependents.\n\nWhy the others are wrong:\n  (A) Row values — lineage isn't row-level data or refresh timestamps.\n  (C) Report visuals only — lineage spans items, not just report pages/visuals.\n  (D) Permissions — lineage shows data flow, not role assignments.\n\nRule to remember: Lineage = item-level data-flow map (upstream sources → downstream dependents); not row-level data or permissions.",
+    "explanation": "Answer: (B) Item-level upstream sources and downstream dependents.\nThe tell: \"What does Fabric lineage show\" → lineage tracks item-to-item data flow: upstream sources and downstream dependents.\nWhy the others are wrong:\n(A) Row values — lineage isn't row-level data or refresh timestamps.\n(C) Report visuals only — lineage spans items, not just report pages/visuals.\n(D) Permissions — lineage shows data flow, not role assignments.\nRule to remember: Lineage = item-level data-flow map (upstream sources → downstream dependents); not row-level data or permissions.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7449,7 +7518,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7495,9 +7564,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) The item is discoverable, but access still depends on permissions.\n\nThe tell: \"finds a lakehouse in the OneLake catalog ... guaranteed\" → the catalog only guarantees discoverability; access is still governed by permissions.\n\nWhy the others are wrong:\n  (A) Read every table — discovery doesn't grant read access.\n  (B) Admin role — finding an item doesn't confer the workspace Admin role.\n  (D) Certified/trusted — discoverability doesn't mean the item is certified.\n\nRule to remember: OneLake catalog is a discovery surface, not a security boundary; access is always permission-based.",
+    "explanation": "Answer: (C) The item is discoverable, but access still depends on permissions.\nThe tell: \"finds a lakehouse in the OneLake catalog ... guaranteed\" → the catalog only guarantees discoverability; access is still governed by permissions.\nWhy the others are wrong:\n(A) Read every table — discovery doesn't grant read access.\n(B) Admin role — finding an item doesn't confer the workspace Admin role.\n(D) Certified/trusted — discoverability doesn't mean the item is certified.\nRule to remember: OneLake catalog is a discovery surface, not a security boundary; access is always permission-based.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7514,7 +7585,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7560,9 +7631,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Direct Lake on the SQL analytics endpoint, using the lakehouse SQL endpoint.\n\nThe tell: \"Which Direct Lake variant supports DirectQuery fallback\" → only the SQL analytics endpoint variant falls back to DirectQuery (via DirectLakeBehavior).\n\nWhy the others are wrong:\n  (A) OneLake — OneLake Direct Lake is DirectLakeOnly and doesn't fall back.\n  (C) Import model — an imported semantic model isn't Direct Lake at all.\n  (D) Dataflow staging — dataflows stage data; they aren't a Direct Lake variant.\n\nRule to remember: DirectQuery fallback exists only for Direct Lake on the SQL analytics endpoint; Direct Lake on OneLake is DirectLakeOnly.",
+    "explanation": "Answer: (B) Direct Lake on the SQL analytics endpoint, using the lakehouse SQL endpoint.\nThe tell: \"Which Direct Lake variant supports DirectQuery fallback\" → only the SQL analytics endpoint variant falls back to DirectQuery (via DirectLakeBehavior).\nWhy the others are wrong:\n(A) OneLake — OneLake Direct Lake is DirectLakeOnly and doesn't fall back.\n(C) Import model — an imported semantic model isn't Direct Lake at all.\n(D) Dataflow staging — dataflows stage data; they aren't a Direct Lake variant.\nRule to remember: DirectQuery fallback exists only for Direct Lake on the SQL analytics endpoint; Direct Lake on OneLake is DirectLakeOnly.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7579,7 +7652,7 @@
       "files": [
         "generated_empty_nodes.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7625,9 +7698,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Turn on OneLake availability for the KQL database so its data is published to OneLake in Delta Lake format.\n\nThe tell: \"Spark notebooks and a Direct Lake semantic model to read that same data\" → enabling OneLake availability publishes KQL data as Delta to OneLake so other engines can read it.\n\nWhy the others are wrong:\n  (A) Shortcut converts to Delta — a shortcut points at existing storage; it doesn't convert KQL data to Delta.\n  (B) Build permission — authorization for the model, not a format/availability mechanism.\n  (C) Scheduled export — a manual workaround; OneLake availability is the built-in feature.\n\nRule to remember: To let Spark/semantic models read KQL data, turn on OneLake availability (publishes as Delta); shortcuts point at existing storage, they don't convert formats.",
+    "explanation": "Answer: (D) Turn on OneLake availability for the KQL database so its data is published to OneLake in Delta Lake format.\nThe tell: \"Spark notebooks and a Direct Lake semantic model to read that same data\" → enabling OneLake availability publishes KQL data as Delta to OneLake so other engines can read it.\nWhy the others are wrong:\n(A) Shortcut converts to Delta — a shortcut points at existing storage; it doesn't convert KQL data to Delta.\n(B) Build permission — authorization for the model, not a format/availability mechanism.\n(C) Scheduled export — a manual workaround; OneLake availability is the built-in feature.\nRule to remember: To let Spark/semantic models read KQL data, turn on OneLake availability (publishes as Delta); shortcuts point at existing storage, they don't convert formats.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7644,7 +7719,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7688,9 +7763,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) It automatically writes the Import table data to Delta tables in OneLake while the model keeps querying its own copy.\n\nThe tell: \"Import storage mode ... OneLake integration\" → it mirrors Import tables to Delta in OneLake automatically; storage mode stays Import.\n\nWhy the others are wrong:\n  (A) DirectQuery only — OneLake integration also applies to Import-mode tables.\n  (B) Pipeline required — no pipeline needed; the write to OneLake is automatic.\n  (D) Converts to Direct Lake — storage mode is unchanged; the model keeps its Import copy.\n\nRule to remember: OneLake integration writes Import-mode data to Delta in OneLake without changing storage mode (no pipeline, no conversion).",
+    "explanation": "Answer: (C) It automatically writes the Import table data to Delta tables in OneLake while the model keeps querying its own copy.\nThe tell: \"Import storage mode ... OneLake integration\" → it mirrors Import tables to Delta in OneLake automatically; storage mode stays Import.\nWhy the others are wrong:\n(A) DirectQuery only — OneLake integration also applies to Import-mode tables.\n(B) Pipeline required — no pipeline needed; the write to OneLake is automatic.\n(D) Converts to Direct Lake — storage mode is unchanged; the model keeps its Import copy.\nRule to remember: OneLake integration writes Import-mode data to Delta in OneLake without changing storage mode (no pipeline, no conversion).",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7707,7 +7784,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7751,9 +7828,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Only metadata: it frames the model and re-points it at the newest Delta files in OneLake.\n\nThe tell: \"refresh of a Direct Lake semantic model actually copy\" → Direct Lake refresh is framing: metadata only, re-pointing to the latest Delta files.\n\nWhy the others are wrong:\n  (A) Nothing at all — Direct Lake still needs framing when files or schema change.\n  (C) All rows — row copying is Import refresh, not Direct Lake.\n  (D) Rows to SQL cache — Direct Lake doesn't copy rows into the SQL endpoint cache.\n\nRule to remember: Direct Lake refresh = framing (metadata + file re-pointing, seconds); Import refresh = row copy.",
+    "explanation": "Answer: (B) Only metadata: it frames the model and re-points it at the newest Delta files in OneLake.\nThe tell: \"refresh of a Direct Lake semantic model actually copy\" → Direct Lake refresh is framing: metadata only, re-pointing to the latest Delta files.\nWhy the others are wrong:\n(A) Nothing at all — Direct Lake still needs framing when files or schema change.\n(C) All rows — row copying is Import refresh, not Direct Lake.\n(D) Rows to SQL cache — Direct Lake doesn't copy rows into the SQL endpoint cache.\nRule to remember: Direct Lake refresh = framing (metadata + file re-pointing, seconds); Import refresh = row copy.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7770,7 +7849,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7814,9 +7893,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) The refresh fails and the model cannot be queried until the Delta tables are optimized to fall within the limits.\n\nThe tell: \"exceeds a guardrail ... F2 ... Direct Lake on OneLake\" → OneLake Direct Lake behaves like Import: a guardrail breach fails the refresh and blocks queries until optimized.\n\nWhy the others are wrong:\n  (A) DirectQuery fallback — that's the SQL analytics endpoint behavior, not OneLake.\n  (B) Auto SKU upgrade — capacity is never upgraded automatically.\n  (C) Subset of rows — no silent row sampling occurs.\n\nRule to remember: Direct Lake on OneLake guardrail breach = refresh fails + queries blocked (like Import); the SQL-endpoint variant falls back with a warning instead.",
+    "explanation": "Answer: (D) The refresh fails and the model cannot be queried until the Delta tables are optimized to fall within the limits.\nThe tell: \"exceeds a guardrail ... F2 ... Direct Lake on OneLake\" → OneLake Direct Lake behaves like Import: a guardrail breach fails the refresh and blocks queries until optimized.\nWhy the others are wrong:\n(A) DirectQuery fallback — that's the SQL analytics endpoint behavior, not OneLake.\n(B) Auto SKU upgrade — capacity is never upgraded automatically.\n(C) Subset of rows — no silent row sampling occurs.\nRule to remember: Direct Lake on OneLake guardrail breach = refresh fails + queries blocked (like Import); the SQL-endpoint variant falls back with a warning instead.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7833,7 +7914,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7877,9 +7958,11 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) It contains report pages, the data model definition, and query definitions, but no data, so it is smaller than a .pbix.\n\nThe tell: \".pbit file\" → a Power BI template holds report + model + query definitions without data, so it's smaller than .pbix.\n\nWhy the others are wrong:\n  (A) Single connection stub — that's a .pbids, not a .pbit.\n  (B) Diffable text folder — that's a .pbip project, not a .pbit.\n  (D) Full data copy — .pbit contains no data (unlike .pbix).\n\nRule to remember: .pbit = template (definition, no data) · .pbix = full report + data · .pbids = one data-source connection stub · .pbip = diffable source-control project.",
+    "explanation": "Answer: (C) It contains report pages, the data model definition, and query definitions, but no data, so it is smaller than a .pbix.\nThe tell: \".pbit file\" → a Power BI template holds report + model + query definitions without data, so it's smaller than .pbix.\nWhy the others are wrong:\n(A) Single connection stub — that's a .pbids, not a .pbit.\n(B) Diffable text folder — that's a .pbip project, not a .pbit.\n(D) Full data copy — .pbit contains no data (unlike .pbix).\nRule to remember: .pbit = template (definition, no data) · .pbix = full report + data · .pbids = one data-source connection stub · .pbip = diffable source-control project.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7896,7 +7979,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -7940,9 +8023,11 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Connection information for exactly one data source, with no credentials and no table or schema selection.\n\nThe tell: \".pbids file define\" → a Power BI data source file holds connection info for a single source, with no credentials and no table/schema selection.\n\nWhy the others are wrong:\n  (A) Tables/schema preselected — .pbids carries no table or schema selection; the Navigator still appears.\n  (C) Several sources — .pbids supports exactly one data source.\n  (D) Stored credentials — it stores no credentials; users still sign in.\n\nRule to remember: .pbids = one data source, no credentials, no table selection; it may set Import/DirectQuery mode, else the user chooses.",
+    "explanation": "Answer: (B) Connection information for exactly one data source, with no credentials and no table or schema selection.\nThe tell: \".pbids file define\" → a Power BI data source file holds connection info for a single source, with no credentials and no table/schema selection.\nWhy the others are wrong:\n(A) Tables/schema preselected — .pbids carries no table or schema selection; the Navigator still appears.\n(C) Several sources — .pbids supports exactly one data source.\n(D) Stored credentials — it stores no credentials; users still sign in.\nRule to remember: .pbids = one data source, no credentials, no table selection; it may set Import/DirectQuery mode, else the user chooses.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -7959,7 +8044,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -8003,9 +8088,11 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Build permission on the semantic model.\n\nThe tell: \"already view reports ... now build her own reports on that model\" → viewing needs Read; creating new content on a model needs Build permission.\n\nWhy the others are wrong:\n  (A) Read suffices — Read lets you view but not build new reports on the model.\n  (B) Admin role — far more than needed; Build is the precise permission.\n  (C) .pbit copy — a template carries no data/access, so it can't substitute for permission.\n\nRule to remember: Read = view existing content; Build = create new content, export underlying data, and reach the model via XMLA.",
+    "explanation": "Answer: (D) Build permission on the semantic model.\nThe tell: \"already view reports ... now build her own reports on that model\" → viewing needs Read; creating new content on a model needs Build permission.\nWhy the others are wrong:\n(A) Read suffices — Read lets you view but not build new reports on the model.\n(B) Admin role — far more than needed; Build is the precise permission.\n(C) .pbit copy — a template carries no data/access, so it can't substitute for permission.\nRule to remember: Read = view existing content; Build = create new content, export underlying data, and reach the model via XMLA.",
     "assets": [],
-    "flags": [],
+    "flags": [
+      "explanation_protected"
+    ],
     "duplicate_of": null,
     "legacy": {
       "id": null,
@@ -8022,7 +8109,7 @@
       "files": [
         "generated_gap3.json"
       ],
-      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json"
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
     },
     "verification": {
       "status": "confirmed",
@@ -8030,6 +8117,510 @@
       "note": "Authored from the official doc during the 2026-10-27 DP-600 blueprint review; answer matches the doc.",
       "confidence": "high",
       "checked_at": "2026-10-29T16:25:21.624Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_fdfea99610d37edf65860f8af4bfd95e",
+    "md5": "fdfea99610d37edf65860f8af4bfd95e",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "vorder_optimize_vacuum",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You have a new Fabric workspace whose notebooks ingest large volumes of data in a write-heavy pipeline. You want the fastest possible write throughput today. What should you do about V-order?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Enable V-order by setting spark.sql.parquet.vorder.default to true."
+      },
+      {
+        "value": "B",
+        "text": "Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time."
+      },
+      {
+        "value": "C",
+        "text": "Create each Delta table with TBLPROPERTIES(\"delta.parquet.vorder.enabled\" = \"true\")."
+      },
+      {
+        "value": "D",
+        "text": "Switch the workspace to the readHeavyforSpark resource profile."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Answer: (B) Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time.\nThe tell: \"fastest possible write throughput\" in a write-heavy pipeline → V-order is a read optimization that makes writes longer (about 15% on average), and Fabric disables it by default in new workspaces for exactly this reason.\nWhy the others are wrong:\n(A) Setting the session config to true — that turns V-order ON, which is the opposite of what a write-heavy workload wants.\n(C) The table property — it also enables V-order for INSERT/UPDATE/MERGE, adding write time.\n(D) readHeavyforSpark — a read-focused resource profile that enables V-order automatically; it is for read-heavy, not write-heavy, workloads.\nRule to remember: V-order is a write-time Parquet optimization that speeds up reads and slows writes; it is OFF by default in new Fabric workspaces, and you opt in per session, per table property, or per write.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "fdfea99610d37edf65860f8af4bfd95e",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Doc says: 'V-order is disabled by default for all newly created workspaces to optimize performance for write-heavy data engineering workloads' and 'Writes might take longer (often around 15% on average)'. Authored from the V-order article on 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_9386f72f180d6ea686fcb5ce8d83120e",
+    "md5": "9386f72f180d6ea686fcb5ce8d83120e",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "vorder_optimize_vacuum",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A Lakehouse Delta table in Fabric is queried repeatedly for dashboards and interactive analytics, and reads are slow. You want V-order applied to the files that already exist. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Set spark.sql.parquet.vorder.default to true and re-run the dashboard queries."
+      },
+      {
+        "value": "B",
+        "text": "Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order."
+      },
+      {
+        "value": "C",
+        "text": "Set the write option parquet.vorder.enabled to true and re-run the queries."
+      },
+      {
+        "value": "D",
+        "text": "Read the table with the readHeavyforSpark resource profile."
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Answer: (B) Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order.\nThe tell: \"the files that already exist\" → session settings and write options only affect FUTURE writes; existing Parquet files keep the layout they were created with, so the files must be rewritten — which is what OPTIMIZE (compaction) does.\nWhy the others are wrong:\n(A) spark.sql.parquet.vorder.default — a session default for new writes; it does not rewrite existing files.\n(C) parquet.vorder.enabled — a per-write option; again only future writes.\n(D) readHeavyforSpark — a resource profile that enables V-order for new writes; it does not reorganize existing files.\nRule to remember: settings and write options change FUTURE writes only; to change an existing Delta table's physical layout you must rewrite it — OPTIMIZE (compaction), which can apply V-order automatically.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "9386f72f180d6ea686fcb5ce8d83120e",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order",
+      "note": "Doc says 'Parquet files keep the ordering used when it was created. To change the current physical structure to apply or remove V-order, read Table compaction.' and 'V-order can be applied automatically during Delta optimization with OPTIMIZE'. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_0ee660b834b8497232ca9f9615570805",
+    "md5": "0ee660b834b8497232ca9f9615570805",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "t_sql_surface",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "Consumers must query a complex monthly-sales aggregation in a Fabric warehouse without rewriting the joins each time, and the results must always reflect the latest data without a separate refresh step. What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A view created with CREATE VIEW."
+      },
+      {
+        "value": "B",
+        "text": "A staging table that a pipeline loads on a schedule."
+      },
+      {
+        "value": "C",
+        "text": "A materialized view, which stores a refreshed copy of the results."
+      },
+      {
+        "value": "D",
+        "text": "A stored procedure that the consumers run with EXEC."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Answer: (A) A view created with CREATE VIEW.\nThe tell: \"reuse without rewriting the joins\" + \"always reflects the latest data without a refresh\" → that is exactly what a view is: stored query logic, no stored data.\nWhy the others are wrong:\n(B) A staging table — it stores a copy, so it is stale until reloaded.\n(C) A materialized view — it persists and refreshes a copy of the results, which is the separate refresh step the requirement rules out.\n(D) A stored procedure — consumers must run it with EXEC; it is not queryable like a table and is meant for parameterized processing.\nRule to remember: a view stores the QUERY, not the data — reuse it like a table and it always shows the current rows; a table or materialized view stores a copy and needs loading or refreshing.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "0ee660b834b8497232ca9f9615570805",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+      "note": "Doc says 'Fabric Data Warehouse supports T-SQL tables, views, stored procedures, functions, permissions, and security roles', and the MSLearn lab: 'Views let you encapsulate complex query logic so consumers can reuse it ... Because views don't store data, the results always reflect the current state'. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_996fbdb88571e5bd05167f1f1594a672",
+    "md5": "996fbdb88571e5bd05167f1f1594a672",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "t_sql_surface",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You need repeatable, parameterized processing in a Fabric warehouse: one command must drop and recreate an aggregate table, then load it from the fact and dimension tables on demand. What should you create?",
+    "options": [
+      {
+        "value": "A",
+        "text": "A stored procedure created with CREATE PROCEDURE and run with EXEC."
+      },
+      {
+        "value": "B",
+        "text": "A view created with CREATE VIEW."
+      },
+      {
+        "value": "C",
+        "text": "A common table expression (CTE)."
+      },
+      {
+        "value": "D",
+        "text": "A Fabric notebook attached to the warehouse."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Answer: (A) A stored procedure created with CREATE PROCEDURE and run with EXEC.\nThe tell: \"a sequence of statements, run on demand, parameterized\" → that is a stored procedure; a view holds one query and a CTE lives inside a single statement.\nWhy the others are wrong:\n(B) A view — a single SELECT over existing tables; it cannot create and load a table.\n(C) A CTE — a named result set inside one statement, not a stored, repeatable, executable unit.\n(D) A notebook — the multi-statement DDL/DML belongs in warehouse T-SQL; the question is about the warehouse object, not a Spark notebook.\nRule to remember: multi-statement, parameterized processing you run on demand = a stored procedure, invoked with EXEC.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "996fbdb88571e5bd05167f1f1594a672",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
+      "note": "Doc says Fabric Warehouse supports stored procedures, and the MSLearn tutorial creates a parameterized procedure to transform a warehouse table and runs it with EXEC. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_c2af247242024347af8f7c8c411d6003",
+    "md5": "c2af247242024347af8f7c8c411d6003",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "t_sql_surface",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You are creating a table in a Fabric warehouse to store a customer name that may contain Unicode characters. Which data type should you use for the column?",
+    "options": [
+      {
+        "value": "A",
+        "text": "nvarchar"
+      },
+      {
+        "value": "B",
+        "text": "varchar, with a UTF-8 collation"
+      },
+      {
+        "value": "C",
+        "text": "char, with a non-Unicode collation"
+      },
+      {
+        "value": "D",
+        "text": "text"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Answer: (B) varchar, with a UTF-8 collation.\nThe tell: \"Unicode text\" → Fabric Warehouse does not support nchar/nvarchar (Parquet has no matching Unicode type); Unicode is stored in varchar/char under a UTF-8 collation.\nWhy the others are wrong:\n(A) nvarchar — not a supported type for persisted tables in the warehouse (it can appear in variables or parameters, but not as a stored column type).\n(C) char with a non-Unicode collation — char is fixed-length and would not be a UTF-8 collation here.\n(D) text — deprecated; the doc says use varchar instead.\nRule to remember: in a Fabric warehouse, use varchar/char with a UTF-8 collation for Unicode text; nvarchar/nchar and text are not supported for stored columns.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "B"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "c2af247242024347af8f7c8c411d6003",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types",
+      "note": "Doc says 'nchar and nvarchar | Use char and varchar respectively, as there's no similar unicode data type in Parquet'. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_df4a65dbedf7728501f6f430643afaae",
+    "md5": "df4a65dbedf7728501f6f430643afaae",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "t_sql_surface",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "You must find the rows in a Fabric warehouse fact table that share the same values across a set of business columns that should be unique together (for example InvoiceID plus StockItemKey). Which T-SQL shape finds those rows?",
+    "options": [
+      {
+        "value": "A",
+        "text": "SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1."
+      },
+      {
+        "value": "B",
+        "text": "SELECT DISTINCT over the columns."
+      },
+      {
+        "value": "C",
+        "text": "SELECT TOP 1 over the columns, ordered by the first column."
+      },
+      {
+        "value": "D",
+        "text": "SELECT the rows WHERE InvoiceID = StockItemKey."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Answer: (A) SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1.\nThe tell: \"rows that share the same values across a set of columns that should be unique\" → group by those columns and keep only the groups with more than one row.\nWhy the others are wrong:\n(B) SELECT DISTINCT — it HIDES the duplicates instead of revealing them.\n(C) TOP 1 — returns a single row; it cannot show which combinations repeat.\n(D) InvoiceID = StockItemKey — compares two columns to each other, which is not the key definition at all.\nRule to remember: to find duplicates, GROUP BY the business key and filter with HAVING COUNT(*) > 1.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "df4a65dbedf7728501f6f430643afaae",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/validate-data",
+      "note": "Doc shows the duplicate check as 'GROUP BY WWIInvoiceID, StockItemKey HAVING COUNT(*) > 1'. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_c62fe5484fa78093a251fa9c308f94b1",
+    "md5": "c62fe5484fa78093a251fa9c308f94b1",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "visual_query_editor",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "A Power Query query has a column exported from a spreadsheet in which each value applies only to the rows beneath it, with blanks where the value repeats. You must replace the blanks with the value from the row above. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Select the column and use Fill > Down."
+      },
+      {
+        "value": "B",
+        "text": "Select the column and use Remove duplicates."
+      },
+      {
+        "value": "C",
+        "text": "Select the column and use Replace values, replacing blank with null."
+      },
+      {
+        "value": "D",
+        "text": "Select the column and use Group by."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Answer: (A) Select the column and use Fill > Down.\nThe tell: \"replace the blanks with the value from the row above\" → that is Fill > Down, which carries the last non-empty value into the following null rows.\nWhy the others are wrong:\n(B) Remove duplicates — deletes repeated rows; it does not fill blanks.\n(C) Replace blank with null — only converts empty cells to null; it does not copy the value down.\n(D) Group by — aggregates rows into summaries, losing the row-level value.\nRule to remember: Fill > Down copies the last non-empty value into the nulls below it; Fill > Up does the same upwards.",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "c62fe5484fa78093a251fa9c308f94b1",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/power-query/fill-values-column",
+      "note": "Doc says 'The fill down operation takes a column and traverses through the values in it to fill any null values in the next rows until it finds a new value'. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
+      "pass": "docs-first-pass"
+    }
+  },
+  {
+    "id": "q_aeb73a74f44583b3fc8dfd03333d0892",
+    "md5": "aeb73a74f44583b3fc8dfd03333d0892",
+    "cert": "DP-600",
+    "exam_version": "DP-600 V17.65",
+    "domain": "prepare_data",
+    "node": "visual_query_editor",
+    "classification_score": 99,
+    "classification_overridden": true,
+    "type": "mcq",
+    "gradeable": true,
+    "stem": "In the visual query editor you have a sales table and a city dimension table. You need to add the city and country columns from the dimension to each sales row, matching on the shared CityKey column. What should you do?",
+    "options": [
+      {
+        "value": "A",
+        "text": "Use Combine > Merge queries as new, joining the two tables on CityKey."
+      },
+      {
+        "value": "B",
+        "text": "Use Transform > Group by on CityKey."
+      },
+      {
+        "value": "C",
+        "text": "Use Combine > Append queries as new."
+      },
+      {
+        "value": "D",
+        "text": "Use Reduce rows > Keep top rows."
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "Answer: (A) Use Combine > Merge queries as new, joining the two tables on CityKey.\nThe tell: \"add the dimension's columns to each sales row, matching on a shared key\" → a join, which the visual query editor calls Merge queries as new.\nWhy the others are wrong:\n(B) Group by — aggregates rows; it collapses sales rows and loses the detail.\n(C) Append queries as new — stacks rows (union), it does not match on a key or add columns.\n(D) Keep top rows — limits the row count; it adds no columns.\nRule to remember: Merge queries as new = a join (add columns by matching a key); Append queries as new = a union (stack rows).",
+    "assets": [],
+    "flags": [],
+    "duplicate_of": null,
+    "legacy": {
+      "id": null,
+      "domain": null,
+      "correct_raw": "A"
+    },
+    "source": {
+      "kind": "generated",
+      "kinds": [
+        "generated"
+      ],
+      "answerSource": null,
+      "ref": "aeb73a74f44583b3fc8dfd03333d0892",
+      "files": [
+        "generated_subskills_2026-12-03.json"
+      ],
+      "file": "questions.json, generated_empty_nodes.json, generated_gap3.json, generated_subskills_2026-12-03.json"
+    },
+    "verification": {
+      "status": "confirmed",
+      "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor",
+      "note": "Doc shows DimCity and FactSale combined with 'Merge queries as new' joined on the common key CityKey. Authored 2026-12-03.",
+      "confidence": "high",
+      "checked_at": "2026-12-03T12:40:11.540Z",
       "pass": "docs-first-pass"
     }
   }
