@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 186.` on the next change.
+Newest last. Add `### 193.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1604,3 +1604,14 @@ filled) they contribute no Priming tip. Rewriting them into the house style is a
 
 Files: `DP600/bank.json`, `engine/tools/authoring/key-recovery-2026-12-03/` (4 drafts + the apply/certify tool),
 `AGENTS.md` (regenerated STATUS).
+
+### 192. **Commit rule narrowed: stage only your own paths** (2026-12-05)
+
+The owner made it a standing order: after changing repo files, commit **and** push, and let the
+commit reach only the files this work changed. `TWO-MACHINE.md` had documented the workflow as
+`git add -A && git commit`, whose wildcard add sweeps in whatever else is dirty at that moment —
+including files another agent or session is mid-way through. Both the bash recipe and the
+rationale now say: pass the **exact paths you changed** to `git add` (never `git add -A` /
+`git add .`). The pull-before / push-after order is unchanged.
+
+Files: `TWO-MACHINE.md`, `CHANGELOG.md`.

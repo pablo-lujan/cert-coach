@@ -14,8 +14,13 @@ lock carrying a dead pid from the other machine refuses every session here.
 ```bash
 git pull --rebase                     # before the first session of the day
 # ... study ...
-git add -A && git commit -m "study: <CERT> <node>" && git push
+git add <the exact paths you changed> # never `git add -A` / `git add .`
+git commit -m "study: <CERT> <node>" && git push
 ```
+
+Stage **only the paths you changed** — pass them to `git add` explicitly, never `git add -A`.
+A wildcard add sweeps in whatever else is dirty at that moment, including files another
+agent or session is mid-way through; naming your paths keeps your commit to your work.
 
 Skip the pull and you study from stale boxes, then overwrite the other machine's work —
 the one failure this arrangement can produce. Skip the push and the other machine starts
