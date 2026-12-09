@@ -3,9 +3,9 @@
   "note": "DRAFT translation written by a model. Not reviewed by a human: it may be wrong, and nothing here may enter bank.json or set a verification status.",
   "cert": "DP700",
   "lang": "es",
-  "model": "deepseek/deepseek-v4-flash",
-  "provider": "openrouter",
-  "at": "2026-12-02T11:15:46.133Z",
+  "model": "qwen3.5:9b-64k",
+  "provider": "msi",
+  "at": "2026-12-09T21:34:14.706Z",
   "ui": {
     "— select —": "— seleccionar —",
     "— match —": "— coincidir —",
@@ -296,88 +296,787 @@
     },
     "nodes": {
       "monitoring": {
-        "rules": [
-          "Eventhouse + registros de canalización de KQL = supervisión del área de trabajo; los centros de supervisión son interfaz de usuario, no almacenes de registros.",
-          "Retención de consultas de información de Fabric = 30 días.",
-          "Detalle de solicitud completada = exec_requests_history; solo en vivo = sys.dm_exec_requests.",
-          "Correos electrónicos de error de canalización = solo ejecuciones programadas; las ejecuciones manuales bajo demanda no los activan.",
-          "Las métricas de flujo de eventos por nodo se encuentran en la pestaña Información de datos; Registros en tiempo de ejecución es el complemento de registro detallado.",
-          "Estado de actualización de lista única = página Ejecuciones de trabajos del centro de supervisión."
+        "groups": [
+          {
+            "d": "En el centro de monitoreo, \"¿dónde se ejecutó esto?\" se responde con la columna Location.",
+            "c": [
+              "Hora de inicio: cuándo comenzó la ejecución, no dónde.",
+              "Capacidad: la capacidad de computación que respalda la ejecución, no el espacio de trabajo.",
+              "Nombre de actividad: qué se ejecutó, no a qué espacio de trabajo pertenece.",
+              "Enviador: quién lo activó.",
+              "Tipo de elemento: categoría del artefacto (cuaderno, pipeline, ...), no su espacio de trabajo.",
+              "Tipo de trabajo: tipo de trabajo, no su ubicación."
+            ]
+          },
+          {
+            "d": "Historical query list with user + statement text = Query activity (now \"Monitor\"); queryinsights/DMVs are for insights or live-only views.",
+            "c": [
+              "views from the queryinsights schema — provide long-running/frequently-run aggregates, not the full per-query list with statements",
+              "the sys.dm_exec_requests dynamic management view — only current requests; no user name or historical statement list for the last hour",
+              "the Microsoft Fabric Capacity Metrics app — capacity/usage telemetry, not per-query statements and users"
+            ]
+          },
+          {
+            "d": "Eventhouse + KQL pipeline logs = Workspace monitoring; the Monitoring hubs are UI, not log stores.",
+            "c": [
+              "Pipeline run alerts — only sends notifications, no eventhouse log storage",
+              "The legacy Monitoring hub — browses/filters/reruns runs and exports data, not an eventhouse",
+              "The new Monitoring hub — surfaces run history and alerts in the UI, not an eventhouse"
+            ]
+          },
+          {
+            "d": "Fabric query insights retention = 30 days.",
+            "c": [
+              "24 hours — a Monitor UI filter for recent queries, not the retention window",
+              "7 days — another short-range filter, not the retention figure",
+              "90 days — overstates the 30-day query insights window"
+            ]
+          },
+          {
+            "d": "Completed-request detail = exec_requests_history; live-only = sys.dm_exec_requests.",
+            "c": [
+              "queryinsights.long_running_queries — aggregates by execution time, not per-request rows",
+              "sys.dm_exec_requests — only currently running requests, no completed history",
+              "queryinsights.frequently_run_queries — aggregates by run frequency, not per-request rows"
+            ]
+          },
+          {
+            "d": "Pipeline failure emails = scheduled runs only; manual on-demand runs don't trigger them.",
+            "c": [
+              "Notifications fire only after two consecutive failures — no such threshold exists",
+              "Notifications require a Data Activator alert rule — that is a separate, richer channel",
+              "Notifications are delivered only to workspace admins — they go to the users/groups you add"
+            ]
+          },
+          {
+            "d": "Las métricas de eventos por nodo están disponibles en la pestaña Insights de datos; Runtime logs es el complemento para registros detallados.",
+            "c": [
+              "Monitoreo del espacio de trabajo: almacena registros de tubería/actividad, no métricas de nodos de flujo.",
+              "Runtime logs: entradas de registro detalladas con niveles de severidad, no estas métricas.",
+              "Página Ejecuciones de trabajos del centro Monitor: rastrea ejecuciones de trabajos de elementos, no nodos de flujo."
+            ]
+          },
+          {
+            "d": "Estado de actualización de una lista = Página Ejecuciones de trabajos del centro Monitor.",
+            "c": [
+              "Capacidad y costes: muestra el consumo, no el estado de actualización.",
+              "Aplicaciones: telemetría de aplicaciones, no estado de ejecución de elementos.",
+              "Alertas: gestiona destinatarios de notificaciones, no estado de ejecución."
+            ]
+          }
         ]
       },
       "error_resolution": {
-        "rules": [
-          "Tiempo de espera de actividad de Fabric = 12 h predeterminado, máximo de 7 días.",
-          "Valores predeterminados de reintento de actividad = 1 intento, intervalo de 30 segundos.",
-          "Reintento = fallos transitorios/autocurables; datos incorrectos = tolerancia a fallos; código o credenciales incorrectos = corregir, no reintentar.",
-          "Filas incompatibles = tolerancia a fallos (omitir/registrar); fallo transitorio = reintentar.",
-          "Inactivo + Marcar como fallido → UponFailure/UponCompletion (sin ejecución real)."
+        "groups": [
+          {
+            "d": "Cuando un examen pide acceder a datos externos sin duplicación, elija \"shortcut\" en lugar de métodos de ingestión como Dataflows o Pipelines.",
+            "c": [
+              "Cree un dataflow Gen2 — Ingesta y copia datos en el lakehouse, violando el requisito de no copiar.",
+              "Habilite el intercambio de datos externos — Diseñado para compartir elementos de Fabric con otros inquilinos, no para referenciar buckets S3 externos en un único espacio de trabajo.",
+              "Cree un pipeline de datos — Usado típicamente para mover o copiar datos entre fuentes y destinos, lo que entra en conflicto con la restricción contra la copia de datos."
+            ]
+          },
+          {
+            "d": "Cuando los datos de origen son estáticos después de cierto período, configure el refresco incremental con una ventana de lookback que coincida con ese umbral de estabilidad para minimizar la carga de transferencia y procesamiento.",
+            "c": [
+              "Dividir el dataflow — no aborda el problema de latencia o volumen al procesar eficientemente nuevos datos de ventas diarios.",
+              "Configurar el refresco programado — seguiría intentando procesar todos los datos cada vez, causando retrasos y problemas de rendimiento durante alta actividad.",
+              "Configure el refresco incremental para el dataflow. Establezca Refrescar filas desde el pasado en 1 año. — procesa demasiados datos históricos innecesariamente ya que los datos anteriores a un mes nunca cambian."
+            ]
+          },
+          {
+            "d": "Cuando las consultas se ejecutan lentamente debido a la falta de metadatos, actualizar las estadísticas es la solución estándar para las decisiones del optimizador.",
+            "c": [
+              "Habilitar V-Order — aborda la eficiencia del almacenamiento en lugar de la velocidad de ejecución de consultas.",
+              "Ejecutar el comando VACUUM — limpia archivos obsoletos pero no mejora la planificación de consultas ni el rendimiento.",
+              "Introducir claves primarias — garantiza la integridad de los datos pero no impacta significativamente el rendimiento general de las consultas en este escenario."
+            ]
+          },
+          {
+            "d": "Fabric activity timeout = 12 h por defecto, máximo de 7 días.",
+            "c": [
+              "1 hora por defecto; máximo 7 días — defecto incorrecto",
+              "1 hora por defecto; máximo 24 horas — defecto y límite superior incorrectos",
+              "12 horas por defecto; máximo 24 horas — límite superior incorrecto"
+            ]
+          },
+          {
+            "d": "Los valores predeterminados de Activity retry = 1 intento, intervalo de 30 segundos.",
+            "c": [
+              "3 reintentos después de 60 segundos — infla tanto el conteo como el intervalo",
+              "1 reintentó después de 60 segundos — intervalo incorrecto",
+              "3 intentos tras 30 segundos — número de reintento incorrecto"
+            ]
+          },
+          {
+            "d": "Retry = fallos transitorios/auto-curativos; datos erróneos = tolerancia a fallos; código o credenciales incorrectos = corregir, no reintentar.",
+            "c": [
+              "Las filas cuyo esquema no coincide con el destino — gestionado por la tolerancia a fallos del copiado, no por reintento",
+              "Credenciales de conexión expiradas o inválidas — se necesita una corrección de credenciales, no un nuevo intento",
+              "Errores de lógica determinista en el propio código de la actividad — fallan de la misma manera en cada reintentio"
+            ]
+          },
+          {
+            "d": "Filas incompatibles = tolerancia a fallos (saltar/registrar); fallo transitorio = reintentar.",
+            "c": [
+              "Reintentos en la actividad Copiar — vuelve a ejecutar la misma operación e impacta en las mismas filas",
+              "Desactivar la actividad Copiar — no se copian nada",
+              "Un tiempo de espera de actividad más largo — el tiempo extra no corrige las filas incompatibles"
+            ]
+          },
+          {
+            "d": "Inactivo + Marcar como fallido → UponFailure/UponCompletion (no ejecución real)",
+            "c": [
+              "La rama UponSuccess o UponCompletion — ese es el comportamiento de Marcar como exitoso",
+              "La rama UponSkip — ese es el comportamiento de Marcar como saltado",
+              "La actividad sigue ejecutándose y luego falla — una actividad inactiva no se ejecuta"
+            ]
+          }
         ]
       },
       "performance_optimization": {
-        "rules": [
-          "Almacén = V-Order activado por defecto; nueva área de trabajo de Spark = V-Order desactivado por defecto.",
-          "V-Order desactivado en Almacén = permanente; V-Order en Spark es una configuración reversible.",
-          "V-Order = lecturas más rápidas, escrituras ~15% más lentas; mantenerlo desactivado para almacenamiento provisional con muchas escrituras.",
-          "Poda de columnas en KQL = project; filtrado de filas = where; añadir columna = extend.",
-          "Muchas DML pequeñas = muchos archivos pequeños; escribir por lotes (o usar CTAS/COPY INTO).",
-          "Muchos archivos pequeños que perjudican las lecturas = OPTIMIZE; limpieza de archivos obsoletos = VACUUM."
+        "groups": [
+          {
+            "d": "Cuando el rendimiento se degrada significativamente con datos crecientes y se sospechan limitaciones de capacidad, a menudo es necesario aumentar los recursos de computación antes de depender únicamente de optimizaciones de almacenamiento.",
+            "c": [
+              "Cambiar el hash MD5 a SHA256 — los cambios en el algoritmo de hash no resuelven los cuellos de botella causados por el crecimiento del número de filas.",
+              "Habilitar V-Order — aunque beneficioso para la omisión de datos, es un cambio en el formato de almacenamiento que puede no ser suficiente cuando se alcanzan los límites de capacidad debido al crecimiento masivo de filas.",
+              "Modificar las claves sustitutas para usar un tipo de dato diferente — cambiar los tipos de clave no aborda el problema fundamental de escanear demasiadas filas en modo Direct Lake.",
+              "Crear vistas — las vistas no mejoran el rendimiento de las consultas ni reducen la cantidad de datos escaneados para grandes tablas de hechos."
+            ]
+          },
+          {
+            "d": "Ejecutar siempre OPTIMIZE antes de VACUUM al tratar con muchos archivos pequeños de tabla Delta.",
+            "c": [
+              "Incompleto — OPTIMIZE por sí solo deja archivos huérfanos que pueden ralentizar futuras consultas.",
+              "Ineficaz — VACUUM sin OPTIMIZE previo puede eliminar datos necesarios o no compactar primero los archivos pequeños."
+            ]
+          },
+          {
+            "d": "Muchos archivos pequeños que afectan las lecturas = OPTIMIZE; limpieza de archivos obsoletos = VACUUM.",
+            "c": [
+              "VACUUM — elimina archivos obsoletos/no referenciados; no fusiona archivos activos",
+              "BROADCAST — una pista de unión que envía una tabla pequeña a los trabajadores; no relacionado con la disposición de archivos",
+              "CACHE — mantiene un DataFrame en memoria; no modifica los archivos Parquet almacenados"
+            ]
+          },
+          {
+            "d": "Fuente espejada + informes interactivos de baja carga = Direct Lake sobre las tablas Delta de OneLake espejado.",
+            "c": [
+              "dataflow → dataset — añade una parada extra de extracción/importación y retraso en la actualización sobre datos ya replicados",
+              "DirectQuery a DB1 — cada interacción del informe consulta la fuente, añadiendo carga y latencia en DB1",
+              "Modo Importación — hace un instantáneas de los datos y requiere actualizaciones; no ofrece acceso actualizado al momento"
+            ]
+          },
+          {
+            "d": "Warehouse = V-Order activado por defecto; nuevo espacio de trabajo Spark = V-Order desactivado por defecto.",
+            "c": [
+              "No — V-Order solo puede aplicarse en almacenes, nunca en Spark — puede habilitarse en Spark a nivel de sesión/tabla/escritura",
+              "Sí — V-Order está activado por defecto en todos los espacios de trabajo de Fabric — los espacios de trabajo Spark tienen el valor predeterminado desactivado",
+              "Sí — V-Order está activado por defecto solo para tablas Delta — no existe un valor predeterminado exclusivo para Delta"
+            ]
+          },
+          {
+            "d": "Warehouse V-Order apagado = permanente; Spark V-Order es una configuración reversible.",
+            "c": [
+              "Desactivar V-Order hace que el almacene sea de solo lectura — las lecturas y escrituras siguen funcionando",
+              "V-Order puede reactivarse solo durante una ventana de mantenimiento — no existe tal ventana",
+              "Desactivar V-Order también desactiva la compactación automática de datos — la compactación es separada e inalterada"
+            ]
+          },
+          {
+            "d": "V-Order = lecturas más rápidas, ~15% más lentas las escrituras; manténgalo apagado para etapas con muchas escrituras.",
+            "c": [
+              "Las escrituras se aceleran aproximadamente un 15%, y las lecturas se ralentizan — la dirección invertida",
+              "Las escrituras se aceleran, y las lecturas no se ven afectadas — V-Order acelera las lecturas, no las escrituras",
+              "Lecturas y escrituras ambas se aceleran — las escrituras se vuelven más lentas, no más rápidas"
+            ]
+          },
+          {
+            "d": "KQL column pruning = project; row filtering = where; add-a-column = extend.",
+            "c": [
+              "extend — mantiene todas las columnas de entrada y añade/sobrescribe una columna calculada",
+              "summarize — agrupa filas en grupos, no elimina columnas",
+              "where — filtra filas, no columnas"
+            ]
+          },
+          {
+            "d": "Muchas pequeñas DML = muchos archivos pequeños; escrituras por lotes (o usa CTAS/COPY INTO).",
+            "c": [
+              "Usar CTAS para cargas grandes; dividir las cargas en muchas inserciones pequeñas — CTAS es un método de lote recomendado, y las inserciones pequeñas causan (no solucionan) la fragmentación",
+              "Carga masiva con COPY INTO; cambiar a inserciones fila por fila — COPY INTO es la buena práctica; las inserciones fila por fila son la causa",
+              "Desactivar V-Order en el almacén; volver a activar V-Order — V-Order no fragmenta los grupos de filas"
+            ]
+          }
         ]
       },
       "security_governance": {
-        "rules": [
-          "Orden de RLS = predicado de seguridad primero, luego una directiva de seguridad que lo aplica.",
-          "getSecret(akvName, secretName) — URL/nombre del almacén + nombre del secreto; no hay servicio vinculado en Fabric.",
-          "Predicado de RLS = una función (p. ej., filtrado por SalesRepID), vinculada a la tabla mediante una directiva de seguridad.",
-          "La aprobación (promocionar/certificar) cubre todos los elementos de Fabric/Power BI excepto los paneles de Power BI."
+        "groups": [
+          {
+            "d": "In Fabric lakehouses, use \"Read all SQL Endpoint data\" to grant table-only read access while maintaining row-level or layer-level security boundaries.",
+            "c": [
+              "Insufficient — Viewer role alone does not explicitly grant SQL endpoint read access required for table queries.",
+              "Incorrect scope — Build reports permission targets semantic models, not direct data access to gold layer tables.",
+              "Wrong access level — Apache Spark permission exposes underlying files and bypasses the bronze/silver isolation requirement."
+            ]
+          },
+          {
+            "d": "When object-level permissions exist, select the lowest workspace role that satisfies read-only or specific write needs without extra privileges.",
+            "c": [
+              "Admin — violates least privilege by granting full control over all workspace items",
+              "Member — violates least privilege by granting unnecessary modification rights to pipelines and warehouses"
+            ]
+          },
+          {
+            "d": "Use notebookutils.credentials.getSecret to retrieve secrets from Azure Key Vault in Fabric notebooks.",
+            "c": [
+              "No — The solution correctly retrieves the secret needed for authentication."
+            ]
+          },
+          {
+            "d": "Verify whether a function's primary action (store vs. retrieve) matches the specific goal stated in the scenario.",
+            "c": [
+              "Yes — This option is wrong because storing a secret does not fulfill the requirement to retrieve it for generating an authentication token."
+            ]
+          },
+          {
+            "d": "Always verify whether the authentication method matches the required credential type (user vs. service principal).",
+            "c": [
+              "Yes — This is incorrect because getSecret retrieves secrets via user identity rather than generating a token from the specific app ID and secret stored in KeyVault1."
+            ]
+          },
+          {
+            "d": "In Fabric governance, only Reports, Semantic Models, and Lakehouses can be promoted or certified; Dashboards cannot.",
+            "c": [
+              "Includes Dashboard — incorrectly adds a non-endorsable item to the list.",
+              "Excludes Lakehouse and Model — incorrectly removes items that are explicitly endorsable."
+            ]
+          },
+          {
+            "d": "Always define the row-level filtering logic via a function before creating policies or granting permissions in Fabric Lakehouse.",
+            "c": [
+              "Create a security predicate — This is an intermediate step that relies on the function created first, not the initial action.",
+              "Create a security policy — A policy applies the filter logic but requires the underlying function to be defined beforehand.",
+              "Grant User1 the SELECT permission for Table1 — Granting full select ignores the requirement to restrict access to specific rows only."
+            ]
+          },
+          {
+            "d": "Aislar la información de identificación personal (PII) en un espacio de trabajo separado y asignar roles apropiados según el alcance del espacio de trabajo.",
+            "c": [
+              "Compartir lago de datos — insuficiente para acceso de escritura a la tabla Customer",
+              "Asignar rol a Workspace2 — incorrecto porque el ingeniero necesita acceso a Workspace1 donde reside la tabla Customer, no a un nuevo espacio de trabajo",
+              "Asignar rol Viewer — incorrecto porque Viewer no permite escribir datos en tablas"
+            ]
+          },
+          {
+            "d": "Orden RLS = predicado de seguridad primero, luego una política de seguridad que lo aplica.",
+            "c": [
+              "Conceder al usuario User1 el permiso SELECT para Table1 — concede acceso a la tabla pero no restringe filas",
+              "Crear una política de seguridad — vincula un predicado a una tabla, por lo que se realiza después de que exista el predicado",
+              "Crear una función — demasiado genérico; el objeto requerido es específicamente un predicado de seguridad"
+            ]
+          },
+          {
+            "d": "getSecret(akvName, secretName) — nombre/URL del almacén + nombre del secreto; no hay servicio vinculado en Fabric.",
+            "c": [
+              "Sí — getSecret necesita el nombre del secreto como su segundo argumento, no el nombre de un servicio vinculado (los servicios vinculados pertenecen a la API legacy Synapse mssparkutils)"
+            ]
+          },
+          {
+            "d": "Predicado RLS = una función (por ejemplo, filtrando por SalesRepID), vinculada a la tabla mediante una política de seguridad.",
+            "c": [
+              "PROCEDIMIENTO ALMACENADO — ejecuta lógica, no filtra filas por usuario",
+              "CONSTRAINT — impone reglas de integridad, no filtrado de filas por usuario",
+              "SCHEMA — un contenedor para objetos, no un filtro de filas"
+            ]
+          },
+          {
+            "d": "Endorsement (promover/certificar) cubre todos los elementos de Fabric/Power BI excepto los paneles de Power BI.",
+            "c": [
+              "Model1, Report1 y Dashboard1 solo — incluye Dashboard1 (no endosable) y omite el Lakehouse1 endosable",
+              "Lakehouse1, Model1 y Dashboard1 solo — incluye Dashboard1 y omite el informe endosable",
+              "Report1 y Dashboard1 solo — omite el lago de datos y el modelo semántico endosables e incluye el panel",
+              "Lakehouse1, Model1 y Dashboard1 solo — incluye Dashboard1 y omite el informe endosable"
+            ]
+          }
         ]
       },
       "lifecycle_version_control": {
-        "rules": [
-          "Fabric Git = área de trabajo asignada a capacidad + el conmutador de inquilino \"sincronizar… con sus repositorios Git\" (el conmutador de GitHub es independiente).",
-          "Enviar una confirmación de cambios desde una rama compartida sin molestar a otros = bifurcar desde esa confirmación y apuntar la conexión Git del área de trabajo hacia ella.",
-          "Mover elementos de Fabric (informes, modelos semánticos, almacenes, eventhouses) entre áreas de trabajo = canalizaciones de implementación de Fabric, no sistemas de CI externos.",
-          "Alcanzar un servicio de Azure con acceso público desactivado desde Fabric = punto de conexión privado administrado.",
-          "Las canalizaciones de implementación reflejan la estructura del área de trabajo, incluidas las carpetas y dónde se ubican los elementos dentro de ellas."
+        "groups": [
+          {
+            "d": "Utilizar un pipeline de implementación cuando el objetivo es validar objetos y minimizar el esfuerzo manual durante la migración de entornos.",
+            "c": [
+              "proyecto de base de datos — se centra en cambios de esquema en lugar de validar referencias durante el despliegue",
+              "script de Python — requiere codificación personalizada y aumenta el esfuerzo de desarrollo innecesariamente",
+              "script T-SQL — carece de las capacidades de validación automatizada necesarias para el despliegue del almacén"
+            ]
+          },
+          {
+            "d": "Las integraciones de Azure DevOps con otros servicios de Microsoft suelen requerir un principal de servicio para un acceso seguro y automatizado.",
+            "c": [
+              "nombre de usuario y contraseña de Microsoft Entra — requiere credenciales interactivas no adecuadas para la automatización",
+              "punto final privado administrado — proporciona aislamiento de red en lugar de autenticación de API",
+              "identidad del espacio de trabajo — no es el mecanismo estándar para la autenticación de API entre servicios en este contexto"
+            ]
+          },
+          {
+            "d": "Para la integración de Git en Fabric, solo se necesita Lectura/Escritura de contenidos para empujar commits; otros ámbitos como Acciones o Estados son opcionales o innecesarios.",
+            "c": [
+              "Acciones — Otorga permisos innecesarios para pipelines de CI/CD no requeridos para commits básicos.",
+              "Acciones — Incluye acceso de lectura/escritura a flujos de trabajo que excede el principio de menor privilegio para commits simples de código.",
+              "Estados del commit — Añade permisos de estado de lectura/escritura irrelevantes y excesivos para realizar cambios en el código."
+            ]
+          },
+          {
+            "d": "Identifique siempre la jerarquía completa (organización/proyecto/repositorio/rama) necesaria para definir el objetivo de la integración en escenarios de Azure DevOps.",
+            "c": [
+              "token de acceso personal — la autenticación se gestiona mediante OAuth2 o principal de servicio, no mediante un PAT en este contexto",
+              "carpeta Git — la configuración de la conexión se centra en el nivel de rama en lugar de requerir la selección de una carpeta Git específica primero",
+              "carpeta Git — seleccionar solo la URL y la carpeta omite el ámbito organizativo y el contexto del proyecto necesarios."
+            ]
+          },
+          {
+            "d": "Para habilitar la integración de Git para control de fuentes en Fabric, debe configurar la configuración del inquilino para la sincronización de repositorios y asegurarse de que el espacio de trabajo se asigne a una capacidad.",
+            "c": [
+              "licencia PPU — No se requiere actualización de licencia para las características de control de fuentes en Fabric"
+            ]
+          },
+          {
+            "d": "Seleccione siempre la característica de Fabric que proporciona análisis estático integrado para objetos SQL al validar referencias",
+            "c": [
+              "proyecto dbt — se centra en la lógica de transformación de datos en lugar de la validación de referencias de objetos SQL",
+              "script de Python — requiere esfuerzo de codificación personalizada en lugar de utilizar las características nativas de validación integradas",
+              "proyecto de base de datos: carece del contexto de implementación específico necesario para validar las referencias durante una operación de traslado."
+            ]
+          },
+          {
+            "d": "para trasladar un espacio de trabajo de Fabric a otra rama, cambie la rama conectada (Control de versiones → Rama actual → la rama); Sincronizar solo extrae la rama en la que ya se encuentra.",
+            "c": [
+              "Sincronizar: sincroniza el espacio de trabajo con la rama a la que ya está conectado (main); el contenido de Branch1 nunca llega.",
+              "Fusionar en Azure DevOps: modifica solo la rama de Azure DevOps; Workspace1 permanece conectado a su rama actual.",
+              "Rama hacia un nuevo espacio de trabajo: crea un espacio de trabajo separado en lugar de reconectar Workspace1."
+            ]
+          },
+          {
+            "d": "Fabric Git = espacio de trabajo asignado a capacidad + el interruptor de inquilino \"sincronizar … con sus repositorios Git\" (el interruptor de GitHub es separado).",
+            "c": [
+              "Los usuarios pueden sincronizar elementos del espacio de trabajo con repositorios de GitHub; solo se necesita un interruptor separado para repositorios de GitHub, no el requisito general de Git.",
+              "Configurar WorkspaceA para usar una licencia Premium Per User (PPU): el control de versiones requiere una capacidad de Fabric, no una licencia PPU."
+            ]
+          },
+          {
+            "d": "Enviar un commit desde una rama compartida sin afectar a otros = ramificar desde ese commit y apuntar la conexión Git del espacio de trabajo hacia él.",
+            "c": [
+              "restablecer main en el commit de corrección de errores: reescribe el historial compartido y elimina el commit más reciente, interrumpiendo a otros desarrolladores.",
+              "desconectar/reconectar/sincronizar: solo vuelve a vincularse al mismo main, que aún contiene el commit no aprobado.",
+              "Deshacer para volver atrás: revierte los elementos del espacio de trabajo a una versión anterior; no libera un commit específico."
+            ]
+          },
+          {
+            "d": "Mover elementos de Fabric (informes, modelos semánticos, almacenes de datos, eventhouses) entre espacios de trabajo = pipelines de implementación de Fabric, no sistemas CI externos.",
+            "c": [
+              "GitHub Actions: CI externo; no traslada un eventhouse de Fabric entre espacios de trabajo de la manera integrada.",
+              "un pipeline de Azure DevOps: orquestación externa, no el mecanismo integrado para promocionar elementos de Fabric."
+            ]
+          },
+          {
+            "d": "Alcanzar un servicio de Azure con el acceso público desactivado desde Fabric = punto de conexión privado gestionado.",
+            "c": [
+              "una pasarela de datos local: conecta fuentes locales, no recursos privados de Azure VNet.",
+              "un runtime de integración: el motor de cómputo para copias; por sí solo no abre acceso privado a una base de datos SQL de Azure bloqueada.",
+              "una pasarela de gestión de datos: una pasarela local heredada para escenarios antiguos, no acceso private-link de Azure."
+            ]
+          },
+          {
+            "d": "Los pipelines de implementación reflejan la estructura del espacio de trabajo, incluidas las carpetas y dónde se encuentran los elementos dentro de ellas.",
+            "c": [
+              "Solo se despliegan Pipeline1 y Lakehouse1; ignora la carpeta que se creó y el movimiento.",
+              "Se crea Folder1 y Pipeline1 y Lakehouse1 se mueven a Folder1; el lakehouse no se movió, solo Pipeline1.",
+              "Solo se crea Folder1 y Pipeline1 se mueve a Folder1; se omite Lakehouse1, que sigue siendo parte del espacio de trabajo."
+            ]
+          }
         ]
       },
       "orchestration": {
-        "rules": [
-          "%%configure debe ser la primera celda de código en un cuaderno de Fabric.",
-          "Consulta resuelta que usó una ejecución = JSON de entrada; lo que produjo la ejecución = JSON de salida.",
-          "Dataverse → Fabric = Dataflow Gen2 (o Vincular a Dataverse); la creación de reflejos y los accesos directos son para bases de datos y almacenamiento, no para Dataverse.",
-          "El usuario detrás de una consulta en vivo está en sys.dm_exec_sessions (login_name), no en sys.dm_exec_requests.",
-          "Una definición de canalización está limitada a 120 actividades, incluidas las anidadas: divídalas en canalizaciones encadenadas mediante Invoke Pipeline.",
-          "Copia de archivos sin procesar, sin transformación y de alto rendimiento desencadenada por la llegada de un archivo = canalización de datos; si se necesitan transformaciones = Dataflow Gen2."
+        "groups": [
+          {
+            "d": "Al restringir el acceso a archivos de datos específicos mientras se bloquean los motores de cálculo subyacentes como Spark, comparta el contenedor directamente y seleccione solo el permiso de lectura del endpoint SQL.",
+            "c": [
+              "Asigna un rol de Workspace que otorga visibilidad a cuadernos y potencialmente a herramientas Spark, violando el requisito de evitar el uso de Spark.",
+              "Seleccionar \"Build reports\" apunta a modelos semánticos de Power BI en lugar de proporcionar acceso directo a lectura SQL de las tablas del data lakehouse.",
+              "Asignar un rol de Member otorga permisos a nivel de workspace que podrían exponer cuadernos u otros elementos, fallando el requisito de aislamiento."
+            ]
+          },
+          {
+            "d": "En pipelines de Azure Data Factory, los husos horarios de programación se definen a nivel de pipeline y la lógica de reintento se configura por actividad.",
+            "c": [
+              "La configuración de la programación se aplica al pipeline, no a las actividades individuales del cuaderno.",
+              "Las reintentos deben configurarse en la actividad fallida (Cuaderno), no en la actividad de actualización dependiente.",
+              "La actualización solo debe producirse si el cuaderno tiene éxito, lo que requiere una condición \"On success\" en lugar de un enlace de finalización genérico."
+            ]
+          },
+          {
+            "d": "Utilice @ para acceder a valores directos; utilice @{ } solo cuando necesite forzar la conversión a cadena o manejar claves dinámicas.",
+            "c": [
+              "convierte el valor a cadena — El tallo requiere un retorno int, pero esta sintaxis convierte números en cadenas.",
+              "sintaxis inválida — Este formato no es una referencia de parámetro válida en las expresiones de Fabric Data Factory.",
+              "devuelve texto literal — Las llabras dobles impiden la evaluación y muestran la expresión cruda como cadena."
+            ]
+          },
+          {
+            "d": "Utilice elementos Reflex para desencadenantes impulsados por eventos en eventos de archivos/OneLake dentro de Fabric.",
+            "c": [
+              "programación basada en tiempo — incorrecto porque procesa en un intervalo fijo, no inmediatamente tras la llegada del archivo.",
+              "dataflow de transmisión en directo — incorrecto porque está diseñado para flujos de ingestión continua, no para eventos de archivos discretos en Files.",
+              "acción de almacenamiento blob — incorrecto porque implica operaciones externas de Azure Blob, violando el requisito exclusivo de Fabric.",
+              "cuaderno que utiliza Apache Spark Structured Streaming — incorrecto porque los cuadernos están orientados a lotes por defecto y no desencadenan nativamente la llegada de archivos sin un elemento Reflex."
+            ]
+          },
+          {
+            "d": "Utilice Invoke Pipeline Activity cuando un pipeline debe esperar a que otro termine antes de comenzar.",
+            "c": [
+              "Cuaderno — carece de orquestación nativa para dependencias multi-pipeline.",
+              "trabajo Spark — no admite invocar otros pipelines de forma nativa.",
+              "Múltiples pipelines de datos — no pueden imponer una dependencia secuencial estricta entre capas sin una actividad de invocación."
+            ]
+          },
+          {
+            "d": "%%configure debe ser la primera celda de código en un cuaderno de Fabric.",
+            "c": [
+              "Mueva el código %%configure a la celda 6 — sigue siendo la primera celda",
+              "Mueva la celda de parámetros designada a la celda 1 — la celda de parámetros está bien donde está; %%configure es el problema",
+              "Pase todos los valores directamente desde la actividad del cuaderno — no relacionado con el fallo de colocación de %%configure"
+            ]
+          },
+          {
+            "d": "Consulta resuelta: la entrada utilizada es el JSON de entrada; lo que produjo la ejecución es el JSON de salida.",
+            "c": [
+              "…visualizar el JSON de salida — muestra la salida/resultados de la ejecución, no la consulta de entrada resuelta",
+              "…Microsoft.Fabric.ItemReadFailed — un evento de lectura, no el texto de la consulta ejecutada",
+              "…Microsoft.Fabric.ItemUpdateFailed — un evento de actualización, no el texto de la consulta ejecutada"
+            ]
+          },
+          {
+            "d": "Dataverse → Fabric = Dataflow Gen2 (o Enlace a Dataverse); la replicación y los atajos son para bases de datos y almacenamiento, no para Dataverse.",
+            "c": [
+              "replicación — replica continuamente una base de datos de origen compatible; Dataverse no es un origen de replicación",
+              "un atajo — apunta a archivos/tablas ya existentes en OneLake o en un almacén externo (ADLS/S3), no a tablas de Dataverse",
+              "una tubería de datos — orquesta y copia datos pero no tiene un motor de extracción/transformación de Dataverse."
+            ]
+          },
+          {
+            "d": "El usuario detrás de una consulta en vivo se encuentra en sys.dm_exec_sessions (login_name), no en sys.dm_exec_requests.",
+            "c": [
+              "sys.dm_exec_connections — solo detalles de conexión/red; no tiene el nombre de inicio de sesión del usuario",
+              "sys.dm_exec_requests — solicitudes actuales, pero sin columna de nombre de usuario (habría que unir a sesiones)",
+              "queryinsights.long_running_queries — insight histórico de consultas largas, no quién las ejecuta ahora mismo",
+              "queryinsights.frequently_run_queries — estadísticas agregadas de consultas frecuentes, no usuarios activos actuales."
+            ]
+          },
+          {
+            "d": "La definición de una tubería se limita a 120 actividades, incluidas las anidadas; divídalas en tuberías encadenadas mediante Invoke Pipeline.",
+            "c": [
+              "aumentar la capacidad — el límite de 120 actividades es un límite de definición del servicio, no un problema de tamaño de capacidad",
+              "reducir a 120 + ForEach: las actividades internas de un contenedor siguen contando hacia los 120, por lo que ForEach no evade el límite",
+              "configurar la ejecución paralela de actividades — cambia la concurrencia de tiempo de ejecución, no el número de actividades definidas."
+            ]
+          },
+          {
+            "d": "Copia de archivos cruda, sin transformación y de alto rendimiento activada por la llegada del archivo = Tubería de datos; si se necesitan transformaciones = Dataflow Gen2.",
+            "c": [
+              "Entorno — un contenedor de runtime/configuración de Spark, no un elemento de ingestión",
+              "conjunto de consultas KQL — consulta bases de datos KQL; no es un mecanismo de ingestión de archivos",
+              "Dataflow Gen2 — una herramienta centrada en transformaciones (Power Query); no necesitas transformaciones y las copias de datos crudos tienen mayor rendimiento."
+            ]
+          },
+          {
+            "d": "Copiar desde/hacia Snowflake = habilitar un área intermedia (workspace o externa) para que se utilice el mecanismo COPY INTO.",
+            "c": [
+              "Grado de paralelismo de copia — ajusta los hilos paralelos; no es un requisito específico de Snowflake.",
+              "Tolerancia a fallos — omite/silencia filas incompatibles; no es lo que habilita la ruta de copia de Snowflake.",
+              "Habilitar registro — registra registros de copia; no afecta cómo se mueven los datos de Snowflake."
+            ]
+          },
+          {
+            "d": "Usa make_set() cuando necesitas valores agregados distintos y make_list() cuando son aceptables los duplicados.",
+            "c": [
+              "includes_duplicates — recopila valores pero retiene duplicados en lugar de garantizar la unicidad.",
+              "is_scalar_function — concatena arrays existentes en lugar de agregar valores de columna en un nuevo array por grupo.",
+              "does_not_exist — no existe la función array_unique() en KQL para este propósito."
+            ]
+          }
         ]
       },
       "batch_ingest_transform": {
-        "rules": [
-          "Agregado de eventstream de Fabric = Suma/Mín/Máx/Promedio; las funciones estadísticas como la desviación estándar necesitan Agrupar por.",
-          "Carga completa de Dataflow Gen2 = método de actualización Reemplazar; incremental = Anexar."
+        "groups": [
+          {
+            "d": "Ajuste la solución de almacenamiento en Fabric a la combinación específica de motores de consulta (T-SQL, KQL, Spark) y tipos de datos (semiestructurados) requeridos por la carga de trabajo.",
+            "c": [
+              "un eventhouse: Eventhouse no es una opción de almacenamiento válida de Microsoft Fabric para este escenario.",
+              "un datamart: un datamart está diseñado principalmente para datos estructurados y no admite consultas Spark o KQL.",
+              "un almacén: un almacén está optimizado para datos estructurados y carece de la capacidad para manejar datos semiestructurados o escrituras de Apache Spark."
+            ]
+          },
+          {
+            "d": "Identifique la acción central (copiar/mover vs transformar/consultar) para seleccionar el componente de Fabric apropiado.",
+            "c": [
+              "Dataflow Gen1: limitado a transformar datos dentro de conjuntos de datos de Power BI, no al movimiento general de ETL.",
+              "KQL queryset: utilizado para consultar datos en Azure Data Explorer, no para copiar datos desde SQL Server.",
+              "notebook: destinado a tareas de ingeniería de datos y análisis como la escritura de scripts de Python o R, no al movimiento principal de datos."
+            ]
+          },
+          {
+            "d": "Utilice enlaces semánticos en notebooks para ejecutar y supervisar el progreso de actualización en tiempo real de modelos semánticos de Fabric.",
+            "c": [
+              "Vistas de SSMS — limitadas a diagnósticos de SQL Server, no a actualizaciones del modelo semántico de Fabric.",
+              "Centro de monitorización — destinado a consultar el estado histórico en lugar de ejecutar actualizaciones dinámicamente.",
+              "Vistas de Azure Data Studio — diseñadas para diagnósticos a nivel de base de datos, no para operaciones de modelos semánticos."
+            ]
+          },
+          {
+            "d": "Utilice un pipeline de datos cuando el requisito implique orquestar múltiples elementos con una temporización específica.",
+            "c": [
+              "cuaderno — carece de características nativas de orquestación y programación.",
+              "almacén — está destinado a consultas SQL, no a orquestar cargas de archivos.",
+              "Dataflow Gen2 dataflow — gestiona ETL pero no admite la carga secuencial de elementos ni la programación."
+            ]
+          },
+          {
+            "d": "Fabric eventstream Aggregate = Sum/Min/Max/Average; las funciones estadísticas como la desviación estándar requieren Group by.",
+            "c": [
+              "Expand — aplaniza los valores de matriz en filas, sin cálculos.",
+              "Union — fusiona streams con campos compartidos, sin cálculos.",
+              "Aggregate — solo Sum/Min/Max/Average, por lo que no puede calcular la desviación estándar."
+            ]
+          },
+          {
+            "d": "Dataflow Gen2 full load = Update method Replace; incremental = Append.",
+            "c": [
+              "Para Pipeline1, añada una actividad para invocar un script SQL — un script SQL no controla el método de carga del dataflow.",
+              "Para Dataflow1, añada una vista previa de datos — solo muestra filas previas y no modifica el comportamiento de carga.",
+              "Cambie las plantillas de pipeline — las plantillas no están relacionadas con el método de actualización del dataflow."
+            ]
+          }
         ]
       },
       "workspace_settings": {
-        "rules": [
-          "Alta concurrencia = aplicación Spark compartida + núcleos REPL por cuaderno (recursos compartidos, estado aislado).",
-          "Supervisión automática del área de trabajo = conectar Log Analytics en la configuración del área de trabajo; las otras opciones son crear su propia canalización.",
-          "Crear un dominio requiere un administrador de Fabric; los administradores de dominio solo gestionan subdominios y la asignación de áreas de trabajo dentro de un dominio existente."
+        "groups": [
+          {
+            "d": "Para compartir una sesión Spark entre múltiples cuadernos en Fabric, debe habilitarse el modo de alta concurrencia.",
+            "c": [
+              "Asignación dinámica — esto gestiona la escalabilidad de los ejecutores pero no vincula inherentemente cuadernos separados al mismo contexto de sesión.",
+              "Versión de tiempo de ejecución — cambiar versiones altera la compatibilidad o características pero no habilita el compartir sesiones entre cuadernos.",
+              "Aumentar ejecutores — añadir recursos expande la capacidad pero no establece la conexión de sesión compartida necesaria aquí."
+            ]
+          },
+          {
+            "d": "Alta concurrencia = aplicación Spark compartida + núcleos REPL por cuaderno (recursos compartidos, estado aislado).",
+            "c": [
+              "Habilitar la escalabilidad automática para el pool Spark — escala los ejecutores, no comparte sesiones entre cuadernos",
+              "Habilitar el motor de ejecución nativo — mejora el rendimiento de ejecución, no el compartir sesiones",
+              "Modificar las configuraciones del entorno para cada cuaderno — no crea una sesión Spark compartida"
+            ]
+          },
+          {
+            "d": "Monitoreo automático del espacio de trabajo = conectar Log Analytics en Configuración de espacio de trabajo; las otras opciones son construir tu propia tubería.",
+            "c": [
+              "añadir un eventhouse — un almacén en tiempo real de Kusto; no es el sumidero de monitoreo automático",
+              "conectar una cuenta de Azure Data Lake Storage Gen2 — un objetivo de almacenamiento de datos, no un recolector de monitoreo/telemetría",
+              "crear un lakehouse y un eventstream — una tubería de telemetría casera que necesita construcción y mantenimiento"
+            ]
+          },
+          {
+            "d": "Crear un dominio requiere administrador de Fabric; los administradores de dominio solo gestionan subdominios y asignación de espacios de trabajo dentro de un dominio existente.",
+            "c": [
+              "contribuyente de dominio — un administrador de espacio de trabajo que puede asignar su propio espacio de trabajo a un dominio; no puede crear dominios ni subdominios",
+              "administrador de dominio — puede crear subdominios y asignar espacios de trabajo pero no puede crear o eliminar un dominio de nivel superior",
+              "Administrador de espacio de trabajo: gestiona los elementos y el acceso a un espacio de trabajo; no tiene derechos de creación de dominios."
+            ]
+          }
         ]
       },
       "streaming": {
-        "rules": [
-          "Limpieza de archivos antiguos/sin referencia = VACUUM; compactación de archivos pequeños = OPTIMIZE.",
-          "Ingerir y filtrar una transmisión en tiempo real en OneLake = Eventstream (origen nativo de Event Hub, filtro, destino de lakehouse).",
-          "La transmisión de eventstream de Fabric desde Azure SQL requiere CDC habilitado en la base de datos de origen.",
-          "Tamaño fijo, sin superposición, un evento por ventana = tumbling; superposición/repetir = hopping o sliding.",
-          "\"Cada X segundos, mirar atrás Y segundos\" = ventana hopping (tamaño Y, salto X); tumbling no puede proporcionar un historial continuo.",
-          "Ventana deslizante con actualizaciones frecuentes = hopping (tamaño = lookback, salto = intervalo de emisión)."
+        "groups": [
+          {
+            "d": "Cuando un habilita una característica de \"disponibilidad\" o \"espejo\" con soporte de \"relleno\", siempre captura tanto los datos históricos como los nuevos.",
+            "c": [
+              "alcance parcial — incorrecto porque excluye los datos existentes ya en el eventhouse.",
+              "alcance incompleto — incorrecto porque ignora la sincronización continua de los nuevos datos entrantes.",
+              "falsamente falso — incorrecto porque la característica copia explícitamente datos en lugar de copiar nada.",
+              "comportamiento obsoleto — incorrecto porque esto describe la lógica de la versión previa antigua, no el comportamiento actual que incluye el relleno."
+            ]
+          },
+          {
+            "d": "Ajuste el tipo de almacenamiento de destino (Fabric Lakehouse) con el conector específico de Azure Data Factory/Event Hubs diseñado para ese objetivo.",
+            "c": [
+              "consulta KQL — filtra datos para Azure Data Explorer, no para escribir en un lakehouse de Fabric.",
+              "conjunto de datos de streaming — es un concepto de almacenamiento, no el motor de ingestión requerido aquí.",
+              "Apache Spark Structured Streaming — es incorrecto porque la pregunta no menciona ni requiere reglas de procesamiento de Spark."
+            ]
+          },
+          {
+            "d": "Para la ingestión nativa casi en tiempo real de flujos externos en Fabric sin infraestructura adicional, use Eventstreams.",
+            "c": [
+              "conjunto de datos de streaming — tecnología Gen1 no diseñada para ingestión directa de streaming vía REST API.",
+              "conjunto de datos de streaming — Se utiliza para almacenar/transmitir datos, no como mecanismo principal de ingestión para APIs externas.",
+              "cuaderno que usa Apache Spark Structured Streaming — Requiere código personalizado y viola la regla de gobernanza de \"sin recursos adicionales de Azure\"."
+            ]
+          },
+          {
+            "d": "Use ventanas fijas cuando necesite particiones de datos de tamaño fijo y sin superposición.",
+            "c": [
+              "deslizante — se superpone con las ventanas adyacentes y permite que los eventos pertenezcan a múltiples ventanas.",
+              "saltando — tiene huecos entre las ventanas por lo que los intervalos no son contiguos.",
+              "sesión — espera periodos de inactividad en lugar de usar intervalos de tiempo fijos"
+            ]
+          },
+          {
+            "d": "Al ingerir desde Azure Event Hub con necesidades nativas de filtrado y retención, elija Eventstream.",
+            "c": [
+              "Apache Spark Structured Streaming: requiere desarrollo de código personalizado, contrario al objetivo de bajo esfuerzo.",
+              "un conjunto de datos en tiempo real: es un formato de destino en lugar de una solución de ingestión con filtrado integrado.",
+              "una consulta KQL: se utiliza para consultar datos en Data Explorer, no para ingerir y transformar flujos de eventos."
+            ]
+          },
+          {
+            "d": "Para compartir datos entre espacios de trabajo de Fabric sin duplicación, cree atajos OneLake en el espacio de trabajo de destino que apunten a la ubicación de origen.",
+            "c": [
+              "eventstream: los Eventstreams están diseñados para ingerir fuentes de streaming continuas, no para vincular tablas Delta existentes entre elementos de Fabric.",
+              "pipeline de datos: copiar datos duplica información innecesariamente cuando los atajos proporcionan acceso instantáneo a los mismos archivos subyacentes.",
+              "atajo en la carpeta Files: crear un atajo dentro de Lakehouse1 apunta a sí mismo y no concede a la base de datos de Workspace1 el acceso a la tabla."
+            ]
+          },
+          {
+            "d": "Limpieza de archivos antiguos/no referenciados = VACUUM; compactación de archivos pequeños = OPTIMIZE.",
+            "c": [
+              "COMPUTE: recopila estadísticas sobre una tabla; no elimina archivos.",
+              "OPTIMIZE: compacta muchos archivos pequeños en unos pocos más grandes; no elimina archivos antiguos.",
+              "CLONE: copia una tabla a una nueva ubicación; no limpia el almacenamiento."
+            ]
+          },
+          {
+            "d": "Ingestar + filtrar un flujo en tiempo real en OneLake = Eventstream (fuente nativa de Event Hub, filtrado, destino lakehouse).",
+            "c": [
+              "una consulta KQL: consulta una base de datos KQL existente; no ingiere/filtra flujos de Event Hub en un lakehouse.",
+              "un conjunto de datos en tiempo real: un artefacto de streaming de Power BI para paneles, no una ruta de ingestión hacia un lakehouse.",
+              "Apache Spark Structured Streaming: funciona pero requiere código y mantenimiento frente al eventstream sin código."
+            ]
+          },
+          {
+            "d": "El streaming de eventos desde Azure SQL en Fabric eventstream requiere que CDC esté habilitado en la base de datos de origen.",
+            "c": [
+              "Habilitar Extended Events: captura diagnóstica ligera, no una fuente de datos de cambios para streaming.",
+              "Crear una réplica de solo lectura: una copia para descargar lecturas, no un mecanismo de captura de cambios.",
+              "Crear un trabajo de Azure Stream Analytics: otro servicio de streaming; aún no puede ver los cambios a menos que CDC esté activado"
+            ]
+          },
+          {
+            "d": "Ventana de tamaño fijo, sin superposición y un evento por ventana = tumbling; superposición/repetición = hopping o sliding.",
+            "c": [
+              "hopping — las ventanas avanzan mediante un salto menor que el tamaño, por lo que se superponen",
+              "sliding — una ventana deslizante continuamente (con superposición), no intervalos fijos sin superposición",
+              "session — agrupa eventos separados por brechas de inactividad en ventanas de longitud variable."
+            ]
+          },
+          {
+            "d": "\"Cada X segundos, mirar hacia atrás Y segundos\" = ventana hopping (tamaño Y, salto X); tumbling no puede proporcionar historial rodante.",
+            "c": [
+              "tumbling 65s — sigue sin superposición y emite solo una vez por ventana de 65s, no cada 5s",
+              "mantener tumbling + filtro — un filtro de marca temporal no cambia la semántica de la ventana ni produce resultados más frecuentes",
+              "tumbling 5s — emite cada 5s pero solo agrega 5 segundos de historial, no 60"
+            ]
+          },
+          {
+            "d": "Ventana rodante con actualizaciones frecuentes = hopping (tamaño = lookback, salto = intervalo de emisión).",
+            "c": [
+              "tumbling 5s — exporta cada 5s pero solo cubre 5 segundos de historial, no 60",
+              "mantener tumbling + filtro — filtrar marcas temporales no añade salidas intermedias ni historial rodante",
+              "tumbling 65s — sigue siendo una salida por ventana sin superposición y no cada 5s"
+            ]
+          },
+          {
+            "d": "Ajuste la semántica de ventana (fija sin superposición, sensible a cambios de estado o agrupación basada en tiempo de espera) a requisitos de procesamiento específicos como conteo exacto-una vez y alertas de umbral en tiempo real.",
+            "c": [
+              "Ventana Snapshot — agrupa solo eventos con marcas temporales idénticas, fallando al manejar flujos continuos o umbrales basados en el tiempo.",
+              "Ventana hopping — superpone intervalos cuando el tamaño del salto es menor que el tamaño de la ventana, violando el requisito de que cada tuit sea contado exactamente una vez."
+            ]
+          },
+          {
+            "d": "Use ventanas session cuando el agrupamiento requiera cerrar tras un período de inactividad.",
+            "c": [
+              "Ventana tumbling — divide las ráfagas en límites fijos independientemente de las brechas de actividad.",
+              "Ventana sliding — produce grupos superpuestos que cuentan lecturas múltiples veces en lugar de una vez por ráfaga.",
+              "Ventana Snapshot — agrupa eventos por marcas temporales idénticas en lugar de patrones de llegada continuos."
+            ]
+          },
+          {
+            "d": "offset desplaza los tiempos de inicio/fin; duration establece la longitud fija.",
+            "c": [
+              "duración: el desplazamiento no estira la longitud de la ventana",
+              "eventos tardíos: la eliminación de datos retrasados se gestiona mediante una configuración de tiempo de espera separada, no mediante el desplazamiento",
+              "subfragmentos: el desplazamiento desplaza los límites en lugar de dividir el período en fragmentos más pequeños"
+            ]
+          },
+          {
+            "d": "Utilice siempre las operaciones .show con el ID de operación devuelto por un comando asíncrono para supervisar el progreso antes de asumir el fallo.",
+            "c": [
+              "Incorrecto: se requiere asíncrono para rellenar datos existentes, no está prohibido.",
+              "Incorrecto: los agregados parciales no están expuestos mientras se procesan los lotes históricos.",
+              "Incorrecto: la vista no permanece vacía; eventualmente incluirá registros históricos una vez que finalice el procesamiento."
+            ]
+          },
+          {
+            "d": "Ajuste la función de transformación (expandir, unir, filtrar, unir, agregar) a la operación de datos específica descrita en el requisito.",
+            "c": [
+              "Incorrecto: realiza coincidencias a nivel de fila en lugar de fusionar esquemas para flujos",
+              "Incorrecto: calcula agregados a lo largo del tiempo y no puede aplanar matrices",
+              "Incorrecto: gestiona metadatos de campos en lugar de filtrar valores nulos"
+            ]
+          }
         ]
       },
       "loading_patterns": {
-        "rules": [
-          "Actualización incremental = parámetros RangeStart/RangeEnd + un filtro de fecha en la tabla, más la directiva en el modelo semántico.",
-          "Historial completo de cambios con ValidFrom/ValidTo (o fechas de inicio/fin) = SCD Tipo 2."
+        "groups": [
+          {
+            "d": "Use SCD Tipo 2 cuando deba analizar datos basándose en el estado de la dimensión válido en el momento de la transacción.",
+            "c": [
+              "Tipo 0 — No soporta el seguimiento de cambios a lo largo del tiempo.",
+              "Tipo 1 — Sobrescribe los registros existentes y pierde el contexto histórico.",
+              "Tipo 3 — Usa una columna separada para valores antiguos pero no puede manejar múltiples periodos históricos."
+            ]
+          },
+          {
+            "d": "Para conjuntos de datos masivos donde la eficiencia de recursos es clave, use hash en los atributos de origen en lugar de comparaciones directas de filas.",
+            "c": [
+              "comparación directa — demasiado lento para millones de filas debido a la alta sobrecarga de E/S y CPU.",
+              "comparación de tabla de origen — incorrecto porque la detección de cambios debe referenciar el estado existente del destino, no solo los datos entrantes.",
+              "función hash en el destino: ineficiente porque requiere recalcular los hashes para toda la gran tabla de dimensiones en lugar de solo verificar los nuevos datos."
+            ]
+          },
+          {
+            "d": "Para tablas intensivas en escritura o efímeras en Fabric, deshabilite V-Order para maximizar el rendimiento de escritura.",
+            "c": [
+              "Habilite V-Order: esto añade sobrecarga de ordenación a las escrituras, ralentizando el proceso de carga para tablas temporales.",
+              "Cree estadísticas: esto consume recursos de computación durante la fase de escritura y no es necesario para datos de staging de corta duración.",
+              "Elimine estadísticas: aunque es inofensivo, no minimiza directamente el tiempo de carga en comparación con deshabilitar V-Order."
+            ]
+          },
+          {
+            "d": "Actualización incremental = parámetros RangeStart/RangeEnd + un filtro de fecha en la tabla, más la política en el modelo semántico.",
+            "c": [
+              "particione manualmente por mes: solo la partición física no limita la actualización a las filas cambiadas.",
+              "cambie el modo de almacenamiento a Importar: el modo Importar por sí mismo no hace que la actualización sea incremental.",
+              "Formato de almacenamiento de gran modelo semántico: se trata del tamaño del modelo en una capacidad, no de la actualización incremental."
+            ]
+          },
+          {
+            "d": "Historial completo de cambios con ValidFrom/ValidTo (o fechas inicio/final) = Tipo 2 SCD.",
+            "c": [
+              "Tipo 3: solo conserva el valor actual más uno anterior en columnas adicionales, no el historial completo.",
+              "Tipo 0: retiene los valores originales e ignora los cambios; no hay historial de nuevas ubicaciones.",
+              "Tipo 1: sobrescribe in situ, por lo que se pierden las ubicaciones pasadas."
+            ]
+          }
         ]
       }
     }

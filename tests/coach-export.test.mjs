@@ -83,14 +83,14 @@ test("export: the data block carries the whole verified bank, the theory, and th
   }
 });
 
-test("export: the priming compiler produces intros and rules for the Databricks pilot", () => {
+test("export: the priming compiler produces intros and discriminator blocks for the Databricks pilot", () => {
   const dHtml = build("DATABRICKSDA");
   const dData = JSON.parse(dHtml.match(/^const DATA = (.*);$/m)[1]);
   assert.equal(Object.keys(dData.prime.intros).length, 9, "nine authored domain intros");
-  const dl = dData.prime.nodes["delta_lake_basics"] || { rules: [], tells: [] };
-  assert.ok(dl.rules.length + dl.tells.length >= 1, "delta_lake_basics has compiled discriminator material");
-  const totalRules = Object.values(dData.prime.nodes).reduce((a, b) => a + b.rules.length, 0);
-  assert.ok(totalRules > 20, `expected a useful number of compiled rules, got ${totalRules}`);
+  const dl = dData.prime.nodes["delta_lake_basics"] || { groups: [] };
+  assert.ok(dl.groups.length >= 1, "delta_lake_basics has compiled discriminator material");
+  const totalBlocks = Object.values(dData.prime.nodes).reduce((a, b) => a + b.groups.length, 0);
+  assert.ok(totalBlocks > 20, `expected a useful number of compiled discriminator blocks, got ${totalBlocks}`);
 });
 
 test("export: the Databricks pilot coach boots and its probe serves a full sheet of 20", () => {
@@ -128,16 +128,25 @@ test("export: boots on the map — the landing is the certification, not a quest
   assert.ok(DATA.portal.startsWith("https://"), "the portal link must be absolute");
 });
 
-test("export: a topic bigger than the screen shows a '+N more' expander — truncation is never silent", () => {
-  const src = build("DATABRICKSDA");
+test("export: each discriminator carries its own confusors, and a big topic shows a '+N more' expander", () => {
+  const src = build("DP700");
   const dom = boot(src);
   const { window } = dom;
   const doc = window.document;
   click(window, button(doc, "Priming"));
+  // Every confusor sits under the discriminator it belongs to — not in one flat list elsewhere.
+  const blocks = [...doc.querySelectorAll(".pdisc")];
+  assert.ok(blocks.length > 0, "Priming renders discriminator blocks");
+  const paired = blocks.some((d) => {
+    const n = d.nextElementSibling;
+    return n && n.classList.contains("pbaits-label") && /Confusors/.test(n.textContent);
+  });
+  assert.ok(paired, "at least one discriminator block carries its confusors right beneath it");
+  // A DP-700 topic holds more blocks than the screen shows, so nothing may be silently cut.
   const more = doc.querySelector("details.pmore");
-  assert.ok(more, "a Databricks topic holds more confusors than the screen shows, so an expander must appear");
+  assert.ok(more, "a topic bigger than the screen must show an expander");
   assert.match(more.querySelector("summary").textContent, /^\+\d+ more$/);
-  assert.ok(more.querySelector("ul").querySelectorAll("li").length > 0, "the hidden entries live in the expander, not nowhere");
+  assert.ok(more.querySelector(".pdisc"), "the hidden half holds whole discriminator blocks, not loose lines");
 });
 
 test("export: practice works from the ribbon, and only attempt state is persisted", () => {

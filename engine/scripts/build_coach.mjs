@@ -166,10 +166,10 @@ for (const n of nodes) {
   };
 }
 
-// Priming: per-domain intros authored in <CERT>/priming.md + per-node "watch for"
-// rules compiled from the bank's own explanations (build_prime.mjs). No model.
+// Priming: per-domain intros authored in <CERT>/priming.md + per-node discriminator BLOCKS
+// compiled from the bank's own explanations (build_prime.mjs). No model.
 const prime = buildPrime({ items: usable, nodes: dag.nodes || [], primingMd });
-const primeRules = Object.values(prime.nodes).reduce((a, b) => a + b.rules.length, 0);
+const primeBlocks = Object.values(prime.nodes).reduce((a, b) => a + b.groups.length, 0);
 
 /* ── the shared payload: everything that does not depend on which items a file carries ── */
 const COMMON = {
@@ -208,10 +208,12 @@ if (lang !== "en") {
     for (const d of Object.keys(COMMON.prime.intros || {})) { const t = overlay.prime.intros && overlay.prime.intros[d]; if (t) COMMON.prime.intros[d] = t; else miss.prime++; }
     for (const nid of Object.keys(COMMON.prime.nodes || {})) {
       const t = overlay.prime.nodes && overlay.prime.nodes[nid];
-      if (t && Array.isArray(t.rules)) COMMON.prime.nodes[nid].rules = t.rules; else miss.prime++;
-      // The confusors may also be translated by the overlay; when it carries none the
-      // compiled (English) ones stay — better the bait than a blank.
-      if (t && Array.isArray(t.baits)) COMMON.prime.nodes[nid].baits = t.baits;
+      // The overlay carries whole translated blocks ({ d, c }). Accept it only when it lines
+      // up 1:1 with the compiled English blocks, so a stale overlay falls back to English
+      // rather than mispairing a discriminator with another block's confusors.
+      const g = t && Array.isArray(t.groups) ? t.groups : null;
+      if (g && g.length === COMMON.prime.nodes[nid].groups.length) COMMON.prime.nodes[nid].groups = g;
+      else miss.prime++;
     }
   }
   COMMON.sharedGaps = miss;
@@ -281,7 +283,7 @@ function emit(list, fileName, extra = {}) {
   const outFile = path.join(outDir, fileName);
   fs.writeFileSync(outFile, html, "utf8");
   const kb = Math.round(fs.statSync(outFile).size / 1024);
-  console.log("  items: " + payload.items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length + " · priming rules: " + primeRules);
+  console.log("  items: " + payload.items.length + " (dropped " + dropped + ") · nodes: " + nodes.length + " · theory sections: " + Object.keys(sections).length + " · priming blocks: " + primeBlocks);
   console.log("  wrote " + outFile + " (" + kb + " KB)");
   return { file: fileName, items: payload.items.length, kb, hasImages: list.some((q) => (imgsFor.get(q.id) || []).length) };
 }

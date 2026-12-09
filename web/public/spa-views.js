@@ -174,10 +174,10 @@ async function showNode(id) {
  * from the bank's own explanations by the server (no model at run time).
  */
 export async function loadPrime() {
-  // A topic can hold far more distinct rules/tells/confusors than fit on one screen.
-  // Show the first few, then an expandable "show the rest" — the count stays visible,
-  // so nothing is silently dropped (docs/plan-2026-11-25/03).
-  const PRIME_SHOW = { rules: 10, confusors: 20 };
+  // A topic can hold far more discriminator blocks (or confusors in one block) than fit on
+  // one screen. Show the first few, then an expandable "show the rest" — the count stays
+  // visible, so nothing is silently dropped (docs/plan-2026-11-25/03).
+  const PRIME_SHOW = { blocks: 10, confusors: 20 };
   const primeList = (parent, items, className, cap) => {
     const ul = document.createElement("ul");
     ul.className = className;
@@ -201,6 +201,33 @@ export async function loadPrime() {
         rl.append(li);
       }
       det.append(sum, rl);
+      parent.append(det);
+    }
+  };
+  // A "block" is one discriminator (its rule/tell) followed by the confusors that belong to it,
+  // so the lesson and its baits read together instead of as two disconnected lists.
+  const primeBlocks = (parent, groups, cap) => {
+    const block = (host, g) => {
+      const disc = document.createElement("div");
+      disc.className = "prime-disc";
+      disc.textContent = g.d;
+      host.append(disc);
+      if (g.c && g.c.length) {
+        const lab = document.createElement("div");
+        lab.className = "prime-baits-label";
+        lab.textContent = "Confusors — the tempting wrong answers";
+        host.append(lab);
+        primeList(host, g.c, "prime-baits", PRIME_SHOW.confusors);
+      }
+    };
+    groups.slice(0, cap).forEach((g) => block(parent, g));
+    const rest = groups.slice(cap);
+    if (rest.length) {
+      const det = document.createElement("details");
+      det.className = "prime-more";
+      const sum = document.createElement("summary");
+      sum.textContent = `+${rest.length} more`;
+      rest.forEach((g) => block(det, g));
       parent.append(det);
     }
   };
@@ -250,22 +277,14 @@ export async function loadPrime() {
       let any = false;
       for (const n of d.nodes || []) {
         const b = compiled[n.id];
-        const list = (b && (b.rules?.length ? b.rules : b.tells)) || [];
-        if (!list.length) continue;
+        const groups = (b && Array.isArray(b.groups) ? b.groups : []).filter((g) => g && (g.d || (g.c && g.c.length)));
+        if (!groups.length) continue;
         any = true;
         const nb = document.createElement("div");
         nb.className = "prime-node";
         nb.textContent = n.title || n.id;
         section.append(nb);
-        primeList(section, list, "prime-rules", PRIME_SHOW.rules);
-        const baits = (b && b.baits) || [];
-        if (baits.length) {
-          const cap = document.createElement("div");
-          cap.className = "prime-baits-label";
-          cap.textContent = "Confusors — the tempting wrong answers";
-          section.append(cap);
-          primeList(section, baits, "prime-baits", PRIME_SHOW.confusors);
-        }
+        primeBlocks(section, groups, PRIME_SHOW.blocks);
       }
       if (!any) {
         const none = document.createElement("p");

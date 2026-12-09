@@ -4,10 +4,16 @@
  *
  * The priming screen (docs/plan-2026-11-25/03) has two layers:
  *   1. per-domain intros — authored once per cert in <CERT>/priming.md (source of truth here);
- *   2. per-node "watch for" rules — compiled from the bank's own verified explanations:
- *      every item written in the house style carries "The tell: …" and optionally
- *      "Rule to remember: …" (docs/EXPLANATION_STYLE.md). This module extracts those
- *      lines, dedupes them per node, and caps the list so the screen stays readable.
+ *   2. per-node discriminator BLOCKS — compiled from the bank's own verified explanations.
+ *
+ * An item written in the house style (docs/EXPLANATION_STYLE.md) carries, for one question:
+ *   The tell: …                 the deciding signal
+ *   Why the others are wrong:   (A) … — why it loses        the confusors
+ *   Rule to remember: …         the transferable lesson
+ * Those three belong together — the confusors are the bait for THIS discriminator. So the
+ * compiler emits, per node, a list of BLOCKS `{ d, c }` where `d` is the item's rule (else its
+ * tell) and `c` is that question's wrong-option lines. Two items stating the same discriminator
+ * (near-duplicate) share one block, so the screen reads "this lesson — and these traps".
  *
  * Used by engine/scripts/build_coach.mjs. CLI:  node engine/scripts/build_prime.mjs <CERT>
  */
@@ -19,25 +25,27 @@ import path from "node:path";
 // remaining wrong-option lines. The header is anchored with (?:^|\n) instead.
 const RULE_RE = /(?:^|\n)Rule to remember:[ \t]*([^\n]*)/;
 const TELL_RE = /(?:^|\n)The tell:[ \t]*([\s\S]*?)(?=\n[ \t]*\n|$)/;
-// Confusors: the per-option "why this loses" lines. Priming showed only the tell/rule;
-// the learner also needs to recognise the baits. Each line looks like "  (B) ORDER BY … — reason".
+// Confusors: the per-option "why this loses" lines, inside the "Why the others are wrong:"
+// block. Line forms: "(B) ORDER BY … — reason" (mcq/multi) or "left outer join — reason"
+// (interactive items, whose wrong options are values, not letters). Everything in that block
+// is a confusor by construction.
 const BAIT_RE = /(?:^|\n)Why the others are wrong:[ \t]*\n([\s\S]*?)(?=\n[ \t]*\n|$)/;
-const BAIT_LINE = /^\s*\(([A-Z])\)\s*(.+?)\s*$/;
-// No cap here: the compiler returns every distinct entry it found. How much of a
-// topic to show is a *display* decision, made by each renderer (it shows the first
-// few and an expandable "show N more"), so a big topic can never be silently cut.
-// Near-duplicate collapse: two items in the same node often state the same rule in
-// slightly different words (three "DESCRIBE HISTORY" tips, three "summary()" tips).
-// Collapse them when they are token-similar. Short strings (a handful of words) are
-// never merged — a coincidence there is not a duplicate.
+const BAIT_LETTERED = /^\(([A-Za-z0-9]+)\)\s*(.*)$/;
+
+// No cap here: the compiler returns every distinct block / confusor it found. How much of a
+// topic to show is a *display* decision, made by each renderer (first few + an expandable
+// "show N more"), so nothing can be silently cut.
+// Near-duplicate collapse: two items in the same node often state the same discriminator in
+// slightly different words. Collapse them when they are token-similar. Short strings (a
+// handful of words) are never merged — a coincidence there is not a duplicate.
 const SIM_MIN_TOKENS = 6;
 const SIM_THRESHOLD = 0.6;
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
-// A bait is identified by the option it names — the part before its "— reason". Two
-// questions baiting with "ORDER BY ProductID" are one confusor on the screen. Labels
-// that are not self-describing ("Yes", "No", "exec_connections") are not used as keys,
-// so two different baits are never merged into one.
+// A confusor is identified by the option it names — the part before its "— reason". Two
+// questions baiting with "ORDER BY ProductID" are one confusor. Labels that are not
+// self-describing ("Yes", "No") are keyed by their whole text, so two different baits are
+// never merged into one.
 const baitLabel = (s) => norm(String(s).split(/\s+[\u2014\u2013-]\s+/)[0] || "");
 const baitKey = (s) => {
   const label = baitLabel(s);
@@ -52,38 +60,49 @@ function jaccard(a, b) {
   return uni ? inter / uni : 0;
 }
 
-/** Add `value` unless it repeats an existing entry (exactly or near-duplicate). */
-function pushUnique(bucket, key, value) {
-  const v = String(value || "").trim();
-  if (!v) return;
-  const n = norm(v);
-  if (bucket.norms[key].has(n)) return;
-  const tk = toks(v);
-  for (const prev of bucket.toks[key]) if (jaccard(prev, tk) >= SIM_THRESHOLD) return;
-  bucket[key].push(v);
-  bucket.norms[key].add(n);
-  bucket.toks[key].push(tk);
+/** One "Why the others are wrong" line → its confusor text ("label — reason"), or null.
+ *  Accepts the lettered form "(A) label — reason" and the interactive form "label — reason". */
+function parseBait(line) {
+  const t = String(line || "").trim();
+  if (!t) return null;
+  let txt;
+  const m = t.match(BAIT_LETTERED);
+  if (m) txt = m[2].trim();
+  else {
+    // interactive items: the wrong option IS a value, so the line is "value — why it loses"
+    if (!/\S\s+[\u2014\u2013]\s+\S/.test(t)) return null;
+    txt = t;
+  }
+  txt = txt.replace(/^[-\u2013\u2014]\s*/, "").trim();
+  if (!txt) return null;
+  if (/\bCORRECT\b/i.test(txt)) return null; // a correct option in a multi-select is the key, not a bait
+  if (/^rule to remember:/i.test(txt)) return null; // never let the rule line leak in as a bait
+  return txt;
 }
 
 /**
  * @param {{items?: Array, nodes?: Array, primingMd?: string}} input
  *   items  — bank items (any shape with {node, explanation}); verified ones are expected
  *   nodes  — dag nodes (used for the id universe; items without a matching node are skipped)
- * @returns {{intros: Record<string,string>, nodes: Record<string,{rules:string[],tells:string[]}>}}
+ * @returns {{intros: Record<string,string>, nodes: Record<string,{groups:{d:string,c:string[]}[]}>}}
  */
 export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
   const nodeIds = new Set(nodes.map((n) => n && n.id).filter(Boolean));
-  const byNode = new Map();
-  const bucket = (id) => {
-    if (!byNode.has(id)) {
-      byNode.set(id, {
-        rules: [], tells: [], baits: [],
-        baitIdx: new Map(),
-        norms: { rules: new Set(), tells: new Set() },
-        toks: { rules: [], tells: [] },
-      });
-    }
+  const byNode = new Map(); // node id -> block[]
+  const groupsFor = (id) => {
+    if (!byNode.has(id)) byNode.set(id, []);
     return byNode.get(id);
+  };
+  const findGroup = (arr, disc) => {
+    const n = norm(disc);
+    const tk = toks(disc);
+    for (const g of arr) {
+      if (g.norm === n) return g;
+      if (jaccard(g.toks, tk) >= SIM_THRESHOLD) return g;
+    }
+    const g = { d: String(disc).trim(), c: [], norm: n, toks: tk, idx: new Map() };
+    arr.push(g);
+    return g;
   };
   for (const q of items) {
     const id = q && q.node;
@@ -92,31 +111,26 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     if (!e) continue;
     const rule = e.match(RULE_RE);
     const tell = e.match(TELL_RE);
-    const b = bucket(id);
-    if (rule) pushUnique(b, "rules", rule[1]);
-    if (tell) pushUnique(b, "tells", tell[1].replace(/\s+/g, " "));
+    const disc = (rule && rule[1].trim()) || (tell && tell[1].replace(/\s+/g, " ").trim()) || "";
+    if (!disc) continue;
+    const g = findGroup(groupsFor(id), disc);
     const baitBlock = e.match(BAIT_RE);
-    if (baitBlock) {
-      for (const line of baitBlock[1].split("\n")) {
-        const m = line.match(BAIT_LINE);
-        if (!m) continue;
-        const txt = m[2].replace(/^[-\u2013\u2014]\s*/, "").trim();
-        // A correct option in a multi-select carries "— CORRECT": that is the key, not a bait.
-        if (!txt || /\bCORRECT\b/i.test(txt)) continue;
-        const key = baitKey(txt);
-        const cur = b.baitIdx.get(key);
-        if (cur === undefined) { b.baitIdx.set(key, b.baits.length); b.baits.push(txt); }
-        else if (txt.length > b.baits[cur].length) b.baits[cur] = txt; // keep the fuller reason
-      }
+    if (!baitBlock) continue;
+    for (const line of baitBlock[1].split("\n")) {
+      const txt = parseBait(line);
+      if (!txt) continue;
+      const key = baitKey(txt);
+      const cur = g.idx.get(key);
+      if (cur === undefined) { g.idx.set(key, g.c.length); g.c.push(txt); }
+      else if (txt.length > g.c[cur].length) g.c[cur] = txt; // keep the fuller reason
     }
   }
-  for (const [id, b] of [...byNode]) {
-    // A node nothing compiled for is dropped: the payload must not carry empty
-    // entries every consumer has to filter out. Every distinct entry is kept —
-    // the renderer decides how much to show (docs/plan-2026-11-25/03).
-    if (!b.rules.length && !b.tells.length && !b.baits.length) byNode.delete(id);
-    // Drop the dedup scratch (Sets / token lists) so the payload is plain JSON.
-    else byNode.set(id, { rules: b.rules, tells: b.tells, baits: b.baits });
+  const out = {};
+  for (const [id, arr] of byNode) {
+    // A node nothing compiled for is dropped: the payload must not carry empty entries.
+    if (!arr.length) continue;
+    // Drop the dedup scratch (Sets / token lists / index maps) so the payload is plain JSON.
+    out[id] = { groups: arr.map((g) => ({ d: g.d, c: g.c })) };
   }
   const intros = {};
   {
@@ -129,7 +143,7 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
       if (id && body) intros[id] = body;
     }
   }
-  return { intros, nodes: Object.fromEntries(byNode) };
+  return { intros, nodes: out };
 }
 
 /* ── CLI: preview what a cert would emit ─────────────────────────────── */
@@ -148,12 +162,10 @@ if (process.argv[1] && process.argv[1].endsWith("build_prime.mjs")) {
   const items = bank.filter((q) => q.gradeable && verified(q));
   const primingMd = fs.existsSync(path.join(dir, "priming.md")) ? fs.readFileSync(path.join(dir, "priming.md"), "utf8") : "";
   const prime = buildPrime({ items, nodes: dag.nodes || [], primingMd });
-  const nRules = Object.values(prime.nodes).reduce((a, b) => a + b.rules.length, 0);
-  const nTells = Object.values(prime.nodes).reduce((a, b) => a + b.tells.length, 0);
-  const nBaits = Object.values(prime.nodes).reduce((a, b) => a + (b.baits ? b.baits.length : 0), 0);
-  console.log(`intros: ${Object.keys(prime.intros).length} · nodes with content: ${Object.keys(prime.nodes).length} · rules: ${nRules} · tells: ${nTells} · confusors: ${nBaits}`);
-  for (const n of dag.nodes || []) {
-    const b = prime.nodes[n.id];
-    if (b && b.rules.length) console.log(`  ${n.id}: ${b.rules.length} rule(s)`);
-  }
+  const all = Object.values(prime.nodes);
+  const nBlocks = all.reduce((a, b) => a + b.groups.length, 0);
+  const nConf = all.reduce((a, b) => a + b.groups.reduce((x, g) => x + g.c.length, 0), 0);
+  const maxBlocks = Math.max(0, ...all.map((b) => b.groups.length));
+  const maxConf = Math.max(0, ...all.flatMap((b) => b.groups.map((g) => g.c.length)));
+  console.log(`intros: ${Object.keys(prime.intros).length} · nodes with content: ${Object.keys(prime.nodes).length} · blocks: ${nBlocks} · confusors: ${nConf} · busiest node: ${maxBlocks} blocks · busiest block: ${maxConf} confusors`);
 }

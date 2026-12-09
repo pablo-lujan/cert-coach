@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 195.` on the next change.
+Newest last. Add `### 196.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1702,3 +1702,39 @@ Files: `engine/scripts/build_prime.mjs`, `export/coach/app-views.js`, `export/co
 `web/public/spa-views.js`, `web/public/styles.css`, `tests/prime.test.mjs`, `tests/coach-export.test.mjs`,
 `DP700/bank.json`, `DP700/explanations/draft-explanations-2026-12-09.json`, `dist/DP600-coach.html`,
 `docs/SCRIPTS.md`, `CHANGELOG.md`.
+
+### 195. **Priming: each discriminator now carries its own confusors** (2026-12-09)
+
+Owner: *"the confusors and discriminators should be associated by kind of questions; the list of all
+discriminators and separated all confusors seems unintuitive."*
+
+Before: `buildPrime` emitted three independent per-topic lists — rules, tells, baits — and the renderer
+printed every rule, then one "Confusors" list at the bottom of the topic. A question's lesson and its traps
+were split apart.
+
+Now: the compiler emits one BLOCK per distinct discriminator — `{ d, c }`, where `d` is the item's rule (else
+its tell) and `c` is that question's wrong-option lines. Two items stating the same discriminator
+(near-duplicate, jaccard ≥ 0.6) share one block. Each renderer shows the discriminator, then its confusors
+directly beneath it — the screen reads *"this lesson — and these are the answers that tempt you off it"*.
+
+**Also fixed in passing: interactive items now contribute confusors.** They label the wrong option by its
+value (`left outer join — …`), not by a letter, so the old `(A)`-only parser dropped them; the new parser
+accepts both forms (still strictly inside the `Why the others are wrong:` block, so nothing outside it can
+leak in). DP-600 compiles **247 → 320** confusors.
+
+Measured (distinct blocks / confusors): AWSCORE 63/189 · CLF-C02 446/1360 · DATABRICKSDA 97/318 ·
+DP-600 106/320 · DP-700 97/283 · PL-300 282/758 · SAA-C03 487/1454 · SAP-C03 **849/2468**.
+
+Display: every block is returned by the compiler; a topic shows the **first 10 blocks**, then an expandable
+**"+N more"** whose hidden half holds whole blocks (not loose lines). A block's confusor list caps at 20 —
+never reached today (busiest block: 9). Nothing is silently dropped.
+
+Spanish builds: the i18n overlay now carries translated BLOCKS, accepted only when it lines up 1:1 with the
+compiled English blocks (a stale overlay falls back to English rather than mispairing). `DP700/i18n/es.json`
+and `PL300/i18n/es.json` regenerated for the prime section.
+
+Evidence: `npm test` **243/243** · `validate` PASS · every standalone in `dist/` rebuilt (en + es).
+Files: `engine/scripts/build_prime.mjs`, `export/coach/app-views.js`, `export/coach/app.css`,
+`web/public/spa-views.js`, `web/public/styles.css`, `engine/scripts/build_coach.mjs`,
+`engine/tools/authoring/translate_draft.mjs`, `tests/prime.test.mjs`, `tests/coach-export.test.mjs`,
+`DP700/i18n/es.json`, `PL300/i18n/es.json`, `dist/*`, `CHANGELOG.md`.

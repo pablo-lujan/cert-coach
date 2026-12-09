@@ -294,19 +294,29 @@ if (parts.has("nodes")) {
   }
 }
 
-/* ── priming (domain intros + the rules compiled from explanations) ──── */
+/* ── priming (domain intros + the discriminator blocks compiled from explanations) ──── */
 if (parts.has("prime")) {
   const intros = Object.entries(prime.intros || {});
   console.log("prime — intros " + intros.length);
   await batch(out.prime.intros, intros, 4);
-  const rulePairs = [];
-  for (const [nid, b] of Object.entries(prime.nodes || {})) ((b && b.rules) || []).forEach((r, i) => rulePairs.push([nid + "\u0000" + i, String(r)]));
-  console.log("prime — rules " + rulePairs.length);
-  const tmp = {};
-  await batch(tmp, rulePairs, 20);
+  // Blocks: each block is { d: discriminator, c: [confusors] }. Translate both halves and
+  // reassemble by position (the overlay must line up 1:1 with the compiled English blocks).
+  const pairs = [];
   for (const [nid, b] of Object.entries(prime.nodes || {})) {
-    const rules = ((b && b.rules) || []).map((_, i) => tmp[nid + "\u0000" + i]).filter(Boolean);
-    if (rules.length === (((b && b.rules) || []).length)) out.prime.nodes[nid] = { rules };
+    (b.groups || []).forEach((g, gi) => {
+      pairs.push([nid + "\u0000d" + gi, String(g.d)]);
+      (g.c || []).forEach((c, ci) => pairs.push([nid + "\u0000c" + gi + "_" + ci, String(c)]));
+    });
+  }
+  console.log("prime — blocks " + pairs.length);
+  const tmp = {};
+  await batch(tmp, pairs, 20);
+  for (const [nid, b] of Object.entries(prime.nodes || {})) {
+    const groups = (b.groups || []).map((g, gi) => ({
+      d: tmp[nid + "\u0000d" + gi] || g.d,
+      c: (g.c || []).map((c, ci) => tmp[nid + "\u0000c" + gi + "_" + ci] || c),
+    }));
+    if (groups.length) out.prime.nodes[nid] = { groups };
   }
 }
 

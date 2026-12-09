@@ -192,10 +192,10 @@ function importProgress(f) {
 }
 
 /* ── PRIMING ───────────────────────────────────────────────────────── */
-// A topic can hold far more distinct rules/tells/confusors than fit on one screen.
-// Show the first few, then an expandable "show the rest" — the count is always
+// A topic can hold far more discriminator blocks (or confusors in one block) than fit on
+// one screen. Show the first few, then an expandable "show the rest" — the count is always
 // visible, so nothing is silently dropped (docs/plan-2026-11-25/03).
-const PRIME_SHOW = { rules: 10, confusors: 20 };
+const PRIME_SHOW = { blocks: 10, confusors: 20 };
 function primeList(parent, items, className, cap) {
   const shown = items.slice(0, cap);
   const ul = el("ul", className);
@@ -208,6 +208,25 @@ function primeList(parent, items, className, cap) {
     const rl = el("ul", className);
     rest.forEach((x) => rl.append(el("li", null, x)));
     d.append(rl);
+    parent.append(d);
+  }
+}
+// A "block" is one discriminator (its rule/tell) followed by the confusors that belong to it,
+// so the lesson and its baits read together instead of as two disconnected lists.
+function primeBlocks(parent, groups, cap) {
+  const block = (host, g) => {
+    host.append(el("div", "pdisc", g.d));
+    if (g.c && g.c.length) {
+      host.append(el("div", "pbaits-label", "Confusors — the tempting wrong answers"));
+      primeList(host, g.c, "pbaits", PRIME_SHOW.confusors);
+    }
+  };
+  groups.slice(0, cap).forEach((g) => block(parent, g));
+  const rest = groups.slice(cap);
+  if (rest.length) {
+    const d = el("details", "pmore");
+    d.append(el("summary", null, localize(`+${rest.length} more`)));
+    rest.forEach((g) => block(d, g));
     parent.append(d);
   }
 }
@@ -241,18 +260,11 @@ function renderPrime() {
     let any = false;
     DATA.nodes.filter((n) => n.d === d.id).forEach((n) => {
       const b = DATA.prime && DATA.prime.nodes ? DATA.prime.nodes[n.id] : null;
-      const rules = b && b.rules && b.rules.length ? b.rules : null;
-      const tells = b && b.tells && b.tells.length ? b.tells : null;
-      const baits = b && b.baits && b.baits.length ? b.baits : null;
-      if (!rules && !tells && !baits) return;
+      const groups = b && Array.isArray(b.groups) ? b.groups.filter((g) => g && (g.d || (g.c && g.c.length))) : [];
+      if (!groups.length) return;
       any = true;
       sec.append(el("div", "pnode", n.t));
-      const list = rules || tells;
-      if (list) primeList(sec, list, "pb", PRIME_SHOW.rules);
-      if (baits) {
-        sec.append(el("div", "pbaits-label", "Confusors — the tempting wrong answers"));
-        primeList(sec, baits, "pbaits", PRIME_SHOW.confusors);
-      }
+      primeBlocks(sec, groups, PRIME_SHOW.blocks);
     });
     if (!any) sec.append(el("p", "note", "No compiled rules yet for this area — it still gets probed."));
     m.append(sec);
