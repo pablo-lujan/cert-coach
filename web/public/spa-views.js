@@ -231,6 +231,16 @@ export async function loadPrime() {
       parent.append(det);
     }
   };
+  // Accept the block payload and, for a client talking to an older server, the flat
+  // { rules/tells, baits } form — a version skew must never blank the screen.
+  const primeGroups = (b) => {
+    if (!b) return [];
+    if (Array.isArray(b.groups)) return b.groups.filter((g) => g && (g.d || (g.c && g.c.length)));
+    const out = [];
+    for (const d of (b.rules && b.rules.length ? b.rules : b.tells) || []) out.push({ d, c: [] });
+    if (b.baits && b.baits.length) out.push({ d: "Confusors — the tempting wrong answers", c: b.baits });
+    return out;
+  };
   el.primeMeta.textContent = "";
   el.primeBody.textContent = "Loading...";
   try {
@@ -277,7 +287,7 @@ export async function loadPrime() {
       let any = false;
       for (const n of d.nodes || []) {
         const b = compiled[n.id];
-        const groups = (b && Array.isArray(b.groups) ? b.groups : []).filter((g) => g && (g.d || (g.c && g.c.length)));
+        const groups = primeGroups(b);
         if (!groups.length) continue;
         any = true;
         const nb = document.createElement("div");

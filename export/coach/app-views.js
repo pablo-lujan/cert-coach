@@ -230,6 +230,16 @@ function primeBlocks(parent, groups, cap) {
     parent.append(d);
   }
 }
+// Accept the block payload ({ groups:[{d,c}] }) and, for a client talking to an older
+// server, the flat { rules/tells, baits } form — a version skew must never blank the screen.
+function primeGroups(b) {
+  if (!b) return [];
+  if (Array.isArray(b.groups)) return b.groups.filter((g) => g && (g.d || (g.c && g.c.length)));
+  const out = [];
+  for (const d of (b.rules && b.rules.length ? b.rules : b.tells) || []) out.push({ d, c: [] });
+  if (b.baits && b.baits.length) out.push({ d: "Confusors — the tempting wrong answers", c: b.baits });
+  return out;
+}
 function renderPrime() {
   setRibbon("prime");
   const m = $("#main"); m.replaceChildren();
@@ -260,7 +270,7 @@ function renderPrime() {
     let any = false;
     DATA.nodes.filter((n) => n.d === d.id).forEach((n) => {
       const b = DATA.prime && DATA.prime.nodes ? DATA.prime.nodes[n.id] : null;
-      const groups = b && Array.isArray(b.groups) ? b.groups.filter((g) => g && (g.d || (g.c && g.c.length))) : [];
+      const groups = primeGroups(b);
       if (!groups.length) return;
       any = true;
       sec.append(el("div", "pnode", n.t));
