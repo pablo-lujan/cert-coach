@@ -3,9 +3,9 @@
   "note": "DRAFT translation written by a model (origen: ai). Not reviewed by a human: it may be wrong, and nothing here may enter bank.json or set a verification status. One caveat worth knowing: the English stems came from a question dump and several are OCR-damaged (e.g. \"Report '\" for \"Report1\", \"DiMCountnes\" for \"DiMCountries\"); the model normalised those back to the correct product/table names, so the Spanish is a repair of the English, not a faithful rendering of it.",
   "cert": "PL300",
   "lang": "es",
-  "model": "deepseek/deepseek-v4-flash",
-  "provider": "openrouter",
-  "at": "2026-11-26T12:00:28.481Z",
+  "model": "qwen3.5:9b-64k",
+  "provider": "msi",
+  "at": "2026-12-09T21:36:16.092Z",
   "ui": {
     "See why": "Ver por qué",
     "— select —": "— seleccionar —",
@@ -372,233 +372,2279 @@
     },
     "nodes": {
       "table_design_load": {
-        "rules": [
-          "Para acelerar un modelo importado sobredimensionado, elimine columnas/filas no utilizadas (reduzca los datos cargados).",
-          "Para archivos en una biblioteca de SharePoint, use el conector de carpeta y filtre la consulta por la ruta de la carpeta/biblioteca.",
-          "\"Solo algunos de los archivos\" → conector de carpeta, Transformar datos, filtrar Ruta de carpeta, luego cargar. \"Todos los archivos, misma forma\" → Combinar.",
-          "Una página lenta en capacidad compartida suele tener demasiados objetos visuales (mantenga menos de nueve por página) — divídalos entre páginas.",
-          "Referencia para compartir lógica, Duplicar para bifurcarla. Luego desactive la carga en la consulta de almacenamiento provisional para que solo las tablas modeladas lleguen al modelo semántico.",
-          "Fechas de rol resueltas en una tabla = una relación activa + relaciones inactivas + una medida USERELATIONSHIP por clave de fecha."
+        "groups": [
+          {
+            "d": "\"List each X only once\" en una columna de dimensión = limpiar + eliminar duplicados en Power Query, no metadatos ni cambios de mayúsculas.",
+            "c": [
+              "Reemplazar campos vacíos — corrige los espacios en blanco pero no elimina países duplicados.",
+              "Categoría de datos — solo etiqueta el tipo semántico de la columna, no su unicidad.",
+              "Capitalizar cada palabra — cambia la mayúscula, no elimina duplicados."
+            ]
+          },
+          {
+            "d": "Para acelerar un modelo importado excesivamente grande, elimine columnas/filas no utilizadas (reduzca los datos cargados).",
+            "c": [
+              "Reemplazar con visuales de AppSource — añade más visuales personalizados, probablemente más lentos.",
+              "Funciones Iterator — generalmente más lentas, no son una solución.",
+              "Aumentar la frecuencia de actualización — no ayuda a la interactividad, añade carga."
+            ]
+          },
+          {
+            "d": "Para archivos en una biblioteca de SharePoint, use el conector de carpeta y filtre la consulta por la ruta de la carpeta/biblioteca.",
+            "c": [
+              "carpeta + Combinar y Cargar — combina cada biblioteca sin filtrar a los informes de fabricación.",
+              "Lista de SharePoint — las listas no son bibliotecas de documentos, por lo que no puede leer los archivos.",
+              "Lista de SharePoint + Combinar y Cargar — conector incorrecto y sin filtro de ruta."
+            ]
+          },
+          {
+            "d": "\"Solo algunos de los archivos\" → conector de carpeta, Transformar datos, filtrar Ruta de carpeta, luego cargar. \"Todos los archivos, misma forma\" → Combinar.",
+            "c": [
+              "Lista de SharePoint + Combinar — una biblioteca de documentos no es una lista, y Combinar y Transformar fusiona cada archivo en el ámbito antes de poder estrecharlo.",
+              "Carpeta de SharePoint + Combinar y Cargar — el conector correcto, pero Combinar y Cargar extrae todos los archivos del sitio y nunca filtra a la única biblioteca.",
+              "Lista de SharePoint + Combinar y Cargar — conector incorrecto y la misma fusión-de-todo carga."
+            ]
+          },
+          {
+            "d": "una página lenta en capacidad compartida suele ser demasiados visuales (manténgalos por debajo de nueve por página) — divídalos entre páginas.",
+            "c": [
+              "medidas DAX Iterator — pueden hacer que las medidas sean más lentas, no más rápidas, y no abordan la carga de visualización por página.",
+              "habilitar interacciones de visualización — afecta el comportamiento de resaltado cruzado, no el coste de renderizado de la página.",
+              "reemplazar visuales predeterminados con visuales de AppSource — cambia el tipo de visualización, no el número de visuales en la página."
+            ]
+          },
+          {
+            "d": "Referencia para compartir lógica, Duplicar para bifurcarla. Luego desactiva la carga en la consulta de staging para que solo las tablas modelizadas lleguen al modelo semántico.",
+            "c": [
+              "Desactiva la carga en Ventas Fact — Ventas Fact es una de las dos tablas que debes cargar; desactivarla elimina la tabla de hechos.",
+              "Duplicar — copia la lógica de la consulta, por lo que cada futura corrección debe realizarse tres veces (el mantenimiento aumenta, no disminuye).",
+              "Limpiar Incluir en actualización del informe — eso solo omite la consulta durante la actualización; aún se carga en el modelo y, de todos modos, es la consulta incorrecta para excluir."
+            ]
+          },
+          {
+            "d": "Fechas con roles interpretados en una tabla = una relación activa + relaciones inactivas + una medida USERELATIONSHIP por clave de fecha.",
+            "c": [
+              "No — no falta nada: una relación activa más las inactivas activadas por medida cubren todas las claves de fecha."
+            ]
+          },
+          {
+            "d": "El tiempo de carga de la página escala con el número de visuales en la página. Divide una página abarrotada antes de ajustar cualquier otra cosa.",
+            "c": [
+              "RLS — la filtración de seguridad añade trabajo por consulta; no resuelve nada sobre el número de visuales en la página.",
+              "Más actualizaciones — la frecuencia de actualización afecta el tiempo de carga del conjunto de datos, no el tiempo de renderizado del visual, y más actualizaciones añaden carga.",
+              "Personalizado en lugar de visuales predeterminados — los visuales personalizados suelen ser más pesados para renderizar, por lo que esto empeora la situación."
+            ]
+          }
         ]
       },
       "visual_selection": {
-        "rules": [
-          "Un icono de panel mantiene el objeto visual que ancló; para cambiar su tipo, ancle el nuevo objeto visual.",
-          "Tendencia de series temporales + previsión → gráfico de líneas (con análisis).",
-          "Los objetos visuales sin llamadas externas son objetos visuales personalizados predeterminados o certificados (no simplemente del marketplace o promocionados).",
-          "Temas de marca reutilizables = archivo de tema JSON, importado en Desktop.",
-          "Tendencia de equilibrio a lo largo de trimestres → gráfico de líneas; clasificación de cuentas a lo largo de trimestres → gráfico de cintas.",
-          "Elija un informe paginado cuando la salida deba ser un PDF limpio y paginado que muestre cada fila y columna."
+        "groups": [
+          {
+            "d": "Un azulejo de panel de control mantiene el visual que fijaste; para cambiar su tipo, fija el nuevo visual.",
+            "c": [
+              "Actualizar modelo semántico — recarga datos, no el tipo de visual del azulejo.",
+              "Actualizar visuales — actualiza los datos del azulejo, no el tipo de gráfico.",
+              "Editar detalles del azulejo — cambia título/subtítulo/enlace, no el visual subyacente."
+            ]
+          },
+          {
+            "d": "Para apilar un visual sobre otro, cambia su orden de capa en el panel Selección.",
+            "c": [
+              "Orden de pestañas — orden de navegación por teclado, no apilado.",
+              "Mantener orden de capas — preserva el z-order actual, no lo cambia.",
+              "Alineación vertical — posición dentro del lienzo, no frente/atrás."
+            ]
+          },
+          {
+            "d": "Tendencia de serie temporal + pronóstico → gráfico de líneas (con análisis).",
+            "c": [
+              "influencias clave — explica qué impulsa una métrica, no una tendencia temporal.",
+              "ribbon chart — ranking across categories over time, no raw counts trend.",
+              "scatter chart — relationship between two numeric fields, no time series."
+            ]
+          },
+          {
+            "d": "Q&A synonyms add alternative terms without changing the data model.",
+            "c": [
+              "Duplicate query named Airline — adds a redundant table to the model.",
+              "Rename column to airline — drops the \"carrier\" term.",
+              "Rename query to airlines — drops \"Carriers\" and doesn't add \"carrier\"."
+            ]
+          },
+          {
+            "d": "No-external-call visuals = default or certified (not merely marketplace/promoted) custom visuals.",
+            "c": [
+              ".pbiviz upload — self-uploaded and unverified; may call external services.",
+              "Only default visuals — safe but the narrowest, not the \"widest variety\".",
+              "Any marketplace visuals — includes uncertified visuals that may send data out."
+            ]
+          },
+          {
+            "d": "Reusable branded themes = JSON theme file, imported into Desktop.",
+            "c": [
+              "Customize the current theme — applies to the open report, not the reusable/shared JSON artifact.",
+              "Built-in report theme — not your corporate branding.",
+              "PBIVIZ file — that's a custom-visual package, not a theme."
+            ]
+          },
+          {
+            "d": "Balance trend over quarters → line chart; account ranking over quarters → ribbon chart.",
+            "c": [
+              "Clustered column, no filters — raw-date grain and unfiltered.",
+              "Clustered column filtered — a column chart, not the required trend/rank visual (the goal calls for line + ribbon).",
+              "Pie chart, no filters — composition, no time trend."
+            ]
+          },
+          {
+            "d": "Choose a paginated report when output must be a clean, paginated PDF showing every row and column.",
+            "c": [
+              "an interactive report that contains a matrix — interactive reports are for on-screen use, not clean full-data PDF export.",
+              "un dashboard que contiene una tabla: los dashboards no exportan facturas tabulares a PDF de manera limpia.",
+              "un informe interactivo que contiene una tabla: igual que la matriz; no para salida PDF paginada."
+            ]
+          },
+          {
+            "d": "Para el desglose, apila la jerarquía en el campo Eje con el nivel más amplio en la parte superior.",
+            "c": [
+              "Campo de valor con Leyenda: País es una categoría, no un valor, y la leyenda no construye una jerarquía de desglose.",
+              "Campo de Leyenda: la leyenda agrupa las series; no crea el orden del eje de desglose.",
+              "Campo de valor: colocar la jerarquía en Valor la agrega en lugar de permitir el desglose."
+            ]
+          },
+          {
+            "d": "Para un gráfico de dispersión muy grande, la configuración de muestreo de alta densidad revela patrones sin tocar los datos u otros visuales.",
+            "c": [
+              "Filtro de fila: filtra la consulta, lo que cambiaría los datos de cada visual, no solo del gráfico de dispersión.",
+              "Línea de tendencia: añade una línea pero no resuelve el superpoblado por 10 millones de puntos.",
+              "Buzón de tamaño: codifica el recuento como tamaño de punto, lo que cambia el significado del visual y no aborda la densidad."
+            ]
+          },
+          {
+            "d": "Analizar/explicar = hacer clic derecho en un punto de datos; Obtener conocimientos = escaneo automático de un visual o conjunto de datos.",
+            "c": [
+              "Obtener conocimientos: un escaneo automatizado de conocimientos, no el explicador de clic derecho Analizar.",
+              "gráfico de dispersión + línea de tendencia: muestra la correlación, no explica el valor inusual.",
+              "pronóstico en el panel Analytics: predice valores futuros, no una distribución."
+            ]
+          },
+          {
+            "d": "PBIDS = inicio solo de conexión; PBIT = plantilla; PBIX = informe completo.",
+            "c": [
+              "PBIT: una plantilla de informe con visuales/modelo, no solo la conexión.",
+              "XLSX: un archivo de Excel, no un archivo de conexión.",
+              "PBIX: un archivo de informe completo."
+            ]
+          },
+          {
+            "d": "\"Visual de valor único\" = tarjeta/KPI; los mapas y gráficos son de múltiples valores y se eliminan de una disposición móvil mínima.",
+            "c": [
+              "Eliminar tarjetas: las tarjetas son visuales de valor único, por lo que eliminarlas contraviene el requisito.",
+              "Mantenga mapas/barras: estos no son visuales de un solo valor, lo que viola el requisito.",
+              "Mantenga gráficos de barras: los gráficos de barras no son visuales de un solo valor y no deben mostrarse."
+            ]
+          },
+          {
+            "d": "Para comparar un porcentaje entre categorías, utilice un gráfico de barras o columnas; los gráficos circulares son únicamente para partes de un todo.",
+            "c": [
+              "diagrama de dispersión: para relaciones entre dos medidas numéricas, no para un único porcentaje.",
+              "gráfico circular: muestra las partes de un todo y se desaconseja en Power BI para comparar valores."
+            ]
+          },
+          {
+            "d": "Notificación de umbral = alerta de datos (en azulejos KPI/tarjeta/medidor); correo electrónico programado = suscripción.",
+            "c": [
+              "Visual Q&A: consulta en lenguaje natural, no una notificación.",
+              "suscripción: envía instantáneas programadas, no alertas activadas por umbrales.",
+              "narrativa inteligente: resumen de texto generado automáticamente, no una notificación."
+            ]
+          },
+          {
+            "d": "Sincronizar segmentadores = selección compartida solo entre las páginas elegidas; los filtros a nivel de informe afectan cada página.",
+            "c": [
+              "Filtro a nivel de informe: afecta a todas las páginas, incluida la página 4.",
+              "Filtro a nivel de página: un filtro no es una selección compartida de un segmentador entre páginas.",
+              "Mueva el segmentador a la página 1: eliminarlo de las páginas 2/3 significa que esas páginas ya no muestran ni controlan la selección."
+            ]
+          },
+          {
+            "d": "Resaltar = comparar la parte seleccionada contra el todo; Filtrar = aislar solo la parte seleccionada.",
+            "c": [
+              "sin impacto: entonces seleccionar un segmento no afectaría al gráfico de columnas en absoluto.",
+              "filtro: elimina los segmentos no seleccionados, por lo que ya no se puede ver la parte del total."
+            ]
+          },
+          {
+            "d": "Nunca deje que el color sea la única diferencia entre series; añada una pista redundante no basada en color, como forma de marcador, patrón de línea o etiqueta directa.",
+            "c": [
+              "color distinto: el color es el canal mismo al que el trabajo de accesibilidad intenta evitar depender; dos colores que parecen diferentes para usted pueden ser idénticos para un lector daltónico.",
+              "abreviaturas: acortar las etiquetas destruye el significado y hace que el texto sea más difícil de anunciar para un lector de pantalla, lo contrario de la accesibilidad.",
+              "tooltip: aparece solo al pasar el cursor, por lo que los usuarios de teclado y lectores de pantalla nunca lo alcanzan, y no deja ninguna distinción permanente entre las líneas."
+            ]
+          },
+          {
+            "d": "Pinning toma una instantánea del visual; editar el visual del informe nunca actualiza la antigua ficha, por lo que debe volver a fijarla después de cambiar el tipo de gráfico, los campos o el formato que desea en el panel de control.",
+            "c": [
+              "actualizar el conjunto de datos — recarga los datos detrás de la ficha; la ficha sigue apuntando a la definición de gráfico de líneas fijada.",
+              "Actualizar visuales — una acción del panel de control que vuelve a leer los datos en caché para las fichas existentes; nunca intercambia el tipo de visual.",
+              "editar los detalles de la ficha — cambia solo el título, subtítulo o enlace personalizado de la ficha."
+            ]
+          },
+          {
+            "d": "Forecast es una característica de gráfico de líneas que requiere un eje de fecha y una línea; no hay otro visual integrado que realice predicciones.",
+            "c": [
+              "gráfico de dispersión — muestra la correlación entre dos medidas y no ofrece predicciones.",
+              "gráfico de cinta — clasifica categorías a lo largo del tiempo; no ofrece predicciones.",
+              "influencias clave — explica los impulsores de una métrica, no periodos futuros."
+            ]
+          },
+          {
+            "d": "La marca reutilizable viaja como un tema JSON importado a través de Vista, Temas, Buscar temas; los paquetes PBIVIZ incluyen visuales personalizados.",
+            "c": [
+              "personalizar el tema actual — se aplica solo a ese informe; tendría que volver a hacerlo para cada informe.",
+              "tema integrado — no lleva marca corporativa, tamaños de fuente ni formato de barras.",
+              "archivo PBIVIZ — un paquete de visual personalizado, no un archivo de tema."
+            ]
+          },
+          {
+            "d": "Discuta el artefacto donde reside: comentarios para colaborar en un panel de control o informe, suscripciones para entregar según un horario y alertas para ser notificado cuando un valor cruza un umbral.",
+            "c": [
+              "Suscripciones — un correo electrónico programado del informe al suscriptor; es de una sola vía, no hay conversación y no hay forma de etiquetar a un administrador.",
+              "Alertas — una notificación impulsada por datos enviada solo cuando se alcanza un umbral, visible solo por su propietario.",
+              "Chat de Teams — un chat reside en un Equipo o canal del que los usuarios externos del panel de control no son necesariamente miembros, por lo que el problema no es visible desde el panel de control."
+            ]
+          },
+          {
+            "d": "Lea un requisito para las dos cosas que nombra: el grano temporal (trimestre) y la rebanada (pasivos a largo plazo) — y exija ambas en el visual.",
+            "c": [
+              "Gráfico de columnas por fecha, sin filtro: el eje de nivel diario oculta los trimestres y, sin filtro, los pasivos a largo plazo se pierden entre todas las cuentas.",
+              "Gráfico de cinta por trimestre: sin filtro para pasivos a largo plazo, las cuentas ahogan la respuesta; los gráficos de cinta son para cambios de clasificación, lo cual no es el requisito.",
+              "Gráfico circular, sin filtro: un gráfico circular muestra partes de un todo en un punto determinado del tiempo y no puede mostrar cambios desde el trimestre anterior."
+            ]
+          },
+          {
+            "d": "El desglose es el orden de los campos en el bien Eje, desde el grano más grueso al más fino. La leyenda agrupa las series; Valor contiene la medida.",
+            "c": [
+              "Valor más Leyenda: País en Valor agrega el recuento en lugar de agrupar por país, y la leyenda divide las series en lugar de crear niveles de desglose.",
+              "Leyenda para País: con País fuera del eje no hay un nivel superior desde el que desglosarse.",
+              "Campo de valor: la jerarquía debe situarse en el eje; el bien Valor contiene la medida que se está contando."
+            ]
+          },
+          {
+            "d": "Las líneas de referencia de mediana, promedio, mínimo, máximo y percentil provienen del panel Análisis en gráficos de barras, columnas, líneas o áreas: usted elige la medida, no la escribe.",
+            "c": [
+              "\"No\": no falta nada: el visual calcula la mediana a partir del Salario mismo, por lo que no se requiere ninguna medida DAX ni cálculo de percentil."
+            ]
+          }
         ]
       },
       "workspaces_apps": {
-        "rules": [
-          "Después de editar los informes de una aplicación, haga clic en Update app para volver a publicar los cambios en los usuarios de la aplicación.",
-          "Audiencia/acceso de la aplicación = Update app > Access, no pertenencia al área de trabajo.",
-          "\"Este contenido no está disponible\" en un informe insertado generalmente significa que el usuario no es miembro del área de trabajo.",
-          "Para conceder acceso de lectura a elementos específicos a muchos usuarios, comparta esos elementos con un grupo que los contenga.",
-          "Visibilidad de la aplicación por grupo = crear audiencias separadas.",
-          "Acceso solo de notificación = agregar a la lista de contactos, no un rol del área de trabajo."
+        "groups": [
+          {
+            "d": "Después de editar los informes de una aplicación, haga clic en Actualizar aplicación para volver a publicar los cambios para los usuarios de la aplicación.",
+            "c": [
+              "Actualizar la audiencia: cambia quién tiene acceso, no qué contenido se publica.",
+              "Actualizar información de contacto: solo metadatos.",
+              "Deshacer publicación y crear una nueva aplicación: es pesado, rompe enlaces existentes y accesos."
+            ]
+          },
+          {
+            "d": "Audiencia de aplicación/acceso = Actualizar aplicación > Acceso, no pertenencia al espacio de trabajo.",
+            "c": [
+              "Configuración de contenido: qué contenido está en la aplicación, no quién puede verlo.",
+              "Añadir un miembro del espacio de trabajo: concede acceso de autoría, no visibilidad de la aplicación.",
+              "Compartir el panel de administración: comparte un panel de administración directamente, no la aplicación a través de AppSource."
+            ]
+          },
+          {
+            "d": "\"Este contenido no está disponible\" en un informe incrustado generalmente significa que el usuario no es miembro del espacio de trabajo.",
+            "c": [
+              "Publicar el espacio de trabajo de la aplicación: publicar una aplicación no concede acceso al espacio de trabajo de User1.",
+              "Editar la configuración del componente web de Power BI: el incrustamiento funciona; el problema es el acceso al informe.",
+              "Compartir los paneles de administración en el espacio de trabajo de la aplicación: el acceso faltante es al informe/espacio de trabajo, no a los paneles de administración."
+            ]
+          },
+          {
+            "d": "Para conceder acceso de lectura a elementos específicos para muchos usuarios, comparta esos elementos con un grupo que los contenga.",
+            "c": [
+              "No: compartir los informes y el panel de administración seleccionados con un grupo que contiene a todos los usuarios sí concede acceso de lectura, por lo que cumple el objetivo."
+            ]
+          },
+          {
+            "d": "Visibilidad de la aplicación por grupo = crear audiencias separadas.",
+            "c": [
+              "Rol de visualizador: concede acceso a todo el espacio de trabajo, no segmentación por informe.",
+              "Compartir Informe1 con todos los usuarios: el compartimiento no es segmentación de audiencia y no restringe Informe2.",
+              "Contenido oculto: revela elementos ocultos; no delimita por grupo."
+            ]
+          },
+          {
+            "d": "Acceso solo de notificación = añadir a la lista de contactos, no un rol de espacio de trabajo.",
+            "c": [
+              "Miembro: concede membresía; más que solo notificación.",
+              "Administrador: control total; viola el principio de menor privilegio.",
+              "Colaborador: derechos de edición; más que solo notificación."
+            ]
+          },
+          {
+            "d": "Power View → informes de Power BI requiere importar el contenido del libro de Excel.",
+            "c": [
+              "Sí: republicar desde Excel vincula el libro pero no recrea las hojas de Power View como informes."
+            ]
+          },
+          {
+            "d": "\"Incluir en la aplicación\" = selección de contenido, no control de acceso; la audiencia de la aplicación concede acceso de lectura.",
+            "c": [
+              "Sí: incluir en la aplicación solo prepara el contenido; el acceso de lectura se concede cuando la aplicación se publica con la audiencia establecida."
+            ]
+          },
+          {
+            "d": "La edición/publicación de contenido del espacio de trabajo requiere membresía del espacio de trabajo (Miembro/Colaborador), no compartimiento ni audiencia de aplicación.",
+            "c": [
+              "Seguridad del modelo semántico: controla el acceso a datos (RLS), no edición o publicación de contenido.",
+              "Compartir tablero: el compartimiento concede ver e interactuar, no editar y publicar.",
+              "Actualizar acceso a la aplicación: el acceso a la aplicación apunta a consumidores, no editores del espacio de trabajo."
+            ]
+          },
+          {
+            "d": "Los roles RLS se asignan a usuarios o grupos de seguridad habilitados para correo/Entra; no a equipos de Teams ni espacios de trabajo.",
+            "c": [
+              "Team1: un equipo de Teams no es un grupo de membresía RLS admitido.",
+              "Informes de ventas: los roles RLS se asignan a usuarios/grupos, no a informes.",
+              "Group1: el recurso de grupo de seguridad admitido en la ilustración es Group2, no Group1."
+            ]
+          },
+          {
+            "d": "Para conceder acceso de lectura a toda la organización, comparta cada elemento una vez con un grupo de AAD en lugar de con usuarios individuales.",
+            "c": [
+              "No — compartir un elemento con un grupo de AAD está soportado y concede acceso de lectura a todos los miembros, por lo que se cumple el objetivo sin compartir por usuario."
+            ]
+          },
+          {
+            "d": "La escalera es Visualizador < Colaborador < Miembro < Administrador. La gestión de la membresía comienza en Miembro; la propiedad y eliminación del espacio de trabajo comienzan en Administrador.",
+            "c": [
+              "Visualizador — solo lectura; no puede añadir a nadie.",
+              "Administrador — puede añadir miembros pero también eliminar el espacio de trabajo y controlar todo, lo cual es más de lo necesario.",
+              "Colaborador — puede añadir y editar contenido, pero no puede gestionar la membresía del espacio de trabajo."
+            ]
+          },
+          {
+            "d": "El permiso Build habilita Análisis en Excel; la configuración de exportación de informes controla la otra ruta de salida, por lo que cierre la exportación para forzar la conexión directa.",
+            "c": [
+              "certify the dataset — una insignia de aprobación que señala confianza; no cambia el acceso ni el comportamiento de exportación.",
+              "interacción visual predeterminada — resaltado cruzado frente a filtrado cruzado dentro de la página, nada sobre sacar datos fuera.",
+              "datos resumidos más datos subyacentes — lo opuesto al requisito; entrega los datos del informe, que es la ruta que debe cerrarse."
+            ]
+          },
+          {
+            "d": "Para contener una fuga en un único informe, use una configuración con ámbito de informe; cualquier cosa establecida en el conjunto de datos o en el espacio de trabajo afecta a todos sus consumidores.",
+            "c": [
+              "limpiar share y build en el conjunto de datos — un cambio a nivel de conjunto de datos, por lo que también afectaría a los otros informes construidos sobre ese conjunto de datos compartido.",
+              "RLS en el conjunto de datos compartido — también es de ámbito de conjunto de datos y solo filtra filas, dejando todo lo que el usuario puede ver aún exportable.",
+              "allow summarized and underlying — la configuración exacta que permite la exfiltración."
+            ]
+          },
+          {
+            "d": "Administrador > Miembro > Colaborador > Visualizador; la capacidad de añadir personas comienza en Miembro, por lo que el privilegio mínimo para invitar es Miembro.",
+            "c": [
+              "Colaborador — puede crear, editar y publicar contenido pero no puede invitar a nadie al espacio de trabajo.",
+              "Administrador — puede invitar, pero también gestiona el espacio de trabajo, sus configuraciones y su acceso en su totalidad, muy más allá del requisito.",
+              "Visualizador — acceso solo de lectura; no puede invitar ni crear contenido."
+            ]
+          },
+          {
+            "d": "Cuando un grupo debe ver algunos elementos y no otros en el mismo espacio de trabajo, publique una aplicación que contenga únicamente los elementos permitidos.",
+            "c": [
+              "Rol Visualizador para WS1 — los visualizadores ven cada elemento del espacio de trabajo, por lo que RPT3 sería visible, lo cual el requisito prohíbe.",
+              "OneDrive shared folder — a file store, not a way to grant access to reports and dashboards in a workspace.",
+              "share each item individually — three separate shares to maintain and to keep in step as content changes, so effort is maximal."
+            ]
+          },
+          {
+            "d": "For a company-wide audience, share once with an Entra ID group instead of user by user.",
+            "c": [
+              "No — the limit only bites when hundreds of individuals are listed in one share action; a group share sidesteps it entirely."
+            ]
+          },
+          {
+            "d": "Authoring lives in workspace roles; sharing and app access only grant reading.",
+            "c": [
+              "share the dashboard — sharing grants view access, never edit rights.",
+              "update app access — the app audience is a read-only distribution list.",
+              "dataset security — controls which data is visible, not what a user can author."
+            ]
+          },
+          {
+            "d": "Embedded content is rendered with the viewer's permissions; fix \"content isn't available\" by granting the viewer access to the item's workspace.",
+            "c": [
+              "publish the app — packaging changes distribution, not who is allowed in.",
+              "web part settings — they already work for you, which is why you see the report.",
+              "share the dashboards — the web part embeds a report, and dashboard access does not open the report."
+            ]
+          },
+          {
+            "d": "A single share to a single group is the supported way to reach a very large audience.",
+            "c": [
+              "No — nothing in the solution breaks the limit or grants more than read access; it delivers exactly the requested access."
+            ]
+          },
+          {
+            "d": "Share the item, not the workspace, unless the whole workspace is meant to be visible. Workspace roles are all-or-nothing over the workspace content.",
+            "c": [
+              "Yes — the Viewer role does give read-only access, but to the whole workspace rather than the named items; the goal is a scoped share (an app, or direct sharing of just those items)."
+            ]
+          },
+          {
+            "d": "Build permission means \"allowed to build new content on this semantic model\". It is the minimum for an author and it does not require workspace access.",
+            "c": [
+              "Share RPT1 — gives read access to the existing report only; the user must author a new report.",
+              "Viewer of Workspace1 — read-only over the workspace content; a Viewer cannot create a report.",
+              "Member of Workspace1 — grants edit, publish and app permissions across the whole workspace, far more than building on one dataset needs."
+            ]
+          },
+          {
+            "d": "Los miembros del espacio de trabajo son los miembros del grupo que lo respalda, por lo que los administras donde residen los grupos.",
+            "c": [
+              "Las métricas de uso —es decir, el informe de uso del contenido; no tiene controles de membresía.",
+              "Usuarios — la hoja de usuario gestiona cuentas y licencias, no quién pertenece a un espacio de trabajo.",
+              "Configuración del inquilino — la configuración del inquilino activa o desactiva funciones para la organización; no otorga membresía al espacio de trabajo."
+            ]
+          }
         ]
       },
       "query_folding": {
-        "rules": [
-          "La actualización incremental ahorra recursos solo cuando query folding envía el filtro de fecha al origen.",
-          "Datos de origen casi en tiempo real → DirectQuery (Import es una instantánea programada)."
+        "groups": [
+          {
+            "d": "La actualización incremental ahorra recursos solo cuando el plegado de consultas empuja el filtro de fecha hacia la fuente.",
+            "c": [
+              "Filtro de informe faltante — no afecta el uso de recursos de actualización.",
+              "Solo actualizar periodos completos — cambia qué periodos se actualizan, no provoca un exceso de recursos.",
+              "Cambio en el tipo de datos de la columna de partición — rompe la actualización, no causa una lectura excesiva."
+            ]
+          },
+          {
+            "d": "Fuente de datos casi en tiempo real → DirectQuery (Import es una instantánea programada).",
+            "c": [
+              "Añadir una instrucción SQL — sigue siendo importado según un horario, no casi en tiempo real.",
+              "Tiempo de espera del comando — límite de duración de la consulta, no frescura de los datos.",
+              "Import — instantánea programada, no dentro de cinco minutos."
+            ]
+          }
         ]
       },
       "relationships": {
-        "rules": [
-          "Para importar una muestra de una tabla grande, filtre en el origen con una cláusula SQL WHERE en lugar de cargar todo.",
-          "Asignación manual de categorías (estado→región) = agrupación con Tipo de grupo Lista.",
-          "Hecho (muchos) → Dimensión (uno) utiliza activo, unidireccional muchos-a-uno; use bidireccional solo cuando sea necesario.",
-          "Para reducir un modelo de Importación, reduzca el número de filas (resumir) y el ancho de columna (tipos de datos).",
-          "En un esquema de estrella, la combinación hecho-dimensión es muchos-a-uno, activa, unidireccional. \"Optimizar el rendimiento de consultas\" en una pregunta sobre relaciones siempre descarta bidireccional.",
-          "Responda la cardinalidad en la dirección que la pregunta indique. Hecho → dimensión es muchos-a-uno; 1:1 y m:n perjudican el rendimiento."
+        "groups": [
+          {
+            "d": "No elimines una columna de clave foránea/unión si es necesaria para cortar el hecho por esa dimensión.",
+            "c": [
+              "Sí — incorrecto: eliminar la clave foránea rompe la relación necesaria para el desglose por ciudad."
+            ]
+          },
+          {
+            "d": "Para importar una muestra de una tabla grande, filtra en la fuente con una cláusula SQL WHERE en lugar de cargar todo.",
+            "c": [
+              "No — una cláusula WHERE filtra filas en la fuente, que es exactamente cómo se importa una muestra."
+            ]
+          },
+          {
+            "d": "Las relaciones dimensión→hecho son de uno a muchos desde el lado único hacia el lado repetidor.",
+            "c": [
+              "uno a uno — un cliente puede tener muchas transacciones, no exactamente una.",
+              "uno a muchos invertido — haría que Transacción fuera el lado único, lo cual está al revés.",
+              "muchos a muchos — innecesario aquí y pierde la filtración en una sola dirección predecible."
+            ]
+          },
+          {
+            "d": "Mapeo manual de categorías (estado→región) = agrupación con tipo de grupo Lista.",
+            "c": [
+              "Agrupación por empleado — no crea categorías de región.",
+              "Grupo binario — bins de tamaño numérico, no mapeo manual de regiones.",
+              "Agrupación por estado — resume, no mapea estados a regiones."
+            ]
+          },
+          {
+            "d": "RLS bidireccional = relación activa + \"Aplicar filtro de seguridad en ambas direcciones\".",
+            "c": [
+              "Suponer integridad referencial — una opción de rendimiento, no filtrado cruzado RLS.",
+              "Inactivo + ARI — las relaciones inactivas no filtran por defecto.",
+              "Inactivo + filtro de seguridad — inactiva, por lo que no ocurre filtrado cruzado."
+            ]
+          },
+          {
+            "d": "Fact (muchos) → Dimension (uno) usa activa, única dirección muchos-a-uno; usar bidireccional solo cuando sea necesario.",
+            "c": [
+              "uno-a-muchos — cardinalidad invertida; el lado muchos es FactOrderDetails.",
+              "bidireccional — filtrado cruzado innecesario que puede ralentizar consultas y causar ambigüedad.",
+              "inactivo — una relación inactiva no propaga filtros por defecto."
+            ]
+          },
+          {
+            "d": "No elimines una tabla de dimensión a la que aún depende un grano de análisis requerido.",
+            "c": [
+              "Sí — eliminar Ventas pierde la granularidad del vendedor, haciendo imposible el análisis por ventas."
+            ]
+          },
+          {
+            "d": "Para reducir el tamaño de un modelo Importado, reduce el número de filas (resumir) y el ancho de columna (tipos de datos).",
+            "c": [
+              "Relación Activa→inactiva — cambia el comportamiento de filtrado, no el tamaño del modelo.",
+              "Mejorar a Premium — cambia capacidad/licencia, no el tamaño del modelo.",
+              "Implementar RLS — añade filtrado de seguridad, no reducción de tamaño."
+            ]
+          },
+          {
+            "d": "En un esquema en estrella la unión fact-to-dimension es muchos-a-uno, activa, única dirección. \"Optimizar rendimiento de consulta\" en una pregunta de relación siempre descarta bidireccional.",
+            "c": [
+              "Uno-a-muchos inactivo — las relaciones inactivas no filtran nada hasta que una medida llama a USERELATIONSHIP, y la cardinalidad se indica al revés.",
+              "Activo uno a muchos — esto afirmaría que una fila de FactOrderDetails tiene muchas filas de DimCustomer, lo cual descarta la regla de CustomerID único.",
+              "Bidireccional — una segunda dirección de filtro añade ambigüedad y coste de consulta; la guía de Microsoft es minimizar las relaciones bidireccionales."
+            ]
+          },
+          {
+            "d": "Responda a la cardinalidad en la dirección que indica la pregunta. De Fact a dimension es muchos a uno; 1:1 y m:n ambos cuestan rendimiento.",
+            "c": [
+              "Uno a muchos — esa es la misma relación descrita desde DimProduct hacia FactSales, no desde FactSales.",
+              "Uno a uno — imposible aquí: muchas filas de ventas comparten la misma clave de producto.",
+              "Muchos a muchos — necesita una tabla puente y cuesta el rendimiento de la consulta; un esquema estrella no lo necesita."
+            ]
+          },
+          {
+            "d": "Crear la relación inactiva es solo la mitad de la solución; las medidas USERELATIONSHIP son la otra mitad.",
+            "c": [
+              "Sí — las relaciones por sí solas dejan sin ruta de filtro usable dos de las tres claves de fecha, por lo que no se cumple el objetivo."
+            ]
+          },
+          {
+            "d": "Necesita una medida USERELATIONSHIP por cada clave de fecha que deba analizar, y cada una debe nombrar la relación inactiva de esa clave.",
+            "c": [
+              "Sí — solo sería analizable una clave de fecha, por lo que no se cumple el requisito de las tres."
+            ]
+          },
+          {
+            "d": "Las fechas con roles múltiples pueden resolverse de dos formas: tablas de fecha separadas (calculadas o referenciadas) con una relación activa cada una, o una tabla de fecha con relaciones inactivas más medidas USERELATIONSHIP. Ambas cumplen el objetivo; elija según la solución que describa.",
+            "c": [
+              "No — el límite de una relación activa por par de tablas se aplica por par de tablas; con tres tablas de fecha separadas no hay ambigüedad, y las tablas calculadas son copias legítimas de la dimensión de fecha."
+            ]
+          },
+          {
+            "d": "Una tabla de fecha, relación activa para la fecha principal, relación inactiva para la fecha secundaria y USERELATIONSHIP dentro de las medidas que necesitan fechas con roles múltiples.",
+            "c": [
+              "Auto Date/Time sin una tabla de fecha — Power BI genera una tabla de fecha oculta por columna de fecha, lo que infla el modelo y no deja una tabla de fecha compartida para filtrar.",
+              "duplicar la consulta de Date — una copia completa segunda de la tabla y una segunda consulta contra la fuente.",
+              "consulta de referencia — una segunda tabla de fecha cargada y una segunda ejecución de consulta; solo se comparte la definición de la consulta."
+            ]
+          },
+          {
+            "d": "Una tabla de fecha, una relación activa para la fecha principal y una relación inactiva para la fecha secundaria, cambiada por medida con USERELATIONSHIP.",
+            "c": [
+              "columnas trimestre/mes — añade columnas de fecha a la tabla de hechos, por lo que no hay una dimensión de fecha compartida para filtrar mes de pedido y mes de envío independientemente.",
+              "Auto date/time — crea una tabla de fecha oculta por columna de fecha, lo que agranda el modelo y contradice minimizar el tamaño del conjunto de datos.",
+              "columnas de fecha DAX — más columnas calculadas en la tabla de hechos en lugar de una tabla de fecha reutilizable, y el paso Source no puede ejecutar DAX."
+            ]
+          }
         ]
       },
       "report_interactions": {
-        "rules": [
-          "Para que una segmentación filtre todo excepto un objeto visual, sincronice la segmentación entre páginas y desactive su interacción solo con ese objeto visual.",
-          "Analizar en Excel en un modelo semántico compartido = permiso de Compilación.",
-          "Panel interactivo desde una página de informe = anclar como página en vivo.",
-          "Con RLS basado en grupos, un cambio de región = actualizar el grupo de AAD del usuario; no vuelva a editar las reglas de rol.",
-          "Las interacciones se configuran seleccionando el objeto visual de origen y eligiendo el comportamiento del destino (Filtrar/Resaltar/Ninguno).",
-          "Distribución de solo visualización = publicar una aplicación y conceder acceso a la aplicación; la pertenencia al área de trabajo = derechos de edición."
+        "groups": [
+          {
+            "d": "Prueba como rol con la cuenta de usuario específica reproduce exactamente lo que esa persona ve.",
+            "c": [
+              "Prueba como rol Ventas: muestra el rol en general, no el resultado del filtro dinámico de ese usuario.",
+              "Abrir en Escritorio: no aplica la membresía RLS del servicio.",
+              "Filtrar datos del informe: modifica el informe, no muestra lo que el usuario ve realmente."
+            ]
+          },
+          {
+            "d": "Para que un rebanador filtre todo excepto un visual, sincroniza el rebanador entre páginas y desactiva su interacción solo con ese visual.",
+            "c": [
+              "Editar las interacciones de la visualización KPI: cambias el efecto del rebanador, no las interacciones propias del KPI.",
+              "Configurar un filtro a nivel de página: un filtro de página solo afecta una página, no todo el informe.",
+              "Configurar un filtro a nivel de informe: un filtro a nivel de informe también filtraría el KPI, que debe excluirse."
+            ]
+          },
+          {
+            "d": "Analizar en Excel sobre un modelo semántico compartido = Construir permisos.",
+            "c": [
+              "Rol RLS: restringe qué filas, no concede acceso a Excel.",
+              "Libro de Excel: un libro conectado aún necesita el permiso subyacente.",
+              "Permisos de escritura: más de lo necesario; Construir es el privilegio mínimo."
+            ]
+          },
+          {
+            "d": "Tablero interactivo desde una página de informe = anclar como página en vivo.",
+            "c": [
+              "Anclar cada gráfico como ficha: las fichas separadas pierden la interacción entre gráficos.",
+              "Editar interacciones: cambia el comportamiento del informe, no añade a un tablero.",
+              "Anclar como archivo: una imagen estática, sin interactividad."
+            ]
+          },
+          {
+            "d": "Con RLS basado en grupos, un cambio de región = actualizar el grupo AAD del usuario; no editar las reglas de rol.",
+            "c": [
+              "editar RLS en Escritorio: las reglas de rol no cambian; solo se modifica la membresía.",
+              "cambiar tipo de licencia: la licencia no controla las filas RLS.",
+              "gestionar permisos del modelo semántico: controla el acceso al conjunto de datos, no qué filas muestra RLS."
+            ]
+          },
+          {
+            "d": "Las interacciones se configuran seleccionando el visual de origen y eligiendo el comportamiento del destino (Filtrar/Resaltar/Ninguno).",
+            "c": [
+              "establecer dona en Ninguno — detiene que la dona reaccione de ninguna manera.",
+              "seleccionar dona, establecer gráfico de columnas en Filtrar — controla el efecto de la dona sobre el gráfico de columnas (dirección incorrecta).",
+              "seleccionar dona, establecer gráfico de columnas en Ninguno — dirección incorrecta y desactiva la reacción."
+            ]
+          },
+          {
+            "d": "Distribución solo lectura = publicar una aplicación y conceder acceso a la aplicación; pertenencia al espacio de trabajo = derechos de edición.",
+            "c": [
+              "añadir como miembros del espacio de trabajo — concede derechos de edición del informe.",
+              "publicar en un espacio de trabajo diferente — sigue siendo un espacio de trabajo, no concede acceso solo de lectura a la aplicación.",
+              "añadir como miembros del espacio de trabajo existente — concede derechos de edición, violando la restricción de diseño."
+            ]
+          },
+          {
+            "d": "Múltiples pertenencias a roles RLS son aditivas — piense en UNION de filas visibles, no intersección.",
+            "c": [
+              "Error — múltiples pertenencias a roles RLS nunca generan error; los filtros simplemente se combinan.",
+              "Solo Kentucky — ese es el filtro solo del Role1 e ignora el filtro de año del Role2.",
+              "Kentucky Y 2020 — los roles se unen (OR), no se interseccionan (AND)."
+            ]
+          },
+          {
+            "d": "Múltiples roles RLS dan la UNION (OR) de filas visibles, nunca la intersección.",
+            "c": [
+              "Kentucky Y 2020 — eso es una intersección; los filtros de los roles no se combinan con AND.",
+              "Solo Kentucky — ignora Role2 y su filtro de año por completo.",
+              "Error — las múltiples pertenencias a roles son compatibles y nunca fallan."
+            ]
+          },
+          {
+            "d": "Varios roles → OR (unión). Varios filtros dentro de un solo rol → AND.",
+            "c": [
+              "Error — los roles nunca colisionan en un error; los filtros se combinan con OR.",
+              "Solo Kentucky — eso elimina la contribución de Role2, es decir, trata los roles como si solo aplicara uno.",
+              "Kentucky Y 2020 — la trampa clásica: AND es lo que obtiene de dos filtros dentro de un rol, no de dos roles."
+            ]
+          },
+          {
+            "d": "Sincronizar rebanadores solo entre las páginas que deben compartir un filtro; las páginas que se excluyen de la sincronización mantienen su propia selección.",
+            "c": [
+              "ocultar en Page2 — la invisibilidad no impide que un filtro viaje entre páginas.",
+              "interacciones — las interacciones deciden cómo un rebanador filtra los visuales en la misma página, no entre páginas.",
+              "habilitar la visibilidad — mostrar un rebanador no es lo mismo que compartir su selección."
+            ]
+          },
+          {
+            "d": "Report Server es la biblioteca de visuales en la nube sin los visuales impulsados por scripts (R y Python); cualquier cosa exótica debe probarse en la compilación del servidor antes de prometerla.",
+            "c": [
+              "Visuales R — Power BI Report Server no tiene soporte para visuales R; el servidor no ejecuta scripts R para renderizar un visual.",
+              "Migas de pan — una miga de pan es un elemento de navegación dentro del camino de perforación de un visual, no una visualización que se pueda añadir a un informe."
+            ]
+          },
+          {
+            "d": "Selección de rebanador que sigue al usuario entre páginas = Rebanadores sincronizados; las páginas que marcas son el ámbito, por lo que una página sin tocar permanece independiente.",
+            "c": [
+              "Filtros a nivel de página — un filtro de página solo se aplica a su propia página; no transporta la selección del usuario de una página a otra.",
+              "Mueve los rebanadores a la página 1 — un rebanador solo filtra la página en la que reside, por lo que las páginas 2 y 3 perderían completamente su control de País.",
+              "Filtro a nivel de informe — un filtro de informe se aplica a cada página, incluida la página 4, lo cual es exactamente lo que no debe ocurrir."
+            ]
+          }
         ]
       },
       "report_design": {
-        "rules": [
-          "Apariencia del panel = tema del panel; apariencia del informe = tema del informe.",
-          "Orden de lectura lógico para accesibilidad = orden de tabulación en el panel de selección.",
-          "Para umbrales fijos de \"si valor ≥ X usa este color\", use Reglas; Escala de color es para degradados.",
-          "Para texto alternativo accesible y siempre actual, vincule el texto alternativo a una medida de DAX mediante formato condicional.",
-          "Barras de datos = la longitud codifica la magnitud + \"mostrar solo barra\" oculta el valor.",
-          "Cambios visuales por usuario = habilite Personalizar objetos visuales."
+        "groups": [
+          {
+            "d": "Para accesibilidad para personas con daltonismo, empareja el color con una pista no basada en color (forma/icono/texto).",
+            "c": [
+              "Texto alternativo que enumera valores — describe todo el visual, no el estado por fila.",
+              "fondos rojo/amarillo/verde — aún depende solo del color.",
+              "Mueve los iconos al tooltip — oculta la pista de estado detrás del desplazamiento del ratón."
+            ]
+          },
+          {
+            "d": "Apariencia del panel de control = tema del panel de control; apariencia del informe = tema del informe.",
+            "c": [
+              "Archivo CSS personalizado — no es compatible con paneles de control.",
+              "Editar los detalles de cada ficha — cambia el título/subtítulo individual de la ficha, no el aspecto general.",
+              "Cambiar el tema del informe — afecta al informe, no al lienzo del panel de control."
+            ]
+          },
+          {
+            "d": "Orden de lectura lógico para accesibilidad = orden de pestañas en el panel de selección.",
+            "c": [
+              "Orden de marcadores — el orden en que aparecen los marcadores, no la navegación del contenido.",
+              "Orden de capas — apilamiento frontal/posterior, no secuencia de lectura.",
+              "Posición X — colocación horizontal, no orden de navegación."
+            ]
+          },
+          {
+            "d": "Mueva un visual cambiando su posición; el orden de capas solo cambia qué visual está al frente.",
+            "c": [
+              "el orden de las capas — controla el apilamiento frontal/posterior, no dónde se sitúa el visual.",
+              "el relleno — espaciado interior dentro del visual, no su ubicación.",
+              "el orden de las pestañas — orden de enfoque por teclado, no colocación en el lienzo."
+            ]
+          },
+          {
+            "d": "Para umbrales fijos \"si valor ≥ X use este color\", use Reglas; la escala de colores es para gradientes.",
+            "c": [
+              "Escala de colores — un gradiente continuo a lo largo de un rango, no colores exactos por umbral.",
+              "Valor del campo — toma un color del valor de otro campo, no de un umbral numérico."
+            ]
+          },
+          {
+            "d": "Para mostrar una imagen desde una columna URL, establezca la categoría de datos de la columna en URL de imagen.",
+            "c": [
+              "Tipo de datos binario — almacena blobs de imagen crudos, no renderiza la imagen de una URL.",
+              "Categoría URL web — convierte el valor en un enlace clicable, no en una imagen mostrada.",
+              "Iconos URL — añade un icono de enlace, no la imagen misma."
+            ]
+          },
+          {
+            "d": "Para texto alternativo siempre actualizable y accesible, vincule el texto alternativo a una medida DAX mediante formato condicional.",
+            "c": [
+              "Añada el valor al texto del título del gráfico — un título no es texto alternativo leído por lectores de pantalla.",
+              "Convierta la tarjeta en una caja de texto — una caja de texto no es texto alternativo de visual y pierde el comportamiento de la tarjeta.",
+              "Rellene el texto alternativo con un valor estático — se vuelve obsoleto tan pronto como se actualiza el valor."
+            ]
+          },
+          {
+            "d": "Barras de datos = longitud codifica magnitud + \"mostrar solo barra\" oculta el valor.",
+            "c": [
+              "color de fondo — una escala de colores no oculta el número ni da una pista precisa de magnitud.",
+              "color de fuente — aún muestra el texto y codifica la magnitud con menos claridad.",
+              "iconos — los conjuntos de iconos no pueden mostrar un formato distinto para cada valor ni ocultar los números."
+            ]
+          },
+          {
+            "d": "Cambios visuales por usuario = habilitar Personalizar visualizaciones.",
+            "c": [
+              "Perspectiva — controla qué objetos del modelo son visibles, no el tipo de visualización.",
+              "Modo de enfoque — agranda una visualización; no cambia su tipo.",
+              "Encabezado moderno — solo estilo, sin cambio de tipo."
+            ]
+          },
+          {
+            "d": "Un campo se convierte en un enlace estableciendo su Categoría de datos en URL web (luego habilitar iconos de URL en la tabla).",
+            "c": [
+              "Etiquetas de jerarquía integradas — una opción de visualización de etiquetas de jerarquía, no hipervínculos.",
+              "Iconos de URL — un interruptor de tabla para mostrar iconos; solo funciona después de establecer la categoría.",
+              "Formato condicional — colorea celdas según reglas, sin navegación."
+            ]
+          },
+          {
+            "d": "Orden teclado/lector de pantalla = orden de pestañas (Panel de selección); posición y capa no controlan el enfoque.",
+            "c": [
+              "Posición X — colocación horizontal, no el orden de enfoque.",
+              "orden de capas — apilamiento z-order, no navegación.",
+              "orden de marcadores — orden de los marcadores guardados, no el enfoque."
+            ]
+          },
+          {
+            "d": "Para pantallas no estándar, establezca un ancho/alto de lienzo personalizado; la imagen de fondo y los paneles no redimensionan la página.",
+            "c": [
+              "Personalizar visualizaciones — permite a los usuarios cambiar las visualizaciones, no el tamaño de la página.",
+              "habilitar Panel Páginas — añade navegación cromada, reduciendo el área de contenido.",
+              "Ajuste de imagen (fondo) — ajusta una imagen de fondo, no la página."
+            ]
+          },
+          {
+            "d": "Texto alternativo = lo que leen en voz alta los lectores de pantalla; orden de pestañas = secuencia de enfoque.",
+            "c": [
+              "orden de pestañas — secuencia de enfoque, no el resumen.",
+              "formatado condicional — reglas de color, no texto accesible.",
+              "orden de capas — orden de apilamiento, no accesibilidad."
+            ]
+          },
+          {
+            "d": "Exportar datos es una configuración por informe (Escritorio o servicio), no un permiso de modelo ni una configuración a nivel de inquilino.",
+            "c": [
+              "Configuraciones de carga de datos — gobiernan la carga de datos, no la exportación visual.",
+              "Permisos del modelo semántico — los permisos del modelo controlan la construcción/acceso, no la exportación a nivel de informe."
+            ]
+          },
+          {
+            "d": "Fondo = el área fuera de la página del informe; fondo del lienzo = el área de la página misma — dos configuraciones de color distintas.",
+            "c": [
+              "Solo fondo — deja sin cambiar el fondo del lienzo.",
+              "Solo lienzo — deja sin cambiar el fondo.",
+              "Imagen de fondo — las preocupaciones de formato del exhibit son colores, no una imagen."
+            ]
+          },
+          {
+            "d": "Accesibilidad para lectores de pantalla en Power BI = texto alternativo en cada visual significativo más un orden de pestañas deliberado en cada página.",
+            "c": [
+              "fuentes consistentes — una elección de consistencia cosmética; el texto ordinario se anuncia como texto, por lo que nada cambia para el lector de pantalla.",
+              "colores consistentes — el color es invisible para un lector de pantalla y no puede transmitir significado a uno.",
+              "Eje de reproducción — un control de animación que reproduce un campo; no añade nada que pueda usar un lector de pantalla y puede ocultar valores detrás de la reproducción."
+            ]
+          },
+          {
+            "d": "Impresión lista, múltiples páginas, renderizado Office/PDF = informe paginado; informe interactivo y panel son primero para la pantalla.",
+            "c": [
+              "aplicación plantilla — una aplicación empaquetada de informes y paneles que instalas; su propio diseño está orientado a la pantalla.",
+              "panel — una sola pantalla de azulejos dimensionados para un monitor, sin renderizado de Word o PowerPoint.",
+              "informe interactivo — construido para exploración en pantalla; no tiene estructura de página ni exportación a Word o PowerPoint."
+            ]
+          },
+          {
+            "d": "Las propiedades de accesibilidad dinámicas (texto alternativo, títulos, descripciones de elementos) están conectadas con el formato condicional a una medida DAX que devuelve texto.",
+            "c": [
+              "cuadro de texto — un objeto estático separado; no es la descripción de la tarjeta y no se actualiza por sí mismo.",
+              "título del gráfico — un título no se anuncia como la descripción del visual, y un título escrito es una cadena estática de todos modos."
+            ]
+          },
+          {
+            "d": "Cuando el requisito empareja \"un formato distinto por valor\" con \"ocultar el número\", los iconos con una configuración solo de icono son la opción adecuada; los degradados como las barras de datos muestran magnitud, no categorías.",
+            "c": [
+              "color de fuente — el número permanece visible, y 20 colores de fuente no se distinguen fiablemente entre sí.",
+              "barras de datos — un gradiente de magnitud, no un formato distinto por valor, y el número sigue mostrándose junto a él.",
+              "color de fondo — no se pueden distinguir 20 colores de fondo, y ocultar el número requiere un paso adicional (coincidir con el color de fuente), por lo que requiere más esfuerzo."
+            ]
+          },
+          {
+            "d": "Para hacer que el texto de la etiqueta sea clicable, utilice formato condicional con Web URL en la columna de etiquetas y apunte a la columna de URL.",
+            "c": [
+              "categorías de datos — marcar una columna como Web URL convierte esa columna en el enlace; no puede hacer que WebsiteName sea el texto del enlace apuntando a otro campo.",
+              "etiquetas de jerarquía en línea — una opción de visualización que repite nombres de niveles junto a valores en una jerarquía; no relacionado con hipervínculos.",
+              "iconos de URL — el icono mostrado junto a un campo en la lista de campos, solo en la interfaz del editor; un icono en el visual no es un hipervínculo funcional."
+            ]
+          },
+          {
+            "d": "Los temas de panel de control se aplican en la capa del panel de control; fije con Use destination theme para que las baldosas coincidan con el panel de control mientras los informes mantienen sus propias paletas.",
+            "c": [
+              "subir una instantánea — una baldosa de imagen estática; no aplica ningún tema y nunca se actualiza.",
+              "flujo de baldosa — cambia el tamaño y la disposición de las baldosas, no los colores.",
+              "modo oscuro del navegador — una preferencia del lado del visualizador; cada otro visualizador sigue viendo el panel de control claro."
+            ]
+          },
+          {
+            "d": "Una columna numérica soltada en un visual se agrega automáticamente (Sum por defecto). Para ver cada fila de origen, establezca la agregación de la columna en Don't summarize.",
+            "c": [
+              "Agregación predeterminada en Region — Region es texto, por lo que su agregación es \"Don't summarize\"; agrupa en lugar de agregar.",
+              "Categoría de datos de Ventas — la categoría de datos cambia cómo se usa o formatea un campo (dirección, URL y así sucesivamente), no si se agrega.",
+              "Categoría de datos de Region — igual: una etiqueta de categoría no agrupa ni agrega nada."
+            ]
+          }
         ]
       },
       "data_profiling_cleaning": {
-        "rules": [
-          "Calidad de columna = porcentajes de válido / error / vacío para cada columna.",
-          "Las inconsistencias de mayúsculas/minúsculas necesitan normalización explícita (por ejemplo, Trim/UPPER), no conversión de tipo implícita.",
-          "Para comprobar cada valor distinto, use Column profile; habilite la generación de perfiles en todo el conjunto de datos o solo se muestrean las primeras 1000 filas.",
-          "Perfile antes de corregir: inspeccione primero la calidad de los datos, luego decida la transformación.",
-          "Para permitir que los usuarios creen listas de Excel a partir de un informe, permita la exportación de datos en la configuración del informe; el resto de la configuración solo cambia la interacción o la colaboración.",
-          "Distinct cuenta los valores diferentes, Unique cuenta los valores que aparecen una vez; Column distribution y Column profile muestran ambos, Column quality no."
+        "groups": [
+          {
+            "d": "Calidad de columna = porcentajes de válido/error/vacío para cada columna.",
+            "c": [
+              "Mostrar espacio en blanco — revela caracteres de espacio, no el % vacío.",
+              "Perfil de columna — estadísticas detalladas para una columna seleccionada.",
+              "Distribución de columna — conteos distintos/únicos, no % vacío."
+            ]
+          },
+          {
+            "d": "Convertir DateTime a Date elimina la hora: no lo haga cuando se analiza la hora del día.",
+            "c": [
+              "Sí — el tipo Date elimina el componente de tiempo necesario para el análisis horario."
+            ]
+          },
+          {
+            "d": "Las inconsistencias de mayúsculas/minúsculas requieren normalización explícita (por ejemplo, Trim/UPPER), no conversión implícita de tipos.",
+            "c": [
+              "Sí — incorrecto: la conversión implícita no reconcilia las diferencias de mayúsculas en una fuente sensible a mayúsculas."
+            ]
+          },
+          {
+            "d": "Un cambio propuesto \"cumple el objetivo\" solo si realmente entrega el requisito de análisis declarado.",
+            "c": [
+              "Sí — incorrecto: combinar dos columnas de identificadores no produce un análisis de hora/día y elimina las columnas originales."
+            ]
+          },
+          {
+            "d": "Para verificar cada valor distinto, use Column profile; active la perfilación sobre todo el conjunto de datos o se muestrean solo las primeras 1.000 filas.",
+            "c": [
+              "Abra Advanced Editor — edita código M, no inspecciona valores.",
+              "Seleccione Column quality — muestra porcentajes válidos/error/vacío, no qué regiones existen.",
+              "Seleccione Column distribution — solo cuenta distintos/únicos, no los nombres de las regiones."
+            ]
+          },
+          {
+            "d": "Perfile antes de corregir: inspeccione la calidad de los datos primero y luego decida la transformación.",
+            "c": [
+              "Column distribution — solo cuenta distintos/únicos, menos diagnóstico que un perfil completo.",
+              "filtro number — filtra filas antes de haber comprendido el problema.",
+              "reemplazar negativos con 0 — transforma datos antes de diagnosticar."
+            ]
+          },
+          {
+            "d": "Divida datetime en Date y Time cuando necesite un análisis independiente del día del año y la hora.",
+            "c": [
+              "No — el split sí cumple el objetivo: produce columnas Date (día del año) y Time (hora) para el análisis."
+            ]
+          },
+          {
+            "d": "Para permitir que los usuarios creen listas de Excel desde un informe, active la exportación de datos en la configuración del informe; las demás configuraciones solo cambian la interacción o la colaboración.",
+            "c": [
+              "guardado de filtros — controla si los usuarios pueden persistir selecciones de filtro en el informe; no tiene nada que ver con mover datos hacia fuera.",
+              "comentarios — añade notas de colaboración al informe; no exporta nada.",
+              "interacción predeterminada — el resaltado cruzado versus el filtrado cruzado cambia el comportamiento dentro de la página, no la portabilidad de datos.",
+              "panel de filtros — modifica dónde y cómo se exponen los filtros; la exportación permanece desactivada."
+            ]
+          },
+          {
+            "d": "Distinct cuenta los valores diferentes, Unique cuenta los valores que aparecen una vez; Column distribution y Column profile ambos los muestran, Column quality no lo hace.",
+            "c": [
+              "Mostrar espacios en blanco — renderiza los espacios como símbolos visibles; sin conteos.",
+              "Column quality — muestra los porcentajes de válido, error y vacío, no distintos versus único.",
+              "Monospaced — un interruptor de fuente para la cuadrícula de previsualización."
+            ]
+          }
         ]
       },
       "analytics_features": {
-        "rules": [
-          "\"¿Qué impacta/afecta a esta métrica?\" → visual de key influencers.",
-          "Narrativa inteligente = información de texto escrita automáticamente que responde a las selecciones; key influencers = explica los impulsores de un valor.",
-          "\"¿Qué factores impulsan, explican o afectan a esta métrica?\" = Key influencers; su hermano el árbol de descomposición sirve para profundizar en los contribuyentes que descubre.",
-          "Los objetos visuales R en el servicio de Power BI toman como máximo 150.000 filas (250 MB); agregue o filtre antes de pasar datos a uno.",
-          "La sensibilidad es el equilibrio entre anomalías perdidas (demasiado baja) y una pantalla llena de falsas alarmas (demasiado alta).",
-          "La narrativa inteligente es el objeto visual de escritura automática, y sigue las selecciones de filtrado cruzado, por lo que explica la página mientras el usuario explora."
+        "groups": [
+          {
+            "d": "\"¿Qué impacta/afecta a esta métrica?\" → visual de influenciadores clave.",
+            "c": [
+              "árbol de descomposición — profundiza en dimensiones ad-hoc, no clasifica impulsores.",
+              "Q&A — consulta con lenguaje natural, no análisis de impulsores.",
+              "smart narrative — resumen de texto automático, no clasificación de impulsores."
+            ]
+          },
+          {
+            "d": "Ad-hoc drill-down a través de dimensiones = árbol de descomposición.",
+            "c": [
+              "Q & A — consulta con lenguaje natural, no exploración de profundización.",
+              "smart narrative — resumen de texto generado automáticamente, no exploración interactiva.",
+              "key influencers — explica qué impulsa una métrica, no exploración general."
+            ]
+          },
+          {
+            "d": "El Q&A con lenguaje natural es una propiedad del modelo semántico; configúrelo en la configuración de Q&A y Cortana.",
+            "c": [
+              "Featured Q&A Questions — preguntas sugeridas predefinidas, no descubrimiento de informes.",
+              "Page Information — afecta nombres de página/detalles al pasar el cursor, no Q&A.",
+              "Language Settings (workspace) — cambia el idioma, no el comportamiento de Q&A."
+            ]
+          },
+          {
+            "d": "Smart narrative = insights de texto escritos automáticamente que responden a selecciones; key influencers = explica los impulsores de un valor.",
+            "c": [
+              "key influencers — explica qué impulsa una métrica, no un resumen de tendencias.",
+              "decomposition tree — profundización interactiva, no texto automático.",
+              "Q & A — una caja de preguntas en lenguaje natural, no un resumen automático."
+            ]
+          },
+          {
+            "d": "La salida de Influencias clave se lee como \"<segmento> es <n unidades> más/alto que el promedio\"; elige la opción que reformula esa línea exacta.",
+            "c": [
+              "Boise 20.37% — indica un segmento diferente y un porcentaje, no la diferencia en unidades reportada.",
+              "La Categoría de producto influye positivamente — demasiado genérico; el visual lista segmentos específicos con efectos numéricos.",
+              "Cork cantidades menores — no es el resultado del segmento que el informe muestra para el influenciador."
+            ]
+          },
+          {
+            "d": "\"¿Qué factores impulsan, explican o afectan esta métrica\" = Influencias clave; su hermano gemelo Árbol de descomposición es para profundizar en los contribuyentes que revela.",
+            "c": [
+              "línea y columna agrupada — compara dos medidas a lo largo de un eje; muestra una tendencia pero nunca clasifica qué atributos impulsan la métrica.",
+              "Q&A — una caja de preguntas en lenguaje natural que devuelve algún visual; no explica por sí mismo los impulsores.",
+              "diagrama embudo — muestra la caída entre etapas secuenciales y no tiene concepto de factores influyentes."
+            ]
+          },
+          {
+            "d": "Los visuales R en el servicio Power BI admiten como máximo 150.000 filas (250 MB); agrega o filtra antes de pasar los datos a uno.",
+            "c": [
+              "versión R incorrecta — una coincidencia de versión rompe o cambia la renderización; no mantiene silenciosamente un subconjunto consistente de filas.",
+              "fuente SQL Server — el motor de origen no trunca las filas pasadas a un visual.",
+              "deduplicado — CustomerID es único por fila, por lo que un paso de deduplicación eliminaría nada."
+            ]
+          },
+          {
+            "d": "Sensibilidad es la perilla entre anomalías faltantes (demasiado baja) y una pantalla llena de falsas alarmas (demasiado alta).",
+            "c": [
+              "valores secundarios — añade una segunda serie, mientras que el algoritmo mantiene el mismo umbral.",
+              "transparencia de rango — solo desvanece la sombra del rango esperado.",
+              "campo de leyenda — divide la línea en más series, cambiando la imagen en lugar del umbral."
+            ]
+          },
+          {
+            "d": "Smart narrative es el visual de escritura automática y sigue las selecciones de filtrado cruzado, por lo que explica la página mientras el usuario explora.",
+            "c": [
+              "influencias clave — clasifica los factores detrás de una métrica; no escribe un resumen de página.",
+              "árbol de descomposición — un visual de profundización ad-hoc sin texto generado.",
+              "Preguntas y respuestas — el usuario debe escribir una pregunta; no se resume nada por sí mismo."
+            ]
+          },
+          {
+            "d": "Un pronóstico extiende la serie hacia periodos futuros con una banda de confianza; una línea de tendencia solo ajusta puntos existentes, y una línea de promedio es plana.",
+            "c": [
+              "una medida — suministra valores al visual en lugar de añadir un superposición analítica.",
+              "línea de tendencia — una línea de mejor ajuste a través de los puntos existentes; no añade periodos futuros.",
+              "Línea de promedio — una única línea horizontal de referencia plana."
+            ]
+          },
+          {
+            "d": "Cuando el modelo reside fuera de Power BI (conexión en vivo a SSAS/AAS), las características lingüísticas como Preguntas y respuestas se habilitan en el servicio para el modelo semántico, no en Desktop.",
+            "c": [
+              "Sinónimos en Desktop — los sinónimos y preguntas sugeridas se crean en el modelo en Power BI Desktop, lo cual un conjunto de datos conectado en vivo no carga para editar.",
+              "Visual de Preguntas y respuestas en el informe — añadir el visual no habilita Preguntas y respuestas para el conjunto de datos; primero debe activarse Preguntas y respuestas para el modelo semántico.",
+              "Puerta de enlace empresarial — una puerta de enlace solo proporciona conectividad de red al origen; no activa Preguntas y respuestas."
+            ]
+          }
         ]
       },
       "connectors_parameters": {
-        "rules": [
-          "Vistas de Azure DevOps Analytics → conector de fuente OData.",
-          "Los parámetros se referencian en los pasos de origen de Power Query, no a través de objetos visuales de informes.",
-          "Un error de actualización \"No se encontró la columna 'X'\" significa que el esquema de origen cambió (columna renombrada/eliminada).",
-          "Cuando un archivo de origen se mueve, actualice la ruta de origen de datos en Power BI para que la actualización lea la nueva ubicación.",
-          "La actualización programada de un origen local requiere primero una puerta de enlace de datos local.",
-          "No hay conector nativo → use ODBC con el controlador del origen."
+        "groups": [
+          {
+            "d": "Vistas de Azure DevOps Analytics → conector de fuente OData.",
+            "c": [
+              "Consultas OData — no es un nombre de conector de Power BI.",
+              "Azure DevOps (solo Boards) — datos de Boards, no vistas de Analytics.",
+              "Azure DevOps Server (solo Boards) — tableros de servidor local, no Analytics en la nube."
+            ]
+          },
+          {
+            "d": "Los parámetros se hacen referencia en pasos de origen de Power Query, no mediante visuales de informe.",
+            "c": [
+              "Sí — incorrecto: un visual personalizado es un objeto de informe, no una referencia a un parámetro de Power Query."
+            ]
+          },
+          {
+            "d": "Un error de actualización 'Columna 'X' no encontrada' significa que el esquema del origen cambió (columna renombrada o eliminada).",
+            "c": [
+              "conversión de tipo de datos — produce un error de tipo/conversión, no un error de columna faltante.",
+              "nivel de privacidad — bloquea la combinación de fuentes, no reporta una columna faltante.",
+              "archivo de origen movido — causa un error de ruta/acceso, no una columna faltante."
+            ]
+          },
+          {
+            "d": "Cuando un archivo de origen se mueve, actualice la ruta del origen de datos en Power BI para que la actualización lea la nueva ubicación.",
+            "c": [
+              "Modify the permission for R — permissions don't change where the file lives.",
+              "Export a PBIDS file — a connection template; it doesn't update the report's path.",
+              "Clear the permissions of File1 — clears credentials, not the moved path."
+            ]
+          },
+          {
+            "d": "Scheduled refresh of an on-premises source requires an on-premises data gateway first.",
+            "c": [
+              "Upload to workspace — one-time copy, not a recurring on-prem refresh path.",
+              "Subscription — emails a snapshot; doesn't refresh the data.",
+              "Edit credentials — can't connect until the gateway exists."
+            ]
+          },
+          {
+            "d": "No native connector → use ODBC with the source's driver.",
+            "c": [
+              "SQL Server — targets a different database platform.",
+              "OData — for REST/OData feeds, not a database driver.",
+              "OLE DB — not the standard generic path for a non-Microsoft database.",
+              "SQL Server — speaks the SQL Server protocol only, not Cassandra.",
+              "OLE DB — there is no generic OLE DB provider option to point at an arbitrary database in Get Data.",
+              "OData — for REST/OData services, not a database driver."
+            ]
+          },
+          {
+            "d": "Current, shared, on-prem data → standard on-premises gateway + DirectQuery.",
+            "c": [
+              "Personal + Import — personal mode isn't for shared org use and Import is cached, not current.",
+              "Gateway + Import — Import caches data, so it's not always current.",
+              "Personal + DirectQuery — personal mode doesn't support shared organizational connections."
+            ]
+          },
+          {
+            "d": "To reuse existing measures with minimal effort, connect to the Power BI semantic model (live connection).",
+            "c": [
+              "Excel workbook — points at the raw source and loses the already-built measures.",
+              "Carpeta de SharePoint — igual; tendrías que reconstruir el modelo y las medidas desde cero.",
+              "Flujos de datos de Power BI — los flujos preparan datos; no exponen las medidas de un modelo existente."
+            ]
+          },
+          {
+            "d": "Las fuentes de datos en la nube se actualizan sin gateway; solo las fuentes locales lo necesitan.",
+            "c": [
+              "Actualización de visuales — una acción manual por informe; no es automatizada ni programada.",
+              "Descargar PBIX + actualizar — manual y de alto esfuerzo; no mantiene el informe publicado actualizado.",
+              "Actualización programada con gateway — un gateway es innecesario para fuentes en la nube y añade configuración."
+            ]
+          },
+          {
+            "d": "La parametrización pertenece a la expresión de origen de Power Query: modifícala en Desktop y luego vuelve a publicar el modelo.",
+            "c": [
+              "Establecer valor en el servicio — solo establece el valor de un parámetro que ya existe; Oracle aún no tiene ninguno.",
+              "Parámetros de SQL Server — fuente de datos incorrecta; la conexión a SQL Server ya está parametrizada.",
+              "Modelo sobre un modelo — crea un segundo modelo semántico, lo opuesto a minimizar cambios."
+            ]
+          },
+          {
+            "d": "Los datos de Power Apps, incluido Dataverse for Teams, se consultan con el conector Dataverse.",
+            "c": [
+              "Analítica personal de Teams — métricas de uso personal para Teams en sí mismo, no los registros de la aplicación.",
+              "SQL Server — una aplicación Power Apps de Teams no tiene un punto final SQL.",
+              "Flujos de datos — un artefacto de preparación de datos de Power BI; no contiene los datos de la aplicación."
+            ]
+          },
+          {
+            "d": "Reutilizar un modelo publicado mediante una conexión a conjunto de datos de Power BI cuando los datos y las medidas ya existen.",
+            "c": [
+              "Carpeta de SharePoint — vuelve a importar el archivo Excel y pierde las medidas existentes.",
+              "Flujos de datos — solo tablas preparadas reutilizables; las medidas no vienen con ellas y hay que repetir el trabajo.",
+              "Libro de Excel — reconstruir todo el modelo y cada medida desde cero."
+            ]
+          },
+          {
+            "d": "Azure DevOps en la nube más vistas de análisis = el conector Azure DevOps (solo Boards); la variante Server es para entornos locales.",
+            "c": [
+              "Consultas OData — un estilo de consulta, no una entrada en la lista del conector Obtener datos.",
+              "Azure DevOps Server (Boards only) — la variante de Azure DevOps Server en sitio, no el servicio en la nube.",
+              "OData Feed — alcanza el mismo punto final de Análisis, pero es el conector genérico: usted escribe la URL usted mismo en lugar de seleccionar una vista de Análisis, por lo que no es la respuesta prevista aquí."
+            ]
+          },
+          {
+            "d": "Un archivo de Excel alojado en la nube se actualiza en el servicio solo cuando el conector utiliza una ruta https de OneDrive o SharePoint - Carpeta de trabajo de Excel o carpeta de SharePoint.",
+            "c": [
+              "Web — recupera una página o respuesta de punto final, no las tablas dentro de un libro de trabajo, y no ofrece gestión de rutas de archivo de OneDrive para la actualización.",
+              "Carpeta — el conector de carpeta local o de red; no puede ver una carpeta en la nube de OneDrive.",
+              "Texto/CSV — el tipo de archivo incorrecto para un libro de trabajo."
+            ]
+          },
+          {
+            "d": "Compartir solo una conexión → PBIDS; compartir el informe o el modelo → PBIX, o PBIT para una plantilla.",
+            "c": [
+              "XLSX — una hoja de cálculo; no lleva ninguna conexión de Power BI.",
+              "PBIT — una plantilla de informe que contiene el informe y el modelo, mucho más que una conexión.",
+              "PBIX — el informe completo incluyendo sus datos, no un atajo de conexión."
+            ]
+          },
+          {
+            "d": "Lo que un usuario puede exportar es una configuración de informe (Opciones > Archivo actual > Configuración del informe), no un conjunto de datos o permiso de origen de datos.",
+            "c": [
+              "permisos de conjunto de datos en el servicio — deciden quién puede leer, construir sobre o volver a compartir el modelo, no cuánto de él puede salir del informe.",
+              "Configuraciones de carga de datos — deciden si los datos se importan o se dejan remotos y cuánto se carga, no qué pueden exportar los usuarios.",
+              "permisos de origen de datos — credenciales y niveles de privacidad para conectarse al origen."
+            ]
+          },
+          {
+            "d": "Privado es el nivel de privacidad más restrictivo; es el único que aísla un origen de todos los demás orígenes en la consulta.",
+            "c": [
+              "Ninguno — no se declara ningún nivel de privacidad, por lo que se aplica el comportamiento predeterminado en lugar del aislamiento obligatorio.",
+              "Organizacional — puede combinarse con otros orígenes Organizacional y Privado, por lo que los datos fiscales aún pueden fluir hacia ellos.",
+              "Público — puede combinarse con cualquier origen, convirtiéndolo en el nivel de protección menos disponible."
+            ]
+          },
+          {
+            "d": "SSAS tabular más datos actuales iguala a una conexión en vivo a través del pasarela de datos estándar en sitio; el modo personal solo admite actualización de importación.",
+            "c": [
+              "pasarela con DirectQuery — Power BI alcanza un modelo tabular a través de una conexión en vivo; DirectQuery se elige para fuentes relacionales y de almacén, por lo que este es el modo incorrecto.",
+              "puerta de enlace personal con Connect live: una puerta de enlace en modo personal atiende a un único usuario y Microsoft no documenta soporte para conexiones directas a Analysis Services.",
+              "puerta de enlace personal con DirectQuery: puerta de enlace incorrecta para contenido compartido y modo de conexión incorrecto."
+            ]
+          },
+          {
+            "d": "Una latencia de nivel de minutos significa DirectQuery; conecte con una credencial de base de datos única para que la seguridad a nivel de fila permanezca en el modelo semántico.",
+            "c": [
+              "importar + cuenta Microsoft: importar no puede mantener una latencia de cinco minutos, y una cuenta Microsoft no es una credencial de SQL Server.",
+              "DirectQuery + credenciales del usuario final: cada director necesitaría acceso de lectura directo a la base de datos, lo que elude la seguridad a nivel de fila.",
+              "importar + credencial de base de datos: la credencial es correcta, pero falla el requisito de frescura."
+            ]
+          },
+          {
+            "d": "Para parametrizar, edite el paso Origen de cada consulta existente; añadir otra consulta no las reescribe.",
+            "c": [
+              "Sí — las rutas codificadas en el código permanecen en las consultas originales, por lo que la duplicación objetivo del objetivo permanece intacta."
+            ]
+          },
+          {
+            "d": "Un parámetro de consulta solo tiene sentido una vez que el paso Origen lo referencia; a partir de entonces, un cambio se propaga a cada consulta que lo utiliza.",
+            "c": [
+              "No — las rutas codificadas en el código han desaparecido de los pasos Origen, que es el objetivo; no fue necesario nada más."
+            ]
+          },
+          {
+            "d": "Fresco una vez al día + interacción rápida + modelo pequeño = Importar con actualización programada. Acuda a DirectQuery solo cuando la latencia declarada esté en minutos.",
+            "c": [
+              "DirectQuery: cada visual envía una consulta a Azure SQL, por lo que la interacción es tan lenta como el origen y no se cumple ningún objetivo de tamaño o velocidad.",
+              "Conexión directa: la conexión directa existe para modelos tabulares de SSAS/AAS o un conjunto de datos ya publicado; los orígenes aquí son Azure SQL y una hoja de cálculo de SharePoint, por lo que no hay modelo al que conectar directamente.",
+              "Composita: mezclar DirectQuery e Importar añade modos y complejidad sin ningún requisito que lo solicite; Importar solo es más simple y pequeño."
+            ]
+          },
+          {
+            "d": "SSAS tabular o multidimensional = Conecte directamente a través de la puerta de enlace de datos en el centro de datos. Importar y DirectQuery pertenecen a fuentes relacionales y otras.",
+            "c": [
+              "Modo Importar: Importar hace una copia en caché, por lo que el servicio ve los datos solo según la última actualización, no los datos actuales.",
+              "DirectQuery: DirectQuery es para fuentes relacionales; un modelo tabular de SSAS se conecta directamente, no se consulta como una fuente DirectQuery.",
+              "Puerta de enlace en modo personal con DirectQuery: una puerta de enlace personal atiende a un único autor y no es la puerta de enlace empresarial compartida que requiere una conexión directa a SSAS en el servicio."
+            ]
+          },
+          {
+            "d": "Si el mismo modelo debe volver a apuntar a otro servidor después de publicarlo, es un parámetro, editado bajo los ajustes del modelo semántico en el servicio.",
+            "c": [
+              "Archivo JSON de nombres de servidores: no hay mecanismo que lea el archivo para elegir una conexión; el conjunto de datos seguiría vinculado a un solo servidor.",
+              "Una consulta por servidor con tablas ocultas: los tres servidores siguen estando en el modelo y no puedes cambiar desde cuál de ellos lee un visual en el servicio.",
+              "Nivel de privacidad más ReemplazarValor: esto sustituye texto dentro de los valores; no cambia el servidor en la conexión."
+            ]
+          },
+          {
+            "d": "Un modelo publicado que lee datos locales necesita el pasarela de datos empresarial y una fuente de datos configurada, ya sea DirectQuery o Importación.",
+            "c": [
+              "Solo credenciales del conjunto de datos: las credenciales no crean un camino de red; sin una pasarela, el servicio aún no puede alcanzar el servidor.",
+              "Pasarela en modo personal y republicar: una pasarela personal atiende a un único autor y la republicación no resuelve la conectividad local para el servicio.",
+              "ExpressRoute: se trata de un enlace privado para redes virtuales de Azure, no de una forma para que Power BI alcance un SQL Server local."
+            ]
+          },
+          {
+            "d": "Crear permisos en un modelo semántico te permite crear nuevos informes a partir de él. No necesitas un rol en el espacio de trabajo donde se encuentra el modelo.",
+            "c": [
+              "Flujo de datos con DirectQuery al conjunto de datos: un flujo de datos es su propio pipeline de ingestión; no se conecta a un modelo semántico.",
+              "Fuente de datos Dataverse: un producto completamente diferente, no el conjunto de datos publicado en BI Data."
+            ]
+          },
+          {
+            "d": "Las columnas de relación deben compartir un tipo de datos: una clave de texto unida a una clave de número entero no encuentra coincidencias y no propaga ningún filtro.",
+            "c": [
+              "Medida Suma: una medida es un agregado, no una clave; no crea ninguna relación y no corrige ninguna incompatibilidad de tipo de datos.",
+              "sales_id a Texto: sales_id es la clave de Ventas; convertirlo a texto ni une Región a Ventas ni corrige el tipo de clave de región.",
+              "region_id a Decimal: decimal sigue siendo un tipo diferente al entero regionid, por lo que la incompatibilidad persiste."
+            ]
+          }
         ]
       },
       "gateway_refresh": {
-        "rules": [
-          "La sincronización de actualización recurrente = actualización programada en la configuración del modelo semántico.",
-          "El volumen de datos de la puerta de enlace se reduce mediante la actualización incremental/plegamiento de consultas, no la frecuencia de caché del panel.",
-          "El tráfico de Gateway Import se reduce con la actualización incremental, no con los intervalos de actualización de página ni con las agregaciones.",
-          "\"Deshabilitado por inactividad\" se borra al interactuar con el modelo en el servicio: abra un informe o un panel que lo consulte.",
-          "Con una puerta de enlace local, el coste son las filas extraídas por actualización; la actualización incremental ataca eso directamente al no volver a leer el historial.",
-          "Para reducir el tráfico de la puerta de enlace, cambie lo que la actualización extrae (filas, columnas, particiones). La configuración de visualización y caché no mueve datos a través de una puerta de enlace."
+        "groups": [
+          {
+            "d": "Tiempo de actualización recurrente = actualización programada en los ajustes del modelo semántico.",
+            "c": [
+              "Pasarela de datos local: conectividad, no temporización.",
+              "Flujo de Power Automate: puede desencadenar una actualización pero es más de lo necesario.",
+              "Actualización incremental: particiones que actualizan filas, no la programación mensual."
+            ]
+          },
+          {
+            "d": "El volumen de datos de la pasarela se reduce con la actualización incremental/doblado de consultas, no con la frecuencia del caché del panel de control.",
+            "c": [
+              "Sí: la frecuencia del caché no reduce las filas enviadas a través de la pasarela."
+            ]
+          },
+          {
+            "d": "El tráfico de importación de la pasarela se reduce con la actualización incremental, no con los intervalos de actualización de página o agregaciones.",
+            "c": [
+              "Sí — los intervalos de actualización de página afectan la frecuencia de las consultas visuales, no el volumen de datos del gateway durante la actualización de importación (la actualización incremental realiza esa función)."
+            ]
+          },
+          {
+            "d": "\"Desactivado debido a la inactividad\" se elimina interactuando con el modelo en el servicio: abra un informe o un panel que consulte los datos.",
+            "c": [
+              "La caché de consultas — una característica de rendimiento únicamente; no genera uso del modelo y no reinicia un calendario.",
+              "Importación de Excel — importa una copia privada en Excel; nunca consulta el modelo en el servicio.",
+              "El cmdlet de informe de PowerShell — lee la metadatos del informe; no abre ni consume el modelo."
+            ]
+          },
+          {
+            "d": "Con un gateway local, el coste son las filas extraídas por actualización; la actualización incremental ataca esto directamente al no volver a leer el historial.",
+            "c": [
+              "No — nada falta aquí: omitir particiones sin cambios es exactamente lo que reduce la carga del gateway."
+            ]
+          },
+          {
+            "d": "Para reducir el tráfico del gateway, cambie qué extrae la actualización (filas, columnas, particiones). Las configuraciones de visualización y caché no mueven datos a través de un gateway.",
+            "c": [
+              "Sí — la configuración de caché nunca afecta la consulta de actualización, por lo que no se envía ni una fila menos a través del gateway."
+            ]
+          },
+          {
+            "d": "Fuente local más servicio en la nube equivale a un gateway; y una conexión en vivo se actualiza mediante el acto de visualización, no por un calendario de actualización.",
+            "c": [
+              "Alimentación OData — requiere exponer el cubo como un servicio OData, lo que SSAS no ofrece y que implicaría remodelar los datos.",
+              "suscripción — envía una instantánea por correo electrónico según un calendario, por lo que cada copia entregada está obsoleta por definición.",
+              "actualización programada — un informe con conexión en vivo no importa nada, por lo que no hay actualización que programar."
+            ]
+          },
+          {
+            "d": "Cualquier fuente local consumida por el servicio necesita un gateway; la conexión en vivo significa que la propia visualización obtiene los datos.",
+            "c": [
+              "actualización programada del modelo semántico — un informe con conexión en vivo no tiene una copia importada, por lo que no hay calendario de actualización que configurar.",
+              "Alimentación OData — requeriría publicar el modelo como un servicio OData, lo que un modelo tabular no expone.",
+              "suscripción — envía una instantánea estilo captura de pantalla según un calendario, que está obsoleta cuando llega."
+            ]
+          },
+          {
+            "d": "La inactividad se mide mediante consultas al conjunto de datos; solo la visualización del contenido construido sobre el conjunto de datos (informe o panel) reinicia un calendario de actualización suspendido.",
+            "c": [
+              "caché de consultas — una característica de rendimiento que almacena resultados para un conjunto de datos; no registra el uso del conjunto de datos.",
+              "importar el conjunto de datos a Excel — una copia fuera de línea en un libro de trabajo no realiza ninguna solicitud al servicio.",
+              "get-powerbireport — un cmdlet de PowerShell de solo lectura que lista el metadatos del informe, por lo que nunca consulta el conjunto de datos."
+            ]
+          },
+          {
+            "d": "Automatice con actualizaciones programadas; añada una pasarela de datos en sitio únicamente cuando el origen no sea accesible desde la nube.",
+            "c": [
+              "Actualización de visuales — vuelve a renderizar desde los datos almacenados en caché; no llegan nuevas filas.",
+              "descargar y actualizar — trabajo manual diario, que es exactamente lo que debe minimizarse.",
+              "pasarela — un componente adicional para instalar y mantener, necesario solo para orígenes en sitio."
+            ]
+          },
+          {
+            "d": "\"No sobre Internet\" significa conectividad privada como ExpressRoute; el tráfico de VPN y pasarela está cifrado, no privado.",
+            "c": [
+              "cifrado de columna — protege el contenido, pero los paquetes aún viajan por Internet público.",
+              "VPN sitio a sitio — un túnel cifrado que aún funciona sobre Internet público.",
+              "pasarela en sitio — el tráfico de la pasarela hacia el servicio Power BI también pasa por Internet."
+            ]
+          },
+          {
+            "d": "\"Minimizar el esfuerzo de configuración\" significa reutilizar la pasarela y el origen de datos existentes, luego añadir solo el programador que se requiere.",
+            "c": [
+              "Despliegue una pasarela en modo personal — una pasarela personal implica una nueva instalación vinculada a una máquina; ya tiene una pasarela, por lo que esto añade esfuerzo sin sentido.",
+              "Configure la pasarela personal — un conjunto de datos usa una pasarela, y la pasarela empresarial existente ya tiene el origen Oracle definido."
+            ]
+          }
         ]
       },
       "storage_mode_selection": {
-        "rules": [
-          "Siempre actual, sin actualización = DirectQuery; importación = instantánea + actualización; LiveConnect = conectar a otro modelo.",
-          "El tráfico de Gateway en modo Import se reduce con la actualización incremental, no con las agregaciones.",
-          "En modo Import, el tamaño del modelo es aproximadamente columnas por cardinalidad: elimine primero las columnas no utilizadas.",
-          "Si la actualización se expresa en segundos o un par de minutos, solo funciona DirectQuery (o un modelo híbrido/composite); un modelo de importación nunca está más actualizado que su última actualización.",
-          "Tamaño del modelo de importación ≈ filas × columnas × compresión. La ventaja gratuita es eliminar columnas no utilizadas: menos que almacenar, nada extra que calcular.",
-          "Reduzca un modelo importado recortando filas (agregar) o recortando bytes (tipos de datos / cardinalidad). Los cambios de plataforma, seguridad y relaciones no reducen el almacenamiento."
+        "groups": [
+          {
+            "d": "\"mínimo número de modelos semánticos y modos de almacenamiento\" → los pocos recursos que pueden servir los informes es un modelo importado, compartido en lugar de duplicado.",
+            "c": [
+              "dos modelos importados — más que el mínimo.",
+              "consulta directa única — basta con importar; no se indica requisito de consulta en vivo.",
+              "dos consultas directas — la mayor sobrecarga."
+            ]
+          },
+          {
+            "d": "Siempre actualizado, sin actualización = Consulta Directa; importación = instantánea + actualización; LiveConnect = conexión a otro modelo.",
+            "c": [
+              "modo push — necesita un proceso externo para empujar filas al conjunto de datos, no una lectura en vivo.",
+              "modo importación — copia los datos y necesita una actualización programada, por lo que no es \"más reciente sin actualización\".",
+              "modo LiveConnect — se adjunta a un modelo existente de Power BI/Analysis Services, no a un origen de transmisión."
+            ]
+          },
+          {
+            "d": "El tráfico de gateway en modo Import se corta mediante el refresco incremental, no mediante agregaciones.",
+            "c": [
+              "Sí — las agregaciones reducen la lectura y procesamiento de datos en tiempo de consulta, pero un refresco de Import aún transfiere todas las filas de origen a través del gateway."
+            ]
+          },
+          {
+            "d": "En modo Import, el tamaño del modelo es aproximadamente columnas por cardinalidad; elimine primero las columnas no utilizadas.",
+            "c": [
+              "Despivotar — convierte columnas anchas en filas; el número de filas se multiplica y las consultas suelen volverse más lentas.",
+              "Renombrar — cambia solo una etiqueta; el tamaño del modelo no cambia.",
+              "DirectQuery — mueve cada consulta a la fuente, lo que es exactamente el aumento del tiempo de respuesta que prohíbe el requisito."
+            ]
+          },
+          {
+            "d": "Si la frescura se indica en segundos o unos pocos minutos, solo funciona DirectQuery (o un modelo híbrido/compuesto); un modelo Import nunca es más fresco que su último refresco.",
+            "c": [
+              "Conexión en vivo — conecta a Analysis Services (Azure AS, SSAS) o a un modelo semántico existente de Power BI, no a una base de datos Azure SQL.",
+              "Import — almacena una instantánea comprimida; el refresco programado en capacidad compartida se ejecuta como máximo 8 veces al día con un intervalo mínimo de 30 minutos, por lo que la frescura de dos minutos es imposible."
+            ]
+          },
+          {
+            "d": "Tamaño del modelo Import ≈ filas × columnas × compresión. La ganancia gratuita es eliminar columnas no utilizadas: menos para almacenar, nada extra para calcular.",
+            "c": [
+              "Despivotar — convierte columnas en filas, multiplicando normalmente el número de filas, por lo que el modelo se hace más grande.",
+              "Renombrar — solo un cambio de etiqueta; los datos almacenados son idénticos.",
+              "DirectQuery — saca los datos del modelo pero empuja la consulta de cada visual a la fuente, lo que empeora los tiempos de respuesta."
+            ]
+          },
+          {
+            "d": "Reducir un modelo importado cortando filas (agregar) o bytes (tipos de datos/cardinalidad). Los cambios de plataforma, seguridad y relaciones no reducen el almacenamiento.",
+            "c": [
+              "Capacidad Premium — un cambio de licencia/capacidad; los mismos datos siguen almacenados, por lo que el tamaño del modelo no cambia.",
+              "Seguridad a nivel de fila — añade roles y lógica de filtro; no almacena menos datos.",
+              "Relaciones inactivas — una configuración de relación, no un cambio de almacenamiento; las filas y columnas permanecen como están."
+            ]
+          },
+          {
+            "d": "\"Histórico más tiempo real en un informe\" = modelo compuesto (modo de almacenamiento por tabla). Un solo modo para todo el modelo no puede satisfacer ambos.",
+            "c": [
+              "Solo DirectQuery — proporciona datos en vivo pero deja los datos históricos sin camino de importación, por lo que tendrías que construir la combinación tú mismo.",
+              "Solo Import — cada refresco es una instantánea; la entrega casi en tiempo real ha desaparecido."
+            ]
+          },
+          {
+            "d": "Coincidir la frecuencia de actualización con la frescura declarada. Cada actualización adicional implica procesamiento online extra, por lo que seleccione el calendario menos frecuente que cumpla el requisito.",
+            "c": [
+              "DirectQuery al dataflow: cada consulta visual va online al motor de cálculo del dataflow, por lo que el procesamiento online aumenta, no disminuye.",
+              "DirectQuery más gateway: mismo coste online y un gateway que mantener; el requisito es frescura diaria, no datos en tiempo real.",
+              "Importación con actualización horaria: 24 veces el procesamiento para satisfacer un requisito de \"hasta el día anterior\"; eso es más trabajo online, no menos."
+            ]
+          },
+          {
+            "d": "Un requisito de frescura una vez al día significa Importación. Dual solo tiene sentido junto a tablas DirectQuery, y la conexión en vivo necesita un modelo al que conectarse.",
+            "c": [
+              "Conexión en vivo: las fuentes son Azure SQL y una hoja de cálculo de SharePoint; no hay un modelo de Analysis Services al que conectar en vivo, y un informe no puede conectarse en vivo a dos fuentes.",
+              "Dual: Dual solo justifica su existencia en un modelo compuesto junto a tablas DirectQuery; no hay ninguna aquí, por lo que Dual añade un modo sin beneficio.",
+              "DirectQuery: cada interacción consulta Azure SQL en vivo, por lo que los tiempos de respuesta dependen del origen y no se obtiene reducción de tamaño."
+            ]
+          }
         ]
       },
       "dax_measures_calculate": {
-        "rules": [
-          "\"Por encima de la mediana\" necesita una línea de mediana; una línea de promedio usa la media.",
-          "Contar registros dinámicamente = medida con COUNTROWS, no SUM de un ID o una columna calculada.",
-          "Cuando una tabla tiene varias filas por entidad, use DISTINCTCOUNT en la clave para contar entidades.",
-          "Antes de crear una relación, asegúrese de que las columnas clave de ambos lados compartan el mismo tipo de datos.",
-          "\"Número de X\" donde X se repite en filas de detalle → DISTINCTCOUNT del ID. COUNT y COUNTROWS cuentan filas.",
-          "\"Promedio de X para un subconjunto fijo\" = CALCULATE(PROMEDIO(...), filtro de subconjunto). El argumento de filtro anula el contexto de filtro/selección en esa columna."
+        "groups": [
+          {
+            "d": "\"Sobre la mediana\" necesita una línea de mediana; una línea de promedio utiliza la media.",
+            "c": [
+              "Sí — incorrecto: una línea de promedio compara con la media, no con la mediana."
+            ]
+          },
+          {
+            "d": "Contar registros dinámicamente = medida con COUNTROWS, no SUM de un ID o una columna calculada.",
+            "c": [
+              "SUM(sales_id) — suma valores de ID, lo cual carece de sentido.",
+              "Columna calculada COUNTA — conteo estático por fila, incorrecto para agregación.",
+              "Columna calculada SUM — SUM no puede ser una fórmula de columna por fila y es estática."
+            ]
+          },
+          {
+            "d": "Cuando una tabla tiene múltiples filas por entidad, use DISTINCTCOUNT en la clave para contar entidades.",
+            "c": [
+              "CountRows — cuenta cada fila de línea de pedido, sobrecontando pedidos.",
+              "Count — cuenta IDs de Pedido no vacíos pero aún cuenta cada duplicado.",
+              "CountA — cuenta valores no vacíos, contando nuevamente IDs de pedido duplicados."
+            ]
+          },
+          {
+            "d": "Antes de crear una relación, asegúrese de que las columnas clave en ambos lados compartan el mismo tipo de datos.",
+            "c": [
+              "añadir una medida para sum(sales_amount) — una medida no es una clave de relación.",
+              "sales_id a Text — irrelevante para region_id, y cambiar el tipo de clave puede romper la coincidencia.",
+              "region_id a Número Decimal — una clave decimal no coincidirá con una clave de número entero; los tipos deben alinearse."
+            ]
+          },
+          {
+            "d": "Antes de una relación uno-a-muchos, haga única la parte de dimensión con Table.Distinct.",
+            "c": [
+              "RemoveMatchingRows — elimina filas que coinciden con otra tabla; no es para deduplicar claves.",
+              "InDistinct — no es una función real de Power Query.",
+              "ReplaceMatchingRows — reemplaza valores, no elimina claves duplicadas."
+            ]
+          },
+          {
+            "d": "RANKX sobre ALL(table) proporciona una escala de clasificación estable; Dense proporciona clasificaciones consecutivas en empates, Skip permite que un empate consuma una posición.",
+            "c": [
+              "Skip en empates — dirección de ordenación correcta pero con Skip, por lo que un empate consume el siguiente rango y los rangos saltan.",
+              "Orden ascendente — clasifica las ventas más bajas primero, y la expresión le falta su paréntesis de cierre."
+            ]
+          },
+          {
+            "d": "\"Número de X\" donde X se repite en filas de detalle → DISTINCTCOUNT del ID. COUNT y COUNTROWS cuentan filas.",
+            "c": [
+              "COUNT — cuenta filas no vacías, por lo que cada línea de pedido se cuenta nuevamente, inflando el conteo.",
+              "COUNTA — mismo recuento de filas que COUNT (más manejo de texto/vacío); aún sin deduplicación.",
+              "COUNTROWS — literalmente cuenta líneas de pedidos."
+            ]
+          },
+          {
+            "d": "\"Promedio de X para un subconjunto fijo\" = CALCULATE(AVERAGE(...), filtro de subconjunto). El argumento de filtro anula el contexto de cortador/filtro en esa columna.",
+            "c": [
+              "DISTINCTCOUNT — cuenta cuántos valores de salario diferentes existen; no hay promedio en absoluto.",
+              "DISTINCTCOUNT + filtro — cuenta salarios distintos en Ventas, lo cual aún no es un promedio.",
+              "AVERAGE solo — promedia cada departamento, y la cifra varía según el Departamento con el que se filtre el informe."
+            ]
+          }
         ]
       },
       "power_query_engine": {
-        "rules": [
-          "Use una tabla de fechas; haga activa la relación principal y la otra inactiva, activándola con USERELATIONSHIP cuando sea necesario.",
-          "Combinar (Merge) une columnas lado a lado por clave; anexar (Append) apila filas. Use Merge para combinar columnas relacionadas.",
-          "\"No se pudo encontrar el archivo\" = corregir la ruta; los controladores, las puertas de enlace y los formatos no son la causa.",
-          "Para muestrear durante el desarrollo, reduzca filas en el origen (top-N o un filtro plegable), no después de que se importe toda la tabla.",
-          "El filtrado basado en ubicación necesita categorías de datos geográficos configuradas Y esas columnas usadas en los objetos visuales.",
-          "Atributos relacionados en la misma fila = combinar (merge); más filas de la misma forma = anexar (append)."
+        "groups": [
+          {
+            "d": "Una expresión M manuscrita para una nueva columna → Columna personalizada.",
+            "c": [
+              "Column From Examples — deriva M de muestras, no una fórmula tipificada.",
+              "Invoke Custom Function — llama a una función existente, no un if en línea.",
+              "Conditional Column — point-and-click builder; can't write this exact M formula."
+            ]
+          },
+          {
+            "d": "Split combined columns in Power Query with a delimiter, not in DAX, so the model stores the right shape before analysis.",
+            "c": [
+              "DAX calculated columns — shaping belongs in Power Query before load, not in DAX.",
+              "last three digits — extracts only part of the value and doesn't separate Machine from User.",
+              "DAX measures — measures aggregate values; they don't split text into columns."
+            ]
+          },
+          {
+            "d": "Use one Date table; make the primary relationship active and the other inactive, activating it with USERELATIONSHIP when needed.",
+            "c": [
+              "add quarter/month columns — duplicated per-date columns, not a proper date table.",
+              "Auto date/time — hidden per-column tables, not a shared date table.",
+              "DAX to add columns — same duplication problem; you can't build a date table with DAX in Power Query."
+            ]
+          },
+          {
+            "d": "Merge joins columns side-by-side by key; Append stacks rows. Use Merge to combine related columns.",
+            "c": [
+              "Transpose the Customer and Address tables — flips rows to columns; it doesn't join tables.",
+              "Group ... by the Address ID column — rolls up rows; it doesn't bring in the Address columns.",
+              "Append the Customer and Address tables — stacks rows vertically, so both tables' columns can't sit on one row."
+            ]
+          },
+          {
+            "d": "Build several queries from one base by referencing it (shared logic) and disabling the base's load so only the derived tables load.",
+            "c": [
+              "Disable the load for the Sales Fact query — the fact table must load for analysis.",
+              "Clear Include in report refresh for the Sales Data query — removes refresh, not the load, and isn't the standard way.",
+              "Duplicate the Sales Data query — copies the logic, increasing maintenance effort versus referencing."
+            ]
+          },
+          {
+            "d": "One-to-many inside a cell = Split column by delimiter → Rows.",
+            "c": [
+              "Convert to list — makes a list value, not rows.",
+              "Unpivot Classes column — turns columns into rows, not delimited values in one column.",
+              "Extraer entre delimitadores: extrae una subcadena, no filas."
+            ]
+          },
+          {
+            "d": "Reemplazar Errores intercambia celdas de error por un valor elegido y mantiene la fila; Eliminar Errores borra la fila.",
+            "c": [
+              "Mantener Errores: mantiene las filas con errores pero nunca sustituye el valor predeterminado 0.05.",
+              "Agrupar Errores de consulta: solo lista las consultas que tienen errores, no sustituye valores.",
+              "Eliminar Errores: borra las filas, lo cual viola \"todas las filas de datos deben mantenerse\"."
+            ]
+          },
+          {
+            "d": "\"No se pudo encontrar el archivo\" = corregir la ruta; los controladores, pasarelas y formatos no son la causa.",
+            "c": [
+              "Cambiar el formato del archivo a CSV: no corrige un archivo que no se puede encontrar.",
+              "pasarela de datos en local: irrelevante para un error de ruta de archivo local.",
+              "Actualizar bibliotecas de clientes OLE DB: irrelevante para un error de archivo faltante."
+            ]
+          },
+          {
+            "d": "Reducir el tiempo de actualización/consulta filtrando filas y eliminando columnas no utilizadas, pero mantener las claves necesarias para relaciones y conteos.",
+            "c": [
+              "Eliminar CustomerKey/ProductKey: rompe las claves necesarias para contar clientes y relacionar tablas.",
+              "SalesOrderNumber a Decimal: un número de pedido es un identificador, no un número; la conversión no aporta valor."
+            ]
+          },
+          {
+            "d": "Muestrear durante el desarrollo: reducir filas en la fuente (top-N o filtro plegable), no después de importar toda la tabla.",
+            "c": [
+              "Sí — incorrecto: un filtro posterior a la importación no impide que la tabla completa se cargue en la consulta."
+            ]
+          },
+          {
+            "d": "La filtración con conciencia de ubicación requiere establecer categorías de datos geográficas Y utilizar esas columnas en los visuales.",
+            "c": [
+              "establecer sinónimos: ayuda al redactado de Q&A, no a la filtración por ubicación.",
+              "detectar tipos de datos: asigna tipos generales, no categorías geográficas.",
+              "crear una jerarquía: permite el desglose, no la detección de ubicación."
+            ]
+          },
+          {
+            "d": "Replacer.ReplaceText reemplaza subcadenas (por lo tanto \"21318\" → \"21319\"); Replacer.ReplaceValue reemplaza solo coincidencias exactas de valor completo.",
+            "c": [
+              "1318 — el valor que se está buscando, no el resultado.",
+              "1319 — sería el resultado solo si la celda coincidiera exactamente en su totalidad (sin ReplaceText).",
+              "21318 Lasalle Street — dejarlo sin cambios es incorrecto porque \"1318\" es una cadena de caracteres dentro de \"21318\"."
+            ]
+          },
+          {
+            "d": "Wide→long (muchas columnas de período a filas de atributo+valor) = unpivot; long→wide = pivot.",
+            "c": [
+              "pivot — hace que una tabla sea más ancha (filas en columnas), lo contrario de lo necesario.",
+              "transpose — invierte filas y columnas, pero no produce la forma mes/año/cantidad.",
+              "remove — elimina columnas; no reestructura en las tres columnas requeridas."
+            ]
+          },
+          {
+            "d": "Atributos relacionados en la misma fila = merge; más filas de la misma forma = append.",
+            "c": [
+              "Append — apila las dos tablas verticalmente, por lo que las filas se duplican en lugar de ganar columnas.",
+              "Transpose — rota la tabla para que las columnas se conviertan en filas.",
+              "Group by Address ID — colapsa filas en agregados y no mantiene columnas a nivel de cliente."
+            ]
+          },
+          {
+            "d": "Lee el error literalmente - \"could not find file\" es un problema de ruta o permisos; los errores de privacidad y bloqueo lo indican por sí mismos.",
+            "c": [
+              "Nivel de privacidad — genera un mensaje Formula.Firewall sobre la combinación de fuentes de datos, no un archivo faltante.",
+              "Archivo bloqueado — genera un mensaje de acceso, por ejemplo que el proceso no puede acceder al archivo porque está siendo utilizado por otro proceso."
+            ]
+          },
+          {
+            "d": "Mantén la fila, corrige el valor - Reemplaza errores con un valor alternativo.",
+            "c": [
+              "Query Errors group — crea consultas separadas para seguimiento de errores; más objetos para mantener y sin reemplazo en la columna original.",
+              "Remove Errors — elimina las filas afectadas, rompiendo el requisito de mantener todas las filas.",
+              "Keep Errors — almacena los valores de error sin cambios, por lo que la columna permanece inutilizable."
+            ]
+          },
+          {
+            "d": "Columnas únicas de ambas tablas = merge; más filas de las mismas columnas = append.",
+            "c": [
+              "Combine files — une archivos encontrados en una carpeta; aquí hay una fuente de base de datos, no muchos archivos.",
+              "Append queries — apila filas, por lo que las columnas se repiten en lugar de completarse entre sí."
+            ]
+          },
+          {
+            "d": "Una fuente movida se fija en Power BI Desktop en el paso de origen - Configuración de la fuente de datos, la barra de fórmulas del paso o el código M -, y luego se vuelve a publicar.",
+            "c": [
+              "La configuración de conjuntos de datos en el servicio — edita credenciales y vinculaciones de gateway, no la ruta del archivo.",
+              "La configuración de Carga de datos — decide si una consulta carga en el modelo, no desde dónde lee."
+            ]
+          },
+          {
+            "d": "Añadir columnas desde una tabla relacionada = unir; añadir filas = apilar.",
+            "c": [
+              "Agrupar por ID de dirección — devuelve una fila agregada por dirección, no una fila por cliente con columnas de dirección.",
+              "Transponer — gira la tabla sobre su lado y destruye la estructura de columnas.",
+              "Apilar — apila las filas de las dos tablas, por lo que obtienes más filas, no más columnas."
+            ]
+          },
+          {
+            "d": "Unir claves de texto no sanitizadas = coincidencia difusa; el tipo de unión solo controla qué no coincidentes sobreviven.",
+            "c": [
+              "Full Outer — el tipo de unión solo decide qué filas sin coincidencia se mantienen; los nombres aún deben coincidir exactamente.",
+              "Desactivar coincidencia difusa — lo opuesto a lo que necesita el texto no sanitizado.",
+              "Left Outer — mantiene cada fila de Cliente, pero los nombres casi coincidentes aún fallan en coincidir."
+            ]
+          },
+          {
+            "d": "Parámetro impulsado por consulta = una consulta de lista (una columna de valores) → parámetro con Valores sugeridos configurado en Consulta → la consulta de hechos filtrada en ese parámetro.",
+            "c": [
+              "Consulta Clientes filtrados — un filtro de fila en Clientes reduce la propia lista de selección; el filtro pertenece a Pedidos, y el parámetro necesita la lista completa de IDs.",
+              "Consulta de Pedidos de una sola columna — la tabla de Pedidos debe mantener sus filas y el monto total por pedido, por lo que no puede reducirse a una lista de clientes.",
+              "Valores introducidos manualmente — las sugerencias escritas a mano no provienen de la fuente OData y requerirían edición cada vez que cambia un cliente."
+            ]
+          },
+          {
+            "d": "Examinar datos no es modelizar datos. Perfil de columna / Distribución de columnas con Agrupar por responde preguntas de forma (longitud, rangos) sin añadir una sola columna al modelo.",
+            "c": [
+              "Columna calculada DAX — añade una columna almacenada al modelo y necesita procesamiento, por lo que el modelo crece.",
+              "Medida promedio DAX — un promedio no es una distribución de frecuencia, y aún necesitaría una columna de longitud para leer desde ella.",
+              "Columna de consulta de Power Query — una columna de consulta se carga con la tabla, por lo que aumenta el tamaño del modelo que te dijeron no tocar."
+            ]
+          },
+          {
+            "d": "Dimensiones de rol: Referencia (compartir la definición) en lugar de Duplicar (bifurcarla), luego una relación activa por clave de fecha.",
+            "c": [
+              "No — no falta nada: las consultas referenciadas se cargan como tablas separadas en el modelo, por lo que es posible tener una relación activa por clave de fecha."
+            ]
+          },
+          {
+            "d": "Reducir filas antes de la importación, en la fuente o en Power Query; filtrar en DAX es una operación a nivel de modelo aplicada después de la carga.",
+            "c": [
+              "Sí — decir sí implicaría que las 100 millones de filas ya se habían importado y pagado antes de que se ejecutara FILTER, lo cual es exactamente el coste que la solución evita."
+            ]
+          },
+          {
+            "d": "Para importar menos filas, filtre en la fuente o en Power Query; las columnas y las tablas calculadas nunca reducen lo que se importa.",
+            "c": [
+              "Columna a partir de ejemplos — añade una columna derivada de valores de ejemplo; el número de filas no cambia.",
+              "columna personalizada — calcula un valor por fila, por lo que nada se filtra.",
+              "tabla calculada — se construye dentro del modelo después de que ya ha ocurrido la importación."
+            ]
+          },
+          {
+            "d": "Para tomar una muestra, filtre en la fuente o en Power Query; los filtros de informe, página y visualización todos se ejecutan después de la importación.",
+            "c": [
+              "Sí — para cuando se ejecuta un filtro de informe, los datos ya están importados, lo cual es precisamente lo que la solución pretendía evitar."
+            ]
+          },
+          {
+            "d": "\"Establecer los valores incorrectos a X\" significa Reemplazar errores con X; \"eliminarlos\" significa Eliminar errores.",
+            "c": [
+              "Sí — Eliminar errores elimina filas completas, por lo que las entradas incorrectas desaparecen en lugar de convertirse en 0."
+            ]
+          },
+          {
+            "d": "Palabras como verificar, inspeccionar o identificar requieren Perfil de columna (Mínimo, Máximo, distintos); palabras como corregir o eliminar requieren un filtro o una transformación.",
+            "c": [
+              "Distribución de columna — la distribución muestra los conteos de valores distintos y únicos, no el mínimo y máximo, por lo que unos pocos valores negativos pueden permanecer ocultos.",
+              "Filtro numérico en sales_amount — un filtro elimina filas; eso es una corrección, no una verificación, y borra silenciosamente la evidencia.",
+              "Reemplazar negativos con 0 — esto cambia los datos sin indicarle si existían negativos ni cuántos."
+            ]
+          },
+          {
+            "d": "En DirectQuery, filtre sobre una pequeña tabla de dimensión con una columna persistente simple; nunca coloque lógica de fecha relativa en la tabla de hechos.",
+            "c": [
+              "Año relativo mediante DAX en el editor de Power Query — Power Query no tiene DAX, y una columna calculada añadida a una consulta no se almacena ni indexa en la fuente.",
+              "Columna calculada en Ventas — calcular sobre la enorme tabla de hechos incrusta la expresión en cada consulta de origen e impide el uso de índices.",
+              "Filtrado por fecha relativa en Power Query — esto se pliega en un predicado de rango de fechas sobre la tabla de hechos que la fuente no puede optimizar bien, por lo que aumenta el tiempo de consulta."
+            ]
+          },
+          {
+            "d": "Dos condiciones para la misma audiencia van en un único rol RLS unido con &&; un segundo rol, un cortador o un filtro de informe no cumple la función.",
+            "c": [
+              "Filtros del editor de consultas: eliminan filas del modelo para todos los usuarios de forma permanente y no constituyen un límite de seguridad.",
+              "Filtro solo por país: elimina la condición ProductCategory, por lo que el equipo seguiría viendo todas las categorías en Estados Unidos.",
+              "Filtros de informe: cualquier usuario puede limpiar un filtro de informe, por lo que nada está protegido."
+            ]
+          }
         ]
       },
       "calculated_columns_tables": {
-        "rules": [
-          "Mediana = percentil 50; use una línea de percentil al 50% para dibujarla.",
-          "Agregados que respetan filtros = medidas; las columnas calculadas son estáticas por fila.",
-          "Un filtro de CALCULATE reemplaza (sobrescribe) el filtro existente en esa columna en el contexto actual.",
-          "Si el DAX sigue persiguiendo RELATED, desnormalice las columnas de búsqueda en la tabla de hechos en Power Query.",
-          "Lea las funciones de conjunto de izquierda a derecha: INTERSECT = filas de A también en B, EXCEPT = filas de A no en B, UNION = ambas tablas.",
-          "Las rutas de profundización provienen de jerarquías (Business Unit a Product Category a Product), no de columnas adicionales."
+        "groups": [
+          {
+            "d": "Línea de referencia de percentil → Línea de \"Percentil\" de Analytics con la medida y el valor del percentil.",
+            "c": [
+              "Valor fijo 24.000: una línea estática, no el percentil 40 calculado.",
+              "Medida PERCENTILEX.EXC: devuelve un escalar que se conectaría manualmente y EXC excluye los límites.",
+              "PERCENTILEX.INC 6.40: 6.4 es un argumento de percentil sin sentido (necesita 0.4)."
+            ]
+          },
+          {
+            "d": "Para mostrar los top N según una medida, utilice el filtro Top N a nivel de visual para que permanezca dinámico bajo rebanadores y filtros.",
+            "c": [
+              "Medida RANKX: clasifica las filas pero no filtra el visual hacia los top 10 por sí misma.",
+              "Columna calculada TOPN: una columna almacenada no puede responder al contexto de filtro y sería estática.",
+              "Columna \"No en los Top 10\": almacena una bandera estática, no un filtro dinámico de top 10."
+            ]
+          },
+          {
+            "d": "Mediana = percentil 50; utilice una línea de percentil al 50% para dibujarla.",
+            "c": [
+              "No: una línea de percentil del 50% es exactamente la mediana, por lo que la solución cumple el objetivo."
+            ]
+          },
+          {
+            "d": "Agregados que respetan los filtros = medidas; las columnas calculadas son estáticas por fila.",
+            "c": [
+              "Columna calculada IF/ISBLANK: a nivel de fila y convierte los valores en blanco en 0, inflando los totales.",
+              "SUMX(FILTER >0): filtra filas innecesariamente; SUM ya ignora los valores en blanco.",
+              "Columna calculada ABS: valor absoluto por fila, no una agregación, y elimina el signo."
+            ]
+          },
+          {
+            "d": "Las medidas van en Valores; Filas/Columnas llevan las dimensiones.",
+            "c": [
+              "Filas: para encabezados de dimensión/categoría en una matriz.",
+              "Columnas: para encabezados de columna en una matriz.",
+              "Drill through: un destino de página/filtro, no donde residen las medidas."
+            ]
+          },
+          {
+            "d": "Un filtro CALCULATE reemplaza (anula) el filtro existente en esa columna en el contexto actual.",
+            "c": [
+              "Blank except 2023: el filtro de CALCULATE reemplaza el filtro del año, por lo que las filas no correspondientes a 2023 siguen calculando el valor de 2023 y no se muestran como vacío.",
+              "One row per date: el visual utiliza Date[Year], por lo que las filas son por año, no por fecha.",
+              "Single 2023 row: la tabla sigue mostrando todos los años; el filtro no elimina los años."
+            ]
+          },
+          {
+            "d": "Si el DAX sigue persiguiendo RELATED, desnormalice las columnas de búsqueda en la tabla de hechos en Power Query.",
+            "c": [
+              "Hide columns: reduce el desorden visual; el DAX sigue llamando a RELATED el mismo número de veces.",
+              "Split the model: más modelos significa más búsquedas entre modelos, no menos llamadas a funciones.",
+              "Transpose: intercambia filas y columnas; no coloca atributos relacionados en la fila de hechos."
+            ]
+          },
+          {
+            "d": "Lea las funciones de conjunto de izquierda a derecha: INTERSECT = filas de A también en B, EXCEPT = filas de A no en B, UNION = ambas tablas.",
+            "c": [
+              "Filas de B que coinciden con A: describe la superposición vista desde el segundo argumento; las filas devueltas son las del primer argumento (con sus duplicados conservados).",
+              "Todas las filas de ambos: eso es UNION.",
+              "A sin B: eso es EXCEPT."
+            ]
+          },
+          {
+            "d": "Las rutas Drill provienen de jerarquías (Unidad de Negocio a Categoría de Producto a Producto), no de columnas adicionales.",
+            "c": [
+              "un grupo: los grupos organizan objetos en el lienzo; no llevan un orden de niveles.",
+              "una tabla calculada: crea una nueva tabla; no proporciona al visual ninguna ruta de exploración.",
+              "una columna calculada: añade una sola columna, mientras que la exploración necesita un campo con jerarquía."
+            ]
+          },
+          {
+            "d": "Las agregaciones que deben seguir a los filtros son medidas; sumar valores de ID carece de sentido, por lo que el recuento es la agregación a utilizar.",
+            "c": [
+              "Medida COUNTA: también es una medida y un recuento de filas es la respuesta habitual para \"número de pedidos\"; sin embargo, el libro mayor selecciona (D).",
+              "Columna SUM: es una columna, por lo que no puede agregar a través del contexto de filtro.",
+              "COUNTA column — el mismo defecto: valores por fila, sin agregación a nivel de visual."
+            ]
+          },
+          {
+            "d": "Para excluir filas malas de un total, filtre dentro de la medida. Una columna calculada reescribe los datos para todos; una medida puede excluir según el cálculo.",
+            "c": [
+              "ABS column — ABS() convierte un negativo en positivo, por lo que las filas malas AÑADEN al total en lugar de ser excluidas.",
+              "Plain SUM — SUM() incluye los negativos y resta silenciosamente a la suma total.",
+              "ISBLANK column — solo reemplaza los valores en blanco con 0; los negativos siguen fluyendo hacia el total y una columna no puede responder al contexto de filtro."
+            ]
+          }
         ]
       },
       "model_performance": {
-        "rules": [
-          "Para encontrar el objeto visual más lento, ejecute el Analizador de rendimiento en Power BI Desktop; divide el tiempo en consulta DAX, visualización y otro procesamiento.",
-          "Duración del Analizador de rendimiento = consulta DAX + visualización (+ Otro).",
-          "Página lenta → Analizador de rendimiento para encontrar el objeto visual lento; copie su consulta DAX en la vista de consulta DAX para encontrar la medida lenta.",
-          "El Analizador de rendimiento divide el tiempo en tiempo de consulta y tiempo de dibujo. Optimice el que domine: ajuste de DAX/modelo para tiempo de consulta, menos objetos visuales o más simples para tiempo de visualización."
+        "groups": [
+          {
+            "d": "Para encontrar el visual más lento, ejecute Analizador de rendimiento en Power BI Desktop; divide el tiempo en consulta DAX, visualización del gráfico y otro procesamiento.",
+            "c": [
+              "SQL Server Profiler — rastrea la actividad del motor de base de datos, no cuánto tarda cada visual de Power BI en renderizarse.",
+              "Diagnóstico de consultas en Power BI — inspecciona los detalles de ejecución de la consulta, no el tiempo de visualización por gráfico.",
+              "Microsoft Edge DevTools — perfila el rendimiento de la página web, no los visuales de Power BI."
+            ]
+          },
+          {
+            "d": "Duración del Analizador de rendimiento = consulta DAX + visualización del gráfico (+ otro).",
+            "c": [
+              "Top Operations — no es una métrica de duración del Analizador de rendimiento.",
+              "Dependencias — muestra las rutas de dependencia del modelo, no el tiempo.",
+              "Solicitudes del servidor — no son una de las métricas de duración por visual."
+            ]
+          },
+          {
+            "d": "Un resumen/agregación debe mantener cada clave de agrupación que la análisis requiere.",
+            "c": [
+              "Sí — incorrecto: el resumen debe conservar tanto SalesPersonID como City como claves de agrupación."
+            ]
+          },
+          {
+            "d": "Para reducir un modelo sin perder precisión, divida las columnas de fecha/hora de alta cardinalidad; nunca redondee, truncue o elimine columnas necesarias.",
+            "c": [
+              "Desactivar carga — elimina toda la tabla, pero se necesitan todas las columnas para el análisis.",
+              "Redondear Longitude — pierde precisión, violando la restricción de no pérdida de precisión.",
+              "Integer TempCelsius — trunca los decimales, perdiendo precisión."
+            ]
+          },
+          {
+            "d": "Página lenta → Analizador de rendimiento para encontrar el visual lento; copie su consulta DAX en la vista de consulta DAX para encontrar la medida lenta.",
+            "c": [
+              "Editor de Power Query: forma y limpia los datos; no puede medir el tiempo de visualización de informes.",
+              "Diagnóstico de consultas: rastrea la actividad de Power Query, del conector y del motor M durante la actualización, no la renderización de visualizaciones.",
+              "Vista de consulta DAX: ejecuta e inspecciona una consulta que pega, pero no produce tiempos por visualización."
+            ]
+          },
+          {
+            "d": "El Analizador de rendimiento divide el tiempo en tiempo de consulta y tiempo de dibujo. Optimice lo que domine: ajuste del modelo/DAX para el tiempo de consulta, o menos o visualizaciones más simples para el tiempo de pantalla.",
+            "c": [
+              "Operaciones principales: una lista agregada de operaciones desde las herramientas de diagnóstico de consultas, no una duración por visualización en el Analizador de rendimiento.",
+              "Solicitudes del servidor: una sección de otras vistas de perfilado; el Analizador de rendimiento informa la duración de consulta y renderizado por visualización, no una duración de solicitud del servidor.",
+              "Dependencias: muestra qué consultas o medidas dependen de otras; no se adjunta ninguna duración."
+            ]
+          }
         ]
       },
       "date_table": {
-        "rules": [
-          "Para dos roles de fecha independientes, use una segunda tabla de fechas (con rol), cada una relacionada uno a varios desde la tabla de fechas hasta la tabla de hechos.",
-          "Una columna de fecha y hora de alta cardinalidad se divide en fecha + hora para reducir el modelo.",
-          "Un total móvil de n días es DATESBETWEEN desde MAX(fecha) - (n-1) hasta MAX(fecha), dentro de CALCULATE.",
-          "Un total móvil de N días es DATESBETWEEN(Date[Date], MAX(Date[Date]) menos (N-1), MAX(Date[Date])); DATEADD solo desplaza un período que ya tiene.",
-          "Un argumento de filtro en CALCULATE reemplaza, en lugar de agregar, el filtro entrante en esa misma columna, por lo que el valor se repite en cada fila.",
-          "Diferentes derechos de creación significan diferentes modelos semánticos; elija DirectQuery solo cuando la frescura lo exija."
+        "groups": [
+          {
+            "d": "Auto date/time crea una tabla de fechas oculta por columna de fecha; desactívelo y utilice una marcada como Tabla de fecha para reducir el modelo.",
+            "c": [
+              "Elimine la relación entre la tabla Producto y la tabla Ventas: rompe completamente el análisis de ventas.",
+              "Desactive la carga en la tabla de fecha: elimina la tabla de fecha necesaria para el análisis de meses/trimestres.",
+              "Cree una relación entre la tabla de fecha y la tabla de Ventas: es necesario, pero por sí solo no reduce el modelo."
+            ]
+          },
+          {
+            "d": "Para dos roles de fecha independientes, utilice una segunda tabla de fecha (de rol), cada una relacionada uno a muchos desde la tabla de fecha hacia la tabla de hechos.",
+            "c": [
+              "muchos a muchos: las claves de fecha son uno a muchos, no muchos a muchos.",
+              "Weekly_Returns: modela una tabla no relacionada y no añade ninguna tabla de fecha de envío.",
+              "única Tabla de fecha: dos relaciones a una misma Tabla de fecha no pueden distinguir la fecha de venta de la fecha de envío."
+            ]
+          },
+          {
+            "d": "Para reducir el tamaño del modelo, elimine columnas redundantes; conserve las relaciones y la precisión que aún necesita.",
+            "c": [
+              "No Summarize DateKey: solo es un ajuste de metadatos de resumen, no una reducción de tamaño.",
+              "UnitCost a Integer: pierde precisión decimal, es decir, pierde información.",
+              "Elimine la relación Fecha–Inventario: rompe el análisis basado en el tiempo."
+            ]
+          },
+          {
+            "d": "Sustituya Auto date/time por una única Tabla de fecha marcada para reducir el modelo sin perder el análisis de meses/trimestres.",
+            "c": [
+              "Create a relationship — a one-to-many relationship already exists between the tables.",
+              "Disable the load on the Date table — removes the table needed for month/quarter analysis."
+            ]
+          },
+          {
+            "d": "A high-cardinality datetime column is split into date + time to shrink the model.",
+            "c": [
+              "startOfHour rounding — loses precision and does not reduce storage as effectively as splitting.",
+              "Text data type — text is typically larger and less efficient than date/time types.",
+              "Trim — removes whitespace but does not reduce the datetime's storage."
+            ]
+          },
+          {
+            "d": "A rolling n-day total is DATESBETWEEN from MAX(date) - (n-1) to MAX(date), inside CALCULATE.",
+            "c": [
+              "DATEADD shift — shifts the window back by 36 days instead of bounding a 31-day range (and the expression is garbled).",
+              "Boolean filter — DISTINCTCOUNT(...) = 31 evaluates to TRUE or FALSE, not to a table of dates.",
+              "Month-to-date — DATESMTD covers the month to date, not a rolling 31 days."
+            ]
+          },
+          {
+            "d": "A rolling N-day total is DATESBETWEEN(Date[Date], MAX(Date[Date]) minus (N-1), MAX(Date[Date])); DATEADD only shifts a period you already have.",
+            "c": [
+              "DATEADD shift — shifts the whole current period back 30 days, so it returns the previous 30 days and drops the selected date; it moves a period, it does not extend one.",
+              "month to date — DATESMTD always starts on the 1st of the month, so early in a month the window is fewer than 31 days.",
+              "distinct count — DISTINCTCOUNT returns a number, not a table of dates, so it cannot be used as a CALCULATE filter."
+            ]
+          },
+          {
+            "d": "A filter argument in CALCULATE overrides, rather than adds to, the incoming filter on that same column, which is why the value repeats on every row.",
+            "c": [
+              "blank except 2023 — that is what a bare sum with the outer year filter intact would do; here the hard-coded Year = 2023 overrides that filter instead of intersecting with it.",
+              "one row per date — the visual's only field is Date[Year], so the rows are years; the date grain never appears.",
+              "a single 2023 row — the row set still comes from every Year value in the Date table, and a measure cannot remove rows from it."
+            ]
+          },
+          {
+            "d": "Different authoring rights mean different semantic models; pick DirectQuery only when freshness demands it.",
+            "c": [
+              "a single imported dataset — one model cannot allow Build on P&L and deny it on balance sheet.",
+              "dos conjuntos de datos DirectQuery: el estado de la cuenta está importado y no hay requisito de latencia que obligue a usar DirectQuery, por lo que añadir configuración no aporta beneficio.",
+              "un conjunto de datos DirectQuery único: el mismo problema de permisos que en (B), además de un DirectQuery innecesario."
+            ]
+          },
+          {
+            "d": "Antes de crear una relación, asegúrese de que ambas columnas clave tengan el mismo tipo de datos y formato; convierta la clave en la tabla que carece del formato coincidente.",
+            "c": [
+              "clave yyyydd — formato incorrecto; no puede coincidir con valores ddmmyyyy.",
+              "RELATED en Order: la relación en cuestión es desde Monthly_returns hacia Date, y RELATED necesita una relación existente.",
+              "RELATED en Date: el mismo defecto, además de que la dirección de búsqueda inversa es incorrecta."
+            ]
+          },
+          {
+            "d": "La tabla de dimensión con una fila por clave es un lado; la tabla de hechos que repite esa clave es el lado muchos. Nombre la cardinalidad desde la tabla donde comienza la relación.",
+            "c": [
+              "Uno a uno: los ingresos tienen muchas filas por producto, por lo que una relación 1:1 no puede describirlo.",
+              "Muchos a muchos: innecesario aquí; un uno a muchos de dirección única es más simple, más barato de consultar y renderiza más rápido.",
+              "Muchos a uno: la misma relación descrita desde el lado de ingresos; desde la lista de productos hacia los ingresos, la cardinalidad es uno a muchos."
+            ]
+          },
+          {
+            "d": "Lógica empresarial compartida en muchos modelos = dataflows (entidades y transformaciones definidas una vez). Un conjunto de datos compartido comparte un modelo entero, no solo una parte de la lógica.",
+            "c": [
+              "Un conjunto de datos compartido por entidad: eso comparte un modelo entero, por lo que cada informe se ve obligado a usar ese modelo y los informes construidos sobre otras fuentes no pueden reutilizar solo las entidades.",
+              "Exportar a Excel en OneDrive: copias manuales que divergen, que es el problema de la referencia incorrecta a celdas que el proyecto busca eliminar.",
+              "Un conjunto de datos compartido por entidad: tres modelos para mantener y nada garantiza que las definiciones se mantengan consistentes entre ellos."
+            ]
+          }
         ]
       },
       "distribution": {
-        "rules": [
-          "Promover = respaldo informal que cualquiera puede aplicar; Certificar = revisión de calidad formal con mayor prominencia en la búsqueda.",
-          "Para incrustar contenido alojado en la web (como un video de Stream) en un panel, agregue un icono de contenido web.",
-          "Alertas de umbral = mosaicos de panel (tarjeta/KPI/indicador); suscripciones = programadas, no basadas en umbrales.",
-          "Q&A está activado en el panel, pero sus preguntas destacadas y sinónimos son configuraciones del conjunto de datos."
+        "groups": [
+          {
+            "d": "Promover = aval informal que cualquiera puede aplicar; Certificar = revisión formal de calidad con mayor prominencia en los resultados de búsqueda.",
+            "c": [
+              "Publicar los modelos semánticos en una aplicación: distribuye el contenido, no lo marca como certificado ni mejora el ranking de búsqueda.",
+              "Promover los modelos semánticos: un aval ligero que cualquiera puede aplicar, no una revisión formal de calidad.",
+              "Destacar el modelo semántico en la página de inicio: lo muestra en una página de inicio, no en los resultados de búsqueda."
+            ]
+          },
+          {
+            "d": "Para incrustar contenido alojado en web (como un video de Stream) en un panel, añada una ficha de contenido web.",
+            "c": [
+              "video: no existe ningún tipo de ficha \"video\" para paneles.",
+              "datos de transmisión personalizados — para flujos de datos en directo, no para incrustar video.",
+              "cuadro de texto — muestra texto estático, no un video."
+            ]
+          },
+          {
+            "d": "Alertas de umbral = azulejos del panel (tarjeta/KPI/medidor); suscripciones = programadas, no basadas en umbrales.",
+            "c": [
+              "alerta en un visual KPI del informe — las alertas no se pueden configurar en visuales de informes, solo en azulejos del panel.",
+              "crear una suscripción — las suscripciones son instantáneas programadas, no activadas por umbrales.",
+              "configurar una alerta en la página — las alertas no se configuran en páginas completas."
+            ]
+          },
+          {
+            "d": "Q&A está activado en el panel, pero sus preguntas destacadas y sinónimos son configuraciones del conjunto de datos.",
+            "c": [
+              "Suscripciones — programar el envío por correo electrónico de una página de informe; nada que ver con los prompts de Q&A.",
+              "Paneles — las configuraciones del panel contienen el interruptor de Q&A, pero la lista de preguntas de muestra se almacena en el conjunto de datos, no aquí.",
+              "Libros de trabajo — configuraciones de libro de Excel, sin relación con Q&A."
+            ]
+          }
         ]
       },
       "transformations": {
-        "rules": [
-          "Reduzca un modelo eliminando columnas no utilizadas; nunca elimine detalles requeridos ni amplíe los tipos de datos.",
-          "Divida por el delimitador, luego establezca el tipo de datos de la parte de fecha a Fecha para que aparezca la jerarquía de fecha automática.",
-          "Si una columna nunca debe verse, elimínela durante la importación. Ocultar es cosmético y RLS filtra filas, no campos.",
-          "Una jerarquía de fecha incorporada necesita un tipo de datos Fecha real. Extraer el texto es solo la mitad del trabajo; el cambio de tipo es la mitad que le da Año, Trimestre, Mes, Día."
+        "groups": [
+          {
+            "d": "Reducir un modelo eliminando columnas no utilizadas y estrechando las columnas utilizadas a las necesidades del análisis de precisión.",
+            "c": [
+              "Eliminar la columna TransactionID — eliminar la clave de transición cambia el grano y rompe el análisis.",
+              "Cambiar el tipo de datos de la columna PostDate a Fecha — PostDate no se usa en absoluto, por lo que debe eliminarse, no estrecharse."
+            ]
+          },
+          {
+            "d": "Para convertir una lista delimitada en una celda en múltiples filas, dividir el texto en una lista y luego expandir a nuevas filas.",
+            "c": [
+              "Table.Unpivot — rota columnas en filas; no divide texto separado por comas dentro de una celda.",
+              "Table.SplitColumn — divide en columnas adicionales (classes.1), no nuevas filas.",
+              "SplitTextByPositions — divide en una posición de carácter fija, no en el delimitador de coma."
+            ]
+          },
+          {
+            "d": "Reducir un modelo eliminando columnas no utilizadas; nunca eliminar detalles requeridos ni ensanchar tipos de datos.",
+            "c": [
+              "OrderID a texto — texto es más ancho, por lo que crece el modelo.",
+              "Excluir productos discontinuados — elimina datos que los informes pueden necesitar.",
+              "Agrupar por CategoryID — colapsa los detalles y puede no reducir de manera útil."
+            ]
+          },
+          {
+            "d": "Reducir la carga de consulta = filtrar filas no utilizadas + dividir/recortar columnas para incluir solo lo necesario.",
+            "c": [
+              "Delivery_Time a Integer — un cambio de tipo que no elimina filas ni columnas.",
+              "Eliminar Canceled Date — elimina una columna pero sigue cargando las filas canceladas.",
+              "Eliminar Sales_Date — se utiliza la parte de fecha, por lo que esto rompe el análisis."
+            ]
+          },
+          {
+            "d": "Muchas columnas de período/categoría → una columna de medida = Despivotar.",
+            "c": [
+              "Pivotar columna — hace la tabla más ancha, en la dirección opuesta.",
+              "Fusionar columnas — combina valores en una sola columna, no filas atributo/valor.",
+              "Transponer — invierte filas y columnas, no la forma necesaria."
+            ]
+          },
+          {
+            "d": "Power BI mapea automáticamente las columnas de geocodificación cuyos nombres son campos geográficos reconocidos (País, Estado, Ciudad, etc.).",
+            "c": [
+              "Códigos postales/códigos ZIP — cambia los valores a códigos, que se representan como puntos en lugar de regiones del país.",
+              "Renombrar tabla — el nombre de la tabla no impulsa el mapeo geográfico; lo hace la columna.",
+              "Agrupación predeterminada — afecta la agregación (conteo/suma), no la geocodificación.",
+              "Columna Geoportal — no añade el reconocimiento geográfico que necesitan los valores.",
+              "Tipo de datos — cambiar el tipo de datos no es lo que hace que una columna se mapee como país."
+            ]
+          },
+          {
+            "d": "Dividir en el delimitador, luego establecer el tipo de datos de la parte de fecha como Date para que aparezca la jerarquía de fechas automática.",
+            "c": [
+              "Últimos 11 caracteres — mantiene la hora final y parte de la palabra at, no una fecha útil.",
+              "Cambio directo de tipo — toda la cadena no puede convertirse debido a la palabra at y la hora.",
+              "Primeros 11 caracteres — una extracción de posición fija que deja el valor como texto; sin el tipo Date no aparece la jerarquía."
+            ]
+          },
+          {
+            "d": "Si una columna nunca debe verse, elimínela durante la importación. Ocultar es cosmético y los filtros RLS eliminan filas, no campos.",
+            "c": [
+              "Columnas ocultas: ocultar solo afecta al panel de campos; los valores siguen estando en el modelo y son legibles por cualquiera que pueda abrirlo.",
+              "Seguridad a nivel de fila: filtra filas, no columnas; el texto de Subject y Body permanece en el modelo para cada fila visible."
+            ]
+          },
+          {
+            "d": "Una jerarquía de fechas integrada requiere un tipo de datos Date real. Extraer el texto es solo la mitad del trabajo; el cambio de tipo es la otra mitad que le proporciona Año, Trimestre, Mes, Día.",
+            "c": [
+              "Cambiar el tipo a Date: \"2018-12-31 at 08:59\" no es un literal de fecha reconocido, por lo que la columna simplemente se convierte en un error.",
+              "Últimos 11 caracteres: los últimos 11 caracteres son un fragmento de la hora, no una fecha.",
+              "Primeros 11 caracteres: obtiene texto de fecha, pero sin convertir la columna al tipo Date, Power BI no construye ninguna jerarquía de fechas."
+            ]
+          }
         ]
       },
       "rls_security": {
-        "rules": [
-          "Use las etiquetas de sensibilidad de Microsoft Information Protection para marcar y mostrar la clasificación de contenido (como PII) en elementos de Power BI.",
-          "El cifrado del contenido exportado de Power BI = etiquetas de sensibilidad.",
-          "Promover = distintivo de autoservicio \"confía en mí\"; Certificar = respaldo revisado y autorizado de estándares.",
-          "\"Debe ver los datos pero no debe editarlos\" = publicar una aplicación y otorgar permiso de aplicación. Los roles del área de trabajo son para quienes crean.",
-          "RLS dinámico que debe viajar desde Desktop al servicio usa USERPRINCIPALNAME() coincidiendo con una columna UPN/correo electrónico, nunca USERNAME() y nunca una columna de nombre para mostrar.",
-          "RLS dinámico = un rol más USERPRINCIPALNAME() (preferido en el servicio) o USERNAME() contra una columna de identidad, luego recorrer la cadena de relaciones: un filtro de seguridad solo viaja donde la dirección de filtrado cruzado lo permite."
+        "groups": [
+          {
+            "d": "Utilice las etiquetas de sensibilidad de protección de información de Microsoft para marcar y mostrar la clasificación del contenido (como PII) en elementos de Power BI.",
+            "c": [
+              "comentarios: notas de texto manuales, no una clasificación estructurada y navegable.",
+              "mosaicos: muestran contenido; no llevan una señal de clasificación.",
+              "Grupos de Active Directory: controlan el acceso, no la clasificación del contenido."
+            ]
+          },
+          {
+            "d": "Encriptación del contenido exportado de Power BI = etiquetas de sensibilidad.",
+            "c": [
+              "Certificaciones: marcan el contenido como confiable, no encriptado.",
+              "RLS: limita filas, no encripta archivos.",
+              "Intune: gestión de dispositivos/aplicaciones, no encriptación de contenido."
+            ]
+          },
+          {
+            "d": "Identidad dinámica RLS = [Email Address] = USERPRINCIPALNAME(); evite USERNAME(), que difiere según el entorno.",
+            "c": [
+              "USERNAME() — devuelve domain\\username en Desktop pero UPN en el servicio, por lo que es inconsistente.",
+              "Nombre del empleado vs UPN: compara un nombre de visualización con un nombre principal (identidad no coincidente).",
+              "Nombre del empleado = USERNAME() — columna incorrecta más la función inconsistente."
+            ]
+          },
+          {
+            "d": "Promover = distintivo de visibilidad \"confíe en mí\" de autoservicio; Certificar = revisión y aval autoritario de estándares.",
+            "c": [
+              "Promover: un distintivo de visibilidad de autoservicio sin revisión formal de calidad.",
+              "Crear una imagen — una imagen no transmite ninguna señal de gobernanza.",
+              "Etiqueta de sensibilidad — clasifica la confidencialidad de los datos, no su calidad/estándares."
+            ]
+          },
+          {
+            "d": "\"Debe ver los datos pero no editarlos\" = publicar una aplicación y conceder permisos de aplicación. Los roles de espacio de trabajo son para quienes construyen.",
+            "c": [
+              "Nuevo espacio de trabajo + Miembro — los miembros del espacio de trabajo pueden editar y reordenar informes, lo que rompe el requisito de no cambiar la disposición.",
+              "Espacio de trabajo diferente — traslada el contenido sin cambiar quién puede editarlo.",
+              "Miembros del espacio de trabajo existente — la opción más permisiva: podrían editar informes y ver el contenido de otras regiones."
+            ]
+          },
+          {
+            "d": "RLS dinámico que debe viajar desde Desktop al servicio usa USERPRINCIPALNAME() emparejado con una columna UPN/correo, nunca USERNAME() y nunca una columna de nombre visual.",
+            "c": [
+              "USERNAME() en correo electrónico — USERNAME() devuelve DOMAIN\\User en Desktop pero un UPN en el servicio, por lo que el filtro no puede comportarse idénticamente en ambos.",
+              "USEROBJECTID() en nombre — devuelve un GUID de objeto Azure AD, que nunca es igual a un nombre de empleado (y la columna no coincide con la salida de la función).",
+              "USERNAME() en nombre — ambas coincidencias fallan a la vez: inicio de sesión estilo Windows comparado con una columna de nombre."
+            ]
+          },
+          {
+            "d": "RLS dinámico = un rol más USERPRINCIPALNAME() (preferido en el servicio) o USERNAME() contra una columna de identidad, luego recorrer la cadena de relaciones: un filtro de seguridad solo viaja donde permite la dirección de filtrado cruzado.",
+            "c": [
+              "USEROBJECTID() — devuelve el GUID del objeto Azure AD, que nunca coincidirá con una dirección de correo electrónico en Manager_Email.",
+              "Un rol por país — funciona, pero contradice directamente el requisito de minimizar el número de roles.",
+              "Filtrado cruzado a Simple — la dirección que impide que el filtro de seguridad de País se propague hacia abajo al Detalle de Compra."
+            ]
+          },
+          {
+            "d": "Analizar en Excel contra un modelo semántico compartido necesita permiso Build (más la configuración del inquilino), no un rol de espacio de trabajo y no una copia de libro.",
+            "c": [
+              "libro preelaborado — una instantánea fija de lo que se exportó; no concede acceso al conjunto de datos, y el equipo no puede actualizar ni rebanar el modelo desde dentro.",
+              "Rol RLS — un filtro de filas, no una concesión de acceso; añadir personas a un rol que no pueden alcanzar para usar el modelo cambia nada.",
+              "permisos de escritura — los permisos de conjunto de datos en Power BI son Leer, Construir y Compartir; no existe permiso de escritura para conceder, y escribir no es lo que necesita el análisis de Excel."
+            ]
+          },
+          {
+            "d": "RLS se escribe en Desktop y se asigna en el servicio; los usuarios deben estar en un rol, o los filtros RLS los reducirán a cero filas.",
+            "c": [
+              "compartir el conjunto de datos — concede acceso al modelo pero no pone a nadie en el rol de RRHH, por lo que RLS sigue devolviendo nada para ellos.",
+              "Cambiar la configuración de RLS en Desktop — edita la definición del rol, no asigna miembros y requeriría un republish para que surta efecto.",
+              "Importar una tabla de miembros del equipo — esa es la fuente de datos para el RLS dinámico; la membresía del rol aún tiene que ser asignada."
+            ]
+          },
+          {
+            "d": "Clasificar el contenido para que sea visible mientras se navega es exactamente para lo que sirven las etiquetas de sensibilidad; los permisos y los comentarios no son clasificación.",
+            "c": [
+              "Tiles — los tiles son los visuales dentro de un solo panel y no pueden marcar ese panel en una lista de navegación.",
+              "Comentarios — texto libre que no es visible mientras se navega y no es legible por máquinas, por lo que nadie que escanee la lista ve una advertencia de PII.",
+              "Grupos de Active Directory — controlan quién puede acceder a los elementos; no dicen nada sobre el contenido en sí."
+            ]
+          },
+          {
+            "d": "Etiqueta en Desktop cuando el riesgo incluye que el archivo mismo sea enviado por correo electrónico; una etiqueta aplicada solo en el servicio protege el contenido, no el archivo que ya se envió.",
+            "c": [
+              "Certificar el modelo semántico y el informe — es un distintivo de aprobación; no añade cifrado ni restricción sobre quién puede abrir el archivo.",
+              "Conexión en vivo — un modo de conexión para la fuente de datos, no un mecanismo de protección para el archivo.",
+              "Aplicar la etiqueta en el servicio — ocurre después del publish, por lo que el PBIX compartido por correo electrónico ya está sin protección."
+            ]
+          },
+          {
+            "d": "La seguridad a nivel de fila es un filtro de tabla dentro de un rol con membresía. Un slicer, un filtro, un parámetro o una medida nunca son un límite de seguridad.",
+            "c": [
+              "Parámetro DepartmentID — los parámetros se establecen cuando se construye o actualiza el modelo y son los mismos para cada espectador, por lo que no pueden variar por usuario.",
+              "Medida CURRENTGROUP — una medida calcula un valor; no restringe qué filas puede consultar un usuario, por lo que no es seguridad.",
+              "Slicer de Department — un slicer es un control del usuario; cualquiera puede limpiarlo y ver todos los departamentos."
+            ]
+          }
         ]
       },
       "star_schema_model": {
-        "rules": [
-          "Para múltiples roles de fecha, cree una tabla de fecha por clave externa (dimensiones de juego de roles), cada una con una relación activa.",
-          "Una tabla de fecha admite una ruta de filtro activa; para roles de fecha paralelos, cree una tabla de fecha de juego de roles por clave y asigne a cada una una relación activa."
+        "groups": [
+          {
+            "d": "Dimensión = mantener la(s) columna(s) clave + eliminar duplicados + descartar columnas irrelevantes.",
+            "c": [
+              "Eliminar duplicados de City — dedupa la columna incorrecta y mantiene City.",
+              "Eliminar duplicados de la tabla — dedupa en todas las columnas, por lo que un país con varias ciudades se repite.",
+              "Eliminar columna Country — elimina la misma columna que necesita la dimensión."
+            ]
+          },
+          {
+            "d": "Para múltiples roles de fecha, crear una tabla de fecha por clave externa (dimensiones de juego de rol), cada una con una relación activa.",
+            "c": [
+              "No — el enfoque es válido: las dimensiones de fecha de juego de rol con relaciones activas satisfacen el objetivo."
+            ]
+          },
+          {
+            "d": "Una tabla de fechas soporta un único camino de filtro activo; para roles de fecha paralelos, construya una tabla de fecha de rol por clave y asigne a cada una una relación activa.",
+            "c": [
+              "Sí — las relaciones inactivas por sí solas no modifican ningún número en ningún visual."
+            ]
+          }
         ]
       },
       "tooltips_drillthrough": {
-        "rules": [
-          "Una página de información sobre herramientas necesita tres cosas: visuales, \"Permitir uso como información sobre herramientas\" en esa página y filtros en esa página."
+        "groups": [
+          {
+            "d": "Un página de tooltip necesita tres elementos: visuales, la opción \"Permitir uso como tooltip\" en dicha página y filtros en esa página.",
+            "c": [
+              "Filtros del visual objetivo — los filtros pertenecen a la página del tooltip, no al visual objetivo.",
+              "Alternador de tooltip de página objetivo — la opción \"Permitir uso como tooltip\" se establece en la página del tooltip, no en la página objetivo."
+            ]
+          }
         ]
       },
       "bookmarks_navigation": {
-        "rules": [
-          "Para la navegación dentro del informe que sobrevive a la reimplementación, use botones con acciones de marcador, no enlaces URL."
+        "groups": [
+          {
+            "d": "Para navegación dentro del informe que sobreviva a un rediseño, utilice botones con acciones de marcador, no enlaces URL.",
+            "c": [
+              "Caja de texto + enlace — un hipervínculo apunta a una URL específica que se rompe cuando el informe se mueve a otro espacio de trabajo.",
+              "Menú desplegable de Power Apps — un visual de Power Apps no navega entre páginas del informe."
+            ]
+          }
         ]
       },
       "time_intelligence": {
-        "rules": [
-          "Toda función de inteligencia de tiempo necesita una tabla de fecha marcada y contigua relacionada con la tabla de hechos.",
-          "Las comparaciones con el año anterior desplazan el filtro de fecha (DATEADD, o SAMEPERIODLASTYEAR) alrededor de la medida que ya tiene; las funciones YTD construyen la acumulación actual en su lugar."
+        "groups": [
+          {
+            "d": "Cada función de inteligencia temporal necesita una tabla de fechas marcada y continua relacionada con la tabla de hechos.",
+            "c": [
+              "Columna de fecha en la tabla de hechos — no hay dimensión de fecha separada, por lo que no existe un calendario continuo para expandir el año sobre.",
+              "Bidireccional hecho-a-hecho — crea caminos de filtro ambiguos y no tiene nada que ver con fechas.",
+              "DirectQuery sin tabla de fechas — el modo de almacenamiento es irrelevante y la tabla de fechas faltante rompe la función."
+            ]
+          },
+          {
+            "d": "Las comparaciones de años anteriores desplazan el filtro de fecha (DATEADD o SAMEPERIODLASTYEAR) alrededor de la medida que ya tiene; las funciones YTD construyen la acumulación actual en lugar de eso.",
+            "c": [
+              "TOTALYTD — evalúa su propia expresión año a la fecha para el año actual; no retrocede un año.",
+              "DATESYTD — devuelve únicamente las fechas año a la fecha del año actual.",
+              "ENDOFYEAR — devuelve la última fecha de un año, no un rango desplazado de fechas."
+            ]
+          }
         ]
       },
       "calculation_groups": {
-        "rules": [
-          "Escriba la lógica de un grupo de cálculo una vez contra SELECTEDMEASURE() para que se aplique a cada medida.",
-          "Los campos de leyenda, eje, filas y segmentación toman columnas; si el campo combinado aún no existe, una columna calculada es lo que lo crea."
+        "groups": [
+          {
+            "d": "Escriba la lógica de un grupo de cálculos una vez contra SELECTEDMEASURE() para que se aplique a cada medida.",
+            "c": [
+              "CALCULATE — modifica el contexto de filtro; nunca hace referencia a una medida.",
+              "USERELATIONSHIP — activa una relación inactiva dentro de CALCULATE.",
+              "SELECTEDVALUE — devuelve el único valor de una columna cuando hay una sola fila en el contexto."
+            ]
+          },
+          {
+            "d": "Las leyendas, ejes, filas y pozos de rebanadores admiten columnas; si el campo combinado no existe aún, una columna calculada es lo que lo crea.",
+            "c": [
+              "cuerda de formato dinámica — cambia cómo se muestra un número de medida; ni crea un campo ni almacena texto combinado.",
+              "medida — una medida se evalúa en tiempo de consulta y no puede ir en un pozo de leyenda o eje, que admiten solo columnas.",
+              "grupo de cálculo — aplica un cálculo reutilizable a muchas medidas; no produce un campo por fila para una leyenda."
+            ]
+          }
         ]
       },
       "visual_calculations": {
-        "rules": [
-          "Los cálculos visuales viven en el visual; las medidas del modelo viven en el modelo."
+        "groups": [
+          {
+            "d": "Los cálculos visuales residen en el visual; las medidas del modelo residen en el modelo.",
+            "c": [
+              "En el modelo semántico — que describe medidas, que son objetos de modelo.",
+              "Editor de Power Query — que es conformación de datos, realizada antes de cargar el modelo.",
+              "Etapa de pipeline — un pipeline de implementación promueve contenido entre espacios de trabajo; no realiza ningún cálculo."
+            ]
+          }
         ]
       },
       "deployment_lifecycle": {
-        "rules": [
-          "Los pipelines promueven hacia adelante, un espacio de trabajo por etapa, con reglas de implementación para valores específicos del entorno.",
-          "Las fases separadas implican áreas de trabajo separadas. Los consumidores reciben una aplicación, nunca un rol de área de trabajo.",
-          "Fase del ciclo de vida = área de trabajo. Una aplicación es una vista sobre un área de trabajo, nunca una copia de ella: la separación proviene del límite del área de trabajo, no de la nomenclatura ni de la publicación de la aplicación."
+        "groups": [
+          {
+            "d": "Los pipelines promueven hacia adelante, con un espacio de trabajo por etapa y reglas de implementación para valores específicos del entorno.",
+            "c": [
+              "Invertido — la producción nunca puede ser la primera etapa.",
+              "Sin etapa de prueba — se implementa la producción antes de probar nada.",
+              "Inicio incorrecto — el contenido de desarrollo es lo que se promueve, no el de prueba."
+            ]
+          },
+          {
+            "d": "Etapas separadas significa espacios de trabajo separados. Los consumidores reciben una aplicación, nunca un rol de espacio de trabajo.",
+            "c": [
+              "Conjunto de datos compartido desde el espacio de trabajo de desarrollo — los informes de producción permanecen vinculados a un conjunto de datos de desarrollo, por lo que un cambio en el desarrollo rompe la producción y los activos no están separados.",
+              "Un espacio de trabajo más una aplicación — los activos de desarrollo y producción residen en el mismo espacio de trabajo; cualquier persona con acceso al espacio de trabajo ve el contenido de desarrollo.",
+              "Copias con sufijo DEV en un solo espacio de trabajo — mismo espacio de trabajo nuevamente, por lo que los usuarios finales ven activos de desarrollo y las copias se desvían."
+            ]
+          },
+          {
+            "d": "Etapa del ciclo de vida = espacio de trabajo. Una aplicación es una vista sobre un espacio de trabajo, nunca una copia de él — la separación proviene del límite del espacio de trabajo, no del nombre o publicación de la aplicación.",
+            "c": [
+              "Un espacio de trabajo más una aplicación — la aplicación es solo una presentación de solo lectura de ese mismo espacio de trabajo, por lo que los activos de desarrollo residen junto a los de producción y la publicación empuja contenido de desarrollo a los usuarios.",
+              "Copias con sufijo DEV — un sufijo de nombre no oculta nada; el acceso al espacio de trabajo permite a los usuarios finales abrir cada elemento, incluidas las copias DEV.",
+              "La producción lee el conjunto de datos de desarrollo — el informe de producción permanece enlazado al modelo semántico de desarrollo, por lo que las ediciones de desarrollo fluyen hacia la producción y los usuarios necesitan acceso al conjunto de datos de desarrollo"
+            ]
+          }
         ]
       }
     }
