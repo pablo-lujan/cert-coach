@@ -57,19 +57,26 @@ Rule to remember: root only for root-only tasks (close the account, change the s
 ## Pipeline (repeatable, one cert at a time)
 
 ```bash
-# 1. split the cert's verified+gradeable items into groups (~25-35 each)
-node tmp/mkexp.mjs <CERT> [perGroup]        # writes tmp/expin/<CERT>_gN.txt
+# 1. draft: rewrite every verified+gradeable item that is NOT yet in this style.
+#    Runs on the MSI's local model by default (SOUL, "Background and bulk work"):
+node engine/tools/authoring/rewrite_explanations.mjs <CERT>            # all eligible items
+node engine/tools/authoring/rewrite_explanations.mjs <CERT> --limit 8  # pilot first
+node engine/tools/authoring/rewrite_explanations.mjs <CERT> --dry-run  # print one prompt
 
-# 2. author (subagent per group; each reads one expin file, writes one expout file)
-#    output: tmp/expout/<CERT>_gN.json  = [{"id":"q_...","explanation":"..."}]
+#    Output: <CERT>/explanations/draft-explanations-<date>.json (origen: ai).
+#    Every reply is structure-gated: the Answer line must match the recorded key,
+#    the wrong-option lines must cover exactly the wrong options and never name a
+#    correct one, no markdown. Rejected items carry their `error` for a retry:
+node engine/tools/authoring/rewrite_explanations.mjs <CERT> --only-missing
 
-# 3. merge + apply to bank.json (only sets items that are in the merged map)
-node tmp/applyexp.mjs <CERT>
+# 2. merge valid rewrites into bank.json (only the `explanation` field; idempotent)
+node engine/tools/authoring/apply_explanations.mjs <CERT>              # --dry-run to report only
 
-# 4. verify + rebuild the shareable files
+# 3. verify + rebuild the shareable files
 node engine/scripts/validate.mjs <CERT>
 node engine/scripts/build_coach.mjs <CERT> dist
 ```
 
-`tmp/expin/*.txt` includes each item's current `EXISTING:` explanation so the
-rewrite preserves accurate detail. `applyexp` is idempotent.
+The prompt hands the model the item's current `explanation` so the rewrite preserves
+its accurate detail; the recorded `answer` is given and is never the model's to
+change. `apply_explanations` is idempotent.

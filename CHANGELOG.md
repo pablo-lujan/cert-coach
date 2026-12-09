@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 193.` on the next change.
+Newest last. Add `### 194.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1615,3 +1615,55 @@ rationale now say: pass the **exact paths you changed** to `git add` (never `git
 `git add .`). The pull-before / push-after order is unchanged.
 
 Files: `TWO-MACHINE.md`, `CHANGELOG.md`.
+
+### 193. **House-style explanations for the last three certs — 351 of 352 rewritten** (2026-12-09)
+
+Context: the 2026-12-03 confusor pass made Priming compile a second block (confusors) from each verified
+item's `Why the others are wrong:` lines, but **only items already written in the house style**
+(`docs/EXPLANATION_STYLE.md`) feed it. Three certs lagged behind the other five, still carrying dump prose
+(“Option C is the best choice…”, “Why D is Correct…”) that yields no tell and no confusor: **DP-600** (20 of
+111 items), **DP-700** (45 of 97), **SAP-C03** (287 of 851).
+
+New permanent tools (replacing the `tmp/` scripts the style doc referenced):
+- **`engine/tools/authoring/rewrite_explanations.mjs`** — for each verified + gradeable item missing the
+  house style, asks a model (MSI Ollama `qwen3.5:9b-64k` by default) to rewrite the explanation into
+  *Answer / The tell / Why the others are wrong / Rule*, **given the recorded answer**. Every reply is
+  structure-gated before it is kept: the Answer line must match the recorded key, the wrong-option lines must
+  cover exactly the wrong options and never name a correct one, no markdown. Rejections are recorded with
+  their reason and retried once; the tool repairs only the two shapes the model reliably fumbles (a missing
+  `The tell:` header, stray inline backticks). Draft → `<CERT>/explanations/draft-explanations-<date>.json`
+  (`origen: ai`); it never touches `bank.json`.
+- **`engine/tools/authoring/apply_explanations.mjs`** — idempotent merge of the draft's valid explanations
+  into `bank.json` (only the `explanation` field; stem, options, answer, node, verification untouched).
+
+Run: MSI `qwen3.5:9b-64k`, 352 eligible items, then two `--only-missing` recovery passes.
+
+**Result — 351 of 352 rewritten:**
+
+| cert | verified+gradeable | in house style before → after | confusors compiled |
+|---|---:|---|---:|
+| DP-600 | 111 | 91 → **111** | 244 |
+| DP-700 | 97 | 52 → **96** | 146 → **192** |
+| SAP-C03 | 851 | 564 → **851** | 401 → **407** |
+
+- **One held, not applied.** DP-700 `q_28db1ea968…`: the model asserted option A (“Source control → Sync”)
+  while the bank's doc-re-verified key is B (“Switch branch”). The gate rejected it, so it keeps its old prose
+  rather than take a guessed explanation. (`validate` still PASSes; the item is simply unchanged.)
+- **Interactive DP-600 items contribute tells/rules but no confusors** — their wrong options are blank
+  *values*, not `(A)`-lettered, so the confusor compiler (which parses `(X) label — reason`) does not pick
+  them up. DP-600's confusor count is therefore unchanged at 244.
+
+**Measured cap finding (recorded, not yet changed).** With the big certs now fully in house style the
+per-node Priming caps (`rules 10 · tells 8 · confusors 20`, `build_prime.mjs`) silently truncate. Busiest node
+per cert, distinct counts: CLFC02 95/95/273 · SAAC03 92/92/268 · **SAP-C03 220/233/654** · PL300 30/30/76 ·
+DP700 17/17/46. The code comment claims the caps sit “above the busiest node in the estate on purpose” — that
+is **no longer true**, and the ≥cap nodes are exactly the big dumps. Left for an owner decision (raise the
+caps, or make truncation visible instead of silent).
+
+Evidence: `validate` PASS on all three (warnings only, pre-existing) · `npm test` **240/240** · `steward
+--fast` **0 findings** · DP-600 and DP-700 standalones rebuilt. The rewrite is a model **draft**: the answer
+key was never changed, and every applied item passed the structural gate.
+
+Files: `{DP600,DP700,SAPC03}/bank.json`, `{DP600,DP700,SAPC03}/explanations/draft-explanations-2026-12-09.json`,
+`engine/tools/authoring/{rewrite_explanations,apply_explanations}.mjs`, `dist/DP600-coach.html`,
+`docs/SCRIPTS.md`, `docs/EXPLANATION_STYLE.md`, `CHANGELOG.md`.

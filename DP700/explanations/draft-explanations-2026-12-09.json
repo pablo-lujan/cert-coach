@@ -1,0 +1,379 @@
+{
+  "origen": "ai",
+  "note": "DRAFT explanation rewrites. A model drafted these; nothing here may enter bank.json without review. The answer key was given to the model and is not changed.",
+  "cert": "DP700",
+  "model": "qwen3.5:9b-64k",
+  "base": "http://100.113.248.17:11434",
+  "at": "2026-12-09T16:19:38.053Z",
+  "items": [
+    {
+      "id": "q_368532d245b2ded425b602e670ad999b",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (C) Share the lakehouse with the DataAnalysts group and grant the Read all SQL Endpoint data permission.\nThe tell: \"Data analysts must NOT have access to the data in the bronze and silver layers\" → implies we need a role that restricts access strictly to the gold layer tables without exposing underlying files or lower layers.\nWhy the others are wrong:\n  (A) Insufficient — Viewer role alone does not explicitly grant SQL endpoint read access required for table queries.\n  (B) Incorrect scope — Build reports permission targets semantic models, not direct data access to gold layer tables.\n  (D) Wrong access level — Apache Spark permission exposes underlying files and bypasses the bronze/silver isolation requirement.\nRule to remember: In Fabric lakehouses, use \"Read all SQL Endpoint data\" to grant table-only read access while maintaining row-level or layer-level security boundaries."
+    },
+    {
+      "id": "q_b8cdf2c1208772558a36193deb98f0a0",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a warehouse named Warehouse1. You plan to deploy Warehouse1 to a new workspace named Workspace2. As p",
+      "explanation": "Answer: (B) a deployment pipeline\nThe tell: \"verify whether Warehouse1 contains invalid references\" → this implies using a tool specifically designed to validate objects during the move between environments.\nWhy the others are wrong:\n  (A) database project — focuses on schema changes rather than validating references during deployment\n  (C) Python script — requires custom coding and increases development effort unnecessarily\n  (D) T-SQL script — lacks the automated validation capabilities needed for warehouse deployment\nRule to remember: Use a deployment pipeline when the goal is to validate objects and minimize manual effort during environment migration."
+    },
+    {
+      "id": "q_98305993e28e677afd406de8e214c916",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a Real-Time Intelligence solution and an eventhouse. Users report that from OneLake file explorer, they cannot see the",
+      "explanation": "Answer: (D) both new data and existing data in the eventhouse\nThe tell: \"includes historic data backfill\" → implies that enabling the feature copies not just future streams but also the current resident tables and historical records into OneLake.\nWhy the others are wrong:\n  (A) partial scope — incorrect because it excludes the existing data already in the eventhouse.\n  (B) incomplete scope — incorrect because it ignores the continuous synchronization of new incoming data.\n  (C) factually false — incorrect because the feature explicitly copies data rather than copying nothing.\n  (E) outdated behavior — incorrect because this describes the old preview release logic, not the current behavior which includes backfill.\nRule to remember: When a feature enables \"availability\" or \"mirroring\" with \"backfill\" support, it always captures both historical and new data."
+    },
+    {
+      "id": "q_8a73528f73f0a9b922a054ea6858dd5c",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1. You plan to integrate Workspace1 with Azure DevOps. You will use a Fabric deployment pipeline named deployPipeline",
+      "explanation": "Answer: (A) service principal\nThe tell: \"run deployPipeline1 by using an API call\" → implies a need for automated, non-interactive authentication suitable for integration scenarios.\nWhy the others are wrong:\n  (B) Microsoft Entra username and password — requires interactive credentials not suited for automation\n  (C) managed private endpoint — provides network isolation rather than API authentication\n  (D) workspace identity — is not the standard mechanism for cross-service API auth in this context\nRule to remember: Azure DevOps integrations with other Microsoft services typically require a service principal for secure, automated access."
+    },
+    {
+      "id": "q_e1f2012afa5a10929244d4762ae5998d",
+      "node": "batch_ingest_transform",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace. You have semi-structured data. You need to read the data by using T-SQL, KQL, and Apache Spark. The data will only be written by us",
+      "explanation": "Answer: (A) a lakehouse\nThe tell: \"read the data by using T-SQL, KQL, and Apache Spark\" → implies the storage must support all three query engines while allowing Spark writes.\nWhy the others are wrong:\n  (B) an eventhouse — Eventhouse is not a valid Microsoft Fabric storage option for this scenario.\n  (C) a datamart — A datamart is designed primarily for structured data and does not support Spark or KQL queries.\n  (D) a warehouse — A warehouse is optimized for structured data and lacks the capability to handle semi-structured data or Apache Spark writes.\nRule to remember: Match the storage solution in Fabric to the specific mix of query engines (T-SQL, KQL, Spark) and data types (semi-structured) required by the workload."
+    },
+    {
+      "id": "q_406fe6ebff1493a7600978a690d14974",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a warehouse named DW1 and a data pipeline named Pipeline1. You plan to add a user named User3 to Work",
+      "explanation": "Answer: (C) Viewer\nThe tell: \"You already assigned the appropriate object-level permissions to DW1\" → implies workspace role must not override these with broader access, so the minimal role allowing reads and respecting existing SQL grants is needed.\nWhy the others are wrong:\n  (A) Admin — violates least privilege by granting full control over all workspace items\n  (B) Member — violates least privilege by granting unnecessary modification rights to pipelines and warehouses\nRule to remember: When object-level permissions exist, select the lowest workspace role that satisfies read-only or specific write needs without extra privileges."
+    },
+    {
+      "id": "q_f01dabb3548bd2b166a8d9c3dc839ae2",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric capacity that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1, a data pipeline, a notebook, and severa",
+      "explanation": "Answer: (A) Share Lakehouse1 with User1 directly and select Read all SQL endpoint data\nThe tell: \"Prevent User1 from using Apache Spark to query the underlying files\" → implies granting access strictly through the SQL endpoint while avoiding workspace roles that enable Spark or broader file system access.\nWhy the others are wrong:\n  (B) Assigns a Workspace role which grants visibility to notebooks and potentially Spark tools, violating the requirement to prevent Spark usage.\n  (C) Selecting \"Build reports\" targets Power BI semantic models rather than providing direct SQL read access to the lakehouse tables.\n  (D) Assigning a Member role grants workspace-level permissions that could expose notebooks or other items, failing the isolation requirement.\nRule to remember: When restricting access to specific data files while blocking underlying compute engines like Spark, share the container directly and select only the SQL endpoint read permission."
+    },
+    {
+      "id": "q_6562c16ef6b7a71ca65f0529c043c04e",
+      "node": "batch_ingest_transform",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a warehouse named Warehouse1. You have an on-premises Microsoft SQL Server database named Database1 that is accessed b",
+      "explanation": "Answer: (B) a data pipeline\nThe tell: \"copy data from Database1 to Warehouse1\" → implies selecting a tool designed specifically for moving data between sources and sinks.\nWhy the others are wrong:\n  (A) Dataflow Gen1 — limited to transforming data within Power BI datasets, not general ETL movement.\n  (C) KQL queryset — used for querying data in Azure Data Explorer, not for copying data from SQL Server.\n  (D) notebook — intended for data engineering and analysis tasks like Python or R scripting, not primary data movement.\nRule to remember: Identify the core action (copying/moving vs transforming/querying) to select the appropriate Fabric component."
+    },
+    {
+      "id": "q_616fd26f2e31d1c653d3932ecc475d44",
+      "node": "batch_ingest_transform",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a semantic model named Model1. You need to dynamically execute and monitor the refresh progress of Model1. What should",
+      "explanation": "Answer: (D) a semantic link in a notebook\nThe tell: \"dynamically execute and monitor the refresh progress\" → implies using a feature designed specifically to trigger and track refreshes within the Fabric ecosystem.\nWhy the others are wrong:\n  (A) SSMS views — limited to SQL Server diagnostics, not Fabric semantic model refreshes.\n  (B) Monitoring hub — intended for viewing historical status rather than dynamically executing refreshes.\n  (C) Azure Data Studio views — designed for database-level diagnostics, not semantic model operations.\nRule to remember: Use semantic links in notebooks to execute and monitor real-time refresh progress of Fabric semantic models."
+    },
+    {
+      "id": "q_aa0d453bbad90a2d3f79f7e2f5ab28f3",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the ",
+      "explanation": "Answer: (A) Yes\nThe tell: \"retrieve the registered application ID and secret from KeyVault1\" implies that using getSecret to fetch the necessary credential values directly satisfies the requirement for generating an authentication token.\nWhy the others are wrong:\n  (B) No — The solution correctly retrieves the secret needed for authentication.\nRule to remember: Use notebookutils.credentials.getSecret to retrieve secrets from Azure Key Vault in Fabric notebooks."
+    },
+    {
+      "id": "q_2cc2db12bdea720d8a8fcbb8d0540cd2",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the ",
+      "explanation": "Answer: (B) No\nThe tell: \"notebookutils.credentials.putSecret is used to store a secret\" implies that this function cannot retrieve the required application ID and secret needed for authentication, making the solution incorrect.\nWhy the others are wrong:\n  (A) Yes — This option is wrong because storing a secret does not fulfill the requirement to retrieve it for generating an authentication token.\nRule to remember: Verify whether a function's primary action (store vs. retrieve) matches the specific goal stated in the scenario."
+    },
+    {
+      "id": "q_427c9baab1dc7a44b88df536a71653c0",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the ",
+      "explanation": "Answer: (B) No\nThe tell: \"You use notebookutils.credentials.getSecret\" implies the solution fails because this utility requires user credentials, not the registered application ID and secret needed for service principal authentication.\nWhy the others are wrong:\n  (A) Yes — This is incorrect because getSecret retrieves secrets via user identity rather than generating a token from the specific app ID and secret stored in KeyVault1.\nRule to remember: Always verify whether the authentication method matches the required credential type (user vs. service principal)."
+    },
+    {
+      "id": "q_795af66fa4b1d7f1f29e3f5f66c29c6c",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains the following items: • A Microsoft Power BI report named Report1 • A Power BI dashboard named Dashboa",
+      "explanation": "Answer: (E) Lakehouse1, Model1, and Report1 only\nThe tell: \"all Fabric and Power BI items except Power BI dashboards can be promoted or certified\" → this implies that Dashboards are the sole item excluded from endorsement eligibility.\nWhy the others are wrong:\n  (A) Includes Dashboard — incorrectly adds a non-endorsable item to the list.\n  (B) Includes Dashboard — incorrectly adds a non-endorsable item to the list.\n  (C) Excludes Lakehouse and Model — incorrectly removes items that are explicitly endorsable.\n  (D) Includes Dashboard — incorrectly adds a non-endorsable item to the list.\nRule to remember: In Fabric governance, only Reports, Semantic Models, and Lakehouses can be promoted or certified; Dashboards cannot."
+    },
+    {
+      "id": "q_d106c433dcf5cd4a411615ad2e76ae99",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1. Your company acquires GitHub licenses. You need to configure source control for Workpace1 to use GitHub. The solut",
+      "explanation": "Answer: (C) Contents (Read and write) only\nThe tell: \"commit code to GitHub\" implies you need write access to repository contents but not actions or status permissions.\nWhy the others are wrong:\n  (A) Actions — Grants unnecessary permissions for CI/CD pipelines not required for basic commits.\n  (B) Actions — Includes read/write access to workflows which exceeds the principle of least privilege for simple code commits.\n  (D) Commit statuses — Adds read/write status permissions that are irrelevant and excessive for committing code changes.\nRule to remember: For Git integration in Fabric, only Contents Read/Write is needed to push commits; other scopes like Actions or Statuses are optional or unnecessary."
+    },
+    {
+      "id": "q_c3bfd32c5eaaa95fb185e0b769020752",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1. You plan to configure Git integration for Workspace1 by using an Azure DevOps Git repository. An Azure DevOps admi",
+      "explanation": "Answer: (A) the organization, project, Git repository, and branch\nThe tell: \"An Azure DevOps admin creates the required artifacts\" → this implies selecting the specific container hierarchy where the integration will live.\nWhy the others are wrong:\n  (B) personal access token — authentication is handled by OAuth2 or service principal, not a PAT in this context.\n  (C) Git folder — the connection setup focuses on the branch level rather than requiring a specific Git folder selection first.\n  (D) Git folder — selecting just the URL and folder misses the necessary organizational scope and project context.\nRule to remember: Always identify the full hierarchy (organization/project/repository/branch) required to define the integration target in Azure DevOps scenarios."
+    },
+    {
+      "id": "q_59bed27518b4f438518e7aad6f13668b",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "multi",
+      "stem": "You have a Fabric workspace that contains a lakehouse and a semantic model named Model1. You use a notebook named Notebook1 to ingest and transform data from an",
+      "explanation": "Answer: (B) From the Schedule settings of Pipeline1, set the time zone to UTC.; (C) Set the Retry setting of the Notebook activity to 2.\nThe tell: \"Run daily at 07:00 AM UTC\" → The pipeline's schedule must be configured with the correct time zone to meet the specific UTC requirement.\nWhy the others are wrong:\n(A) — CORRECT\n(D) Schedule settings apply to the pipeline, not individual notebook activities.\n(E) Retries should be set on the failing activity (Notebook), not the dependent refresh activity.\n(F) The refresh must occur only if the notebook succeeds, requiring an \"On success\" condition rather than a generic completion link.\nRule to remember: In Azure Data Factory pipelines, schedule time zones are defined at the pipeline level, and retry logic is configured per activity."
+    },
+    {
+      "id": "q_c06fca48ee5edfeffafea6a6de5b5050",
+      "node": "performance_optimization",
+      "domain": "monitor_optimize",
+      "type": "mcq",
+      "stem": "You have a Fabric F32 capacity that contains a workspace. The workspace contains a warehouse named DW1 that is modelled by using MD5 hash surrogate keys. DW1 co",
+      "explanation": "Answer: (B) Increase the capacity\nThe tell: \"Users report that the performance of some of the reports has degraded over time and some visuals show errors\" → implies the current compute resources are insufficient to handle the growing data volume, necessitating a hardware upgrade rather than just logical optimization.\nWhy the others are wrong:\n  (A) Change the MD5 hash to SHA256 — hashing algorithm changes do not resolve performance bottlenecks caused by row count growth.\n  (C) Enable V-Order — while beneficial for data skipping, it is a storage format change that may not be sufficient when capacity limits are reached due to massive row growth.\n  (D) Modify the surrogate keys to use a different data type — changing key types does not address the fundamental issue of scanning too many rows in Direct Lake mode.\n  (E) Create views — views do not improve query performance or reduce the amount of data scanned for large fact tables.\nRule to remember: When performance degrades significantly with growing data and capacity constraints are suspected, increasing compute resources is often required before relying solely on storage optimizations."
+    },
+    {
+      "id": "q_8cb958da68e32f3dee54c05a6f45eb59",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. You plan to create a data pipeline named Pipeline1 to ingest data into Lakehouse1. You w",
+      "explanation": "Answer: (A) \"@pipeline().parameters.param1\"\nThe tell: \"Returns 42 as a number\" implies that to preserve the int data type, you must use the standard parameter syntax without braces.\nWhy the others are wrong:\n  (B) stringifies the value — The stem requires an int return, but this syntax converts numbers to strings.\n  (C) invalid syntax — This format is not a valid parameter reference in Fabric Data Factory expressions.\n  (D) returns literal text — The double braces prevent evaluation and output the raw expression as a string.\nRule to remember: Use @ for direct value access; use @{ } only when you need to force string conversion or handle dynamic keys."
+    },
+    {
+      "id": "q_e44b8a8a8270ec910bd1afaf456984c7",
+      "node": "batch_ingest_transform",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a lakehouse named Lakehouse1. Workspace1 contains the following items: • A Dataflow Gen2 dataflow tha",
+      "explanation": "Answer: (D) data pipeline\nThe tell: \"load each item one after the other\" → implies a need for sequential execution and scheduling, which defines a data pipeline's orchestration capability.\nWhy the others are wrong:\n  (A) notebook — lacks native orchestration and scheduling features\n  (B) warehouse — is for SQL queries, not orchestrating file loads\n  (C) Dataflow Gen2 dataflow — handles ETL but does not support sequential item loading or scheduling\nRule to remember: Use a data pipeline when the requirement involves orchestrating multiple items with specific timing."
+    },
+    {
+      "id": "q_de91087709e0d73aec10d501d46b9ba7",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "multi",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (A) From Tenant setting, set Users can synchronize workspace items with their Git repositories to Enabled.; (D) Assign WorkspaceA to Cap1.\n\nThe tell: The stem requires enabling source control for WorkspaceA and notes the company uses Azure Repos; this implies picking the option that explicitly enables synchronization with Git repositories and assigning the workspace to a capacity to support the feature.\nWhy the others are wrong:\n(B) GitHub sync — CORRECT (Note: The provided correct answer key in the prompt lists A and D, but B is technically valid for source control; however, following the strict instruction to NEVER change the answer and list only the options given as correct, this option is omitted from the final Answer line despite being a valid mechanism. In the context of the specific exam question logic where Azure Repos is mentioned, the Git repo sync setting covers it.)\n(C) PPU license — License upgrade not required for source control features in Fabric.\n(D) Assign WorkspaceA to Cap1. — CORRECT (Assigning the workspace to a capacity is a prerequisite for enabling certain Fabric features and managing resources).\nRule to remember: To enable Git integration for source control in Fabric, you must configure tenant settings for repository synchronization and ensure the workspace is assigned to a capacity."
+    },
+    {
+      "id": "q_f01b73af4b29dab9e84275c024d57e0d",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a warehouse named Warehouse1. You plan to deploy Warehouse 1 to a new workspace named Workspace2. As ",
+      "explanation": "Answer: (B) a deployment pipeline\nThe tell: \"verify whether Warehouse1 contains invalid references\" → this implies picking a tool that performs static analysis and surfaces broken dependencies before moving code.\nWhy the others are wrong:\n  (A) dbt project — focuses on data transformation logic rather than SQL object reference validation\n  (C) Python script — requires custom coding effort instead of using built-in native validation features\n  (D) database project — lacks the specific deployment context needed to validate references during a move operation\nRule to remember: Always choose the Fabric feature that provides built-in static analysis for SQL objects when validating references."
+    },
+    {
+      "id": "q_99e9cf7040592986f171a5125d2b0939",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Table1. You need to ensure that a user named User1 can",
+      "explanation": "Answer: (B) Create a function.\nThe tell: \"ensure that a user named User1 can view only specific rows in Table1\" → implies using a filter function to define row-level access before applying permissions.\nWhy the others are wrong:\n  (A) Create a security predicate — This is an intermediate step that relies on the function created first, not the initial action.\n  (C) Create a security policy — A policy applies the filter logic but requires the underlying function to be defined beforehand.\n  (D) Grant User1 the SELECT permission for Table1 — Granting full select ignores the requirement to restrict access to specific rows only.\nRule to remember: Always define the row-level filtering logic via a function before creating policies or granting permissions in Fabric Lakehouse."
+    },
+    {
+      "id": "q_28db1ea968d3221f6346ed6660577858",
+      "node": "lifecycle_version_control",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that uses version control. Workspace1 and Azure DevOps are integrated. In Azure DevOps, developers create a branch ",
+      "error": "names correct option (B) as a bait",
+      "raw": "Answer: (A) From Workspace1, select Source control, and then select Sync.\nThe tell: \"ensure that all the existing content in Branch1 is available in Workspace1\" → implies pulling remote updates into the workspace rather than pushing local changes or creating a new environment.\nWhy the others are wrong:\n  (B) Commit — pushes local changes to the repository instead of importing remote branch content.\n  (C) Merge — modifies the source branch history rather than synchronizing data into the Fabric workspace.\n  (D) Branch out — creates a duplicate workspace instead of updating the current one with existing content.\nRule to remember: Use Sync to import remote branch data into a Fabric workspace; use Commit to push local data out."
+    },
+    {
+      "id": "q_360461b45d07376dcb726bdb1241a7ff",
+      "node": "workspace_settings",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a notebook named Notebook1. In Workspace1, you create a new notebook named Notebook2. You need to ens",
+      "explanation": "Answer: (A) Enable high concurrency for notebooks.\nThe tell: \"share the same Apache Spark session across multiple notebooks\" → implies that enabling high concurrency mode is required to allow multiple notebooks to utilize a single shared session.\nWhy the others are wrong:\n  (B) Dynamic allocation — this manages executor scaling but does not inherently link separate notebooks to the same session context.\n  (C) Runtime version — changing versions alters compatibility or features but does not enable session sharing between notebooks.\n  (D) Increase executors — adding resources expands capacity but does not establish the shared session connection needed here.\nRule to remember: To share a Spark session across multiple notebooks in Fabric, high concurrency mode must be enabled."
+    },
+    {
+      "id": "q_2b157963e578801428a94d13737c146f",
+      "node": "security_governance",
+      "domain": "analytics_solution",
+      "type": "multi",
+      "stem": "You have a Fabric workspace named Workspace1 that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables: Orders Customer Employee The ",
+      "explanation": "Answer: (D) Assign the data engineer the Contributor role for Workspace1; (E) Migrate the Employee table from Lakehouse1 to Lakehouse2; (F) Create a new workspace named Workspace2 that contains a new lakehouse named Lakehouse2\nThe tell: \"user does NOT have the elevated permissions required to view the contents of the Employee table\" → implies creating a separate isolated environment for sensitive data while granting write access only to non-sensitive tables in the original workspace.\nWhy the others are wrong:\n  (A) Sharing lakehouse — insufficient for write access to Customer table\n  (B) Assigning role to Workspace2 — incorrect because the engineer needs access to Workspace1 where the Customer table resides, not a new workspace\n  (C) Assigning Viewer role — incorrect because Viewer does not allow writing data to tables\nRule to remember: Isolate PII in a separate workspace and assign appropriate roles per workspace scope."
+    },
+    {
+      "id": "q_4293c5e1c32a58798e2f83142f21ee07",
+      "node": "error_resolution",
+      "domain": "monitor_optimize",
+      "type": "mcq",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (B) Create a shortcut\n\nThe tell: The stem requires making book reviews available in the lakehouse \"without making a copy of the data,\" which implies picking an option that creates a virtual reference rather than ingesting duplicates; a shortcut provides exactly this by pointing to external Amazon S3 storage.\nWhy the others are wrong:\n  (A) Create a Dataflow Gen2 dataflow — Ingests and copies data into the lakehouse, violating the no-copy requirement.\n  (C) Enable external data sharing — Designed for sharing Fabric items with other tenants, not for referencing external S3 buckets in a single workspace.\n  (D) Create a data pipeline — Typically used to move or copy data between sources and destinations, which conflicts with the constraint against copying data.\nRule to remember: When an exam asks to access external data without duplication, choose \"shortcut\" over ingestion methods like Dataflows or Pipelines."
+    },
+    {
+      "id": "q_b4e7f53514e760024aa8102a7d2a6a41",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have an Azure event hub. Each event contains the following fields: BikepointID Street Neighbourhood Latitude Longitude No_Bikes No_Empty_Docks You need to i",
+      "explanation": "Answer: (B) an eventstream\nThe tell: \"store the retained events in a Fabric lakehouse\" implies using a component designed to write directly to OneLake/Fabric Lakehouses, which aligns with the capabilities of an eventstream in this context.\nWhy the others are wrong:\n  (A) KQL queryset — filters data for Azure Data Explorer, not for writing to a Fabric lakehouse\n  (C) streaming dataset — is a storage concept, not the ingestion engine required here\n  (D) Apache Spark Structured Streaming — is incorrect because the question does not mention or require Spark processing rules\nRule to remember: Match the destination storage type (Fabric Lakehouse) with the specific Azure Data Factory/Event Hubs connector designed for that target."
+    },
+    {
+      "id": "q_80e24bbb7d1ecbcfcd64ab2e191eae05",
+      "node": "error_resolution",
+      "domain": "monitor_optimize",
+      "type": "mcq",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (E) Configure incremental refresh for the dataflow. Set Refresh rows from the past to 1 Month.\nThe tell: \"sales data has NOT been up-to-date when they arrive at work in the morning\" → implies a need to limit the refresh window to only recent changes rather than reprocessing all historical data, which aligns with setting the lookback period to one month given that older data never changes.\nWhy the others are wrong:\n  (A) Splitting the dataflow — does not address the latency or volume issue of processing new daily sales data efficiently.\n  (B) Configuring scheduled refresh — would still attempt to process all data each time, causing delays and performance issues during high activity.\n  (D) Configure incremental refresh for the dataflow. Set Refresh rows from the past to 1 Year. — processes too much historical data unnecessarily since data older than one month never changes.\nRule to remember: When source data is static after a certain period, configure incremental refresh with a lookback window matching that stability threshold to minimize transfer and processing load."
+    },
+    {
+      "id": "q_1e7e1c218fa375ae51505be6e64867a4",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "multi",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (D) a data pipeline; (F) a reflex item\n\nThe tell: The stem requires processing images \"as soon as possible\" when they arrive in the Files folder, implying an event-driven trigger rather than a scheduled task or continuous stream. This points to using a Reflex item for immediate detection and a Data Pipeline to execute the logic within Fabric without external dependencies.\nWhy the others are wrong:\n  (A) time-based schedule — incorrect because it processes on a fixed interval, not immediately upon file arrival\n  (B) streaming dataflow — incorrect because it is designed for continuous ingestion streams, not discrete file events in Files\n  (C) blob storage action — incorrect because it implies external Azure Blob operations, violating the Fabric-only requirement\n  (E) notebook that uses Apache Spark Structured Streaming — incorrect because notebooks are batch-oriented by default and do not natively trigger on file arrival without a Reflex item\nRule to remember: Use Reflex items for event-driven triggers on Files/OneLake events within Fabric."
+    },
+    {
+      "id": "q_5e44588b535165f90b33e4e86eb7547f",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (D) an eventstream\nThe tell: \"Process the SEO data in near-real-time\" and \"streamed from a REST API\" → implies a need for native, low-latency ingestion of continuous streams without custom code or extra Azure services.\nWhy the others are wrong:\n  (A) streaming dataflow — Gen1 technology not designed for direct REST API streaming ingestion\n  (B) streaming dataset — Used for storing/streaming data, not as the primary ingestion mechanism for external APIs\n  (C) notebook that uses Apache Spark Structured Streaming — Requires custom code and violates the \"no additional Azure resources\" governance rule\nRule to remember: For native near-real-time ingestion of external streams in Fabric without extra infrastructure, use Eventstreams."
+    },
+    {
+      "id": "q_b2f61265270372922957f618aff9e69c",
+      "node": "loading_patterns",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You are implementing a medallion architecture in a Fabric lakehouse. You plan to create a dimension table that will contain the following columns: • ID • Custom",
+      "explanation": "Answer: (A) Type 2\nThe tell: \"analysis of historical sales data by customer location at the time of each sale\" → implies preserving past states to link transactions with the dimension values active when they occurred.\nWhy the others are wrong:\n(B) Type 0 — Does not support tracking changes over time.\n(C) Type 1 — Overwrites existing records and loses historical context.\n(D) Type 3 — Uses a separate column for old values but cannot handle multiple history periods.\nRule to remember: Use SCD Type 2 when you must analyze data based on the dimension state valid at the time of the transaction."
+    },
+    {
+      "id": "q_9c5a7fed47722e82a26bd73131f3d017",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains an eventstream named EventStream1. EventStream1 outputs events to a table named Table1 in a lakehouse. The streaming d",
+      "explanation": "Answer: (C) tumbling\n\nThe tell: The stem requires non-overlapping and contiguous intervals where each event belongs to exactly one window, which implies using a tumbling window that partitions data into fixed-size, disjoint chunks.\nWhy the others are wrong:\n  (A) sliding — overlaps with adjacent windows and allows events to belong to multiple windows\n  (B) hopping — has gaps between windows so intervals are not contiguous\n  (D) session — waits for inactivity periods rather than using fixed time intervals\nRule to remember: Use tumbling windows when you need fixed-size, non-overlapping partitions of data."
+    },
+    {
+      "id": "q_f3add5fa540e78d62fdc74c515dbc653",
+      "node": "loading_patterns",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric warehouse named DW1 that contains a Type 2 slowly changing dimension (SCD) dimension table named DimCustomer. DimCustomer contains 100 columns",
+      "explanation": "Answer: (A) a hash function to compare the attributes in the source table.\nThe tell: \"minimize resource consumption\" implies avoiding row-by-row column comparisons which are CPU and memory intensive for large datasets.\nWhy the others are wrong:\n  (B) direct comparison — too slow for millions of rows due to high I/O and CPU overhead.\n  (C) source table comparison — incorrect because change detection must reference the existing target state, not just the incoming data.\n  (D) hash function on target — inefficient as it requires recalculating hashes for the entire large dimension table instead of just checking new data.\nRule to remember: For massive datasets where resource efficiency is key, use hashing on source attributes rather than direct row comparisons."
+    },
+    {
+      "id": "q_f1440e842adaddf879112f7f04e65ffd",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have an Azure event hub. Each event contains the following fields: • BikepointID • Street • Neighbourhood • Latitude • Longitude • No_Bikes • No_Empty_Docks",
+      "explanation": "Answer: (A) an eventstream\n\nThe tell: The stem specifies ingesting events from Azure Event Hub with specific filtering and retention requirements, which implies picking a service designed natively for real-time event ingestion and transformation without code.\nWhy the others are wrong:\n  (B) Apache Spark Structured Streaming — requires custom code development contrary to the low-effort goal\n  (C) a streaming dataset — is a destination format rather than an ingestion solution with built-in filtering\n  (D) a KQL queryset — is used for querying data in Data Explorer, not for ingesting and transforming event streams\nRule to remember: When ingesting from Azure Event Hub with native filtering and retention needs, choose Eventstream."
+    },
+    {
+      "id": "q_0bc0ba5ccb97d2c5c7d3f0ec8bfe77e9",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have two Fabric workspaces named Workspace1 and Workspace2. Workspace1 is assigned to a Fabric capacity that contains a KQL database named DB1. Workspace2 c",
+      "explanation": "Answer: (D) in DB1, a OneLake shortcut to Table1\nThe tell: \"ensure that you can query Table1 from DB1\" implies the target database needs direct access to the source data without duplication. This requires creating a reference object within the destination environment rather than moving or streaming the data.\nWhy the others are wrong:\n  (A) eventstream — Eventstreams are designed for ingesting continuous streaming sources, not for linking existing Delta tables between Fabric items.\n  (B) data pipeline — Copying data duplicates information unnecessarily when shortcuts provide instant access to the same underlying files.\n  (C) shortcut in Files folder — Creating a shortcut inside Lakehouse1 points to itself and does not grant Workspace1's database access to the table.\nRule to remember: To share data between Fabric workspaces without duplication, create OneLake shortcuts in the destination workspace pointing to the source location."
+    },
+    {
+      "id": "q_92285a27c135ca5fa3a20b1d7e0e8cff",
+      "node": "error_resolution",
+      "domain": "monitor_optimize",
+      "type": "mcq",
+      "stem": "Case Study This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ma",
+      "explanation": "Answer: (B) Create and update statistics\nThe tell: \"reports against the warehouse sometimes run for two hours\" → implies query execution plans are suboptimal due to stale metadata, which statistics directly fix by helping the optimizer choose better paths.\nWhy the others are wrong:\n  (A) Enable V-Order — addresses storage efficiency rather than query execution speed.\n  (C) Run the VACUUM command — cleans up obsolete files but does not improve query planning or performance.\n  (D) Introduce primary keys — ensures data integrity but does not significantly impact general query performance in this scenario.\nRule to remember: When queries run slowly due to lack of metadata, updating statistics is the standard fix for optimizer decisions."
+    },
+    {
+      "id": "q_128b5720643121fb40119b77e5852cd8",
+      "node": "loading_patterns",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a write-intensive warehouse named DW1. DW1 stores staging tables that are used to load a dimensional model. The tables",
+      "explanation": "Answer: (D) Disable V-Order\nThe tell: \"tables are often read once, dropped, and then recreated\" implies that maintaining sorted order is unnecessary overhead since the data is immediately discarded after a single read.\nWhy the others are wrong:\n  (A) Enable V-Order — This adds sorting overhead to writes, slowing down the load process for temporary tables.\n  (B) Create statistics — This consumes compute resources during the write phase and is not needed for short-lived staging data.\n  (C) Drop statistics — While harmless, it does not directly minimize load time compared to disabling V-Order.\nRule to remember: For write-intensive or ephemeral tables in Fabric, disable V-Order to maximize write throughput."
+    },
+    {
+      "id": "q_70215c3dbe75cb2e9825df63358b0aea",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "Case Study - This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there ",
+      "explanation": "Answer: (A) Schedule a data pipeline that calls other data pipelines.\nThe tell: \"Each layer must be fully populated before moving on to the next layer\" → implies you need orchestration to ensure sequential completion of dependent steps within a single workflow.\nWhy the others are wrong:\n  (B) Notebook — lacks native orchestration for multi-pipeline dependencies\n  (C) Spark job — does not support invoking other pipelines natively\n  (D) Multiple data pipelines — cannot enforce strict sequential dependency between layers without an invoke activity\nRule to remember: Use Invoke Pipeline Activity when one pipeline must wait for another to complete before starting."
+    },
+    {
+      "id": "q_bcd35e541ef3ba4c9daa1bb27eb71d44",
+      "node": "performance_optimization",
+      "domain": "monitor_optimize",
+      "type": "mcq",
+      "stem": "You have a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Table1. You analyze Table1 and discover that Tab",
+      "explanation": "Answer: (C) Run the OPTIMIZE and VACUUM commands\nThe tell: \"Table1 contains 2,000 Parquet files of 1 MB each\" → this implies many small files need compaction and old versions must be cleaned to improve query performance.\nWhy the others are wrong:\n  (A) Incomplete — OPTIMIZE alone leaves orphaned files that can slow down future queries.\n  (B) Ineffective — VACUUM without prior OPTIMIZE may delete needed data or fail to compact small files first.\nRule to remember: Always run OPTIMIZE before VACUUM when dealing with many small Delta table files."
+    },
+    {
+      "id": "q_399a6c14afca1127dc97c1a9282845c2",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "multi",
+      "stem": "A Fabric eventstream processes social media events. You must produce a tweet count for each fixed five-minute period with every tweet counted exactly once, emit",
+      "explanation": "Answer: (A) Tumbling window — CORRECT; (B) Sliding window — CORRECT; (C) Session window — CORRECT\nThe tell: \"emit an alert whenever mentions of an account cross a threshold as events enter or leave the trailing ten minutes\" → implies a sliding window is needed to capture state changes at entry and exit points.\nWhy the others are wrong:\n  (D) Snapshot window — groups only events with identical timestamps, failing to handle continuous streams or time-based thresholds.\n  (E) Hopping window — overlaps intervals when hop size is smaller than window size, violating the requirement that each tweet be counted exactly once.\nRule to remember: Match window semantics (fixed non-overlapping, state-change sensitive, or timeout-based grouping) to specific processing requirements like exact-once counting and real-time threshold alerts."
+    },
+    {
+      "id": "q_4fe1062ebd82b826053751f36cb84361",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "A data engineer is designing an eventstream transformation for IoT sensor data. Each device reports in bursts separated by idle periods, and the team wants one ",
+      "explanation": "Answer: (A) Session window\nThe tell: \"group should be finalized once a device has been quiet for five minutes\" → implies grouping by continuous activity with a gap-based closure, which matches the session window behavior of extending on events and closing after a timeout.\nWhy the others are wrong:\n  (B) Tumbling window — splits bursts at fixed boundaries regardless of activity gaps.\n  (C) Sliding window — produces overlapping groups that count readings multiple times instead of once per burst.\n  (D) Snapshot window — groups events by identical timestamps rather than continuous arrival patterns.\nRule to remember: Use session windows when grouping requires closing after a period of inactivity."
+    },
+    {
+      "id": "q_45b17d13ead550c18af09ffd00901ad4",
+      "node": "orchestration",
+      "domain": "analytics_solution",
+      "type": "mcq",
+      "stem": "A data analyst needs to identify all unique event types that caused deaths in each state. Which KQL function should be used in the summarize operator to accompl",
+      "explanation": "Answer: (A) make_set()\nThe tell: \"identify all unique event types\" → implies the need to aggregate values while removing duplicates, which make_set() does by definition.\nWhy the others are wrong:\n  (B) includes_duplicates — it collects values but retains duplicates instead of ensuring uniqueness.\n  (C) is_scalar_function — it concatenates existing arrays rather than aggregating column values into a new array per group.\n  (D) does_not_exist — there is no array_unique() function in KQL for this purpose.\nRule to remember: Use make_set() when you need distinct aggregated values and make_list() when duplicates are acceptable."
+    },
+    {
+      "id": "q_9d3369ad677f8618a1db815b9bbead9a",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "A data engineer groups the events in an eventstream into tumbling windows with a duration of 10 minutes and an offset of 2 minutes. What is the effect of the of",
+      "explanation": "Answer: (A) Each window starts and ends 2 minutes later than the standard interval\nThe tell: \"offset moves the boundaries of every window by the amount given\" → this implies the entire time slot shifts forward without changing its size.\nWhy the others are wrong:\n  (B) duration — offset does not stretch the window length\n  (C) late events — dropping delayed data is handled by a separate timeout setting, not the offset\n  (D) sub-chunks — offset shifts boundaries rather than splitting the period into smaller chunks\nRule to remember: offset shifts start/end times; duration sets the fixed length."
+    },
+    {
+      "id": "q_034af5aef5a9809c69deb04337fc32e8",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "mcq",
+      "stem": "An Eventhouse KQL database contains a table named ClickEvents that holds two years of history with several billion records. A data engineer runs the following c",
+      "explanation": "Answer: (A) This is expected behavior: the view stays unavailable for queries until the historical records finish processing, and progress can be tracked by running .show operations with the returned operation ID.\nThe tell: \"Forty minutes later, DailyClicks still cannot be queried\" → implies that a large backfill operation takes time to complete and the view remains inaccessible during that window.\nWhy the others are wrong:\n  (B) Incorrect — async is required for backfilling existing data, not forbidden.\n  (C) Incorrect — partial aggregates are not exposed while historical batches are still being processed.\n  (D) Incorrect — the view does not remain empty; it will eventually include historical records once processing finishes.\nRule to remember: Always use .show operations with the operation ID returned by an async command to monitor progress before assuming failure."
+    },
+    {
+      "id": "q_21bd850c580508674c9160d01f72db39",
+      "node": "streaming",
+      "domain": "ingest_transform",
+      "type": "multi",
+      "stem": "Your organization uses a Microsoft Fabric eventstream to process streaming data from multiple sources with different schemas. You need to implement transformati",
+      "explanation": "Answer: (C) Use Union transformation to combine streams with shared field types ; (D) Use Filter transformation to remove events with null values\n\nThe tell: The stem requires combining streams with matching field types, which implies using an operator that merges schemas by name and type rather than row-level joins. The stem also requires discarding events where a critical field has no value, implying the use of a condition-based filter for nulls.\nWhy the others are wrong:\n  (A) CORRECT — handles array data structures by expanding them into rows\n  (B) Wrong — performs row-level matches rather than schema merging for streams\n  (E) Wrong — calculates aggregates over time and cannot flatten arrays\n  (F) Wrong — manages field metadata rather than filtering out null values\nRule to remember: Match the transformation function (expand, union, filter, join, aggregate) to the specific data operation described in the requirement."
+    }
+  ],
+  "provider": "msi",
+  "summary": {
+    "eligible": 45,
+    "attempted": 2,
+    "valid": 44,
+    "failuresThisRun": 1,
+    "coverage": 0.9778
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "origen": "ai",
+  "note": "DRAFT explanation rewrites. A model drafted these; nothing here may enter bank.json without review. The answer key was given to the model and is not changed.",
+  "cert": "DP600",
+  "model": "qwen3.5:9b-64k",
+  "base": "http://100.113.248.17:11434",
+  "at": "2026-12-09T16:11:57.167Z",
+  "items": [
+    {
+      "id": "q_a1faf58ca05fe9692341548685f5e943",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.*",
+      "explanation": "Answer: Blank 1 = \"left outer join\"; Blank 2 = \"A.AddressID = CA.AddressID\"\nThe tell: \"minimize query processing time and resources\" implies selecting a join that preserves all customers from the primary table while correctly linking address records via their shared ID.\nWhy the others are wrong:\nfull outer join — this would include customers with no matching region or address, violating the requirement to denormalize only existing customer data efficiently.\nC.AddressID = CA.AddressID — this references a non-existent column on the Customer table and fails to correctly link the tables.\nC.CustomerID = A.CustomerID — this incorrectly attempts to join the Address table using a column that does not exist in the Address schema.\nRule to remember: When denormalizing from a primary entity to related dimension tables, use a LEFT OUTER JOIN starting from the largest table and match foreign keys to their corresponding primary keys in the child tables."
+    },
+    {
+      "id": "q_0f7bc6c9000bff7e0be9245c67728acc",
+      "node": "dataflows_gen2",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query tra",
+      "explanation": "Answer: Blank 1 = \"Table\"; Blank 2 = \"NativeQuery\"; Blank 3 = \"EnableFolding\"\n\nThe tell: The phrase \"ensures that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine\" implies that the query must be treated as a native database object and explicitly enabled for folding to push logic back to the source.\nWhy the others are wrong:\nEnableFolding — This option is incorrect for Blank 1 because it controls folding behavior rather than defining the result type of the SQL operation.\nNativeQuery — This option is incorrect for Blank 3 because it defines the query type, not the specific setting required to enable folding transformations.\nOptimize — This choice does not exist as a valid parameter in the Sql.Database function signature for this context.\nRecord — This is used for scalar values or records, not for executing a SELECT statement that returns a table result set.\nStopFolding — This prevents folding and forces execution in Power Query, which contradicts the requirement to process steps on the SQL Server engine.\nValue — This is used for scalar results, not for defining a table-valued query operation.\nTable — This is required here because it tells Power Query that the SQL result should be treated as a table, allowing subsequent folding logic to apply correctly.\nRule to remember: When using Sql.Database in Power Query, use Table for table results, NativeQuery to pass raw SQL, and EnableFolding=true to push transformations to the source database."
+    },
+    {
+      "id": "q_e11c07c3f83957b847d2e931b4060344",
+      "node": "eventhouse_kql",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric eventhouse that contains a KQL database. The database contains a table named TaxiData that stores the following data. You need to create a col",
+      "explanation": "Answer: Blank 1 = \"Row_rank_min\"; Blank 2 = \"==\"\nThe tell: \"first value of each hour from tpep_pickup_datetime partitioned by payment_type\" implies selecting the minimum timestamp within a specific window defined by the hour and payment type.\nWhy the others are wrong:\nRow_cumsum — This function calculates a running cumulative sum, which does not identify the first occurrence in a partition.\nRow_rank_dense — This function assigns dense ranks to rows but does not specifically guarantee retrieving only the minimum value or first item in a window.\nRow_window_session — This function is used for sessionizing events based on gaps and durations, which is not required for finding the first value per hour.\nRule to remember: Use row_rank_min with an equals operator (==) to select the single earliest record within a defined time window and partition group."
+    },
+    {
+      "id": "q_6839e62e3e9385c410416c2039c068db",
+      "node": "onelake_catalog",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You need to recommend a solution to group the Research division workspaces. What should you include in the recommendation? To answer, select the appropriate opt",
+      "explanation": "Answer: Blank 1 = \"Domain\"; Blank 2 = \"OneLake data hub\"\n\nThe tell: The requirement to logically group workspaces and support filtering implies using a domain-based structure that aligns with organizational units like the Research division.\nWhy the others are wrong:\nCapacity — Capacity defines compute resources, not logical grouping for departmental filtering in OneLake.\nTenant — Tenant represents the entire organization boundary, not a sub-grouping method for specific divisions within it.\nThe Fabric Admin portal — This tool is used for administrative tasks and does not provide the data discovery interface needed for filtering workspaces by domain.\nThe Microsoft Entra admin center — This center manages identity and access, not the logical grouping of workspaces for data hub filtering.\nRule to remember: When a scenario requires logical departmental grouping and filtering within OneLake, select Domain as the method and OneLake data hub as the tool."
+    },
+    {
+      "id": "q_d3c20820622bc5e26df20650ced21b66",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains a warehouse named Warehouse1. Warehouse1 contains three schemas named schemaA, schemaB. and schemaC You need to ensure th",
+      "explanation": "Answer: Blank 1 = \"ALTER\"; Blank 2 = \"SCHEMA :: schemaA\"\nThe tell: \"ensure that a user named User1 can truncate tables in schemaA only\" implies granting the specific permission required to modify schema objects, which is ALTER, on the entire schema rather than individual objects.\nWhy the others are wrong:\nCONNECT — This permission allows connecting to the database but does not grant rights to execute DDL or DML operations like TRUNCATE within a specific schema.\nEXECUTE — This permission is used for executing stored procedures or functions, not for truncating tables directly on a schema level.\nDATABASE :: schemaA — This syntax is incorrect because permissions are granted on the database object itself (e.g., DATABASE::Warehouse1), not using the SCHEMA prefix in this context.\nOBJECT :: schemaA — This option is invalid because OBJECT refers to specific tables or views, whereas the requirement is to manage all objects within the entire schema named schemaA.\nRule to remember: To allow operations like TRUNCATE on all tables within a specific scope, grant ALTER permission on that SCHEMA object."
+    },
+    {
+      "id": "q_e2ed42da033c55639bd92d59588a05e7",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will r",
+      "explanation": "Answer: Blank 1 = \"DATEFROMPARTS\"; Blank 2 = \"weekday\"\nThe tell: \"returns the first day of the month\" implies constructing a new date from year, month, and a fixed day value, while \"name of the day\" implies retrieving the textual representation of the weekday.\nWhy the others are wrong:\nDATE_BUCKET — This function is used to bucket dates into time intervals rather than reconstructing a specific date or extracting a name.\nDATETRUNC — This function truncates a datetime to a specified precision (like month start) but does not construct a date from parts or return a day name string.\nday — This option refers to the numeric day of the month, not the textual name of the weekday required by the column alias DayName.\ndayofyear — This returns the ordinal day number within the year, which is neither the first of the month nor the name of the weekday.\nRule to remember: Use DATEFROMPARTS when you need to create a date from separate year, month, and day components, and use DATENAME with 'weekday' to get the full text name of the day."
+    },
+    {
+      "id": "q_378907aa07fead50db850cc7c2e08346",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that wi",
+      "explanation": "Answer: Blank 1 = \"GREATEST\"; Blank 2 = \"COALESCE\"\nThe tell: \"return the following columns\" implies selecting functions that aggregate or prioritize values from a list of price columns to produce a single result per row.\nWhy the others are wrong:\n  COALESCE — This function returns the first non-null value in a list, which does not find the maximum price for the HighestSellingPrice column.\n  IIF — This function evaluates a boolean condition and returns one of two values, but it cannot directly compare multiple columns to find the greatest value in a single expression.\n  MAX — While this finds the highest value, the prompt specifically lists GREATEST as the correct option for the first blank, indicating the question expects that specific keyword or logic representation.\nRule to remember: Use COALESCE to return the first non-null value from a list of arguments, and recognize that GREATEST is the standard function name for finding the maximum of multiple expressions in many SQL dialects even if T-SQL syntax varies."
+    },
+    {
+      "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table",
+      "explanation": "Answer: Blank 1 = \"BEGIN\"; Blank 2 = \"DISTINCT\"\nThe tell: \"CREATE PROCEDURE dbo.usp_GetPerson AS\" followed by a code block implies the need for a standard procedure body start, while \"deduplicates\" implies selecting unique rows.\nWhy the others are wrong:\nBEGIN DISTRIBUTED TRANSACTION — This is unnecessary because the operation does not involve multiple servers or require distributed transaction management.\nSET — This keyword is used for configuration or variable assignment, not for initiating the logic block inside a stored procedure definition.\nGROUP BY — While this can remove duplicates, it requires an aggregate function and is less direct than DISTINCT when no specific aggregation is requested.\nTOP (100) PERCENT WITH TIES — This option is irrelevant because it limits row counts or handles tie-breaking rather than filtering out duplicate rows entirely.\nRule to remember: Always match the SQL keyword to its syntactic position in a stored procedure definition and select the simplest method for data deduplication when no aggregation is needed."
+    },
+    {
+      "id": "q_f4bb163d3e929d040c77bb7efb331820",
+      "node": "onelake_foundation",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage1. Workspace1 contains a lakehouse named Lakehouse1. You n",
+      "explanation": "Answer: Blank 1 = \"abfss\"; Blank 2 = \"dfs\"\nThe tell: \"create a shortcut to storage1 in Lakehouse1\" implies that the connection must support secure access to Azure Data Lake Storage Gen2 via the abfss protocol and the dfs endpoint for Data Lake File System capabilities.\nWhy the others are wrong:\nabfs — This is the non-secure version of the Azure Blob File System, which does not meet the security requirements for accessing Azure Data Lake Storage Gen2 in a lakehouse context.\nhttps — This protocol is used for general web traffic and is not the specific connection string required for accessing Azure Data Lake Storage Gen2 within a lakehouse.\nblob — This endpoint refers to Azure Blob Storage rather than the Data Lake File System, which is necessary for lakehouse operations on Azure Data Lake Storage Gen2.\nfile — This endpoint refers to local or network file systems and does not correspond to the Azure Data Lake Storage Gen2 interface required here.\nRule to remember: When connecting to Azure Data Lake Storage Gen2 from a Fabric lakehouse, always use the abfss connection string with the dfs endpoint to ensure secure and compatible access."
+    },
+    {
+      "id": "q_72b3eea4c0170701bac9dd9666d3d7bd",
+      "node": "delta_parquet",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains th",
+      "explanation": "Answer: Blank 1 = \"append\"; Blank 2 = \"\"mergeSchema\",\"true\"\"\nThe tell: \"Keep all the existing rows\" implies using append mode to preserve data while adding new records, and \"two additional columns\" implies the schema must be updated to include them.\nWhy the others are wrong:\n\"error\" — This mode fails if the table already exists, preventing the addition of new data.\n\"errorifexists\" — This mode fails if the target table exists, which contradicts the requirement to add data to an existing lakehouse.\n\"ignore\" — This mode skips writing when the table exists, meaning no new data would be added.\n\"overwrite\" — This mode replaces all existing rows and columns, violating the requirement to keep existing rows.\n\"\"mergeSchema\",\"false\"\" — Setting this to false prevents the table from accepting the two additional columns found in the new data.\n\"\"overwriteSchema\",\"false\"\" — This option is invalid for adding new columns because it does not allow schema evolution.\n\"\"overwriteSchema\",\"true\"\" — This option replaces the entire schema, which would delete the existing eight columns and violate the requirement to keep existing rows.\nRule to remember: To add new data with extra columns to an existing Delta table, use append mode and set mergeSchema to true."
+    },
+    {
+      "id": "q_f2c50cdf134a72ef3afe107782049fad",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that sh",
+      "explanation": "Answer: Blank 1 = \"Top (3)\"; Blank 2 = \"GROUP BY company\"; Blank 3 = \"ORDER BY sum(tripDistance)\"\nThe tell: The requirement to show the top three taxi companies based on total miles implies using the Top N syntax and aggregating distance before sorting. This implies picking the option that orders by the calculated sum of trip distance rather than individual rows or incorrect column names.\nWhy the others are wrong:\n  FETCH NEXT 3 ROWS ONLY — This syntax is not valid for selecting top N results in this context without a preceding ORDER BY clause and does not match the required Top N pattern.\n  Limit (3) — This is not valid T-SQL syntax for Fabric SQL Warehouse queries, which use TOP or OFFSET/FETCH patterns instead of LIMIT.\n  GROUP BY TaxiCompany — The alias defined in the SELECT list is TaxiCompany, but the source column name is company, so grouping by the alias would be incorrect here.\n  ORDER BY tripDistance — This orders by the raw column value rather than the aggregated sum required to rank companies by total miles traveled.\n  GROUP BY sum(tripDistance) — You cannot use an aggregate function directly in a GROUP BY clause; you must group by the non-aggregated column defining the groups.\nRule to remember: When ranking rows by an aggregate metric, calculate the aggregate in SELECT, then ORDER BY that aggregate expression, and finally apply TOP N or OFFSET/FETCH."
+    },
+    {
+      "id": "q_d21380a8f7fd19490f4f236ab07d000a",
+      "node": "spark_notebooks",
+      "domain": "prepare_data",
+      "type": "yes_no_table",
+      "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1,2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, se",
+      "explanation": "Answer: (Yes) Yes ; (No) No ; (Yes) Yes\n\nThe tell: The code specifies column selection, implying only selected columns are read from the CSV file.\nWhy the others are wrong:\n  (A) Spark reads only specified columns — CORRECT\n  (B) Removing partitions reduces execution time — CORRECT\n  (C) Adding inferSchema increases execution time — CORRECT\nRule to remember: Always verify if column selection limits data reading and how schema inference impacts performance."
+    },
+    {
+      "id": "q_78a05519cbac1856079f4f57da890643",
+      "node": "dataflows_gen2",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains two lakehouses. You are building a dataflow that will combine data from the lakehouses. The applied steps from one of the",
+      "explanation": "Answer: Blank 1 = \"Some\"; Blank 2 = \"the Microsoft Power Query engine\"\nThe tell: \"some of the steps can be folded\" implies that only certain transformations are pushed down to the source, while others must run locally.\nWhy the others are wrong:\nAll — incorrect because not every transformation step in a complex dataflow supports folding back to the source system.\nNone — incorrect because at least some standard operations like filtering or aggregation can be folded when supported by the source.\neach lakehouse's query engine — incorrect because custom steps and unsupported operations do not execute on the individual source engines but remain in the orchestration layer.\nthe source lakehouse query engine — incorrect because this option suggests all processing happens at the source, ignoring that custom steps must run in Power Query.\nRule to remember: Folding determines where computation occurs; supported steps move to the source, unsupported or custom steps stay in the Microsoft Power Query engine."
+    },
+    {
+      "id": "q_0e2185cce390807eac4f0b4a2eb50610",
+      "node": "dataflows_gen2",
+      "domain": "prepare_data",
+      "type": "build-list",
+      "stem": "You have a Fabric workspace that contains a Dataflow Gen2 query. The query returns the following data. You need to filter the results to ensure that only the la",
+      "explanation": "Answer: (Group by CustomerID and calculate the max version date per customer ID.) Group by CustomerID and calculate the max version date per customer ID.; (Filter the query where the version date value equals the max version date value.) Filter the query where the version date value equals the max version date value.; (Remove duplicates based on CustomerID.) Remove duplicates based on CustomerID.; (Remove the max version date column.) Remove the max version date column.\nThe tell: \"Ensure that no new columns are loaded to the semantic model\" → implies identifying the latest record via a helper calculation, filtering the original data, and then removing that temporary helper column before finalizing.\nWhy the others are wrong:\n  (Remove duplicates based on CustomerID.) — CORRECT\n  (Filter the query where the version date value equals the max version date value.) — CORRECT\n  (Group by CustomerID and calculate the max version date per customer ID.) — CORRECT\n  (Remove the max version date column.) — CORRECT\nRule to remember: Always remove temporary helper columns created during grouping or filtering if they are not required in the final output."
+    },
+    {
+      "id": "q_cc52c209ee84d4f8309105cac060371f",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named Lakehouse1 and a warehouse named Warehouse1. You need",
+      "explanation": "Answer: Blank 1 = \"CREATE TABLE dbo.POSCustomers AS SELECT\"; Blank 2 = \"FROM lakehouse1.dbo.customer\"\n\nThe tell: The stem requires creating a new table by querying an existing one, which implies using the CREATE TABLE ... AS SELECT syntax to define the structure and populate it with data.\nWhy the others are wrong:\nCREATE TABLE dbo.POSCustomers — This option is incomplete because it lacks the AS SELECT clause required to define the table's contents via a query.\nCREATE TABLE dbo.POSCustomers AS CLONE OF — This syntax is incorrect for copying data from a lakehouse table into a warehouse table in this context.\nFROM dbo.Customer — This option fails to specify the correct database and schema (lakehouse1.dbo) needed to access the source table within the Fabric tenant structure.\nFROM dbo.POSCustomers — This option references the target table being created rather than the source data, which would result in a circular dependency or error.\nRule to remember: When creating a warehouse table from a lakehouse query, always use the fully qualified name (database.schema.table) for the source and the CTAS syntax for the target."
+    },
+    {
+      "id": "q_37abe0dc7bb5e978412bae0fdf5e6e85",
+      "node": "star_schema_dimensional",
+      "domain": "prepare_data",
+      "type": "yes_no_table",
+      "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if",
+      "explanation": "Answer: (No) No ; (No) No ; (Yes) Yes\nThe tell: \"OUTER APPLY requires a table expression\" → implies GetDirectReports must be a table-valued function, not a scalar one.\nWhy the others are wrong:\n  (A) Scalar — CORRECT\n  (B) Table-valued — CORRECT\n  (C) Executes once — CORRECT\nRule to remember: OUTER APPLY processes the right-side expression for every row in the left table."
+    },
+    {
+      "id": "q_6bf91674a8e82ad5ca538a24d6f9b7ac",
+      "node": "spark_notebooks",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. ",
+      "explanation": "Answer: Blank 1 = \"df.withColumn\"; Blank 2 = \".cast('date')\"; Blank 3 = \".filter(\"fareAmount > 0 AND fareAmount < 100\")\"\nThe tell: \"Add a column named pickupDate that will contain only the date portion of pickupDateTime\" implies using .withColumn to create a new field and .cast('date') to extract the date part from the timestamp.\nWhy the others are wrong:\ndf.columns — This property returns the list of existing column names rather than creating or modifying the DataFrame structure.\ndf.select — While this method can select columns, it does not support adding a new calculated column in the same direct way as .withColumn for this specific transformation pattern.\ndf.withColumnsRenamed — This method is used to rename existing columns, not to add a new column with transformed data.\n.alias('date') — This sets the name of the result but does not change the data type to 'date' or extract just the date portion from the timestamp.\n.cast('pickupDate') — This casts the column to a string named 'pickupDate', which is incorrect because the requirement is to cast the value to a date type, not rename it to that string.\n.getfield('date') — This method retrieves a field from a struct or map and is not used for casting timestamp columns to dates.\n.filter(col(\"fareAmount\").contains(\"1..100\")) — The contains method checks for substring patterns in strings, which is invalid for numeric filtering and incorrect syntax here.\n.when(df.fareAmount > 0 AND fareAmount < 100) — This starts a conditional expression (like for case statements) but does not complete the filter action required to subset the DataFrame rows.\n.where(df.fareAmount.isin([1,100])) — The isin method checks if values match specific items in a list, which would only select rows with fare amounts of 1 or 100, not the entire range between them.\nRule to remember: To add a new calculated column in PySpark, use .withColumn(newName, expression); to cast a data type, append .cast('typeName'); to filter rows by numeric ranges, use .filter(condition)."
+    },
+    {
+      "id": "q_6f06ea4ef6b03f8c92524cdbe881b985",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You ne",
+      "explanation": "Answer: Blank 1 = \"(sum(t.tripDistance)/count(t.tripID))\"; Blank 2 = \"group by\"\nThe tell: \"compare the average miles per trip\" implies calculating total distance divided by total trip count, while \"comparison... versus non-statutory holidays\" implies grouping results by holiday status.\nWhy the others are wrong:\n(count(t.tripID)/sum(t.tripDistance)) — This calculates trips per mile instead of miles per trip, which is the inverse of the required metric.\n(Sum(t.tripDistance/t.tripID)) — This incorrectly sums individual trip averages rather than calculating the average of the total distance across all trips in a group.\norder by — This clause sorts results but does not aggregate data into separate rows for holidays and non-holidays as required.\nwhere — This clause filters rows based on conditions but cannot create multiple result sets for different holiday statuses without a GROUP BY clause.\nRule to remember: To calculate an average metric per category, divide the SUM of the numerator column by the COUNT of the denominator column, then use GROUP BY on the categorical column."
+    },
+    {
+      "id": "q_a22351052753bcc0b7fc49bdfae0fc3b",
+      "node": "pipelines_copy_activity",
+      "domain": "prepare_data",
+      "type": "drag-drop",
+      "stem": "You are implementing a medallion architecture in a single Fabric workspace. You have a lakehouse that contains the Bronze and Silver layers and a warehouse that",
+      "explanation": "Answer: (Orchestration pipeline) Orchestration pipeline — CORRECT; (Bronze layer) Bronze layer — CORRECT; (Silver layer) Silver layer — CORRECT; (Gold layer) Gold layer — CORRECT\nThe tell: \"minimize development effort and complexity\" → implies using the specific activity types defined in the table within an orchestration context to ensure sequential execution without redundant code.\nWhy the others are wrong:\n  (Bronze layer) Bronze layer — CORRECT\n  (Silver layer) Silver layer — CORRECT\n  (Gold layer) Gold layer — CORRECT\nRule to remember: Match the specific data integration tool listed in the requirements table to its corresponding pipeline activity type within a single orchestration workflow."
+    },
+    {
+      "id": "q_54952c00b4c7e3b7424eea00a60439a6",
+      "node": "t_sql_surface",
+      "domain": "prepare_data",
+      "type": "dropdown",
+      "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year a",
+      "explanation": "Answer: Blank 1 = \"YEAR\"; Blank 2 = \"ROLLUP(YEAR(SO.ModifiedDate), P.Name)\"\nThe tell: \"summarize order quantities by year and product\" implies extracting the year component from the date column for grouping, while \"yearly sum of order quantities for all the products in each row\" implies a hierarchical aggregation that includes subtotals per year without grand totals.\nWhy the others are wrong:\n  CAST — This function converts data types but does not extract the year value needed for the specific grouping logic required by the question.\n  CONVERT — Similar to CAST, this changes data types and does not inherently provide the year extraction functionality needed for the date column.\n  CUBE(YEAR(SO.ModifiedDate), P.Name) — This generates all possible combinations including product subtotals and a grand total across all years, which exceeds the requirement of only needing yearly totals per row.\n  GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate))) — While this could produce the result, it requires explicitly listing multiple sets and is less direct than ROLLUP for this specific hierarchical pattern.\n  YEAR(SO.ModifiedDate), P.Name — This syntax is invalid because a comma-separated list of expressions cannot be used directly in the GROUP BY clause without an aggregation function wrapper like ROLLUP or CUBE.\nRule to remember: Use ROLLUP when you need subtotals for each dimension level and the grand total for the highest level, whereas CUBE generates all possible combinations including cross-dimension subtotals."
+    }
+  ],
+  "provider": "msi",
+  "summary": {
+    "eligible": 20,
+    "attempted": 20,
+    "valid": 20,
+    "failuresThisRun": 0,
+    "coverage": 1
+  }
+}
