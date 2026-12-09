@@ -192,6 +192,25 @@ function importProgress(f) {
 }
 
 /* ── PRIMING ───────────────────────────────────────────────────────── */
+// A topic can hold far more distinct rules/tells/confusors than fit on one screen.
+// Show the first few, then an expandable "show the rest" — the count is always
+// visible, so nothing is silently dropped (docs/plan-2026-11-25/03).
+const PRIME_SHOW = { rules: 10, confusors: 20 };
+function primeList(parent, items, className, cap) {
+  const shown = items.slice(0, cap);
+  const ul = el("ul", className);
+  shown.forEach((x) => ul.append(el("li", null, x)));
+  parent.append(ul);
+  const rest = items.slice(cap);
+  if (rest.length) {
+    const d = el("details", "pmore");
+    d.append(el("summary", null, localize(`+${rest.length} more`)));
+    const rl = el("ul", className);
+    rest.forEach((x) => rl.append(el("li", null, x)));
+    d.append(rl);
+    parent.append(d);
+  }
+}
 function renderPrime() {
   setRibbon("prime");
   const m = $("#main"); m.replaceChildren();
@@ -228,16 +247,11 @@ function renderPrime() {
       if (!rules && !tells && !baits) return;
       any = true;
       sec.append(el("div", "pnode", n.t));
-      if (rules || tells) {
-        const ul = el("ul", "pb");
-        (rules || tells).forEach((r) => ul.append(el("li", null, r)));
-        sec.append(ul);
-      }
+      const list = rules || tells;
+      if (list) primeList(sec, list, "pb", PRIME_SHOW.rules);
       if (baits) {
         sec.append(el("div", "pbaits-label", "Confusors — the tempting wrong answers"));
-        const bl = el("ul", "pbaits");
-        baits.forEach((x) => bl.append(el("li", null, x)));
-        sec.append(bl);
+        primeList(sec, baits, "pbaits", PRIME_SHOW.confusors);
       }
     });
     if (!any) sec.append(el("p", "note", "No compiled rules yet for this area — it still gets probed."));

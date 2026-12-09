@@ -174,6 +174,36 @@ async function showNode(id) {
  * from the bank's own explanations by the server (no model at run time).
  */
 export async function loadPrime() {
+  // A topic can hold far more distinct rules/tells/confusors than fit on one screen.
+  // Show the first few, then an expandable "show the rest" — the count stays visible,
+  // so nothing is silently dropped (docs/plan-2026-11-25/03).
+  const PRIME_SHOW = { rules: 10, confusors: 20 };
+  const primeList = (parent, items, className, cap) => {
+    const ul = document.createElement("ul");
+    ul.className = className;
+    for (const x of items.slice(0, cap)) {
+      const li = document.createElement("li");
+      li.textContent = x;
+      ul.append(li);
+    }
+    parent.append(ul);
+    const rest = items.slice(cap);
+    if (rest.length) {
+      const det = document.createElement("details");
+      det.className = "prime-more";
+      const sum = document.createElement("summary");
+      sum.textContent = `+${rest.length} more`;
+      const rl = document.createElement("ul");
+      rl.className = className;
+      for (const x of rest) {
+        const li = document.createElement("li");
+        li.textContent = x;
+        rl.append(li);
+      }
+      det.append(sum, rl);
+      parent.append(det);
+    }
+  };
   el.primeMeta.textContent = "";
   el.primeBody.textContent = "Loading...";
   try {
@@ -227,28 +257,14 @@ export async function loadPrime() {
         nb.className = "prime-node";
         nb.textContent = n.title || n.id;
         section.append(nb);
-        const ul = document.createElement("ul");
-        ul.className = "prime-rules";
-        for (const r of list) {
-          const li = document.createElement("li");
-          li.textContent = r;
-          ul.append(li);
-        }
-        section.append(ul);
+        primeList(section, list, "prime-rules", PRIME_SHOW.rules);
         const baits = (b && b.baits) || [];
         if (baits.length) {
           const cap = document.createElement("div");
           cap.className = "prime-baits-label";
           cap.textContent = "Confusors — the tempting wrong answers";
           section.append(cap);
-          const bl = document.createElement("ul");
-          bl.className = "prime-baits";
-          for (const x of baits) {
-            const li = document.createElement("li");
-            li.textContent = x;
-            bl.append(li);
-          }
-          section.append(bl);
+          primeList(section, baits, "prime-baits", PRIME_SHOW.confusors);
         }
       }
       if (!any) {

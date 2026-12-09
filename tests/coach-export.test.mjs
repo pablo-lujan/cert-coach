@@ -128,6 +128,18 @@ test("export: boots on the map — the landing is the certification, not a quest
   assert.ok(DATA.portal.startsWith("https://"), "the portal link must be absolute");
 });
 
+test("export: a topic bigger than the screen shows a '+N more' expander — truncation is never silent", () => {
+  const src = build("DATABRICKSDA");
+  const dom = boot(src);
+  const { window } = dom;
+  const doc = window.document;
+  click(window, button(doc, "Priming"));
+  const more = doc.querySelector("details.pmore");
+  assert.ok(more, "a Databricks topic holds more confusors than the screen shows, so an expander must appear");
+  assert.match(more.querySelector("summary").textContent, /^\+\d+ more$/);
+  assert.ok(more.querySelector("ul").querySelectorAll("li").length > 0, "the hidden entries live in the expander, not nowhere");
+});
+
 test("export: practice works from the ribbon, and only attempt state is persisted", () => {
   const dom = boot(html);
   const { window } = dom;

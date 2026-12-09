@@ -2764,7 +2764,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "The correct answer is A. From Workspace1, select Source control, and then select Sync. To ensure that the existing content in a remote branch is available within your Fabric workspace, you must perform a Sync operation . This action pulls remote updates from the integrated Git repository into the workspace . In contrast, a Commit (Option B) would send changes from the workspace to the repository , and Branch out to new workspace (Option D) would create an entirely new workspace rather than updating the current one.",
+    "explanation": "Answer: (B) From Workspace1, select Source control, select Current branch, select Branch1, and then select Commit.\n\nThe tell: \"connect Workspace1 to Branch1\" + \"all the existing content in Branch1 is available in Workspace1\" → the workspace has to be moved onto a different branch and have its items replaced by that branch's content, which is the Switch branch operation (Source control → Current branch).\n\nWhy the others are wrong:\n  (A) Sync — syncs the workspace with the branch it is already connected to (main); Branch1's content never arrives.\n  (C) Merge in Azure DevOps — changes the Azure DevOps branch only; Workspace1 stays connected to its current branch.\n  (D) Branch out to a new workspace — creates a separate workspace instead of reconnecting Workspace1.\n\nRule to remember: to move a Fabric workspace onto another branch, switch the connected branch (Source control → Current branch → the branch); Sync only pulls the branch you are already on.",
     "assets": [],
     "flags": [
       "multi_select",

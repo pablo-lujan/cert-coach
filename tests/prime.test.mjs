@@ -32,10 +32,10 @@ test("priming: rules and tells are compiled from the bank's own explanations", (
   assert.deepEqual(prime.intros, { d1: "What this area is for.", d2: "Second area." });
 });
 
-test("priming: the lists are capped so the screen stays readable", () => {
+test("priming: the compiler keeps every distinct entry — the screen caps display, not the compiler", () => {
   const items = Array.from({ length: 14 }, (_, i) => ({ node: "n1", explanation: `Rule to remember: rule ${i}.` }));
   const prime = buildPrime({ items, nodes: [{ id: "n1" }] });
-  assert.equal(prime.nodes.n1.rules.length, 10, "rules cap at 10");
+  assert.equal(prime.nodes.n1.rules.length, 14, "all 14 distinct rules survive; the renderer decides how many to show");
 });
 
 test("priming: dedup ignores case and punctuation", () => {

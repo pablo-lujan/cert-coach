@@ -111,6 +111,10 @@ ul.pb li{font-size:13px;margin-bottom:4px}
 .pbaits-label{color:var(--ink3);font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:8px 0 3px}
 ul.pbaits{margin:0 0 8px 18px;padding:0}
 ul.pbaits li{font-size:12.5px;margin-bottom:4px;color:var(--ink2)}
+details.pmore{margin:2px 0 8px 18px;font-size:12px}
+details.pmore>summary{cursor:pointer;color:var(--ink3);font-weight:650}
+details.pmore ul{margin:6px 0 0 4px;padding:0}
+details.pmore li{font-size:12.5px;margin-bottom:4px;color:var(--ink2)}
 .dchip{display:inline-block;font-size:11.5px;color:var(--ink2);background:#f2ecdf;border-radius:999px;padding:2px 9px;margin:0 4px 4px 0}
 /* ── probe sheet ─────────────────────────────────────────────────────── */
 .sheet-top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--rule);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
@@ -828,6 +832,25 @@ function importProgress(f) {
 }
 
 /* ── PRIMING ───────────────────────────────────────────────────────── */
+// A topic can hold far more distinct rules/tells/confusors than fit on one screen.
+// Show the first few, then an expandable "show the rest" — the count is always
+// visible, so nothing is silently dropped (docs/plan-2026-11-25/03).
+const PRIME_SHOW = { rules: 10, confusors: 20 };
+function primeList(parent, items, className, cap) {
+  const shown = items.slice(0, cap);
+  const ul = el("ul", className);
+  shown.forEach((x) => ul.append(el("li", null, x)));
+  parent.append(ul);
+  const rest = items.slice(cap);
+  if (rest.length) {
+    const d = el("details", "pmore");
+    d.append(el("summary", null, localize(`+${rest.length} more`)));
+    const rl = el("ul", className);
+    rest.forEach((x) => rl.append(el("li", null, x)));
+    d.append(rl);
+    parent.append(d);
+  }
+}
 function renderPrime() {
   setRibbon("prime");
   const m = $("#main"); m.replaceChildren();
@@ -864,16 +887,11 @@ function renderPrime() {
       if (!rules && !tells && !baits) return;
       any = true;
       sec.append(el("div", "pnode", n.t));
-      if (rules || tells) {
-        const ul = el("ul", "pb");
-        (rules || tells).forEach((r) => ul.append(el("li", null, r)));
-        sec.append(ul);
-      }
+      const list = rules || tells;
+      if (list) primeList(sec, list, "pb", PRIME_SHOW.rules);
       if (baits) {
         sec.append(el("div", "pbaits-label", "Confusors — the tempting wrong answers"));
-        const bl = el("ul", "pbaits");
-        baits.forEach((x) => bl.append(el("li", null, x)));
-        sec.append(bl);
+        primeList(sec, baits, "pbaits", PRIME_SHOW.confusors);
       }
     });
     if (!any) sec.append(el("p", "note", "No compiled rules yet for this area — it still gets probed."));

@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 194.` on the next change.
+Newest last. Add `### 195.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1667,3 +1667,38 @@ key was never changed, and every applied item passed the structural gate.
 Files: `{DP600,DP700,SAPC03}/bank.json`, `{DP600,DP700,SAPC03}/explanations/draft-explanations-2026-12-09.json`,
 `engine/tools/authoring/{rewrite_explanations,apply_explanations}.mjs`, `dist/DP600-coach.html`,
 `docs/SCRIPTS.md`, `docs/EXPLANATION_STYLE.md`, `CHANGELOG.md`.
+
+### 194. **Priming truncation is now visible; every distinct entry is kept** (2026-12-09)
+
+Owner decision: *"make truncation visible"*. The compiler no longer caps — `build_prime.mjs` returns
+every distinct rule / tell / confusor per topic (near-duplicates still collapse). Each renderer shows the
+first few and an expandable **"+N more"**, so a big topic is never silently cut. Display caps: rules 10,
+confusors 20.
+
+Why it mattered: with entry 193 landed, the busiest topic per cert carried up to **SAP-C03 220 rules /
+233 tells / 654 confusors** (CLF-C02 95/95/273, SAA-C03 92/92/268) — all previously sliced to 10/8/20
+with no sign anything was hidden. Now the count is on screen and the rest is one click away.
+
+- `engine/scripts/build_prime.mjs` — the `CAPS` slice is gone; only a topic with nothing compiled is
+  dropped. The comment now says how much to show is a *display* decision, not the compiler's.
+- `export/coach/app-views.js` + `web/public/spa-views.js` — a shared `primeList()` renders the first N,
+  then a `<details>` ("+N more") with the remainder. Styles `details.pmore` / `.prime-more`.
+- Tests: `prime.test.mjs` asserts all 14 distinct rules survive (was: capped at 10); `coach-export.test.mjs`
+  boots the Databricks standalone, opens Priming and asserts the expander exists with a `+<n> more`
+  summary and its hidden list — the "never silent" rule is enforced by a test, not a comment.
+
+**Also: DP-700 `q_28db1ea968…`, the item held in 193.** Its stored `explanation` still read *"The correct
+answer is A"* — written before the 2026-12-02 key correction to **B** and never updated, which is exactly
+why the rewrite gate rejected the model's A-shaped reply. Key **B re-verified** against the live doc
+(`fabric/cicd/git-integration/git-integration-process`, Branches tab: *"Switch branch … Syncs the workspace
+with another new or existing branch and overrides all items in the workspace with the content of the
+selected branch"*); the explanation is rewritten to B by hand (coach-authored, note in the draft). DP-700
+is now **97/97** in house style — the last holdout is closed.
+
+Evidence: `validate` PASS (all certs) · `npm test` **241/241** · `steward --fast` **0 findings** · every
+standalone in `dist/` rebuilt with the expander.
+
+Files: `engine/scripts/build_prime.mjs`, `export/coach/app-views.js`, `export/coach/app.css`,
+`web/public/spa-views.js`, `web/public/styles.css`, `tests/prime.test.mjs`, `tests/coach-export.test.mjs`,
+`DP700/bank.json`, `DP700/explanations/draft-explanations-2026-12-09.json`, `dist/DP600-coach.html`,
+`docs/SCRIPTS.md`, `CHANGELOG.md`.

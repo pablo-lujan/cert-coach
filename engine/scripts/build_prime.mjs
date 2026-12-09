@@ -23,12 +23,9 @@ const TELL_RE = /(?:^|\n)The tell:[ \t]*([\s\S]*?)(?=\n[ \t]*\n|$)/;
 // the learner also needs to recognise the baits. Each line looks like "  (B) ORDER BY … — reason".
 const BAIT_RE = /(?:^|\n)Why the others are wrong:[ \t]*\n([\s\S]*?)(?=\n[ \t]*\n|$)/;
 const BAIT_LINE = /^\s*\(([A-Z])\)\s*(.+?)\s*$/;
-// Caps bound how much one node shows. They must not silently drop a *distinct*
-// discriminator: the two largest nodes in a cert (spark_notebooks here) carry more
-// than the old 6/4, and were losing tips. High enough for the busiest node, low
-// enough that the screen stays readable. `baits` is set above the largest node in
-// the estate on purpose — a guard against a pathological node, not a budget.
-const CAPS = { rules: 10, tells: 8, baits: 20 };
+// No cap here: the compiler returns every distinct entry it found. How much of a
+// topic to show is a *display* decision, made by each renderer (it shows the first
+// few and an expandable "show N more"), so a big topic can never be silently cut.
 // Near-duplicate collapse: two items in the same node often state the same rule in
 // slightly different words (three "DESCRIBE HISTORY" tips, three "summary()" tips).
 // Collapse them when they are token-similar. Short strings (a handful of words) are
@@ -114,11 +111,9 @@ export function buildPrime({ items = [], nodes = [], primingMd = "" } = {}) {
     }
   }
   for (const [id, b] of [...byNode]) {
-    b.rules = b.rules.slice(0, CAPS.rules);
-    b.tells = b.tells.slice(0, CAPS.tells);
-    b.baits = b.baits.slice(0, CAPS.baits);
     // A node nothing compiled for is dropped: the payload must not carry empty
-    // entries every consumer has to filter out.
+    // entries every consumer has to filter out. Every distinct entry is kept —
+    // the renderer decides how much to show (docs/plan-2026-11-25/03).
     if (!b.rules.length && !b.tells.length && !b.baits.length) byNode.delete(id);
     // Drop the dedup scratch (Sets / token lists) so the payload is plain JSON.
     else byNode.set(id, { rules: b.rules, tells: b.tells, baits: b.baits });
