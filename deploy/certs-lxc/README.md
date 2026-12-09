@@ -41,9 +41,10 @@ ssh pve 'pct exec 202 -- bash -c "cd /opt/cert-coach && HOME=/root /usr/local/bi
 #   reported not-ok, 171/177) — a resource collision in the runner, not a code failure.
 #   CPU was the constraint, not RAM (free showed ~4 GB available during the run).
 
-# re-sync the repo from pi-vault (raw dumps stay behind on purpose)
+# re-sync the repo from pi-vault (raw dumps stay behind on purpose; .cert-coach holds the
+# box's own console/loop state — exclude it so a sync never clobbers which cert it serves)
 tar czf /tmp/cc.tgz --exclude=raw --exclude=research --exclude=node_modules --exclude=dist \
-  --exclude=.git --exclude=webcache --exclude=legacy --exclude=incoming -C /home/pi-vault/cert-coach .
+  --exclude=.git --exclude=webcache --exclude=legacy --exclude=incoming --exclude=.cert-coach -C /home/pi-vault/cert-coach .
 scp /tmp/cc.tgz pve:/tmp/ && ssh pve 'pct push 202 /tmp/cc.tgz /tmp/cc.tgz && pct exec 202 -- bash -c "tar xzf /tmp/cc.tgz -C /opt/cert-coach && rm /tmp/cc.tgz && chown -R cert:cert /opt/cert-coach"'
 ```
 
