@@ -115,6 +115,69 @@ The check now accepts `http` and `https` and still requires the origin host to e
 (a foreign https host is refused). Tests: `tests/web.test.mjs` — same-host https allowed, foreign https
 refused, foreign scheme refused. That fix is what makes the public console writable at all.
 
+## The front door is Authelia now — 2026-12-10
+
+The public door no longer goes straight to the console. `certs.pablolujan.com` is authenticated by
+**Authelia** (CT 118, `192.168.1.22:9091`) and only then reaches the console.
+
+```
+browser → Cloudflare edge → tunnel (CT 202 cloudflared) → https://192.168.1.12:443
+        → NPM proxy CT 110, vhost certs.pablolujan.com  (auth_request → Authelia)
+        → http://192.168.1.35:8920   console (CT 202)
+```
+
+Measured end to end:
+
+| request | result |
+|---|---|
+| `https://certs.pablolujan.com/` with no session | **302** → `https://auth.pablolujan.com/?rd=…` |
+| `POST https://auth.pablolujan.com/api/firstfactor` as `certs` | **200**, sets `authelia_session` |
+| the same request with that session | **200**, 5 237 bytes (the SPA) |
+| `GET /api/status` with that session | `{"ok":true,"loop":{"cert":"SAPC03",…}}` |
+| `http://192.168.1.35:8920/` from the LAN, no token | **401** — the app's own gate still stands |
+
+**The account is `certs`, separate from `zerotorsion`**, and the access-control rule names it:
+
+```yaml
+    - domain: certs.pablolujan.com
+      policy: one_factor
+      subject: 'user:certs'
+```
+
+so any *other* authenticated Authelia user is refused at this host (403) rather than let in.
+
+**The console token is no longer in the URL.** The vhost injects it server-side
+(`proxy_set_header Authorization "Bearer …"`), so the door needs one gate in the browser instead of two,
+and the 48-char token stops appearing in nginx's access log and at the Cloudflare edge. It still guards
+direct LAN access on `:8920`.
+
+**Pieces, and where they live** (none of these is in the repo — they are container state):
+
+| piece | where | undo |
+|---|---|---|
+| Authelia user `certs` + ACL rule | CT 118 `/etc/authelia/users.yml`, `/etc/authelia/configuration.yml` | `cp /etc/authelia/users.yml.bak-20261210 …`, remove the 3 ACL lines, `systemctl restart authelia` |
+| vhost | CT 110 container `root-app-1` `/data/nginx/custom/http.conf` (block at the end) | `cp http.conf.bak-certs-20261210 http.conf && docker exec root-app-1 nginx -s reload` |
+| tunnel ingress → proxy | CT 202 `/etc/cloudflared/config.yml` | `cp config.yml.bak-20261210 config.yml && systemctl restart cloudflared` |
+| console token | CT 202 `/etc/cert-coach/SAPC03.env` (rotated) | rewrite it, restart `cert-coach-web@SAPC03`, update the nginx header |
+
+**Traps this cost us, worth not repeating:** Authelia refuses an `http` target URL
+(`insecure scheme 'http', only 'https' and 'wss' are supported`), so the tunnel must speak **TLS to the
+proxy**; and cloudflared needs `originServerName` or nginx answers the TLS handshake with
+`tls: unrecognized name`. Both are in the config above.
+
+### Watching who comes in
+
+Cloudflare's free plan keeps zone HTTP analytics for **24 h and no per-request log**, and the tunnel page
+shows connector health only. The durable record is one hop inside:
+
+- **Authelia** (CT 118) — every refused access and every failed login, with the user name and the source IP:
+  `ssh pve 'pct exec 118 -- journalctl -u authelia -o cat | grep "pablolujan" | tail -40'`
+- **nginx** (CT 110 container) — one line per request that reached the host, with status, client and UA:
+  `ssh pve "pct exec 110 -- docker exec root-app-1 grep certs.pablolujan.com /data/logs/*access*.log | tail -40"`
+  (custom vhosts log to `fallback_http_access.log`, not to a `proxy-host-*` file)
+- **cloudflared** (CT 202) — origin errors only: `journalctl -u cloudflared`
+- Both of the first two are wrapped by `Ω/00.llm/bin/certs-access.sh` (`--hours N`, `--raw`, `--cloudflare`).
+
 ## Undo
 
 ```bash

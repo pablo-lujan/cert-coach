@@ -1761,3 +1761,29 @@ Prime block batches also dropped 20 → 8 for the same reason.
 First line of the run: `items — 849` · overlay written to `SAPC03/i18n/es.json` (`origen: ai`, machine draft).
 
 Files: `engine/tools/authoring/translate_draft.mjs`, `CHANGELOG.md`, `docs/I18N.md`.
+
+### 197. **The certs door is behind Authelia, with its own account** (2026-12-10)
+
+`certs.pablolujan.com` used to hand the internet straight to the console behind a URL token. It now goes
+edge → tunnel → **NPM proxy with an Authelia `auth_request`** → console, and the account is a new one,
+**`certs`**, restricted by an access-control rule (`subject: 'user:certs'`) so `zerotorsion` and any other
+Authelia user are refused at this host.
+
+Two decisions worth recording:
+
+- **The token left the URL.** The vhost injects `Authorization: Bearer …` server-side, so the browser needs
+  one gate instead of two — and the 48-char token stops landing in nginx's access log and at the Cloudflare
+  edge, where the first version of this change leaked it (visible in `fallback_http_access.log`).
+  `CERT_COACH_TOKEN` was rotated; direct LAN access on `:8920` still requires it.
+- **Two traps, both measured:** Authelia rejects an `http` forwarded target
+  (`only the 'https' and 'wss' schemes are supported`), so the tunnel speaks TLS to the proxy; and
+  cloudflared then needs `originServerName` or nginx answers with `tls: unrecognized name`.
+
+Verified end to end: no session → **302** to `auth.pablolujan.com`; `firstfactor` as `certs` → **200**;
+that session on `/` → **200** (5 237 bytes, no token in the request); `/api/status` → `cert: SAPC03`;
+LAN `:8920` without a token → **401**. Access auditing: Cloudflare's free plan keeps 24 h of zone analytics
+and no per-request log, so the durable trail is Authelia's journal (refusals and failed logins, with user and
+IP) plus nginx's access log — wrapped by `Ω/00.llm/bin/certs-access.sh` in the vault.
+
+Files: `deploy/certs-lxc/README.md`, `CHANGELOG.md`. Container state (Authelia user, ACL rule, vhost, tunnel
+ingress, token) lives on CTs 118 / 110 / 202, each with its `*.bak-20261210` copy and the undo in the README.
