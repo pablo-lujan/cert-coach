@@ -1787,3 +1787,34 @@ IP) plus nginx's access log — wrapped by `Ω/00.llm/bin/certs-access.sh` in th
 
 Files: `deploy/certs-lxc/README.md`, `CHANGELOG.md`. Container state (Authelia user, ACL rule, vhost, tunnel
 ingress, token) lives on CTs 118 / 110 / 202, each with its `*.bak-20261210` copy and the undo in the README.
+
+### 198. **The standalone is provably network-dead — a security pass on the shared file** (2026-12-10)
+
+A security review of the hand-out `.html` files, done because one gets shared to a colleague. **Finding:
+no active risk in what ships** — every file is self-contained (no external script/style/image/font/frame),
+the exhibit pictures are `data:` URIs, there are no network APIs (`fetch`/`XHR`/`WebSocket`/`sendBeacon`/
+`EventSource`/Worker/ServiceWorker — the `WebSocket` hits are exam content about API Gateway/AppSync),
+and no credentials (the `secret`/`token`/`password` hits are AWS exam text). Question text is rendered with
+`textContent`, so a dump cannot inject markup through it. Three latent gaps closed, so a future dump or
+translation cannot open one:
+
+- **CSP added to the shell** (`export/coach/shell.html`): `default-src 'none'; script-src 'unsafe-inline';
+  style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';
+  object-src 'none'`, plus `referrer: no-referrer`. The file can no longer fetch, beacon or load anything —
+  even if markup were ever injected, there is no egress. Doc links still open (top-level navigation is not a
+  CSP fetch directive).
+- **The data literal is escaped** (`engine/scripts/build_coach.mjs`): `JSON.stringify` does not escape `<`,
+  so a stem, explanation, theory line or translation carrying `</script>` or `<!--` would close the script
+  and inject. `<` → `\u003c` (and U+2028/9); `JSON.parse` restores the originals byte-for-byte. Every file
+  now has exactly one `</script>` — the real one.
+- **`safeSvg` hardened** (`export/coach/app.js`): the old blocklist only dropped `<script>` and inline
+  handlers; it now also strips `style`/`foreignObject`/`iframe`/`object`/`embed`/`image`/`use`/`a` and any
+  `href`/`xlink:href`/`src`. No bank uses inline SVG today; this is the belt to the CSP's braces.
+
+All twelve standalones rebuilt. Tests: `coach-export`, `coach-matrix` green; `coach-i18n` green except the
+two **pre-existing** SAPC03/es failures (the untracked, in-progress `SAPC03/i18n/` overlay is incomplete —
+`uiRules` under 30 and an untranslated landing heading; both fail on pristine sources too, `git stash`
+confirmed).
+
+Files: `export/coach/shell.html`, `export/coach/app.js`, `engine/scripts/build_coach.mjs`, `CHANGELOG.md`.
+Build output stays uncommitted (`.gitignore` `dist/*`); `dist/DP600-coach.html` is a stale tracked leftover.

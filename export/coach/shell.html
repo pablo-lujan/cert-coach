@@ -4,6 +4,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- This page is one file handed to a colleague. It must not be able to talk to the
+     network: default-src 'none' forbids fetch/XHR/WebSocket/beacon, remote scripts,
+     remote images, fonts, frames and form posts. Allowed are only the inline style,
+     the inline script and data: images (the exhibit pictures travel inside the file).
+     The belt to this brace is in export/coach/app.js (safeSvg) and build_coach.mjs
+     (the data literal is escaped so a script-closing tag in any dump cannot break out). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@CERT@@ — coach</title>
 <style>

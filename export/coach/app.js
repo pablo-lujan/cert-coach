@@ -129,9 +129,16 @@ function renderAnswerArea(card, it, sel, setSel, locked, verdict) {
     }
     card.append(wrap);
   }
+  // The picture in a hot-area / active-screen item is SVG taken from a question dump.
+  // innerHTML never runs a <script> it inserts, but it DOES fire inline event handlers
+  // and it does fetch a referenced resource — so strip both, plus the elements that can
+  // fetch (image/use/foreignObject/iframe) or carry a stylesheet. A blocklist, and a
+  // belt to the CSP's braces: the CSP already forbids every network fetch in the file.
   const safeSvg = (raw) => String(raw || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<\s*(script|style|foreignObject|iframe|object|embed|image|use|a|animate|set|handler|listener)\b[\s\S]*?(<\s*\/\s*\1\s*>|$)/gi, "")
+    .replace(/<\s*(script|style|foreignObject|iframe|object|embed|image|use|a)\b[^>]*\/?>/gi, "")
     .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")   // drop inline handlers
+    .replace(/\s(xlink:href|href|src)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")  // no referenced resource
     .replace(/javascript:/gi, "");
   if (!isInteractive(it)) {
     it.o.forEach((o) => card.append(optionButton(o, sel.includes(o.v), () => {

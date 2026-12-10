@@ -42,6 +42,15 @@ const outDir = positional[1] || path.join(process.cwd(), "dist");
 const lang = String(flag("lang", "en")).toLowerCase();
 const dir = path.join(process.cwd(), cert);
 const read = (p) => fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+// JSON is embedded inside a <script> block, so it must not contain the sequences that
+// end that block or break a JS string. JSON.stringify does NOT escape `<`, so a dump,
+// a stem, a translation or a theory line carrying `</script>` or `<!--` would close the
+// script and inject markup. Escape `<` (and the line separators); JSON.parse restores
+// the originals byte-for-byte, so nothing the learner sees changes.
+const dataLiteral = (o) => JSON.stringify(o)
+  .replace(/</g, "\\u003c")
+  .replace(/\u2028/g, "\\u2028")
+  .replace(/\u2029/g, "\\u2029");
 // Where a newer build can be fetched. The page is a file handed to someone; this is
 // the one link back to whatever is current. Overridable per host with --portal or
 // CERT_COACH_PORTAL; defaults to the permanent public door, never a trycloudflare name.
@@ -264,7 +273,7 @@ function emit(list, fileName, extra = {}) {
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replaceAll("@@CERT@@", payload.cert)
     .replaceAll("@@TITLE@@", payload.title)
-    .replace("@@DATA@@", () => "const DATA = " + JSON.stringify(payload) + ";")
+    .replace("@@DATA@@", () => "const DATA = " + dataLiteral(payload) + ";")
     .replace("@@APP@@", () => app.replace(/\n+$/, ""))
     .trimEnd() + "\n";
 
