@@ -1860,3 +1860,30 @@ new `default-src 'none'` CSP and `Cross-Origin-Opener-Policy: same-origin`; `/do
 (`text/javascript`); the downloads page carries only `<script src="/downloads.js" defer>` (no inline block);
 unauthenticated `/` is still 401; the public door is still `302 → auth.pablolujan.com`. Undo: re-sync from
 `ae21da3` (this commit's parent) with the same procedure, then restart.
+
+### 200. **SAP-C03 in Spanish — 849 of 849 items, 21 of 21 theory sections, Priming included** (2026-12-10)
+
+`SAPC03/i18n/es.json` is complete and `dist/SAPC03-coach.es.html` ships from it: **849 items · 21 concepts ·
+21 theory sections · 802 priming blocks · content gaps: none**, and `tests/coach-i18n.test.mjs` **12/12**.
+Both editions are deployed and answer on the door (`/download/SAPC03-coach.es.html` → 200, 3 277 034 bytes).
+
+The bank is 20× PL-300's, and getting it through cost four distinct defects — all measured, all fixed:
+
+- **The single-call path cannot carry this bank.** At ~18 s per item it was 4 h for the items and ~5 h for
+  the 3 140 priming blocks. Both now run **in parallel** (`translate-items-parallel.mjs`,
+  `translate-prime-parallel.mjs`, 8–10 requests in flight, shard file + merge), which turned 9 h into ~40 min.
+- **`num_predict: 2000` on the MSI truncated whole batches** → raised to 8000, `batch()` bisects on failure,
+  and the 60-entry rule list is chunked by twelves (CHANGELOG 196).
+- **Prime must be keyed off the items the page carries**, not the raw bank: `buildPrime` filters
+  (`gradeable && verified && local image`), and keying it off all 862 items misaligned every group index —
+  the build then reported `content gaps: prime:2` while the overlay looked complete. Reset and redone.
+- **A killed parent leaves a live child.** Stopping the slow pass with `kill` left its `node` running; it kept
+  saving its own stale copy of the overlay over the newer one (theory silently went 21 → 17). Kill the tree,
+  then verify the overlay's counts before building on it.
+- The footer's machine-draft disclosure is **`html.note`**, appended by the build — an overlay with `html.foot`
+  alone fails the i18n test and renders a Spanish page with no disclosure.
+
+The Spanish is a **machine draft**, and the page says so in its own footer. Nothing in `bank.json`,
+`dag.json` or `theory.md` was touched: a translation can change wording, never an answer.
+
+Files: `SAPC03/i18n/es.json` (new), `CHANGELOG.md`. The two HTML builds stay out of git, as always.
