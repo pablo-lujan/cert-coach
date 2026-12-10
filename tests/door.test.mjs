@@ -47,6 +47,17 @@ test("door: `/` is the downloads page, gated by the same token as the console", 
     assert.match(first, /href="\/console"/, "and the console — the study surface, kept per owner 2026-12-02");
     assert.ok(!first.includes("@@"), "no template token left in the page");
 
+    // The page's own script must be a file, not inline: the CSP is script-src 'self',
+    // so an inline block is silently blocked and the progress buttons do nothing.
+    const inline = [...first.matchAll(/<script\b([^>]*)>/gi)].filter((m) => !/\bsrc=/.test(m[1]));
+    assert.equal(inline.length, 0, "no inline <script> on the downloads page");
+    assert.match(first, /<script src="\/downloads\.js"/, "the page loads its script as a file");
+    assert.match(first, /data-download="[^"]+-console-progress\.json"/, "the export filename rides on the button");
+
+    const dljs = await fetch(base + "/downloads.js", { headers: { cookie } });
+    assert.equal(dljs.status, 200, "/downloads.js is served");
+    assert.match(dljs.headers.get("content-type") || "", /javascript/);
+
     const console_ = await fetch(base + "/console", { headers: { cookie } });
     assert.equal(console_.status, 200);
     assert.match(await console_.text(), /Cert Coach/, "/console is still the console SPA");

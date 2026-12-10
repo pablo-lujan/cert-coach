@@ -60,10 +60,20 @@ test("security headers and static assets are served", async () => {
   const { api, base } = await setup();
   try {
     const page = await fetch(base + "?token=" + encodeURIComponent(TOKEN));
-    assert.match(page.headers.get("content-security-policy") || "", /default-src 'self'/);
+    // The policy is deny-by-default: nothing loads or connects unless a directive says so.
+    // It must not silently relax (e.g. gain 'unsafe-inline' for scripts) — that is the
+    // failure mode worth a test, so assert the tight directives, not the whole string.
+    const csp = page.headers.get("content-security-policy") || "";
+    assert.match(csp, /default-src 'none'/);
+    const scriptDir = (csp.match(/script-src[^;]*/) || [""])[0];
+    assert.match(scriptDir, /script-src 'self'/, "scripts load from self");
+    assert.ok(!scriptDir.includes("'unsafe-inline'"), "scripts must not allow inline");
+    assert.match(csp, /connect-src 'self'/);
+    assert.match(csp, /object-src 'none'/);
     assert.equal(page.headers.get("x-content-type-options"), "nosniff");
     assert.equal(page.headers.get("x-frame-options"), "DENY");
     assert.equal(page.headers.get("referrer-policy"), "no-referrer");
+    assert.equal(page.headers.get("cross-origin-opener-policy"), "same-origin");
 
     const js = await fetch(base + "app.js");
     assert.equal(js.status, 200);

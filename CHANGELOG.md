@@ -1818,3 +1818,37 @@ confirmed).
 
 Files: `export/coach/shell.html`, `export/coach/app.js`, `engine/scripts/build_coach.mjs`, `CHANGELOG.md`.
 Build output stays uncommitted (`.gitignore` `dist/*`); `dist/DP600-coach.html` is a stale tracked leftover.
+
+### 199. **The same hardening on the live console — and a dead button it exposed** (2026-12-10)
+
+Same review, applied to the server (`web/server/http.mjs`) and the SPA it serves. The console was
+already tighter than the standalone — `script-src 'self'`, no inline scripts — so this was a tightening
+pass plus its two real gaps.
+
+**Found and fixed a pre-existing bug.** The downloads page (`/`, `downloadsPage()` in `http.mjs`) was
+generated with an **inline `<script>`** — but the CSP is `script-src 'self'`, which blocks inline scripts.
+Measured in a real browser (`window.__probe`: `blocked`), the "Download the console's progress" and "Load a
+progress file" buttons had done nothing. The script moved to a real file, `web/public/downloads.js`
+(served by the existing `/name.js` route), the export filename rides on the button as `data-download`
+(server-derived, `[A-Za-z0-9]`-sanitized). The page now loads it with `<script src="/downloads.js" defer>`,
+and the button works: `expmsg` reads `downloaded`.
+
+**CSP tightened to deny-by-default.** `default-src 'self'` → `default-src 'none'`, with every directive
+the SPA actually needs written out explicitly: `script-src 'self'`; `style-src 'self' 'unsafe-inline'`;
+`img-src 'self' data:`; `connect-src 'self'`; `font-src/worker-src/frame-src/media-src/manifest-src 'none'`.
+Verified first that the vendored mermaid needs nothing else (its `new Worker` is a guarded ELK path never
+taken; its `fetch(` hits are KaTeX's parser cursor, not network). Added `Cross-Origin-Opener-Policy: same-origin`.
+
+**`sanitizeSvg` hardened** (`web/public/spa-interactive.js`) — same rule as the standalone's `safeSvg`: the
+old blocklist dropped only `<script>` and inline handlers; now it also strips
+`style`/`foreignObject`/`iframe`/`object`/`embed`/`image`/`use`/`a` and any `href`/`xlink:href`/`src`.
+
+Verified in a real browser against a live server: `/` headers carry the new policy; inline scripts stay
+blocked (CSP enforced) while `/downloads.js` runs; the export button downloads; `/console` boots with all
+modules same-origin and the **SSE connection live**; Theory renders. Tests: `web.test.mjs` now asserts the
+tight directives (not a pinned string) and the new COOP header; `door.test.mjs` asserts no inline `<script>`
+and that `/downloads.js` is served. Full `npm test` **247 tests, 245 pass** — the only 2 failures are the
+pre-existing SAPC03/es ones (§198).
+
+Files: `web/server/http.mjs`, `web/public/downloads.js` (new), `web/public/spa-interactive.js`,
+`tests/web.test.mjs`, `tests/door.test.mjs`, `CHANGELOG.md`.

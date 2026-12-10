@@ -22,11 +22,18 @@ function shuffle(arr) {
   return a;
 }
 
-/** Strip anything executable before injecting an authored diagram into the DOM. */
+/** Strip anything executable, fetching or styling before injecting an authored SVG.
+ *  innerHTML never runs a <script> it inserts, but it DOES fire inline handlers and it
+ *  does fetch a referenced resource, so drop the fetch-capable elements and any
+ *  href/src too. A blocklist, and a belt to the CSP's braces: the console's CSP already
+ *  forbids every network fetch (connect-src/img-src 'self'). Same rule as the standalone. */
 function sanitizeSvg(svg) {
   return String(svg || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    .replace(/<\s*(script|style|foreignObject|iframe|object|embed|image|use|a|animate|set|handler|listener)\b[\s\S]*?(<\s*\/\s*\1\s*>|$)/gi, "")
+    .replace(/<\s*(script|style|foreignObject|iframe|object|embed|image|use|a)\b[^>]*\/?>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s(xlink:href|href|src)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/javascript:/gi, "");
 }
 
 /** Inject an authored SVG into a wrapper and return it, ready for click wiring. */

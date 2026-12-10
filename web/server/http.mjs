@@ -26,7 +26,12 @@ const MIME = {
 };
 
 const CSP =
-  "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; " +
+  "default-src 'none'; " +
+  "script-src 'self'; " +
+  "style-src 'self' 'unsafe-inline'; " +
+  "img-src 'self' data:; " +
+  "connect-src 'self'; " +
+  "font-src 'none'; worker-src 'none'; frame-src 'none'; media-src 'none'; manifest-src 'none'; " +
   "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 
 function security(res) {
@@ -34,6 +39,7 @@ function security(res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 }
@@ -402,7 +408,7 @@ function distFiles(root) {
 function downloadsPage(root, certCode) {
   const rows = distFiles(root).map((f) => `<tr><td><a href="/download/${encodeURIComponent(f.name)}">${f.name}</a></td><td class="n">${(f.bytes / 1048576).toFixed(1)} MB</td><td class="n">${f.at}</td></tr>`).join("")
     || `<tr><td colspan="3" class="note">No build has been produced yet. On the box: <code>node engine/scripts/build_coach.mjs &lt;CERT&gt;</code></td></tr>`;
-  const dl = JSON.stringify(String(certCode || "coach").replace(/[^A-Za-z0-9]/g, "") + "-console-progress.json");
+  const dlName = String(certCode || "coach").replace(/[^A-Za-z0-9]/g, "") + "-console-progress.json";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cert-coach — downloads</title>
@@ -428,33 +434,15 @@ button{font:inherit;padding:7px 13px;border-radius:8px;border:1px solid var(--ru
 <h2>Carry your progress</h2>
 <div class="box">
 <p><b>Save my progress…</b> inside a study page writes a <code>*-progress.json</code>. Load it here so the console and the page share one record.</p>
-<p><button id="exp">Download the console's progress</button> <span id="expmsg" class="note"></span></p>
+<p><button id="exp" data-download="${dlName}">Download the console's progress</button> <span id="expmsg" class="note"></span></p>
 <p><label>Load a progress file into the console:<br><input type="file" id="imp" accept="application/json,.json"></label> <span id="impmsg" class="note"></span></p>
 <p class="note">Loading merges: a question keeps whichever record has more attempts, so a session is never lost. The console reads it on its next question.</p>
 </div>
 <h2>The console</h2>
 <p><a href="/console">Open the console</a>${certCode ? ` — the working surface for the current workspace (<b>${certCode}</b>)` : ""}.</p>
-<script>
-const say = (id, t) => { document.getElementById(id).textContent = t; };
-document.getElementById("exp").addEventListener("click", async () => {
-  say("expmsg", "…");
-  const r = await fetch("/api/progress/export");
-  if (!r.ok) return say("expmsg", "failed: HTTP " + r.status);
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(await r.blob());
-  a.download = ${dl};
-  a.click();
-  say("expmsg", "downloaded");
-});
-document.getElementById("imp").addEventListener("change", async (ev) => {
-  const f = ev.target.files && ev.target.files[0];
-  if (!f) return;
-  say("impmsg", "…");
-  const r = await fetch("/api/progress/import", { method: "POST", headers: { "content-type": "application/json" }, body: await f.text() });
-  const j = await r.json().catch(() => ({}));
-  say("impmsg", r.ok ? "loaded — " + (j.merged || 0) + " record(s) merged, " + (j.kept || 0) + " belong to another workspace" : "failed: " + (j.error || r.status));
-});
-</script>
+<!-- Served as a file, not inline: the console's CSP is script-src 'self', which blocks
+     an inline block. See web/public/downloads.js. -->
+<script src="/downloads.js" defer></script>
 </main></body></html>`;
 }
 
