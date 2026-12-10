@@ -1738,3 +1738,26 @@ Files: `engine/scripts/build_prime.mjs`, `export/coach/app-views.js`, `export/co
 `web/public/spa-views.js`, `web/public/styles.css`, `engine/scripts/build_coach.mjs`,
 `engine/tools/authoring/translate_draft.mjs`, `tests/prime.test.mjs`, `tests/coach-export.test.mjs`,
 `DP700/i18n/es.json`, `PL300/i18n/es.json`, `dist/*`, `CHANGELOG.md`.
+
+### 196. **SAP-C03 gets its standalone; the translator survives an 849-item bank** (2026-12-10)
+
+The SAP-C03 workspace had no single-file build at all — 851 verified items nobody could hand out.
+`node engine/scripts/build_coach.mjs SAPC03` now emits `dist/SAPC03-coach.html` (2,790 KB, **849 items**,
+21 nodes, 21 theory sections, 847 priming blocks, 2 dropped for a missing exhibit), and it is deployed to
+the door so `/download/SAPC03-coach.html` serves it (HTTP 200, 2,856,632 bytes, listed on the downloads page).
+
+The Spanish edition needed the overlay, and SAP-C03 broke `translate_draft.mjs` in three places that PL-300's
+356 items never reached — each one measured, not guessed, and each fixed:
+
+- **`num_predict: 2000` truncated whole batches.** Prime blocks, node summaries and long explanations came
+  back cut mid-word, so the reply had no closing brace and the batch was dropped. Raised to **8000**.
+- **A failed batch cost its whole chunk.** `batch()` now **bisects** on failure, down to single strings, so a
+  truncation costs one string instead of twenty; and an item call retries once before it is counted as failed.
+- **The 60-entry `UI_RULES` call never succeeded.** Chunked into twelves; the overlay keeps the English regex
+  and only the replacement is translated.
+
+Prime block batches also dropped 20 → 8 for the same reason.
+
+First line of the run: `items — 849` · overlay written to `SAPC03/i18n/es.json` (`origen: ai`, machine draft).
+
+Files: `engine/tools/authoring/translate_draft.mjs`, `CHANGELOG.md`, `docs/I18N.md`.

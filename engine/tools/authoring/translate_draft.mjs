@@ -178,7 +178,7 @@ async function callModel(systemRule, userText) {
   const res = await fetch(`${MSI_BASE}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ model, stream: false, think: false, options: { temperature: 0, num_predict: 2000 }, messages: [{ role: "user", content: prompt }] }),
+    body: JSON.stringify({ model, stream: false, think: false, options: { temperature: 0, num_predict: 8000 }, messages: [{ role: "user", content: prompt }] }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
@@ -217,16 +217,29 @@ async function translateTexts(texts) {
   return arr.map(String);
 }
 async function batch(map, entries, size) {
-  for (let i = 0; i < entries.length; i += size) {
-    const slice = entries.slice(i, i + size).filter(([k]) => !keep(map, k));
-    if (!slice.length) continue;
+  // A failed chunk is split in half and retried, down to single strings: one long
+  // reply that truncates must cost one string, not the whole block. A cert with a
+  // 849-item bank exposed this — PL300's 356 items never hit the cap.
+  const run = async (slice) => {
+    if (!slice.length) return 0;
     calls++;
     try {
       const got = await translateTexts(slice.map(([, v]) => v));
       slice.forEach(([k], j) => { map[k] = got[j]; });
       saveOut();
-      console.log(`  ${i + slice.length}/${entries.length}`);
-    } catch (e) { failed++; console.log(`  ! batch at ${i}: ${e.message}`); }
+      return slice.length;
+    } catch (e) {
+      if (slice.length === 1) { failed++; console.log(`  ! ${slice[0][0]}: ${e.message}`); return 0; }
+      const mid = Math.ceil(slice.length / 2);
+      return (await run(slice.slice(0, mid))) + (await run(slice.slice(mid)));
+    }
+  };
+  for (let i = 0; i < entries.length; i += size) {
+    const slice = entries.slice(i, i + size).filter(([k]) => !keep(map, k));
+    if (!slice.length) continue;
+    const before = Object.keys(map).length;
+    await run(slice);
+    console.log(`  ${Math.min(i + size, entries.length)}/${entries.length}${Object.keys(map).length === before ? " (no progress)" : ""}`);
   }
 }
 
@@ -237,14 +250,22 @@ if (parts.has("ui")) {
   // reply costs the whole block.
   await batch(out.ui, UI_EXACT.map((s) => [s, s]), 16);
   if (!out.uiRules.length) {
-    calls++;
-    try {
-      const got = await callModel(RULE, 'Translate the second element of each [regex, replacement] pair in this JSON array into Spanish. Leave the regex untouched and leave every $1..$9 placeholder untouched. Return {"rules":[[regex,replacement],...]} with the SAME length and order.\n\n' + JSON.stringify(UI_RULES));
-      const m = jsonOf(got);
-      const arr = Array.isArray(m) ? m : m.rules;
-      if (Array.isArray(arr) && arr.length === UI_RULES.length) { out.uiRules = arr.map((r, i) => [UI_RULES[i][0], String(r[1])]); saveOut(); }
-      else throw new Error("rules: expected " + UI_RULES.length + ", got " + (Array.isArray(arr) ? arr.length : "none"));
-    } catch (e) { failed++; console.log("  ! rules: " + e.message); }
+    // Chunked: 60 rules in one reply truncates on a local model (measured on
+    // SAPC03, 2026-12-10 — the single call kept failing with "no JSON").
+    const merged = [];
+    let ok = true;
+    for (let i = 0; i < UI_RULES.length; i += 12) {
+      const chunk = UI_RULES.slice(i, i + 12);
+      calls++;
+      try {
+        const got = await callModel(RULE, 'Translate the second element of each [regex, replacement] pair in this JSON array into Spanish. Leave the regex untouched and leave every $1..$9 placeholder untouched. Return {"rules":[[regex,replacement],...]} with the SAME length and order.\n\n' + JSON.stringify(chunk));
+        const m = jsonOf(got);
+        const arr = Array.isArray(m) ? m : m.rules;
+        if (!Array.isArray(arr) || arr.length !== chunk.length) throw new Error("expected " + chunk.length + ", got " + (Array.isArray(arr) ? arr.length : "none"));
+        chunk.forEach((r, j) => merged.push([r[0], String(arr[j][1])]));
+      } catch (e) { ok = false; failed++; console.log("  ! rules chunk at " + i + ": " + e.message); }
+    }
+    if (ok && merged.length === UI_RULES.length) { out.uiRules = merged; saveOut(); }
   }
   console.log(`  ui ${Object.keys(out.ui).length}/${UI_EXACT.length} · rules ${out.uiRules.length}/${UI_RULES.length}`);
 }
@@ -310,7 +331,7 @@ if (parts.has("prime")) {
   }
   console.log("prime — blocks " + pairs.length);
   const tmp = {};
-  await batch(tmp, pairs, 20);
+  await batch(tmp, pairs, 8);
   for (const [nid, b] of Object.entries(prime.nodes || {})) {
     const groups = (b.groups || []).map((g, gi) => ({
       d: tmp[nid + "\u0000d" + gi] || g.d,
@@ -348,16 +369,21 @@ if (parts.has("items")) {
   let done = 0;
   for (const q of items.slice(0, limit || undefined)) {
     if (keep(out.items, q.id) && out.items[q.id].s) { done++; continue; }
-    calls++;
-    try {
-      const src = { stem: String(q.stem || ""), options: (q.options || []).map((o) => ({ v: String(o.value), x: String(o.text || "") })), explanation: String(q.explanation || "") };
-      const got = await callModel(RULE, 'Translate this multiple-choice certification item into Spanish (the STEM and the option texts and the EXPLANATION). Keep product, service, function, table/column names and any code in English. Never change or fix the meaning, and never reveal or change which option is correct. Return {"stem":"...","options":[{"v":"A","x":"..."}],"explanation":"..."} with the same options in the same order and the same "v" values.\n\n' + JSON.stringify(src));
-      const m = jsonOf(got);
-      out.items[q.id] = { s: String(m.stem || ""), o: Object.fromEntries((m.options || []).map((o) => [String(o.v), String(o.x)])), e: String(m.explanation || "") };
-      saveOut();
-      done++;
-      if (done % 10 === 0) console.log(`  ${done}/${items.length}`);
-    } catch (e) { failed++; console.log(`  ! ${q.id}: ${e.message}`); }
+    const src = { stem: String(q.stem || ""), options: (q.options || []).map((o) => ({ v: String(o.value), x: String(o.text || "") })), explanation: String(q.explanation || "") };
+    const ask = 'Translate this multiple-choice certification item into Spanish (the STEM and the option texts and the EXPLANATION). Keep product, service, function, table/column names and any code in English. Never change or fix the meaning, and never reveal or change which option is correct. Return {"stem":"...","options":[{"v":"A","x":"..."}],"explanation":"..."} with the same options in the same order and the same "v" values.\n\n' + JSON.stringify(src);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      calls++;
+      try {
+        const m = jsonOf(await callModel(RULE, ask));
+        out.items[q.id] = { s: String(m.stem || ""), o: Object.fromEntries((m.options || []).map((o) => [String(o.v), String(o.x)])), e: String(m.explanation || "") };
+        saveOut();
+        done++;
+        if (done % 10 === 0) console.log(`  ${done}/${items.length}`);
+        break;
+      } catch (e) {
+        if (attempt === 2) { failed++; console.log(`  ! ${q.id}: ${e.message}`); }
+      }
+    }
   }
   console.log(`  items ${Object.keys(out.items).length}/${items.length}`);
 }
