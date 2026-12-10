@@ -1852,3 +1852,11 @@ pre-existing SAPC03/es ones (§198).
 
 Files: `web/server/http.mjs`, `web/public/downloads.js` (new), `web/public/spa-interactive.js`,
 `tests/web.test.mjs`, `tests/door.test.mjs`, `CHANGELOG.md`.
+
+**Deployed to CT 202 the same day** (the live console): synced `/opt/cert-coach` with the documented
+tar/scp/pct-push procedure (excluding `.cert-coach`, so the box's own console state is untouched),
+restarted `cert-coach-web@SAPC03` (clean, no SIGKILL needed). Verified on the box: `/` answers 200 with the
+new `default-src 'none'` CSP and `Cross-Origin-Opener-Policy: same-origin`; `/downloads.js` is served
+(`text/javascript`); the downloads page carries only `<script src="/downloads.js" defer>` (no inline block);
+unauthenticated `/` is still 401; the public door is still `302 → auth.pablolujan.com`. Undo: re-sync from
+`ae21da3` (this commit's parent) with the same procedure, then restart.
