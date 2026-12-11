@@ -1925,7 +1925,7 @@
   {
     "id": "sim_Q078",
     "md5": "7294734f5c40956ed1827e857e473d2d",
-    "question": "From Power Query Editor, you attempt to execute a query and receive the following error message.\nDatasource.Error: Could not find file.\nWhat are two possible causes of the error? Each correct answer presents a complete solution.\nNOTE: Each correct selection is worth one point.",
+    "question": "From Power Query Editor, you attempt to execute a query and receive the following error message.\nDatasource. Error: Could not find file.\nWhat are two possible causes of the error? Each correct answer presents a complete solution.\nNOTE: Each correct selection is worth one point.",
     "options": [
       {
         "value": "A",
@@ -2087,7 +2087,7 @@
       },
       {
         "value": "D",
-        "text": "Create a theme as a PBIVlZ file and import the theme into Power Bl Desktop."
+        "text": "Create a theme as a PBIVIZ file and import the theme into Power Bl Desktop."
       }
     ],
     "answer": [
@@ -3407,7 +3407,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The slow performance you're experiencing is a known bottleneck where\nTable.ExpandTableColumn triggers a separate API call for every single row in your primary list.\nFor 25,000 rows, this means 25,000+ individual HTTP requests, which is why it feels like it's crawling.\nThe most efficient remedy is often a Merge (Join) operation combined with Buffering to force the expansion to happen in-memory rather than via repeated calls.\nRecommended Solutions\n*-> Classic Table Join (Merge): Instead of expanding the nested record directly, load both SharePoint lists as separate queries. Perform a Merge Queries operation in Power BI using a common key. This reduces the workload to just two API calls-one for each list-and performs the \"expansion\" locally in your computer's memory.\nTable.Buffer: If you use a custom function or a merge, wrap your secondary table in Table.Buffer(SecondaryTable). This \"freezes\" the data in memory, preventing Power Query from re-evaluating the entire source for every row it processes.\nSharePoint REST API with OData: For maximum speed, use the SharePoint REST API to fetch data in batches (e.g., 5,000 items at a time). You can use $select to pull only the columns you need and $expand to handle lookups more efficiently than the standard connector.\nFilter Early: Ensure you are filtering rows and removing unnecessary columns as the very first steps in both queries to minimize the data payload before the join occurs.\nReference:\nhttps://learn.microsoft.com/en-us/power-query/optimize-expanding-table-columns",
+    "explanation": "The slow performance you're experiencing is a known bottleneck where\nTable.ExpandTableColumn triggers a separate API call for every single row in your primary list.\nFor 25,000 rows, this means 25,000+ individual HTTP requests, which is why it feels like it's crawling.\nThe most efficient remedy is often a Merge (Join) operation combined with Buffering to force the expansion to happen in-memory rather than via repeated calls.\nRecommended Solutions\n*-> Classic Table Join (Merge): Instead of expanding the nested record directly, load both SharePoint lists as separate queries. Perform a Merge Queries operation in Power BI using a common key. This reduces the workload to just two API calls-one for each list-and performs the \"expansion\" locally in your computer's memory.\nTable. Buffer: If you use a custom function or a merge, wrap your secondary table in Table. Buffer(SecondaryTable). This \"freezes\" the data in memory, preventing Power Query from re-evaluating the entire source for every row it processes.\nSharePoint REST API with OData: For maximum speed, use the SharePoint REST API to fetch data in batches (e.g., 5,000 items at a time). You can use $select to pull only the columns you need and $expand to handle lookups more efficiently than the standard connector.\nFilter Early: Ensure you are filtering rows and removing unnecessary columns as the very first steps in both queries to minimize the data payload before the join occurs.\nReference:\nhttps://learn.microsoft.com/en-us/power-query/optimize-expanding-table-columns",
     "exhibits": [
       "01.png"
     ],
@@ -4589,7 +4589,7 @@
     "md5": "14f72a309adb6b94dfc5fe3594c6e845",
     "question": "HOTSPOT\n-\nYou attempt to use Power Query Editor to create a custom column and receive the error message shown in the following exhibit.\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\nNOTE: Each correct selection is worth one point.",
     "options": [],
-    "explanation": "Fíjate en el texto del error de la imagen. Los más habituales en columnas personalizadas son Expression.Error: no se encontró la columna (nombre mal escrito o columna renombrada en un paso anterior) y errores de tipo al combinar texto y número sin convertir (usa Text.From o Number.From ).",
+    "explanation": "Fíjate en el texto del error de la imagen. Los más habituales en columnas personalizadas son Expression. Error: no se encontró la columna (nombre mal escrito o columna renombrada en un paso anterior) y errores de tipo al combinar texto y número sin convertir (usa Text. From o Number. From ).",
     "exhibits": [
       "01.webp",
       "02.webp"
@@ -5046,23 +5046,23 @@
   {
     "id": "sim_Q213",
     "md5": "ff3fb0bb3a85a85408a59fa992c391be",
-    "question": "You are creating a report in Power BI Desktop.\nYou load a data extract that includes a free text field named coll.\nYou need to analyze the frequency distribution of the string lengths in col1. The solution must not affect the size of the model.\nWhat should you do?",
+    "question": "You are creating a report in Power BI Desktop.\nYou load a data extract that includes a free text field named coll.\nYou need to analyze the frequency distribution of the string lengths in coll. The solution must not affect the size of the model.\nWhat should you do?",
     "options": [
       {
         "value": "A",
-        "text": "In the report, add a DAX calculated column that calculates the length of col1"
+        "text": "In the report, add a DAX calculated column that calculates the length of coll"
       },
       {
         "value": "B",
-        "text": "In the report, add a DAX function that calculates the average length of col1"
+        "text": "In the report, add a DAX function that calculates the average length of coll"
       },
       {
         "value": "C",
-        "text": "From Power Query Editor, add a column that calculates the length of col1"
+        "text": "From Power Query Editor, add a column that calculates the length of coll"
       },
       {
         "value": "D",
-        "text": "From Power Query Editor, change the distribution for the Column profile to group by length for col1"
+        "text": "From Power Query Editor, change the distribution for the Column profile to group by length for coll"
       }
     ],
     "answer": [
@@ -5418,7 +5418,7 @@
     "md5": "c565c14145740054bf4bca6efe1d6e09",
     "question": "Pregunta Hotspot\nTienes una tabla que contiene una columna llamada Phone. A continuación se muestra una muestra de los datos de la columna Phone.\nNecesitas agregar una nueva columna que contenga los datos en el formato nnn-nnn-nnnn.\n¿Cómo debes completar la fórmula del Editor de consultas? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
     "options": [],
-    "explanation": "Patrón M: se combinan funciones de texto como Text.Start , Text.Middle y Text.End con \"-\" para construir nnn-nnn-nnnn, normalmente tras limpiar los caracteres sobrantes con Text.Replace / Text.Remove .",
+    "explanation": "Patrón M: se combinan funciones de texto como Text. Start , Text. Middle y Text. End con \"-\" para construir nnn-nnn-nnnn, normalmente tras limpiar los caracteres sobrantes con Text. Replace / Text. Remove .",
     "exhibits": [
       "01.png",
       "02.png"
@@ -5545,7 +5545,7 @@
     "md5": "90c1174fe7dd5ff28e64d1ed1b163955",
     "question": "Pregunta Hotspot\nTienes una API que devuelve más de 100 columnas. A continuación se muestra una muestra de los nombres de columna.\nclient_notified_timestamp\nclient_notified_source\nclient_notified_sourceid\nclient_notified_value\nclient_responded_timestamp\nclient_responded_source\nclient_responded_sourceid\nclient_responded_value\nPlaneas incluir solo un subconjunto de las columnas devueltas.\nNecesitas eliminar cualquier columna que tenga el sufijo sourceid.\n¿Cómo debes completar el código M de Power Query? Para responder, selecciona las opciones adecuadas en el área de respuesta.\nNOTA: Cada selección correcta vale un punto.",
     "options": [],
-    "explanation": "Explicación:\nRecuadro 1: Table.RemoveColumns\nCuando realizas \"Quitar columnas\", Power Query usa la función Table.RemoveColumns.\nRecuadro 2: List.Select. Obtiene una lista de columnas.\nRecuadro 3: Text.EndsWith",
+    "explanation": "Explicación:\nRecuadro 1: Table.RemoveColumns\nCuando realizas \"Quitar columnas\", Power Query usa la función Table.RemoveColumns.\nRecuadro 2: List. Select. Obtiene una lista de columnas.\nRecuadro 3: Text.EndsWith",
     "exhibits": [
       "01.png"
     ],

@@ -115,7 +115,7 @@
       }
     ],
     "correct": "A",
-    "explanation": "Answer: (A) A stored procedure created with CREATE PROCEDURE and run with EXEC.\n\nThe tell: \"a sequence of statements, run on demand, parameterized\" → that is a stored procedure; a view holds one query and a CTE lives inside a single statement.\n\nWhy the others are wrong:\n  (B) A view — a single SELECT over existing tables; it cannot create and load a table.\n  (C) A CTE — a named result set inside one statement, not a stored, repeatable, executable unit.\n  (D) A notebook — the multi-statement DDL/DML belongs in warehouse T-SQL; the question is about the warehouse object, not a Spark notebook.\n\nRule to remember: multi-statement, parameterized processing you run on demand = a stored procedure, invoked with EXEC.",
+    "explanation": "Answer: (A) A stored procedure created with CREATE PROCEDURE and run with EXEC.\n\nThe tell: \"a sequence of statements, run on demand, parameterized\" → that is a stored procedure; a view holds one query and a CTE lives inside a single statement.\n\nWhy the others are wrong:\n (B) A view — a single SELECT over existing tables; it cannot create and load a table.\n (C) A CTE — a named result set inside one statement, not a stored, repeatable, executable unit.\n (D) A notebook — the multi-statement DDL/DML belongs in warehouse T-SQL; the question is about the warehouse object, not a Spark notebook.\n\nRule to remember: multi-statement, parameterized processing you run on demand = a stored procedure, invoked with EXEC.",
     "_authored": {
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area",
       "note": "Doc says Fabric Warehouse supports stored procedures, and the MSLearn tutorial creates a parameterized procedure to transform a warehouse table and runs it with EXEC. Authored 2026-12-03.",
@@ -177,7 +177,7 @@
       }
     ],
     "correct": "A",
-    "explanation": "Answer: (A) SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1.\n\nThe tell: \"rows that share the same values across a set of columns that should be unique\" → group by those columns and keep only the groups with more than one row.\n\nWhy the others are wrong:\n  (B) SELECT DISTINCT — it HIDES the duplicates instead of revealing them.\n  (C) TOP 1 — returns a single row; it cannot show which combinations repeat.\n  (D) InvoiceID = StockItemKey — compares two columns to each other, which is not the key definition at all.\n\nRule to remember: to find duplicates, GROUP BY the business key and filter with HAVING COUNT(*) > 1.",
+    "explanation": "Answer: (A) SELECT the columns, GROUP BY them, and keep groups with HAVING COUNT(*) > 1.\n\nThe tell: \"rows that share the same values across a set of columns that should be unique\" → group by those columns and keep only the groups with more than one row.\n\nWhy the others are wrong:\n (B) SELECT DISTINCT — it HIDES the duplicates instead of revealing them.\n (C) TOP 1 — returns a single row; it cannot show which combinations repeat.\n (D) InvoiceID = StockItemKey — compares two columns to each other, which is not the key definition at all.\n\nRule to remember: to find duplicates, GROUP BY the business key and filter with HAVING COUNT(*) > 1.",
     "_authored": {
       "source_url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/validate-data",
       "note": "Doc shows the duplicate check as 'GROUP BY WWIInvoiceID, StockItemKey HAVING COUNT(*) > 1'. Authored 2026-12-03.",
@@ -208,7 +208,7 @@
       }
     ],
     "correct": "A",
-    "explanation": "Answer: (A) Select the column and use Fill > Down.\n\nThe tell: \"replace the blanks with the value from the row above\" → that is Fill > Down, which carries the last non-empty value into the following null rows.\n\nWhy the others are wrong:\n  (B) Remove duplicates — deletes repeated rows; it does not fill blanks.\n  (C) Replace blank with null — only converts empty cells to null; it does not copy the value down.\n  (D) Group by — aggregates rows into summaries, losing the row-level value.\n\nRule to remember: Fill > Down copies the last non-empty value into the nulls below it; Fill > Up does the same upwards.",
+    "explanation": "Answer: (A) Select the column and use Fill > Down.\n\nThe tell: \"replace the blanks with the value from the row above\" → that is Fill > Down, which carries the last non-empty value into the following null rows.\n\nWhy the others are wrong:\n (B) Remove duplicates — deletes repeated rows; it does not fill blanks.\n (C) Replace blank with null — only converts empty cells to null; it does not copy the value down.\n (D) Group by — aggregates rows into summaries, losing the row-level value.\n\nRule to remember: Fill > Down copies the last non-empty value into the nulls below it; Fill > Up does the same upwards.",
     "_authored": {
       "source_url": "https://learn.microsoft.com/en-us/power-query/fill-values-column",
       "note": "Doc says 'The fill down operation takes a column and traverses through the values in it to fill any null values in the next rows until it finds a new value'. Authored 2026-12-03.",

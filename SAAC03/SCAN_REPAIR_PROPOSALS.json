@@ -1,0 +1,1563 @@
+{
+ "cert": "SAAC03",
+ "model": "qwen3.5:9b-64k",
+ "msi": "http://100.113.248.17:11434",
+ "created_at": "2026-12-11T01:31:11.151Z",
+ "items": [
+  {
+   "id": "q_027e857d458defc1a48a24129a7cd134",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company runs multiple workloads in separate AWS environments. The company wants to optimize its AWS costs but must maintain the same level of performance for the environments. The company's production environment requires resources to be highly available. The other environments do not require highly available resources. Each environment has the same set of networking components, including the following: * 1 VPC * 1 Application Load Balancer * 4 subnets distributed across 2 Availability Zones (2 public subnets and 2 private subnets) * 2 NAT gateways (1 in each public subnet) * 1 internet gateway Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Do not change the production environment workload. For each non-production workload, remove one NAT gateway and update the route tables for private subnets to target the remaining NAT gateway for the destination 0.0.0.0/0."
+     },
+     {
+      "value": "B",
+      "text": "Reduce the number of Availability Zones that all workloads in all environments use."
+     },
+     {
+      "value": "C",
+      "text": "Replace every NAT gateway with a t4g.large NAT instance. Update the route tables for each private subnet to target the NAT instance that is in the same Availability Zone for the destination 0.0.0.0/0."
+     },
+     {
+      "value": "D",
+      "text": "In each environment, create one transit gateway and remove one NAT gateway. Configure routing on the transit gateway to forward traffic for the destination 0.0.0.0/0 to the remaining NAT gateway. Update private subnet route tables to target the transit gateway for the destination 0.0.0.0/0."
+     }
+    ],
+    "explanation": "Answer: (A) Do not change the production environment workload. For each non-production workload, remove one NAT gateway and update the route tables for private subnets to target the remaining NAT gateway for the destination 0.0.0.0/0.\nThe tell: \"The company's production environment requires resources to be highly available. The other environments do not\" → keep both NAT gateways in production, collapse the redundant one only in the environments that do not need HA.\nWhy the others are wrong:\n (B) Fewer AZs everywhere — strips production of its multi-AZ availability, which the stem explicitly protects.\n (C) NAT instances everywhere — self-managed single points of failure with a lower throughput ceiling, applied to production as well, so you trade HA for savings.\n (D) Transit Gateway — a transit gateway cannot be attached to or route 0.0.0.0/0 through a NAT gateway, and it adds per-attachment cost instead of saving money.\nRule to remember: Cost-optimize a non-HA environment by dropping the second NAT gateway (single-AZ egress). Never remove redundancy from the environment that must stay highly available."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company runs multiple workloads in separate AWS environments. The company wants to optimize its AWS costs but must maintain the same level of performance for the environments. The company's production environment requires resources to be highly available. The other environments do not require highly available resources. Each environment has the same set of networking components, including the following: * 1 VPC * 1 Application Load Balancer * 4 subnets distributed across 2 Availability Zones (2 public subnets and 2 private subnets) * 2 NAT gateways (1 in each public subnet) * 1 internet gateway Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "company ' s",
+       "to": "company's",
+       "why": "spacing"
+      },
+      {
+       "from": "following:*",
+       "to": "following: *",
+       "why": "spacing"
+      },
+      {
+       "from": "VPC*",
+       "to": "VPC *",
+       "why": "spacing"
+      },
+      {
+       "from": "Balancer*",
+       "to": "Balancer *",
+       "why": "spacing"
+      },
+      {
+       "from": "subnets)*",
+       "to": "subnets) *",
+       "why": "spacing"
+      },
+      {
+       "from": "subnet)*",
+       "to": "subnet) *",
+       "why": "spacing"
+      },
+      {
+       "from": "gatewayWhich",
+       "to": "gateway Which",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 648,
+   "seconds": 11.6
+  },
+  {
+   "id": "q_e4e03356b2085014046eff5846eed633",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company runs an ecommerce platform with a monolithic architecture on Amazon EC2 instances. The platform runs web and API services. The company wants to decouple the architecture and enhance scalability. The company also wants the ability to track orders and reprocess any failed orders. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Send orders to an Amazon Simple Queue Service (Amazon SQS) queue. Configure AWS Lambda functions to consume the queue and process orders. Implement an SQS dead-letter queue."
+     },
+     {
+      "value": "B",
+      "text": "Send orders to an Amazon Simple Queue Service (Amazon SQS) queue. Configure Amazon Elastic Container Service (Amazon ECS) tasks to consume the queue. Implement SQS visibility timeout."
+     },
+     {
+      "value": "C",
+      "text": "Use Amazon Kinesis Data Streams to queue orders. Use AWS Lambda functions to consume the data stream. Configure Amazon S3 to track and reprocess failed orders."
+     },
+     {
+      "value": "D",
+      "text": "Send orders to an Amazon Simple Queue Service (Amazon SQS) queue. Configure AWS Lambda functions to consume the queue and process orders. Configure the Lambda functions to use SQS long polling."
+     }
+    ],
+    "explanation": "Answer: (A) Send orders to an Amazon Simple Queue Service (Amazon SQS) queue. Configure AWS Lambda functions to consume the queue and process orders. Implement an SQS dead-letter queue.\nThe tell: \"decouple the architecture\" and \"track orders and reprocess any failed orders\" → a queue between the tiers for decoupling, and a dead-letter queue as the holding area for failures.\nWhy the others are wrong:\n  (B) ECS plus visibility timeout — visibility timeout is a redelivery timer, not a record of failures you can inspect and replay; containers also add management overhead.\n  (C) Kinesis plus S3 bookkeeping — Kinesis is a sharded ordered stream, and using S3 to track and reprocess failures means writing that logic yourself.\n  (D) Long polling — long polling only cuts empty receives and cost; it does nothing to capture or reprocess a failed order.\nRule to remember: Decouple with SQS; when the requirement says \"track and reprocess failures\", the answer is a dead-letter queue with maxReceiveCount — not a polling or timeout setting."
+   },
+   "fields": [],
+   "tokens": 536,
+   "seconds": 6.8
+  },
+  {
+   "id": "q_666b99c49c6eb4628185bf0a8e49d2bd",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company uses Amazon EC2 instances to host its internal systems. As part of a deployment operation, an administrator tries to use the AWS CLI to terminate an EC2 instance. However, the administrator receives a 403 (Access Denied) error message. The administrator is using an IAM role that has the following IAM policy attached: What is the cause of the unsuccessful request?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The EC2 instance has a resource-based policy with a Deny statement."
+     },
+     {
+      "value": "B",
+      "text": "The principal has not been specified in the policy statement."
+     },
+     {
+      "value": "C",
+      "text": "The \" Action \" field does not grant the actions that are required to terminate the EC2 instance."
+     },
+     {
+      "value": "D",
+      "text": "The request to terminate the EC2 instance does not originate from the CIDR blocks 192.0.2.0/24 or 203.0.113.0/24."
+     }
+    ],
+    "explanation": "The IAM policy includes two statements: 1## Allow ec2:TerminateInstances on all resources 2## Deny ec2:TerminateInstances if the request does NOT come from:* 192.0.2.0/24* 203.0.113.0/24 AWS IAM policy evaluation rules state:* Explicit Deny always overrides Allow.* A request must meet all applicable conditions in the policy to be granted.* aws:SourceIp condition applies when IAM actions are invoked via the public AWS APIs. In this scenario, the administrator is not originating the request from one of the allowed CIDR blocks, so the Deny condition is triggered, overriding the Allow statement. Therefore, the operation is blocked with: 403 AccessDenied: explicit deny This matches the behavior described in the AWS IAM Policy Evaluation Logic used in the Security Pillar of the Well-Architected Framework:* Explicit Deny > Allow > Default Deny* IP-based Conditions restrict API calls originating outside approved network ranges Options A/B/C do not accurately reflect this explicit Deny condition behavior."
+   },
+   "fields": [
+    {
+     "field": "option:D",
+     "text": "The request to terminate the EC2 instance does not originate from the CIDR blocks 192.0.2.0/24 or 203.0.113.0/24.",
+     "accepted": [
+      {
+       "from": "or203.0.113.0/24.",
+       "to": "or 203.0.113.0/24.",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "The IAM policy includes two statements: 1## Allow ec2:TerminateInstances on all resources 2## Deny ec2:TerminateInstances if the request does NOT come from:* 192.0.2.0/24* 203.0.113.0/24 AWS IAM policy evaluation rules state:* Explicit Deny always overrides Allow.* A request must meet all applicable conditions in the policy to be granted.* aws:SourceIp condition applies when IAM actions are invoked via the public AWS APIs. In this scenario, the administrator is not originating the request from one of the allowed CIDR blocks, so the Deny condition is triggered, overriding the Allow statement. Therefore, the operation is blocked with: 403 AccessDenied: explicit deny This matches the behavior described in the AWS IAM Policy Evaluation Logic used in the Security Pillar of the Well-Architected Framework:* Explicit Deny > Allow > Default Deny* IP-based Conditions restrict API calls originating outside approved network ranges Options A/B/C do not accurately reflect this explicit Deny condition behavior.",
+     "accepted": [
+      {
+       "from": "statements:1##",
+       "to": "statements: 1##",
+       "why": "spacing"
+      },
+      {
+       "from": "resources2##",
+       "to": "resources 2##",
+       "why": "spacing"
+      },
+      {
+       "from": "203.0.113.0/24AWS",
+       "to": "203.0.113.0/24 AWS",
+       "why": "spacing"
+      },
+      {
+       "from": "with:403",
+       "to": "with: 403",
+       "why": "spacing"
+      },
+      {
+       "from": "denyThis",
+       "to": "deny This",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 494,
+   "seconds": 6.3
+  },
+  {
+   "id": "q_2be34de81e4cfc355b9dca710a6bb09b",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company needs to optimize its Amazon S3 storage costs for an application that generates many files that cannot be recreated. Each file is approximately 5 MB and is stored in Amazon S3 Standard storage. The company must store the files for 4 years before the files can be deleted. The files must be immediately accessible. The files are frequently accessed in the first 30 days of object creation, but they are rarely accessed after the first 30 days. Which solution will meet these requirements MOST cost-effectively?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Create an S3 Lifecycle policy to move the files to S3 Glacier Instant Retrieval 30 days after object creation. Delete the files 4 years after object creation."
+     },
+     {
+      "value": "B",
+      "text": "Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA) 30 days after object creation. Delete the files 4 years after object creation."
+     },
+     {
+      "value": "C",
+      "text": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation."
+     },
+     {
+      "value": "D",
+      "text": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Move the files to S3 Glacier Flexible Retrieval 4 years after object creation."
+     }
+    ],
+    "explanation": "Answer: (C) Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation.\n\nThe tell: \"frequently accessed in the first 30 days ... rarely accessed after\" + \"must be immediately accessible\" + files \"cannot be recreated\" → data that is still live and occasionally read, so Standard-IA from day 30, not a single-AZ tier and not an archive tier.\n\nWhy the others are wrong:\n  (A) Glacier Instant Retrieval — the archive family: 90-day minimum storage duration and roughly triple the Standard-IA per-GB retrieval fee. Correct only for data that is genuinely archival (read a couple of times a year); here the objects are still served.\n  (B) S3 One Zone-IA — replicated in a single Availability Zone. For files that cannot be recreated the AZ-loss exposure is unacceptable for a saving of a few cents per GB.\n  (D) Standard-IA then Glacier Flexible at year 4 — it moves the files to Glacier Flexible Retrieval at the same point they should be deleted, pays transition request fees, leaves no deletion rule, and Glacier Flexible is a minutes-to-hours archive tier.\n\nRule to remember: Standard-IA = instant access, rarely read, 30-day minimum and 128 KB minimum billable object. One Zone-IA only for reproducible data. Glacier Instant Retrieval only for true archives that still need milliseconds."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company needs to optimize its Amazon S3 storage costs for an application that generates many files that cannot be recreated. Each file is approximately 5 MB and is stored in Amazon S3 Standard storage. The company must store the files for 4 years before the files can be deleted. The files must be immediately accessible. The files are frequently accessed in the first 30 days of object creation, but they are rarely accessed after the first 30 days. Which solution will meet these requirements MOST cost-effectively?",
+     "accepted": [
+      {
+       "from": "recreated",
+       "to": "recreated.",
+       "why": "punctuation"
+      },
+      {
+       "from": "deleted",
+       "to": "deleted.",
+       "why": "punctuation"
+      },
+      {
+       "from": "accessible",
+       "to": "accessible.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA) 30 days after object creation. Delete the files 4 years after object creation.",
+     "accepted": [
+      {
+       "from": "Zone-IA)30",
+       "to": "Zone-IA) 30",
+       "why": "spacing"
+      },
+      {
+       "from": "creation",
+       "to": "creation.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation.",
+     "accepted": [
+      {
+       "from": "creation",
+       "to": "creation.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (C) Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation. The tell: \"frequently accessed in the first 30 days ... rarely accessed after\" + \"must be immediately accessible\" + files \"cannot be recreated\" → data that is still live and occasionally read, so Standard-IA from day 30, not a single-AZ tier and not an archive tier. Why the others are wrong: (A) Glacier Instant Retrieval — the archive family: 90-day minimum storage duration and roughly triple the Standard-IA per-GB retrieval fee. Correct only for data that is genuinely archival (read a couple of times a year); here the objects are still served. (B) S3 One Zone-IA — replicated in a single Availability Zone. For files that cannot be recreated the AZ-loss exposure is unacceptable for a saving of a few cents per GB. (D) Standard-IA then Glacier Flexible at year 4 — it moves the files to Glacier Flexible Retrieval at the same point they should be deleted, pays transition request fees, leaves no deletion rule, and Glacier Flexible is a minutes-to-hours archive tier. Rule to remember: Standard-IA = instant access, rarely read, 30-day minimum and 128 KB minimum billable object. One Zone-IA only for reproducible data. Glacier Instant Retrieval only for true archives that still need milliseconds.",
+     "accepted": [
+      {
+       "from": "creation",
+       "to": "creation.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 711,
+   "seconds": 9.2
+  },
+  {
+   "id": "q_3bafdb4c1443eff765bb8e3e6a0cd008",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company has developed a new content-sharing application that runs on Amazon ECS. The application runs on Amazon Linux Docker tasks that use the Amazon EC2 launch type. The application requires a storage solution that has the following characteristics: * Accessibility for multiple ECS tasks through bind mounts * Resiliency across Availability Zones * Burstable throughput of up to 3 Gbps * Ability to scale up over time Which storage solution meets these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Launch an Amazon FSx for Windows File Server Multi-AZ file system. Configure the ECS task definitions to mount the FSx file-system volume at launch."
+     },
+     {
+      "value": "B",
+      "text": "Create an Amazon EFS file system. Configure the ECS task definitions to mount the EFS file-system volume at launch."
+     },
+     {
+      "value": "C",
+      "text": "Create a Provisioned IOPS SSD (io2) Amazon EBS volume with Multi-Attach enabled. Attach the EBS volume to the ECS container instance. Configure the ECS task definitions to mount the EBS volume at launch."
+     },
+     {
+      "value": "D",
+      "text": "Launch an EC2 instance with several Provisioned IOPS SSD (io2) Amazon EBS volumes attached in a RAID 0 configuration. Configure the EC2 instance as an NFS storage server. Configure the ECS task definitions to mount the volumes at launch."
+     }
+    ],
+    "explanation": "Answer: (B) Create an Amazon EFS file system. Configure the ECS task definitions to mount the EFS file-system volume at launch.\n\nThe tell: \"accessibility for multiple ECS tasks through bind mounts\" + \"resiliency across Availability Zones\" + \"scale up over time\" → a shared NFS file system with mount targets in each AZ and capacity that grows by itself.\n\nWhy the others are wrong:\n  (A) FSx for Windows File Server — serves SMB and is built around Windows/Active Directory semantics; wrong protocol for Amazon Linux containers.\n  (C) io2 EBS with Multi-Attach — EBS volumes are scoped to one Availability Zone, and standard filesystems on a Multi-Attach volume corrupt data without cluster-aware software.\n  (D) Self-managed NFS on one EC2 instance — the NFS server becomes a single-instance, single-AZ failure domain that you build and operate, and it has no elastic capacity or bursting.\n\nRule to remember: Shared file storage for multiple Linux containers across AZs = EFS (one mount target per AZ, elastic size, bursting or provisioned throughput). EBS is AZ-scoped; FSx for Windows is SMB."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has developed a new content-sharing application that runs on Amazon ECS. The application runs on Amazon Linux Docker tasks that use the Amazon EC2 launch type. The application requires a storage solution that has the following characteristics: * Accessibility for multiple ECS tasks through bind mounts * Resiliency across Availability Zones * Burstable throughput of up to 3 Gbps * Ability to scale up over time Which storage solution meets these requirements?",
+     "accepted": [
+      {
+       "from": "characteristics:*",
+       "to": "characteristics: *",
+       "why": "spacing"
+      },
+      {
+       "from": "mounts*",
+       "to": "mounts *",
+       "why": "spacing"
+      },
+      {
+       "from": "Zones*",
+       "to": "Zones *",
+       "why": "spacing"
+      },
+      {
+       "from": "Gbps*",
+       "to": "Gbps *",
+       "why": "spacing"
+      },
+      {
+       "from": "timeWhich",
+       "to": "time Which",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 591,
+   "seconds": 7.6
+  },
+  {
+   "id": "q_afcfc65e888047efc64e0ce030cd9a27",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company stores data in an on-premises Oracle relational database. The company needs to make the data available in Amazon Aurora PostgreSQL for analysis. The company uses an AWS Site-to-Site VPN connection to connect its on-premises network to AWS. The company must capture the changes that occur to the source database during the migration to Aurora PostgreSQL. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use the AWS Schema Conversion Tool (AWS SCT) to convert the Oracle schema to Aurora PostgreSQL schema. Use the AWS Database Migration Service (AWS DMS) full-load migration task to migrate the data."
+     },
+     {
+      "value": "B",
+      "text": "Use AWS DataSync to migrate the data to an Amazon S3 bucket. Import the S3 data to Aurora PostgreSQL by using the Aurora PostgreSQL aws_s3 extension."
+     },
+     {
+      "value": "C",
+      "text": "Use the AWS Schema Conversion Tool (AWS SCT) to convert the Oracle schema to Aurora PostgreSQL schema. Use AWS Database Migration Service (AWS DMS) to migrate the existing data and replicate the ongoing changes."
+     },
+     {
+      "value": "D",
+      "text": "Use an AWS Snowball device to migrate the data to an Amazon S3 bucket. Import the S3 data to Aurora PostgreSQL by using the Aurora PostgreSQL aws_s3 extension."
+     }
+    ],
+    "explanation": "Answer: (C) Use the AWS Schema Conversion Tool (AWS SCT) to convert the Oracle schema to Aurora PostgreSQL schema. Use AWS Database Migration Service (AWS DMS) to migrate the existing data and replicate the ongoing changes.\n\nThe tell: \"must capture the changes that occur to the source database during the migration\" → the cutover needs ongoing change data capture, not a one-time copy.\n\nWhy the others are wrong:\n  (A) SCT plus DMS full load only — copies a snapshot and stops; anything written to Oracle after the load is lost.\n  (B) DataSync to S3 then aws_s3 import — a file copy tool, no schema conversion and no change replication.\n  (D) Snowball to S3 — an offline bulk transfer of a live database, with no schema conversion and no CDC.\n\nRule to remember: Heterogeneous live migration = SCT for the schema plus DMS with CDC for the data. Full-load-only tasks are for sources you can freeze."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company stores data in an on-premises Oracle relational database. The company needs to make the data available in Amazon Aurora PostgreSQL for analysis. The company uses an AWS Site-to-Site VPN connection to connect its on-premises network to AWS. The company must capture the changes that occur to the source database during the migration to Aurora PostgreSQL. Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "analysis",
+       "to": "analysis.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 541,
+   "seconds": 7
+  },
+  {
+   "id": "q_3e455f22eb4206c2d5c2a9d0ea0f7c4a",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company runs compute workloads across multiple private subnets across multiple VPCs. Sometimes the company opens shell access to Amazon EC2 instances in the private subnets to troubleshoot issues. The current design uses NAT gateways. The company wants to reduce costs. However, the company does not support the following: * Using public IP addresses * Installing agents on instances * Permitting inbound internet access Which solution will meet these requirements MOST cost-effectively?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Create an EC2 Instance Connect Endpoint in each VPC. Grant IAM permissions for administrators to connect to instances by using SSH. Decommission all NAT gateways."
+     },
+     {
+      "value": "B",
+      "text": "Use AWS Systems Manager Session Manager to connect to instances."
+     },
+     {
+      "value": "C",
+      "text": "Deploy auto scaling bastion hosts behind a Network Load Balancer in each VPC. Restrict inbound access by source IP."
+     },
+     {
+      "value": "D",
+      "text": "Create an AWS Client VPN configuration. Create routes across each VPC. Decommission all NAT gateways except one. Target the remaining NAT gateway for outbound traffic from all VPCs."
+     }
+    ],
+    "explanation": "Answer: (A) Create an EC2 Instance Connect Endpoint in each VPC. Grant IAM permissions for administrators to connect to instances by using SSH. Decommission all NAT gateways.\n\nThe tell: \"does not support ... Installing agents on instances\" plus \"reduce costs\" → Session Manager is eliminated because it needs the SSM Agent, leaving EC2 Instance Connect Endpoint, which needs nothing running on the instance and lets you remove the NAT gateways that existed only for shell access.\n\nWhy the others are wrong:\n  (B) Systems Manager Session Manager — requires the SSM Agent on every instance plus an SSM connectivity path; the no-agent restriction rules it out.\n  (C) Bastion hosts behind a Network Load Balancer — keeps EC2 instances and an inbound-facing load balancer running in every VPC, which costs more than the NAT gateways it replaces.\n  (D) AWS Client VPN — an hourly endpoint charge plus per-association charges and continued cross-VPC routing work, and it only removes one NAT gateway.\n\nRule to remember: SSH to private instances with no agent, no public IP and no bastion → EC2 Instance Connect Endpoint. When the stem allows an agent, Session Manager is the richer choice because it adds port forwarding and session logging."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company runs compute workloads across multiple private subnets across multiple VPCs. Sometimes the company opens shell access to Amazon EC2 instances in the private subnets to troubleshoot issues. The current design uses NAT gateways. The company wants to reduce costs. However, the company does not support the following: * Using public IP addresses * Installing agents on instances * Permitting inbound internet access Which solution will meet these requirements MOST cost-effectively?",
+     "accepted": [
+      {
+       "from": "following:*",
+       "to": "following: *",
+       "why": "spacing"
+      },
+      {
+       "from": "addresses*",
+       "to": "addresses *",
+       "why": "spacing"
+      },
+      {
+       "from": "instances*",
+       "to": "instances *",
+       "why": "spacing"
+      },
+      {
+       "from": "accessWhich",
+       "to": "access Which",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 564,
+   "seconds": 7.3
+  },
+  {
+   "id": "q_1dc775b0764e254983aaa355fc5317c0",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company runs its application on Oracle Database Enterprise Edition. The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS. The application uses third-party database features that require privileged access. A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Migrate the database to Amazon RDS for Oracle by using native tools. Replace the third-party features with AWS Lambda."
+     },
+     {
+      "value": "B",
+      "text": "Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features."
+     },
+     {
+      "value": "C",
+      "text": "Migrate the database to Amazon DynamoDB by using AWS Database Migration Service (AWS DMS). Customize the new database settings to support the third-party features."
+     },
+     {
+      "value": "D",
+      "text": "Migrate the database to Amazon RDS for PostgreSQL by using AWS Database Migration Service (AWS DMS). Rewrite the application code to remove the dependency on third-party features."
+     }
+    ],
+    "explanation": "Answer: (B) Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features.\n\nThe key: \"third-party database features that require privileged access\" plus the \"Bring Your Own License (BYOL) model\" → RDS Custom gives operating system and database level access while you keep your own Oracle license, which standard RDS forbids.\n\nWhy the others are wrong:\n  (A) RDS for Oracle plus Lambda — standard RDS does not permit the privileged access those features need, and Lambda cannot stand in for a database feature.\n  (C) DynamoDB via DMS — a NoSQL table has no Oracle features to customize, and DMS cannot migrate them.\n  (D) PostgreSQL rewrite — the most expensive path: you rewrite the application and still lose the Oracle features it depends on.\n\nRule to remember: Oracle workloads needing privileged or OS-level access, with BYOL → RDS Custom for Oracle. Standard RDS is locked down by design and is the cheaper choice when only managed automation is needed."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company runs its application on Oracle Database Enterprise Edition. The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS. The application uses third-party database features that require privileged access. A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
+     "accepted": [
+      {
+       "from": "Edition",
+       "to": "Edition.",
+       "why": "punctuation"
+      },
+      {
+       "from": "AWS",
+       "to": "AWS.",
+       "why": "punctuation"
+      },
+      {
+       "from": "access.A",
+       "to": "access. A",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features.",
+     "accepted": [
+      {
+       "from": "tools",
+       "to": "tools.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Migrate the database to Amazon DynamoDB by using AWS Database Migration Service (AWS DMS). Customize the new database settings to support the third-party features.",
+     "accepted": [
+      {
+       "from": "{AWS",
+       "to": "(AWS",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (B) Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features. The tell: \"third-party database features that require privileged access\" plus the \"Bring Your Own License (BYOL) model\" → RDS Custom gives operating system and database level access while you keep your own Oracle license, which standard RDS forbids. Why the others are wrong: (A) RDS for Oracle plus Lambda — standard RDS does not permit the privileged access those features need, and Lambda cannot stand in for a database feature. (C) DynamoDB via DMS — a NoSQL table has no Oracle features to customize, and DMS cannot migrate them. (D) PostgreSQL rewrite — the most expensive path: you rewrite the application and still lose the Oracle features it depends on. Rule to remember: Oracle workloads needing privileged or OS-level access, with BYOL → RDS Custom for Oracle. Standard RDS is locked down by design and is the cheaper choice when only managed automation is needed.",
+     "accepted": [
+      {
+       "from": "licence,",
+       "to": "license,",
+       "why": "ocr-word"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "key:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 529,
+   "seconds": 6.9
+  },
+  {
+   "id": "q_e3c4b7af26dc2f16d90a860b41780559",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company plans to run a high performance computing (HPC) workload on Amazon EC2 Instances. The workload requires low-latency network performance and high network throughput with tightly coupled node-to-node communication. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Configure the EC2 instances to be part of a cluster placement group"
+     },
+     {
+      "value": "B",
+      "text": "Launch the EC2 instances with Dedicated Instance tenancy."
+     },
+     {
+      "value": "C",
+      "text": "Launch the EC2 instances as Spot Instances."
+     },
+     {
+      "value": "D",
+      "text": "Configure an On-Demand Capacity Reservation when the EC2 instances are launched."
+     }
+    ],
+    "explanation": "Answer: (A) Configure the EC2 instances to be part of a cluster placement group.\n\nThe tell: \"low-latency network performance and high network throughput with tightly coupled node-to-node communication\" → that is the definition of a cluster placement group, which packs instances into one Availability Zone close enough together to use the highest-bandwidth, lowest-latency network path.\n\nWhy the others are wrong:\n  (B) Dedicated Instance tenancy — isolates you on single-tenant hardware; it neither reduces latency nor raises throughput between nodes.\n  (C) Spot Instances — a purchase option only, and Spot capacity can be reclaimed mid-run, which is unacceptable for HPC.\n  (D) On-Demand Capacity Reservation — guarantees capacity in an Availability Zone; it says nothing about how close the instances sit to one another.\n\nRule to remember: Placement groups map to intent: cluster for tightly coupled HPC, spread for independent fault domains, partition for distributed data platforms such as HDFS and Cassandra. Pair a cluster placement group with EFA-capable instance types for the highest throughput."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company plans to run a high performance computing (HPC) workload on Amazon EC2 Instances. The workload requires low-latency network performance and high network throughput with tightly coupled node-to-node communication. Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "Instances",
+       "to": "Instances.",
+       "why": "punctuation"
+      },
+      {
+       "from": "node- to-node",
+       "to": "node-to-node",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (A) Configure the EC2 instances to be part of a cluster placement group. The tell: \"low-latency network performance and high network throughput with tightly coupled node-to-node communication\" → that is the definition of a cluster placement group, which packs instances into one Availability Zone close enough together to use the highest-bandwidth, lowest-latency network path. Why the others are wrong: (B) Dedicated Instance tenancy — isolates you on single-tenant hardware; it neither reduces latency nor raises throughput between nodes. (C) Spot Instances — a purchase option only, and Spot capacity can be reclaimed mid-run, which is unacceptable for HPC. (D) On-Demand Capacity Reservation — guarantees capacity in an Availability Zone; it says nothing about how close the instances sit to one another. Rule to remember: Placement groups map to intent: cluster for tightly coupled HPC, spread for independent fault domains, partition for distributed data platforms such as HDFS and Cassandra. Pair a cluster placement group with EFA-capable instance types for the highest throughput.",
+     "accepted": [
+      {
+       "from": "group",
+       "to": "group.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 425,
+   "seconds": 5.6
+  },
+  {
+   "id": "q_ec00725c5f5a7cf13e108f3f87ed3c23",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A media company uses an Amazon CloudFront distribution to deliver content over the internet. The company wants only premium customers to have access to the media streams and file content. The company stores all content in an Amazon S3 bucket. The company also delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Generate and provide S3 signed cookies to premium customers"
+     },
+     {
+      "value": "B",
+      "text": "Generate and provide CloudFront signed URLs to premium customers."
+     },
+     {
+      "value": "C",
+      "text": "Use origin access control (OAC) to limit the access of non-premium customers"
+     },
+     {
+      "value": "D",
+      "text": "Generate and activate field-level encryption to block non-premium customers."
+     }
+    ],
+    "explanation": "Answer: (B) Generate and provide CloudFront signed URLs to premium customers.\n\nThe tell: \"delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads\" → one object, one entitled viewer, one expiry time: that is a CloudFront signed URL.\n\nWhy the others are wrong:\n  (A) S3 signed cookies — S3 has no signed-cookie feature, and S3 presigned URLs bypass CloudFront, so your distribution policies stop applying.\n  (C) OAC — origin access control only lets CloudFront read the private bucket; it says nothing about which viewer is a premium customer.\n  (D) Field-level encryption — encrypts selected fields at the edge for downstream systems; it neither authenticates a requester nor blocks one.\n\nRule to remember: One object per viewer (a rental, a download) → CloudFront signed URL. A whole set of files or a session (site, HLS stream) → signed cookie."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A media company uses an Amazon CloudFront distribution to deliver content over the internet. The company wants only premium customers to have access to the media streams and file content. The company stores all content in an Amazon S3 bucket. The company also delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads. Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "internet",
+       "to": "internet.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 436,
+   "seconds": 5.7
+  },
+  {
+   "id": "q_2159d3340ab3287b3298a7a335c36345",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company is designing the architecture for a new mobile app that uses the AWS Cloud. The company uses organizational units (OUs) in AWS Organizations to manage its accounts. The company wants to tag Amazon EC2 instances with data sensitivity by using values of sensitive and nonsensitive. IAM identities must not be able to delete a tag or create instances without a tag. Which combination of steps will meet these requirements? (Select TWO.)",
+    "options": [
+     {
+      "value": "A",
+      "text": "In Organizations, create a new tag policy that specifies the data sensitivity tag key and the required values. Enforce the tag values for the EC2 instances. Attach the tag policy to the appropriate OU."
+     },
+     {
+      "value": "B",
+      "text": "In Organizations, create a new service control policy (SCP) that specifies the data sensitivity tag key and the required tag values. Enforce the tag values for the EC2 instances. Attach the SCP to the appropriate OU."
+     },
+     {
+      "value": "C",
+      "text": "Create a tag policy to deny running instances when a tag key is not specified. Create another tag policy that prevents identities from deleting tags. Attach the tag policies to the appropriate OU."
+     },
+     {
+      "value": "D",
+      "text": "Create a service control policy (SCP) to deny creating instances when a tag key is not specified. Create another SCP that prevents identities from deleting tags. Attach the SCPs to the appropriate OU."
+     },
+     {
+      "value": "E",
+      "text": "Create an AWS Config rule to check if EC2 instances use the data sensitivity tag and the specified values. Configure an AWS Lambda function to delete the resource if a noncompliant resource is found."
+     }
+    ],
+    "explanation": "Answers: (A) In Organizations, create a new tag policy that specifies the data sensitivity tag key and the required values. Enforce the tag values for the EC2 instances. Attach the tag policy to the appropriate OU; (D) Create a service control policy (SCP) to deny creating instances when a tag key is not specified. Create another SCP that prevents identities from deleting tags. Attach the SCPs to the appropriate OU.\n\nThe tell: tag values of \"sensitive\" and \"nonsensitive\" alongside \"IAM identities must not be able to delete a tag or create instances without a tag\" → two different jobs for two policy types: constrain the allowed values (tag policy, in enforcement mode) and block the API calls (SCPs).\n\nWhy the others are wrong:\n  (B) SCP holding tag values — SCPs allow or deny actions by condition; defining and enforcing the permitted tag values is a tag policy job, and the deny-create and deny-delete rules are missing.\n  (C) Tag policies as deny rules — a tag policy can reject a noncompliant tag value, but it cannot deny an action such as launching an instance or deleting a tag key.\n  (E) Config rule + Lambda delete — retrospective cleanup: the instance or the tag deletion has already happened, and deleting resources is not prevention.\n\nRule to remember: Tag policies police tag keys and values but cannot enforce a missing key or deny an action; SCPs deny actions, using aws:RequestTag and aws:TagKeys to require and protect tags. Prevention always comes from the SCP."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company is designing the architecture for a new mobile app that uses the AWS Cloud. The company uses organizational units (OUs) in AWS Organizations to manage its accounts. The company wants to tag Amazon EC2 instances with data sensitivity by using values of sensitive and nonsensitive. IAM identities must not be able to delete a tag or create instances without a tag. Which combination of steps will meet these requirements? (Select TWO.)",
+     "accepted": [
+      {
+       "from": "nonsensitive",
+       "to": "nonsensitive.",
+       "why": "punctuation"
+      },
+      {
+       "from": "tag",
+       "to": "tag.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "In Organizations, create a new tag policy that specifies the data sensitivity tag key and the required values. Enforce the tag values for the EC2 instances. Attach the tag policy to the appropriate OU.",
+     "accepted": [
+      {
+       "from": "instances",
+       "to": "instances.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "In Organizations, create a new service control policy (SCP) that specifies the data sensitivity tag key and the required tag values. Enforce the tag values for the EC2 instances. Attach the SCP to the appropriate OU.",
+     "accepted": [
+      {
+       "from": "values",
+       "to": "values.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Create a tag policy to deny running instances when a tag key is not specified. Create another tag policy that prevents identities from deleting tags. Attach the tag policies to the appropriate OU.",
+     "accepted": [
+      {
+       "from": "tags",
+       "to": "tags.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Create a service control policy (SCP) to deny creating instances when a tag key is not specified. Create another SCP that prevents identities from deleting tags. Attach the SCPs to the appropriate OU.",
+     "accepted": [
+      {
+       "from": "tags",
+       "to": "tags.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 734,
+   "seconds": 9.6
+  },
+  {
+   "id": "q_bee652b81455d9395903cd28d27f40c2",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company has customers located across the world. The company wants to use automation to secure its systems and network infrastructure. The company's security team must be able to track and audit all incremental changes to the infrastructure. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use AWS Organizations to set up the infrastructure. Use AWS Config to track changes."
+     },
+     {
+      "value": "B",
+      "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes."
+     },
+     {
+      "value": "C",
+      "text": "Use AWS Organizations to set up the infrastructure. Use AWS Service Catalog to track changes."
+     },
+     {
+      "value": "D",
+      "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Service Catalog to track changes."
+     }
+    ],
+    "explanation": "Answer: (B) Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes.\nThe tell: \"automation to secure its systems and network infrastructure\" plus \"track and audit all incremental changes\" → CloudFormation builds the infrastructure from a template; AWS Config records each configuration change against it.\nWhy the others are wrong:\n  (A) Organizations plus Config — Organizations manages accounts and policies; it does not build infrastructure.\n  (C) Organizations plus Service Catalog — no infrastructure automation, and Service Catalog keeps no change history.\n  (D) CloudFormation plus Service Catalog — Service Catalog publishes approved products to users; it is not a configuration change tracker.\nRule to remember: build with CloudFormation (repeatable infrastructure as code), audit with AWS Config (configuration change history and compliance rules)."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has customers located across the world. The company wants to use automation to secure its systems and network infrastructure. The company's security team must be able to track and audit all incremental changes to the infrastructure. Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "infrastructure",
+       "to": "infrastructure.",
+       "why": "punctuation"
+      },
+      {
+       "from": "company ' s",
+       "to": "company's",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "Use AWS Organizations to set up the infrastructure. Use AWS Config to track changes.",
+     "accepted": [
+      {
+       "from": "changes",
+       "to": "changes.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes.",
+     "accepted": [
+      {
+       "from": "Cloud Formation",
+       "to": "CloudFormation",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Service Catalog to track changes.",
+     "accepted": [
+      {
+       "from": "Cloud Formation",
+       "to": "CloudFormation",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (B) Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes. The tell: \"automation to secure its systems and network infrastructure\" plus \"track and audit all incremental changes\" → CloudFormation builds the infrastructure from a template; AWS Config records each configuration change against it. Why the others are wrong: (A) Organizations plus Config — Organizations manages accounts and policies; it does not build infrastructure. (C) Organizations plus Service Catalog — no infrastructure automation, and Service Catalog keeps no change history. (D) CloudFormation plus Service Catalog — Service Catalog publishes approved products to users; it is not a configuration change tracker. Rule to remember: build with CloudFormation (repeatable infrastructure as code), audit with AWS Config (configuration change history and compliance rules).",
+     "accepted": [
+      {
+       "from": "Cloud Formation",
+       "to": "CloudFormation",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 387,
+   "seconds": 5.1
+  },
+  {
+   "id": "q_ebcd30ad8830dbcc07e25ef3ab164ec3",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company has an on-premises SFTP file transfer solution. The company is migrating to the AWS Cloud to scale the file transfer solution and to optimize costs by using Amazon S3. The company's employees will use their credentials for the on-premises Microsoft Active Directory (AD) to access the new solution. The company wants to keep the current authentication and file access mechanisms. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Configure an S3 File Gateway. Create SMB file shares on the file gateway that use the existing Active Directory to authenticate."
+     },
+     {
+      "value": "B",
+      "text": "Configure an Auto Scaling group with Amazon EC2 instances to run an SFTP solution. Configure the group to scale up at 60% CPU utilization."
+     },
+     {
+      "value": "C",
+      "text": "Create an AWS Transfer Family server with SFTP endpoints. Choose the AWS Directory Service option as the identity provider. Use AD Connector to connect the on-premises Active Directory."
+     },
+     {
+      "value": "D",
+      "text": "Create an AWS Transfer Family SFTP endpoint. Configure the endpoint to use the AWS Directory Service option as the identity provider to connect to the existing Active Directory."
+     }
+    ],
+    "explanation": "Answer: (C) Create an AWS Transfer Family server with SFTP endpoints. Choose the AWS Directory Service option as the identity provider. Use AD Connector to connect the on-premises Active Directory.\n\nThe tell: \"keep the current authentication and file access mechanisms\" while using on-premises Active Directory credentials → the SFTP protocol must survive and the endpoint must authenticate against the real directory, so the directory has to be joined to AWS, not re-created.\n\nWhy the others are wrong:\n  (A) SMB file shares — S3 File Gateway serves SMB/NFS to file clients, so the SFTP clients and the SFTP protocol disappear entirely.\n  (B) EC2 SFTP Auto Scaling — you still own the OS, patching and HA of the SFTP host, and CPU-based scaling does not fit file transfers.\n  (D) No directory link — names the Directory Service identity-provider option but never creates the connection (AD Connector) to the on-premises AD, so the AD logins have nothing to authenticate against.\n\nRule to remember: \"SFTP and keep our AD logins\" = AWS Transfer Family with the Directory Service identity provider wired through AD Connector; the managed endpoint plus the managed directory is what removes the operational overhead."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has an on-premises SFTP file transfer solution. The company is migrating to the AWS Cloud to scale the file transfer solution and to optimize costs by using Amazon S3. The company's employees will use their credentials for the on-premises Microsoft Active Directory (AD) to access the new solution. The company wants to keep the current authentication and file access mechanisms. Which solution will meet these requirements with the LEAST operational overhead?",
+     "accepted": [
+      {
+       "from": "company ' s",
+       "to": "company's",
+       "why": "spacing"
+      },
+      {
+       "from": "solution",
+       "to": "solution.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "Configure an S3 File Gateway. Create SMB file shares on the file gateway that use the existing Active Directory to authenticate.",
+     "accepted": [
+      {
+       "from": "authenticate",
+       "to": "authenticate.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Configure an Auto Scaling group with Amazon EC2 instances to run an SFTP solution. Configure the group to scale up at 60% CPU utilization.",
+     "accepted": [
+      {
+       "from": "solution",
+       "to": "solution.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Create an AWS Transfer Family server with SFTP endpoints. Choose the AWS Directory Service option as the identity provider. Use AD Connector to connect the on-premises Active Directory.",
+     "accepted": [
+      {
+       "from": "endpoints",
+       "to": "endpoints.",
+       "why": "punctuation"
+      },
+      {
+       "from": "provider",
+       "to": "provider.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 577,
+   "seconds": 8
+  },
+  {
+   "id": "q_d01a7eb4d70bc83965f473b6dbda09e7",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "A company is creating a web application that will store a large number of images in Amazon S3. The images will be accessed by users over variable periods of time. The company wants to: Retain all the images. Incur no cost for retrieval. Have minimal management overhead. Have the images available with no impact on retrieval time. Which solution meets these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Implement S3 Intelligent-Tiering."
+     },
+     {
+      "value": "B",
+      "text": "Implement S3 storage class analysis."
+     },
+     {
+      "value": "C",
+      "text": "Implement an S3 Lifecycle policy to move data to S3 Standard-Infrequent Access (S3 Standard-IA)."
+     },
+     {
+      "value": "D",
+      "text": "Implement an S3 Lifecycle policy to move data to S3 One Zone-Infrequent Access (S3 One Zone-IA)."
+     }
+    ],
+    "explanation": "Answer: (A) Implement S3 Intelligent-Tiering.\n\nThe tell: \"accessed by users over variable periods of time\" with \"no cost for retrieval\", \"minimal management overhead\" and \"no impact on retrieval time\" → an automatic tiering class with no retrieval fees and millisecond access, because the access pattern is not knowable in advance.\n\nWhy the others are wrong:\n  (B) Storage class analysis — produces reports and recommendations only; it moves no objects.\n  (C) Lifecycle to Standard-IA — retrieval fees per GB, a 30-day minimum, and it guesses an access pattern you do not know.\n  (D) Lifecycle to One Zone-IA — same retrieval fees plus single-AZ durability, so losing that AZ loses the data.\n\nRule to remember: Unknown or changing access patterns with \"no retrieval cost\" and \"no latency hit\" = S3 Intelligent-Tiering. Lifecycle rules are for patterns you can predict."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company is creating a web application that will store a large number of images in Amazon S3. The images will be accessed by users over variable periods of time. The company wants to: Retain all the images. Incur no cost for retrieval. Have minimal management overhead. Have the images available with no impact on retrieval time. Which solution meets these requirements?",
+     "accepted": [
+      {
+       "from": "to:Retain",
+       "to": "to: Retain",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 446,
+   "seconds": 6.2
+  },
+  {
+   "id": "q_2b34bd0dc489eb665e618345ac012f54",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer (ALB). The application is served at one hostname that has two dynamic paths. The first path is named /reports and performs CPU-intensive work that has unpredictable traffic. The second path is named /generateToken and must always respond in less than 1 second. All requests currently go to a single target group. The /generateToken path latency exceeds 1 second during periods when the /reports usage is high. The company must ensure that latency for /generateToken remains under 1 second. Which solution will meet this requirement?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Expose /generateToken through an Amazon API Gateway HTTP API that forwards the request to the existing ALB target group."
+     },
+     {
+      "value": "B",
+      "text": "Configure ALB path-based routing to send traffic for /reports and /generateToken to separate target groups. Link each target group to its own Auto Scaling group."
+     },
+     {
+      "value": "C",
+      "text": "Replace the current instance type with larger EC2 instances in the existing Auto Scaling group."
+     },
+     {
+      "value": "D",
+      "text": "Deploy an Amazon CloudFront distribution in front of the ALB. Create separate cache behaviors for each path."
+     }
+    ],
+    "explanation": "Answer: (B) Configure ALB path-based routing to send traffic for /reports and /generateToken to separate target groups. Link each target group to its own Auto Scaling group.\n\nThe tell: \"unpredictable traffic\" and CPU-intensive work on /reports while /generateToken \"must always respond in less than 1 second\", all on one target group → the two paths share one fleet, so split them into separate target groups with separate scaling and the noisy path cannot starve the latency-sensitive one.\n\nWhy the others are wrong:\n  (A) API Gateway in front — adds a hop and still forwards into the same shared target group, so the contention is untouched.\n  (C) Larger instances — raises the ceiling for both paths at once and keeps one fleet; a /reports spike still saturates the shared pool.\n  (D) CloudFront cache behaviours — these are dynamic responses, so caching the two paths does nothing for the CPU contention on the origin.\n\nRule to remember: Two paths with different scaling and latency needs behind one ALB = path-based listener rules into separate target groups, each with its own Auto Scaling group. Bigger instances and a CDN do not separate blast radius."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer (ALB). The application is served at one hostname that has two dynamic paths. The first path is named /reports and performs CPU-intensive work that has unpredictable traffic. The second path is named /generateToken and must always respond in less than 1 second. All requests currently go to a single target group. The /generateToken path latency exceeds 1 second during periods when the /reports usage is high. The company must ensure that latency for /generateToken remains under 1 second. Which solution will meet this requirement?",
+     "accepted": [
+      {
+       "from": "ALB.",
+       "to": "(ALB).",
+       "why": "punctuation"
+      },
+      {
+       "from": "named/generateToken",
+       "to": "named /generateToken",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 575,
+   "seconds": 8.3
+  },
+  {
+   "id": "q_3af518180bef3a94b625befc14cb2046",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company has a web application that has thousands of users. The application uses 8-10 user-uploaded images to generate AI images. Users can download the generated AI Images once every 6 hours. The company also has a premium user option that gives users the ability to download the generated AI images anytime. The company uses the user-uploaded images to run AI model training twice a year. The company needs a storage solution to store the images. Which storage solution meets these requirements MOST cost-effectively?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA)."
+     },
+     {
+      "value": "B",
+      "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move all generated AI images to S3 Glacier Flexible Retrieval."
+     },
+     {
+      "value": "C",
+      "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA)."
+     },
+     {
+      "value": "D",
+      "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move all generated AI images to S3 Glacier Flexible Retrieval."
+     }
+    ],
+    "explanation": "Answer: (C) Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA).\n\nThe text: \"run AI model training twice a year\" against downloads \"once every 6 hours\" versus \"anytime\" for premium → three different access patterns, so three different classes.\n\nWhy the others are wrong:\n  (A) Deep Archive for the uploads — retrieval takes hours and incurs restore requests, while One Zone-IA returns them immediately at similar cost.\n  (B) Glacier for all generated images — premium users would wait hours for an image the question says they can download anytime.\n  (D) Glacier for all generated images — same problem, and non-premium downloads every 6 hours cannot absorb archive retrieval latency.\n\nRule to remember: Tier by required retrieval speed: milliseconds needs Standard or Standard-IA, hours allows Glacier, and One Zone-IA is the cheap instant tier for infrequent reads that can be regenerated."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has a web application that has thousands of users. The application uses 8-10 user-uploaded images to generate AI images. Users can download the generated AI Images once every 6 hours. The company also has a premium user option that gives users the ability to download the generated AI images anytime. The company uses the user-uploaded images to run AI model training twice a year. The company needs a storage solution to store the images. Which storage solution meets these requirements MOST cost-effectively?",
+     "accepted": [
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "anytime",
+       "to": "anytime.",
+       "why": "punctuation"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA).",
+     "accepted": [
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move all generated AI images to S3 Glacier Flexible Retrieval.",
+     "accepted": [
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA).",
+     "accepted": [
+      {
+       "from": "{S3",
+       "to": "(S3",
+       "why": "punctuation"
+      },
+      {
+       "from": "Zone-IA)",
+       "to": "Zone-IA).",
+       "why": "punctuation"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Standard- Infrequent",
+       "to": "Standard-Infrequent",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move all generated AI images to S3 Glacier Flexible Retrieval.",
+     "accepted": [
+      {
+       "from": "{S3",
+       "to": "(S3",
+       "why": "punctuation"
+      },
+      {
+       "from": "Zone-IA)",
+       "to": "Zone-IA).",
+       "why": "punctuation"
+      },
+      {
+       "from": "Al",
+       "to": "AI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Retrieval",
+       "to": "Retrieval.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (C) Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA). The tell: \"run AI model training twice a year\" against downloads \"once every 6 hours\" versus \"anytime\" for premium → three different access patterns, so three different classes. Why the others are wrong: (A) Deep Archive for the uploads — retrieval takes hours and incurs restore requests, while One Zone-IA returns them immediately at similar cost. (B) Glacier for all generated images — premium users would wait hours for an image the question says they can download anytime. (D) Glacier for all generated images — same problem, and non-premium downloads every 6 hours cannot absorb archive retrieval latency. Rule to remember: Tier by required retrieval speed: milliseconds needs Standard or Standard-IA, hours allows Glacier, and One Zone-IA is the cheap instant tier for infrequent reads that can be regenerated.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "text:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 602,
+   "seconds": 9.5
+  },
+  {
+   "id": "q_3ae53137bd16e612cfd5a2da7f308ec8",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company needs to design a hybrid network architecture. The company's workloads are currently stored in the AWS Cloud and in on-premises data centers. The workloads require single-digit latencies to communicate. The company uses an AWS Transit Gateway transit gateway to connect multiple VPCs. Which combination of steps will meet these requirements MOST cost-effectively? (Select TWO.)",
+    "options": [
+     {
+      "value": "A",
+      "text": "Establish an AWS Site-to-Site VPN connection to each VPC."
+     },
+     {
+      "value": "B",
+      "text": "Associate an AWS Direct Connect gateway with the transit gateway that is attached to the VPCs."
+     },
+     {
+      "value": "C",
+      "text": "Establish an AWS Site-to-Site VPN connection to an AWS Direct Connect gateway."
+     },
+     {
+      "value": "D",
+      "text": "Establish an AWS Direct Connect connection. Create a transit virtual interface (VIF) to a Direct Connect gateway."
+     },
+     {
+      "value": "E",
+      "text": "Associate AWS Site-to-Site VPN connections with the transit gateway that is attached to the VPCs"
+     }
+    ],
+    "explanation": "Answers: (B) Associate an AWS Direct Connect gateway with the transit gateway that is attached to the VPCs; (D) Establish an AWS Direct Connect connection. Create a transit virtual interface (VIF) to a Direct Connect gateway.\n\nThe tell: workloads need \"single-digit latencies to communicate\", a transit gateway already connects the VPCs, and the answer must be MOST cost-effective → one dedicated connection carried on a transit VIF through a Direct Connect gateway associated with that same transit gateway.\n\nWhy the others are wrong:\n  (A) VPN to each VPC — internet-based latency and one tunnel per VPC, exactly the per-VPC work the transit gateway exists to remove.\n  (C) VPN into a Direct Connect gateway — a Direct Connect gateway terminates private and transit VIFs; it does not accept VPN connections.\n  (E) VPNs on the transit gateway — connectivity would work, but Site-to-Site VPN over the internet cannot promise single-digit millisecond latency.\n\nRule to remember: Direct Connect into a transit gateway is a transit VIF on a Direct Connect gateway associated with the transit gateway; no VPN variant can promise single-digit latency."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company needs to design a hybrid network architecture. The company's workloads are currently stored in the AWS Cloud and in on-premises data centers. The workloads require single-digit latencies to communicate. The company uses an AWS Transit Gateway transit gateway to connect multiple VPCs. Which combination of steps will meet these requirements MOST cost-effectively? (Select TWO.)",
+     "accepted": [
+      {
+       "from": "architecture",
+       "to": "architecture.",
+       "why": "punctuation"
+      },
+      {
+       "from": "company ' s",
+       "to": "company's",
+       "why": "spacing"
+      },
+      {
+       "from": "centers",
+       "to": "centers.",
+       "why": "punctuation"
+      },
+      {
+       "from": "communicate",
+       "to": "communicate.",
+       "why": "punctuation"
+      },
+      {
+       "from": "VPCs",
+       "to": "VPCs.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 538,
+   "seconds": 8.4
+  },
+  {
+   "id": "q_2fd6b78e02f3dd9ba1a3db93e7539946",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A home security company is expanding globally and needs to encrypt customer data. The company does not want to manage encryption keys. The keys must be usable in multiple AWS Regions, and access to the keys must be controlled. Which solution meets these requirements with the least operational overhead?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use AWS KMS multi-Region keys. Apply tags and use ABAC condition keys for access control."
+     },
+     {
+      "value": "B",
+      "text": "Use AWS KMS imported key material in multiple Regions with ABAC-based policies."
+     },
+     {
+      "value": "C",
+      "text": "Use AWS CloudHSM and synchronize clusters across Regions with the CMU tool."
+     },
+     {
+      "value": "D",
+      "text": "Use AWS CloudHSM users and share keys manually with CMU across Regions."
+     }
+    ],
+    "explanation": "Answer: (A) Use AWS KMS multi-Region keys. Apply tags and use ABAC condition keys for access control.\n\nThe tell: \"does not want to manage encryption keys\" plus \"keys must be usable in multiple AWS Regions\" → a fully managed key that is replicated as one logical key, with tag-based access control on top.\n\nWhy the others are wrong:\n  (B) Imported key material — you own the material, its rotation and the re-import in each Region, which is exactly the key management being avoided.\n  (C) CloudHSM cluster plus CMU sync — you run, patch, back up and synchronise the HSMs yourself.\n  (D) CloudHSM shareKey — manual per-user key sharing in each Region, with no managed access control.\n\nRule to remember: Multi-Region keys with no key management → KMS multi-Region keys. CloudHSM is only for when you must hold the HSM yourself; imported material keeps the lifecycle on you."
+   },
+   "fields": [],
+   "tokens": 439,
+   "seconds": 12
+  },
+  {
+   "id": "q_8b4923baed052ac77b5948d2b7eac3d2",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A home security company is expanding its business globally. The company needs to encrypt customer data. The company does not want to manage its own keys. The company needs the keys to be usable in multiple AWS Regions and needs to control access to the keys. Which solution will meet these requirements with the LEAST operational overhead?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use AWS Key Management Service (AWS KMS) to create multi-Region keys. Apply tags to identify each key. Use attribute-based access control (ABAC) condition keys to control access to the keys."
+     },
+     {
+      "value": "B",
+      "text": "Use AWS Key Management Service (AWS KMS) to create multiple keys by importing key material. Apply tags to identify each key. Use attribute-based access control (ABAC) condition keys to control access to the keys."
+     },
+     {
+      "value": "C",
+      "text": "Use AWS CloudHSM to create a CloudHSM cluster in the company 's primary Region. Synchronize the CloudHSM cluster to additional Regions by using the CloudHSM Management Utility (CMU)."
+     },
+     {
+      "value": "D",
+      "text": "Use AWS CloudHSM to create users. Use the CloudHSM Management Utility (CMU) to share keys with the users. Use the shareKey command to share or unshare the key with additional users in each Region."
+     }
+    ],
+    "explanation": "Answer: (A) Use AWS Key Management Service (AWS KMS) to create multi-Region keys. Apply tags to identify each key. Use attribute-based access control (ABAC) condition keys to control access to the keys.\n\nThe tell: \"does not want to manage its own keys\" plus keys \"usable in multiple AWS Regions\" with access control → KMS multi-Region keys, tagged so ABAC condition keys can govern who uses them.\n\nWhy the others are wrong:\n  (B) Imported key material — you must supply, rotate and re-import the material in each Region.\n  (C) CloudHSM cluster plus CMU sync — you operate the HSM cluster and its cross-Region synchronisation.\n  (D) CloudHSM shareKey per user — manual sharing of one key with each user in each Region.\n\nRule to remember: Managed keys that exist in several Regions as one logical key → KMS multi-Region keys. Any CloudHSM answer puts key-lifecycle work back on the company."
+   },
+   "fields": [
+    {
+     "field": "option:C",
+     "text": "Use AWS CloudHSM to create a CloudHSM cluster in the company 's primary Region. Synchronize the CloudHSM cluster to additional Regions by using the CloudHSM Management Utility (CMU).",
+     "accepted": [
+      {
+       "from": "' s",
+       "to": "'s",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 557,
+   "seconds": 8.9
+  },
+  {
+   "id": "q_04f247c445363cd0dc1903ac105fabf4",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "A company has an AWS Lambda function and an Amazon S3 bucket. A solutions architect creates an IAM role that has S3:GetObject and S3:ListBucket permissions and configures it as the Lambda function execution role. The function must write logs to an Amazon CloudWatch Logs log group when the function is invoked. Which solution will meet this requirement?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Create a new IAM role for the S3 bucket and grant the role the logs:CreateLogGroup, logs:CreateLogStream, and logs:PutLogEvents permissions."
+     },
+     {
+      "value": "B",
+      "text": "Update the IAM policy that is attached to the existing IAM role to include the logs:CreateLogGroup, logs:CreateLogStream, and logs:PutLogEvents permissions."
+     },
+     {
+      "value": "C",
+      "text": "Create an S3 bucket policy that allows the existing IAM role to access the bucket and to write logs to the bucket."
+     },
+     {
+      "value": "D",
+      "text": "Update the existing IAM role to attach the logs:GetLogEvents IAM policy."
+     }
+    ],
+    "explanation": "Answer: (B) Update the IAM policy that is attached to the existing IAM role to include the logs:CreateLogGroup, logs:CreateLogStream, and logs:PutLogEvents permissions.\n\nThe tell: \"configures it as the Lambda function execution role\" plus \"must write logs\" → the permissions go on that same execution role, because it is the identity the function runs as.\n\nWhy the others are wrong:\n  (A) New role for the bucket — an S3 bucket does not assume roles; the function's execution role is what calls CloudWatch Logs.\n  (C) S3 bucket policy — grants access to the bucket, and CloudWatch Logs is a different service.\n  (D) logs:GetLogEvents only — that permission reads log events; writing needs PutLogEvents plus the Create calls.\n\nRule to remember: A Lambda function writes logs with its own execution role, and writing needs three permissions: logs:CreateLogGroup, logs:CreateLogStream and logs:PutLogEvents. GetLogEvents only reads."
+   },
+   "fields": [],
+   "tokens": 503,
+   "seconds": 13.2
+  },
+  {
+   "id": "q_6eed356df7255348d4963988b8a80ee3",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company uses an Amazon S3 bucket as its data lake storage platform. The S3 bucket contains a massive amount of data that is accessed randomly by multiple teams and hundreds of applications. The company wants to reduce the S3 storage costs and provide immediate availability for frequently accessed objects. What is the MOST operationally efficient solution that meets these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class"
+     },
+     {
+      "value": "B",
+      "text": "Store objects in Amazon S3 Glacier. Use S3 Select to provide applications with access to the data."
+     },
+     {
+      "value": "C",
+      "text": "Use data from S3 storage class analysis to create S3 Lifecycle rules to automatically transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class."
+     },
+     {
+      "value": "D",
+      "text": "Transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class. Create an AWS Lambda function to transition objects to the S3 Standard storage class when they are accessed by an application"
+     }
+    ],
+    "explanation": "Answer: (A) Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class.\n\nThe text: \"accessed randomly by multiple teams and hundreds of applications\" plus \"reduce the S3 storage costs and provide immediate availability for frequently accessed objects\" → access pattern per object is unknowable, so let S3 move each object between tiers.\n\nWhy the others are wrong:\n (B) Glacier plus S3 Select — archive retrieval latency and per-request Select charges; not immediate availability.\n (C) Analysis into Standard-IA — storage class analysis needs about a month of observation, and still-heavily-read objects would pay Standard-IA retrieval fees.\n (D) Standard-IA plus Lambda promote — you build and operate a tier-hopping machine, and the 30-day minimum charge makes the hopping expensive.\n\nRule to remember: Unknown or shifting access pattern → Intelligent-Tiering (no retrieval fees, no minimum storage duration). Standard-IA only when access is provably rare and objects live 30 days or more."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company uses an Amazon S3 bucket as its data lake storage platform. The S3 bucket contains a massive amount of data that is accessed randomly by multiple teams and hundreds of applications. The company wants to reduce the S3 storage costs and provide immediate availability for frequently accessed objects. What is the MOST operationally efficient solution that meets these requirements?",
+     "accepted": [
+      {
+       "from": "platform",
+       "to": "platform.",
+       "why": "punctuation"
+      },
+      {
+       "from": "objects",
+       "to": "objects.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Store objects in Amazon S3 Glacier. Use S3 Select to provide applications with access to the data.",
+     "accepted": [
+      {
+       "from": "Glacier",
+       "to": "Glacier.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class. Create an AWS Lambda function to transition objects to the S3 Standard storage class when they are accessed by an application",
+     "accepted": [
+      {
+       "from": "class",
+       "to": "class.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (A) Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class. The tell: \"accessed randomly by multiple teams and hundreds of applications\" plus \"reduce the S3 storage costs and provide immediate availability for frequently accessed objects\" → access pattern per object is unknowable, so let S3 move each object between tiers. Why the others are wrong: (B) Glacier plus S3 Select — archive retrieval latency and per-request Select charges; not immediate availability. (C) Analysis into Standard-IA — storage class analysis needs about a month of observation, and still-heavily-read objects would pay Standard-IA retrieval fees. (D) Standard-IA plus Lambda promote — you build and operate a tier-hopping machine, and the 30-day minimum charge makes the hopping expensive. Rule to remember: Unknown or shifting access pattern → Intelligent-Tiering (no retrieval fees, no minimum storage duration). Standard-IA only when access is provably rare and objects live 30 days or more.",
+     "accepted": [
+      {
+       "from": "class",
+       "to": "class.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "text:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 517,
+   "seconds": 8.3
+  },
+  {
+   "id": "q_77d81c377f2b86183017588eb2ae2126",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company recently launched a new product that is highly available in one AWS Region. The product consists of an application that runs on Amazon Elastic Container Service (Amazon ECS), a public Application Load Balancer (ALB), and an Amazon DynamoDB table. The company wants a solution that will make the application highly available across Regions. Which combination of steps will meet these requirements? (Select THREE.)",
+    "options": [
+     {
+      "value": "A",
+      "text": "In a different Region, deploy the application to a new ECS cluster that is accessible through a new ALB."
+     },
+     {
+      "value": "B",
+      "text": "Create an Amazon Route 53 failover record."
+     },
+     {
+      "value": "C",
+      "text": "Modify the DynamoDB table to create a DynamoDB global table."
+     },
+     {
+      "value": "D",
+      "text": "In the same Region, deploy the application to an Amazon Elastic Kubernetes Service (Amazon EKS) cluster that is accessible through a new ALB."
+     },
+     {
+      "value": "E",
+      "text": "Modify the DynamoDB table to create global secondary indexes (GSIs)."
+     },
+     {
+      "value": "F",
+      "text": "Create an AWS PrivateLink endpoint for the application."
+     }
+    ],
+    "explanation": "Answers: (A) In a different Region, deploy the application to a new ECS cluster that is accessible through a new ALB.; (B) Create an Amazon Route 53 failover record.; (C) Modify the DynamoDB table to create a DynamoDB global table.\n\nThe tell: \"highly available in one AWS Region\" but must be \"highly available across Regions\", with ECS, a public ALB and DynamoDB → duplicate the whole compute stack in a second Region, steer traffic with Route 53, and replicate the data.\n\nWhy the others are wrong:\n  (D) EKS in the same Region — a second cluster in one Region survives an Availability Zone failure only, not the loss of the Region.\n  (E) Global secondary indexes — in-Region query indexes; they replicate nothing.\n  (F) PrivateLink endpoint — private service connectivity between VPCs and accounts, not cross-Region failover.\n\nRule to remember: Cross-Region availability is always the same pattern: identical stack in Region 2, Route 53 failover routing in front, and a globally replicated data layer (DynamoDB global table). Nothing inside one Region achieves it."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company recently launched a new product that is highly available in one AWS Region. The product consists of an application that runs on Amazon Elastic Container Service (Amazon ECS), a public Application Load Balancer (ALB), and an Amazon DynamoDB table. The company wants a solution that will make the application highly available across Regions. Which combination of steps will meet these requirements? (Select THREE.)",
+     "accepted": [
+      {
+       "from": "Region",
+       "to": "Region.",
+       "why": "punctuation"
+      },
+      {
+       "from": "apublic",
+       "to": "a public",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 573,
+   "seconds": 9.2
+  },
+  {
+   "id": "q_64dc499a832a746e60839495d9269380",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A company has a three-tier web application that processes orders from customers. The web tier consists of Amazon EC2 instances behind an Application Load Balancer. The processing tier consists of EC2 instances. The company decoupled the web tier and processing tier by using Amazon Simple Queue Service (Amazon SQS). The storage layer uses Amazon DynamoDB. At peak times some users report order processing delays and halts. The company has noticed that during these delays, the EC2 instances are running at 100% CPU usage, and the SQS queue fills up. The peak times are variable and unpredictable. The company needs to improve the performance of the application. Which solution will meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use scheduled scaling for Amazon EC2 Auto Scaling to scale out the processing tier instances for the duration of peak usage times. Use the CPU Utilization metric to determine when to scale."
+     },
+     {
+      "value": "B",
+      "text": "Use Amazon ElastiCache for Redis in front of the DynamoDB backend tier. Use target utilization as a metric to determine when to scale."
+     },
+     {
+      "value": "C",
+      "text": "Add an Amazon CloudFront distribution to cache the responses for the web tier. Use HTTP latency as a metric to determine when to scale."
+     },
+     {
+      "value": "D",
+      "text": "Use an Amazon EC2 Auto Scaling target tracking policy to scale out the processing tier instances. Use the ApproximateNumberOfMessages attribute to determine when to scale."
+     }
+    ],
+    "explanation": "Answer: (D) Use an Amazon EC2 Auto Scaling target tracking policy to scale out the processing tier instances. Use the ApproximateNumberOfMessages attribute to determine when to scale.\n\nThe tell: \"EC2 instances are running at 100% CPU usage, and the SQS queue fills up\" while \"peak times are variable and unpredictable\" → the processing tier is the bottleneck, so scale it on the backlog it is failing to drain.\n\nWhy the others are wrong:\n  (A) Scheduled scaling on CPU — assumes the peaks are predictable, which the stem explicitly denies.\n  (B) ElastiCache in front of DynamoDB — the data tier is not the bottleneck; caching does not relieve CPU-bound processing.\n  (C) CloudFront caching — caches web responses; the growing queue lives in the processing tier.\n\nRule to remember: Queue-backed workers scale on backlog, best as backlog per instance (ApproximateNumberOfMessagesVisible divided by capacity), not on CPU and never on a schedule you cannot predict."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has a three-tier web application that processes orders from customers. The web tier consists of Amazon EC2 instances behind an Application Load Balancer. The processing tier consists of EC2 instances. The company decoupled the web tier and processing tier by using Amazon Simple Queue Service (Amazon SQS). The storage layer uses Amazon DynamoDB. At peak times some users report order processing delays and halts. The company has noticed that during these delays, the EC2 instances are running at 100% CPU usage, and the SQS queue fills up. The peak times are variable and unpredictable. The company needs to improve the performance of the application. Which solution will meet these requirements?",
+     "accepted": [
+      {
+       "from": "applicationWhich",
+       "to": "application. Which",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 579,
+   "seconds": 9.2
+  }
+ ]
+}

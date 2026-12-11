@@ -1,0 +1,156 @@
+{
+ "deterministic": {
+  "stems": 0,
+  "options": 0,
+  "explanations": 2
+ },
+ "raw_files": 1,
+ "residue": [
+  {
+   "id": "q_f9861abd20c8f4e5a102b5841d410882",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_61a5fdfe2ab715e00de3f560f6dfdb8c",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_357d48cdcbd908a3f088e506ad06ef80",
+   "families": [
+    "glued_punct"
+   ],
+   "glued": [
+    "re:Post",
+    "re:Post",
+    "re:Post",
+    "re:Post"
+   ]
+  },
+  {
+   "id": "q_3dd910f8dd051f06dcad4f754eaf4815",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_115fb894fa6f610ab3c24ebc06cd9c02",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_4938edd85aeee99a2b9e3d38d9aa39ff",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_7466a894c9b4c5e2bab41ef8d8b8c3c6",
+   "families": [
+    "glued_punct"
+   ],
+   "glued": [
+    "re:Post"
+   ]
+  },
+  {
+   "id": "q_33475f891d2f339ee8021ceb877c2476",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_5e9419ce5cfed658f2d798f4ccbee445",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_3d740e52ae9e21d54662eb3b72e8da93",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_9d4e535a434ed629601715d6180275c2",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  },
+  {
+   "id": "q_d9c1c1749eb5bd22d51d9f48af1b8aa8",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
+  }
+ ],
+ "deterministic_at": "2026-12-11T01:30:10.253Z",
+ "resolver": "engine/tools/dump-repair/msi_repair_scan.mjs",
+ "cert": "CLFC02",
+ "model": "qwen3.5:9b-64k",
+ "applied_at": "2026-12-11T01:31:10.205Z",
+ "source": "SCAN_REPAIR_PROPOSALS.json",
+ "items_touched": 4,
+ "changes": [
+  {
+   "id": "q_f9861abd20c8f4e5a102b5841d410882",
+   "changes": [
+    {
+     "field": "option:B",
+     "from": "10",
+     "to": "to",
+     "why": "ocr-word"
+    }
+   ]
+  },
+  {
+   "id": "q_115fb894fa6f610ab3c24ebc06cd9c02",
+   "changes": [
+    {
+     "field": "stem",
+     "from": "Information",
+     "to": "information",
+     "why": "case"
+    }
+   ]
+  },
+  {
+   "id": "q_33475f891d2f339ee8021ceb877c2476",
+   "changes": [
+    {
+     "field": "stem",
+     "from": "Cloud?(Select",
+     "to": "Cloud? (Select",
+     "why": "spacing"
+    }
+   ]
+  },
+  {
+   "id": "q_d9c1c1749eb5bd22d51d9f48af1b8aa8",
+   "changes": [
+    {
+     "field": "stem",
+     "from": "systems",
+     "to": "systems.",
+     "why": "punctuation"
+    }
+   ]
+  }
+ ],
+ "refused_total": 4,
+ "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)"
+}

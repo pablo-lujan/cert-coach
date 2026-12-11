@@ -1,0 +1,2114 @@
+{
+ "cert": "DP600",
+ "model": "qwen3.5:9b-64k",
+ "msi": "http://100.113.248.17:11434",
+ "created_at": "2026-12-11T01:34:21.826Z",
+ "items": [
+  {
+   "id": "q_361135c3ba1aeb0b06c9a357dfc4fc43",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: REFRESH TABLE customer. Does this meet the goal?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Yes"
+     },
+     {
+      "value": "B",
+      "text": "No"
+     }
+    ],
+    "explanation": "Answer: (B) No\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — REFRESH TABLE updates metadata, so it cannot show whether OPTIMIZE or VACUUM ever ran.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: REFRESH TABLE customer. Does this meet the goal?",
+     "accepted": [
+      {
+       "from": "takehouse",
+       "to": "lakehouse",
+       "why": "ocr-word"
+      },
+      {
+       "from": "statement:REFRESH",
+       "to": "statement: REFRESH",
+       "why": "spacing"
+      },
+      {
+       "from": "customerDoes",
+       "to": "customer. Does",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 278,
+   "seconds": 4.6
+  },
+  {
+   "id": "q_797ffd2d73ad80577ad2a7cdc9e1e187",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named user1@fabrikam.com. You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user1@fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+    "options": [],
+    "explanation": ""
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Microsoft Entra tenant named contoso.com and an external user named user1@fabrikam.com. You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "userl@fabrikam.com.You",
+       "to": "user1@fabrikam.com. You",
+       "why": "ocr-char"
+      },
+      {
+       "from": "area.NOTE:",
+       "to": "area. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "user! @fabrikam.com",
+       "to": "user1@fabrikam.com",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 159,
+   "seconds": 2.7
+  },
+  {
+   "id": "q_e1a39c1b3bd56d287fb4ac9d3f3695cd",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric workspace named Workspace1. You have three groups named Group1, Group2, and Group3. You need to assign a workspace role to each group. The solution must follow the principle of least privilege and meet the following requirements: Group1 must be able to write data to Workspace1, but be unable to add members to Workspace1. Group2 must be able to configure and maintain the settings of Workspace1. Group3 must be able to write data and add members to Workspace1, but be unable to delete Workspace1. Which workspace role should you assign to each group? To answer, drag the appropriate roles to the correct groups. Each role may",
+    "options": [
+     {
+      "value": "A",
+      "text": "Group1: Contributor; Group2: Admin; Group3: Member"
+     },
+     {
+      "value": "B",
+      "text": "Group1: Member; Group2: Contributor; Group3: Admin"
+     },
+     {
+      "value": "C",
+      "text": "Group1: Admin; Group2: Member; Group3: Contributor"
+     },
+     {
+      "value": "D",
+      "text": "Group1: Viewer; Group2: Admin; Group3: Contributor"
+     }
+    ],
+    "explanation": "Comprehensive Detailed Explanation Workspace Roles in Microsoft Fabric (same as Power BI workspaces): Viewer - Can only read/view content. Cannot create or edit. Contributor - Can create and write data (datasets, reports, semantic models). Cannot manage permissions or workspace settings. Member - Can create and edit content. Can also add/remove people to the workspace (except Admins). Cannot delete the workspace itself. Admin - Full control: can configure settings, add/remove members, and delete the workspace.\n\nStep 1: Group1 Requirements - Must be able to write data. Must NOT be able to add members. -> Contributor (can write but cannot manage membership).\nStep 2: Group2 Requirements - Must be able to configure and maintain workspace settings. -> Only Admin role allows configuring workspace-level settings. -> Admin.\nStep 3: Group3 Requirements - Must be able to write data. Must be able to add members. Must NOT be able to delete the workspace. -> This matches the Member role."
+   },
+   "fields": [
+    {
+     "field": "explanation",
+     "text": "Comprehensive Detailed Explanation Workspace Roles in Microsoft Fabric (same as Power BI workspaces):ViewerCan only read/view content. Cannot create or edit.ContributorCan create and write data (datasets, reports, semantic models). Cannot manage permissions or workspace settings.MemberCan create and edit content. Can also add/remove people to the workspace (except Admins). Cannot delete the workspace itself.AdminFull control: can configure settings, add/remove members, and delete the workspace. Step 1: Group1 RequirementsMust be able to write data. Must NOT be able to add members.# Contributor (can write but cannot manage membership). Step 2: Group2 RequirementsMust be able to configure and maintain workspace settings.# Only Admin role allows configuring workspace-level settings.# Admin. Step 3: Group3 RequirementsMust be able to write data. Must be able to add members. Must NOT be able to delete the workspace.# This matches the Member role.",
+     "accepted": [
+      {
+       "from": "ExplanationWorkspace",
+       "to": "Explanation Workspace",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "workspaces):ViewerCan",
+       "to": "workspaces): Viewer - Can",
+       "why": "rewrite"
+      },
+      {
+       "from": "edit.ContributorCan",
+       "to": "edit. Contributor - Can",
+       "why": "rewrite"
+      },
+      {
+       "from": "settings.MemberCan",
+       "to": "settings. Member - Can",
+       "why": "rewrite"
+      },
+      {
+       "from": "itself.AdminFull",
+       "to": "itself. Admin - Full",
+       "why": "rewrite"
+      },
+      {
+       "from": "RequirementsMust",
+       "to": "Requirements - Must",
+       "why": "rewrite"
+      },
+      {
+       "from": "members.#",
+       "to": "members. ->",
+       "why": "rewrite"
+      },
+      {
+       "from": "RequirementsMust",
+       "to": "Requirements - Must",
+       "why": "rewrite"
+      },
+      {
+       "from": "settings.#",
+       "to": "settings. ->",
+       "why": "rewrite"
+      },
+      {
+       "from": "settings.#",
+       "to": "settings. ->",
+       "why": "rewrite"
+      },
+      {
+       "from": "RequirementsMust",
+       "to": "Requirements - Must",
+       "why": "rewrite"
+      },
+      {
+       "from": "workspace.#",
+       "to": "workspace. ->",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 501,
+   "seconds": 9.1
+  },
+  {
+   "id": "q_bb0e804a5fb168f9f36e7e007d2d4551",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet. You have a Fabric tenant that contains a workspace named Workspace1. Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer. How should you complete the code? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Format: delta"
+     },
+     {
+      "value": "B",
+      "text": "Path: tables/sales"
+     }
+    ],
+    "explanation": "Step 1 - Read the Parquet file into a DataFrame:\ndf = spark.read.parquet( \"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\" )\nThis correctly loads the Parquet data into Spark.\n\nStep 2 - Write into the Lakehouse as a managed table:\nTo ensure the result is registered as a Lakehouse table and automatically appears in Lakehouse Explorer, we must:\n- Write the data in delta format (because Fabric Lakehouse tables are Delta tables).\n- Save the table under the 'tables' folder, not 'files'.\n\nSo the correct code is:\ndf.write.mode( \"overwrite\" ).format( \"delta\" ).saveAsTable( \"tables/sales\" )\n\nFinal Answer: Format: delta, Path: tables/sales"
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet. You have a Fabric tenant that contains a workspace named Workspace1. Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "storagel",
+       "to": "storage1",
+       "why": "ocr-char"
+      },
+      {
+       "from": "area.NOTE:",
+       "to": "area. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Step 1 - Read the Parquet file into a DataFrame: df = spark.read.parquet( \"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\" ) This correctly loads the Parquet data into Spark. Step 2 - Write into the Lakehouse as a managed tableIf we want the result to be registered as a Lakehouse table and automatically appear in Lakehouse Explorer, we must: Write the data in delta format (because Fabric Lakehouse tables are Delta tables). Save the table under the 'tables' folder, not 'files'. So the correct code is: df.write.mode( \"overwrite\" ).format( \"delta\" ).saveAsTable( \"tables/sales\" ) Final Answer: Format: deltaSaveAsTable Path: tables/salesReferences: Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection: First dropdown # deltaSecond dropdown # tables/sales",
+     "accepted": [
+      {
+       "from": "DataFramedf",
+       "to": "DataFrame: df",
+       "why": "punctuation"
+      },
+      {
+       "from": "\" abfss://fs1@storagel.dfs.core.windows.net/files/sales.parquet \"",
+       "to": "\"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\"",
+       "why": "ocr-char"
+      },
+      {
+       "from": "tables",
+       "to": "'tables'",
+       "why": "punctuation"
+      },
+      {
+       "from": "files.",
+       "to": "'files'.",
+       "why": "punctuation"
+      },
+      {
+       "from": "is:df.write.mode( \" overwrite \"",
+       "to": "is: df.write.mode( \"overwrite\"",
+       "why": "spacing"
+      },
+      {
+       "from": "\" delta \"",
+       "to": "\"delta\"",
+       "why": "spacing"
+      },
+      {
+       "from": "\" tables/sales \"",
+       "to": "\"tables/sales\"",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "tableIf we want",
+       "to": "table: To ensure",
+       "why": "rewrite"
+      },
+      {
+       "from": "to be",
+       "to": "is",
+       "why": "rewrite"
+      },
+      {
+       "from": "appear",
+       "to": "appears",
+       "why": "rewrite"
+      },
+      {
+       "from": "",
+       "to": "-",
+       "why": "added"
+      },
+      {
+       "from": "",
+       "to": "-",
+       "why": "added"
+      },
+      {
+       "from": "deltaSaveAsTable",
+       "to": "delta,",
+       "why": "rewrite"
+      },
+      {
+       "from": "tables/salesReferences: Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection: First dropdown # deltaSecond dropdown #",
+       "to": "",
+       "why": "deleted"
+      }
+     ]
+    }
+   ],
+   "tokens": 358,
+   "seconds": 6.8
+  },
+  {
+   "id": "q_9f305a4011365577f129da38389b0b2a",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a Fabric tenant that contains a lakehouse named Lakehousel. Lakehousel contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: DESCRIBE DETAIL customer Does this meet the goal?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Yes"
+     },
+     {
+      "value": "B",
+      "text": "No"
+     }
+    ],
+    "explanation": "Answer: (B) No\nThe tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — DESCRIBE DETAIL shows metadata, not maintenance history.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a Fabric tenant that contains a lakehouse named Lakehousel. Lakehousel contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: DESCRIBE DETAIL customer Does this meet the goal?",
+     "accepted": [
+      {
+       "from": "statement:DESCRIBE",
+       "to": "statement: DESCRIBE",
+       "why": "spacing"
+      },
+      {
+       "from": "customerDoes",
+       "to": "customer Does",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 354,
+   "seconds": 7.3
+  },
+  {
+   "id": "q_47928764c276319ab01f8286b205d974",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: EXPLAIN TABLE customer. Does this meet the goal?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Yes"
+     },
+     {
+      "value": "B",
+      "text": "No"
+     }
+    ],
+    "explanation": "Answer: (B) No\nThe goal is to \"identify whether maintenance tasks were performed\". The operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM.\nWhy the others are wrong:\n(A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran.\nRule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: EXPLAIN TABLE customer. Does this meet the goal?",
+     "accepted": [
+      {
+       "from": "takehouse",
+       "to": "lakehouse",
+       "why": "ocr-word"
+      },
+      {
+       "from": "statement:EXPLAIN",
+       "to": "statement: EXPLAIN",
+       "why": "spacing"
+      },
+      {
+       "from": "customerDoes",
+       "to": "customer. Does",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (B) No The tell: \"identify whether maintenance tasks were performed\" → the operation history lives in DESCRIBE HISTORY; REFRESH TABLE, DESCRIBE DETAIL and EXPLAIN do not list OPTIMIZE/VACUUM. Why the others are wrong: (A) Yes — EXPLAIN shows a plan, not whether OPTIMIZE/VACUUM ran. Rule to remember: To see a Delta table's maintenance history (OPTIMIZE/VACUUM), use DESCRIBE HISTORY; REFRESH TABLE and DESCRIBE DETAIL show metadata only, and EXPLAIN shows the query plan.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "goal is to",
+       "why": "rewrite"
+      },
+      {
+       "from": "performed\" → the",
+       "to": "performed\". The",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 274,
+   "seconds": 5.8
+  },
+  {
+   "id": "q_fa7930c910453c148152f293fdd77d19",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains the following columns: SalesOrderID, ProductID, OrderQty. Each row represents one product in a sales order. You have the following T-SQL statement: [missing]. You need to calculate the percentage of the total order quantity represented by each product in the same sales order. Which clause should you use for <answer choice>?",
+    "options": [
+     {
+      "value": "A",
+      "text": "PARTITION BY SalesOrderID"
+     },
+     {
+      "value": "B",
+      "text": "ORDER BY ProductID"
+     },
+     {
+      "value": "C",
+      "text": "ORDER BY SalesOrderID"
+     },
+     {
+      "value": "D",
+      "text": "PARTITION BY ProductID"
+     }
+    ],
+    "explanation": "Answer: (A) PARTITION BY SalesOrderID\nThe key phrase is \"percentage/proportion of the total ... in the same sales order\". This means the denominator for the percentage calculation must be the sum of quantities for that specific SalesOrderID.\nWhy the others are wrong:\n(B) ORDER BY ProductID — only sorts rows, it does not define a window frame for aggregation.\n(C) ORDER BY SalesOrderID — sorting does not compute per-order totals or percentages.\n(D) PARTITION BY ProductID — this would calculate the percentage of each product's total across all orders, not within a single sales order.\nRule to remember: To calculate a share or proportion within a specific group, use SUM(...) OVER (PARTITION BY the group key). Using ORDER BY results in a running total instead of a grouped calculation, and partitioning by a different key results in the wrong denominator."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains the following columns: SalesOrderID, ProductID, OrderQty. Each row represents one product in a sales order. You have the following T-SQL statement: You need to calculate the percentage of the total order quantity represented by each product in the same sales order. Which clause should you use for <answer choice>?",
+     "accepted": [
+      {
+       "from": "columns:SalesOrderIDProductIDOrderQtyEach",
+       "to": "columns: SalesOrderID, ProductID, OrderQty. Each",
+       "why": "punctuation"
+      },
+      {
+       "from": "< answer Choice > ?",
+       "to": "<answer choice>?",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "",
+       "to": "[missing].",
+       "why": "added"
+      }
+     ]
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (A) PARTITION BY SalesOrderID The tell: \"percentage/proportion of the total ... in the same sales order\" → the denominator is each order's own total, so the window must PARTITION BY SalesOrderID. Why the others are wrong: (B) ORDER BY ProductID — only orders rows, no per-order grouping. (C) ORDER BY SalesOrderID — ordering does not compute per-order totals. (D) PARTITION BY ProductID — divides by per-product totals instead. Rule to remember: \"Share or proportion within a group\" = SUM(...) OVER (PARTITION BY the group key); ORDER BY gives a running total instead, and partitioning by a different key gives the wrong denominator.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "key phrase is",
+       "why": "rewrite"
+      },
+      {
+       "from": "order\" →",
+       "to": "order\". This means",
+       "why": "rewrite"
+      },
+      {
+       "from": "is each order's own total, so",
+       "to": "for",
+       "why": "rewrite"
+      },
+      {
+       "from": "window",
+       "to": "percentage calculation",
+       "why": "rewrite"
+      },
+      {
+       "from": "PARTITION BY",
+       "to": "be the sum of quantities for that specific",
+       "why": "rewrite"
+      },
+      {
+       "from": "orders",
+       "to": "sorts",
+       "why": "rewrite"
+      },
+      {
+       "from": "no per-order grouping.",
+       "to": "it does not define a window frame for aggregation.",
+       "why": "rewrite"
+      },
+      {
+       "from": "ordering",
+       "to": "sorting",
+       "why": "rewrite"
+      },
+      {
+       "from": "totals.",
+       "to": "totals or percentages.",
+       "why": "rewrite"
+      },
+      {
+       "from": "divides by per-product totals instead.",
+       "to": "this would calculate the percentage of each product's total across all orders, not within a single sales order.",
+       "why": "rewrite"
+      },
+      {
+       "from": "\"Share",
+       "to": "To calculate a share",
+       "why": "rewrite"
+      },
+      {
+       "from": "group\" =",
+       "to": "specific group, use",
+       "why": "rewrite"
+      },
+      {
+       "from": "key);",
+       "to": "key). Using",
+       "why": "rewrite"
+      },
+      {
+       "from": "gives",
+       "to": "results in",
+       "why": "rewrite"
+      },
+      {
+       "from": "instead,",
+       "to": "instead of a grouped calculation,",
+       "why": "rewrite"
+      },
+      {
+       "from": "gives",
+       "to": "results in",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 397,
+   "seconds": 8.8
+  },
+  {
+   "id": "q_353416a5d268b389c2caf20597dab928",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You need to recommend a solution to prepare the tenant for the PoC. Which two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Enable the Users can try Microsoft Fabric paid features option for specific security groups."
+     },
+     {
+      "value": "B",
+      "text": "Enable the Allow Azure Active Directory guest users to access Microsoft Fabric option for specific security groups."
+     },
+     {
+      "value": "C",
+      "text": "Enable the Users can create Fabric items option and exclude specific security groups."
+     },
+     {
+      "value": "D",
+      "text": "Enable the Users can try Microsoft Fabric paid features option for the entire organization."
+     },
+     {
+      "value": "E",
+      "text": "Enable the Users can create Fabric items option for specific security groups."
+     }
+    ],
+    "explanation": "Answers: (A) Enable the Users can try Microsoft Fabric paid features option for specific security groups; (E) Enable the Users can create Fabric items option for specific security groups.\nThe tell: \"prepare the tenant for the PoC\" (trial capacity, controlled group) → scope both the paid-features trial and Fabric item creation to the PoC's security groups, not the whole org.\nWhy the others are wrong:\n(B) guest users — grants external access, not PoC trial features.\n(C) exclude specific groups — blocks the PoC users, opposite of intent.\n(D) entire organization — too broad, defeats a controlled PoC.\nRule to remember: For a controlled trial, scope trial/paid features and item creation to the participating security groups."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You need to recommend a solution to prepare the tenant for the PoC. Which two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
+     "accepted": [
+      {
+       "from": "solution.NOTE:",
+       "to": "solution. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 403,
+   "seconds": 10.6
+  },
+  {
+   "id": "q_7a1d5f4e6216c098fce4b1bcf758f783",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Microsoft Power BI project that contains a semantic model. You plan to use Azure DevOps for version control. You need to modify the .gitignore file to prevent the data values from the data sources from being pushed to the repository. Which file should you reference?",
+    "options": [
+     {
+      "value": "A",
+      "text": "unappliedChanges.json"
+     },
+     {
+      "value": "B",
+      "text": "model.bim"
+     },
+     {
+      "value": "C",
+      "text": "cache.abf"
+     },
+     {
+      "value": "D",
+      "text": "localSettings.json"
+     }
+    ],
+    "explanation": "Answer: (D) localSettings.json\nThe text: \"prevent the data values from the data sources from being pushed\" → localSettings.json holds local/credential settings, including data source connection data, and should be git-ignored.\nWhy the others are wrong:\n(A) unappliedChanges.json — tracks unsaved changes, not data values.\n(B) model.bim — the model schema/metadata, which must be versioned.\n(C) cache.abf — Analysis Services cache, not source-controlled.\nRule to remember: In a Power BI Project (.pbip), git-ignore localSettings.json to keep data source values out of the repo."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Microsoft Power BI project that contains a semantic model. You plan to use Azure DevOps for version control. You need to modify the .gitignore file to prevent the data values from the data sources from being pushed to the repository. Which file should you reference?",
+     "accepted": [
+      {
+       "from": "Bl",
+       "to": "BI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (D) localSettings.json The tell: \"prevent the data values from the data sources from being pushed\" → localSettings.json holds local/credential settings, including data source connection data, and should be git-ignored. Why the others are wrong: (A) unappliedChanges.json — tracks unsaved changes, not data values. (B) model.bim — the model schema/metadata, which must be versioned. (C) cache.abf — Analysis Services cache, not source-controlled. Rule to remember: In a Power BI Project (.pbip), git-ignore localSettings.json to keep data source values out of the repo.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "text:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 311,
+   "seconds": 8.3
+  },
+  {
+   "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dbo schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nCREATE PROCEDURE dbo.usp_GetPerson\nAS\n[1]\nSELECT [2] PersonID, FirstName, LastName\nFROM dbo.SignInData\nEND",
+    "options": [
+     {
+      "value": "A",
+      "text": "Blank 1 = \"BEGIN\"; Blank 2 = \"DISTINCT\""
+     },
+     {
+      "value": "B",
+      "text": "Blank 1 = \"BEGIN DISTRIBUTED TRANSACTION\"; Blank 2 = \"TOP (100) PERCENT WITH TIES\""
+     },
+     {
+      "value": "C",
+      "text": "Blank 1 = \"SET\"; Blank 2 = \"GROUP BY\""
+     },
+     {
+      "value": "D",
+      "text": "Blank 1 = \"BEGIN\"; Blank 2 = \"TOP (100) PERCENT WITH TIES\""
+     }
+    ],
+    "explanation": "Answer: Blank 1 = \"BEGIN\"; Blank 2 = \"DISTINCT\"\nThe tell: \"CREATE PROCEDURE dbo.usp_GetPerson AS\" followed by a code block implies the need for a standard procedure body start, while \"deduplicates\" implies selecting unique rows.\nWhy the others are wrong:\nBEGIN DISTRIBUTED TRANSACTION — This is unnecessary because the operation does not involve multiple servers or require distributed transaction management.\nSET — This keyword is used for configuration or variable assignment, not for initiating the logic block inside a stored procedure definition.\nGROUP BY — While this can remove duplicates, it requires an aggregate function and is less direct than DISTINCT when no specific aggregation is requested.\nTOP (100) PERCENT WITH TIES — This option is irrelevant because it limits row counts or handles tie-breaking rather than filtering out duplicate rows entirely.\nRule to remember: Always match the SQL keyword to its syntactic position in a stored procedure definition and select the simplest method for data deduplication when no aggregation is needed."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dbo schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. CREATE PROCEDURE dbo.usp_GetPerson AS [1] SELECT [2] PersonID, FirstName, LastName FROM dbo.SignInData END",
+     "accepted": [
+      {
+       "from": "dho",
+       "to": "dbo",
+       "why": "ocr-word"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 534,
+   "seconds": 12
+  },
+  {
+   "id": "q_da7738242ca2082e4de2bf9d193e5c66",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You are building a Microsoft Fabric solution that will use a Microsoft Power BI semantic model named Model 1 as a data source. Users will ask plain-English questions about sales measures and dimensions in Model 1. You need to ensure that the solution generates answers grounded in Model 1. The solution must be reusable outside a single Power BI report. What should you use?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Copilot in Microsoft Power BI"
+     },
+     {
+      "value": "B",
+      "text": "A Fabric data agent"
+     },
+     {
+      "value": "C",
+      "text": "A Dataflow Gen2"
+     },
+     {
+      "value": "D",
+      "text": "A Fabric pipeline"
+     }
+    ],
+    "explanation": "Answer: (B) A Fabric data agent\nThe tell: \"answers grounded in Model1\" + \"reusable outside a single Power BI report\" → a Fabric data agent answers plain-English questions over a semantic model and is consumable via its API.\nWhy the others are wrong:\n(A) Copilot in Power BI — scoped to the report canvas, not reusable outside it.\n(C) Dataflow Gen2 — moves/transforms data, does not answer questions.\n(D) Fabric pipeline — orchestrates data work, not Q&A.\nRule to remember: For reusable plain-English Q&A over a semantic model, use a Fabric data agent."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You are building a Microsoft Fabric solution that will use a Microsoft Power BI semantic model named Model 1 as a data source. Users will ask plain-English questions about sales measures and dimensions in Model 1. You need to ensure that the solution generates answers grounded in Model 1. The solution must be reusable outside a single Power BI report. What should you use?",
+     "accepted": [
+      {
+       "from": "Bl",
+       "to": "BI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "source",
+       "to": "source.",
+       "why": "punctuation"
+      },
+      {
+       "from": "Questions",
+       "to": "questions",
+       "why": "case"
+      },
+      {
+       "from": "Modell,",
+       "to": "Model 1.",
+       "why": "ocr-char+punct"
+      },
+      {
+       "from": "Modell.",
+       "to": "Model 1.",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Bl report",
+       "to": "BI report.",
+       "why": "ocr-char+punct"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "Copilot in Microsoft Power BI",
+     "accepted": [
+      {
+       "from": "Bl",
+       "to": "BI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 334,
+   "seconds": 8.3
+  },
+  {
+   "id": "q_535adaac30a422b43d7f5228bd0cf479",
+   "families": [
+    "camel",
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You are analyzing customer purchases in a Fabric notebook by using PySpark. You have the following DataFrames: You need to join the DataFrames on the customer_id column. The solution must minimize data shuffling. You write the following code. Which code should you run to populate the results DataFrame?",
+    "options": [
+     {
+      "value": "A",
+      "text": "transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)"
+     },
+     {
+      "value": "B",
+      "text": "transactions.join(customers, transactions.customer_id == customers.customer_id).distinct()"
+     },
+     {
+      "value": "C",
+      "text": "transactions.join(customers, transactions.customer_id == customers.customer_id)"
+     },
+     {
+      "value": "D",
+      "text": "transactions.crossJoin(customers).where(transactions.customer_id == customers.customer_id)"
+     }
+    ],
+    "explanation": "Answer: (A) transactions.join(F.broadcast(customers), transactions.customer_id == customers.customer_id)\nThe tell: \"minimize data shuffling\" → broadcasting the smaller customers DataFrame to every node avoids a shuffle-based join.\nWhy the others are wrong:\n(B) .distinct() — adds an unnecessary dedup pass and does not reduce shuffle.\n(C) plain join — may shuffle data, ignoring the broadcast hint.\n(D) crossJoin — builds a Cartesian product then filters, far more work.\nRule to remember: Use F.broadcast(small_df) in a join to avoid shuffling when one side is small."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You are analyzing customer purchases in a Fabric notebook by using PySpark. You have the following DataFrames: You need to join the DataFrames on the customer_id column. The solution must minimize data shuffling. You write the following code. Which code should you run to populate the results DataFrame?",
+     "accepted": [
+      {
+       "from": "PySpanc",
+       "to": "PySpark.",
+       "why": "ocr-word"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 348,
+   "seconds": 9.1
+  },
+  {
+   "id": "q_0aeab883fecc9d19873ddb4dd8ba1a69",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a warehouse. You use a dataflow to load a new dataset from OneLake to the warehouse. You need to add a Power Query step to identify the maximum values for the numeric columns. Which function should you include in the step?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Table.MaxN"
+     },
+     {
+      "value": "B",
+      "text": "Table.Max"
+     },
+     {
+      "value": "C",
+      "text": "Table.Range"
+     },
+     {
+      "value": "D",
+      "text": "Table.Profile"
+     }
+    ],
+    "explanation": "Answer: (D) Table.Profile\nThe tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step.\nWhy the others are wrong:\n(A) Table.MaxN — returns the top N rows, not per-column maximums.\n(B) Table.Max — returns one column's max value, not all numeric columns.\n(C) Table.Range — returns a slice of rows, not statistics.\nRule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query."
+   },
+   "fields": [
+    {
+     "field": "option:A",
+     "text": "Table.MaxN",
+     "accepted": [
+      {
+       "from": "Table. MaxN",
+       "to": "Table.MaxN",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Table.Max",
+     "accepted": [
+      {
+       "from": "Table. Max",
+       "to": "Table.Max",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:C",
+     "text": "Table.Range",
+     "accepted": [
+      {
+       "from": "Table. Range",
+       "to": "Table.Range",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Table.Profile",
+     "accepted": [
+      {
+       "from": "Table. Profile",
+       "to": "Table.Profile",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (D) Table.Profile The tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step. Why the others are wrong: (A) Table.MaxN — returns the top N rows, not per-column maximums. (B) Table.Max — returns one column's max value, not all numeric columns. (C) Table.Range — returns a slice of rows, not statistics. Rule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
+     "accepted": [
+      {
+       "from": "Table. Profile",
+       "to": "Table.Profile",
+       "why": "spacing"
+      },
+      {
+       "from": "Table. Profile",
+       "to": "Table.Profile",
+       "why": "spacing"
+      },
+      {
+       "from": "Table. Max",
+       "to": "Table.Max",
+       "why": "spacing"
+      },
+      {
+       "from": "Table. Range",
+       "to": "Table.Range",
+       "why": "spacing"
+      },
+      {
+       "from": "Table. Profile",
+       "to": "Table.Profile",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 298,
+   "seconds": 6.9
+  },
+  {
+   "id": "q_ecb3cf1f4877631567be5d58b6d9dfbd",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
+    "options": [
+     {
+      "value": "A",
+      "text": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")"
+     },
+     {
+      "value": "B",
+      "text": "spark.read.format(\"delta\").load(\"Files/ResearchProduct\")"
+     },
+     {
+      "value": "C",
+      "text": "spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\")"
+     },
+     {
+      "value": "D",
+      "text": "external_table('Tables/ResearchProduct')"
+     }
+    ],
+    "explanation": "Answer: (A) spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")\nThe rule: \"All data in lakehouses must be presented as managed tables in Lakehouse explorer\" → the shortcut is exposed as a table, read as lakehouse.table in Spark SQL.\nWhy the others are wrong:\n(B) spark.read.format(\"delta\").load(\"Files/ResearchProduct\") — the Files/ path is for unmanaged files, not the managed-table/shortcut surface.\n(C) spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\") — inserts a nonexistent productline1 schema level.\n(D) external_table('Tables/ResearchProduct') — external_table is a SQL-endpoint function, not notebook Spark SQL, and the path is wrong.\nRule to remember: In a lakehouse, a shortcut appears as a table under the lakehouse and is read as lakehouse.table in Spark SQL."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
+     "accepted": [
+      {
+       "from": "Productlinel?",
+       "to": "Productline1?",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (A) spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\") The tell: \"All data in lakehouses must be presented as managed tables in Lakehouse explorer\" → the shortcut is exposed as a table, read as lakehouse.table in Spark SQL. Why the others are wrong: (B) spark.read.format(\"delta\").load(\"Files/ResearchProduct\") — the Files/ path is for unmanaged files, not the managed-table/shortcut surface. (C) spark.sql(\"SELECT * FROM Lakehouse1.productline1.ResearchProduct\") — inserts a nonexistent productline1 schema level. (D) external_table('Tables/ResearchProduct') — external_table is a SQL-endpoint function, not notebook Spark SQL, and the path is wrong. Rule to remember: In a lakehouse, a shortcut appears as a table under the lakehouse and is read as lakehouse.table in Spark SQL.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "rule:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 367,
+   "seconds": 8.4
+  },
+  {
+   "id": "q_72b3eea4c0170701bac9dd9666d3d7bd",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table with eight columns. You receive new data that contains the same eight columns and two additional columns. You create a Spark DataFrame and assign the DataFrame to a variable named df. The DataFrame contains the new data. You need to add the new data to the Delta table to meet the following requirements:\n* Keep all the existing rows.\n* Ensure that all the new data is added to the table.\nHow should you complete the code? To answer, select the appropriate options in the answer area.\n\n df.write.format(\"delta\").mode( [1] ) \\\n.option( [2] ) \\\n.saveAsTable(\"table\")",
+    "options": [
+     {
+      "value": "A",
+      "text": "[1] = \"overwrite\"; [2] = \"mergeSchema\",\"true\""
+     },
+     {
+      "value": "B",
+      "text": "[1] = \"append\"; [2] = \"mergeSchema\",\"true\""
+     },
+     {
+      "value": "C",
+      "text": "[1] = \"ignore\"; [2] = \"mergeSchema\",\"false\""
+     },
+     {
+      "value": "D",
+      "text": "[1] = \"errorifexists\"; [2] = \"overwriteSchema\",\"true\""
+     }
+    ],
+    "explanation": "Answer: Blank 1 = \"append\"; Blank 2 = \"mergeSchema\",\"true\"\nThe tell: \"Keep all the existing rows\" implies using append mode to preserve data while adding new records, and \"two additional columns\" implies the schema must be updated to include them.\nWhy the others are wrong:\n\"error\" — This mode fails if the table already exists, preventing the addition of new data.\n\"errorifexists\" — This mode fails if the target table exists, which contradicts the requirement to add data to an existing lakehouse.\n\"ignore\" — This mode skips writing when the table exists, meaning no new data would be added.\n\"overwrite\" — This mode replaces all existing rows and columns, violating the requirement to keep existing rows.\n\"mergeSchema\",\"false\" — Setting this to false prevents the table from accepting the two additional columns found in the new data.\n\"overwriteSchema\",\"false\" — This option is invalid for adding new columns because it does not allow schema evolution.\n\"overwriteSchema\",\"true\" — This option replaces the entire schema, which would delete the existing eight columns and violate the requirement to keep existing rows.\nRule to remember: To add new data with extra columns to an existing Delta table, use append mode and set mergeSchema to true."
+   },
+   "fields": [
+    {
+     "field": "explanation",
+     "text": "Answer: Blank 1 = \"append\"; Blank 2 = \"mergeSchema\",\"true\" The tell: \"Keep all the existing rows\" implies using append mode to preserve data while adding new records, and \"two additional columns\" implies the schema must be updated to include them. Why the others are wrong: \"error\" — This mode fails if the table already exists, preventing the addition of new data. \"errorifexists\" — This mode fails if the target table exists, which contradicts the requirement to add data to an existing lakehouse. \"ignore\" — This mode skips writing when the table exists, meaning no new data would be added. \"overwrite\" — This mode replaces all existing rows and columns, violating the requirement to keep existing rows. \"mergeSchema\",\"false\" — Setting this to false prevents the table from accepting the two additional columns found in the new data. \"overwriteSchema\",\"false\" — This option is invalid for adding new columns because it does not allow schema evolution. \"overwriteSchema\",\"true\" — This option replaces the entire schema, which would delete the existing eight columns and violate the requirement to keep existing rows. Rule to remember: To add new data with extra columns to an existing Delta table, use append mode and set mergeSchema to true.",
+     "accepted": [
+      {
+       "from": "\"\"mergeSchema\",\"true\"\"",
+       "to": "\"mergeSchema\",\"true\"",
+       "why": "punctuation"
+      },
+      {
+       "from": "\"\"mergeSchema\",\"false\"\"",
+       "to": "\"mergeSchema\",\"false\"",
+       "why": "punctuation"
+      },
+      {
+       "from": "\"\"overwriteSchema\",\"false\"\"",
+       "to": "\"overwriteSchema\",\"false\"",
+       "why": "punctuation"
+      },
+      {
+       "from": "\"\"overwriteSchema\",\"true\"\"",
+       "to": "\"overwriteSchema\",\"true\"",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 598,
+   "seconds": 15.4
+  },
+  {
+   "id": "q_f2c50cdf134a72ef3afe107782049fad",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric warehouse named Warehouse1 that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\nSELECT [1]\ncompany AS TaxiCompany,\nSUM(passengerCount) AS TotalPassengers,\nSUM(tripDistance) AS TotalDistance\nFROM [Warehouse1].[dbo].[TaxiTrips]\n[2]\n[3] DESC;\n\nNOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "[1] = TOP (3)\n[2] = GROUP BY company\n[3] = ORDER BY TotalDistance"
+     },
+     {
+      "value": "B",
+      "text": "[1] = FETCH NEXT 3 ROWS ONLY\n[2] = GROUP BY TaxiCompany\n[3] = ORDER BY tripDistance"
+     },
+     {
+      "value": "C",
+      "text": "[1] = LIMIT (3)\n[2] = GROUP BY company\n[3] = ORDER BY TotalDistance"
+     },
+     {
+      "value": "D",
+      "text": "[1] = TOP (3)\n[2] = GROUP BY sum(tripDistance)\n[3] = ORDER BY tripDistance"
+     }
+    ],
+    "explanation": "Answer: Blank 1 = \"Top (3)\"; Blank 2 = \"GROUP BY company\"; Blank 3 = \"ORDER BY TotalDistance\"\nThe tell: The requirement to show the top three taxi companies based on total miles implies using the Top N syntax and aggregating distance before sorting. This implies picking the option that orders by the calculated sum of trip distance rather than individual rows or incorrect column names.\nWhy the others are wrong:\n FETCH NEXT 3 ROWS ONLY — This syntax is not valid for selecting top N results in this context without a preceding ORDER BY clause and does not match the required Top N pattern.\n Limit (3) — This is not valid T-SQL syntax for Fabric SQL Warehouse queries, which use TOP or OFFSET/FETCH patterns instead of LIMIT.\n GROUP BY TaxiCompany — The alias defined in the SELECT list is TaxiCompany, but the source column name is company, so grouping by the alias would be incorrect here.\n ORDER BY tripDistance — This orders by the raw column value rather than the aggregated sum required to rank companies by total miles traveled.\n GROUP BY sum(tripDistance) — You cannot use an aggregate function directly in a GROUP BY clause; you must group by the non-aggregated column defining the groups.\nRule to remember: When ranking rows by an aggregate metric, calculate the aggregate in SELECT, then ORDER BY that aggregate expression, and finally apply TOP N or OFFSET/FETCH."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. SELECT [1] company AS TaxiCompany, SUM(passengerCount) AS TotalPassengers, sum(tripDistance) TotalDistance FROM [Warehouse1].[dbo].[TaxiTrips] [2] [3] DESC; NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "sum(passengerCount)",
+       "to": "SUM(passengerCount)",
+       "why": "case"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "Watehousel",
+       "to": "Warehouse1",
+       "why": "rewrite"
+      },
+      {
+       "from": "sum(tripDistance)",
+       "to": "SUM(tripDistance) AS",
+       "why": "rewrite"
+      }
+     ]
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: Blank 1 = \"Top (3)\"; Blank 2 = \"GROUP BY company\"; Blank 3 = \"ORDER BY sum(tripDistance)\" The tell: The requirement to show the top three taxi companies based on total miles implies using the Top N syntax and aggregating distance before sorting. This implies picking the option that orders by the calculated sum of trip distance rather than individual rows or incorrect column names. Why the others are wrong: FETCH NEXT 3 ROWS ONLY — This syntax is not valid for selecting top N results in this context without a preceding ORDER BY clause and does not match the required Top N pattern. Limit (3) — This is not valid T-SQL syntax for Fabric SQL Warehouse queries, which use TOP or OFFSET/FETCH patterns instead of LIMIT. GROUP BY TaxiCompany — The alias defined in the SELECT list is TaxiCompany, but the source column name is company, so grouping by the alias would be incorrect here. ORDER BY tripDistance — This orders by the raw column value rather than the aggregated sum required to rank companies by total miles traveled. GROUP BY sum(tripDistance) — You cannot use an aggregate function directly in a GROUP BY clause; you must group by the non-aggregated column defining the groups. Rule to remember: When ranking rows by an aggregate metric, calculate the aggregate in SELECT, then ORDER BY that aggregate expression, and finally apply TOP N or OFFSET/FETCH.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "sum(tripDistance)\"",
+       "to": "TotalDistance\"",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 639,
+   "seconds": 16.4
+  },
+  {
+   "id": "q_d21380a8f7fd19490f4f236ab07d000a",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1.2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Yes"
+     },
+     {
+      "value": "B",
+      "text": "No"
+     }
+    ],
+    "explanation": "Answer: (A) Yes; (B) No\n\nThe tell: The code specifies column selection, implying only selected columns are read from the CSV file.\nWhy the others are wrong:\n  (A) Spark reads only specified columns — CORRECT\n  (B) Removing partitions reduces execution time — CORRECT\n  (C) Adding inferSchema increases execution time — CORRECT\nRule to remember: Always verify if column selection limits data reading and how schema inference impacts performance."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1.2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "1,2.",
+       "to": "1.2.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (Yes) Yes ; (No) No ; (Yes) Yes The tell: The code specifies column selection, implying only selected columns are read from the CSV file. Why the others are wrong: (A) Spark reads only specified columns — CORRECT (B) Removing partitions reduces execution time — CORRECT (C) Adding inferSchema increases execution time — CORRECT Rule to remember: Always verify if column selection limits data reading and how schema inference impacts performance.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "(Yes) Yes ; (No)",
+       "to": "(A) Yes; (B)",
+       "why": "rewrite"
+      },
+      {
+       "from": "; (Yes) Yes",
+       "to": "",
+       "why": "deleted"
+      }
+     ]
+    }
+   ],
+   "tokens": 267,
+   "seconds": 6.8
+  },
+  {
+   "id": "q_608342f5ec1f69530f6568da275306fc",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You are the administrator of a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables: * Table1: A Delta table created by using a shortcut * Table2: An external table created by using Spark * Table3: A managed table You plan to connect to Lakehouse1 by using its SQL endpoint. What will you be able to do after connecting to Lakehouse1?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Read Table3."
+     },
+     {
+      "value": "B",
+      "text": "Update the data in Table3."
+     },
+     {
+      "value": "C",
+      "text": "Read Table2."
+     },
+     {
+      "value": "D",
+      "text": "Update the data in Table1."
+     }
+    ],
+    "explanation": "Answer: (A) Read Table3.\nThe tell: \"connect to Lakehouse1 by using its SQL endpoint\" → the lakehouse SQL analytics endpoint is read-only and only exposes managed Delta tables.\nWhy the others are wrong:\n(B) Update the data in Table3. — the SQL analytics endpoint is read-only.\n(C) Read Table2. — Spark external (non-Delta) tables aren't exposed through the endpoint.\n(D) Update the data in Table1. — shortcut tables can be read, not written, and the endpoint is read-only.\nRule to remember: Lakehouse SQL endpoint = read-only queries over managed Delta tables (shortcuts readable; Spark external tables invisible)."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You are the administrator of a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables: * Table1: A Delta table created by using a shortcut * Table2: An external table created by using Spark * Table3: A managed table You plan to connect to Lakehouse1 by using its SQL endpoint. What will you be able to do after connecting to Lakehouse1?",
+     "accepted": [
+      {
+       "from": "tables:*",
+       "to": "tables: *",
+       "why": "spacing"
+      },
+      {
+       "from": "shortcut*",
+       "to": "shortcut *",
+       "why": "spacing"
+      },
+      {
+       "from": "Spark*",
+       "to": "Spark *",
+       "why": "spacing"
+      },
+      {
+       "from": "tableYou",
+       "to": "table You",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:A",
+     "text": "Read Table3.",
+     "accepted": [
+      {
+       "from": "ReadTable3.",
+       "to": "Read Table3.",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:B",
+     "text": "Update the data Table3.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "",
+       "to": "in",
+       "why": "added"
+      }
+     ]
+    },
+    {
+     "field": "option:C",
+     "text": "Read Table2.",
+     "accepted": [
+      {
+       "from": "ReadTable2.",
+       "to": "Read Table2.",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 352,
+   "seconds": 9.7
+  },
+  {
+   "id": "q_6ea98077b106b2ec4e77ffb0f94b8810",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You have a Microsoft Power BI semantic model that uses Import mode and a SQL source. The semantic model contains a table named Table1. Table1 contains more than 100 million rows and a datetime column named OrderDate. You discover that refreshing Table1 takes longer than expected. You need to implement incremental refresh for Table1. The solution must ensure that Table1 is refreshed as quickly as possible. Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Option A"
+     },
+     {
+      "value": "B",
+      "text": "Option B"
+     },
+     {
+      "value": "C",
+      "text": "Option C"
+     },
+     {
+      "value": "D",
+      "text": "Option D"
+     }
+    ],
+    "explanation": ""
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Microsoft Power BI semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million rows and a datetime column named OrderDateTimp. You discover that refreshing Table1 takes longer than expected. You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible. Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "B1",
+       "to": "BI",
+       "why": "ocr-char"
+      },
+      {
+       "from": "lows",
+       "to": "rows",
+       "why": "ocr-word"
+      },
+      {
+       "from": "possible",
+       "to": "possible.",
+       "why": "punctuation"
+      },
+      {
+       "from": "area.NOTE:",
+       "to": "area. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "Tablet.",
+       "to": "Table1.",
+       "why": "rewrite"
+      },
+      {
+       "from": "OrderDateTimp.",
+       "to": "OrderDate.",
+       "why": "rewrite"
+      },
+      {
+       "from": "Tablet",
+       "to": "Table1",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 228,
+   "seconds": 6.9
+  },
+  {
+   "id": "q_d01e59366d1990a2df5eaf6e70452970",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehouse1 for a sales dataset. Lakehouse1 will contain the following tables: * Sales: Contains sales transactions * Stores: Contains a unique list of store names and locations * Loyalty: Contains a list of customers and their preferred stores * Customers: Contains a unique list of customer names and addresses * Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehouse1. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.\n\nFact table: [1]\nRelationship: [2]\n\nNOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Fact table: Sales; Relationship: Many-to-one"
+     },
+     {
+      "value": "B",
+      "text": "Fact table: Customers; Relationship: One-to-many"
+     },
+     {
+      "value": "C",
+      "text": "Fact table: Stores; Relationship: Many-to-one"
+     },
+     {
+      "value": "D",
+      "text": "Fact table: Products; Relationship: One-to-many"
+     }
+    ],
+    "explanation": "Answer: Fact table = Sales; relationship = Many-to-one\n\nThe question asks to identify the fact table and the relationship type between the Sales table and the Customers table in a star schema.\n\n1. **Fact Table**: In a star schema, the fact table contains the granular transactional data (measurements). The 'Sales' table contains sales transactions, making it the fact table. Tables like 'Customers', 'Stores', and 'Products' contain descriptive attributes and are dimension tables.\n2. **Relationship Type**: A fact table typically has a one-to-many relationship with dimension tables. Specifically, many rows in the Sales table (facts) can reference a single row in the Customers table (dimension). Therefore, the relationship from the Sales table (fact) to the Customers table (dimension) is Many-to-one.\n\nWhy other options are wrong:\n- Option B suggests 'Customers' is the fact table, which is incorrect as it holds dimension data.\n- Options C and D suggest 'Stores' or 'Products' as the fact table, which is also incorrect.\n- Any option suggesting a One-to-many relationship from Sales to Customers implies one sale per customer (or vice versa in a way that doesn't fit standard star schema cardinality where facts explode), whereas the standard definition is Many (facts) to One (dimension)."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehouse1 for a sales dataset. Lakehouse1 will contain the following tables: * Sales: Contains sales transactions * Stores: Contains a unique list of store names and locations * Loyalty: Contains a list of customers and their preferred stores * Customers: Contains a unique list of customer names and addresses * Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehouse1. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area. Fact table: [1] Relationship: [2] NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "Lakehousel",
+       "to": "Lakehouse1",
+       "why": "ocr-char"
+      },
+      {
+       "from": "Lakehousel",
+       "to": "Lakehouse1",
+       "why": "ocr-char"
+      },
+      {
+       "from": "tables:*",
+       "to": "tables: *",
+       "why": "spacing"
+      },
+      {
+       "from": "transactions*",
+       "to": "transactions *",
+       "why": "spacing"
+      },
+      {
+       "from": "locations*",
+       "to": "locations *",
+       "why": "spacing"
+      },
+      {
+       "from": "stores*",
+       "to": "stores *",
+       "why": "spacing"
+      },
+      {
+       "from": "addresses*",
+       "to": "addresses *",
+       "why": "spacing"
+      },
+      {
+       "from": "Lakehousel.",
+       "to": "Lakehouse1.",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: Fact table = Sales; relationship = Many-to-one The tell: which table holds the transactions, and how it relates to a dimension → the fact table (Sales) joins to a dimension many-to-one (many fact rows to one dimension row). Why the others are wrong: (A) A dimension as the fact table — Stores/Customers describe entities, they do not hold the transactions. (B) One-to-many — the direction is backwards: it is the fact side that is the 'many'. Rule to remember: a star schema puts the transactions in the fact table, and the fact relates to each dimension many-to-one.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell: which",
+       "to": "question asks to identify the fact",
+       "why": "rewrite"
+      },
+      {
+       "from": "holds",
+       "to": "and",
+       "why": "rewrite"
+      },
+      {
+       "from": "transactions,",
+       "to": "relationship type between the Sales table",
+       "why": "rewrite"
+      },
+      {
+       "from": "how it relates to a dimension →",
+       "to": "",
+       "why": "deleted"
+      },
+      {
+       "from": "fact",
+       "to": "Customers",
+       "why": "rewrite"
+      },
+      {
+       "from": "(Sales) joins to",
+       "to": "in",
+       "why": "rewrite"
+      },
+      {
+       "from": "dimension many-to-one (many",
+       "to": "star schema. 1. **Fact Table**: In a star schema, the",
+       "why": "rewrite"
+      },
+      {
+       "from": "rows to one dimension row). Why",
+       "to": "table contains",
+       "why": "rewrite"
+      },
+      {
+       "from": "others",
+       "to": "granular transactional data (measurements). The 'Sales' table contains sales transactions, making it the fact table. Tables like 'Customers', 'Stores', and 'Products' contain descriptive attributes and",
+       "why": "rewrite"
+      },
+      {
+       "from": "wrong: (A)",
+       "to": "dimension tables. 2. **Relationship Type**:",
+       "why": "rewrite"
+      },
+      {
+       "from": "",
+       "to": "fact table typically has a one-to-many relationship with",
+       "why": "added"
+      },
+      {
+       "from": "as",
+       "to": "tables. Specifically, many rows in",
+       "why": "rewrite"
+      },
+      {
+       "from": "fact",
+       "to": "Sales",
+       "why": "rewrite"
+      },
+      {
+       "from": "— Stores/Customers describe entities, they do not hold",
+       "to": "(facts) can reference a single row in",
+       "why": "rewrite"
+      },
+      {
+       "from": "transactions. (B) One-to-many —",
+       "to": "Customers table (dimension). Therefore,",
+       "why": "rewrite"
+      },
+      {
+       "from": "direction",
+       "to": "relationship from the Sales table (fact) to the Customers table (dimension)",
+       "why": "rewrite"
+      },
+      {
+       "from": "backwards: it",
+       "to": "Many-to-one. Why other options are wrong: - Option B suggests 'Customers'",
+       "why": "rewrite"
+      },
+      {
+       "from": "side that",
+       "to": "table, which",
+       "why": "rewrite"
+      },
+      {
+       "from": "",
+       "to": "incorrect as it holds dimension data. - Options C and D suggest 'Stores' or 'Products' as",
+       "why": "added"
+      },
+      {
+       "from": "'many'. Rule",
+       "to": "fact table, which is also incorrect. - Any option suggesting a One-to-many relationship from Sales",
+       "why": "rewrite"
+      },
+      {
+       "from": "remember:",
+       "to": "Customers implies one sale per customer (or vice versa in",
+       "why": "rewrite"
+      },
+      {
+       "from": "",
+       "to": "way that doesn't fit standard",
+       "why": "added"
+      },
+      {
+       "from": "puts the transactions in the fact table, and",
+       "to": "cardinality where facts explode), whereas",
+       "why": "rewrite"
+      },
+      {
+       "from": "fact relates",
+       "to": "standard definition is Many (facts)",
+       "why": "rewrite"
+      },
+      {
+       "from": "each dimension many-to-one.",
+       "to": "One (dimension).",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 590,
+   "seconds": 18.2
+  },
+  {
+   "id": "q_37abe0dc7bb5e978412bae0fdf5e6e85",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.\n\nSELECT e.[WWI Employee ID],\n e.Employee,\n e.[Preferred Name],\n gdr.[WWI Employee ID] AS [Direct Report ID],\n gdr.Employee AS [Direct Report]\nFROM Dimension.Employee AS e\nOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
+    "options": [
+     {
+      "value": "A",
+      "text": "Yes"
+     },
+     {
+      "value": "B",
+      "text": "No"
+     }
+    ],
+    "explanation": "Answer: (No) No ; (No) No ; (Yes) Yes\nThe tell: \"OUTER APPLY requires a table expression\" → implies GetDirectReports must be a table-valued function, not a scalar one.\nWhy the others are wrong:\n  (A) Scalar — CORRECT\n  (B) Table-valued — CORRECT\n  (C) Executes once — CORRECT\nRule to remember: OUTER APPLY processes the right-side expression for every row in the left table."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point. SELECT e.[WWI Employee ID], e.Employee, e.[Preferred Name], gdr.[WWI Employee ID] AS [Direct Report ID], gdr.Employee AS [Direct Report] FROM Dimension.Employee AS e OUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
+     "accepted": [
+      {
+       "from": "e. Employee,",
+       "to": "e.Employee,",
+       "why": "spacing"
+      },
+      {
+       "from": "gdr. Employee",
+       "to": "gdr.Employee",
+       "why": "spacing"
+      },
+      {
+       "from": "Dimension. Employee",
+       "to": "Dimension.Employee",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 295,
+   "seconds": 8.8
+  },
+  {
+   "id": "q_912a541a40e217211bc33357c4633640",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a warehouse named DW1. DW1 contains two tables named Employees and Sales. All users have read access to DW1. You need to implement access controls to meet the following requirements: For the Sales table, ensure that the users can see only the sales data from their respective region. For the Employees table, restrict access to all Personally Identifiable Information (PII). Maintain access to unrestricted data for all the users. What should you use for each table? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+    "options": [
+     {
+      "value": "A",
+      "text": "Item permissions"
+     },
+     {
+      "value": "B",
+      "text": "Workspace permissions"
+     },
+     {
+      "value": "C",
+      "text": "Column-level security"
+     },
+     {
+      "value": "D",
+      "text": "Row-level security (RLS)"
+     }
+    ],
+    "explanation": "Requirement Analysis:\nSales table: Users should only see sales data for their own region. This requires filtering rows based on a condition (e.g., Region = User's Region). The correct feature: Row-level security (RLS).\nEmployees table: Restrict access to Personally Identifiable Information (PII) while allowing access to non-sensitive columns. This requires restricting access to specific columns (such as SSN, phone, address, etc.), but leaving others visible. The correct feature: Column-level security.\nMaintain access to unrestricted data for all users: Both RLS and column-level security allow users to continue accessing non-restricted data.\nWhy Other Options Are Not Correct:\nItem permissions: Control access at the object level (e.g., table or report), not at the row or column level. Too coarse for this requirement.\nWorkspace permissions: Apply at the workspace level, not suitable for table-level data filtering.\nCompleted Answer:\nEmployees: Column-level security\nSales: Row-level security (RLS)\nReferences:\nRow-level security in Microsoft Fabric\nColumn-level security in Microsoft Fabric"
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a warehouse named DW1. DW1 contains two tables named Employees and Sales. All users have read access to DW1. You need to implement access controls to meet the following requirements: For the Sales table, ensure that the users can see only the sales data from their respective region. For the Employees table, restrict access to all Personally Identifiable Information (PII). Maintain access to unrestricted data for all the users. What should you use for each table? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "area.NOTE:",
+       "to": "area. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Requirement AnalysisSales table # Users should only see sales data for their own region. This requires filtering rows based on a condition (e.g., Region = User's Region). The correct feature: Row-level security (RLS). Employees table # Restrict access to Personally Identifiable Information (PII) while allowing access to non-sensitive columns. This requires restricting access to specific columns (such as SSN, phone, address, etc.), but leaving others visible. The correct feature: Column-level security. Maintain access to unrestricted data for all users # Both RLS and column-level security allow users to continue accessing non-restricted data. Why Other Options Are Not Correct: Item permissions: Control access at the object level (e.g., table or report), not at the row or column level. Too coarse for this requirement. Workspace permissions: Apply at the workspace level, not suitable for table-level data filtering. Completed AnswerEmployees # Column-level securitySales # Row-level security (RLS) References: Row-level security in Microsoft Fabric Column-level security in Microsoft Fabric",
+     "accepted": [
+      {
+       "from": "non- sensitive",
+       "to": "non-sensitive",
+       "why": "spacing"
+      },
+      {
+       "from": "CorrectItem",
+       "to": "Correct: Item",
+       "why": "punctuation"
+      },
+      {
+       "from": "(RLS)ReferencesRow-level",
+       "to": "(RLS) References: Row-level",
+       "why": "punctuation"
+      },
+      {
+       "from": "FabricColumn-level",
+       "to": "Fabric Column-level",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "AnalysisSales table #",
+       "to": "Analysis: Sales table:",
+       "why": "rewrite"
+      },
+      {
+       "from": "table #",
+       "to": "table:",
+       "why": "rewrite"
+      },
+      {
+       "from": "users #",
+       "to": "users:",
+       "why": "rewrite"
+      },
+      {
+       "from": "AnswerEmployees #",
+       "to": "Answer: Employees:",
+       "why": "rewrite"
+      },
+      {
+       "from": "securitySales #",
+       "to": "security Sales:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 477,
+   "seconds": 12.8
+  },
+  {
+   "id": "q_6bf91674a8e82ad5ca538a24d6f9b7ac",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\n```\ndf = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\")\ndf2 = [1](\"pickupDate\", df['tpepPickupDateTime'] [2] \\\n[3]\n```",
+    "options": [
+     {
+      "value": "A",
+      "text": "df.withColumn"
+     },
+     {
+      "value": "B",
+      "text": ".cast('date')"
+     },
+     {
+      "value": "C",
+      "text": ".filter(\"fareAmount > 0 AND fareAmount < 100\")"
+     }
+    ],
+    "explanation": "Answer: Blank 1 = \"df.withColumn\"; Blank 2 = \".cast('date')\"; Blank 3 = \".filter(\"fareAmount > 0 AND fareAmount < 100\")\"\nThe tell: \"Add a column named pickupDate that will contain only the date portion of pickupDateTime\" implies using .withColumn to create a new field and .cast('date') to extract the date part from the timestamp.\nWhy the others are wrong:\ndf.columns — This property returns the list of existing column names rather than creating or modifying the DataFrame structure.\ndf.select — While this method can select columns, it does not support adding a new calculated column in the same direct way as .withColumn for this specific transformation pattern.\ndf.withColumnsRenamed — This method is used to rename existing columns, not to add a new column with transformed data.\n.alias('date') — This sets the name of the result but does not change the data type to 'date' or extract just the date portion from the timestamp.\n.cast('pickupDate') — This casts the column to a string named 'pickupDate', which is incorrect because the requirement is to cast the value to a date type, not rename it to that string.\n.getfield('date') — This method retrieves a field from a struct or map and is not used for casting timestamp columns to dates.\n.filter(col(\"fareAmount\").contains(\"1..100\")) — The contains method checks for substring patterns in strings, which is invalid for numeric filtering and incorrect syntax here.\n.when(df.fareAmount > 0 AND fareAmount < 100) — This starts a conditional expression (like for case statements) but does not complete the filter action required to subset the DataFrame rows.\n.where(df.fareAmount.isin([1,100])) — The isin method checks if values match specific items in a list, which would only select rows with fare amounts of 1 or 100, not the entire range between them.\nRule to remember: To add a new calculated column in PySpark, use .withColumn(newName, expression); to cast a data type, append .cast('typeName'); to filter rows by numeric ranges, use .filter(condition)."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. df = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\") df2 = [1](\"pickupDate\", df['tpepPickupDateTime'] [2] \\ [3]",
+     "accepted": [
+      {
+       "from": "NOTE:Each",
+       "to": "NOTE: Each",
+       "why": "spacing"
+      },
+      {
+       "from": "[1](\"pickupDate\",df['tpepPickupDateTime']",
+       "to": "[1](\"pickupDate\", df['tpepPickupDateTime']",
+       "why": "spacing"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "",
+       "to": "```",
+       "why": "added"
+      },
+      {
+       "from": "",
+       "to": "```",
+       "why": "added"
+      }
+     ]
+    }
+   ],
+   "tokens": 778,
+   "seconds": 21.9
+  },
+  {
+   "id": "q_91b508cca82c755e5285432e21ff2204",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You need to design a semantic model for the customer satisfaction report. Which data source authentication method and mode should you use? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
+    "options": [],
+    "explanation": "For the semantic model design required for the customer satisfaction report, the choices for data source authentication method and mode should be made based on security and performance considerations as per the case study provided. Authentication method: The data should be accessed securely, and given that row-level security (RLS) is required for users executing T-SQL queries, you should use an authentication method that supports RLS. Service principal authentication is suitable for automated and secure access to the data, especially when the access needs to be controlled programmatically and is not tied to a specific user's credentials. Mode: The report needs to show data as soon as it is updated in the data store, and it should only contain data from the current and previous year. DirectQuery mode allows for real-time reporting without importing data into the model, thus meeting the need for up-to-date data. It also allows for RLS to be implemented and enforced at the data source level, providing the necessary security measures. Based on these considerations, the selections should be:\nAuthentication method: Service principal authentication\nMode: DirectQuery"
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You need to design a semantic model for the customer satisfaction report. Which data source authentication method and mode should you use? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+     "accepted": [
+      {
+       "from": "area.NOTE:",
+       "to": "area. NOTE:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "For the semantic model design required for the customer satisfaction report, the choices for data source authentication method and mode should be made based on security and performance considerations as per the case study provided. Authentication method: The data should be accessed securely, and given that row-level security (RLS) is required for users executing T-SQL queries, you should use an authentication method that supports RLS. Service principal authentication is suitable for automated and secure access to the data, especially when the access needs to be controlled programmatically and is not tied to a specific user's credentials. Mode: The report needs to show data as soon as it is updated in the data store, and it should only contain data from the current and previous year. DirectQuery mode allows for real-time reporting without importing data into the model, thus meeting the need for up-to-date data. It also allows for RLS to be implemented and enforced at the data source level, providing the necessary security measures. Based on these considerations, the selections should be: Authentication method: Service principal authentication Mode: DirectQuery",
+     "accepted": [
+      {
+       "from": "user ' s",
+       "to": "user's",
+       "why": "spacing"
+      },
+      {
+       "from": "be:Authentication",
+       "to": "be: Authentication",
+       "why": "spacing"
+      },
+      {
+       "from": "authenticationMode:",
+       "to": "authentication Mode:",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 283,
+   "seconds": 22.8
+  },
+  {
+   "id": "q_6f06ea4ef6b03f8c92524cdbe881b985",
+   "families": [
+    "glued_punct",
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSelect d.IsHoliday,\n[1] as MilesPerTrip\nfrom dbo.Trips t\ninner join dbo.Date d on t.dateID = d.DateID\n[2] d.IsHoliday",
+    "options": [
+     {
+      "value": "A",
+      "text": "(sum(t.tripDistance)/count(t.tripID))"
+     },
+     {
+      "value": "B",
+      "text": "(count(t.tripID)/sum(t.tripDistance))"
+     },
+     {
+      "value": "C",
+      "text": "(Sum(t.tripDistance/t.tripID))"
+     },
+     {
+      "value": "D",
+      "text": "order by"
+     },
+     {
+      "value": "E",
+      "text": "where"
+     },
+     {
+      "value": "F",
+      "text": "group by"
+     }
+    ],
+    "explanation": "Answer: Blank 1 = \"(sum(t.tripDistance)/count(t.tripID))\"; Blank 2 = \"group by\"\nThe tell: \"compare the average miles per trip\" implies calculating total distance divided by total trip count, while \"comparison... versus non-statutory holidays\" implies grouping results by holiday status.\nWhy the others are wrong:\n(count(t.tripID)/sum(t.tripDistance)) — This calculates trips per mile instead of miles per trip, which is the inverse of the required metric.\n(Sum(t.tripDistance/t.tripID)) — This incorrectly sums individual trip averages rather than calculating the average of the total distance across all trips in a group.\norder by — This clause sorts results but does not aggregate data into separate rows for holidays and non-holidays as required.\nwhere — This clause filters rows based on conditions but cannot create multiple result sets for different holiday statuses without a GROUP BY clause.\nRule to remember: To calculate an average metric per category, divide the SUM of the numerator column by the COUNT of the denominator column, then use GROUP BY on the categorical column."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. Select d.IsHoliday, [1] as MilesPerTrip from dbo.Trips t inner join dbo.Date d on t.dateID = d.DateID [2] d.IsHoliday",
+     "accepted": [
+      {
+       "from": "dbo. Trips",
+       "to": "dbo.Trips",
+       "why": "spacing"
+      },
+      {
+       "from": "dbo. Date",
+       "to": "dbo.Date",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 530,
+   "seconds": 12.3
+  },
+  {
+   "id": "q_54e403d735ab5bc080e5b0c023da922b",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 uses Pro license mode and contains a semantic model named Model1. You need to ensure that Model1 supports XMLA connections. Which setting should you modify?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Enable Cache for Shortcuts"
+     },
+     {
+      "value": "B",
+      "text": "License mode"
+     },
+     {
+      "value": "C",
+      "text": "Enforce strict access control for all data connection types"
+     },
+     {
+      "value": "D",
+      "text": "Users can edit data models in the Power BI service"
+     }
+    ],
+    "explanation": "Answer: (B) License mode\nThe text: \"Workspace1 uses Pro license mode ... ensure that Model1 supports XMLA connections\" → XMLA read/write requires Fabric (Premium) capacity, so the workspace license mode must change.\nWhy the others are wrong:\n(A) Cache for Shortcuts — a shortcut caching feature, unrelated to XMLA connectivity.\n(C) Strict access control — governs data connection access, not XMLA endpoint availability.\n(D) Edit data models — a service setting that lets users edit models, not enable XMLA.\nRule to remember: XMLA endpoint connectivity is gated by capacity/license mode (Premium/Fabric), not by per-model or access settings."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 uses Pro license mode and contains a semantic model named Model1. You need to ensure that Model1 supports XMLA connections. Which setting should you modify?",
+     "accepted": [
+      {
+       "from": "Modell",
+       "to": "Model1",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "option:D",
+     "text": "Users can edit data models in the Power BI service",
+     "accepted": [
+      {
+       "from": "B1",
+       "to": "BI",
+       "why": "ocr-char"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (B) License mode The tell: \"Workspace1 uses Pro license mode ... ensure that Model1 supports XMLA connections\" → XMLA read/write requires Fabric (Premium) capacity, so the workspace license mode must change. Why the others are wrong: (A) Cache for Shortcuts — a shortcut caching feature, unrelated to XMLA connectivity. (C) Strict access control — governs data connection access, not XMLA endpoint availability. (D) Edit data models — a service setting that lets users edit models, not enable XMLA. Rule to remember: XMLA endpoint connectivity is gated by capacity/license mode (Premium/Fabric), not by per-model or access settings.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "text:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 321,
+   "seconds": 8.6
+  },
+  {
+   "id": "q_9a5c4730fedd17d5f8e3cca80e606cac",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric workspace named Workspace1. Workspace1 contains multiple semantic models, including a model named Model1. Model1 is updated by using an XMLA endpoint. You need to increase the speed of the write operations of the XMLA endpoint. What should you do?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Select Large semantic model storage format for Workspace1."
+     },
+     {
+      "value": "B",
+      "text": "Configure Model1 to use the Direct Lake storage format."
+     },
+     {
+      "value": "C",
+      "text": "Delete any unused semantic models from Workspace1."
+     },
+     {
+      "value": "D",
+      "text": "Delete any unused columns from Model1."
+     }
+    ],
+    "explanation": "When using XMLA endpoints to manage and update semantic models in Microsoft Fabric, the performance of write operations (such as processing, structural changes, or metadata deployments from Tabular Editor) is directly influenced by the storage format and how the model is persisted. Why Option A is Correct: By default, Fabric semantic models use the Small semantic model storage format. To improve write operations performance through XMLA, you must change the workspace setting to use the Large semantic model storage format. The large format uses more efficient storage techniques, supports partitioning, and handles larger models with optimized write capabilities. This setting is applied at the workspace level and impacts all semantic models within that workspace, including Model1. This is explicitly documented in Microsoft's guidance: Large semantic model storage format is required when using XMLA write operations for large or frequently updated models. Why the Other Options Are Incorrect: B) Configure Model1 to use the Direct Lake storage format. Direct Lake mode is designed for query performance (reading data directly from OneLake in delta format without import/duplication). It improves query latency and freshness but does not improve XMLA write operations, which deal with model metadata and structural changes. C) Delete any unused semantic models from Workspace1. Deleting unused semantic models helps manage capacity and storage but does not increase the speed of XMLA endpoint write operations. Workspace storage overhead does not directly impact the write throughput of XMLA operations. D) Delete any unused columns from Model1. Removing unused columns reduces the memory footprint and can improve query performance. However, it does not directly improve the speed of XMLA write operations. The bottleneck in XMLA writes is tied to the storage format, not the model size alone. Summary: To increase the speed of XMLA write operations on semantic models, you must enable the Large semantic model storage format at the workspace level. This setting ensures better handling of writes and metadata operations via the XMLA endpoint.",
+    "references": [
+     "Large models in Power BI and Microsoft Fabric",
+     "Use the XMLA endpoint in Microsoft Fabric",
+     "Manage capacities in Microsoft Fabric"
+    ]
+   },
+   "fields": [
+    {
+     "field": "explanation",
+     "text": "When using XMLA endpoints to manage and update semantic models in Microsoft Fabric, the performance of write operations (such as processing, structural changes, or metadata deployments from Tabular Editor) is directly influenced by the storage format and how the model is persisted. Why Option A is Correct: By default, Fabric semantic models use the Small semantic model storage format. To improve write operations performance through XMLA, you must change the workspace setting to use the Large semantic model storage format. The large format uses more efficient storage techniques, supports partitioning, and handles larger models with optimized write capabilities. This setting is applied at the workspace level and impacts all semantic models within that workspace, including Model1. This is explicitly documented in Microsoft's guidance: Large semantic model storage format is required when using XMLA write operations for large or frequently updated models. Why the Other Options Are Incorrect: B) Configure Model1 to use the Direct Lake storage format. Direct Lake mode is designed for query performance (reading data directly from OneLake in delta format without import/duplication). It improves query latency and freshness but does not improve XMLA write operations, which deal with model metadata and structural updates.C). Delete any unused semantic models from Workspace1. Deleting unused semantic models helps manage capacity and storage but does not increase the speed of XMLA endpoint write operations. Workspace storage overhead does not directly impact the write throughput of XMLA operations. D) Delete any unused columns from Model1. Removing unused columns reduces the memory footprint and can improve query performance. However, it does not directly improve the speed of XMLA write operations. The bottleneck in XMLA writes is tied to the storage format, not the model size alone. Summary: To increase the speed of XMLA write operations on semantic models, you must enable the Large semantic model storage format at the workspace level. This setting ensures better handling of writes and metadata operations via the XMLA endpoint.ReferencesLarge models in Power BI and Microsoft FabricUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft Fabric",
+     "accepted": [
+      {
+       "from": "CorrectBy",
+       "to": "Correct: By",
+       "why": "punctuation"
+      },
+      {
+       "from": "IncorrectB).",
+       "to": "Incorrect: B)",
+       "why": "punctuation"
+      },
+      {
+       "from": "operations.D).",
+       "to": "operations. D)",
+       "why": "punctuation"
+      },
+      {
+       "from": "alone.SummaryTo",
+       "to": "alone. Summary: To",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": [
+      {
+       "from": "updates.C).",
+       "to": "changes. C)",
+       "why": "rewrite"
+      },
+      {
+       "from": "endpoint.ReferencesLarge models in Power BI and Microsoft FabricUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft Fabric",
+       "to": "endpoint.",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 619,
+   "seconds": 20
+  },
+  {
+   "id": "q_d4a2ec35cfc1140611383d92b9a53a2d",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a Fabric tenant. You plan to create a data pipeline named Pipeline1. Pipeline1 will include two activities that will execute in sequence. You need to ensure that a failure of the first activity will NOT block the second activity. Which conditional path should you configure between the first activity and the second activity?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Upon Completion"
+     },
+     {
+      "value": "B",
+      "text": "Upon Success"
+     },
+     {
+      "value": "C",
+      "text": "Upon Skip"
+     },
+     {
+      "value": "D",
+      "text": "Upon Failure"
+     }
+    ],
+    "explanation": "Answer: (A) Upon Completion\nThe tell: \"a failure of the first activity will NOT block the second activity\" → only Upon Completion runs the downstream activity regardless of success or failure.\nWhy the others are wrong:\n(B) Upon Success — runs downstream only if the first succeeds, so a failure blocks it.\n(C) Upon Skip — runs downstream only if the first was skipped, not on failure.\n(D) Upon Failure — runs downstream only if the first fails (opposite of the intent).\nRule to remember: Pipeline conditional paths — Success: only on success; Failure: only on failure; Skip: only on skip; Completion: always."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "You have a Fabric tenant. You plan to create a data pipeline named Pipeline1. Pipeline1 will include two activities that will execute in sequence. You need to ensure that a failure of the first activity will NOT block the second activity. Which conditional path should you configure between the first activity and the second activity?",
+     "accepted": [
+      {
+       "from": "tenantYou",
+       "to": "tenant. You",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 312,
+   "seconds": 9.7
+  },
+  {
+   "id": "q_fdfea99610d37edf65860f8af4bfd95e",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "You have a new Fabric workspace whose notebooks ingest large volumes of data in a write-heavy pipeline. You want the fastest possible write throughput today. What should you do about V-order?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Enable V-order by setting spark.sql.parquet.vorder.default to true."
+     },
+     {
+      "value": "B",
+      "text": "Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time."
+     },
+     {
+      "value": "C",
+      "text": "Create each Delta table with TBLPROPERTIES(\"delta.parquet.vorder.enabled\" = \"true\")."
+     },
+     {
+      "value": "D",
+      "text": "Switch the workspace to the readHeavyforSpark resource profile."
+     }
+    ],
+    "explanation": "Answer: (B) Leave V-order at its default: it is disabled by default in new Fabric workspaces and adds write time.\nThe tell: \"fastest possible write throughput\" in a write-heavy pipeline → V-order is a read optimization that makes writes longer (about 15% on average), and Fabric disables it by default in new workspaces for exactly this reason.\nWhy the others are wrong:\n(A) Setting the session config to true — that turns V-order ON, which is the opposite of what a write-heavy workload wants.\n(C) The table property — it also enables V-order for INSERT/UPDATE/MERGE, adding write time.\n(D) readHeavyforSpark — a read-focused resource profile that enables V-order automatically; it is for read-heavy, not write-heavy, workloads.\nRule to remember: V-order is a write-time Parquet optimization that speeds up reads and slows writes; it is OFF by default in new Fabric workspaces, and you opt in per session, per table property, or per write."
+   },
+   "fields": [],
+   "tokens": 425,
+   "seconds": 15.2
+  },
+  {
+   "id": "q_9386f72f180d6ea686fcb5ce8d83120e",
+   "families": [
+    "camel"
+   ],
+   "proposed": {
+    "stem": "A Lakehouse Delta table in Fabric is queried repeatedly for dashboards and interactive analytics, and reads are slow. You want V-order applied to the files that already exist. What should you do?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Set spark.sql.parquet.vorder.default to true and re-run the dashboard queries."
+     },
+     {
+      "value": "B",
+      "text": "Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order."
+     },
+     {
+      "value": "C",
+      "text": "Set the write option parquet.vorder.enabled to true and re-run the queries."
+     },
+     {
+      "value": "D",
+      "text": "Read the table with the readHeavyforSpark resource profile."
+     }
+    ],
+    "explanation": "Answer: (B) Run OPTIMIZE on the table, because Delta optimization rewrites the files and can apply V-order.\nThe tell: \"the files that already exist\" → session settings and write options only affect FUTURE writes; existing Parquet files keep the layout they were created with, so the files must be rewritten — which is what OPTIMIZE (compaction) does.\nWhy the others are wrong:\n(A) spark.sql.parquet.vorder.default — a session default for new writes; it does not rewrite existing files.\n(C) parquet.vorder.enabled — a per-write option; again only future writes.\n(D) readHeavyforSpark — a resource profile that enables V-order for new writes; it does not reorganize existing files.\nRule to remember: settings and write options change FUTURE writes only; to change an existing Delta table's physical layout you must rewrite it — OPTIMIZE (compaction), which can apply V-order automatically."
+   },
+   "fields": [],
+   "tokens": 403,
+   "seconds": 13.8
+  }
+ ]
+}

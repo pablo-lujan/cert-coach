@@ -2944,7 +2944,7 @@
       "id": 8,
       "md5": "7294734f5c40956ed1827e857e473d2d",
       "examVersion": "examprepper exam 118",
-      "question": "From Power Query Editor, you attempt to execute a query and receive the following error message. Datasource.Error: Could not find file. What are two possible causes of the error? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
+      "question": "From Power Query Editor, you attempt to execute a query and receive the following error message. Datasource. Error: Could not find file. What are two possible causes of the error? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
       "options": [
         {
           "value": "A",
@@ -2973,7 +2973,7 @@
       "correctRaw": "A",
       "interactiveType": null,
       "images": [],
-      "explanation": "So, the correct selections would be: A. You do not have permissions to the file. D. The referenced file was moved to a new location. Other options cause another message: B. If an incorrect privacy level is set for a data source, you might receive an error related to data privacy like: \"Formula.Firewall: Query 'QueryName' references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.\" C. If a file is locked, for example because it is open in another application and that application has locked the file for exclusive access, the error message might be something like: \"DataSource.Error: The process cannot access the file because it is being used by another process.\"",
+      "explanation": "So, the correct selections would be: A. You do not have permissions to the file. D. The referenced file was moved to a new location. Other options cause another message: B. If an incorrect privacy level is set for a data source, you might receive an error related to data privacy like: \"Formula. Firewall: Query 'QueryName' references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.\" C. If a file is locked, for example because it is open in another application and that application has locked the file for exclusive access, the error message might be something like: \"DataSource.Error: The process cannot access the file because it is being used by another process.\"",
       "discussion": [
         {
           "user": "andrewkravchuk97",
@@ -5381,7 +5381,7 @@
       "correctRaw": "",
       "interactiveType": null,
       "images": [],
-      "explanation": "Completely wrong options for answers, and no one gave the result = day number. We can do this in a step: = Table.TransformColumns(#\"Changed Type\",{{\"Date.Entries.menuAmount\", Date.Day, Int64.Type}}) So just click RM - transform - Day - Day = done, and you will get day number and Integer data type in one GO. First block: A) Change datatype. I tried to do that and any manipulation didn't return the date as datetype or day from the error value. B) Parse we don't have it under the column. This is available only for text datatype (we have date datatype) or for xml/json file (under transformation tabe - not a column menu). C) Replace Value - not a Replace Error. The second block either hasn't suitable option.",
+      "explanation": "Completely wrong options for answers, and no one gave the result = day number. We can do this in a step: = Table.TransformColumns(#\"Changed Type\",{{\"Date. Entries.menuAmount\", Date. Day, Int64. Type}}) So just click RM - transform - Day - Day = done, and you will get day number and Integer data type in one GO. First block: A) Change datatype. I tried to do that and any manipulation didn't return the date as datetype or day from the error value. B) Parse we don't have it under the column. This is available only for text datatype (we have date datatype) or for xml/json file (under transformation tabe - not a column menu). C) Replace Value - not a Replace Error. The second block either hasn't suitable option.",
       "discussion": [
         {
           "user": "Pitxunet",
@@ -5859,7 +5859,7 @@
       "correctRaw": "B",
       "interactiveType": null,
       "images": [],
-      "explanation": "1: either Left outer or inner (same results) 2: left outer To fully understand this question, there are a few points: (1) Which to keep and which can be ignored. At the end of the day, we need to analyze the sales so all products need to be kept but unused subcategory and category can be ignored. (2) best performance : according to point1, we keep all products and ignore unused subcategories and categories. If it doesn't mention \"best performance\" and we want to keep all the subcategories and categories( which might be the case in real world cases),we can do full outer join on 3 tables. (3) left outer vs inner in question 1: As \"Every Product has a ProductSubCategory\", Let's say if there are subcategory 1,2,3 in product query and 1,2,3,4 in ProductSubCategory table, either left outer or inner join results in 1,2,3. (4) Let's say we have SubCategory 1,2 and we have Categories Sport,Drinks. SubCategory 1 is under Category Sport but Subcategory 2 is not under any Category. As we need to keep SubCategory 1,2, we need to do a Left outer join. If we keep Category Drinks then it defeats the purpose of \"Best performance\".",
+      "explanation": "1: either Left outer or inner (same results) 2: left outer To fully understand this question, there are a few points: (1) Which to keep and which can be ignored. At the end of the day, we need to analyze the sales so all products need to be kept but unused subcategory and category can be ignored. (2) best performance : according to point1, we keep all products and ignore unused subcategories and categories. If it doesn't mention \"best performance\" and we want to keep all the subcategories and categories( which might be the case in real world cases),we can do full outer join on 3 tables. (3) left outer vs inner in question 1: As \"Every Product has a ProductSubCategory\", Let's say if there are subcategory 1,2,3 in product query and 1,2,3,4 in ProductSubCategory table, either left outer or inner join results in 1,2,3. (4) Let's say we have SubCategory 1,2 and we have Categories Sport, Drinks. SubCategory 1 is under Category Sport but Subcategory 2 is not under any Category. As we need to keep SubCategory 1,2, we need to do a Left outer join. If we keep Category Drinks then it defeats the purpose of \"Best performance\".",
       "discussion": [
         {
           "user": "learnazureportal",
@@ -7629,26 +7629,26 @@
       "id": 38,
       "md5": "ff3fb0bb3a85a85408a59fa992c391be",
       "examVersion": "examprepper exam 118",
-      "question": "You are creating a report in Power BI Desktop. You load a data extract that includes a free text field named coll. You need to analyze the frequency distribution of the string lengths in col1. The solution must not affect the size of the model. What should you do?",
+      "question": "You are creating a report in Power BI Desktop. You load a data extract that includes a free text field named coll. You need to analyze the frequency distribution of the string lengths in coll. The solution must not affect the size of the model. What should you do?",
       "options": [
         {
           "value": "A",
-          "text": "In the report, add a DAX calculated column that calculates the length of col1",
+          "text": "In the report, add a DAX calculated column that calculates the length of coll",
           "images": []
         },
         {
           "value": "B",
-          "text": "In the report, add a DAX function that calculates the average length of col1",
+          "text": "In the report, add a DAX function that calculates the average length of coll",
           "images": []
         },
         {
           "value": "C",
-          "text": "From Power Query Editor, add a column that calculates the length of col1",
+          "text": "From Power Query Editor, add a column that calculates the length of coll",
           "images": []
         },
         {
           "value": "D",
-          "text": "From Power Query Editor, change the distribution for the Column profile to group by length for col1",
+          "text": "From Power Query Editor, change the distribution for the Column profile to group by length for coll",
           "images": []
         }
       ],
@@ -7658,7 +7658,7 @@
       "correctRaw": "D",
       "interactiveType": null,
       "images": [],
-      "explanation": "Answer should be C Adding a column in Power Query Editor will increase the size of the query in the Power BI Desktop file. However, the requirement specified in the question was that the solution should not affect the size of the \"model\", which typically refers to the data model in Power BI. Option D suggests changing the distribution for the column profile to group by length for col1 from the Power Query Editor. However, the \"Column profile\" option is used to display the basic statistics of the data in a column, such as minimum, maximum, average, median, etc. It does not provide a frequency distribution of the string lengths in col1. To get the frequency distribution of the string lengths in col1, we need to group the data by the length of col1 and count the frequency of each group, which can be achieved by adding a column that calculates the length of col1 in the Power Query Editor and then using the \"Group By\" feature in the same. Therefore, option D is not a valid solution to the problem described in the question.",
+      "explanation": "Answer should be C Adding a column in Power Query Editor will increase the size of the query in the Power BI Desktop file. However, the requirement specified in the question was that the solution should not affect the size of the \"model\", which typically refers to the data model in Power BI. Option D suggests changing the distribution for the column profile to group by length for coll from the Power Query Editor. However, the \"Column profile\" option is used to display the basic statistics of the data in a column, such as minimum, maximum, average, median, etc. It does not provide a frequency distribution of the string lengths in coll. To get the frequency distribution of the string lengths in coll, we need to group the data by the length of coll and count the frequency of each group, which can be achieved by adding a column that calculates the length of coll in the Power Query Editor and then using the \"Group By\" feature in the same. Therefore, option D is not a valid solution to the problem described in the question.",
       "discussion": [
         {
           "user": "Muffinshow",
@@ -16688,7 +16688,7 @@
       "id": 90,
       "md5": "f9f806a28b8c0c7b62bcf770458376cd",
       "examVersion": "examprepper exam 118",
-      "question": "You have a Power BI data model that imports data from a Microsoft Excel spreadsheet. You use Power Query to load a query that contains both renamed and custom columns. Later, you attempt to reload the query and receive the following error message. Expression.Error: The column 'Category' of the table wasn't found. What are two possible causes of the error? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
+      "question": "You have a Power BI data model that imports data from a Microsoft Excel spreadsheet. You use Power Query to load a query that contains both renamed and custom columns. Later, you attempt to reload the query and receive the following error message. Expression. Error: The column 'Category' of the table wasn't found. What are two possible causes of the error? Each correct answer presents a complete solution. NOTE: Each correct selection is worth one point.",
       "options": [
         {
           "value": "A",
@@ -18991,7 +18991,7 @@
       "correctRaw": "A,C",
       "interactiveType": null,
       "images": [],
-      "explanation": "Selected Answer: A Problem Recap: A Power BI semantic model with four queries (Query1, Query2, Query3, Query4). Query1 loads customer data and is referenced by the other queries. Data refresh is slow, and you need to improve refresh time while minimizing costs. Key Constraints: avoid additional costs (e.g., Premium or Pro licenses). improve refresh performance without increasing resource usage. Solution: A. Run the Table.Buffer function in Query1. The Table.Buffer function loads the data from Query1 into memory, which can speed up subsequent transformations and queries that reference Query1. This is particularly useful when Query1 is referenced multiple times (e.g., by Query2, Query3, and Query4), as it reduces the need to reload the data from the source. https://learn.microsoft.com/de-de/powerquery-m/table-buffer",
+      "explanation": "Selected Answer: A Problem Recap: A Power BI semantic model with four queries (Query1, Query2, Query3, Query4). Query1 loads customer data and is referenced by the other queries. Data refresh is slow, and you need to improve refresh time while minimizing costs. Key Constraints: avoid additional costs (e.g., Premium or Pro licenses). improve refresh performance without increasing resource usage. Solution: A. Run the Table. Buffer function in Query1. The Table. Buffer function loads the data from Query1 into memory, which can speed up subsequent transformations and queries that reference Query1. This is particularly useful when Query1 is referenced multiple times (e.g., by Query2, Query3, and Query4), as it reduces the need to reload the data from the source. https://learn.microsoft.com/de-de/powerquery-m/table-buffer",
       "discussion": [
         {
           "user": "b92fc92",
@@ -24476,7 +24476,7 @@
       "correctRaw": "B",
       "interactiveType": null,
       "images": [],
-      "explanation": "Correct answers are A & B C is not correct,Editing the interactions of the slicer that is on the same page as the KPI visualization would only affect how that specific slicer interacts with other visuals on that page. It wouldn't prevent the KPI visualization from being affected by slicers or filters on other pages, or by report-level filters. On the other hand, editing the interactions of the KPI visualization itself allows you to control how it responds to all slicers and filters throughout the report, ensuring that it remains unaffected regardless of the filters applied to other visuals. This is why the correct action is to edit the interactions of the KPI visualization, not the slicer.",
+      "explanation": "Correct answers are A & B C is not correct, Editing the interactions of the slicer that is on the same page as the KPI visualization would only affect how that specific slicer interacts with other visuals on that page. It wouldn't prevent the KPI visualization from being affected by slicers or filters on other pages, or by report-level filters. On the other hand, editing the interactions of the KPI visualization itself allows you to control how it responds to all slicers and filters throughout the report, ensuring that it remains unaffected regardless of the filters applied to other visuals. This is why the correct action is to edit the interactions of the KPI visualization, not the slicer.",
       "discussion": [
         {
           "user": "Fer079",
@@ -34206,7 +34206,7 @@
       "correctRaw": "A",
       "interactiveType": null,
       "images": [],
-      "explanation": "Selected Answer: A B. Chat in Microsoft Teams: the chat is not directly tied to the Power BI service. External users may not have access to the chat. Incorrect. C. Alerts: not for communication purposes and do not allow for tagging. Incorrect. D. Subscriptions: used to send snapshots of your dashboards or reports at a scheduled time, not interactive and would not be suitable for tagging administrators.Incorrect. => A is correct.",
+      "explanation": "Selected Answer: A B. Chat in Microsoft Teams: the chat is not directly tied to the Power BI service. External users may not have access to the chat. Incorrect. C. Alerts: not for communication purposes and do not allow for tagging. Incorrect. D. Subscriptions: used to send snapshots of your dashboards or reports at a scheduled time, not interactive and would not be suitable for tagging administrators. Incorrect. => A is correct.",
       "discussion": [
         {
           "user": "Dsbuff",
@@ -35560,7 +35560,7 @@
       "id": 221,
       "md5": "e68ca5610604e4d09e59a8bb25a16fcd",
       "examVersion": "examprepper exam 118",
-      "question": "You use Power BI Desktop to open a PBIX file that contains a Microsoft Excel data source. You attempt to refresh the data and receive the following error message. Expression.Error: The column ‘Cost’ of the table wasn't found. What is a possible cause of the error?",
+      "question": "You use Power BI Desktop to open a PBIX file that contains a Microsoft Excel data source. You attempt to refresh the data and receive the following error message. Expression. Error: The column ‘Cost’ of the table wasn't found. What is a possible cause of the error?",
       "options": [
         {
           "value": "A",

@@ -72,7 +72,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null. You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\nSelect\n    C.CustomerID,\n    C.CustomerName,\n    C.CompanyName,\n    SR.SalesRegion,\n    A.City,\n    A.StateProvince,\n    A.CountryRegion,\n    A.PostalCode\nfrom SalesLT.Customer C\n[1] SalesLT.SalesRegion SR on C.SalesRegionID = SR.SalesRegionID\ninner join [SalesLT].[CustomerAddress] CA on CA.customerid = C.customerid\ninner join [SalesLT].[Address] A on [2]\nwhere CA.AddressType = 'Main Office'",
+    "stem": "You have a Fabric warehouse that contains the following data. The data has the following characteristics:* Each customer is assigned a unique CustomerID value.* Each customer is associated to a single SalesRegion value.* Each customer is associated to a single CustomerAddress value.* The Customer table contains 5 million rows.* All foreign key values are non-null. You need to create a view to denormalize the data into a customer dimension that contains one row per distinct CustomerID value. The solution must minimize query processing time and resources. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\nSelect\n C.CustomerID,\n C.CustomerName,\n C.CompanyName,\n SR.SalesRegion,\n A. City,\n A.StateProvince,\n A.CountryRegion,\n A.PostalCode\nfrom SalesLT.Customer C\n[1] SalesLT.SalesRegion SR on C.SalesRegionID = SR.SalesRegionID\ninner join [SalesLT].[CustomerAddress] CA on CA.customerid = C.customerid\ninner join [SalesLT].[Address] A on [2]\nwhere CA.AddressType = 'Main Office'",
     "options": [],
     "answer": [
       "left outer join",
@@ -173,14 +173,14 @@
     "classification_overridden": false,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine. How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.\nlet\n    Source = Sql.Databases(\n        \"server.database.windows.net\"\n    ),\n    Database = Source{[Name = \"db\"]}[Data],\n    Query = [1]. [2](\n        Database,\n        \"SELECT * FROM customer WHERE country IN ('USA', 'UK')\",\n        null,\n        [ [3] = true]\n    )\nin\n    Query",
+    "stem": "You are creating a dataflow in Fabric to ingest data from an Azure SQL database by using a T-SQL statement. You need to ensure that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine. How should you complete the code? To answer, drag the appropriate values to the correct targets. Each value may be used once, more than once, or not at all. You may need to drag the split bar between panes or scroll to view content.NOTE: Each correct selection is worth one point.\nlet\n Source = Sql. Databases(\n \"server.database.windows.net\"\n ),\n Database = Source{[Name = \"db\"]}[Data],\n Query = [1]. [2](\n Database,\n \"SELECT * FROM customer WHERE country IN ('USA', 'UK')\",\n null,\n [ [3] = true]\n )\nin\n Query",
     "options": [],
     "answer": [
       "Table",
       "NativeQuery",
       "EnableFolding"
     ],
-    "explanation": "Answer: Blank 1 = \"Table\"; Blank 2 = \"NativeQuery\"; Blank 3 = \"EnableFolding\"\n\nThe tell: The phrase \"ensures that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine\" implies that the query must be treated as a native database object and explicitly enabled for folding to push logic back to the source.\nWhy the others are wrong:\nEnableFolding — This option is incorrect for Blank 1 because it controls folding behavior rather than defining the result type of the SQL operation.\nNativeQuery — This option is incorrect for Blank 3 because it defines the query type, not the specific setting required to enable folding transformations.\nOptimize — This choice does not exist as a valid parameter in the Sql.Database function signature for this context.\nRecord — This is used for scalar values or records, not for executing a SELECT statement that returns a table result set.\nStopFolding — This prevents folding and forces execution in Power Query, which contradicts the requirement to process steps on the SQL Server engine.\nValue — This is used for scalar results, not for defining a table-valued query operation.\nTable — This is required here because it tells Power Query that the SQL result should be treated as a table, allowing subsequent folding logic to apply correctly.\nRule to remember: When using Sql.Database in Power Query, use Table for table results, NativeQuery to pass raw SQL, and EnableFolding=true to push transformations to the source database.",
+    "explanation": "Answer: Blank 1 = \"Table\"; Blank 2 = \"NativeQuery\"; Blank 3 = \"EnableFolding\"\n\nThe tell: The phrase \"ensures that any foldable Power Query transformation steps are processed by the Microsoft SQL Server engine\" implies that the query must be treated as a native database object and explicitly enabled for folding to push logic back to the source.\nWhy the others are wrong:\nEnableFolding — This option is incorrect for Blank 1 because it controls folding behavior rather than defining the result type of the SQL operation.\nNativeQuery — This option is incorrect for Blank 3 because it defines the query type, not the specific setting required to enable folding transformations.\nOptimize — This choice does not exist as a valid parameter in the Sql. Database function signature for this context.\nRecord — This is used for scalar values or records, not for executing a SELECT statement that returns a table result set.\nStopFolding — This prevents folding and forces execution in Power Query, which contradicts the requirement to process steps on the SQL Server engine.\nValue — This is used for scalar results, not for defining a table-valued query operation.\nTable — This is required here because it tells Power Query that the SQL result should be treated as a table, allowing subsequent folding logic to apply correctly.\nRule to remember: When using Sql. Database in Power Query, use Table for table results, NativeQuery to pass raw SQL, and EnableFolding=true to push transformations to the source database.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_275_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_276_9cb65f6c51edfe3b.jpg"
@@ -337,7 +337,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement:REFRESH TABLE customerDoes this meet the goal?",
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: REFRESH TABLE customer. Does this meet the goal?",
     "options": [
       {
         "value": "A",
@@ -461,7 +461,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named userl@fabrikam.com.You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named user1@fabrikam.com. You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -1171,7 +1171,7 @@
     "stem": "You have a Fabric workspace named Workspace1. You have three groups named Group1, Group2, and Group3. You need to assign a workspace role to each group. The solution must follow the principle of least privilege and meet the following requirements: Group1 must be able to write data to Workspace1, but be unable to add members to Workspace1. Group2 must be able to configure and maintain the settings of Workspace1. Group3 must be able to write data and add members to Workspace1, but be unable to delete Workspace1. Which workspace role should you assign to each group? To answer, drag the appropriate roles to the correct groups. Each role may",
     "options": [],
     "answer": [],
-    "explanation": "Comprehensive Detailed ExplanationWorkspace Roles in Microsoft Fabric (same as Power BI workspaces):ViewerCan only read/view content.Cannot create or edit.ContributorCan create and write data (datasets, reports, semantic models).Cannot manage permissions or workspace settings.MemberCan create and edit content.Can also add/remove people to the workspace (except Admins).Cannot delete the workspace itself.AdminFull control: can configure settings, add/remove members, and delete the workspace.Step 1: Group1 RequirementsMust be able to write data.Must NOT be able to add members.# Contributor (can write but cannot manage membership).Step 2: Group2 RequirementsMust be able to configure and maintain workspace settings.# Only Admin role allows configuring workspace-level settings.# Admin.Step 3: Group3 RequirementsMust be able to write data.Must be able to add members.Must NOT be able to delete the workspace.# This matches the Member role.",
+    "explanation": "Comprehensive Detailed Explanation Workspace Roles in Microsoft Fabric (same as Power BI workspaces):ViewerCan only read/view content. Cannot create or edit.ContributorCan create and write data (datasets, reports, semantic models). Cannot manage permissions or workspace settings.MemberCan create and edit content. Can also add/remove people to the workspace (except Admins). Cannot delete the workspace itself.AdminFull control: can configure settings, add/remove members, and delete the workspace. Step 1: Group1 RequirementsMust be able to write data. Must NOT be able to add members.# Contributor (can write but cannot manage membership). Step 2: Group2 RequirementsMust be able to configure and maintain workspace settings.# Only Admin role allows configuring workspace-level settings.# Admin. Step 3: Group3 RequirementsMust be able to write data. Must be able to add members. Must NOT be able to delete the workspace.# This matches the Member role.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_172_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_173_9cb65f6c51edfe3b.jpg",
@@ -1316,7 +1316,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Scenario:Workspace1 contains: Pipeline1 and Lakehouse1.A folder named Folder1 is created in Workspace1.Lakehouse1 is moved into Folder1.A deployment pipeline DeployPipeline1 deploys from Workspace1 # Workspace2.Key Behavior:Deployment pipelines in Microsoft Fabric maintain the folder hierarchy of items when deploying between workspaces.If an item (Lakehouse1) is placed in a folder (Folder1), the same folder structure is replicated in the target workspace.Items not placed in the folder (Pipeline1) remain at the root level.Result in Workspace2 after deployment:Pipeline1 remains at the root.Lakehouse1 is placed inside Folder1.",
+    "explanation": "Scenario: Workspace1 contains: Pipeline1 and Lakehouse1.A folder named Folder1 is created in Workspace1. Lakehouse1 is moved into Folder1.A deployment pipeline DeployPipeline1 deploys from Workspace1 # Workspace2. Key Behavior: Deployment pipelines in Microsoft Fabric maintain the folder hierarchy of items when deploying between workspaces. If an item (Lakehouse1) is placed in a folder (Folder1), the same folder structure is replicated in the target workspace. Items not placed in the folder (Pipeline1) remain at the root level. Result in Workspace2 after deployment: Pipeline1 remains at the root. Lakehouse1 is placed inside Folder1.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1358,10 +1358,10 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet. You have a Fabric tenant that contains a workspace named Workspace1. Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer. How should you complete the code? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have an Azure Data Lake Storage Gen2 account named storage1 that contains a Parquet file named sales.parquet. You have a Fabric tenant that contains a workspace named Workspace1. Using a notebook in Workspace1, you need to load the content of the file to the default lakehouse. The solution must ensure that the content will display automatically as a table named Sales in Lakehouse explorer. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
-    "explanation": "Step 1 - Read the Parquet file into a DataFramedf = spark.read.parquet( \" abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet \" ) This correctly loads the Parquet data into Spark.Step 2 - Write into the Lakehouse as a managed tableIf we want the result to be registered as a Lakehouse table and automatically appear in Lakehouse Explorer, we must:Write the data in delta format (because Fabric Lakehouse tables are Delta tables).Save the table under the tables folder, not files.So the correct code is:df.write.mode( \" overwrite \" ).format( \" delta \" ).saveAsTable( \" tables/sales \" ) Final Answer:Format: deltaSaveAsTable Path: tables/salesReferences:Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection:First dropdown # deltaSecond dropdown # tables/sales",
+    "explanation": "Step 1 - Read the Parquet file into a DataFrame: df = spark.read.parquet( \"abfss://fs1@storage1.dfs.core.windows.net/files/sales.parquet\" ) This correctly loads the Parquet data into Spark. Step 2 - Write into the Lakehouse as a managed tableIf we want the result to be registered as a Lakehouse table and automatically appear in Lakehouse Explorer, we must: Write the data in delta format (because Fabric Lakehouse tables are Delta tables). Save the table under the 'tables' folder, not 'files'. So the correct code is: df.write.mode( \"overwrite\" ).format( \"delta\" ).saveAsTable( \"tables/sales\" ) Final Answer: Format: deltaSaveAsTable Path: tables/salesReferences: Lakehouse tables in Microsoft FabricSave DataFrame as Delta Table in Spark# Answer Selection: First dropdown # deltaSecond dropdown # tables/sales",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_258_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_259_9cb65f6c51edfe3b.jpg",
@@ -1421,7 +1421,7 @@
     "stem": "You have a Fabric eventhouse named Eventhousel that contains a table named Weatherdata. A sample of the data in Weatherdata is shown in the following table. You plan to use a KQL queryset to manipulate the data in Eventhouse1. The result set must have the following columns. You need to build the query. Which four KQL statements should you use in sequence? To answer, move the appropriate statements from the list of statements to the answer area and arrange them in the correct order.",
     "options": [],
     "answer": [],
-    "explanation": "Comprehensive Detailed ExplanationStep 1: Understanding the requirementWe need a KQL query that:Reads data from Weatherdata.Orders by Datetime.Calculates Delta_temperature as the difference between the current row and the preceding row.Returns the final columns: Datetime, Lat, Long, Temperature, Delta_temperature.Step 2: Evaluate the provided statementsWeatherdata # Starts the query with the source table.| sort by Datetime asc # Ensures chronological order, required for prev() to work correctly.| extend Delta_temperature = Temperature - prev(Temperature) # Computes difference between the current row and the previous row's temperature.| project Datetime, Lat, Long, Temperature, Delta_temperature # Selects the required output columns.Step 3: Incorrect choices (to avoid)next(Temperature,1) # Would calculate the difference with the next row, not the previous.prev(Temperature,2) # Would skip one row, giving the difference with two rows back, which is not needed.summarize ... by Datetime # Aggregates the data; not required here since we just need row-level differences.Step 4: Final Correct SequenceWeatherdata| sort by Datetime asc| extend Delta_temperature = Temperature - prev(Temperature)| project Datetime, Lat, Long, Temperature, Delta_temperatureReferencesprev() function in KQLextend operator in KQLproject operator in KQL",
+    "explanation": "Comprehensive Detailed ExplanationStep 1: Understanding the requirementWe need a KQL query that: Reads data from Weatherdata. Orders by Datetime. Calculates Delta_temperature as the difference between the current row and the preceding row. Returns the final columns: Datetime, Lat, Long, Temperature, Delta_temperature. Step 2: Evaluate the provided statementsWeatherdata # Starts the query with the source table.| sort by Datetime asc # Ensures chronological order, required for prev() to work correctly.| extend Delta_temperature = Temperature - prev(Temperature) # Computes difference between the current row and the previous row's temperature.| project Datetime, Lat, Long, Temperature, Delta_temperature # Selects the required output columns. Step 3: Incorrect choices (to avoid)next(Temperature,1) # Would calculate the difference with the next row, not the previous.prev(Temperature,2) # Would skip one row, giving the difference with two rows back, which is not needed.summarize ... by Datetime # Aggregates the data; not required here since we just need row-level differences. Step 4: Final Correct SequenceWeatherdata| sort by Datetime asc| extend Delta_temperature = Temperature - prev(Temperature)| project Datetime, Lat, Long, Temperature, Delta_temperatureReferencesprev() function in KQLextend operator in KQLproject operator in KQL",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_304_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_306_9cb65f6c51edfe3b.jpg",
@@ -1480,7 +1480,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a Fabric tenant that contains a lakehouse named Lakehousel. Lakehousel contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement:DESCRIBE DETAIL customerDoes this meet the goal?",
+    "stem": "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution. After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen. You have a Fabric tenant that contains a lakehouse named Lakehousel. Lakehousel contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: DESCRIBE DETAIL customer Does this meet the goal?",
     "options": [
       {
         "value": "A",
@@ -1604,7 +1604,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT OrderID, CustomerID,\n    [1](month, OrderDate) AS PeriodDate,\n    DATENAME([2], OrderDate) AS DayName\nFROM Sales.Orders;",
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Orders. Sales. Orders contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT OrderID, CustomerID,\n [1](month, OrderDate) AS PeriodDate,\n DATENAME([2], OrderDate) AS DayName\nFROM Sales. Orders;",
     "options": [],
     "answer": [
       "DATEFROMPARTS",
@@ -1785,15 +1785,15 @@
     "options": [
       {
         "value": "A",
-        "text": "an Azure Data Factory pipeline that executes a dataflow to retrieve the minimum value of the OrderlD column in the destination lakehouse"
+        "text": "an Azure Data Factory pipeline that executes a dataflow to retrieve the minimum value of the OrderID column in the destination lakehouse"
       },
       {
         "value": "B",
-        "text": "an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the maximum value of the OrderlD column in the destination lakehouse"
+        "text": "an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the maximum value of the OrderID column in the destination lakehouse"
       },
       {
         "value": "C",
-        "text": "an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse"
+        "text": "an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderID column in the destination lakehouse"
       },
       {
         "value": "D",
@@ -1803,7 +1803,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderlD column in the destination lakehouse\nThe tell: \"rows added to the Orders table during refreshes must be minimized\" → an incremental refresh loads only rows above the current maximum OrderID, so retrieve the maximum, and a dataflow (not a stored procedure) works against the lakehouse.\nWhy the others are wrong:\n(A) dataflow, minimum — minimum is the wrong value; you need the maximum already loaded.\n(B) stored procedure, maximum — a stored procedure activity cannot query a lakehouse.\n(D) stored procedure, minimum — wrong value and wrong activity type.\nRule to remember: For incremental loads, fetch the maximum already-loaded key, then load only rows greater than it.",
+    "explanation": "Answer: (C) an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderID column in the destination lakehouse\nThe tell: \"rows added to the Orders table during refreshes must be minimized\" → an incremental refresh loads only rows above the current maximum OrderID, so retrieve the maximum, and a dataflow (not a stored procedure) works against the lakehouse.\nWhy the others are wrong:\n(A) dataflow, minimum — minimum is the wrong value; you need the maximum already loaded.\n(B) stored procedure, maximum — a stored procedure activity cannot query a lakehouse.\n(D) stored procedure, minimum — wrong value and wrong activity type.\nRule to remember: For incremental loads, fetch the maximum already-loaded key, then load only rows greater than it.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -2109,7 +2109,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a takehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement:EXPLAIN TABLE customerDoes this meet the goal?",
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a Delta table named Customer. When you query Customer, you discover that the query is slow to execute. You suspect that maintenance was NOT performed on the table. You need to identify whether maintenance tasks were performed on Customer. Solution: You run the following Spark SQL statement: EXPLAIN TABLE customer. Does this meet the goal?",
     "options": [
       {
         "value": "A",
@@ -2167,7 +2167,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains the following columns:SalesOrderIDProductIDOrderQtyEach row represents one product in a sales order. You have the following T-SQL statement: You need to calculate the percentage of the total order quantity represented by each product in the same sales order. Which clause should you use for < answer Choice > ?",
+    "stem": "You have a Fabric warehouse that contains a table named SalesOrderDetail. SalesOrderDetail contains the following columns: SalesOrderID, ProductID, OrderQty. Each row represents one product in a sales order. You have the following T-SQL statement: You need to calculate the percentage of the total order quantity represented by each product in the same sales order. Which clause should you use for <answer choice>?",
     "options": [
       {
         "value": "A",
@@ -2309,7 +2309,7 @@
     "classification_overridden": true,
     "type": "multi",
     "gradeable": true,
-    "stem": "You need to recommend a solution to prepare the tenant for the PoC. Which two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution.NOTE: Each correct answer is worth one point.",
+    "stem": "You need to recommend a solution to prepare the tenant for the PoC. Which two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution. NOTE: Each correct answer is worth one point.",
     "options": [
       {
         "value": "A",
@@ -2381,7 +2381,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Microsoft Power Bl project that contains a semantic model. You plan to use Azure DevOps for version control. You need to modify the .gitignore file to prevent the data values from the data sources from being pushed to the repository. Which file should you reference?",
+    "stem": "You have a Microsoft Power BI project that contains a semantic model. You plan to use Azure DevOps for version control. You need to modify the .gitignore file to prevent the data values from the data sources from being pushed to the repository. Which file should you reference?",
     "options": [
       {
         "value": "A",
@@ -2521,7 +2521,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a data warehouse that contains the following tables. You have a T-SQL query named Query1 that contains the following statements. How should you complete the query? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nWITH CUSTOMERBASE AS (\n    SELECT [CustomerID]\n    ,[CustomerName]\n    ,[PostalCode]\n    ,[LastUpdated]\n    ,X = [1] OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC)\n    FROM [LakehousePOC].[dbo].[CustomerChanges]\n)\nSELECT CustomerID, CustomerName, PostalCode, LastUpdated\nFROM CUSTOMERBASE\n[2]",
+    "stem": "You have a data warehouse that contains the following tables. You have a T-SQL query named Query1 that contains the following statements. How should you complete the query? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nWITH CUSTOMERBASE AS (\n SELECT [CustomerID]\n ,[CustomerName]\n ,[PostalCode]\n ,[LastUpdated]\n ,X = [1] OVER (PARTITION BY CustomerID ORDER BY LastUpdated DESC)\n FROM [LakehousePOC].[dbo].[CustomerChanges]\n)\nSELECT CustomerID, CustomerName, PostalCode, LastUpdated\nFROM CUSTOMERBASE\n[2]",
     "options": [],
     "answer": [
       "ROW_NUMBER()",
@@ -2766,7 +2766,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.\n\nSELECT ProductID,\n    [1] (ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice,\n    [2] (AgentPrice, WholesalePrice, ListPrice) AS TradePrice\nFROM Sales.Products",
+    "stem": "You have a Fabric warehouse that contains a table named Sales. Products. Sales. Products contains the following columns. You need to write a T-SQL query that will return the following columns. How should you complete the code? To answer, select the appropriate options in the answer area.\n\nSELECT ProductID,\n [1] (ListPrice, WholesalePrice, AgentPrice) AS HighestSellingPrice,\n [2] (AgentPrice, WholesalePrice, ListPrice) AS TradePrice\nFROM Sales. Products",
     "options": [],
     "answer": [
       "GREATEST",
@@ -2875,7 +2875,7 @@
     "classification_overridden": false,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dho schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nCREATE PROCEDURE dbo.usp_GetPerson\nAS\n[1]\nSELECT [2] PersonID, FirstName, LastName\nFROM dbo.SignInData\nEND",
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a lakehouse named I.H1 and a warehouse named DW1. I.H1 contains a table named signindata that is in the dbo schema. You need to create a stored procedure in DW1 that deduplicates the data in the signindata table. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. CREATE PROCEDURE dbo.usp_GetPerson AS [1] SELECT [2] PersonID, FirstName, LastName FROM dbo.SignInData END",
     "options": [],
     "answer": [
       "BEGIN",
@@ -2978,7 +2978,7 @@
     "stem": "You have a Fabric tenant that contains a Microsoft Power Bl report named Report 1. Report1 is slow to render. You suspect that an inefficient DAX query is being executed. You need to identify the slowest DAX query, and then review how long the query spends in the formula engine as compared to the storage engine. Which five actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
     "options": [],
     "answer": [],
-    "explanation": "To identify the slowest DAX query and analyze the time it spends in the formula engine compared to the storage engine, you should perform the following actions in sequence:From Performance analyzer, capture a recording.View the Server Timings tab.Enable Query Timings and Server Timings. Run the query.View the Query Timings tab.Sort the Duration (ms) column in descending order by DAX query time.",
+    "explanation": "To identify the slowest DAX query and analyze the time it spends in the formula engine compared to the storage engine, you should perform the following actions in sequence: From Performance analyzer, capture a recording. View the Server Timings tab. Enable Query Timings and Server Timings. Run the query. View the Query Timings tab. Sort the Duration (ms) column in descending order by DAX query time.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_244_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_245_9cb65f6c51edfe3b.jpg"
@@ -3034,11 +3034,11 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You are building a Microsoft Fabric solution that will use a Microsoft Power Bl semantic model named Model 1 as a data source Users will ask plain-English Questions about sales measures and dimensions in Modell, You need to ensure that the solution generates answers grounded in Modell. The solution must be reusable outside a single Power Bl report What should you use?",
+    "stem": "You are building a Microsoft Fabric solution that will use a Microsoft Power BI semantic model named Model 1 as a data source. Users will ask plain-English questions about sales measures and dimensions in Model 1. You need to ensure that the solution generates answers grounded in Model 1. The solution must be reusable outside a single Power BI report. What should you use?",
     "options": [
       {
         "value": "A",
-        "text": "Copilot in Microsoft Power Bl"
+        "text": "Copilot in Microsoft Power BI"
       },
       {
         "value": "B",
@@ -3164,7 +3164,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You are analyzing customer purchases in a Fabric notebook by using PySpanc You have the following DataFrames: You need to join the DataFrames on the customer_id column. The solution must minimize data shuffling. You write the following code. Which code should you run to populate the results DataFrame?",
+    "stem": "You are analyzing customer purchases in a Fabric notebook by using PySpark. You have the following DataFrames: You need to join the DataFrames on the customer_id column. The solution must minimize data shuffling. You write the following code. Which code should you run to populate the results DataFrame?",
     "options": [
       {
         "value": "A",
@@ -3315,7 +3315,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Table. MaxN"
+        "text": "Table.MaxN"
       },
       {
         "value": "B",
@@ -3333,7 +3333,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Table.Profile\nThe tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step.\nWhy the others are wrong:\n(A) Table.MaxN — returns the top N rows, not per-column maximums.\n(B) Table.Max — returns one column's max value, not all numeric columns.\n(C) Table.Range — returns a slice of rows, not statistics.\nRule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
+    "explanation": "Answer: (D) Table.Profile The tell: \"identify the maximum values for the numeric columns\" → Table.Profile returns per-column statistics (minimum, maximum, average, and more) for a table in one step. Why the others are wrong: (A) Table.MaxN — returns the top N rows, not per-column maximums. (B) Table.Max — returns one column's max value, not all numeric columns. (C) Table.Range — returns a slice of rows, not statistics. Rule to remember: Use Table.Profile to get column statistics (min/max/average) across a table in Power Query.",
     "assets": [],
     "flags": [
       "explanation_noise",
@@ -3733,13 +3733,13 @@
     "classification_overridden": false,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage1. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storage1 in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
+    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storagel. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storagel in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
     "options": [],
     "answer": [
       "abfss",
       "dfs"
     ],
-    "explanation": "Answer: Blank 1 = \"abfss\"; Blank 2 = \"dfs\"\nThe tell: \"create a shortcut to storage1 in Lakehouse1\" implies that the connection must support secure access to Azure Data Lake Storage Gen2 via the abfss protocol and the dfs endpoint for Data Lake File System capabilities.\nWhy the others are wrong:\nabfs — This is the non-secure version of the Azure Blob File System, which does not meet the security requirements for accessing Azure Data Lake Storage Gen2 in a lakehouse context.\nhttps — This protocol is used for general web traffic and is not the specific connection string required for accessing Azure Data Lake Storage Gen2 within a lakehouse.\nblob — This endpoint refers to Azure Blob Storage rather than the Data Lake File System, which is necessary for lakehouse operations on Azure Data Lake Storage Gen2.\nfile — This endpoint refers to local or network file systems and does not correspond to the Azure Data Lake Storage Gen2 interface required here.\nRule to remember: When connecting to Azure Data Lake Storage Gen2 from a Fabric lakehouse, always use the abfss connection string with the dfs endpoint to ensure secure and compatible access.",
+    "explanation": "Answer: Blank 1 = \"abfss\"; Blank 2 = \"dfs\"\nThe tell: \"create a shortcut to storagel in Lakehouse1\" implies that the connection must support secure access to Azure Data Lake Storage Gen2 via the abfss protocol and the dfs endpoint for Data Lake File System capabilities.\nWhy the others are wrong:\nabfs — This is the non-secure version of the Azure Blob File System, which does not meet the security requirements for accessing Azure Data Lake Storage Gen2 in a lakehouse context.\nhttps — This protocol is used for general web traffic and is not the specific connection string required for accessing Azure Data Lake Storage Gen2 within a lakehouse.\nblob — This endpoint refers to Azure Blob Storage rather than the Data Lake File System, which is necessary for lakehouse operations on Azure Data Lake Storage Gen2.\nfile — This endpoint refers to local or network file systems and does not correspond to the Azure Data Lake Storage Gen2 interface required here.\nRule to remember: When connecting to Azure Data Lake Storage Gen2 from a Fabric lakehouse, always use the abfss connection string with the dfs endpoint to ensure secure and compatible access.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_402_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_404_9cb65f6c51edfe3b.jpg",
@@ -4032,7 +4032,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "Which syntax should you use in a notebook to access the Research division data for Productlinel?",
+    "stem": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "options": [
       {
         "value": "A",
@@ -4188,7 +4188,7 @@
       "append",
       "\"mergeSchema\",\"true\""
     ],
-    "explanation": "Answer: Blank 1 = \"append\"; Blank 2 = \"\"mergeSchema\",\"true\"\"\nThe tell: \"Keep all the existing rows\" implies using append mode to preserve data while adding new records, and \"two additional columns\" implies the schema must be updated to include them.\nWhy the others are wrong:\n\"error\" — This mode fails if the table already exists, preventing the addition of new data.\n\"errorifexists\" — This mode fails if the target table exists, which contradicts the requirement to add data to an existing lakehouse.\n\"ignore\" — This mode skips writing when the table exists, meaning no new data would be added.\n\"overwrite\" — This mode replaces all existing rows and columns, violating the requirement to keep existing rows.\n\"\"mergeSchema\",\"false\"\" — Setting this to false prevents the table from accepting the two additional columns found in the new data.\n\"\"overwriteSchema\",\"false\"\" — This option is invalid for adding new columns because it does not allow schema evolution.\n\"\"overwriteSchema\",\"true\"\" — This option replaces the entire schema, which would delete the existing eight columns and violate the requirement to keep existing rows.\nRule to remember: To add new data with extra columns to an existing Delta table, use append mode and set mergeSchema to true.",
+    "explanation": "Answer: Blank 1 = \"append\"; Blank 2 = \"mergeSchema\",\"true\" The tell: \"Keep all the existing rows\" implies using append mode to preserve data while adding new records, and \"two additional columns\" implies the schema must be updated to include them. Why the others are wrong: \"error\" — This mode fails if the table already exists, preventing the addition of new data. \"errorifexists\" — This mode fails if the target table exists, which contradicts the requirement to add data to an existing lakehouse. \"ignore\" — This mode skips writing when the table exists, meaning no new data would be added. \"overwrite\" — This mode replaces all existing rows and columns, violating the requirement to keep existing rows. \"mergeSchema\",\"false\" — Setting this to false prevents the table from accepting the two additional columns found in the new data. \"overwriteSchema\",\"false\" — This option is invalid for adding new columns because it does not allow schema evolution. \"overwriteSchema\",\"true\" — This option replaces the entire schema, which would delete the existing eight columns and violate the requirement to keep existing rows. Rule to remember: To add new data with extra columns to an existing Delta table, use append mode and set mergeSchema to true.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_568_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_569_9cb65f6c51edfe3b.jpg",
@@ -4435,14 +4435,14 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area.\n\nSELECT [1]\ncompany AS TaxiCompany,\nsum(passengerCount) AS TotalPassengers,\nsum(tripDistance) TotalDistance\nFROM [Warehouse1].[dbo].[TaxiTrips]\n[2]\n[3] DESC;\n\nNOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric warehouse named Watehousel that contains a table named TaxiTrips. TaxiTrips contains the following columns. You need to create a query that shows the top three taxi companies based on the total miles traveled. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. SELECT [1] company AS TaxiCompany, SUM(passengerCount) AS TotalPassengers, sum(tripDistance) TotalDistance FROM [Warehouse1].[dbo].[TaxiTrips] [2] [3] DESC; NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [
       "Top (3)",
       "GROUP BY company",
       "ORDER BY sum(tripDistance)"
     ],
-    "explanation": "Answer: Blank 1 = \"Top (3)\"; Blank 2 = \"GROUP BY company\"; Blank 3 = \"ORDER BY sum(tripDistance)\"\nThe tell: The requirement to show the top three taxi companies based on total miles implies using the Top N syntax and aggregating distance before sorting. This implies picking the option that orders by the calculated sum of trip distance rather than individual rows or incorrect column names.\nWhy the others are wrong:\n  FETCH NEXT 3 ROWS ONLY — This syntax is not valid for selecting top N results in this context without a preceding ORDER BY clause and does not match the required Top N pattern.\n  Limit (3) — This is not valid T-SQL syntax for Fabric SQL Warehouse queries, which use TOP or OFFSET/FETCH patterns instead of LIMIT.\n  GROUP BY TaxiCompany — The alias defined in the SELECT list is TaxiCompany, but the source column name is company, so grouping by the alias would be incorrect here.\n  ORDER BY tripDistance — This orders by the raw column value rather than the aggregated sum required to rank companies by total miles traveled.\n  GROUP BY sum(tripDistance) — You cannot use an aggregate function directly in a GROUP BY clause; you must group by the non-aggregated column defining the groups.\nRule to remember: When ranking rows by an aggregate metric, calculate the aggregate in SELECT, then ORDER BY that aggregate expression, and finally apply TOP N or OFFSET/FETCH.",
+    "explanation": "Answer: Blank 1 = \"Top (3)\"; Blank 2 = \"GROUP BY company\"; Blank 3 = \"ORDER BY sum(tripDistance)\"\nThe tell: The requirement to show the top three taxi companies based on total miles implies using the Top N syntax and aggregating distance before sorting. This implies picking the option that orders by the calculated sum of trip distance rather than individual rows or incorrect column names.\nWhy the others are wrong:\n FETCH NEXT 3 ROWS ONLY — This syntax is not valid for selecting top N results in this context without a preceding ORDER BY clause and does not match the required Top N pattern.\n Limit (3) — This is not valid T-SQL syntax for Fabric SQL Warehouse queries, which use TOP or OFFSET/FETCH patterns instead of LIMIT.\n GROUP BY TaxiCompany — The alias defined in the SELECT list is TaxiCompany, but the source column name is company, so grouping by the alias would be incorrect here.\n ORDER BY tripDistance — This orders by the raw column value rather than the aggregated sum required to rank companies by total miles traveled.\n GROUP BY sum(tripDistance) — You cannot use an aggregate function directly in a GROUP BY clause; you must group by the non-aggregated column defining the groups.\nRule to remember: When ranking rows by an aggregate metric, calculate the aggregate in SELECT, then ORDER BY that aggregate expression, and finally apply TOP N or OFFSET/FETCH.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_491_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_493_9cb65f6c51edfe3b.jpg",
@@ -4553,7 +4553,7 @@
     "classification_overridden": true,
     "type": "yes_no_table",
     "gradeable": true,
-    "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1,2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric workspace that uses the default Spark starter pool and runtime version 1.2. You plan to read a CSV file named Sales.raw.csv in a lakehouse, select columns, and save the data as a Delta table to the managed area of the lakehouse. Sales_raw.csv contains 12 columns. You have the following code. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
     "options": [
       {
         "value": "Yes",
@@ -4649,7 +4649,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The command:DESCRIBE DETAIL CustomerReturns metadata about the Delta table, such as format, schema, partitioning, size, number of files, and creation/modification timestamps.However, it does not provide information about whether maintenance tasks (such as OPTIMIZE, VACUUM, or Z-Ordering) were performed on the table.To check maintenance history, you would typically use:DESCRIBE HISTORY Customerwhich shows operations executed on the table (e.g., OPTIMIZE, VACUUM, MERGE).Since DESCRIBE DETAIL does not satisfy the requirement, the solution does not meet the goal.Reference:DESCRIBE DETAIL in Delta LakeDESCRIBE HISTORY in Delta Lake",
+    "explanation": "The command:DESCRIBE DETAIL CustomerReturns metadata about the Delta table, such as format, schema, partitioning, size, number of files, and creation/modification timestamps. However, it does not provide information about whether maintenance tasks (such as OPTIMIZE, VACUUM, or Z-Ordering) were performed on the table. To check maintenance history, you would typically use:DESCRIBE HISTORY Customerwhich shows operations executed on the table (e.g., OPTIMIZE, VACUUM, MERGE). Since DESCRIBE DETAIL does not satisfy the requirement, the solution does not meet the goal. Reference:DESCRIBE DETAIL in Delta LakeDESCRIBE HISTORY in Delta Lake",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_192_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_400_9cb65f6c51edfe3b.jpg"
@@ -4866,11 +4866,11 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You are the administrator of a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables:* Table1: A Delta table created by using a shortcut* Table2: An external table created by using Spark* Table3: A managed tableYou plan to connect to Lakehouse1 by using its SQL endpoint. What will you be able to do after connecting to Lakehouse1?",
+    "stem": "You are the administrator of a Fabric workspace that contains a lakehouse named Lakehouse1. Lakehouse1 contains the following tables: * Table1: A Delta table created by using a shortcut * Table2: An external table created by using Spark * Table3: A managed table You plan to connect to Lakehouse1 by using its SQL endpoint. What will you be able to do after connecting to Lakehouse1?",
     "options": [
       {
         "value": "A",
-        "text": "ReadTable3."
+        "text": "Read Table3."
       },
       {
         "value": "B",
@@ -4878,7 +4878,7 @@
       },
       {
         "value": "C",
-        "text": "ReadTable2."
+        "text": "Read Table2."
       },
       {
         "value": "D",
@@ -4992,7 +4992,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Microsoft Power B1 semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million lows and a datetime column named OrderDateTimp. You discover that refreshing Table1 takes longer than expected. You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Microsoft Power BI semantic model that uses Import mode and a SQL source. The semantic model contains a table named Tablet. Table1 contains more than 100 million rows and a datetime column named OrderDateTimp. You discover that refreshing Table1 takes longer than expected. You need to implement incremental refresh for Table1. The solution must ensure that Tablet is refreshed as quickly as possible. Which two actions should you perform in Power Query Editor? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -5166,7 +5166,7 @@
       "B",
       "D"
     ],
-    "explanation": "Answers: (B) the secret access key; (D) the access key ID\nThe tell: \"create a OneLake shortcut to bucket1\" (Amazon S3) → AWS authentication uses the access-key pair.\nWhy the others are wrong:\n(A) the shared access signature (SAS) token — SAS is for Azure Storage, not S3.\n(C) the access ID — wrong name; AWS calls it the access key ID.\n(E) the certificate thumbprint — not used for S3 shortcut authentication.\nRule to remember: S3 shortcut authentication = AWS access key ID + secret access key.",
+    "explanation": "Answers: (B) the secret access key; (D) the access key ID\nThe tell: \"create a OneLake shortcut to bucketl\" (Amazon S3) → AWS authentication uses the access-key pair.\nWhy the others are wrong:\n(A) the shared access signature (SAS) token — SAS is for Azure Storage, not S3.\n(C) the access ID — wrong name; AWS calls it the access key ID.\n(E) the certificate thumbprint — not used for S3 shortcut authentication.\nRule to remember: S3 shortcut authentication = AWS access key ID + secret access key.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -5211,7 +5211,7 @@
     "classification_overridden": false,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehousel for a sales dataset. Lakehousel will contain the following tables:* Sales: Contains sales transactions* Stores: Contains a unique list of store names and locations* Loyalty: Contains a list of customers and their preferred stores* Customers: Contains a unique list of customer names and addresses* Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehousel. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area.\n\nFact table: [1]\nRelationship: [2]\n\nNOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric workspace that contains a large warehouse. You plan to create a lakehouse named Lakehouse1 for a sales dataset. Lakehouse1 will contain the following tables: * Sales: Contains sales transactions * Stores: Contains a unique list of store names and locations * Loyalty: Contains a list of customers and their preferred stores * Customers: Contains a unique list of customer names and addresses * Products: Contains a unique list of available products and their descriptions You need to configure a star schema for Lakehouse1. Which table should you define as the fact table, and which type of relationship should you configure from the Sales table to the Customers table? To answer, select the appropriate options in the answer area. Fact table: [1] Relationship: [2] NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [
       "Sales",
@@ -5321,7 +5321,7 @@
       "CREATE TABLE dbo.POSCustomers AS SELECT",
       "FROM lakehouse1.dbo.customer"
     ],
-    "explanation": "Answer: Blank 1 = \"CREATE TABLE dbo.POSCustomers AS SELECT\"; Blank 2 = \"FROM lakehouse1.dbo.customer\"\n\nThe tell: The stem requires creating a new table by querying an existing one, which implies using the CREATE TABLE ... AS SELECT syntax to define the structure and populate it with data.\nWhy the others are wrong:\nCREATE TABLE dbo.POSCustomers — This option is incomplete because it lacks the AS SELECT clause required to define the table's contents via a query.\nCREATE TABLE dbo.POSCustomers AS CLONE OF — This syntax is incorrect for copying data from a lakehouse table into a warehouse table in this context.\nFROM dbo.Customer — This option fails to specify the correct database and schema (lakehouse1.dbo) needed to access the source table within the Fabric tenant structure.\nFROM dbo.POSCustomers — This option references the target table being created rather than the source data, which would result in a circular dependency or error.\nRule to remember: When creating a warehouse table from a lakehouse query, always use the fully qualified name (database.schema.table) for the source and the CTAS syntax for the target.",
+    "explanation": "Answer: Blank 1 = \"CREATE TABLE dbo.POSCustomers AS SELECT\"; Blank 2 = \"FROM lakehouse1.dbo.customer\"\n\nThe tell: The stem requires creating a new table by querying an existing one, which implies using the CREATE TABLE ... AS SELECT syntax to define the structure and populate it with data.\nWhy the others are wrong:\nCREATE TABLE dbo.POSCustomers — This option is incomplete because it lacks the AS SELECT clause required to define the table's contents via a query.\nCREATE TABLE dbo.POSCustomers AS CLONE OF — This syntax is incorrect for copying data from a lakehouse table into a warehouse table in this context.\nFROM dbo. Customer — This option fails to specify the correct database and schema (lakehouse1.dbo) needed to access the source table within the Fabric tenant structure.\nFROM dbo.POSCustomers — This option references the target table being created rather than the source data, which would result in a circular dependency or error.\nRule to remember: When creating a warehouse table from a lakehouse query, always use the fully qualified name (database.schema.table) for the source and the CTAS syntax for the target.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_239_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_240_9cb65f6c51edfe3b.jpg",
@@ -5723,7 +5723,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "To prevent new tables added to Lakehouse1 from being automatically added to the default semantic model, you should configure the semantic model settings. There should be an option within the settings of the semantic model to include or exclude new tables by default. By adjusting these settings, you can control the automatic inclusion of new tables.References: The management of semantic models and their settings would be covered under the documentation for the semantic layer or modeling features of the Fabric tenant ' s lakehouse solution.",
+    "explanation": "To prevent new tables added to Lakehouse1 from being automatically added to the default semantic model, you should configure the semantic model settings. There should be an option within the settings of the semantic model to include or exclude new tables by default. By adjusting these settings, you can control the automatic inclusion of new tables. References: The management of semantic models and their settings would be covered under the documentation for the semantic layer or modeling features of the Fabric tenant ' s lakehouse solution.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6238,7 +6238,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "In a Fabric Data Factory pipeline, to execute a stored procedure and make the returned values available for downstream activities, the Lookup activity is used. This activity can retrieve a dataset from a data store and pass it on for further processing. Here's how you would use the Lookup activity in this context:Add a Lookup activity to your pipeline.Configure the Lookup activity to use the stored procedure by providing the necessary SQL statement or stored procedure name.In the settings, specify that the activity should use the stored procedure mode.Once the stored procedure executes, the Lookup activity will capture the results and make them available in the pipeline's memory.Downstream activities can then reference the output of the Lookup activity.References: The functionality and use of Lookup activity within Azure Data Factory is documented in Microsoft's official documentation for Azure Data Factory, under the section for pipeline activities.",
+    "explanation": "In a Fabric Data Factory pipeline, to execute a stored procedure and make the returned values available for downstream activities, the Lookup activity is used. This activity can retrieve a dataset from a data store and pass it on for further processing. Here's how you would use the Lookup activity in this context: Add a Lookup activity to your pipeline. Configure the Lookup activity to use the stored procedure by providing the necessary SQL statement or stored procedure name. In the settings, specify that the activity should use the stored procedure mode. Once the stored procedure executes, the Lookup activity will capture the results and make them available in the pipeline's memory. Downstream activities can then reference the output of the Lookup activity. References: The functionality and use of Lookup activity within Azure Data Factory is documented in Microsoft's official documentation for Azure Data Factory, under the section for pipeline activities.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6280,7 +6280,7 @@
     "classification_overridden": false,
     "type": "yes_no_table",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.\n\nSELECT e.[WWI Employee ID],\n       e.Employee,\n       e.[Preferred Name],\n       gdr.[WWI Employee ID] AS [Direct Report ID],\n       gdr.Employee AS [Direct Report]\nFROM Dimension.Employee AS e\nOUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
+    "stem": "You have a Fabric tenant that contains a warehouse named WH1. You run the following T-SQL query against WH1. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point. SELECT e.[WWI Employee ID], e.Employee, e.[Preferred Name], gdr.[WWI Employee ID] AS [Direct Report ID], gdr.Employee AS [Direct Report] FROM Dimension.Employee AS e OUTER APPLY Dimension.GetDirectReports(e.[Employee Key]) AS gdr;",
     "options": [
       {
         "value": "Yes",
@@ -6362,10 +6362,10 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a warehouse named DW1. DW1 contains two tables named Employees and Sales. All users have read access to DW1. You need to implement access controls to meet the following requirements: For the Sales table, ensure that the users can see only the sales data from their respective region. For the Employees table, restrict access to all Personally Identifiable Information (PII). Maintain access to unrestricted data for all the users. What should you use for each table? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 contains a warehouse named DW1. DW1 contains two tables named Employees and Sales. All users have read access to DW1. You need to implement access controls to meet the following requirements: For the Sales table, ensure that the users can see only the sales data from their respective region. For the Employees table, restrict access to all Personally Identifiable Information (PII). Maintain access to unrestricted data for all the users. What should you use for each table? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
-    "explanation": "Requirement AnalysisSales table # Users should only see sales data for their own region.This requires filtering rows based on a condition (e.g., Region = User's Region).The correct feature: Row-level security (RLS).Employees table # Restrict access to Personally Identifiable Information (PII) while allowing access to non- sensitive columns.This requires restricting access to specific columns (such as SSN, phone, address, etc.), but leaving others visible.The correct feature: Column-level security.Maintain access to unrestricted data for all users # Both RLS and column-level security allow users to continue accessing non-restricted data.Why Other Options Are Not CorrectItem permissions: Control access at the object level (e.g., table or report), not at the row or column level. Too coarse for this requirement.Workspace permissions: Apply at the workspace level, not suitable for table-level data filtering.Completed AnswerEmployees # Column-level securitySales # Row-level security (RLS)ReferencesRow-level security in Microsoft FabricColumn-level security in Microsoft Fabric",
+    "explanation": "Requirement AnalysisSales table # Users should only see sales data for their own region. This requires filtering rows based on a condition (e.g., Region = User's Region). The correct feature: Row-level security (RLS). Employees table # Restrict access to Personally Identifiable Information (PII) while allowing access to non-sensitive columns. This requires restricting access to specific columns (such as SSN, phone, address, etc.), but leaving others visible. The correct feature: Column-level security. Maintain access to unrestricted data for all users # Both RLS and column-level security allow users to continue accessing non-restricted data. Why Other Options Are Not Correct: Item permissions: Control access at the object level (e.g., table or report), not at the row or column level. Too coarse for this requirement. Workspace permissions: Apply at the workspace level, not suitable for table-level data filtering. Completed AnswerEmployees # Column-level securitySales # Row-level security (RLS) References: Row-level security in Microsoft Fabric Column-level security in Microsoft Fabric",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_291_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_293_9cb65f6c51edfe3b.jpg",
@@ -6422,7 +6422,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE:Each correct selection is worth one point.\n\ndf = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\")\ndf2 = [1](\"pickupDate\",df['tpepPickupDateTime'] [2] \\\n[3]",
+    "stem": "You have a Fabric tenant that contains a lakehouse named Lakehouse1. Lakehouse1 contains a table named Nyctaxi_raw. Nyctaxi_raw contains the following columns. You create a Fabric notebook and attach it to lakehouse1. You need to use PySpark code to transform the data. The solution must meet the following requirements: * Add a column named pickupDate that will contain only the date portion of pickupDateTime. * Filter the DataFrame to include only rows where fareAmount is a positive number that is less than 100. How should you complete the code? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. df = spark.read.format(\"delta\").load(\"Tables/nyctaxi_raw\") df2 = [1](\"pickupDate\", df['tpepPickupDateTime'] [2] \\ [3]",
     "options": [],
     "answer": [
       "df.withColumn",
@@ -6552,10 +6552,10 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You need to design a semantic model for the customer satisfaction report. Which data source authentication method and mode should you use? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You need to design a semantic model for the customer satisfaction report. Which data source authentication method and mode should you use? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
-    "explanation": "For the semantic model design required for the customer satisfaction report, the choices for data source authentication method and mode should be made based on security and performance considerations as per the case study provided.Authentication method: The data should be accessed securely, and given that row-level security (RLS) is required for users executing T-SQL queries, you should use an authentication method that supports RLS.Service principal authentication is suitable for automated and secure access to the data, especially when the access needs to be controlled programmatically and is not tied to a specific user ' s credentials.Mode: The report needs to show data as soon as it is updated in the data store, and it should only contain data from the current and previous year. DirectQuery mode allows for real-time reporting without importing data into the model, thus meeting the need for up-to-date data. It also allows for RLS to be implemented and enforced at the data source level, providing the necessary security measures.Based on these considerations, the selections should be:Authentication method: Service principal authenticationMode: DirectQuery",
+    "explanation": "For the semantic model design required for the customer satisfaction report, the choices for data source authentication method and mode should be made based on security and performance considerations as per the case study provided. Authentication method: The data should be accessed securely, and given that row-level security (RLS) is required for users executing T-SQL queries, you should use an authentication method that supports RLS. Service principal authentication is suitable for automated and secure access to the data, especially when the access needs to be controlled programmatically and is not tied to a specific user's credentials. Mode: The report needs to show data as soon as it is updated in the data store, and it should only contain data from the current and previous year. DirectQuery mode allows for real-time reporting without importing data into the model, thus meeting the need for up-to-date data. It also allows for RLS to be implemented and enforced at the data source level, providing the necessary security measures. Based on these considerations, the selections should be: Authentication method: Service principal authentication Mode: DirectQuery",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_25_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_26_9cb65f6c51edfe3b.jpg",
@@ -7003,7 +7003,7 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSelect d.IsHoliday,\n[1] as MilesPerTrip\nfrom dbo.Trips t\ninner join dbo.Date d on t.dateID = d.DateID\n[2] d.IsHoliday",
+    "stem": "You have a Fabric warehouse that contains two tables named DimDate and Trips. DimDate contains the following fields. Trips contains the following fields. You need to compare the average miles per trip for statutory holidays versus non-statutory holidays. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point. Select d.IsHoliday, [1] as MilesPerTrip from dbo.Trips t inner join dbo.Date d on t.dateID = d.DateID [2] d.IsHoliday",
     "options": [],
     "answer": [
       "(sum(t.tripDistance)/count(t.tripID))",
@@ -7105,7 +7105,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 uses Pro license mode and contains a semantic model named Model1. You need to ensure that Modell supports XMLA connections. Which setting should you modify?",
+    "stem": "You have a Fabric tenant that contains a workspace named Workspace1. Workspace1 uses Pro license mode and contains a semantic model named Model1. You need to ensure that Model1 supports XMLA connections. Which setting should you modify?",
     "options": [
       {
         "value": "A",
@@ -7121,7 +7121,7 @@
       },
       {
         "value": "D",
-        "text": "Users can edit data models in the Power B1 service"
+        "text": "Users can edit data models in the Power BI service"
       }
     ],
     "answer": [
@@ -7193,7 +7193,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "When using XMLA endpoints to manage and update semantic models in Microsoft Fabric, the performance of write operations (such as processing, structural changes, or metadata deployments from Tabular Editor) is directly influenced by the storage format and how the model is persisted.Why Option A is CorrectBy default, Fabric semantic models use the Small semantic model storage format.To improve write operations performance through XMLA, you must change the workspace setting to use the Large semantic model storage format.The large format uses more efficient storage techniques, supports partitioning, and handles larger models with optimized write capabilities.This setting is applied at the workspace level and impacts all semantic models within that workspace, including Model1.This is explicitly documented in Microsoft's guidance: Large semantic model storage format is required when using XMLA write operations for large or frequently updated models.Why the Other Options Are IncorrectB). Configure Model1 to use the Direct Lake storage format.Direct Lake mode is designed for query performance (reading data directly from OneLake in delta format without import/duplication).It improves query latency and freshness but does not improve XMLA write operations, which deal with model metadata and structural updates.C). Delete any unused semantic models from Workspace1.Deleting unused semantic models helps manage capacity and storage but does not increase the speed of XMLA endpoint write operations.Workspace storage overhead does not directly impact the write throughput of XMLA operations.D). Delete any unused columns from Model1.Removing unused columns reduces the memory footprint and can improve query performance.However, it does not directly improve the speed of XMLA write operations. The bottleneck in XMLA writes is tied to the storage format, not the model size alone.SummaryTo increase the speed of XMLA write operations on semantic models, you must enable the Large semantic model storage format at the workspace level. This setting ensures better handling of writes and metadata operations via the XMLA endpoint.ReferencesLarge models in Power BI and Microsoft FabricUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft Fabric",
+    "explanation": "When using XMLA endpoints to manage and update semantic models in Microsoft Fabric, the performance of write operations (such as processing, structural changes, or metadata deployments from Tabular Editor) is directly influenced by the storage format and how the model is persisted. Why Option A is Correct: By default, Fabric semantic models use the Small semantic model storage format. To improve write operations performance through XMLA, you must change the workspace setting to use the Large semantic model storage format. The large format uses more efficient storage techniques, supports partitioning, and handles larger models with optimized write capabilities. This setting is applied at the workspace level and impacts all semantic models within that workspace, including Model1. This is explicitly documented in Microsoft's guidance: Large semantic model storage format is required when using XMLA write operations for large or frequently updated models. Why the Other Options Are Incorrect: B) Configure Model1 to use the Direct Lake storage format. Direct Lake mode is designed for query performance (reading data directly from OneLake in delta format without import/duplication). It improves query latency and freshness but does not improve XMLA write operations, which deal with model metadata and structural updates.C). Delete any unused semantic models from Workspace1. Deleting unused semantic models helps manage capacity and storage but does not increase the speed of XMLA endpoint write operations. Workspace storage overhead does not directly impact the write throughput of XMLA operations. D) Delete any unused columns from Model1. Removing unused columns reduces the memory footprint and can improve query performance. However, it does not directly improve the speed of XMLA write operations. The bottleneck in XMLA writes is tied to the storage format, not the model size alone. Summary: To increase the speed of XMLA write operations on semantic models, you must enable the Large semantic model storage format at the workspace level. This setting ensures better handling of writes and metadata operations via the XMLA endpoint.ReferencesLarge models in Power BI and Microsoft FabricUse the XMLA endpoint in Microsoft FabricManage capacities in Microsoft Fabric",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -7346,13 +7346,13 @@
     "classification_overridden": true,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT [1](SO.ModifiedDate) AS OrderDate,\nP.Name AS ProductName,\nSUM(SO.OrderQty) AS OrderQty\nFROM [dbo].[SalesOrderDetail] SO\nINNER JOIN [dbo].[Product] P\nON P.ProductID = SO.ProductID\nGROUP BY\n[2]\nORDER BY OrderDate",
+    "stem": "You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns. You need to summarize order quantities by year and product. The solution must include the yearly sum of order quantities for all the products in each row. How should you complete the T-SQL statement? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nSELECT [1](SO.ModifiedDate) AS OrderDate,\nP. Name AS ProductName,\nSUM(SO.OrderQty) AS OrderQty\nFROM [dbo].[SalesOrderDetail] SO\nINNER JOIN [dbo].[Product] P\nON P.ProductID = SO.ProductID\nGROUP BY\n[2]\nORDER BY OrderDate",
     "options": [],
     "answer": [
       "YEAR",
       "ROLLUP(YEAR(SO.ModifiedDate), P.Name)"
     ],
-    "explanation": "Answer: Blank 1 = \"YEAR\"; Blank 2 = \"ROLLUP(YEAR(SO.ModifiedDate), P.Name)\"\nThe tell: \"summarize order quantities by year and product\" implies extracting the year component from the date column for grouping, while \"yearly sum of order quantities for all the products in each row\" implies a hierarchical aggregation that includes subtotals per year without grand totals.\nWhy the others are wrong:\n  CAST — This function converts data types but does not extract the year value needed for the specific grouping logic required by the question.\n  CONVERT — Similar to CAST, this changes data types and does not inherently provide the year extraction functionality needed for the date column.\n  CUBE(YEAR(SO.ModifiedDate), P.Name) — This generates all possible combinations including product subtotals and a grand total across all years, which exceeds the requirement of only needing yearly totals per row.\n  GROUPING SETS ((YEAR(SO.ModifiedDate), P.Name), (YEAR(SO.ModifiedDate))) — While this could produce the result, it requires explicitly listing multiple sets and is less direct than ROLLUP for this specific hierarchical pattern.\n  YEAR(SO.ModifiedDate), P.Name — This syntax is invalid because a comma-separated list of expressions cannot be used directly in the GROUP BY clause without an aggregation function wrapper like ROLLUP or CUBE.\nRule to remember: Use ROLLUP when you need subtotals for each dimension level and the grand total for the highest level, whereas CUBE generates all possible combinations including cross-dimension subtotals.",
+    "explanation": "Answer: Blank 1 = \"YEAR\"; Blank 2 = \"ROLLUP(YEAR(SO.ModifiedDate), P. Name)\"\nThe tell: \"summarize order quantities by year and product\" implies extracting the year component from the date column for grouping, while \"yearly sum of order quantities for all the products in each row\" implies a hierarchical aggregation that includes subtotals per year without grand totals.\nWhy the others are wrong:\n  CAST — This function converts data types but does not extract the year value needed for the specific grouping logic required by the question.\n  CONVERT — Similar to CAST, this changes data types and does not inherently provide the year extraction functionality needed for the date column.\n  CUBE(YEAR(SO.ModifiedDate), P. Name) — This generates all possible combinations including product subtotals and a grand total across all years, which exceeds the requirement of only needing yearly totals per row.\n  GROUPING SETS ((YEAR(SO.ModifiedDate), P. Name), (YEAR(SO.ModifiedDate))) — While this could produce the result, it requires explicitly listing multiple sets and is less direct than ROLLUP for this specific hierarchical pattern.\n  YEAR(SO.ModifiedDate), P. Name — This syntax is invalid because a comma-separated list of expressions cannot be used directly in the GROUP BY clause without an aggregation function wrapper like ROLLUP or CUBE.\nRule to remember: Use ROLLUP when you need subtotals for each dimension level and the grand total for the highest level, whereas CUBE generates all possible combinations including cross-dimension subtotals.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_91_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_93_9cb65f6c51edfe3b.jpg",
@@ -7662,7 +7662,7 @@
       "A",
       "D"
     ],
-    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\nThe tell: \"finance department users can create and edit items ... securely access storage1 ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\nWhy the others are wrong:\n(B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n(C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
+    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\nThe tell: \"finance department users can create and edit items ... securely access storagel ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\nWhy the others are wrong:\n(B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n(C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -7707,7 +7707,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenantYou plan to create a data pipeline named Pipeline1. Pipeline1 will include two activities that will execute in sequence. You need to ensure that a failure of the first activity will NOT block the second activity. Which conditional path should you configure between the first activity and the second activity?",
+    "stem": "You have a Fabric tenant. You plan to create a data pipeline named Pipeline1. Pipeline1 will include two activities that will execute in sequence. You need to ensure that a failure of the first activity will NOT block the second activity. Which conditional path should you configure between the first activity and the second activity?",
     "options": [
       {
         "value": "A",

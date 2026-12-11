@@ -68,7 +68,15 @@ export function splitSentenceBoundaries(s) {
   // `.`/`?`/`!` before a new sentence
   // The preceding character may be UPPERCASE too: `SQL.Which` ends an acronym.
   // `AWS.S3` / `U.S.A` still survive because what FOLLOWS must be `Upper+lower`.
-  text = text.replace(/([A-Za-z0-9)\]])[.!?](?=[A-Z][a-z])/g, (m) => `${m} `);
+  text = text.replace(/([A-Za-z0-9)\]])[.!?](?=[A-Z][a-z])/g, (m, _at, offset, full) => {
+    // An identifier, not a sentence: `CodeDeployDefault.OneAtATime` carries an
+    // internal capital in the second half and an internal capital in the first.
+    const nextWord = (full.slice(offset + m.length).match(/^[A-Za-z]+/) || [''])[0];
+    if (/[A-Z]/.test(nextWord.slice(1))) return m;
+    const prevWord = (full.slice(0, offset + 1).match(/[A-Za-z0-9_]+$/) || [''])[0];
+    if (/[a-z][A-Z]/.test(prevWord)) return m;
+    return `${m} `;
+  });
   // `:`/`,`/`;` glued to the next sentence (`following:In`, `Policy:Which`).
   // Deliberately narrow: the word must be a plain capitalised word with no
   // internal capitals and not a file extension. That protects the things this

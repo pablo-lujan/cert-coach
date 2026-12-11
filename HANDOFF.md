@@ -6,7 +6,7 @@
 - The binding rules live in **`AGENTS.md`** ("Non-negotiables"). This file links to them instead of copying them.
 - The folder-by-folder architecture audit lives in **`docs/ARCHITECTURE_AUDIT.md`**.
 
-Last verified: **2026-11-25** · **8 workspaces**, all `validate` PASS · **199 unit tests** ·
+Last verified: **2026-12-11** · **8 workspaces**, all `validate` PASS · **259 unit tests** ·
 steward 0 regressions (76 accepted) · `npm run audit` REVIEW OK · 8 coach exports built ·
 `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\10_projects\certs` (moved 2026-11-16 from `C:\palujan\files\projects\10_projects\cert-coach`).
@@ -207,7 +207,34 @@ node engine/tools/dump-repair/repair_sql_text.mjs <dump.json> [--dry]   # fused 
 node engine/tools/dump-repair/stabilize_ids.mjs <dump.json>             # content-hash ids (stable overrides)
 node engine/tools/dump-repair/recompute_community_keys.mjs <dump.json>  # re-derive examprepper keys from stored comments
 node engine/tools/dump-repair/salvage_examprepper.mjs <dump.json>       # repair a pre-v10 crawl (stem cut, threads)
+node engine/tools/dump-repair/repair_scan_text.mjs <CERT> [--apply]     # PDF-scan damage: deterministic half
+node engine/tools/dump-repair/msi_repair_scan.mjs <CERT> --propose [--limit N]  # …the MSI model half
+node engine/tools/dump-repair/msi_repair_scan.mjs <CERT> --apply <proposals.json>
+node engine/tools/dump-repair/apply_manual_repairs.mjs <CERT> [--apply] # PDF-scan damage: the hand half (origen: ai)
 ```
+
+**Scan-damage repair (2026-12-10, log 200; hand half 2026-12-11, log 201).** A PDF-digitised dump
+arrives with spaces lost between words, sentence stops missing and characters misread (`I` for `1`,
+`NL B` for `NLB`). `repair_scan_text` applies the deterministic rules to the bank **and** to the raw
+dumps it was built from; `msi_repair_scan` sends what is left to `qwen3.5:9b-64k` on the MSI and keeps
+only the edits that a scanner could physically have made — spacing, punctuation, case, OCR character
+confusion, or a word the corpus spells this way far more often. A paraphrase, an added clause or a
+pluralisation is refused and the original words stand; every accepted and refused edit is written to
+`<CERT>/SCAN_REPAIRS.json`. It never reads or writes an answer key.
+
+What the judge refuses is edited **by hand**, one exact substring at a time, from
+`<CERT>/MANUAL_REPAIRS.json` (`{ id, field, from, to, why }`): `apply_manual_repairs` applies each
+entry to its own field, replays the safe text into the raw dumps, and writes the list into
+`SCAN_REPAIRS.json` with `origen: "ai"` and its state in the bank. It is idempotent (a second run
+reports *already in place*) and refuses an ambiguous `from`. A dictionary-only resolver that proposed
+the nearest corpus word was tried as a stage 2 and **deleted on measurement** — 230 proposals, mostly
+wrong in ways that change meaning (`redelivery→delivery`, `unreplicated→replicated`, `fibre→five`);
+do not resurrect it.
+
+A residue count is **not** a damage count. The detectors flag legitimate identifiers
+(`CodeDeployDefault.OneAtATime`, `Target.FailedHealthChecks`, `costCenter`, `enableDnsSupport`,
+`waitForTaskToken`, `Aurora.Overview`) and joins across fields, so read the 14 remaining SAP-C03 items
+as the detector's false positives, not as work.
 
 `npm run reset -- <CERT> --apply` clears attempts (dry run without `--apply`, backs up first).
 `npm run index` regenerates `docs/SCRIPTS.md` — steward fails if it is stale.

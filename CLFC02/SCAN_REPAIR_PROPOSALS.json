@@ -1,0 +1,482 @@
+{
+ "cert": "CLFC02",
+ "model": "qwen3.5:9b-64k",
+ "msi": "http://100.113.248.17:11434",
+ "created_at": "2026-12-11T01:30:16.158Z",
+ "items": [
+  {
+   "id": "q_f9861abd20c8f4e5a102b5841d410882",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company plans to use an Amazon Snowball Edge device to transfer files to the AWS Cloud. Which activities related to a Snowball device are available to the company at no cost?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Use of the Snowball Edge appliance for a 10-day period"
+     },
+     {
+      "value": "B",
+      "text": "The transfer of data out of Amazon S3 and to the Snowball Edge appliance"
+     },
+     {
+      "value": "C",
+      "text": "The transfer of data from the Snowball Edge appliance into Amazon S3"
+     },
+     {
+      "value": "D",
+      "text": "Daily use of the Snowball Edge appliance after 10 days"
+     }
+    ],
+    "explanation": "Answer: (A) Use of the Snowball Edge appliance for a 10-day period\n\nThe text: \"available to the company at no cost\" → the flat service fee per job already includes the first days of on-site use of the device (currently 15 days), so a 10-day use sits inside the included window and adds nothing to the bill.\n\nWhy the others are wrong:\n  (B) Data out of S3 — data transfer out of S3 is billed per GB by Region, so an export job is charged.\n  (C) Import transfer — closest distractor: the import itself carries no per-GB transfer fee, but S3 PUT requests and S3 storage are still billed, so it is not a clean no-cost item; the included appliance days are.\n  (D) Days after 10 — every day beyond the included on-site window is charged at the per-day fee for that Region.\n\nRule to remember: Snowball bills one service fee that already covers a fixed number of on-site days. Extra money goes only to days beyond that window, return shipping, and data transfer out of S3."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company plans to use an Amazon Snowball Edge device la transfer files to the AWS Cloud. Which activities related in a Snowball device are available to the company at no cost?",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "la",
+       "to": "to",
+       "why": "rewrite"
+      },
+      {
+       "from": "in",
+       "to": "to",
+       "why": "rewrite"
+      }
+     ]
+    },
+    {
+     "field": "option:B",
+     "text": "The transfer of data out of Amazon S3 and to the Snowball Edge appliance",
+     "accepted": [
+      {
+       "from": "10",
+       "to": "to",
+       "why": "ocr-word"
+      }
+     ],
+     "rejected": []
+    },
+    {
+     "field": "explanation",
+     "text": "Answer: (A) Use of the Snowball Edge appliance for a 10-day period The tell: \"available to the company at no cost\" → the flat service fee per job already includes the first days of on-site use of the device (currently 15 days), so a 10-day use sits inside the included window and adds nothing to the bill. Why the others are wrong: (B) Data out of S3 — data transfer out of S3 is billed per GB by Region, so an export job is charged. (C) Import transfer — closest distractor: the import itself carries no per-GB transfer fee, but S3 PUT requests and S3 storage are still billed, so it is not a clean no-cost item; the included appliance days are. (D) Days after 10 — every day beyond the included on-site window is charged at the per-day fee for that Region. Rule to remember: Snowball bills one service fee that already covers a fixed number of on-site days. Extra money goes only to days beyond that window, return shipping, and data transfer out of S3.",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "text:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 442,
+   "seconds": 7.8
+  },
+  {
+   "id": "q_61a5fdfe2ab715e00de3f560f6dfdb8c",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "What is AWS responsible for according to the AWS shared responsibility model? (Select TWO.)",
+    "options": [
+     {
+      "value": "A",
+      "text": "Client-side data encryption"
+     },
+     {
+      "value": "B",
+      "text": "Amazon EC2 guest operating systems"
+     },
+     {
+      "value": "C",
+      "text": "The compute infrastructure"
+     },
+     {
+      "value": "D",
+      "text": "Availability Zones"
+     },
+     {
+      "value": "E",
+      "text": "Customer data"
+     }
+    ],
+    "explanation": "Answers: (C) The compute infrastructure; (D) Availability Zones\n\nThe question asks: \"What is AWS responsible for according to the AWS shared responsibility model?\" → AWS owns security OF the cloud: the physical and virtual infrastructure, from facilities and hardware up through the virtualization layer, plus the global infrastructure that AZs provide.\n\nWhy the others are wrong:\n  (A) Client-side encryption — encryption done on the customer's side is the customer's task.\n  (B) EC2 guest OS — the customer patches and hardens the guest operating system of an EC2 instance.\n  (E) Customer data — the customer always retains ownership and control of their data.\n\nRule to remember: AWS = security OF the cloud (facilities, hardware, compute/storage/network infrastructure, Availability Zones). Customer = security IN the cloud (data, guest OS, encryption choices, IAM)."
+   },
+   "fields": [
+    {
+     "field": "explanation",
+     "text": "Answers: (C) The compute infrastructure; (D) Availability Zones The tell: \"What is AWS responsible for according to the AWS shared responsibility model?\" → AWS owns security OF the cloud: the physical and virtual infrastructure, from facilities and hardware up through the virtualization layer, plus the global infrastructure that AZs provide. Why the others are wrong: (A) Client-side encryption — encryption done on the customer's side is the customer's task. (B) EC2 guest OS — the customer patches and hardens the guest operating system of an EC2 instance. (E) Customer data — the customer always retains ownership and control of their data. Rule to remember: AWS = security OF the cloud (facilities, hardware, compute/storage/network infrastructure, Availability Zones). Customer = security IN the cloud (data, guest OS, encryption choices, IAM).",
+     "accepted": [],
+     "rejected": [
+      {
+       "from": "tell:",
+       "to": "question asks:",
+       "why": "rewrite"
+      }
+     ]
+    }
+   ],
+   "tokens": 349,
+   "seconds": 4.3
+  },
+  {
+   "id": "q_357d48cdcbd908a3f088e506ad06ef80",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "Which AWS feature provides a no-cost platform for AWS users to join community groups, ask questions, find answers, and read community-generated articles about best practices?",
+    "options": [
+     {
+      "value": "A",
+      "text": "AWS Knowledge Center"
+     },
+     {
+      "value": "B",
+      "text": "AWS re:Post"
+     },
+     {
+      "value": "C",
+      "text": "AWS 10"
+     },
+     {
+      "value": "D",
+      "text": "AWS Enterprise Support"
+     }
+    ],
+    "explanation": "Answer: (B) AWS re:Post\n\nThe tell: \"no-cost platform... join community groups, ask questions, find answers, and read community-generated articles\" → the peer community Q and A site is AWS re:Post.\n\nWhy the others are wrong:\n  (A) AWS Knowledge Center — curated AWS-written articles and FAQs for common issues; not a community where members post and answer.\n  (C) AWS 10 — not a community or Q and A product, so it provides no groups, answers or articles.\n  (D) AWS Enterprise Support — a paid support plan with a technical account manager, not a free community forum.\n\nRule to remember: free peer discussion = re:Post; AWS-authored troubleshooting answers = Knowledge Center; paid human support with response targets = the Support plans."
+   },
+   "fields": [],
+   "tokens": 323,
+   "seconds": 4
+  },
+  {
+   "id": "q_3dd910f8dd051f06dcad4f754eaf4815",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "Which of the following is a cloud benefit that AWS offers to its users?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The ability to configure AWS data center hypervisors"
+     },
+     {
+      "value": "B",
+      "text": "The ability to purchase hardware in advance of increased traffic"
+     },
+     {
+      "value": "C",
+      "text": "The ability to deploy to AWS on a global scale"
+     },
+     {
+      "value": "D",
+      "text": "Compliance audits for user IT environments"
+     }
+    ],
+    "explanation": "Answer: (C) The ability to deploy to AWS on a global scale\n\nThe tell: \"a cloud benefit that AWS offers to its users\" → reach is the customer-facing benefit: Regions, Availability Zones, and edge locations let you place workloads near users worldwide.\n\nWhy the others are wrong:\n  (A) Configure data center hypervisors — customers never touch the hypervisor; AWS operates it.\n  (B) Purchase hardware in advance — that is the on-premises model the cloud removes.\n  (D) Compliance audits for user IT environments — you still own your own compliance; AWS only provides its own audit reports.\n\nRule to remember: cloud benefits are things the customer gains, so any option describing an AWS internal task or an on-premises obligation is wrong."
+   },
+   "fields": [],
+   "tokens": 326,
+   "seconds": 4.1
+  },
+  {
+   "id": "q_115fb894fa6f610ab3c24ebc06cd9c02",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company has a client that uses an Amazon RDS database. The client requests information about operating system-level upgrades on the AWS resources that host the RDS database. The company employs a third-party provider to monitor the RDS database. Who is responsible for upgrading the operating systems for Amazon RDS under the AWS shared responsibility model?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The client"
+     },
+     {
+      "value": "B",
+      "text": "The company"
+     },
+     {
+      "value": "C",
+      "text": "AWS"
+     },
+     {
+      "value": "D",
+      "text": "The third-party provider"
+     }
+    ],
+    "explanation": "Answer: (C) AWS\n\nThe tell: \"operating system-level upgrades\" on an \"Amazon RDS\" database -> RDS is a managed service, so AWS owns the OS and database engine patching of the underlying infrastructure.\n\nWhy the others are wrong:\n  (A) The client - owns the schema, the data, the database users, and the access rules inside the database, but not the OS beneath it.\n  (B) The company - owns the application and its data, and does not patch the OS of a managed RDS host.\n  (D) The third-party provider - monitoring is not patching, and hiring an outside monitor never transfers AWS's own platform obligations.\n\nRule to remember: managed services such as RDS or DynamoDB put OS and engine patching on AWS; on EC2 (IaaS) you patch the guest OS yourself."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company has a client that uses an Amazon RDS database. The client requests information about operating system-level upgrades on the AWS resources that host the RDS database. The company employs a third-party provider to monitor the RDS database. Who is responsible for upgrading the operating systems for Amazon RDS under the AWS shared responsibility model?",
+     "accepted": [
+      {
+       "from": "Information",
+       "to": "information",
+       "why": "case"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 367,
+   "seconds": 4.6
+  },
+  {
+   "id": "q_4938edd85aeee99a2b9e3d38d9aa39ff",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "Which task requires the use of AWS account root user credentials?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The deletion of IAM users"
+     },
+     {
+      "value": "B",
+      "text": "The change to a different AWS Support plan"
+     },
+     {
+      "value": "C",
+      "text": "The creation of an organization in AWS Organizations"
+     },
+     {
+      "value": "D",
+      "text": "The deletion of Amazon EC2 instances"
+     }
+    ],
+    "explanation": "Answer: (C) The creation of an organization in AWS Organizations\n\nThe tell: \"requires the use of AWS account root user credentials\" → an action on the account itself, the highest level of ownership, rather than on a resource inside it.\n\nWhy the others are wrong:\n  (A) Deleting IAM users — an IAM administrator can, it is an ordinary API action.\n  (B) Support plan change — CORRECT too in older AWS task lists, which named changing a support plan, so the item is dated.\n  (D) Deleting EC2 instances — an ordinary IAM permission.\n\nRule to remember: Root user for account-level ownership actions, IAM users and roles for everything inside the account."
+   },
+   "fields": [],
+   "tokens": 296,
+   "seconds": 3.7
+  },
+  {
+   "id": "q_7466a894c9b4c5e2bab41ef8d8b8c3c6",
+   "families": [
+    "glued_punct"
+   ],
+   "proposed": {
+    "stem": "Where can AWS users review answers to frequently asked questions about security in the AWS Cloud?",
+    "options": [
+     {
+      "value": "A",
+      "text": "AWS Trusted Advisor"
+     },
+     {
+      "value": "B",
+      "text": "AWS Knowledge Center"
+     },
+     {
+      "value": "C",
+      "text": "AWS Support Center"
+     },
+     {
+      "value": "D",
+      "text": "AWS Artifact"
+     }
+    ],
+    "explanation": "Answer: (B) AWS Knowledge Center\n\nThe tell: \"review answers to frequently asked questions about security\" → a self-service library of FAQ and how-to articles, which is the Knowledge Center (now published through AWS re:Post).\n\nWhy the others are wrong:\n  (A) AWS Trusted Advisor — automated checks and recommendations on your own account; it answers no general FAQ.\n  (C) AWS Support Center — where you open, track, and reply to support cases with AWS.\n  (D) AWS Artifact — downloads AWS compliance reports and agreements such as SOC, ISO, and PCI.\n\nRule to remember: AWS's own reports = Artifact, questions about your account's best practice = Trusted Advisor, general how-to answers = Knowledge Center."
+   },
+   "fields": [],
+   "tokens": 293,
+   "seconds": 3.7
+  },
+  {
+   "id": "q_33475f891d2f339ee8021ceb877c2476",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "Which factors affect costs in the AWS Cloud? (Select TWO.)",
+    "options": [
+     {
+      "value": "A",
+      "text": "The number of unused AWS Lambda functions"
+     },
+     {
+      "value": "B",
+      "text": "The number of configured Amazon S3 buckets"
+     },
+     {
+      "value": "C",
+      "text": "Inbound data transfers without acceleration"
+     },
+     {
+      "value": "D",
+      "text": "Outbound data transfers without acceleration"
+     },
+     {
+      "value": "E",
+      "text": "Compute resources that are currently in use"
+     }
+    ],
+    "explanation": "Answers: (D) Outbound data transfers without acceleration; (E) Compute resources that are currently in use\n\nThe tell: \"Which factors affect costs in the AWS Cloud\" → AWS bills what you consume: capacity while it runs and bytes that leave AWS.\n\nWhy the others are wrong:\n  (A) Unused Lambda functions — Lambda charges per request and per duration, so an idle function that is never invoked costs nothing.\n  (B) Number of S3 buckets — S3 bills stored bytes, requests, retrievals, and transfer, not how many buckets exist.\n  (C) Inbound data transfers — data transferred into AWS is generally free; the charge appears on the way out.\n\nRule to remember: inbound is free and outbound is billed, and idle resources cost nothing until they run."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "Which factors affect costs in the AWS Cloud? (Select TWO.)",
+     "accepted": [
+      {
+       "from": "Cloud?(Select",
+       "to": "Cloud? (Select",
+       "why": "spacing"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 345,
+   "seconds": 4.3
+  },
+  {
+   "id": "q_5e9419ce5cfed658f2d798f4ccbee445",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "Which of the following is a benefit of operating in the AWS Cloud?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The ability to migrate on-premises network devices to the AWS Cloud"
+     },
+     {
+      "value": "B",
+      "text": "The ability to expand compute, storage, and memory when needed"
+     },
+     {
+      "value": "C",
+      "text": "The ability to host custom hardware in the AWS Cloud"
+     },
+     {
+      "value": "D",
+      "text": "The ability to customize the underlying hypervisor layer for Amazon EC2"
+     }
+    ],
+    "explanation": "Answer: (B) The ability to expand compute, storage, and memory when needed\n\nThe tell: \"expand compute, storage, and memory when needed\" → capacity follows demand instead of being fixed at purchase, which is the elasticity benefit of the cloud.\n\nWhy the others are wrong:\n  (A) Migrating network devices — AWS rents you virtual capacity; it does not take over your on-premises routers and switches, so this is not a cloud benefit.\n  (C) Hosting custom hardware — you cannot ship your own servers into an AWS data center; you consume AWS-managed hardware.\n  (D) Customizing the hypervisor — the hypervisor and virtualization layer are AWS-managed and not exposed to customers.\n\nRule to remember: cloud benefits are trade capital expense for variable expense, economies of scale, stop guessing capacity, speed and agility, stop spending on data centers, go global in minutes; you never own or configure the hardware or hypervisor."
+   },
+   "fields": [],
+   "tokens": 374,
+   "seconds": 4.7
+  },
+  {
+   "id": "q_3d740e52ae9e21d54662eb3b72e8da93",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company wants to use the latest technologies and wants to minimize its capital investment. Instead of upgrading on-premises infrastructure, the company wants to move to the AWS Cloud. Which AWS Cloud benefit does this scenario describe?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Increased speed to market"
+     },
+     {
+      "value": "B",
+      "text": "The trade of infrastructure expenses for operating expenses"
+     },
+     {
+      "value": "C",
+      "text": "Massive economies of scale"
+     },
+     {
+      "value": "D",
+      "text": "The ability to go global in minutes"
+     }
+    ],
+    "explanation": "Answer: (B) The trade of infrastructure expenses for operating expenses\n\nThe tell: \"minimize its capital investment\" and \"instead of upgrading on-premises infrastructure\" → stop buying servers up front and pay only for what is consumed, turning capital expense into variable operating expense.\n\nWhy the others are wrong:\n  (A) Increased speed to market — a time-to-deliver benefit; nothing in the stem mentions getting to market faster.\n  (C) Massive economies of scale — explains why AWS prices are low because of its aggregate volume, not how the company stops buying hardware.\n  (D) Going global in minutes — the reach benefit of deploying in multiple Regions, which the stem does not ask for.\n\nRule to remember: avoid a large upfront purchase = trade capital expense for variable expense; the other benefits describe speed, reach, or AWS's own pricing power."
+   },
+   "fields": [],
+   "tokens": 358,
+   "seconds": 4.5
+  },
+  {
+   "id": "q_9d4e535a434ed629601715d6180275c2",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "Which benefit does Amazon Rekognition provide?",
+    "options": [
+     {
+      "value": "A",
+      "text": "The ability to place watermarks on images"
+     },
+     {
+      "value": "B",
+      "text": "The ability to detect objects that appear in pictures"
+     },
+     {
+      "value": "C",
+      "text": "The ability to resize millions of images automatically"
+     },
+     {
+      "value": "D",
+      "text": "The ability to bid on object detection jobs"
+     }
+    ],
+    "explanation": "Answer: (B) The ability to detect objects that appear in pictures\n\nThe tell: \"detect objects that appear in pictures\" → deep learning computer vision that labels what is in an image, such as people, animals, text, and scenes.\n\nWhy the others are wrong:\n  (A) Placing watermarks — an image editing task that Amazon Rekognition does not perform.\n  (C) Resizing millions of images — bulk image transformation is not a Rekognition capability; it analyses images rather than editing them.\n  (D) Bidding on detection jobs — there is no bidding market for analysis jobs; bidding belongs to Spot capacity for compute.\n\nRule to remember: Rekognition labels and analyses images and video (objects, faces, text, moderation content); it never edits, crops, or resizes media."
+   },
+   "fields": [],
+   "tokens": 320,
+   "seconds": 4
+  },
+  {
+   "id": "q_d9c1c1749eb5bd22d51d9f48af1b8aa8",
+   "families": [
+    "missing_stop"
+   ],
+   "proposed": {
+    "stem": "A company needs a fully managed file server that natively supports Microsoft workloads and file systems. The file server must also support the SMB protocol. Which AWS service should the company use to meet these requirements?",
+    "options": [
+     {
+      "value": "A",
+      "text": "Amazon Elastic File System (Amazon EFS)"
+     },
+     {
+      "value": "B",
+      "text": "Amazon FSx for Lustre"
+     },
+     {
+      "value": "C",
+      "text": "Amazon FSx for Windows File Server"
+     },
+     {
+      "value": "D",
+      "text": "Amazon Elastic Block Store (Amazon EBS)"
+     }
+    ],
+    "explanation": "Answer: (C) Amazon FSx for Windows File Server\n\nThe tell: \"natively supports Microsoft workloads\" plus \"SMB protocol\" → a managed Windows file server speaking SMB with Active Directory integration.\n\nWhy the others are wrong:\n  (A) Amazon EFS — Linux file system over NFS; it does not speak SMB.\n  (B) Amazon FSx for Lustre — parallel file system for high performance computing, not Microsoft file shares.\n  (D) Amazon EBS — block volumes for a single instance, not a shared file server with a protocol.\n\nRule to remember: SMB and Windows = FSx for Windows File Server; NFS and Linux = EFS; HPC scratch = FSx for Lustre."
+   },
+   "fields": [
+    {
+     "field": "stem",
+     "text": "A company needs a fully managed file server that natively supports Microsoft workloads and file systems. The file server must also support the SMB protocol. Which AWS service should the company use to meet these requirements?",
+     "accepted": [
+      {
+       "from": "systems",
+       "to": "systems.",
+       "why": "punctuation"
+      }
+     ],
+     "rejected": []
+    }
+   ],
+   "tokens": 333,
+   "seconds": 4.2
+  }
+ ]
+}

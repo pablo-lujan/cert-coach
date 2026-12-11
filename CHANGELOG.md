@@ -1887,3 +1887,68 @@ The Spanish is a **machine draft**, and the page says so in its own footer. Noth
 `dag.json` or `theory.md` was touched: a translation can change wording, never an answer.
 
 Files: `SAPC03/i18n/es.json` (new), `CHANGELOG.md`. The two HTML builds stay out of git, as always.
+
+### 201. **Scan-damage repair closed: the hand half exists, stage 2 is deleted, five workspaces read clean** (2026-12-11)
+
+The SAP-C03 repair started on 2026-12-10 (log 200) stopped one step short: a second deterministic
+stage that swapped an unknown token for its nearest corpus word, a dozen refusals the judge would not
+take, and four workspaces nobody had run the pass on. All three are settled.
+
+- **Stage 2 deleted, on measurement, not taste.** Wired and run over SAP-C03 it proposed **230**
+  "fixes". Reconcile accepted them because "the corpus spells this word far more often" cannot tell a
+  damaged token from a legitimate rare one, and the list was mostly wrong in ways that change the
+  answer: `redelivery→delivery`, `unreplicated→replicated` (meaning inverted), `redacts→reacts`,
+  `chunking→changing`, `curated→created`, `fibre→five`, `hard-→hand`, plus en-GB→en-US spellings
+  (`visualise→visualize`) that are edits, not repairs. It also **added** damage (its own residue count
+  went from 29 to 48). Removed with a comment saying why, so it is not rebuilt.
+  It had also never run: `KNOWN_TERMS` was used without being imported, so the tool threw
+  `ReferenceError` on every invocation. That is the real reason the previous session saw "0 fixes".
+- **The hand half is a tool, not an edit.** `engine/tools/dump-repair/apply_manual_repairs.mjs` +
+  `SAPC03/MANUAL_REPAIRS.json` (`{ id, field, from, to, why }`). Each `from` must occur **exactly once**
+  inside its own field, is replaced there only, and is replayed into the raw dumps; the list lands in
+  `SCAN_REPAIRS.json` with `origen: "ai"` and its state in the bank. Idempotent, and an ambiguous `from`
+  is refused rather than guessed. **43 hand fixes** applied to SAP-C03 (`modem→modern`,
+  `CLCD→CI/CD`, `ScaSng→Scaling`, `tneAWS→the AWS`, `secretsmanagen→secretsmanager`,
+  `theLambda functbns→the Lambda functions`, `ol→of`, `tfje→the`, `ALAdd→ALB. Add`, `al→at`,
+  `S3 al shutdown→at shutdown`, `org1→org`, `EventBndge→EventBridge`, lost sentence stops…), 330
+  raw-dump strings alongside. One of them was not scan damage at all: a **template instruction had
+  leaked into an explanation** ("Rules: one line per WRONG option/choice only…") and is now removed.
+- **SAP-C03 residue 29 → 14, and the 14 are the detector's own false positives** on legitimate
+  identifiers (`CodeDeployDefault.OneAtATime`, `Target.FailedHealthChecks`, `Elb.InternalError`,
+  `costCenter`, `enableDnsSupport`, `${aws:PrincipalTag/...}`, `waitForTaskToken`, a doc URL's
+  `Aurora.Overview`) and on joins across fields. `GWLB` was dropped from the OCR patterns with a test:
+  Gateway Load Balancer is a service name, not a misread `NLB`.
+- **Scope run: the same two commands on CLF-C02, SAA-C03, DP-600 and PL-300.** All banks are indent-2
+  preserved, `validate` PASS ×5, and a field-level diff against `HEAD` shows **structural 0** on every
+  one — no id, answer, node, domain, `verification` or progress field moved; only `stem`, `options[].text`
+  and `explanation`.
+
+| Workspace | deterministic (bank) | raw dump strings | MSI items | accepted / refused | items text-changed | residue before → after |
+|---|---|---:|---:|---|---:|---|
+| SAPC03 | 0 (already applied) | 330 | 102 (2026-12-10) | 975 / 171 | 374 | 29 → **14** |
+| CLFC02 | 2 explanations | 272 | 12 | 4 / 4 | 6 | 12 → **11** |
+| SAAC03 | 114 options · 17 explanations | 941 | 23 | 92 / 3 | 112 | 23 → **9** |
+| DP600 | 10 stems · 6 options · 20 explanations | 3 | 30 | 90 / 84 | 45 | 30 → **21** |
+| PL300 | 12 options · 77 explanations | 420 | 70 | 227 / 88 | 120 | 70 → **38** |
+
+- **`msi_repair_scan --apply` wrote the bank at indent 1** (the 115 000-line diff again). It now keeps
+  the file's own indentation.
+- **Replaying the model's edits into the raw dumps was tried and reverted — it is the same lost-anchor
+  bug in a new place.** Each accepted edit is one run of chunks out of a sentence; applied as a global
+  substring it loses what anchored it. SAAC03's 92 accepted edits "repaired" **5 100** raw strings, and
+  the runs list says why: `"class" -> "class."`, `"creation" -> "creation."`, `"tags" -> "tags."` — a
+  period appended to every occurrence of the word, mid-sentence included. Caught by reading the change
+  list before committing; the four raw dumps were restored from the `_backups/*-before-msi-*.json`
+  copies the tool had just taken, and the replay is gone with that reason written where it was. The
+  raw dumps are owned by `repair_scan_text`, whose rules are context-free by construction; the hand
+  half replays only phrases (a `from` with no space and fewer than 12 characters is refused).
+- **A residue count is not a damage count.** PL-300's remaining 38 are dominated by `missing_stop`
+  fired on **bullet lists** (`• The report will facilitate…`), and its few genuine leftovers are
+  community-dump prose inside explanations (`This are the correFirst…`), which is a rewrite, not a
+  physical repair.
+- **Open, not fixed:** 33 SAP-C03 explanations list an option as `— CORRECT` inside "Why the others are
+  wrong" while that option is **not** in the key (`q_9467394d…` marks B, D, F correct on a key of
+  A, C, E; `q_d9a2751c…` marks A correct on a key of C, E). That is a content defect from the rewrite
+  pass, not scan damage, and each one needs its own judgement.
+
+Gates: `npm test` **259/259**, steward `--fast` **0 findings**, `validate` PASS on all eight workspaces.

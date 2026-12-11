@@ -274,7 +274,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company runs multiple workloads in separate AWS environments. The company wants to optimize its AWS costs but must maintain the same level of performance for the environments. The company ' s production environment requires resources to be highly available. The other environments do not require highly available resources. Each environment has the same set of networking components, including the following:* 1 VPC* 1 Application Load Balancer* 4 subnets distributed across 2 Availability Zones (2 public subnets and 2 private subnets)* 2 NAT gateways (1 in each public subnet)* 1 internet gatewayWhich solution will meet these requirements?",
+    "stem": "A company runs multiple workloads in separate AWS environments. The company wants to optimize its AWS costs but must maintain the same level of performance for the environments. The company's production environment requires resources to be highly available. The other environments do not require highly available resources. Each environment has the same set of networking components, including the following: * 1 VPC * 1 Application Load Balancer * 4 subnets distributed across 2 Availability Zones (2 public subnets and 2 private subnets) * 2 NAT gateways (1 in each public subnet) * 1 internet gateway Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
@@ -290,7 +290,7 @@
       },
       {
         "value": "D",
-        "text": "In each environment, create one transit gateway and remove one NAT gateway. Configure routing on the transit gateway to forward traffic for the destination 0.0.0.0/0 to the remaining NAT gateway.Update private subnet route tables to target the transit gateway for the destination 0.0.0.0/0."
+        "text": "In each environment, create one transit gateway and remove one NAT gateway. Configure routing on the transit gateway to forward traffic for the destination 0.0.0.0/0 to the remaining NAT gateway. Update private subnet route tables to target the transit gateway for the destination 0.0.0.0/0."
       }
     ],
     "answer": [
@@ -343,7 +343,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create a gateway VPC endpoint for the S3 bucket that has the necessary permissions for the VPC.Configure the subnet route table to use the gateway VPC endpoint."
+        "text": "Create a gateway VPC endpoint for the S3 bucket that has the necessary permissions for the VPC. Configure the subnet route table to use the gateway VPC endpoint."
       },
       {
         "value": "B",
@@ -615,13 +615,13 @@
       },
       {
         "value": "D",
-        "text": "The request to terminate the EC2 instance does not originate from the CIDR blocks 192.0.2.0/24 or203.0.113.0/24."
+        "text": "The request to terminate the EC2 instance does not originate from the CIDR blocks 192.0.2.0/24 or 203.0.113.0/24."
       }
     ],
     "answer": [
       "D"
     ],
-    "explanation": "The IAM policy includes two statements:1## Allow ec2:TerminateInstances on all resources2## Deny ec2:TerminateInstances if the request does NOT come from:* 192.0.2.0/24* 203.0.113.0/24AWS IAM policy evaluation rules state:* Explicit Deny always overrides Allow.* A request must meet all applicable conditions in the policy to be granted.* aws:SourceIp condition applies when IAM actions are invoked via the public AWS APIs.In this scenario, the administrator is not originating the request from one of the allowed CIDR blocks, so the Deny condition is triggered, overriding the Allow statement.Therefore, the operation is blocked with:403 AccessDenied: explicit denyThis matches the behavior described in the AWS IAM Policy Evaluation Logic used in the Security Pillar of the Well-Architected Framework:* Explicit Deny > Allow > Default Deny* IP-based Conditions restrict API calls originating outside approved network ranges Options A/B/C do not accurately reflect this explicit Deny condition behavior.",
+    "explanation": "The IAM policy includes two statements: 1## Allow ec2:TerminateInstances on all resources 2## Deny ec2:TerminateInstances if the request does NOT come from:* 192.0.2.0/24* 203.0.113.0/24 AWS IAM policy evaluation rules state:* Explicit Deny always overrides Allow.* A request must meet all applicable conditions in the policy to be granted.* aws:SourceIp condition applies when IAM actions are invoked via the public AWS APIs. In this scenario, the administrator is not originating the request from one of the allowed CIDR blocks, so the Deny condition is triggered, overriding the Allow statement. Therefore, the operation is blocked with: 403 AccessDenied: explicit deny This matches the behavior described in the AWS IAM Policy Evaluation Logic used in the Security Pillar of the Well-Architected Framework:* Explicit Deny > Allow > Default Deny* IP-based Conditions restrict API calls originating outside approved network ranges Options A/B/C do not accurately reflect this explicit Deny condition behavior.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1011,7 +1011,7 @@
       },
       {
         "value": "D",
-        "text": "Use an Amazon EventBridge rule in the production account to capture the SNS topic notifications.Configure the EventBridge rule to forward notifications to the Lambda function that is in the administrator account."
+        "text": "Use an Amazon EventBridge rule in the production account to capture the SNS topic notifications. Configure the EventBridge rule to forward notifications to the Lambda function that is in the administrator account."
       },
       {
         "value": "E",
@@ -1206,11 +1206,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Use Cost Explorer to create a daily report of costs by service. Filter the report by EC2 instances.Configure Cost Explorer to send an Amazon SES notification when a threshold is exceeded."
+        "text": "Use Cost Explorer to create a daily report of costs by service. Filter the report by EC2 instances. Configure Cost Explorer to send an Amazon SES notification when a threshold is exceeded."
       },
       {
         "value": "B",
-        "text": "Use Cost Explorer to create a monthly report of costs by service. Filter the report by EC2 instances.Configure Cost Explorer to send an Amazon SES notification when a threshold is exceeded."
+        "text": "Use Cost Explorer to create a monthly report of costs by service. Filter the report by EC2 instances. Configure Cost Explorer to send an Amazon SES notification when a threshold is exceeded."
       },
       {
         "value": "C",
@@ -1474,7 +1474,7 @@
       },
       {
         "value": "B",
-        "text": "Migrate the workload from Amazon EC2 instances to AWS Lambda functions. Use Amazon S3 to invoke an Amazon Simple Notification Service (Amazon SNS) topic when a new video is uploaded.Subscribe the Lambda functions to the SNS topic. Configure the Lambda functions to process the videos asynchronously and to save processed videos back to the S3 bucket."
+        "text": "Migrate the workload from Amazon EC2 instances to AWS Lambda functions. Use Amazon S3 to invoke an Amazon Simple Notification Service (Amazon SNS) topic when a new video is uploaded. Subscribe the Lambda functions to the SNS topic. Configure the Lambda functions to process the videos asynchronously and to save processed videos back to the S3 bucket."
       },
       {
         "value": "C",
@@ -1817,7 +1817,7 @@
       },
       {
         "value": "D",
-        "text": "Use AWS Transfer Family to transfer images. Store the images in Amazon S3 Glacier Deep Archive.Run an AWS Step Functions state machine to add watermarks."
+        "text": "Use AWS Transfer Family to transfer images. Store the images in Amazon S3 Glacier Deep Archive. Run an AWS Step Functions state machine to add watermarks."
       }
     ],
     "answer": [
@@ -1874,7 +1874,7 @@
       },
       {
         "value": "B",
-        "text": "Create an AMI that contains the approved operating system and software by using EC2 Image Builder.Give developers access to that AMI to launch the EC2 instances."
+        "text": "Create an AMI that contains the approved operating system and software by using EC2 Image Builder. Give developers access to that AMI to launch the EC2 instances."
       },
       {
         "value": "C",
@@ -1882,7 +1882,7 @@
       },
       {
         "value": "D",
-        "text": "Create an AWS Config rule to detect the launch of EC2 instances with an AMI that is not approved.Associate a remediation rule to terminate those instances and launch the instances again with the approved AMI. Use AWS Systems Manager to automatically install the approved software on the launch of an EC2 instance."
+        "text": "Create an AWS Config rule to detect the launch of EC2 instances with an AMI that is not approved. Associate a remediation rule to terminate those instances and launch the instances again with the approved AMI. Use AWS Systems Manager to automatically install the approved software on the launch of an EC2 instance."
       }
     ],
     "answer": [
@@ -1943,7 +1943,7 @@
       },
       {
         "value": "C",
-        "text": "Create a custom AWS Lambda function to take snapshots of the EC2 instances and RDS DB instances.Create a second Lambda function to restore the snapshots periodically to validate the backups."
+        "text": "Create a custom AWS Lambda function to take snapshots of the EC2 instances and RDS DB instances. Create a second Lambda function to restore the snapshots periodically to validate the backups."
       },
       {
         "value": "D",
@@ -2126,7 +2126,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company needs to optimize its Amazon S3 storage costs for an application that generates many files that cannot be recreated Each file is approximately 5 MB and is stored in Amazon S3 Standard storage. The company must store the files for 4 years before the files can be deleted The files must be immediately accessible The files are frequently accessed in the first 30 days of object creation, but they are rarely accessed after the first 30 days. Which solution will meet these requirements MOST cost-effectively?",
+    "stem": "A company needs to optimize its Amazon S3 storage costs for an application that generates many files that cannot be recreated. Each file is approximately 5 MB and is stored in Amazon S3 Standard storage. The company must store the files for 4 years before the files can be deleted. The files must be immediately accessible. The files are frequently accessed in the first 30 days of object creation, but they are rarely accessed after the first 30 days. Which solution will meet these requirements MOST cost-effectively?",
     "options": [
       {
         "value": "A",
@@ -2134,11 +2134,11 @@
       },
       {
         "value": "B",
-        "text": "Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA)30 days after object creation Delete the files 4 years after object creation."
+        "text": "Create an S3 Lifecycle policy to move the files to S3 One Zone-Infrequent Access (S3 One Zone-IA) 30 days after object creation. Delete the files 4 years after object creation."
       },
       {
         "value": "C",
-        "text": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation Delete the files 4 years after object creation."
+        "text": "Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation."
       },
       {
         "value": "D",
@@ -2148,7 +2148,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation Delete the files 4 years after object creation.\n\nThe tell: \"frequently accessed in the first 30 days ... rarely accessed after\" + \"must be immediately accessible\" + files \"cannot be recreated\" → data that is still live and occasionally read, so Standard-IA from day 30, not a single-AZ tier and not an archive tier.\n\nWhy the others are wrong:\n  (A) Glacier Instant Retrieval — the archive family: 90-day minimum storage duration and roughly triple the Standard-IA per-GB retrieval fee. Correct only for data that is genuinely archival (read a couple of times a year); here the objects are still served.\n  (B) S3 One Zone-IA — replicated in a single Availability Zone. For files that cannot be recreated the AZ-loss exposure is unacceptable for a saving of a few cents per GB.\n  (D) Standard-IA then Glacier Flexible at year 4 — it moves the files to Glacier Flexible Retrieval at the same point they should be deleted, pays transition request fees, leaves no deletion rule, and Glacier Flexible is a minutes-to-hours archive tier.\n\nRule to remember: Standard-IA = instant access, rarely read, 30-day minimum and 128 KB minimum billable object. One Zone-IA only for reproducible data. Glacier Instant Retrieval only for true archives that still need milliseconds.",
+    "explanation": "Answer: (C) Create an S3 Lifecycle policy to move the files to S3 Standard-Infrequent Access (S3 Standard-IA) 30 days after object creation. Delete the files 4 years after object creation. The tell: \"frequently accessed in the first 30 days ... rarely accessed after\" + \"must be immediately accessible\" + files \"cannot be recreated\" → data that is still live and occasionally read, so Standard-IA from day 30, not a single-AZ tier and not an archive tier. Why the others are wrong: (A) Glacier Instant Retrieval — the archive family: 90-day minimum storage duration and roughly triple the Standard-IA per-GB retrieval fee. Correct only for data that is genuinely archival (read a couple of times a year); here the objects are still served. (B) S3 One Zone-IA — replicated in a single Availability Zone. For files that cannot be recreated the AZ-loss exposure is unacceptable for a saving of a few cents per GB. (D) Standard-IA then Glacier Flexible at year 4 — it moves the files to Glacier Flexible Retrieval at the same point they should be deleted, pays transition request fees, leaves no deletion rule, and Glacier Flexible is a minutes-to-hours archive tier. Rule to remember: Standard-IA = instant access, rarely read, 30-day minimum and 128 KB minimum billable object. One Zone-IA only for reproducible data. Glacier Instant Retrieval only for true archives that still need milliseconds.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -2336,7 +2336,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Enable default server-side encryption with Amazon S3 managed keys (SSE-S3) for the S3 bucket.Apply a bucket policy that denies any upload requests that do not include the x-amz-server-side- encryption header."
+        "text": "Enable default server-side encryption with Amazon S3 managed keys (SSE-S3) for the S3 bucket. Apply a bucket policy that denies any upload requests that do not include the x-amz-server-side- encryption header."
       },
       {
         "value": "B",
@@ -2657,7 +2657,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company has developed a new content-sharing application that runs on Amazon ECS. The application runs on Amazon Linux Docker tasks that use the Amazon EC2 launch type. The application requires a storage solution that has the following characteristics:* Accessibility for multiple ECS tasks through bind mounts* Resiliency across Availability Zones* Burstable throughput of up to 3 Gbps* Ability to scale up over timeWhich storage solution meets these requirements?",
+    "stem": "A company has developed a new content-sharing application that runs on Amazon ECS. The application runs on Amazon Linux Docker tasks that use the Amazon EC2 launch type. The application requires a storage solution that has the following characteristics: * Accessibility for multiple ECS tasks through bind mounts * Resiliency across Availability Zones * Burstable throughput of up to 3 Gbps * Ability to scale up over time Which storage solution meets these requirements?",
     "options": [
       {
         "value": "A",
@@ -2791,7 +2791,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Send the requests from the REST API to an Amazon Simple Notification Service (Amazon SNS) topic.Subscribe multiple Amazon Simple Queue Service (Amazon SQS) queues to the SNS topic. Configure the target Lambda functions to poll the SQS queues."
+        "text": "Send the requests from the REST API to an Amazon Simple Notification Service (Amazon SNS) topic. Subscribe multiple Amazon Simple Queue Service (Amazon SQS) queues to the SNS topic. Configure the target Lambda functions to poll the SQS queues."
       },
       {
         "value": "B",
@@ -2860,7 +2860,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Use Amazon EC2 instances to ingest and process the data streams to Amazon S3 buckets for storage.Use Amazon Athena to search the data. Use Amazon Managed Grafana to create visualizations."
+        "text": "Use Amazon EC2 instances to ingest and process the data streams to Amazon S3 buckets for storage. Use Amazon Athena to search the data. Use Amazon Managed Grafana to create visualizations."
       },
       {
         "value": "B",
@@ -3208,7 +3208,7 @@
       },
       {
         "value": "D",
-        "text": "Increase the memory and provisioned concurrency settings for the Lambda function. Stream the data from Kinesis Data Streams to an Amazon Simple Queue Service (Amazon SQS) FIFO queue.Configure the Lambda function to be invoked by the SQS queue."
+        "text": "Increase the memory and provisioned concurrency settings for the Lambda function. Stream the data from Kinesis Data Streams to an Amazon Simple Queue Service (Amazon SQS) FIFO queue. Configure the Lambda function to be invoked by the SQS queue."
       }
     ],
     "answer": [
@@ -3261,7 +3261,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0.Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers."
+        "text": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers."
       },
       {
         "value": "B",
@@ -3273,13 +3273,13 @@
       },
       {
         "value": "D",
-        "text": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0.Configure the security group for the DB instance to allow inbound traffic on port 3306 from 0.0.0.0/0."
+        "text": "Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from 0.0.0.0/0."
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0.Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers.\n\nThe tell: \"public web application\" serving \"global customers that have dynamic IP addresses\" → the web tier must accept 443 from anywhere (IP allowlists cannot track dynamic global clients), and the database must trust only the web tier's security group, never the internet.\n\nWhy the others are wrong:\n  (A) — CORRECT\n  (B) Web tier from customer IPs — unmanageable for dynamic client addresses, and it breaks as soon as a customer's IP changes.\n  (C) Web tier and DB tier from customer IPs — both halves are wrong: no scaling ingress and the database exposed to client networks.\n  (D) Web tier open plus DB on 3306 from 0.0.0.0/0 — MySQL reachable from the internet; that is the classic exposure this question is testing.\n\nRule to remember: Chain security groups between tiers — reference the source group ID, not a CIDR. Only the internet-facing entry point uses 0.0.0.0/0; data stores accept traffic only from the tier in front of them.",
+    "explanation": "Answer: (A) Configure the security group for the web servers to allow inbound traffic on port 443 from 0.0.0.0/0. Configure the security group for the DB instance to allow inbound traffic on port 3306 from the security group of the web servers.\n\nThe tell: \"public web application\" serving \"global customers that have dynamic IP addresses\" → the web tier must accept 443 from anywhere (IP allowlists cannot track dynamic global clients), and the database must trust only the web tier's security group, never the internet.\n\nWhy the others are wrong:\n  (A) — CORRECT\n  (B) Web tier from customer IPs — unmanageable for dynamic client addresses, and it breaks as soon as a customer's IP changes.\n  (C) Web tier and DB tier from customer IPs — both halves are wrong: no scaling ingress and the database exposed to client networks.\n  (D) Web tier open plus DB on 3306 from 0.0.0.0/0 — MySQL reachable from the internet; that is the classic exposure this question is testing.\n\nRule to remember: Chain security groups between tiers — reference the source group ID, not a CIDR. Only the internet-facing entry point uses 0.0.0.0/0; data stores accept traffic only from the tier in front of them.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -3391,7 +3391,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Set up AWS Directory Service to create an AWS managed Microsoft Active Directory on AWS.Establish a trust relationship with the on-premises Active Directory. Use IAM roles that are assigned to Active Directory groups to access AWS resources within the company ' s AWS accounts."
+        "text": "Set up AWS Directory Service to create an AWS managed Microsoft Active Directory on AWS. Establish a trust relationship with the on-premises Active Directory. Use IAM roles that are assigned to Active Directory groups to access AWS resources within the company ' s AWS accounts."
       },
       {
         "value": "B",
@@ -4102,7 +4102,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company stores data in an on-premises Oracle relational database. The company needs to make the data available in Amazon Aurora PostgreSQL for analysis The company uses an AWS Site-to-Site VPN connection to connect its on-premises network to AWS. The company must capture the changes that occur to the source database during the migration to Aurora PostgreSQL. Which solution will meet these requirements?",
+    "stem": "A company stores data in an on-premises Oracle relational database. The company needs to make the data available in Amazon Aurora PostgreSQL for analysis. The company uses an AWS Site-to-Site VPN connection to connect its on-premises network to AWS. The company must capture the changes that occur to the source database during the migration to Aurora PostgreSQL. Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
@@ -4236,7 +4236,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Use AWS Backup to create backups of the on-premises VMs and to restore the backups in AWS.Configure recovery to Amazon EC2 instances to meet the RTO requirement."
+        "text": "Use AWS Backup to create backups of the on-premises VMs and to restore the backups in AWS. Configure recovery to Amazon EC2 instances to meet the RTO requirement."
       },
       {
         "value": "B",
@@ -4244,7 +4244,7 @@
       },
       {
         "value": "C",
-        "text": "Use AWS DataSync and AWS Storage Gateway to migrate the baseline and incremental data to AWS.Use Amazon EC2, Amazon S3, and an Application Load Balancer to set up the DR environment."
+        "text": "Use AWS DataSync and AWS Storage Gateway to migrate the baseline and incremental data to AWS. Use Amazon EC2, Amazon S3, and an Application Load Balancer to set up the DR environment."
       },
       {
         "value": "D",
@@ -4565,11 +4565,11 @@
       },
       {
         "value": "B",
-        "text": "Add an inbound rule to the NLB security group that allows TCP Port 22 traffic from the IP addresses.Add an inbound rule to the security group referenced by the Auto Scaling group that allows TCP Port22 traffic from the NLB security group."
+        "text": "Add an inbound rule to the NLB security group that allows TCP Port 22 traffic from the IP addresses. Add an inbound rule to the security group referenced by the Auto Scaling group that allows TCP Port22 traffic from the NLB security group."
       },
       {
         "value": "C",
-        "text": "Add an inbound rule to the NLB security group that allows TCP Port 22 traffic from the IP addresses.Add an inbound rule to the security group referenced by the Auto Scaling group to allow all traffic from the NLB security group."
+        "text": "Add an inbound rule to the NLB security group that allows TCP Port 22 traffic from the IP addresses. Add an inbound rule to the security group referenced by the Auto Scaling group to allow all traffic from the NLB security group."
       },
       {
         "value": "D",
@@ -4630,15 +4630,15 @@
       },
       {
         "value": "B",
-        "text": "Create separate Kubernetes service accounts for the U1 and data services to assume an IAM role.Attach the Amazon S3 Full Access policy to the data services account and the AmazonDynamoDBFullAccess policy to the U1 service account."
+        "text": "Create separate Kubernetes service accounts for the U1 and data services to assume an IAM role. Attach the Amazon S3 Full Access policy to the data services account and the AmazonDynamoDBFullAccess policy to the U1 service account."
       },
       {
         "value": "C",
-        "text": "Create separate IAM policies (or Amazon S3 and DynamoDB access with the required permissions.Attach both IAM policies to the EC2 instance profile. Use role-based access control (RBAC) to control access to Amazon S3 or DynamoDB (or the respective EKS Pods."
+        "text": "Create separate IAM policies (or Amazon S3 and DynamoDB access with the required permissions. Attach both IAM policies to the EC2 instance profile. Use role-based access control (RBAC) to control access to Amazon S3 or DynamoDB (or the respective EKS Pods."
       },
       {
         "value": "D",
-        "text": "Create separate IAM policies (or Amazon S3 and DynamoDB access with the required permissions.Attach the Amazon S3 IAM policy directly to the EKS Pods (or the data services and the DynamoDB policy to the EKS Pods for the U1."
+        "text": "Create separate IAM policies (or Amazon S3 and DynamoDB access with the required permissions. Attach the Amazon S3 IAM policy directly to the EKS Pods (or the data services and the DynamoDB policy to the EKS Pods for the U1."
       }
     ],
     "answer": [
@@ -5160,7 +5160,7 @@
       },
       {
         "value": "C",
-        "text": "Store the telemetry data in an Amazon S3 bucket by using the S3 Intelligent-Tiering storage class.Configure an S3 Lifecycle rule to expire objects that are older than 360 days."
+        "text": "Store the telemetry data in an Amazon S3 bucket by using the S3 Intelligent-Tiering storage class. Configure an S3 Lifecycle rule to expire objects that are older than 360 days."
       },
       {
         "value": "D",
@@ -5804,7 +5804,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company runs compute workloads across multiple private subnets across multiple VPCs. Sometimes the company opens shell access to Amazon EC2 instances in the private subnets to troubleshoot issues. The current design uses NAT gateways. The company wants to reduce costs. However, the company does not support the following:* Using public IP addresses* Installing agents on instances* Permitting inbound internet accessWhich solution will meet these requirements MOST cost-effectively?",
+    "stem": "A company runs compute workloads across multiple private subnets across multiple VPCs. Sometimes the company opens shell access to Amazon EC2 instances in the private subnets to troubleshoot issues. The current design uses NAT gateways. The company wants to reduce costs. However, the company does not support the following: * Using public IP addresses * Installing agents on instances * Permitting inbound internet access Which solution will meet these requirements MOST cost-effectively?",
     "options": [
       {
         "value": "A",
@@ -6129,7 +6129,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company runs its application on Oracle Database Enterprise Edition The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS The application uses third-party database features that require privileged access.A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
+    "stem": "A company runs its application on Oracle Database Enterprise Edition. The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS. The application uses third-party database features that require privileged access. A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
     "options": [
       {
         "value": "A",
@@ -6137,11 +6137,11 @@
       },
       {
         "value": "B",
-        "text": "Migrate the database to Amazon RDS Custom for Oracle by using native tools Customize the new database settings to support the third-party features."
+        "text": "Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features."
       },
       {
         "value": "C",
-        "text": "Migrate the database to Amazon DynamoDB by using AWS Database Migration Service {AWS DMS).Customize the new database settings to support the third-party features."
+        "text": "Migrate the database to Amazon DynamoDB by using AWS Database Migration Service (AWS DMS). Customize the new database settings to support the third-party features."
       },
       {
         "value": "D",
@@ -6151,7 +6151,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features.\n\nThe tell: \"third-party database features that require privileged access\" plus the \"Bring Your Own License (BYOL) model\" → RDS Custom gives operating system and database level access while you keep your own Oracle licence, which standard RDS forbids.\n\nWhy the others are wrong:\n  (A) RDS for Oracle plus Lambda — standard RDS does not permit the privileged access those features need, and Lambda cannot stand in for a database feature.\n  (C) DynamoDB via DMS — a NoSQL table has no Oracle features to customize, and DMS cannot migrate them.\n  (D) PostgreSQL rewrite — the most expensive path: you rewrite the application and still lose the Oracle features it depends on.\n\nRule to remember: Oracle workloads needing privileged or OS-level access, with BYOL → RDS Custom for Oracle. Standard RDS is locked down by design and is the cheaper choice when only managed automation is needed.",
+    "explanation": "Answer: (B) Migrate the database to Amazon RDS Custom for Oracle by using native tools. Customize the new database settings to support the third-party features. The tell: \"third-party database features that require privileged access\" plus the \"Bring Your Own License (BYOL) model\" → RDS Custom gives operating system and database level access while you keep your own Oracle license, which standard RDS forbids. Why the others are wrong: (A) RDS for Oracle plus Lambda — standard RDS does not permit the privileged access those features need, and Lambda cannot stand in for a database feature. (C) DynamoDB via DMS — a NoSQL table has no Oracle features to customize, and DMS cannot migrate them. (D) PostgreSQL rewrite — the most expensive path: you rewrite the application and still lose the Oracle features it depends on. Rule to remember: Oracle workloads needing privileged or OS-level access, with BYOL → RDS Custom for Oracle. Standard RDS is locked down by design and is the cheaper choice when only managed automation is needed.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6324,7 +6324,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company plans to run a high performance computing (HPC) workload on Amazon EC2 Instances The workload requires low-latency network performance and high network throughput with tightly coupled node- to-node communication. Which solution will meet these requirements?",
+    "stem": "A company plans to run a high performance computing (HPC) workload on Amazon EC2 Instances. The workload requires low-latency network performance and high network throughput with tightly coupled node-to-node communication. Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
@@ -6346,7 +6346,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Configure the EC2 instances to be part of a cluster placement group\n\nThe tell: \"low-latency network performance and high network throughput with tightly coupled node-to-node communication\" → that is the definition of a cluster placement group, which packs instances into one Availability Zone close enough together to use the highest-bandwidth, lowest-latency network path.\n\nWhy the others are wrong:\n  (B) Dedicated Instance tenancy — isolates you on single-tenant hardware; it neither reduces latency nor raises throughput between nodes.\n  (C) Spot Instances — a purchase option only, and Spot capacity can be reclaimed mid-run, which is unacceptable for HPC.\n  (D) On-Demand Capacity Reservation — guarantees capacity in an Availability Zone; it says nothing about how close the instances sit to one another.\n\nRule to remember: Placement groups map to intent: cluster for tightly coupled HPC, spread for independent fault domains, partition for distributed data platforms such as HDFS and Cassandra. Pair a cluster placement group with EFA-capable instance types for the highest throughput.",
+    "explanation": "Answer: (A) Configure the EC2 instances to be part of a cluster placement group. The tell: \"low-latency network performance and high network throughput with tightly coupled node-to-node communication\" → that is the definition of a cluster placement group, which packs instances into one Availability Zone close enough together to use the highest-bandwidth, lowest-latency network path. Why the others are wrong: (B) Dedicated Instance tenancy — isolates you on single-tenant hardware; it neither reduces latency nor raises throughput between nodes. (C) Spot Instances — a purchase option only, and Spot capacity can be reclaimed mid-run, which is unacceptable for HPC. (D) On-Demand Capacity Reservation — guarantees capacity in an Availability Zone; it says nothing about how close the instances sit to one another. Rule to remember: Placement groups map to intent: cluster for tightly coupled HPC, spread for independent fault domains, partition for distributed data platforms such as HDFS and Cassandra. Pair a cluster placement group with EFA-capable instance types for the highest throughput.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -6718,11 +6718,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs.Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group.Configure EC2 Auto Scaling to use scheduled scaling."
+        "text": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs. Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure EC2 Auto Scaling to use scheduled scaling."
       },
       {
         "value": "B",
-        "text": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs.Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group.Configure EC2 Auto Scaling based on the size of the queue."
+        "text": "Configure an Amazon Simple Queue Service (Amazon SQS) queue as a destination for the jobs. Implement the compute nodes with Amazon EC2 instances that are managed in an Auto Scaling group. Configure EC2 Auto Scaling based on the size of the queue."
       },
       {
         "value": "C",
@@ -6783,7 +6783,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create an Amazon EFS VPC endpoint for the original EFS file system in the second Region. Mount both the original and the new EFS file system to the new set of EC2 instances in the second Region.Configure an rsync cron job to run every 5 minutes."
+        "text": "Create an Amazon EFS VPC endpoint for the original EFS file system in the second Region. Mount both the original and the new EFS file system to the new set of EC2 instances in the second Region. Configure an rsync cron job to run every 5 minutes."
       },
       {
         "value": "B",
@@ -6795,7 +6795,7 @@
       },
       {
         "value": "D",
-        "text": "Mount the EFS file system in the second Region to the new set of EC2 instances in the second Region.Use AWS Transfer Family to establish SFTP access to the EFS file system in the original Region.Configure an rsync cron job to run every 5 minutes."
+        "text": "Mount the EFS file system in the second Region to the new set of EC2 instances in the second Region. Use AWS Transfer Family to establish SFTP access to the EFS file system in the original Region. Configure an rsync cron job to run every 5 minutes."
       }
     ],
     "answer": [
@@ -7177,7 +7177,7 @@
       },
       {
         "value": "B",
-        "text": "Refactor the game logic into small, stateless functions. Use AWS Lambda to process the game logic.Use Amazon DynamoDB as the database."
+        "text": "Refactor the game logic into small, stateless functions. Use AWS Lambda to process the game logic. Use Amazon DynamoDB as the database."
       },
       {
         "value": "C",
@@ -7299,7 +7299,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A media company uses an Amazon CloudFront distribution to deliver content over the internet The company wants only premium customers to have access to the media streams and file content. The company stores all content in an Amazon S3 bucket. The company also delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads. Which solution will meet these requirements?",
+    "stem": "A media company uses an Amazon CloudFront distribution to deliver content over the internet. The company wants only premium customers to have access to the media streams and file content. The company stores all content in an Amazon S3 bucket. The company also delivers content on demand to customers for a specific purpose, such as movie rentals or music downloads. Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
@@ -7368,7 +7368,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create an Amazon API Gateway REST API. Configure an API method to use the Lambda function.Create a second Lambda function that is configured as an authorizer."
+        "text": "Create an Amazon API Gateway REST API. Configure an API method to use the Lambda function. Create a second Lambda function that is configured as an authorizer."
       },
       {
         "value": "B",
@@ -7380,7 +7380,7 @@
       },
       {
         "value": "D",
-        "text": "Create an Amazon CloudFront distribution. Deploy the Lambda function to CloudFront Functions.Specify AWS_IAM as the authentication type."
+        "text": "Create an Amazon CloudFront distribution. Deploy the Lambda function to CloudFront Functions. Specify AWS_IAM as the authentication type."
       }
     ],
     "answer": [
@@ -7506,7 +7506,7 @@
       },
       {
         "value": "C",
-        "text": "Use an AWS PrivateLink endpoint service to make the new application accessible to other VPCs.Control access to the application by using an endpoint policy."
+        "text": "Use an AWS PrivateLink endpoint service to make the new application accessible to other VPCs. Control access to the application by using an endpoint policy."
       },
       {
         "value": "D",
@@ -7758,7 +7758,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create an Amazon FSx File Gateway. Create a file share that uses the existing custom protocol.Connect the EC2 instances that host the application to the file share."
+        "text": "Create an Amazon FSx File Gateway. Create a file share that uses the existing custom protocol. Connect the EC2 instances that host the application to the file share."
       },
       {
         "value": "B",
@@ -8030,7 +8030,7 @@
       },
       {
         "value": "D",
-        "text": "Use BitLocker to encrypt all data at rest. Import the company ' s TLS certificate keys to AWS KMS.Attach the KMS keys to the ALB to encrypt data in transit."
+        "text": "Use BitLocker to encrypt all data at rest. Import the company ' s TLS certificate keys to AWS KMS. Attach the KMS keys to the ALB to encrypt data in transit."
       }
     ],
     "answer": [
@@ -8091,7 +8091,7 @@
       },
       {
         "value": "C",
-        "text": "Create a transit virtual interface (VIF) with a gateway association to a new Direct Connect gateway.Associate each transit gateway with the new Direct Connect gateway."
+        "text": "Create a transit virtual interface (VIF) with a gateway association to a new Direct Connect gateway. Associate each transit gateway with the new Direct Connect gateway."
       },
       {
         "value": "D",
@@ -8469,23 +8469,23 @@
     "classification_overridden": false,
     "type": "multi",
     "gradeable": true,
-    "stem": "A company is designing the architecture for a new mobile app that uses the AWS Cloud. The company uses organizational units (OUs) in AWS Organizations to manage its accounts. The company wants to tag Amazon EC2 instances with data sensitivity by using values of sensitive and nonsensitive IAM identities must not be able to delete a tag or create instances without a tag Which combination of steps will meet these requirements? (Select TWO.)",
+    "stem": "A company is designing the architecture for a new mobile app that uses the AWS Cloud. The company uses organizational units (OUs) in AWS Organizations to manage its accounts. The company wants to tag Amazon EC2 instances with data sensitivity by using values of sensitive and nonsensitive. IAM identities must not be able to delete a tag or create instances without a tag. Which combination of steps will meet these requirements? (Select TWO.)",
     "options": [
       {
         "value": "A",
-        "text": "In Organizations, create a new tag policy that specifies the data sensitivity tag key and the required values. Enforce the tag values for the EC2 instances Attach the tag policy to the appropriate OU."
+        "text": "In Organizations, create a new tag policy that specifies the data sensitivity tag key and the required values. Enforce the tag values for the EC2 instances. Attach the tag policy to the appropriate OU."
       },
       {
         "value": "B",
-        "text": "In Organizations, create a new service control policy (SCP) that specifies the data sensitivity tag key and the required tag values Enforce the tag values for the EC2 instances. Attach the SCP to the appropriate OU."
+        "text": "In Organizations, create a new service control policy (SCP) that specifies the data sensitivity tag key and the required tag values. Enforce the tag values for the EC2 instances. Attach the SCP to the appropriate OU."
       },
       {
         "value": "C",
-        "text": "Create a tag policy to deny running instances when a tag key is not specified. Create another tag policy that prevents identities from deleting tags Attach the tag policies to the appropriate OU."
+        "text": "Create a tag policy to deny running instances when a tag key is not specified. Create another tag policy that prevents identities from deleting tags. Attach the tag policies to the appropriate OU."
       },
       {
         "value": "D",
-        "text": "Create a service control policy (SCP) to deny creating instances when a tag key is not specified. Create another SCP that prevents identities from deleting tags Attach the SCPs to the appropriate OU."
+        "text": "Create a service control policy (SCP) to deny creating instances when a tag key is not specified. Create another SCP that prevents identities from deleting tags. Attach the SCPs to the appropriate OU."
       },
       {
         "value": "E",
@@ -8621,7 +8621,7 @@
       },
       {
         "value": "D",
-        "text": "Install the amazon-efs-utils package on the EC2 instances. Add the mount target in the efs-config file.Mount the EFS file system by using the EFS access point."
+        "text": "Install the amazon-efs-utils package on the EC2 instances. Add the mount target in the efs-config file. Mount the EFS file system by using the EFS access point."
       }
     ],
     "answer": [
@@ -9521,15 +9521,15 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company has customers located across the world. The company wants to use automation to secure its systems and network infrastructure The company ' s security team must be able to track and audit all incremental changes to the infrastructure. Which solution will meet these requirements?",
+    "stem": "A company has customers located across the world. The company wants to use automation to secure its systems and network infrastructure. The company's security team must be able to track and audit all incremental changes to the infrastructure. Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
-        "text": "Use AWS Organizations to set up the infrastructure. Use AWS Config to track changes"
+        "text": "Use AWS Organizations to set up the infrastructure. Use AWS Config to track changes."
       },
       {
         "value": "B",
-        "text": "Use AWS Cloud Formation to set up the infrastructure. Use AWS Config to track changes."
+        "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes."
       },
       {
         "value": "C",
@@ -9537,13 +9537,13 @@
       },
       {
         "value": "D",
-        "text": "Use AWS Cloud Formation to set up the infrastructure. Use AWS Service Catalog to track changes."
+        "text": "Use AWS CloudFormation to set up the infrastructure. Use AWS Service Catalog to track changes."
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Use AWS Cloud Formation to set up the infrastructure. Use AWS Config to track changes.\nThe tell: \"automation to secure its systems and network infrastructure\" plus \"track and audit all incremental changes\" → CloudFormation builds the infrastructure from a template; AWS Config records each configuration change against it.\nWhy the others are wrong:\n  (A) Organizations plus Config — Organizations manages accounts and policies; it does not build infrastructure.\n  (C) Organizations plus Service Catalog — no infrastructure automation, and Service Catalog keeps no change history.\n  (D) CloudFormation plus Service Catalog — Service Catalog publishes approved products to users; it is not a configuration change tracker.\nRule to remember: build with CloudFormation (repeatable infrastructure as code), audit with AWS Config (configuration change history and compliance rules).",
+    "explanation": "Answer: (B) Use AWS CloudFormation to set up the infrastructure. Use AWS Config to track changes. The tell: \"automation to secure its systems and network infrastructure\" plus \"track and audit all incremental changes\" → CloudFormation builds the infrastructure from a template; AWS Config records each configuration change against it. Why the others are wrong: (A) Organizations plus Config — Organizations manages accounts and policies; it does not build infrastructure. (C) Organizations plus Service Catalog — no infrastructure automation, and Service Catalog keeps no change history. (D) CloudFormation plus Service Catalog — Service Catalog publishes approved products to users; it is not a configuration change tracker. Rule to remember: build with CloudFormation (repeatable infrastructure as code), audit with AWS Config (configuration change history and compliance rules).",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -10275,7 +10275,7 @@
       "B",
       "E"
     ],
-    "explanation": "Answers: (B) Select a specific user-defined tag in the AWS Billing console.; (E) Activate the selected tag from the Organizations management account.\nThe tell: \"teams ... have tagged each compute resource\" plus cost per product line from consolidated billing → use the user-defined tags already applied, and activate them for cost allocation from the management account.\nWhy the others are wrong:\n  (A) AWS-generated tag — those are created by AWS services (for example aws:createdBy); the product-line tag is one the teams defined.\n  (C) Resource Groups console — organizes resources for operations; it does not activate cost allocation tags.\n  (D) Activate in each account — activation for consolidated billing is done once in the management account, not per member account.\nRule to remember: a user-defined tag becomes a cost allocation tag only after it is activated in the Organizations management account; until then it never appears in consolidated billing reports.",
+    "explanation": "Answers: (B) Select a specific user-defined tag in the AWS Billing console.; (E) Activate the selected tag from the Organizations management account.\nThe tell: \"teams ... have tagged each compute resource\" plus cost per product line from consolidated billing → use the user-defined tags already applied, and activate them for cost allocation from the management account.\nWhy the others are wrong:\n (A) AWS-generated tag — those are created by AWS services (for example aws:createdBy); the product-line tag is one the teams defined.\n (C) Resource Groups console — organizes resources for operations; it does not activate cost allocation tags.\n (D) Activate in each account — activation for consolidated billing is done once in the management account, not per member account.\nRule to remember: a user-defined tag becomes a cost allocation tag only after it is activated in the Organizations management account; until then it never appears in consolidated billing reports.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -10388,15 +10388,15 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure Amazon RDS for MySQL in a Multi-AZ DB instance deployment with one standby instance.Point the transactional queries to the primary DB instance. Point the analytical queries to a secondary DB instance that runs in a different Availability Zone."
+        "text": "Configure Amazon RDS for MySQL in a Multi-AZ DB instance deployment with one standby instance. Point the transactional queries to the primary DB instance. Point the analytical queries to a secondary DB instance that runs in a different Availability Zone."
       },
       {
         "value": "B",
-        "text": "Configure Amazon RDS for MySQL in a Multi-AZ DB cluster deployment with two standby instances.Point the transactional queries to the primary DB instance. Point the analytical queries to the reader endpoint."
+        "text": "Configure Amazon RDS for MySQL in a Multi-AZ DB cluster deployment with two standby instances. Point the transactional queries to the primary DB instance. Point the analytical queries to the reader endpoint."
       },
       {
         "value": "C",
-        "text": "Configure Amazon RDS for MySQL to use multiple read replicas across multiple Availability Zones.Point the transactional queries to the primary DB instance. Point the analytical queries to one of the replicas in a different Availability Zone."
+        "text": "Configure Amazon RDS for MySQL to use multiple read replicas across multiple Availability Zones. Point the transactional queries to the primary DB instance. Point the analytical queries to one of the replicas in a different Availability Zone."
       },
       {
         "value": "D",
@@ -10591,7 +10591,7 @@
       },
       {
         "value": "B",
-        "text": "Create an Amazon EventBridge event pattern that monitors the ecommerce platform ' s order events.Configure an EventBridge rule to invoke an AWS Lambda function when the platform receives a new order. Configure the function to store the results in Amazon DynamoDB."
+        "text": "Create an Amazon EventBridge event pattern that monitors the ecommerce platform ' s order events. Configure an EventBridge rule to invoke an AWS Lambda function when the platform receives a new order. Configure the function to store the results in Amazon DynamoDB."
       },
       {
         "value": "C",
@@ -10721,7 +10721,7 @@
       },
       {
         "value": "B",
-        "text": "Create a self-managed Kubernetes cluster on three Amazon EC2 instances in one Availability Zone.Configure scaling metrics within the cluster. Create an AWS Global Accelerator standard accelerator.Set the cluster as an endpoint."
+        "text": "Create a self-managed Kubernetes cluster on three Amazon EC2 instances in one Availability Zone. Configure scaling metrics within the cluster. Create an AWS Global Accelerator standard accelerator. Set the cluster as an endpoint."
       },
       {
         "value": "C",
@@ -10855,7 +10855,7 @@
       },
       {
         "value": "C",
-        "text": "Use Amazon EC2 Reserved Instances. Launch three EC2 instances in a spread placement group.Configure an Auto Scaling group to use target tracking scaling. Set the minimum capacity to 3."
+        "text": "Use Amazon EC2 Reserved Instances. Launch three EC2 instances in a spread placement group. Configure an Auto Scaling group to use target tracking scaling. Set the minimum capacity to 3."
       },
       {
         "value": "D",
@@ -11050,7 +11050,7 @@
       },
       {
         "value": "C",
-        "text": "Create an Application Load Balancer ALB. Create an AWS Lambda function to process the requests.Add the Lambda function as a target of the ALB."
+        "text": "Create an Application Load Balancer ALB. Create an AWS Lambda function to process the requests. Add the Lambda function as a target of the ALB."
       },
       {
         "value": "D",
@@ -11115,7 +11115,7 @@
       },
       {
         "value": "C",
-        "text": "Create an Amazon S3 File Gateway. Create one share for data uploads and a second share for data downloads. Set up an SFTP service on an Amazon EC2 instance. Mount the shares to the EC2 instance.Instruct employees to use the SFTP server."
+        "text": "Create an Amazon S3 File Gateway. Create one share for data uploads and a second share for data downloads. Set up an SFTP service on an Amazon EC2 instance. Mount the shares to the EC2 instance. Instruct employees to use the SFTP server."
       },
       {
         "value": "D",
@@ -11253,7 +11253,7 @@
       },
       {
         "value": "D",
-        "text": "Create an AWS Lambda function to generate the reports. Use a function URL to invoke the function.Use Amazon Simple Email Service (Amazon SES) to send the reports to admin users."
+        "text": "Create an AWS Lambda function to generate the reports. Use a function URL to invoke the function. Use Amazon Simple Email Service (Amazon SES) to send the reports to admin users."
       }
     ],
     "answer": [
@@ -11509,7 +11509,7 @@
       },
       {
         "value": "C",
-        "text": "Create a Direct Connect gateway and add virtual private gateway associations to all of the VPCs.Configure a private VIF for each new VPC to connect each new VPC to the on-premises network."
+        "text": "Create a Direct Connect gateway and add virtual private gateway associations to all of the VPCs. Configure a private VIF for each new VPC to connect each new VPC to the on-premises network."
       },
       {
         "value": "D",
@@ -11570,7 +11570,7 @@
       },
       {
         "value": "B",
-        "text": "Create a DynamoDB stream. Create an AWS Lambda function to delete user information. When a specified TTL expires, write user information to the DynamoDB stream from the DynamoDB table.Configure the DynamoDB stream to invoke the Lambda function to delete user information."
+        "text": "Create a DynamoDB stream. Create an AWS Lambda function to delete user information. When a specified TTL expires, write user information to the DynamoDB stream from the DynamoDB table. Configure the DynamoDB stream to invoke the Lambda function to delete user information."
       },
       {
         "value": "C",
@@ -11769,7 +11769,7 @@
       },
       {
         "value": "C",
-        "text": "Create an Amazon ElastiCache for Redis cluster in the Region where the application is deployed.Create read replicas in Regions where the company offices are located. Ensure the company offices read from the read replica instances."
+        "text": "Create an Amazon ElastiCache for Redis cluster in the Region where the application is deployed. Create read replicas in Regions where the company offices are located. Ensure the company offices read from the read replica instances."
       },
       {
         "value": "D",
@@ -11895,7 +11895,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Set up AWS Directory Service to create an AWS managed Microsoft Active Directory on AWS.Establish a trust relationship with the on-premises Active Directory. Use IAM roles that are assigned to Active Directory groups to access AWS resources within the company ' s AWS accounts."
+        "text": "Set up AWS Directory Service to create an AWS managed Microsoft Active Directory on AWS. Establish a trust relationship with the on-premises Active Directory. Use IAM roles that are assigned to Active Directory groups to access AWS resources within the company ' s AWS accounts."
       },
       {
         "value": "B",
@@ -11907,7 +11907,7 @@
       },
       {
         "value": "D",
-        "text": "Create separate IAM roles in each AWS account, and manually assign the roles to each developer.Synchronize the assignments with the on-premises directory by using custom scripts."
+        "text": "Create separate IAM roles in each AWS account, and manually assign the roles to each developer. Synchronize the assignments with the on-premises directory by using custom scripts."
       }
     ],
     "answer": [
@@ -12038,7 +12038,7 @@
       },
       {
         "value": "D",
-        "text": "Create an Amazon S3 bucket that uses S3 Glacier Flexible Retrieval. Copy all files to the S3 bucket.Update the application to use Amazon S3 API to store and retrieve files as standard retrievals."
+        "text": "Create an Amazon S3 bucket that uses S3 Glacier Flexible Retrieval. Copy all files to the S3 bucket. Update the application to use Amazon S3 API to store and retrieve files as standard retrievals."
       }
     ],
     "answer": [
@@ -12816,7 +12816,7 @@
       },
       {
         "value": "B",
-        "text": "Create a new, smaller VPC that still has sufficient IP address availability to run the application.Redeploy the application stack in the new VPC. Delete the existing VPC and its resources."
+        "text": "Create a new, smaller VPC that still has sufficient IP address availability to run the application. Redeploy the application stack in the new VPC. Delete the existing VPC and its resources."
       },
       {
         "value": "C",
@@ -12889,7 +12889,7 @@
       },
       {
         "value": "D",
-        "text": "Create an Amazon CloudWatch alarm that monitors the UnhealthyHostCount metric for the NLB.Configure an Auto Scaling action to replace unhealthy instances when the alarm is in the ALARM state."
+        "text": "Create an Amazon CloudWatch alarm that monitors the UnhealthyHostCount metric for the NLB. Configure an Auto Scaling action to replace unhealthy instances when the alarm is in the ALARM state."
       }
     ],
     "answer": [
@@ -13739,7 +13739,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Deploy an Outpost in AWS Outposts to the on-premises location where the legacy application is stored.Configure the legacy application and the web application to store and retrieve the files in Amazon S3 on the Outpost."
+        "text": "Deploy an Outpost in AWS Outposts to the on-premises location where the legacy application is stored. Configure the legacy application and the web application to store and retrieve the files in Amazon S3 on the Outpost."
       },
       {
         "value": "B",
@@ -13751,7 +13751,7 @@
       },
       {
         "value": "D",
-        "text": "Deploy an Amazon S3 File Gateway on premises. Point the legacy application to the File Gateway.Configure the web application to retrieve the files from the S3 bucket that the File Gateway uses."
+        "text": "Deploy an Amazon S3 File Gateway on premises. Point the legacy application to the File Gateway. Configure the web application to retrieve the files from the S3 bucket that the File Gateway uses."
       }
     ],
     "answer": [
@@ -13812,7 +13812,7 @@
       },
       {
         "value": "C",
-        "text": "Deploy the static content to an Amazon S3 bucket. Use two Amazon EC2 instances as web servers.Deploy an Application Load Balancer to distribute traffic. Create an Amazon CloudFront distribution in front of the S3 bucket to cache static content."
+        "text": "Deploy the static content to an Amazon S3 bucket. Use two Amazon EC2 instances as web servers. Deploy an Application Load Balancer to distribute traffic. Create an Amazon CloudFront distribution in front of the S3 bucket to cache static content."
       },
       {
         "value": "D",
@@ -13999,7 +13999,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create a new IAM role. Attach the AmazonSSMManagedInstanceCore policy to the new IAM role.Attach the new IAM role to the EC2 instance profile. Use AWS Systems Manager to patch the instance."
+        "text": "Create a new IAM role. Attach the AmazonSSMManagedInstanceCore policy to the new IAM role. Attach the new IAM role to the EC2 instance profile. Use AWS Systems Manager to patch the instance."
       },
       {
         "value": "B",
@@ -14202,7 +14202,7 @@
       },
       {
         "value": "C",
-        "text": "Create individual IAM roles for each Lambda function. Grant the IAM roles access to the S3 bucket.Assign each IAM role as the Lambda execution role for its corresponding Lambda function."
+        "text": "Create individual IAM roles for each Lambda function. Grant the IAM roles access to the S3 bucket. Assign each IAM role as the Lambda execution role for its corresponding Lambda function."
       },
       {
         "value": "D",
@@ -14523,7 +14523,7 @@
       },
       {
         "value": "B",
-        "text": "Deploy Lambda inside the VPC. Attach a network ACL allowing outbound access to the VPC CIDR.Update the DB security group to allow traffic from 0.0.0.0/0."
+        "text": "Deploy Lambda inside the VPC. Attach a network ACL allowing outbound access to the VPC CIDR. Update the DB security group to allow traffic from 0.0.0.0/0."
       },
       {
         "value": "C",
@@ -15192,7 +15192,7 @@
       },
       {
         "value": "D",
-        "text": "Create three Amazon EC2 instances. Install MongoDB software on the instances to use as the database.Store the product images in an Amazon RDS for MySQL database with a Multi-AZ deployment."
+        "text": "Create three Amazon EC2 instances. Install MongoDB software on the instances to use as the database. Store the product images in an Amazon RDS for MySQL database with a Multi-AZ deployment."
       }
     ],
     "answer": [
@@ -15257,7 +15257,7 @@
       },
       {
         "value": "D",
-        "text": "Generate a presigned URL that has the required access to the location of the report on the S3 bucket.Share the presigned URL with the external consultant."
+        "text": "Generate a presigned URL that has the required access to the location of the report on the S3 bucket. Share the presigned URL with the external consultant."
       }
     ],
     "answer": [
@@ -15645,7 +15645,7 @@
       },
       {
         "value": "B",
-        "text": "Create an Amazon API Gateway endpoint that returns the contact form from an AWS Lambda function.Configure another Lambda function on the API Gateway to publish a message to an Amazon Simple Notification Service (Amazon SNS) topic."
+        "text": "Create an Amazon API Gateway endpoint that returns the contact form from an AWS Lambda function. Configure another Lambda function on the API Gateway to publish a message to an Amazon Simple Notification Service (Amazon SNS) topic."
       },
       {
         "value": "C",
@@ -15966,11 +15966,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Deploy an Amazon API Gateway REST API. Integrate the REST API with an AWS Lambda function.Configure the legacy mainframe to use the REST API endpoint."
+        "text": "Deploy an Amazon API Gateway REST API. Integrate the REST API with an AWS Lambda function. Configure the legacy mainframe to use the REST API endpoint."
       },
       {
         "value": "B",
-        "text": "Deploy an Amazon API Gateway HTTP API. Integrate the HTTP API with an AWS Lambda function.Configure the legacy mainframe to use the HTTP API endpoint."
+        "text": "Deploy an Amazon API Gateway HTTP API. Integrate the HTTP API with an AWS Lambda function. Configure the legacy mainframe to use the HTTP API endpoint."
       },
       {
         "value": "C",
@@ -16508,7 +16508,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Use the AWS SCT with AWS DMS using a memory optimized replication instance. Create a full load plus change data capture CDC replication task and a table mapping to select all tables.\nThe tell: \"applications migrated one by one with a month in between\" plus \"data must be kept in sync\" means convert the schema, load the data, then keep replicating every change until the last application moves.\nWhy the others are wrong:\n  (A) DataSync plus CDC only — DataSync moves files rather than relational rows, and CDC alone never loads the existing data.\n  (B) DataSync initial load plus a full load and CDC task — self-contradictory: DMS must perform the load, DataSync is the wrong tool for Oracle tables.\n  (D) Compute optimized instance, largest tables only — CDC is memory-hungry, and leaving tables out breaks the sync requirement outright.\nRule to remember: Oracle to Aurora PostgreSQL is SCT for the schema, then DMS full load plus CDC for the data, with all tables mapped. Heavy read and write means memory optimized.",
+    "explanation": "Answer: (C) Use the AWS SCT with AWS DMS using a memory optimized replication instance. Create a full load plus change data capture CDC replication task and a table mapping to select all tables.\nThe tell: \"applications migrated one by one with a month in between\" plus \"data must be kept in sync\" means convert the schema, load the data, then keep replicating every change until the last application moves.\nWhy the others are wrong:\n (A) DataSync plus CDC only — DataSync moves files rather than relational rows, and CDC alone never loads the existing data.\n (B) DataSync initial load plus a full load and CDC task — self-contradictory: DMS must perform the load, DataSync is the wrong tool for Oracle tables.\n (D) Compute optimized instance, largest tables only — CDC is memory-hungry, and leaving tables out breaks the sync requirement outright.\nRule to remember: Oracle to Aurora PostgreSQL is SCT for the schema, then DMS full load plus CDC for the data, with all tables mapped. Heavy read and write means memory optimized.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -16892,7 +16892,7 @@
       },
       {
         "value": "C",
-        "text": "Assign each IAM user to an IAM role by using an inline IAM policy based on operational duties.Assign each role to the appropriate AWS account in the organization."
+        "text": "Assign each IAM user to an IAM role by using an inline IAM policy based on operational duties. Assign each role to the appropriate AWS account in the organization."
       },
       {
         "value": "D",
@@ -16967,7 +16967,7 @@
       },
       {
         "value": "D",
-        "text": "Migrate the entire application to a Kubernetes cluster that has a single container by using Amazon EKS.Implement Amazon Route 53 to geographically distribute traffic."
+        "text": "Migrate the entire application to a Kubernetes cluster that has a single container by using Amazon EKS. Implement Amazon Route 53 to geographically distribute traffic."
       }
     ],
     "answer": [
@@ -17363,7 +17363,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "The company's requirements are:Store gigabytes of rarely accessed files daily.Files must be available within minutes during the first year.Retain files for 7 years cost-effectively.The S3 Glacier Instant Retrieval storage class provides low-cost, long-term storage for data accessed occasionally, with millisecond retrieval time. This fits the requirement for availability within minutes during the first year. After one year, transitioning files to S3 Glacier Deep Archive (the lowest cost S3 storage class) with longer retrieval times is cost-effective for data retention over 7 years.Option B uses S3 Standard and Glacier Flexible Retrieval, which is higher cost during the first year and slower retrieval times. Option C is less cost-efficient because EBS volumes are expensive for rarely accessed data and snapshots incur additional costs. Option D uses EFS, which is designed for low-latency file storage but is more expensive than S3 Glacier classes for long-term archival.References:Amazon S3 Storage Classes (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)S3 Glacier Instant Retrieval (https://aws.amazon.com/s3/storage-classes/glacier-instant-retrieval/) Amazon S3 Lifecycle Management (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle- configuration-examples.html) AWS Well-Architected Framework - Cost Optimization Pillar (https://d1.awsstatic.com/whitepapers/architecture/AWS_Well-Architected_Framework.pdf)",
+    "explanation": "The company's requirements are: Store gigabytes of rarely accessed files daily. Files must be available within minutes during the first year. Retain files for 7 years cost-effectively. The S3 Glacier Instant Retrieval storage class provides low-cost, long-term storage for data accessed occasionally, with millisecond retrieval time. This fits the requirement for availability within minutes during the first year. After one year, transitioning files to S3 Glacier Deep Archive (the lowest cost S3 storage class) with longer retrieval times is cost-effective for data retention over 7 years. Option B uses S3 Standard and Glacier Flexible Retrieval, which is higher cost during the first year and slower retrieval times. Option C is less cost-efficient because EBS volumes are expensive for rarely accessed data and snapshots incur additional costs. Option D uses EFS, which is designed for low-latency file storage but is more expensive than S3 Glacier classes for long-term archival. References: Amazon S3 Storage Classes (https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html)S3 Glacier Instant Retrieval (https://aws.amazon.com/s3/storage-classes/glacier-instant-retrieval/) Amazon S3 Lifecycle Management (https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle- configuration-examples.html) AWS Well-Architected Framework - Cost Optimization Pillar (https://d1.awsstatic.com/whitepapers/architecture/AWS_Well-Architected_Framework.pdf)",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -17684,7 +17684,7 @@
       },
       {
         "value": "C",
-        "text": "Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue.Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database."
+        "text": "Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue. Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database."
       },
       {
         "value": "D",
@@ -17694,7 +17694,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Answer: (C) Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue.Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database.\n\nThe tell: \"minimize the number of connections to the database\" plus \"ensure that data is not lost during periods of heavy traffic\" → a durable buffer between the API and the database, so bursts are absorbed and writes drain at the pace the database can take.\n\nWhy the others are wrong:\n  (A) Larger instance — more memory raises the ceiling, but every device still holds a connection, so the spike still exhausts the instance.\n  (B) Multi-AZ writing to all instances — the standby of a Multi-AZ DB instance is not writable, and Multi-AZ adds failover rather than write throughput.\n  (D) SNS to Lambda — SNS fans out a notification; there is no retained backlog for a slow consumer, so messages that arrive while the function is throttled are not queued for later.\n\nRule to remember: \"Do not lose data during spikes\" plus \"fewer database connections\" is a queue in front of the database; SNS fans out and forgets, SQS holds and retries.",
+    "explanation": "Answer: (C) Modify the API to write incoming data to an Amazon Simple Queue Service (Amazon SQS) queue. Use an AWS Lambda function that Amazon SQS invokes to write data from the queue to the database.\n\nThe tell: \"minimize the number of connections to the database\" plus \"ensure that data is not lost during periods of heavy traffic\" → a durable buffer between the API and the database, so bursts are absorbed and writes drain at the pace the database can take.\n\nWhy the others are wrong:\n  (A) Larger instance — more memory raises the ceiling, but every device still holds a connection, so the spike still exhausts the instance.\n  (B) Multi-AZ writing to all instances — the standby of a Multi-AZ DB instance is not writable, and Multi-AZ adds failover rather than write throughput.\n  (D) SNS to Lambda — SNS fans out a notification; there is no retained backlog for a slow consumer, so messages that arrive while the function is throttled are not queued for later.\n\nRule to remember: \"Do not lose data during spikes\" plus \"fewer database connections\" is a queue in front of the database; SNS fans out and forgets, SQS holds and retries.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -17830,7 +17830,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Configure Amazon Athena to read the encrypted files. Run SQL queries on the data directly in Amazon S3.\n\nThe tell: \"occasional SQL queries\" for a \"sample moving average for a specific calendar day\", with files already written under one prefix per day, and MOST cost-effectively → query the objects where they sit, pay per query, and use the day prefix to scan only one day.\n\nWhy the others are wrong:\n  (B) S3 Select — a filter over a single object with a cut-down SQL dialect; it cannot compute a moving average across a day's worth of files.\n  (C) Redshift plus Spectrum — a provisioned warehouse cluster that bills around the clock for queries the company runs only occasionally.\n  (D) EMR Serverless with Spark — Spark can compute the average, but running a Spark engine is more setup and more cost than serverless SQL for occasional samples.\n\nRule to remember: Occasional SQL over files already in S3 is Athena, and partition prefixes keep the scanned bytes small. Athena reads CSE-KMS data when the table is created with has_encrypted_data set to true.",
+    "explanation": "Answer: (A) Configure Amazon Athena to read the encrypted files. Run SQL queries on the data directly in Amazon S3.\n\nThe tell: \"occasional SQL queries\" for a \"sample moving average for a specific calendar day\", with files already written under one prefix per day, and MOST cost-effectively → query the objects where they sit, pay per query, and use the day prefix to scan only one day.\n\nWhy the others are wrong:\n (B) S3 Select — a filter over a single object with a cut-down SQL dialect; it cannot compute a moving average across a day's worth of files.\n (C) Redshift plus Spectrum — a provisioned warehouse cluster that bills around the clock for queries the company runs only occasionally.\n (D) EMR Serverless with Spark — Spark can compute the average, but running a Spark engine is more setup and more cost than serverless SQL for occasional samples.\n\nRule to remember: Occasional SQL over files already in S3 is Athena, and partition prefixes keep the scanned bytes small. Athena reads CSE-KMS data when the table is created with has_encrypted_data set to true.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -18803,7 +18803,7 @@
       },
       {
         "value": "B",
-        "text": "Place the instances in several dedicated hosts in the same partition of a partition placement group.Choose dedicated hosts that support enhanced networking."
+        "text": "Place the instances in several dedicated hosts in the same partition of a partition placement group. Choose dedicated hosts that support enhanced networking."
       },
       {
         "value": "C",
@@ -18990,19 +18990,19 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company has an on-premises SFTP file transfer solution. The company is migrating to the AWS Cloud to scale the file transfer solution and to optimize costs by using Amazon S3. The company ' s employees will use their credentials for the on-premises Microsoft Active Directory (AD) to access the new solution The company wants to keep the current authentication and file access mechanisms. Which solution will meet these requirements with the LEAST operational overhead?",
+    "stem": "A company has an on-premises SFTP file transfer solution. The company is migrating to the AWS Cloud to scale the file transfer solution and to optimize costs by using Amazon S3. The company's employees will use their credentials for the on-premises Microsoft Active Directory (AD) to access the new solution. The company wants to keep the current authentication and file access mechanisms. Which solution will meet these requirements with the LEAST operational overhead?",
     "options": [
       {
         "value": "A",
-        "text": "Configure an S3 File Gateway. Create SMB file shares on the file gateway that use the existing Active Directory to authenticate"
+        "text": "Configure an S3 File Gateway. Create SMB file shares on the file gateway that use the existing Active Directory to authenticate."
       },
       {
         "value": "B",
-        "text": "Configure an Auto Scaling group with Amazon EC2 instances to run an SFTP solution Configure the group to scale up at 60% CPU utilization."
+        "text": "Configure an Auto Scaling group with Amazon EC2 instances to run an SFTP solution. Configure the group to scale up at 60% CPU utilization."
       },
       {
         "value": "C",
-        "text": "Create an AWS Transfer Family server with SFTP endpoints Choose the AWS Directory Service option as the identity provider Use AD Connector to connect the on-premises Active Directory."
+        "text": "Create an AWS Transfer Family server with SFTP endpoints. Choose the AWS Directory Service option as the identity provider. Use AD Connector to connect the on-premises Active Directory."
       },
       {
         "value": "D",
@@ -19120,7 +19120,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company is creating a web application that will store a large number of images in Amazon S3. The images will be accessed by users over variable periods of time. The company wants to:Retain all the images. Incur no cost for retrieval. Have minimal management overhead. Have the images available with no impact on retrieval time. Which solution meets these requirements?",
+    "stem": "A company is creating a web application that will store a large number of images in Amazon S3. The images will be accessed by users over variable periods of time. The company wants to: Retain all the images. Incur no cost for retrieval. Have minimal management overhead. Have the images available with no impact on retrieval time. Which solution meets these requirements?",
     "options": [
       {
         "value": "A",
@@ -19254,7 +19254,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Send user requests to the SQS queue.Configure the Lambda function with provisioned concurrency. Set the SQS queue as the event source trigger."
+        "text": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Send user requests to the SQS queue. Configure the Lambda function with provisioned concurrency. Set the SQS queue as the event source trigger."
       },
       {
         "value": "B",
@@ -19266,7 +19266,7 @@
       },
       {
         "value": "D",
-        "text": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Send user requests to the SQS queue.Configure the Lambda functions with reserved concurrency. Set the SQS queue as the event source trigger for the functions."
+        "text": "Create an Amazon Simple Queue Service (Amazon SQS) queue. Send user requests to the SQS queue. Configure the Lambda functions with reserved concurrency. Set the SQS queue as the event source trigger for the functions."
       }
     ],
     "answer": [
@@ -19849,11 +19849,11 @@
       },
       {
         "value": "B",
-        "text": "Create an S3 Object Lock default retention policy that retains data for 7 years in governance mode.Create an S3 Lifecycle policy to delete the data after 7 years."
+        "text": "Create an S3 Object Lock default retention policy that retains data for 7 years in governance mode. Create an S3 Lifecycle policy to delete the data after 7 years."
       },
       {
         "value": "C",
-        "text": "Create an S3 Object Lock default retention policy that retains data for 7 years in compliance mode.Create an S3 Lifecycle policy to delete the data after 7 years."
+        "text": "Create an S3 Object Lock default retention policy that retains data for 7 years in compliance mode. Create an S3 Lifecycle policy to delete the data after 7 years."
       },
       {
         "value": "D",
@@ -19975,7 +19975,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Create a DNS record with a failover routing policy that routes all primary traffic to eu-central-1.Configure the routing policy to use the on-premises data center as the secondary location."
+        "text": "Create a DNS record with a failover routing policy that routes all primary traffic to eu-central-1. Configure the routing policy to use the on-premises data center as the secondary location."
       },
       {
         "value": "B",
@@ -20101,7 +20101,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer ALB. The application is served at one hostname that has two dynamic paths. The first path is named /reports and performs CPU-intensive work that has unpredictable traffic. The second path is named/generateToken and must always respond in less than 1 second. All requests currently go to a single target group. The /generateToken path latency exceeds 1 second during periods when the /reports usage is high. The company must ensure that latency for /generateToken remains under 1 second. Which solution will meet this requirement?",
+    "stem": "A company runs a web application on Amazon EC2 instances in an Auto Scaling group behind an Application Load Balancer (ALB). The application is served at one hostname that has two dynamic paths. The first path is named /reports and performs CPU-intensive work that has unpredictable traffic. The second path is named /generateToken and must always respond in less than 1 second. All requests currently go to a single target group. The /generateToken path latency exceeds 1 second during periods when the /reports usage is high. The company must ensure that latency for /generateToken remains under 1 second. Which solution will meet this requirement?",
     "options": [
       {
         "value": "A",
@@ -20629,7 +20629,7 @@
       },
       {
         "value": "B",
-        "text": "Implement Amazon Detective to monitor traffic and to block malicious activity from the internet.Configure Detective to integrate with the ALB."
+        "text": "Implement Amazon Detective to monitor traffic and to block malicious activity from the internet. Configure Detective to integrate with the ALB."
       },
       {
         "value": "C",
@@ -20694,7 +20694,7 @@
       },
       {
         "value": "B",
-        "text": "Use compute-optimized Amazon EC2 instances with instance store volumes as the image cache.Recycle EC2 instances for cache invalidation."
+        "text": "Use compute-optimized Amazon EC2 instances with instance store volumes as the image cache. Recycle EC2 instances for cache invalidation."
       },
       {
         "value": "C",
@@ -21991,23 +21991,23 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company has a web application that has thousands of users. The application uses 8-10 user-uploaded images to generate Al images. Users can download the generated Al Images once every 6 hours. The company also has a premium user option that gives users the ability to download the generated Al images anytime The company uses the user-uploaded images to run Al model training twice a year. The company needs a storage solution to store the images. Which storage solution meets these requirements MOST cost-effectively?",
+    "stem": "A company has a web application that has thousands of users. The application uses 8-10 user-uploaded images to generate AI images. Users can download the generated AI Images once every 6 hours. The company also has a premium user option that gives users the ability to download the generated AI images anytime. The company uses the user-uploaded images to run AI model training twice a year. The company needs a storage solution to store the images. Which storage solution meets these requirements MOST cost-effectively?",
     "options": [
       {
         "value": "A",
-        "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move premium user-generated Al images to S3 Standard. Move non-premium user-generated Al images to S3 Standard-Infrequent Access (S3 Standard-IA)."
+        "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA)."
       },
       {
         "value": "B",
-        "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move all generated Al images to S3 Glacier Flexible Retrieval."
+        "text": "Move uploaded images to Amazon S3 Glacier Deep Archive. Move all generated AI images to S3 Glacier Flexible Retrieval."
       },
       {
         "value": "C",
-        "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access {S3 One Zone-IA) Move premium user-generated Al images to S3 Standard. Move non-premium user-generated Al images to S3 Standard- Infrequent Access (S3 Standard-IA)."
+        "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move premium user-generated AI images to S3 Standard. Move non-premium user-generated AI images to S3 Standard-Infrequent Access (S3 Standard-IA)."
       },
       {
         "value": "D",
-        "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access {S3 One Zone-IA) Move all generated Al images to S3 Glacier Flexible Retrieval"
+        "text": "Move uploaded images to Amazon S3 One Zone-Infrequent Access (S3 One Zone-IA). Move all generated AI images to S3 Glacier Flexible Retrieval."
       }
     ],
     "answer": [
@@ -22064,7 +22064,7 @@
       },
       {
         "value": "B",
-        "text": "Create a fixed monthly budget in AWS Budgets. Create a budget action to apply a service control policy SCP to the OU to deny additional usage when the application team reaches the monthly budget.Configure a budget action to send a notification to an Amazon SNS topic that invokes an AWS Lambda function to stop all running EC2 instances."
+        "text": "Create a fixed monthly budget in AWS Budgets. Create a budget action to apply a service control policy SCP to the OU to deny additional usage when the application team reaches the monthly budget. Configure a budget action to send a notification to an Amazon SNS topic that invokes an AWS Lambda function to stop all running EC2 instances."
       },
       {
         "value": "C",
@@ -22259,7 +22259,7 @@
       },
       {
         "value": "B",
-        "text": "Place the EC2 instances in multiple subnets in a single VPC. Configure a spread placement group.Ensure that the EC2 instances support Elastic Network Adapters (ENAs) and that the drivers are updated on each instance operating system."
+        "text": "Place the EC2 instances in multiple subnets in a single VPC. Configure a spread placement group. Ensure that the EC2 instances support Elastic Network Adapters (ENAs) and that the drivers are updated on each instance operating system."
       },
       {
         "value": "C",
@@ -22328,11 +22328,11 @@
       },
       {
         "value": "C",
-        "text": "Enable Amazon Kinesis Data Streams on the DynamoDB table to capture the trade data changes.Configure Kinesis Data Streams to invoke a Lambda function that writes the data to Amazon S3."
+        "text": "Enable Amazon Kinesis Data Streams on the DynamoDB table to capture the trade data changes. Configure Kinesis Data Streams to invoke a Lambda function that writes the data to Amazon S3."
       },
       {
         "value": "D",
-        "text": "Enable Amazon Kinesis Data Streams on the DynamoDB table to capture the trade data changes.Configure a data stream to be the input for Amazon Data Firehose. Write the data from Data Firehose to Amazon S3."
+        "text": "Enable Amazon Kinesis Data Streams on the DynamoDB table to capture the trade data changes. Configure a data stream to be the input for Amazon Data Firehose. Write the data from Data Firehose to Amazon S3."
       }
     ],
     "answer": [
@@ -22454,7 +22454,7 @@
       },
       {
         "value": "B",
-        "text": "Use multiple AWS Site-to-Site VPN connections to connect the on-premises environment to AWS.Create a transit gateway to establish connectivity between VPCs."
+        "text": "Use multiple AWS Site-to-Site VPN connections to connect the on-premises environment to AWS. Create a transit gateway to establish connectivity between VPCs."
       },
       {
         "value": "C",
@@ -22915,7 +22915,7 @@
       },
       {
         "value": "B",
-        "text": "Create a secret for the database credentials in AWS Secrets Manager. Enable rotation every 90 days.Modify the application to retrieve credentials from Secrets Manager."
+        "text": "Create a secret for the database credentials in AWS Secrets Manager. Enable rotation every 90 days. Modify the application to retrieve credentials from Secrets Manager."
       },
       {
         "value": "C",
@@ -23244,7 +23244,7 @@
       },
       {
         "value": "B",
-        "text": "Use the SELECT INTO OUTFILE S3 query on the Aurora database to export the data to Amazon S3.Configure S3 Lifecycle rules on the S3 bucket."
+        "text": "Use the SELECT INTO OUTFILE S3 query on the Aurora database to export the data to Amazon S3. Configure S3 Lifecycle rules on the S3 bucket."
       },
       {
         "value": "C",
@@ -23258,7 +23258,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Use the SELECT INTO OUTFILE S3 query on the Aurora database to export the data to Amazon S3. Configure S3 Lifecycle rules on the S3 bucket.\n\nThe tell: the goal is to \"optimize costs to archive data\" that has sat in Aurora for five years and is deleted after five years → a native database export straight into S3, where lifecycle rules then move and expire it with no extra service in the path.\n\nWhy the others are wrong:\n  (A) Glue crawler plus Lambda — a crawler only catalogues schemas and partitions, it never exports rows, so a compression job is left for you to build.\n  (C) Glue DataBrew job — a data-preparation service with its own infrastructure and cost, used for a straight database-to-S3 copy.\n  (D) Schema Conversion Tool into Standard-IA — SCT converts schemas, it does not replicate data, and Standard-IA is not an archive class for aged rows.\n\nRule to remember: Aurora MySQL exports to S3 with SELECT INTO OUTFILE S3, and once the data is in S3 the lifecycle rules do the archiving and the deletion.",
+    "explanation": "Answer: (B) Use the SELECT INTO OUTFILE S3 query on the Aurora database to export the data to Amazon S3. Configure S3 Lifecycle rules on the S3 bucket.\n\nThe tell: the goal is to \"optimize costs to archive data\" that has sat in Aurora for five years and is deleted after five years → a native database export straight into S3, where lifecycle rules then move and expire it with no extra service in the path.\n\nWhy the others are wrong:\n (A) Glue crawler plus Lambda — a crawler only catalogues schemas and partitions, it never exports rows, so a compression job is left for you to build.\n (C) Glue DataBrew job — a data-preparation service with its own infrastructure and cost, used for a straight database-to-S3 copy.\n (D) Schema Conversion Tool into Standard-IA — SCT converts schemas, it does not replicate data, and Standard-IA is not an archive class for aged rows.\n\nRule to remember: Aurora MySQL exports to S3 with SELECT INTO OUTFILE S3, and once the data is in S3 the lifecycle rules do the archiving and the deletion.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -23431,7 +23431,7 @@
     "classification_overridden": false,
     "type": "multi",
     "gradeable": true,
-    "stem": "A company needs to design a hybrid network architecture The company ' s workloads are currently stored in the AWS Cloud and in on-premises data centers The workloads require single-digit latencies to communicate The company uses an AWS Transit Gateway transit gateway to connect multiple VPCs Which combination of steps will meet these requirements MOST cost-effectively? (Select TWO.)",
+    "stem": "A company needs to design a hybrid network architecture. The company's workloads are currently stored in the AWS Cloud and in on-premises data centers. The workloads require single-digit latencies to communicate. The company uses an AWS Transit Gateway transit gateway to connect multiple VPCs. Which combination of steps will meet these requirements MOST cost-effectively? (Select TWO.)",
     "options": [
       {
         "value": "A",
@@ -23640,7 +23640,7 @@
       },
       {
         "value": "B",
-        "text": "Use Amazon RDS. Use on-demand capacity mode for the database with General Purpose SSD storage.Configure automatic backups with a retention period of 7 days."
+        "text": "Use Amazon RDS. Use on-demand capacity mode for the database with General Purpose SSD storage. Configure automatic backups with a retention period of 7 days."
       },
       {
         "value": "C",
@@ -23719,7 +23719,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Create an Amazon API Gateway REST API. Define a resource and create a new POST method. Choose AWS as the integration type, and select DynamoDB as the service. Set the action to PutItem.\n\nThe tell: \"developers do not need to interact directly with the DynamoDB table\" while the solution must be \"scalable and reusable\", with the LEAST operational overhead → a managed API that maps straight onto PutItem, so there is no function to write or maintain.\n\nWhy the others are wrong:\n  (A) ALB in front of Lambda — needs a Lambda function plus load balancer plumbing, and an ALB target is not an API contract for application developers.\n  (B) Lambda called from the web app — works, but you own the function and there is no managed front door with keys, throttling or stages.\n  (C) SQS plus Lambda consumer — a queue and a consumer for a single write, and the caller gets no confirmation that the rating was stored.\n\nRule to remember: A reusable API over DynamoDB with no code is API Gateway with the AWS integration type and PutItem; add Lambda only when you need logic in between.",
+    "explanation": "Answer: (D) Create an Amazon API Gateway REST API. Define a resource and create a new POST method. Choose AWS as the integration type, and select DynamoDB as the service. Set the action to PutItem.\n\nThe tell: \"developers do not need to interact directly with the DynamoDB table\" while the solution must be \"scalable and reusable\", with the LEAST operational overhead → a managed API that maps straight onto PutItem, so there is no function to write or maintain.\n\nWhy the others are wrong:\n (A) ALB in front of Lambda — needs a Lambda function plus load balancer plumbing, and an ALB target is not an API contract for application developers.\n (B) Lambda called from the web app — works, but you own the function and there is no managed front door with keys, throttling or stages.\n (C) SQS plus Lambda consumer — a queue and a consumer for a single write, and the caller gets no confirmation that the rating was stored.\n\nRule to remember: A reusable API over DynamoDB with no code is API Gateway with the AWS integration type and PutItem; add Lambda only when you need logic in between.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -24044,7 +24044,7 @@
       },
       {
         "value": "D",
-        "text": "Configure RDS snapshots and use server-side encryption with Amazon S3 managed keys (SSE-S3).Store the keys in AWS CloudHSM."
+        "text": "Configure RDS snapshots and use server-side encryption with Amazon S3 managed keys (SSE-S3). Store the keys in AWS CloudHSM."
       }
     ],
     "answer": [
@@ -24510,7 +24510,7 @@
       },
       {
         "value": "D",
-        "text": "Use AWS Key Management Service (AWS KMS) to create a new default AWS managed aws/rds key.Select this key as the encryption key for operations with Amazon RDS."
+        "text": "Use AWS Key Management Service (AWS KMS) to create a new default AWS managed aws/rds key. Select this key as the encryption key for operations with Amazon RDS."
       },
       {
         "value": "E",
@@ -24521,7 +24521,7 @@
       "B",
       "E"
     ],
-    "explanation": "Answers: (B) Create a snapshot of the DB instance. Create an encrypted copy of the snapshot. Use the encrypted snapshot to create a new DB instance. Adjust the application configuration to use the new DB instance.; (E) Use AWS Key Management Service (AWS KMS) to create a new customer managed key. Select this key as the encryption key for operations with Amazon RDS.\n\nThe tell: \"not encrypting data at rest\" → encryption cannot be switched on for an existing instance, so the data must be carried into an encrypted database, and you must control who can use the key.\n\nWhy the others are wrong:\n  (A) Encrypt the snapshot — no operation adds encryption to an already unencrypted snapshot; you copy it with encryption settings instead.\n  (C) Encryption by modify — encryption at rest is fixed at creation; on an existing database it only arrives through a restore from an encrypted snapshot.\n  (D) Default aws/rds key — an AWS managed key carries a fixed policy you cannot scope to specific accounts, resources, and users, as the requirement demands.\n\nRule to remember: Encrypting an unencrypted RDS database: snapshot, encrypted copy of that snapshot with a customer managed KMS key, restore the copy, repoint the application. Encryption then sticks, because replicas and later snapshots inherit it.",
+    "explanation": "Answers: (B) Create a snapshot of the DB instance. Create an encrypted copy of the snapshot. Use the encrypted snapshot to create a new DB instance. Adjust the application configuration to use the new DB instance.; (E) Use AWS Key Management Service (AWS KMS) to create a new customer managed key. Select this key as the encryption key for operations with Amazon RDS.\n\nThe tell: \"not encrypting data at rest\" → encryption cannot be switched on for an existing instance, so the data must be carried into an encrypted database, and you must control who can use the key.\n\nWhy the others are wrong:\n (A) Encrypt the snapshot — no operation adds encryption to an already unencrypted snapshot; you copy it with encryption settings instead.\n (C) Encryption by modify — encryption at rest is fixed at creation; on an existing database it only arrives through a restore from an encrypted snapshot.\n (D) Default aws/rds key — an AWS managed key carries a fixed policy you cannot scope to specific accounts, resources, and users, as the requirement demands.\n\nRule to remember: Encrypting an unencrypted RDS database: snapshot, encrypted copy of that snapshot with a customer managed KMS key, restore the copy, repoint the application. Encryption then sticks, because replicas and later snapshots inherit it.",
     "assets": [],
     "flags": [
       "multi_select",
@@ -24776,7 +24776,7 @@
       },
       {
         "value": "D",
-        "text": "Configure the DB instance in an Amazon EC2 Auto Scaling group with a minimum group size of three.Use Amazon Route 53 simple routing to distribute requests to all DB instances."
+        "text": "Configure the DB instance in an Amazon EC2 Auto Scaling group with a minimum group size of three. Use Amazon Route 53 simple routing to distribute requests to all DB instances."
       }
     ],
     "answer": [
@@ -25095,7 +25095,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Use a data stream in Amazon Kinesis Data Streams in on-demand mode to capture the clickstream data.Use AWS Lambda to process the data in real time."
+        "text": "Use a data stream in Amazon Kinesis Data Streams in on-demand mode to capture the clickstream data. Use AWS Lambda to process the data in real time."
       },
       {
         "value": "B",
@@ -25225,11 +25225,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure a Windows Server cluster that spans two Availability Zones on Amazon EC2 instances.Install the application on both cluster nodes. Use Amazon FSx for Windows File Server as shared storage between the two cluster nodes."
+        "text": "Configure a Windows Server cluster that spans two Availability Zones on Amazon EC2 instances. Install the application on both cluster nodes. Use Amazon FSx for Windows File Server as shared storage between the two cluster nodes."
       },
       {
         "value": "B",
-        "text": "Configure a Windows Server cluster that spans two Availability Zones on Amazon EC2 instances.Install the application on both cluster nodes Use Amazon Elastic Block Store (Amazon EBS) General Purpose SSD (gp3) volumes as storage attached to the EC2 instances. Set up application-level replication to sync data from one EBS volume in one Availability Zone to another EBS volume in the second Availability Zone."
+        "text": "Configure a Windows Server cluster that spans two Availability Zones on Amazon EC2 instances. Install the application on both cluster nodes Use Amazon Elastic Block Store (Amazon EBS) General Purpose SSD (gp3) volumes as storage attached to the EC2 instances. Set up application-level replication to sync data from one EBS volume in one Availability Zone to another EBS volume in the second Availability Zone."
       },
       {
         "value": "C",
@@ -26877,11 +26877,11 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys.Configure AWS Certificate Manager (ACM) SSL/TLS certificates for encryption in transit."
+        "text": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys. Configure AWS Certificate Manager (ACM) SSL/TLS certificates for encryption in transit."
       },
       {
         "value": "B",
-        "text": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys.Configure IPsec tunnels for encryption in transit"
+        "text": "Configure encryption at rest for Amazon RDS for MySQL by using AWS KMS managed keys. Configure IPsec tunnels for encryption in transit"
       },
       {
         "value": "C",
@@ -27149,7 +27149,7 @@
       },
       {
         "value": "D",
-        "text": "Use AWS CloudTrail and custom Amazon EventBridge triggers to audit the contractors ' actions.Adjust the permissions for each contractor based on activity logs."
+        "text": "Use AWS CloudTrail and custom Amazon EventBridge triggers to audit the contractors ' actions. Adjust the permissions for each contractor based on activity logs."
       }
     ],
     "answer": [
@@ -27267,7 +27267,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Configure DynamoDB with provisioned read and write by using the DynamoDB Standard table class.Set DynamoDB auto scaling to a maximum defined capacity."
+        "text": "Configure DynamoDB with provisioned read and write by using the DynamoDB Standard table class. Set DynamoDB auto scaling to a maximum defined capacity."
       },
       {
         "value": "B",
@@ -27668,7 +27668,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Use Amazon EC2 instances to ingest and process the data streams to Amazon S3 buckets for storage.Use Amazon Athena to search the data. Use Amazon Managed Grafana to create visualizations."
+        "text": "Use Amazon EC2 instances to ingest and process the data streams to Amazon S3 buckets for storage. Use Amazon Athena to search the data. Use Amazon Managed Grafana to create visualizations."
       },
       {
         "value": "B",
@@ -27734,25 +27734,25 @@
     "options": [
       {
         "value": "A",
-        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs.Configure AWS Budgets to send an Amazon SNS notification to an AWS Lambda function. Configure the Lambda function to stop the EC2 instances when the function receives a notification."
+        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs. Configure AWS Budgets to send an Amazon SNS notification to an AWS Lambda function. Configure the Lambda function to stop the EC2 instances when the function receives a notification."
       },
       {
         "value": "B",
-        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs.Implement an action in the alert to automatically stop the EC2 instances."
+        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs. Implement an action in the alert to automatically stop the EC2 instances."
       },
       {
         "value": "C",
-        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of the budgeted amount.Create an Amazon EventBridge scheduled rule. Implement an AWS Lambda function to stop the EC2 instances based on the scheduled rule."
+        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of the budgeted amount. Create an Amazon EventBridge scheduled rule. Implement an AWS Lambda function to stop the EC2 instances based on the scheduled rule."
       },
       {
         "value": "D",
-        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of the budgeted amount.Implement an action in the alert to automatically stop the EC2 instances."
+        "text": "Define an alert in AWS Budgets for when the budget threshold reaches 100% of the budgeted amount. Implement an action in the alert to automatically stop the EC2 instances."
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs.Implement an action in the alert to automatically stop the EC2 instances.\n\nThe tell: \"developers occasionally forget to stop instances\" plus \"wants to use AWS Budgets\" → let the budget perform the stop action itself, and make it forecast-based so it fires before the money is spent.\n\nWhy the others are wrong:\n  (A) SNS plus Lambda — works, but wires up two extra services to do what a budget action already does.\n  (C) EventBridge schedule — a timer knows nothing about spend, so it stops instances whether or not the budget is at risk.\n  (D) Actual-spend threshold — the same budget action, but it waits until 100% of the budget is already spent.\n\nRule to remember: AWS Budgets can run actions directly (stop EC2 or RDS instances, apply an SCP, and so on). A forecasted threshold acts before the overspend; an actual threshold acts after it.",
+    "explanation": "Answer: (B) Define an alert in AWS Budgets for when the budget threshold reaches 100% of forecasted costs. Implement an action in the alert to automatically stop the EC2 instances.\n\nThe tell: \"developers occasionally forget to stop instances\" plus \"wants to use AWS Budgets\" → let the budget perform the stop action itself, and make it forecast-based so it fires before the money is spent.\n\nWhy the others are wrong:\n  (A) SNS plus Lambda — works, but wires up two extra services to do what a budget action already does.\n  (C) EventBridge schedule — a timer knows nothing about spend, so it stops instances whether or not the budget is at risk.\n  (D) Actual-spend threshold — the same budget action, but it waits until 100% of the budget is already spent.\n\nRule to remember: AWS Budgets can run actions directly (stop EC2 or RDS instances, apply an SCP, and so on). A forecasted threshold acts before the overspend; an actual threshold acts after it.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -28210,7 +28210,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Use Amazon EMR to ingest the data directly from the database to the QuickSight SPICE engine.Include only the required columns."
+        "text": "Use Amazon EMR to ingest the data directly from the database to the QuickSight SPICE engine. Include only the required columns."
       },
       {
         "value": "B",
@@ -28287,13 +28287,13 @@
       },
       {
         "value": "D",
-        "text": "Implement an AWS Site-to-Site VPN connection between the VPC and the on-premises data center.Use the VPN connection to make API calls from the private subnets to the on-premises data center."
+        "text": "Implement an AWS Site-to-Site VPN connection between the VPC and the on-premises data center. Use the VPN connection to make API calls from the private subnets to the on-premises data center."
       }
     ],
     "answer": [
       "D"
     ],
-    "explanation": "Answer: (D) Implement an AWS Site-to-Site VPN connection between the VPC and the on-premises data center.Use the VPN connection to make API calls from the private subnets to the on-premises data center.\n\nThe tell: \"API ... available on the internet and is hosted in the company's on-premises data center\" plus \"MOST cost-effectively\" → one encrypted tunnel from the VPC to the data centre, no multi-VPC hub.\n\nWhy the others are wrong:\n  (A) Transit Gateway — built to hub many VPCs and attachments; the hourly and attachment charges are wasted on a single VPC.\n  (B) NAT gateway — gives the private subnets general internet egress, not a private path to a service in the data centre.\n  (C) AWS PrivateLink — connects consumers to endpoint services published behind an NLB; it does not extend into your own on-premises network.\n\nRule to remember: One VPC to on-premises, cost first → Site-to-Site VPN over the internet. Many VPCs → Transit Gateway. Direct Connect is for predictable bandwidth and consistent latency, not least cost.",
+    "explanation": "Answer: (D) Implement an AWS Site-to-Site VPN connection between the VPC and the on-premises data center. Use the VPN connection to make API calls from the private subnets to the on-premises data center.\n\nThe tell: \"API ... available on the internet and is hosted in the company's on-premises data center\" plus \"MOST cost-effectively\" → one encrypted tunnel from the VPC to the data centre, no multi-VPC hub.\n\nWhy the others are wrong:\n  (A) Transit Gateway — built to hub many VPCs and attachments; the hourly and attachment charges are wasted on a single VPC.\n  (B) NAT gateway — gives the private subnets general internet egress, not a private path to a service in the data centre.\n  (C) AWS PrivateLink — connects consumers to endpoint services published behind an NLB; it does not extend into your own on-premises network.\n\nRule to remember: One VPC to on-premises, cost first → Site-to-Site VPN over the internet. Many VPCs → Transit Gateway. Direct Connect is for predictable bandwidth and consistent latency, not least cost.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -28352,7 +28352,7 @@
       },
       {
         "value": "D",
-        "text": "Create a secondary failover routing policy record. Configure the value to be the static website.Associate the record with a Route 53 health check."
+        "text": "Create a secondary failover routing policy record. Configure the value to be the static website. Associate the record with a Route 53 health check."
       },
       {
         "value": "E",
@@ -28415,11 +28415,11 @@
       },
       {
         "value": "B",
-        "text": "Use AWS Key Management Service (AWS KMS) to create multiple keys by importing key material.Apply tags to identify each key. Use attribute-based access control (ABAC) condition keys to control access to the keys."
+        "text": "Use AWS Key Management Service (AWS KMS) to create multiple keys by importing key material. Apply tags to identify each key. Use attribute-based access control (ABAC) condition keys to control access to the keys."
       },
       {
         "value": "C",
-        "text": "Use AWS CloudHSM to create a CloudHSM cluster in the company ' s primary Region. Synchronize the CloudHSM cluster to additional Regions by using the CloudHSM Management Utility (CMU)."
+        "text": "Use AWS CloudHSM to create a CloudHSM cluster in the company 's primary Region. Synchronize the CloudHSM cluster to additional Regions by using the CloudHSM Management Utility (CMU)."
       },
       {
         "value": "D",
@@ -28610,7 +28610,7 @@
       },
       {
         "value": "B",
-        "text": "Create an Amazon Redshift cluster for each department. Use AWS Glue to ingest into the Redshift cluster only the tables and columns that are relevant to that department. Create Redshift database users.Grant the users access to the relevant department ' s Redshift cluster. Use Amazon Redshift to analyze the data."
+        "text": "Create an Amazon Redshift cluster for each department. Use AWS Glue to ingest into the Redshift cluster only the tables and columns that are relevant to that department. Create Redshift database users. Grant the users access to the relevant department ' s Redshift cluster. Use Amazon Redshift to analyze the data."
       },
       {
         "value": "C",
@@ -29071,7 +29071,7 @@
       },
       {
         "value": "B",
-        "text": "Use an Amazon FSx for Lustre file system and Amazon S3 with Data Repository Association (DRA).Preload the data from Amazon S3 to the Lustre file system to train the FM."
+        "text": "Use an Amazon FSx for Lustre file system and Amazon S3 with Data Repository Association (DRA). Preload the data from Amazon S3 to the Lustre file system to train the FM."
       },
       {
         "value": "C",
@@ -29085,7 +29085,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Use an Amazon FSx for Lustre file system and Amazon S3 with Data Repository Association (DRA).Preload the data from Amazon S3 to the Lustre file system to train the FM.\n\nThe tell: \"natively integrated with Amazon S3\" plus \"high throughput\" and \"reduce data loading time\" for a training cluster → a parallel file system that presents S3 objects as files and can preload them.\n\nWhy the others are wrong:\n  (A) EFS plus DataSync — a copy step into a general-purpose file system whose throughput per TB is far below Lustre.\n  (C) EBS volumes — per-instance block storage that needs manual copying and cannot be shared across the training cluster.\n  (D) DataSync to local files — a transfer tool, not a persistent high-throughput file system for training.\n\nRule to remember: HPC and ML training over an S3 data lake → FSx for Lustre with a data repository association (lazy import or preload). DataSync moves data; it is not the file system.",
+    "explanation": "Answer: (B) Use an Amazon FSx for Lustre file system and Amazon S3 with Data Repository Association (DRA). Preload the data from Amazon S3 to the Lustre file system to train the FM.\n\nThe tell: \"natively integrated with Amazon S3\" plus \"high throughput\" and \"reduce data loading time\" for a training cluster → a parallel file system that presents S3 objects as files and can preload them.\n\nWhy the others are wrong:\n  (A) EFS plus DataSync — a copy step into a general-purpose file system whose throughput per TB is far below Lustre.\n  (C) EBS volumes — per-instance block storage that needs manual copying and cannot be shared across the training cluster.\n  (D) DataSync to local files — a transfer tool, not a persistent high-throughput file system for training.\n\nRule to remember: HPC and ML training over an S3 data lake → FSx for Lustre with a data repository association (lazy import or preload). DataSync moves data; it is not the file system.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -29197,7 +29197,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Send the survey results data to an Amazon API Gateway endpoint that is connected to an Amazon Simple Queue Service (Amazon SQS) queue. Create an AWS Lambda function to poll the SQS queue, call Amazon Comprehend for sentiment analysis, and save the results to an Amazon DynamoDB table.Set the TTL for all records to 365 days in the future."
+        "text": "Send the survey results data to an Amazon API Gateway endpoint that is connected to an Amazon Simple Queue Service (Amazon SQS) queue. Create an AWS Lambda function to poll the SQS queue, call Amazon Comprehend for sentiment analysis, and save the results to an Amazon DynamoDB table. Set the TTL for all records to 365 days in the future."
       },
       {
         "value": "B",
@@ -29215,7 +29215,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Send the survey results data to an Amazon API Gateway endpoint that is connected to an Amazon Simple Queue Service (Amazon SQS) queue. Create an AWS Lambda function to poll the SQS queue, call Amazon Comprehend for sentiment analysis, and save the results to an Amazon DynamoDB table.Set the TTL for all records to 365 days in the future.\n\nThe tell: \"thousands of customers every hour\" plus \"available for the previous 12 months\" → buffer the burst in a queue, process with serverless code, and let the store expire each record by itself.\n\nWhy the others are wrong:\n  (B) API on one EC2 instance — you scale and patch it, and it becomes the bottleneck at peak survey volume.\n  (C) Rekognition plus S3 lifecycle — Rekognition analyses images and video, not text sentiment.\n  (D) Lex for sentiment — Lex builds conversational bots; sentiment on text is Amazon Comprehend.\n\nRule to remember: Text sentiment → Amazon Comprehend. Spiky, high-volume ingest → API Gateway plus SQS plus Lambda. Per-record expiry → DynamoDB TTL, not a lifecycle rule.",
+    "explanation": "Answer: (A) Send the survey results data to an Amazon API Gateway endpoint that is connected to an Amazon Simple Queue Service (Amazon SQS) queue. Create an AWS Lambda function to poll the SQS queue, call Amazon Comprehend for sentiment analysis, and save the results to an Amazon DynamoDB table. Set the TTL for all records to 365 days in the future.\n\nThe tell: \"thousands of customers every hour\" plus \"available for the previous 12 months\" → buffer the burst in a queue, process with serverless code, and let the store expire each record by itself.\n\nWhy the others are wrong:\n  (B) API on one EC2 instance — you scale and patch it, and it becomes the bottleneck at peak survey volume.\n  (C) Rekognition plus S3 lifecycle — Rekognition analyses images and video, not text sentiment.\n  (D) Lex for sentiment — Lex builds conversational bots; sentiment on text is Amazon Comprehend.\n\nRule to remember: Text sentiment → Amazon Comprehend. Spiky, high-volume ingest → API Gateway plus SQS plus Lambda. Per-record expiry → DynamoDB TTL, not a lifecycle rule.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -29396,7 +29396,7 @@
       },
       {
         "value": "B",
-        "text": "Migrate the data from the EBS volumes to an Amazon Elastic File System (Amazon EFS) file system.Use the EFS Standard storage class. Invoke an AWS Lambda function to increase the EFS volume capacity based on user input."
+        "text": "Migrate the data from the EBS volumes to an Amazon Elastic File System (Amazon EFS) file system. Use the EFS Standard storage class. Invoke an AWS Lambda function to increase the EFS volume capacity based on user input."
       },
       {
         "value": "C",
@@ -29786,7 +29786,7 @@
       },
       {
         "value": "B",
-        "text": "Enable Amazon DynamoDB Streams for the existing table. Create a new table in the second Region.Create a new application that uses the DynamoDB Streams Kinesis Adapter and the Amazon Kinesis Client Library (KCL). Configure the new application to read data from the DynamoDB table in the first Region and to write the data to the new table in the second Region."
+        "text": "Enable Amazon DynamoDB Streams for the existing table. Create a new table in the second Region. Create a new application that uses the DynamoDB Streams Kinesis Adapter and the Amazon Kinesis Client Library (KCL). Configure the new application to read data from the DynamoDB table in the first Region and to write the data to the new table in the second Region."
       },
       {
         "value": "C",
@@ -29794,7 +29794,7 @@
       },
       {
         "value": "D",
-        "text": "Enable Amazon DynamoDB Streams for the existing table. Create a new table in the second Region.Create an AWS Lambda function in the first Region that reads data from the table in the first Region and writes the data to the new table in the second Region. Set a DynamoDB stream as the input trigger for the Lambda function."
+        "text": "Enable Amazon DynamoDB Streams for the existing table. Create a new table in the second Region. Create an AWS Lambda function in the first Region that reads data from the table in the first Region and writes the data to the new table in the second Region. Set a DynamoDB stream as the input trigger for the Lambda function."
       }
     ],
     "answer": [
@@ -29977,7 +29977,7 @@
     "options": [
       {
         "value": "A",
-        "text": "Deploy an Amazon API Gateway REST API with edge-optimized API endpoints for all cus-tomers.Create AWS Lambda functions. Optimize Lambda performance by adjusting the memory settings and configuring provisioned concurrency."
+        "text": "Deploy an Amazon API Gateway REST API with edge-optimized API endpoints for all cus-tomers. Create AWS Lambda functions. Optimize Lambda performance by adjusting the memory settings and configuring provisioned concurrency."
       },
       {
         "value": "B",
@@ -29995,7 +29995,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Deploy an Amazon API Gateway REST API with edge-optimized API endpoints for all cus-tomers.Create AWS Lambda functions. Optimize Lambda performance by adjusting the memory settings and configuring provisioned concurrency.\n\nThe tell: \"minimize latency regardless of the application\" user's \"geographic location\" plus \"initial amount of traffic that the application will handle is un-known\" → a CloudFront edge in front of the API, with compute that scales from zero and can be pre-warmed.\n\nWhy the others are wrong:\n  (B) Regional plus reserved concurrency — no edge locations for distant users, and reserved concurrency caps concurrency instead of pre-warming it.\n  (C) Regional plus HTTP integration — an HTTP integration only proxies to a backend URI; it changes neither latency nor cold starts.\n  (D) NLB per Region — not serverless, one load balancer per Region to run, and no edge caching at all.\n\nRule to remember: Edge-optimized REST endpoints put CloudFront in front automatically, which is the global-latency answer; provisioned concurrency pre-warms Lambda while reserved concurrency only sets a ceiling.",
+    "explanation": "Answer: (A) Deploy an Amazon API Gateway REST API with edge-optimized API endpoints for all cus-tomers. Create AWS Lambda functions. Optimize Lambda performance by adjusting the memory settings and configuring provisioned concurrency.\n\nThe tell: \"minimize latency regardless of the application\" user's \"geographic location\" plus \"initial amount of traffic that the application will handle is un-known\" → a CloudFront edge in front of the API, with compute that scales from zero and can be pre-warmed.\n\nWhy the others are wrong:\n  (B) Regional plus reserved concurrency — no edge locations for distant users, and reserved concurrency caps concurrency instead of pre-warming it.\n  (C) Regional plus HTTP integration — an HTTP integration only proxies to a backend URI; it changes neither latency nor cold starts.\n  (D) NLB per Region — not serverless, one load balancer per Region to run, and no edge caching at all.\n\nRule to remember: Edge-optimized REST endpoints put CloudFront in front automatically, which is the global-latency answer; provisioned concurrency pre-warms Lambda while reserved concurrency only sets a ceiling.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -30233,7 +30233,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company uses an Amazon S3 bucket as its data lake storage platform The S3 bucket contains a massive amount of data that is accessed randomly by multiple teams and hundreds of applications. The company wants to reduce the S3 storage costs and provide immediate availability for frequently accessed objects What is the MOST operationally efficient solution that meets these requirements?",
+    "stem": "A company uses an Amazon S3 bucket as its data lake storage platform. The S3 bucket contains a massive amount of data that is accessed randomly by multiple teams and hundreds of applications. The company wants to reduce the S3 storage costs and provide immediate availability for frequently accessed objects. What is the MOST operationally efficient solution that meets these requirements?",
     "options": [
       {
         "value": "A",
@@ -30241,7 +30241,7 @@
       },
       {
         "value": "B",
-        "text": "Store objects in Amazon S3 Glacier Use S3 Select to provide applications with access to the data."
+        "text": "Store objects in Amazon S3 Glacier. Use S3 Select to provide applications with access to the data."
       },
       {
         "value": "C",
@@ -30249,13 +30249,13 @@
       },
       {
         "value": "D",
-        "text": "Transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class Create an AWS Lambda function to transition objects to the S3 Standard storage class when they are accessed by an application"
+        "text": "Transition objects to the S3 Standard-Infrequent Access (S3 Standard-IA) storage class. Create an AWS Lambda function to transition objects to the S3 Standard storage class when they are accessed by an application"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Answer: (A) Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class\n\nThe tell: \"accessed randomly by multiple teams and hundreds of applications\" plus \"reduce the S3 storage costs and provide immediate availability for frequently accessed objects\" → access pattern per object is unknowable, so let S3 move each object between tiers.\n\nWhy the others are wrong:\n  (B) Glacier plus S3 Select — archive retrieval latency and per-request Select charges; not immediate availability.\n  (C) Analysis into Standard-IA — storage class analysis needs about a month of observation, and still-heavily-read objects would pay Standard-IA retrieval fees.\n  (D) Standard-IA plus Lambda promote — you build and operate a tier-hopping machine, and the 30-day minimum charge makes the hopping expensive.\n\nRule to remember: Unknown or shifting access pattern → Intelligent-Tiering (no retrieval fees, no minimum storage duration). Standard-IA only when access is provably rare and objects live 30 days or more.",
+    "explanation": "Answer: (A) Create an S3 Lifecycle rule to transition objects to the S3 Intelligent-Tiering storage class. The tell: \"accessed randomly by multiple teams and hundreds of applications\" plus \"reduce the S3 storage costs and provide immediate availability for frequently accessed objects\" → access pattern per object is unknowable, so let S3 move each object between tiers. Why the others are wrong: (B) Glacier plus S3 Select — archive retrieval latency and per-request Select charges; not immediate availability. (C) Analysis into Standard-IA — storage class analysis needs about a month of observation, and still-heavily-read objects would pay Standard-IA retrieval fees. (D) Standard-IA plus Lambda promote — you build and operate a tier-hopping machine, and the 30-day minimum charge makes the hopping expensive. Rule to remember: Unknown or shifting access pattern → Intelligent-Tiering (no retrieval fees, no minimum storage duration). Standard-IA only when access is provably rare and objects live 30 days or more.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -30382,7 +30382,7 @@
       },
       {
         "value": "B",
-        "text": "Deploy the web application on Amazon EC2 instances in private subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in public subnets. Attach an internet gateway to the VPC.Set the inbound source of the ALB ' s security group to the company ' s office network CIDR block."
+        "text": "Deploy the web application on Amazon EC2 instances in private subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in public subnets. Attach an internet gateway to the VPC. Set the inbound source of the ALB ' s security group to the company ' s office network CIDR block."
       },
       {
         "value": "C",
@@ -30396,7 +30396,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Answer: (B) Deploy the web application on Amazon EC2 instances in private subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in public subnets. Attach an internet gateway to the VPC.Set the inbound source of the ALB ' s security group to the company ' s office network CIDR block.\n\nThe tell: \"accessible only from the company\" office, with a Site-to-Site VPN already in place, plus \"download security patches for the web application from the internet\" → private app subnets, an internal ALB locked to the office CIDR, and outbound-only internet via NAT.\n\nWhy the others are wrong:\n  (A) Public subnets plus 0.0.0.0/0 — the application becomes reachable from the whole internet.\n  (C) NAT in private subnets — NAT gateways belong in public subnets, and an outbound rule on the ALB does not control who may connect.\n  (D) Public ALB plus outbound 0.0.0.0/0 — a public load balancer is internet-facing, and an egress rule has no effect on inbound requests.\n\nRule to remember: Who may reach the ALB is decided by inbound rules only. NAT gateways live in public subnets, use an internet gateway, and give private instances outbound-only access for patching.",
+    "explanation": "Answer: (B) Deploy the web application on Amazon EC2 instances in private subnets behind an internal Application Load Balancer (ALB). Deploy NAT gateways in public subnets. Attach an internet gateway to the VPC. Set the inbound source of the ALB ' s security group to the company ' s office network CIDR block.\n\nThe tell: \"accessible only from the company\" office, with a Site-to-Site VPN already in place, plus \"download security patches for the web application from the internet\" → private app subnets, an internal ALB locked to the office CIDR, and outbound-only internet via NAT.\n\nWhy the others are wrong:\n  (A) Public subnets plus 0.0.0.0/0 — the application becomes reachable from the whole internet.\n  (C) NAT in private subnets — NAT gateways belong in public subnets, and an outbound rule on the ALB does not control who may connect.\n  (D) Public ALB plus outbound 0.0.0.0/0 — a public load balancer is internet-facing, and an egress rule has no effect on inbound requests.\n\nRule to remember: Who may reach the ALB is decided by inbound rules only. NAT gateways live in public subnets, use an internet gateway, and give private instances outbound-only access for patching.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -30439,7 +30439,7 @@
     "classification_overridden": false,
     "type": "multi",
     "gradeable": true,
-    "stem": "A company recently launched a new product that is highly available in one AWS Region The product consists of an application that runs on Amazon Elastic Container Service (Amazon ECS), apublic Application Load Balancer (ALB), and an Amazon DynamoDB table. The company wants a solution that will make the application highly available across Regions. Which combination of steps will meet these requirements? (Select THREE.)",
+    "stem": "A company recently launched a new product that is highly available in one AWS Region. The product consists of an application that runs on Amazon Elastic Container Service (Amazon ECS), a public Application Load Balancer (ALB), and an Amazon DynamoDB table. The company wants a solution that will make the application highly available across Regions. Which combination of steps will meet these requirements? (Select THREE.)",
     "options": [
       {
         "value": "A",
@@ -30787,7 +30787,7 @@
       },
       {
         "value": "C",
-        "text": "Deploy an SFTP server endpoint by using AWS Transfer for SFTP and an Amazon S3 bucket.Configure the EC2 instances in the Auto Scaling group to connect to the SFTP server."
+        "text": "Deploy an SFTP server endpoint by using AWS Transfer for SFTP and an Amazon S3 bucket. Configure the EC2 instances in the Auto Scaling group to connect to the SFTP server."
       },
       {
         "value": "D",
@@ -30840,7 +30840,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "A company has a three-tier web application that processes orders from customers. The web tier consists of Amazon EC2 instances behind an Application Load Balancer. The processing tier consists of EC2 instances. The company decoupled the web tier and processing tier by using Amazon Simple Queue Service (Amazon SQS). The storage layer uses Amazon DynamoDB. At peak times some users report order processing delays and halts. The company has noticed that during these delays, the EC2 instances are running at 100% CPU usage, and the SQS queue fills up. The peak times are variable and unpredictable. The company needs to improve the performance of the applicationWhich solution will meet these requirements?",
+    "stem": "A company has a three-tier web application that processes orders from customers. The web tier consists of Amazon EC2 instances behind an Application Load Balancer. The processing tier consists of EC2 instances. The company decoupled the web tier and processing tier by using Amazon Simple Queue Service (Amazon SQS). The storage layer uses Amazon DynamoDB. At peak times some users report order processing delays and halts. The company has noticed that during these delays, the EC2 instances are running at 100% CPU usage, and the SQS queue fills up. The peak times are variable and unpredictable. The company needs to improve the performance of the application. Which solution will meet these requirements?",
     "options": [
       {
         "value": "A",
@@ -30992,7 +30992,7 @@
       },
       {
         "value": "D",
-        "text": "Create and configure an Auto Scaling group to launch private EC2 instances in multiple AWS Regions.Add the instances to a target group behind a new Application Load Balancer."
+        "text": "Create and configure an Auto Scaling group to launch private EC2 instances in multiple AWS Regions. Add the instances to a target group behind a new Application Load Balancer."
       },
       {
         "value": "E",
