@@ -273,6 +273,39 @@ When an item is missed:
 3. Log the diagnosis in `study_log.md` (`MISCONCEPTION: ...`).
 4. Do not move to a new domain until the failed node has one correct answer at confidence ≥2.
 
+## 6.1 Damaged dumps (PDF-digitised question banks)
+
+A dump that went through a PDF loses spaces between words, sentence stops and characters
+(`I` for `1`, `NL B` for `NLB`, `duster` for `cluster`). Repair it in three stages, in this order,
+and never widen one stage to cover the next:
+
+1. `node engine/tools/dump-repair/repair_scan_text.mjs <CERT> --apply` — the deterministic half
+   (glued keywords, sentence boundaries, vocabulary-checked OCR glyphs). It writes the bank **and**
+   the raw dumps, so a later `ingest` reproduces the fix instead of re-breaking it.
+2. `node engine/tools/dump-repair/msi_repair_scan.mjs <CERT> --propose` then `--apply <proposals>`
+   — the MSI's `qwen3.5:9b-64k` proposes, `engine/core/scan-repair.mjs` judges word by word and keeps
+   only edits a scanner could physically have made. Every accepted and refused edit lands in
+   `<CERT>/SCAN_REPAIRS.json`. It never reads or writes an answer key.
+3. `node engine/tools/dump-repair/apply_manual_repairs.mjs <CERT> --apply` — what the judge refuses
+   (`modem→modern`, `CLCD→CI/CD`, `principle→principal` is an edit, not a scan artefact). The list is
+   `<CERT>/MANUAL_REPAIRS.json`, `{ id, field, from, to, why }`; each `from` must occur exactly once in
+   its own field, and the entry is recorded with `origen: "ai"`.
+
+Rules that came from doing it wrong:
+
+- **Measure the damage before repairing it.** A dictionary score called 722 SAP-C03 items broken and
+  was mostly counting AWS jargon (`PrivateLink`, `Firehose`) as damage.
+- **A residue count is not a damage count.** The detectors fire on legitimate identifiers
+  (`CodeDeployDefault.OneAtATime`, `costCenter`, `enableDnsSupport`, `${aws:PrincipalTag/...}`), on
+  doc URLs and on bullet lists. Read the list before believing it.
+- **Never replay a single accepted edit as a global substring.** It loses the sentence that anchored
+  it: `"class" → "class."` appended a period to every *class* in the dump. The raw dumps belong to the
+  deterministic pass, whose rules are context-free by construction.
+- **A dictionary-only resolver is a trap.** It proposed 230 "fixes" and most changed meaning
+  (`redelivery→delivery`, `unreplicated→replicated`, `fibre→five`). Deleted 2026-12-11; do not rebuild it.
+- Preserve the bank's own indentation when writing it. A tool that rewrites at indent 1 turns a text
+  repair into a 115 000-line diff.
+
 ## 7. Files and commands
 
 ```
