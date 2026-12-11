@@ -726,7 +726,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a semantic model that contains the following tables:* Sales* Product* LocationYou are creating a DAX measure named Measure1 that will calculate the percentage of all the sales of a selected product. Heasure1 will use the following DAX formula. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
+    "stem": "You have a semantic model that contains the following tables:* Sales* Product* LocationYou are creating a DAX measure named Measure1 that will calculate the percentage of all the sales of a selected product. Measure1 will use the following DAX formula. For each of the following statements, select Yes if the statement is true. Otherwise, select No. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -1316,7 +1316,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Scenario: Workspace1 contains: Pipeline1 and Lakehouse1.A folder named Folder1 is created in Workspace1. Lakehouse1 is moved into Folder1.A deployment pipeline DeployPipeline1 deploys from Workspace1 # Workspace2. Key Behavior: Deployment pipelines in Microsoft Fabric maintain the folder hierarchy of items when deploying between workspaces. If an item (Lakehouse1) is placed in a folder (Folder1), the same folder structure is replicated in the target workspace. Items not placed in the folder (Pipeline1) remain at the root level. Result in Workspace2 after deployment: Pipeline1 remains at the root. Lakehouse1 is placed inside Folder1.",
+    "explanation": "Scenario: Workspace1 contains: Pipeline1 and Lakehouse1. A folder named Folder1 is created in Workspace1. Lakehouse1 is moved into Folder1. A deployment pipeline DeployPipeline1 deploys from Workspace1 # Workspace2. Key Behavior: Deployment pipelines in Microsoft Fabric maintain the folder hierarchy of items when deploying between workspaces. If an item (Lakehouse1) is placed in a folder (Folder1), the same folder structure is replicated in the target workspace. Items not placed in the folder (Pipeline1) remain at the root level. Result in Workspace2 after deployment: Pipeline1 remains at the root. Lakehouse1 is placed inside Folder1.",
     "assets": [],
     "flags": [
       "explanation_noise"
@@ -1418,7 +1418,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Fabric eventhouse named Eventhousel that contains a table named Weatherdata. A sample of the data in Weatherdata is shown in the following table. You plan to use a KQL queryset to manipulate the data in Eventhouse1. The result set must have the following columns. You need to build the query. Which four KQL statements should you use in sequence? To answer, move the appropriate statements from the list of statements to the answer area and arrange them in the correct order.",
+    "stem": "You have a Fabric eventhouse named Eventhouse1 that contains a table named Weatherdata. A sample of the data in Weatherdata is shown in the following table. You plan to use a KQL queryset to manipulate the data in Eventhouse1. The result set must have the following columns. You need to build the query. Which four KQL statements should you use in sequence? To answer, move the appropriate statements from the list of statements to the answer area and arrange them in the correct order.",
     "options": [],
     "answer": [],
     "explanation": "Comprehensive Detailed ExplanationStep 1: Understanding the requirementWe need a KQL query that: Reads data from Weatherdata. Orders by Datetime. Calculates Delta_temperature as the difference between the current row and the preceding row. Returns the final columns: Datetime, Lat, Long, Temperature, Delta_temperature. Step 2: Evaluate the provided statementsWeatherdata # Starts the query with the source table.| sort by Datetime asc # Ensures chronological order, required for prev() to work correctly.| extend Delta_temperature = Temperature - prev(Temperature) # Computes difference between the current row and the previous row's temperature.| project Datetime, Lat, Long, Temperature, Delta_temperature # Selects the required output columns. Step 3: Incorrect choices (to avoid)next(Temperature,1) # Would calculate the difference with the next row, not the previous.prev(Temperature,2) # Would skip one row, giving the difference with two rows back, which is not needed.summarize ... by Datetime # Aggregates the data; not required here since we just need row-level differences. Step 4: Final Correct SequenceWeatherdata| sort by Datetime asc| extend Delta_temperature = Temperature - prev(Temperature)| project Datetime, Lat, Long, Temperature, Delta_temperatureReferencesprev() function in KQLextend operator in KQLproject operator in KQL",
@@ -1797,7 +1797,7 @@
       },
       {
         "value": "D",
-        "text": "an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the minimum value of the OrderiD column m thedestination lakehouse"
+        "text": "an Azure Data Factory pipeline that executes a Stored procedure activity to retrieve the minimum value of the OrderiD column in the destination lakehouse"
       }
     ],
     "answer": [
@@ -1979,7 +1979,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have Fabric tenant. You need to create a sematic model that delivers fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations. Which storage mode should you select?",
+    "stem": "You have Fabric tenant. You need to create a semantic model that delivers fast report rendering, minimizes query latency, and maximizes flexibility for DAX calculations. Which storage mode should you select?",
     "options": [
       {
         "value": "A",
@@ -2044,7 +2044,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric deployment pipeline that includes three stages named Development, Test, and Production. Each stage is assigned to its own workspace on a Fabric capacity.A paginated report in the Development workspace connects to a semantic model in the same workspace. You deploy both the paginated report and the semantic model from the Development workspace to the Test workspace. After the deployment, users report that the paginated report in Test still returns data from the semantic model in Development. You need to ensure that the paginated report in the Test workspace queries the semantic model in the same workspace after deployments. What should you do?",
+    "stem": "You have a Fabric deployment pipeline that includes three stages named Development, Test, and Production. Each stage is assigned to its own workspace on a Fabric capacity. A paginated report in the Development workspace connects to a semantic model in the same workspace. You deploy both the paginated report and the semantic model from the Development workspace to the Test workspace. After the deployment, users report that the paginated report in Test still returns data from the semantic model in Development. You need to ensure that the paginated report in the Test workspace queries the semantic model in the same workspace after deployments. What should you do?",
     "options": [
       {
         "value": "A",
@@ -3099,7 +3099,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Fabric tenant that contains a warehouse.A user discovers that a report that usually takes two minutes to render has been running for 45 minutes and has still not rendered. You need to identify what is preventing the report query from completing. Which dynamic management view (DMV) should you use?",
+    "stem": "You have a Fabric tenant that contains a warehouse. A user discovers that a report that usually takes two minutes to render has been running for 45 minutes and has still not rendered. You need to identify what is preventing the report query from completing. Which dynamic management view (DMV) should you use?",
     "options": [
       {
         "value": "A",
@@ -5636,7 +5636,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Microsoft Power Bl semantic model that contains a single table named Orders. Orders contains the following columns:* Product Name* Order Date* QuantityYou have a Power Bl report that contains a page named Inventory. Inventory contains a slicer for the Product Name column and a clustered column chart that shows Quantity by Order Date.You need to ensure that users can select whether to display Quantity by Product Name or Quantity by Order Date in the chart. The solution must minimize development effort. What should you create?",
+    "stem": "You have a Microsoft Power Bl semantic model that contains a single table named Orders. Orders contains the following columns:* Product Name* Order Date* QuantityYou have a Power Bl report that contains a page named Inventory. Inventory contains a slicer for the Product Name column and a clustered column chart that shows Quantity by Order Date. You need to ensure that users can select whether to display Quantity by Product Name or Quantity by Order Date in the chart. The solution must minimize development effort. What should you create?",
     "options": [
       {
         "value": "A",
@@ -6943,7 +6943,7 @@
     "classification_overridden": true,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Fabric tenant that contains a semantic model named Modell. Model1 contains a table named TemperatureUnit. TemperatureUnit contains a column named Unit. Unit contains manually added options foe Celsius and Fahrenheit. Modell contains the following, measures:A measure that contains the following expression.A measure that contains the following expression:[TemperatureMetric] = AVERAGE(Weather[TempC] )A dynamic measure that contains the following expression:[TemperatureDisplay] = VAR Unit = SELECTEDVALUE(TemperatureUnit[Unit] , \" Celsius \" ) VAR CelsiusValue = [TemperatureMetric] RETURN SWITCH( Unit, \" Fahrenheit \" , (CelsiusValue * 9/5) + 32, CelsiusValue ) You need to add a dynamic format string to the [TemperatureDisplay] measure to enable users to switch display values between metric (Celsius) and imperial (Fahrenheit). How should you complete the DAX expression? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Fabric tenant that contains a semantic model named Modell. Model1 contains a table named TemperatureUnit. TemperatureUnit contains a column named Unit. Unit contains manually added options foe Celsius and Fahrenheit. Modell contains the following, measures:A measure that contains the following expression. A measure that contains the following expression:[TemperatureMetric] = AVERAGE(Weather[TempC] )A dynamic measure that contains the following expression:[TemperatureDisplay] = VAR Unit = SELECTEDVALUE(TemperatureUnit[Unit] , \" Celsius \" ) VAR CelsiusValue = [TemperatureMetric] RETURN SWITCH( Unit, \" Fahrenheit \" , (CelsiusValue * 9/5) + 32, CelsiusValue ) You need to add a dynamic format string to the [TemperatureDisplay] measure to enable users to switch display values between metric (Celsius) and imperial (Fahrenheit). How should you complete the DAX expression? To answer, select the appropriate options in the answer area.NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",

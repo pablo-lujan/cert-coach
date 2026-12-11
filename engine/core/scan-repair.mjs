@@ -14,9 +14,13 @@
 
 /** Damage families. Detectors are deliberately narrow: a false positive costs
  *  a review line, a false negative leaves a mangled question in the bank. */
-const GLUED_PUNCT = /[a-z0-9)-]{1,40}[.,:;][A-Z][a-z]{2,}/g;
+const GLUED_PUNCT = /(?<![A-Za-z0-9)-])[A-Za-z0-9)-]{1,40}[.,:;][A-Z][a-z]{2,}/g;
 const IAM_ACTION = /^(?:s3|iam|sts|kms|ec2|backup|cloudformation|lambda|sqs|sns|dynamodb|rds|logs|ecr|ecs|eks|secretsmanager|ssm|route53|cloudfront|elasticloadbalancing|execute-api|codecommit|cloudtrail|config|kinesis|glue|athena|redshift|bedrock|aws)[.:]/;
 const TLD_OR_FILE = /\.(?:com|org|net|io|edu|gov|co|ai|csv|json|txt|pdf|sql|html?|xlsx?|docx?|zip|parquet|mjs|js|py|png|jpe?g|svg)$/i;
+// Qualified names that are SUPPOSED to be glued: `Table.Unpivot`, `dbo.Customer`,
+// `List.Select`. Flagging them would make the residue count report our own repairs
+// as damage, and the pass would try to un-repair them.
+const QUALIFIED_NAME = /^(?:Table|List|Text|Record|Value|Number|Date|DateTime|Duration|Splitter|QuoteStyle|Excel|Geography|Json|Binary|Type|Uri|Lines|dbo|Dimension|Fact)\.(?!The\b|This\b|You\b|A\b|An\b|Which\b|What\b|All\b|Each\b|Users\b|Company\b|If\b|In\b|It\b|To\b|For\b|When\b|After\b|Before\b|Then\b)/;
 const CAMEL_FUSE = /\b[a-z]{3,}(?:[A-Z][a-z]{2,})+[a-z]*\b|\b[a-z]{3,}[A-Z]{2,}[a-z]+\b/g;
 const MISSING_STOP = /(?:[a-z]{3,}) (?:The|This|These|Which|What|All|Each|Users|Company|Partners|You)\b(?= [a-z])/;
 const OCR_WORDS = [
@@ -41,6 +45,7 @@ export function detectScanDamage(strings) {
   for (const m of whole.matchAll(GLUED_PUNCT)) {
     if (IAM_ACTION.test(m[0])) continue;      // s3:DeleteObject is not damage
     if (TLD_OR_FILE.test(m[0])) continue;     // Amazon.com is not damage
+    if (QUALIFIED_NAME.test(m[0])) continue;  // Table.Unpivot is not damage
     glued.push(m[0]);
   }
   if (glued.length) families.glued_punct = true;

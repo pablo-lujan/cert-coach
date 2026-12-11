@@ -100,6 +100,19 @@ test("sentences: Power Query / DAX function names are never split", () => {
   assert.equal(splitSentenceBoundaries("SQL.Which option"), "SQL. Which option");
 });
 
+test("sentences: a one-letter sentence opener gets its space; initials do not", () => {
+  // `Region.A solutions architect` was the most common unsplit case in SAP-C03
+  // (82 stems): the old rule required Upper+lower straight after the stop.
+  assert.equal(splitSentenceBoundaries("the ap-east-1 Region.A solutions architect"), "the ap-east-1 Region. A solutions architect");
+  assert.equal(splitSentenceBoundaries("a VPC.A backup of the EC2"), "a VPC. A backup of the EC2");
+  assert.equal(splitSentenceBoundaries("Initials U.S.A remain"), "Initials U.S.A remain");
+});
+
+test("sentences: a table named Date is not the Date. namespace", () => {
+  assert.equal(splitSentenceBoundaries("tables named Sales and Date.The Sales table"), "tables named Sales and Date. The Sales table");
+  assert.equal(splitSentenceBoundaries("= Table.Max(Source)"), "= Table.Max(Source)");
+});
+
 test("OCR: a trailing digit on a resource name is never turned into a letter", () => {
   // `storage1` became `storagel` in DP-600, because another damaged item had
   // polluted the corpus with that spelling. A digit AFTER the letters is an

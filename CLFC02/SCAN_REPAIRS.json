@@ -1,8 +1,8 @@
 {
  "deterministic": {
-  "stems": 0,
-  "options": 0,
-  "explanations": 2
+  "stems": 4,
+  "options": 2,
+  "explanations": 0
  },
  "raw_files": 1,
  "residue": [
@@ -89,17 +89,10 @@
     "missing_stop"
    ],
    "glued": []
-  },
-  {
-   "id": "q_d9c1c1749eb5bd22d51d9f48af1b8aa8",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
   }
  ],
- "deterministic_at": "2026-12-11T01:30:10.253Z",
- "resolver": "engine/tools/dump-repair/msi_repair_scan.mjs",
+ "deterministic_at": "2026-12-11T13:55:06.612Z",
+ "resolver": "engine/tools/dump-repair/repair_scan_text.mjs",
  "cert": "CLFC02",
  "model": "qwen3.5:9b-64k",
  "applied_at": "2026-12-11T01:31:10.205Z",
@@ -152,5 +145,46 @@
   }
  ],
  "refused_total": 4,
- "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)"
+ "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)",
+ "manual": [
+  {
+   "id": "q_0c0dd97fda73e58bb4dd5d19ceec3651",
+   "field": "option:A",
+   "from": "Secure the virilization layer.",
+   "to": "Secure the virtualization layer.",
+   "why": "OCR: virilization -> virtualization",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_fd4d971951a46ad5cdc7161cbd3e03db",
+   "field": "stem",
+   "from": "personally identifiable information (Pll)",
+   "to": "personally identifiable information (PII)",
+   "why": "OCR: Pll -> PII",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_c3db740896f52902d769d0a553083f1b",
+   "field": "option:B",
+   "from": "the company's on-premisesnetwork",
+   "to": "the company's on-premises network",
+   "why": "fused word: on-premises + network",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_713409dfa8555f316ff8db2541436ea0",
+   "field": "stem",
+   "from": "Reserved Instances (Rls)",
+   "to": "Reserved Instances (RIs)",
+   "why": "OCR: Rls -> RIs",
+   "origen": "ai",
+   "state": "in bank"
+  }
+ ],
+ "manual_raw_strings": 5,
+ "manual_at": "2026-12-11T13:53:27.216Z",
+ "manual_resolver": "engine/tools/dump-repair/apply_manual_repairs.mjs"
 }

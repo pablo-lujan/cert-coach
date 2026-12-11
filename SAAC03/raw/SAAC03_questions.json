@@ -212,7 +212,7 @@
       "id": 6,
       "md5": "f66b18131cc5be796eeea2b99e0aef0d",
       "examVersion": null,
-      "question": "A company runs its legacy web application on AWS. The web application server runs on an Amazon EC2 instance in the public subnet of a VPC. The web application server collects images from customers and stores the image files in a locally attached Amazon Elastic Block Store (Amazon EBS) volume. The image files are uploaded every night to an Amazon S3 bucket for backup.A solutions architect discovers that the image files are being uploaded to Amazon S3 through the public endpoint. The solutions architect needs to ensure that traffic to Amazon S3 does not use the public endpoint.",
+      "question": "A company runs its legacy web application on AWS. The web application server runs on an Amazon EC2 instance in the public subnet of a VPC. The web application server collects images from customers and stores the image files in a locally attached Amazon Elastic Block Store (Amazon EBS) volume. The image files are uploaded every night to an Amazon S3 bucket for backup. A solutions architect discovers that the image files are being uploaded to Amazon S3 through the public endpoint. The solutions architect needs to ensure that traffic to Amazon S3 does not use the public endpoint.",
       "options": [
         {
           "value": "A",
@@ -478,7 +478,7 @@
       "id": 13,
       "md5": "71087a212f0fd763ff5930c5c8bf1eb6",
       "examVersion": null,
-      "question": "A company is performing a security review of its Amazon EMR API usage. The company ' s developers use an integrated development environment (IDE) that is hosted on Amazon EC2 instances. The IDE is configured to authenticate users to AWS by using access keys. Traffic between the company ' s EC2 instances and EMR cluster uses public IP addresses.A solutions architect needs to improve the company ' s overall security posture. The solutions architect needs to reduce the company ' s use of long-term credentials and to limit the amount of communication that uses public IP addresses. Which combination of steps will MOST improve the security of the company ' s architecture? (Select TWO.)",
+      "question": "A company is performing a security review of its Amazon EMR API usage. The company ' s developers use an integrated development environment (IDE) that is hosted on Amazon EC2 instances. The IDE is configured to authenticate users to AWS by using access keys. Traffic between the company ' s EC2 instances and EMR cluster uses public IP addresses. A solutions architect needs to improve the company ' s overall security posture. The solutions architect needs to reduce the company ' s use of long-term credentials and to limit the amount of communication that uses public IP addresses. Which combination of steps will MOST improve the security of the company ' s architecture? (Select TWO.)",
       "options": [
         {
           "value": "A",
@@ -876,7 +876,7 @@
       "id": 23,
       "md5": "97f113f5f3194433c53ff6cd24391f97",
       "examVersion": null,
-      "question": "A media company hosts its video processing workload on AWS. The workload uses Amazon EC2 instances in an Auto Scaling group to handle varying levels of demand. The workload stores the original videos and the processed videos in an Amazon S3 bucket. The company wants to ensure that the video processing workload is scalable. The company wants to prevent failed processing attempts because of resource constraints. The architecturemust be able to handle sudden spikes in video uploads without impacting the processing capability. Which solution will meet these requirements with the LEAST overhead?",
+      "question": "A media company hosts its video processing workload on AWS. The workload uses Amazon EC2 instances in an Auto Scaling group to handle varying levels of demand. The workload stores the original videos and the processed videos in an Amazon S3 bucket. The company wants to ensure that the video processing workload is scalable. The company wants to prevent failed processing attempts because of resource constraints. The architecture must be able to handle sudden spikes in video uploads without impacting the processing capability. Which solution will meet these requirements with the LEAST overhead?",
       "options": [
         {
           "value": "A",
@@ -1228,7 +1228,7 @@
       "options": [
         {
           "value": "A",
-          "text": "Configure the network ACLs in the subnet where the ALB is deployed to allow inbound traf-fic only from the public IP addresses of the CloudFront edge locations.",
+          "text": "Configure the network ACLs in the subnet where the ALB is deployed to allow inbound traffic only from the public IP addresses of the CloudFront edge locations.",
           "images": []
         },
         {
@@ -1300,7 +1300,7 @@
       "id": 34,
       "md5": "7a94f3262be1e12a522523d20acec26a",
       "examVersion": null,
-      "question": "A company runs a multi-tier web application that hosts news content. The application runs on Amazon EC2 instances behind an Application Load Balancer. The instances run in an EC2 Auto Scaling group across multiple Availability Zones and use an Amazon Aurora database.A solutions architect needs to make the application more resilient to periodic increases in request rates. Which architecture should the solutions architect implement? (Select TWO.)",
+      "question": "A company runs a multi-tier web application that hosts news content. The application runs on Amazon EC2 instances behind an Application Load Balancer. The instances run in an EC2 Auto Scaling group across multiple Availability Zones and use an Amazon Aurora database. A solutions architect needs to make the application more resilient to periodic increases in request rates. Which architecture should the solutions architect implement? (Select TWO.)",
       "options": [
         {
           "value": "A",
@@ -1409,7 +1409,7 @@
         "B"
       ],
       "correctRaw": "B",
-      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n AWS KMS with SSE-KMS provides granular key management and auditability. All use of KMS keys is logged in AWS CloudTrail, which allows compliance teams to monitor encryption and decryption operations.A bucket policy can be configured to enforce uploads only with the designated KMS key, ensuring that users cannot bypass encryption or change methods. Option A (SSE-S3 with bucket policy) enforces encryption but does not provide the same level of control or auditable key usage. Option C (client-side encryption) increases complexity and key management burden. Option D prevents bucket setting changes but does not prevent unencrypted uploads. Therefore, B ensures the most granular control, auditability, and compliance with financial data requirements. References:* Amazon S3 User Guide - Using SSE-KMS for encryption* AWS KMS Developer Guide - Key management and auditing with CloudTrail* AWS Well-Architected Framework - Security Pillar",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n AWS KMS with SSE-KMS provides granular key management and auditability. All use of KMS keys is logged in AWS CloudTrail, which allows compliance teams to monitor encryption and decryption operations. A bucket policy can be configured to enforce uploads only with the designated KMS key, ensuring that users cannot bypass encryption or change methods. Option A (SSE-S3 with bucket policy) enforces encryption but does not provide the same level of control or auditable key usage. Option C (client-side encryption) increases complexity and key management burden. Option D prevents bucket setting changes but does not prevent unencrypted uploads. Therefore, B ensures the most granular control, auditability, and compliance with financial data requirements. References:* Amazon S3 User Guide - Using SSE-KMS for encryption* AWS KMS Developer Guide - Key management and auditing with CloudTrail* AWS Well-Architected Framework - Security Pillar",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -1420,7 +1420,7 @@
       "id": 37,
       "md5": "ee55a3038b677b0e28d89e77966e0ab5",
       "examVersion": null,
-      "question": "A company uses AWS to host a public website. The load on the webservers recently increased. The company wants to learn more about the traffic flow and traffic sources. The company also wants to increase the overall security of the website. Which solution will meet these requirements?",
+      "question": "A company uses AWS to host a public website. The load on the web servers recently increased. The company wants to learn more about the traffic flow and traffic sources. The company also wants to increase the overall security of the website. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -1458,7 +1458,7 @@
       "id": 38,
       "md5": "734b0d374152360c9441b703776c43f5",
       "examVersion": null,
-      "question": "A financial service company has a two-tier consumer banking application. The frontend serves static web content. The backend consists of APIs. The company needs to migrate the frontendcomponent to AWS. The backend of the application will remain on premises. The company must protect the application from common web vulnerabilities and attacks. Which solution will meet these requirements with the LEAST operational overhead?",
+      "question": "A financial service company has a two-tier consumer banking application. The frontend serves static web content. The backend consists of APIs. The company needs to migrate the frontend component to AWS. The backend of the application will remain on premises. The company must protect the application from common web vulnerabilities and attacks. Which solution will meet these requirements with the LEAST operational overhead?",
       "options": [
         {
           "value": "A",
@@ -1523,7 +1523,7 @@
         "B"
       ],
       "correctRaw": "B",
-      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B provides a scalable, event-driven architecture using AWS Lambda, Amazon SQS, and Amazon S3. The first Lambda function receives incoming articles and places messages into an SQS queue. SQS decouples ingestion from processing and buffers traffic spikes when thousands of articles arrive simultaneously.A second Lambda function processes queued messages independently, performs cleaning and categorization, and stores completed articles in Amazon S3. Amazon S3 provides highly durable object storage, while an S3 Lifecycle policy can enforce the required one- year retention period. Option A introduces a single compute bottleneck. Option C depends on an in-memory cache that is unsuitable as the durable article repository. Option D uses SQS for processed content storage rather than durable object storage. The solution supports automatic scaling, retries, and fault-tolerant processing.",
+      "explanation": "Correct Answer: B\n \n Vote an answer\n \n \n Option B provides a scalable, event-driven architecture using AWS Lambda, Amazon SQS, and Amazon S3. The first Lambda function receives incoming articles and places messages into an SQS queue. SQS decouples ingestion from processing and buffers traffic spikes when thousands of articles arrive simultaneously. A second Lambda function processes queued messages independently, performs cleaning and categorization, and stores completed articles in Amazon S3. Amazon S3 provides highly durable object storage, while an S3 Lifecycle policy can enforce the required one- year retention period. Option A introduces a single compute bottleneck. Option C depends on an in-memory cache that is unsuitable as the durable article repository. Option D uses SQS for processed content storage rather than durable object storage. The solution supports automatic scaling, retries, and fault-tolerant processing.",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -2686,7 +2686,7 @@
       "id": 70,
       "md5": "4dfebdcb464b78e57deb0763f35bbeb9",
       "examVersion": null,
-      "question": "A company is deploying a new SFTP service. The service consists of Amazon EC2 instances in an Auto Scaling group that spans two Availability Zones and a shared Amazon EFS file system. The service is behind a Network Load Balancer NLB that has a security group attached.A solutions architect needs to grant a list of IP addresses access to the new service. Which solution will meet this requirement?",
+      "question": "A company is deploying a new SFTP service. The service consists of Amazon EC2 instances in an Auto Scaling group that spans two Availability Zones and a shared Amazon EFS file system. The service is behind a Network Load Balancer NLB that has a security group attached. A solutions architect needs to grant a list of IP addresses access to the new service. Which solution will meet this requirement?",
       "options": [
         {
           "value": "A",
@@ -2800,7 +2800,7 @@
       "id": 73,
       "md5": "1d7015864c64bb2f1d4f375159fd52ac",
       "examVersion": null,
-      "question": "An ecommerce company is launching a new marketing campaign. The company anticipates the campaign to generate ten times the normal number of daily orders through the company ' s ecommerce application. The campaign will last 3 days. The ecommerce application architecture is based on Amazon EC2 instances in an Auto Scaling group and an Amazon RDS for MySQL database. The application writes order transactions to an Amazon Elastic File System (Amazon EFS) file system before the application writes orders to the database. During normal operations, the application write operations peak at 5,000 IOPS.A solutions architect needs to ensure that the application can handle the anticipated workload during the marketing campaign. Which solution will meet this requirement?",
+      "question": "An ecommerce company is launching a new marketing campaign. The company anticipates the campaign to generate ten times the normal number of daily orders through the company ' s ecommerce application. The campaign will last 3 days. The ecommerce application architecture is based on Amazon EC2 instances in an Auto Scaling group and an Amazon RDS for MySQL database. The application writes order transactions to an Amazon Elastic File System (Amazon EFS) file system before the application writes orders to the database. During normal operations, the application write operations peak at 5,000 IOPS. A solutions architect needs to ensure that the application can handle the anticipated workload during the marketing campaign. Which solution will meet this requirement?",
       "options": [
         {
           "value": "A",
@@ -2914,7 +2914,7 @@
       "id": 76,
       "md5": "d5c76be697c7c20f2d8d7b5a98786342",
       "examVersion": null,
-      "question": "A company runs a web application that uses Amazon RDS for MySQL to store relational data. Data in the database does not change frequently.A solutions architect notices that during peak usage times, the database has performance issues when it serves the data. The company wants to improve the performance of the database. Which combination of steps will meet these requirements? (Select TWO.)",
+      "question": "A company runs a web application that uses Amazon RDS for MySQL to store relational data. Data in the database does not change frequently. A solutions architect notices that during peak usage times, the database has performance issues when it serves the data. The company wants to improve the performance of the database. Which combination of steps will meet these requirements? (Select TWO.)",
       "options": [
         {
           "value": "A",
@@ -2958,7 +2958,7 @@
       "id": 77,
       "md5": "4504271652d16330b1a46d688ec39a6f",
       "examVersion": null,
-      "question": "A financial services company has a two-tier consumer banking application. The frontend serves static web content. The backend consists of APIs. The company needs to migrate the frontendcomponent to AWS. The backend of the application will remain on-premises. The company must protect the application from common web vulnerabilities and attacks.",
+      "question": "A financial services company has a two-tier consumer banking application. The frontend serves static web content. The backend consists of APIs. The company needs to migrate the frontend component to AWS. The backend of the application will remain on-premises. The company must protect the application from common web vulnerabilities and attacks.",
       "options": [
         {
           "value": "A",
@@ -3154,7 +3154,7 @@
       "id": 82,
       "md5": "166916c90f42cae89f64d68c2c9e9bdb",
       "examVersion": null,
-      "question": "A company uses an organization in AWS Organizations to manage multiple AWS accounts. Multiple teams access each AWS account by assuming IAM roles. Each team has a unique IAM role. Each IAM role has a unique set of permissions.A security team wants to automate some security tasks by deploying AWS Lambda functions within each AWS account. The security team wants to ensure that only members of the security team can modify the Lambda functions directly. Which solution will meet these requirements?",
+      "question": "A company uses an organization in AWS Organizations to manage multiple AWS accounts. Multiple teams access each AWS account by assuming IAM roles. Each team has a unique IAM role. Each IAM role has a unique set of permissions. A security team wants to automate some security tasks by deploying AWS Lambda functions within each AWS account. The security team wants to ensure that only members of the security team can modify the Lambda functions directly. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -3610,7 +3610,7 @@
       "id": 94,
       "md5": "1dc775b0764e254983aaa355fc5317c0",
       "examVersion": null,
-      "question": "A company runs its application on Oracle Database Enterprise Edition The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS The application uses third-party database features that require privileged access.A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
+      "question": "A company runs its application on Oracle Database Enterprise Edition The company needs to migrate the application and the database to AWS. The company can use the Bring Your Own License (BYOL) model while migrating to AWS The application uses third-party database features that require privileged access. A solutions architect must design a solution for the database migration. Which solution will meet these requirements MOST cost-effectively?",
       "options": [
         {
           "value": "A",
@@ -4066,7 +4066,7 @@
       "id": 106,
       "md5": "279e6c20119a2a21416a629492b766e0",
       "examVersion": null,
-      "question": "A company has a transaction-processing application that is backed by an Amazon RDS MySQL database. When the load on the application increases, a large number of database connections are opened and closed frequently, which causes latency for the database transactions.A solutions architect determines that the root cause of the latency is poor connection handling by the application. The solutions architect cannot modify the application code. The solutions architect needs to manage database connections to improve the database performance during periods of high load. Which solution will meet these requirements?",
+      "question": "A company has a transaction-processing application that is backed by an Amazon RDS MySQL database. When the load on the application increases, a large number of database connections are opened and closed frequently, which causes latency for the database transactions. A solutions architect determines that the root cause of the latency is poor connection handling by the application. The solutions architect cannot modify the application code. The solutions architect needs to manage database connections to improve the database performance during periods of high load. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -4484,7 +4484,7 @@
       "id": 117,
       "md5": "5f68b7b369f1947f8adec727400adf3e",
       "examVersion": null,
-      "question": "A company runs a latency-sensitive gaming service in the AWS Cloud. The gaming service runs on a fleet of Amazon EC2 instances behind an Application Load Balancer (ALB). An Amazon DynamoDB table stores the gaming data. All the infrastructure is in a single AWS Region. The main user base is in that same Region.A solutions architect needs to update the architecture to support a global expansion of the gaming service. The gaming service must operate with the least possible latency. Which solution will meet these requirements?",
+      "question": "A company runs a latency-sensitive gaming service in the AWS Cloud. The gaming service runs on a fleet of Amazon EC2 instances behind an Application Load Balancer (ALB). An Amazon DynamoDB table stores the gaming data. All the infrastructure is in a single AWS Region. The main user base is in that same Region. A solutions architect needs to update the architecture to support a global expansion of the gaming service. The gaming service must operate with the least possible latency. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -4750,7 +4750,7 @@
       "id": 124,
       "md5": "a1f5689f13de37755386037de05e171c",
       "examVersion": null,
-      "question": "A company runs business applications on AWS. The company uses 50 AWS accounts, thousands of VPCs, and three AWS Regions across the United States and Europe. The company has an existing AWS Direct Connect connection that connects an on-premises data center to a single Region.A solutions architect needs to establish network connectivity between the on-premises data center and the remaining two Regions. The solutions architect must also establish connectivity between the VPCs. On- premises users and applications must be able to connect to applications that run in the VPCs. The solutions architect creates a transit gateway in each Region and configures the transit gateways as inter-Region peers. What should the solutions architect do next to meet these requirements?",
+      "question": "A company runs business applications on AWS. The company uses 50 AWS accounts, thousands of VPCs, and three AWS Regions across the United States and Europe. The company has an existing AWS Direct Connect connection that connects an on-premises data center to a single Region. A solutions architect needs to establish network connectivity between the on-premises data center and the remaining two Regions. The solutions architect must also establish connectivity between the VPCs. On- premises users and applications must be able to connect to applications that run in the VPCs. The solutions architect creates a transit gateway in each Region and configures the transit gateways as inter-Region peers. What should the solutions architect do next to meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -4788,7 +4788,7 @@
       "id": 125,
       "md5": "076906b20abcd3086e617c5ba008b381",
       "examVersion": null,
-      "question": "A company has an application that receives and processes purchase orders. The application supports only XML data. The company needs to configure the application to accept orders in JSON format. The company does not want to modify the application.A solutions architect is using an Amazon API Gateway HTTP API to create a new purchase order API. The solutions architect needs to modify the application DNS record to point to the new HTTP API.",
+      "question": "A company has an application that receives and processes purchase orders. The application supports only XML data. The company needs to configure the application to accept orders in JSON format. The company does not want to modify the application. A solutions architect is using an Amazon API Gateway HTTP API to create a new purchase order API. The solutions architect needs to modify the application DNS record to point to the new HTTP API.",
       "options": [
         {
           "value": "A",
@@ -5163,7 +5163,7 @@
         "D"
       ],
       "correctRaw": "D",
-      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n S3 File Gateway is the right gateway type because the on-premises workload needsNFS-based file accesswhile storing data in Amazon S3. AWS documentation states that File Gateway exposes NFS and SMB shares backed by S3 objects. For the archive requirement, the company is willing to wait days for retrieval, which aligns withS3 Glacier Deep Archive, AWS's lowest-cost archival storage class for long-term retention.A lifecycle policy can transition the data automatically after 5 days. Volume Gateway is block-oriented, not NFS file-based, and Tape Gateway is intended for backup applications that use virtual tapes rather than standard NFS file shares. Therefore, File Gateway plus an S3 lifecycle transition to Glacier Deep Archive is the most cost-effective design.",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n S3 File Gateway is the right gateway type because the on-premises workload needsNFS-based file accesswhile storing data in Amazon S3. AWS documentation states that File Gateway exposes NFS and SMB shares backed by S3 objects. For the archive requirement, the company is willing to wait days for retrieval, which aligns withS3 Glacier Deep Archive, AWS's lowest-cost archival storage class for long-term retention. A lifecycle policy can transition the data automatically after 5 days. Volume Gateway is block-oriented, not NFS file-based, and Tape Gateway is intended for backup applications that use virtual tapes rather than standard NFS file shares. Therefore, File Gateway plus an S3 lifecycle transition to Glacier Deep Archive is the most cost-effective design.",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -5174,7 +5174,7 @@
       "id": 135,
       "md5": "865fd2a6ef3bff55bc3774af7f0b2184",
       "examVersion": null,
-      "question": "The customers of a finance company request appointments with financial advisors by sending text messages.A web application that runs on Amazon EC2 instances accepts the appointment requests. The text messages are published to an Amazon Simple Queue Service (Amazon SQS) queue through the web application. Another application that runs on EC2 instances then sends meeting invitations and meeting confirmation email messages to the customers. After successful scheduling, this application stores the meeting information in an Amazon DynamoDB database. As the company expands, customers report that their meeting invitations are taking longer to arrive. What should a solutions architect recommend to resolve this issue?",
+      "question": "The customers of a finance company request appointments with financial advisors by sending text messages. A web application that runs on Amazon EC2 instances accepts the appointment requests. The text messages are published to an Amazon Simple Queue Service (Amazon SQS) queue through the web application. Another application that runs on EC2 instances then sends meeting invitations and meeting confirmation email messages to the customers. After successful scheduling, this application stores the meeting information in an Amazon DynamoDB database. As the company expands, customers report that their meeting invitations are taking longer to arrive. What should a solutions architect recommend to resolve this issue?",
       "options": [
         {
           "value": "A",
@@ -5636,7 +5636,7 @@
       "id": 147,
       "md5": "2b4c53d91a18a1f8d812fcd9769c3de1",
       "examVersion": null,
-      "question": "A company hosts a database that runs on an Amazon RDS instance deployed to multiple Availability Zones.A periodic script negatively affects a critical application by querying the database. How can application performance be improved with minimal costs?",
+      "question": "A company hosts a database that runs on an Amazon RDS instance deployed to multiple Availability Zones. A periodic script negatively affects a critical application by querying the database. How can application performance be improved with minimal costs?",
       "options": [
         {
           "value": "A",
@@ -7098,7 +7098,7 @@
       "id": 185,
       "md5": "fd50d7e52bcfc3494829ace937c2fae7",
       "examVersion": null,
-      "question": "A company runs a web application on Amazon EC2 instances. The application also uses an Amazon DynamoDB table. The application generates sporadic HTTP 500 errors. The DynamoDB table is operating in on-demand mode, and other applications use the table without any issues.A solutions architect wants to resolve the HTTP 500 errors without disrupting the web application. Which solution will meet these requirements?",
+      "question": "A company runs a web application on Amazon EC2 instances. The application also uses an Amazon DynamoDB table. The application generates sporadic HTTP 500 errors. The DynamoDB table is operating in on-demand mode, and other applications use the table without any issues. A solutions architect wants to resolve the HTTP 500 errors without disrupting the web application. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -8072,7 +8072,7 @@
       "id": 210,
       "md5": "2d59ac4125901c5dfd2496cde90271eb",
       "examVersion": null,
-      "question": "A company is building a new web application on AWS. The application needs to consume files from a legacy on-premises application that runs a batch process and outputs approximately 1 GB of data every night to an NFS file mount.A solutions architect needs to design a storage solution that requires minimal changes to the legacy application and keeps costs low. Which solution will meet these requirements MOST cost-effectively?",
+      "question": "A company is building a new web application on AWS. The application needs to consume files from a legacy on-premises application that runs a batch process and outputs approximately 1 GB of data every night to an NFS file mount. A solutions architect needs to design a storage solution that requires minimal changes to the legacy application and keeps costs low. Which solution will meet these requirements MOST cost-effectively?",
       "options": [
         {
           "value": "A",
@@ -8148,7 +8148,7 @@
       "id": 212,
       "md5": "a33621c0f324658ba851292c37503415",
       "examVersion": null,
-      "question": "A company wants to use AWS Direct Connect to connect the company ' s on-premises networks to the AWS Cloud. The company runs several VPCs in a single AWS Region. The company plans to expand its VPC fleet to include hundreds of VPCs.A solutions architect needs to simplify and scale the company ' s network infrastructure to accommodate future VPCs. Which service or resource will meet these requirements?",
+      "question": "A company wants to use AWS Direct Connect to connect the company ' s on-premises networks to the AWS Cloud. The company runs several VPCs in a single AWS Region. The company plans to expand its VPC fleet to include hundreds of VPCs. A solutions architect needs to simplify and scale the company ' s network infrastructure to accommodate future VPCs. Which service or resource will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -8707,7 +8707,7 @@
         "D"
       ],
       "correctRaw": "D",
-      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n The correct answer isDbecause the company needs to authenticate users from anon-premises LDAP directoryto theAWS Management Console, but the directory isnot SAML-compatible. In this scenario, the AWS-recommended pattern is to use acustom identity brokerthat authenticates users against the existing LDAP directory and then requeststemporary AWS credentialsfromAWS Security Token Service (AWS STS). This enables federated access to AWS without creating long-term IAM user credentials for each person.A custom identity broker serves as the intermediary between the non-SAML directory and AWS. After validating a user with LDAP, the broker can call AWS STS to issue short-lived credentials or console sign-in access. This approach preserves the use of the company's existing identity source while meeting AWS security best practices for temporary credentials and centralized identity management. Option A is incorrect becauseAWS IAM Identity Centertypically relies on supported identity sources and federation methods, and the question explicitly states that the LDAP directory is not SAML-compatible. Option B is incorrect because IAM policies do not integrate directly into LDAP as an authentication mechanism. Option C is incorrect because rotating IAM credentials tied to LDAP changes still relies on long- term credentials and does not provide a proper federated sign-in model.AWS federation guidance supports the use of acustom identity brokerwhen an organization has a non-SAML- compatible identity system. Therefore, the best solution is to develop anon-premises custom identity brokerthat usesAWS STSto obtain short-lived credentials for AWS Management Console access.",
+      "explanation": "Correct Answer: D\n \n Vote an answer\n \n \n The correct answer isDbecause the company needs to authenticate users from anon-premises LDAP directoryto theAWS Management Console, but the directory isnot SAML-compatible. In this scenario, the AWS-recommended pattern is to use acustom identity brokerthat authenticates users against the existing LDAP directory and then requeststemporary AWS credentialsfromAWS Security Token Service (AWS STS). This enables federated access to AWS without creating long-term IAM user credentials for each person. A custom identity broker serves as the intermediary between the non-SAML directory and AWS. After validating a user with LDAP, the broker can call AWS STS to issue short-lived credentials or console sign-in access. This approach preserves the use of the company's existing identity source while meeting AWS security best practices for temporary credentials and centralized identity management. Option A is incorrect becauseAWS IAM Identity Centertypically relies on supported identity sources and federation methods, and the question explicitly states that the LDAP directory is not SAML-compatible. Option B is incorrect because IAM policies do not integrate directly into LDAP as an authentication mechanism. Option C is incorrect because rotating IAM credentials tied to LDAP changes still relies on long- term credentials and does not provide a proper federated sign-in model.AWS federation guidance supports the use of acustom identity brokerwhen an organization has a non-SAML- compatible identity system. Therefore, the best solution is to develop anon-premises custom identity brokerthat usesAWS STSto obtain short-lived credentials for AWS Management Console access.",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -9458,7 +9458,7 @@
       "id": 246,
       "md5": "801fda556fb0c1d5ef6821d9d5657e70",
       "examVersion": null,
-      "question": "A company hosts its main public web application in one AWS Region across multiple Availability Zones. The application uses an Amazon EC2 Auto Scaling group and an Application Load Balancer (ALB).A web development team needs a cost-optimized compute solution to improve the company ' s ability to serve dynamic content globally to millions of customers. Which solution will meet these requirements?",
+      "question": "A company hosts its main public web application in one AWS Region across multiple Availability Zones. The application uses an Amazon EC2 Auto Scaling group and an Application Load Balancer (ALB). A web development team needs a cost-optimized compute solution to improve the company ' s ability to serve dynamic content globally to millions of customers. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -9610,7 +9610,7 @@
       "id": 250,
       "md5": "76fa790f2433674bfdc10b8e80a559c5",
       "examVersion": null,
-      "question": "A company is building a solution to provide customers with an API that accesses financial data. The API backend needs to compute tax data for each request. The company anticipates greater demand to access the data during the last 3 months of each year.A solutions architect needs to design a scalable solution that can meet the regular demand and the peak demand at the end of each year. Which solution will meet these requirements?",
+      "question": "A company is building a solution to provide customers with an API that accesses financial data. The API backend needs to compute tax data for each request. The company anticipates greater demand to access the data during the last 3 months of each year. A solutions architect needs to design a scalable solution that can meet the regular demand and the peak demand at the end of each year. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -11122,7 +11122,7 @@
       "id": 289,
       "md5": "d2ab87d50c498fe342a5af1198e840da",
       "examVersion": null,
-      "question": "A company runs an application on Amazon EC2 instances. EC2 instance usage is higher during daytime hours than nighttime hours.A solutions architect wants to automatically optimize Amazon EC2 costs based on this usage pattern. Which AWS service or purchasing option will meet this requirement?",
+      "question": "A company runs an application on Amazon EC2 instances. EC2 instance usage is higher during daytime hours than nighttime hours. A solutions architect wants to automatically optimize Amazon EC2 costs based on this usage pattern. Which AWS service or purchasing option will meet this requirement?",
       "options": [
         {
           "value": "A",
@@ -12724,7 +12724,7 @@
       "id": 331,
       "md5": "47a54bf642baa2380506ebf09db1fcb4",
       "examVersion": null,
-      "question": "A company has a group of critical applications that run by using on-premises virtual machines (VMs). The applications use shared file storage to serve thousands of users. The company is currently migrating selected applications from on premises to Amazon EC2 instances.A solutions architect needs to identify a storage solution capable of delivering high throughput to applications running on VMs both on premises and on AWS. Which solution will meet these requirements?",
+      "question": "A company has a group of critical applications that run by using on-premises virtual machines (VMs). The applications use shared file storage to serve thousands of users. The company is currently migrating selected applications from on premises to Amazon EC2 instances. A solutions architect needs to identify a storage solution capable of delivering high throughput to applications running on VMs both on premises and on AWS. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -12876,7 +12876,7 @@
       "id": 335,
       "md5": "dcd927b0f2246cc972b85f0d198381c0",
       "examVersion": null,
-      "question": "An ecommerce company runs several internal applications in multiple AWS accounts. The company uses AWS Organizations to manage its AWS accounts.A security appliance in the company ' s networking account must inspect interactions between applications across AWS accounts. Which solution will meet these requirements?",
+      "question": "An ecommerce company runs several internal applications in multiple AWS accounts. The company uses AWS Organizations to manage its AWS accounts. A security appliance in the company ' s networking account must inspect interactions between applications across AWS accounts. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -13093,7 +13093,7 @@
         "A"
       ],
       "correctRaw": "A",
-      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n HPC workloads require high-throughput, low-latency networking, especially for tightly-coupled applications like weather modeling, genomics, or real-time rendering.A cluster placement group places instances in the same Availability Zone and on physically connected hardware, reducing network latency and increasing throughput. Elastic Fabric Adapter (EFA) is a network device for EC2 instances that enables low-latency, high-throughput networking using OS-bypass technology, ideal for tightly-coupled HPC applications. Each instance can support single-flow 10 Gbps bandwidth using EFA, and collectively, the cluster can achieve up to 100 Gbps aggregate throughput when properly configured. This solution supports the Performance Efficiency and Resilience design principles and is a standard AWS- recommended pattern for HPC.# References:EC2 Placement GroupsElastic Fabric Adapter OverviewBest Practices for HPC on AWS",
+      "explanation": "Correct Answer: A\n \n Vote an answer\n \n \n HPC workloads require high-throughput, low-latency networking, especially for tightly-coupled applications like weather modeling, genomics, or real-time rendering. A cluster placement group places instances in the same Availability Zone and on physically connected hardware, reducing network latency and increasing throughput. Elastic Fabric Adapter (EFA) is a network device for EC2 instances that enables low-latency, high-throughput networking using OS-bypass technology, ideal for tightly-coupled HPC applications. Each instance can support single-flow 10 Gbps bandwidth using EFA, and collectively, the cluster can achieve up to 100 Gbps aggregate throughput when properly configured. This solution supports the Performance Efficiency and Resilience design principles and is a standard AWS- recommended pattern for HPC.# References:EC2 Placement GroupsElastic Fabric Adapter OverviewBest Practices for HPC on AWS",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -13376,7 +13376,7 @@
       "id": 348,
       "md5": "357e32effad3e190f66e1666dc831b6c",
       "examVersion": null,
-      "question": "A company generates SSL certificates from a third-party provider. The company imports the certificates into AWS Certificate Manager (ACM) to use with public web applications.A solutions architect must implement a solution to notify the company ' s security team 30 days before an imported certificate expires. The company already has an Amazon Simple Queue Service (Amazon SQS) queue. The company also has an Amazon Simple Notification Service (Amazon SNS) topic that has the security team ' s email address as a subscriber. Which solution will provide the security team with the required notification about certificates?",
+      "question": "A company generates SSL certificates from a third-party provider. The company imports the certificates into AWS Certificate Manager (ACM) to use with public web applications. A solutions architect must implement a solution to notify the company ' s security team 30 days before an imported certificate expires. The company already has an Amazon Simple Queue Service (Amazon SQS) queue. The company also has an Amazon Simple Notification Service (Amazon SNS) topic that has the security team ' s email address as a subscriber. Which solution will provide the security team with the required notification about certificates?",
       "options": [
         {
           "value": "A",
@@ -13952,7 +13952,7 @@
       "id": 363,
       "md5": "3860fcbb62839df1e29df52e792ae060",
       "examVersion": null,
-      "question": "A company uses an Amazon RDS MySQL database to store data for several applications. The company wants to understand use patterns for the database so the company can identify oppor-tunities to optimize costs.A solutions architect needs to analyze the RDS DB instance to identify right-sizing opportuni-ties. Which solution will meet these requirements with the LEAST effort?",
+      "question": "A company uses an Amazon RDS MySQL database to store data for several applications. The company wants to understand use patterns for the database so the company can identify oppor-tunities to optimize costs. A solutions architect needs to analyze the RDS DB instance to identify right-sizing opportuni-ties. Which solution will meet these requirements with the LEAST effort?",
       "options": [
         {
           "value": "A",
@@ -13990,7 +13990,7 @@
       "id": 364,
       "md5": "631221a25ffac4c9c7a8d04c8377e3d8",
       "examVersion": null,
-      "question": "A company runs an order management application on AWS. The application allows customers to place orders and pay with a credit card. The company uses an Amazon CloudFront distribution to deliver the application.A security team has set up logging for all incoming requests. The security team needs a solution to generate an alert if any user modifies the logging configuration. Options (Select TWO):",
+      "question": "A company runs an order management application on AWS. The application allows customers to place orders and pay with a credit card. The company uses an Amazon CloudFront distribution to deliver the application. A security team has set up logging for all incoming requests. The security team needs a solution to generate an alert if any user modifies the logging configuration. Options (Select TWO):",
       "options": [
         {
           "value": "A",
@@ -14186,7 +14186,7 @@
       "id": 369,
       "md5": "c15fa6b47db4ce98c45b9c1c5be4e556",
       "examVersion": null,
-      "question": "A company runs all its business applications in the AWS Cloud. The company uses AWS Organizations to manage multiple AWS accounts.A solutions architect needs to review all permissions granted to IAM users to determine which users have more permissions than required. Which solution will meet these requirements with the LEAST administrative overhead?",
+      "question": "A company runs all its business applications in the AWS Cloud. The company uses AWS Organizations to manage multiple AWS accounts. A solutions architect needs to review all permissions granted to IAM users to determine which users have more permissions than required. Which solution will meet these requirements with the LEAST administrative overhead?",
       "options": [
         {
           "value": "A",
@@ -14622,7 +14622,7 @@
       "id": 380,
       "md5": "67cc0de1b701cc69b8e452348704d43a",
       "examVersion": null,
-      "question": "A company is using AWS Identity and Access Management (IAM) Access Analyzer to refine IAM permissions for employee users. The company uses an organization in AWS Organizations and AWS Control Tower to manage its AWS accounts. The company has designated a specific member account as an audit account.A solutions architect needs to set up IAM Access Analyzer to aggregate findings from all member accounts in the audit account. What is the first step the solutions architect should take?",
+      "question": "A company is using AWS Identity and Access Management (IAM) Access Analyzer to refine IAM permissions for employee users. The company uses an organization in AWS Organizations and AWS Control Tower to manage its AWS accounts. The company has designated a specific member account as an audit account. A solutions architect needs to set up IAM Access Analyzer to aggregate findings from all member accounts in the audit account. What is the first step the solutions architect should take?",
       "options": [
         {
           "value": "A",
@@ -15128,7 +15128,7 @@
       "id": 393,
       "md5": "8ea3be6d9b185d0f0dfa9c0bce67ea09",
       "examVersion": null,
-      "question": "A company runs a non-production Oracle database on an Amazon EC2 instance. The database contains 1 TB of data. The EC2 instance runs in a private subnet of a VPC.A backup of the EC2 instance is taken every day and uploaded to an Amazon S3 bucket. The current backup process uses a NAT gateway to access the S3 bucket. The company does not want the backup process to use public IP addresses. Which solution will meet this requirement MOST cost-effectively?",
+      "question": "A company runs a non-production Oracle database on an Amazon EC2 instance. The database contains 1 TB of data. The EC2 instance runs in a private subnet of a VPC. A backup of the EC2 instance is taken every day and uploaded to an Amazon S3 bucket. The current backup process uses a NAT gateway to access the S3 bucket. The company does not want the backup process to use public IP addresses. Which solution will meet this requirement MOST cost-effectively?",
       "options": [
         {
           "value": "A",
@@ -15394,7 +15394,7 @@
       "id": 400,
       "md5": "1ed6fbe20cb99ff7e85b507e48f44fb7",
       "examVersion": null,
-      "question": "A company has a social media application that is experiencing rapid user growth. The current architecture uses t-family Amazon EC2 instances. The current architecture struggles to handle the increasing number of user posts and images. The application experiences performance slowdowns during peak usage times.A solutions architect needs to design an updated architecture that will resolve the performance issues and scale as usage increases. Which solution will meet these requirements with the LEAST operational overhead?",
+      "question": "A company has a social media application that is experiencing rapid user growth. The current architecture uses t-family Amazon EC2 instances. The current architecture struggles to handle the increasing number of user posts and images. The application experiences performance slowdowns during peak usage times. A solutions architect needs to design an updated architecture that will resolve the performance issues and scale as usage increases. Which solution will meet these requirements with the LEAST operational overhead?",
       "options": [
         {
           "value": "A",
@@ -15514,7 +15514,7 @@
       "id": 403,
       "md5": "d00ceb0a67783720f67066968af39ffc",
       "examVersion": null,
-      "question": "A company wants to improve its ability to clone large amounts of production data into a test environment in the same AWS Region. The data is stored on Amazon EBS volumes that are attached to Amazon EC2 instances. Modifications to the cloned data must not affect the production environment. The software that accesses this data requires consistently high I/O performance.A solutions architect needs to minimize the time required to clone the production data into the test environment. Which solution will meet these requirements?",
+      "question": "A company wants to improve its ability to clone large amounts of production data into a test environment in the same AWS Region. The data is stored on Amazon EBS volumes that are attached to Amazon EC2 instances. Modifications to the cloned data must not affect the production environment. The software that accesses this data requires consistently high I/O performance. A solutions architect needs to minimize the time required to clone the production data into the test environment. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -15704,7 +15704,7 @@
       "id": 408,
       "md5": "9b1f09bb96920b7f5e184fffa3bd181a",
       "examVersion": null,
-      "question": "A software company needs to upgrade a critical web application. The application currently runs on a single Amazon EC2 instance that the company hosts in a public subnet. The EC2 instance runs a MySQL database. The application ' s DNS records are published in an Amazon Route 53 zone.A solutions architect must reconfigure the application to be scalable and highly available. The solutions architect must also reduce MySQL read latency. Which combination of solutions will meet these requirements? Select TWO.",
+      "question": "A software company needs to upgrade a critical web application. The application currently runs on a single Amazon EC2 instance that the company hosts in a public subnet. The EC2 instance runs a MySQL database. The application ' s DNS records are published in an Amazon Route 53 zone. A solutions architect must reconfigure the application to be scalable and highly available. The solutions architect must also reduce MySQL read latency. Which combination of solutions will meet these requirements? Select TWO.",
       "options": [
         {
           "value": "A",
@@ -16357,7 +16357,7 @@
         "C"
       ],
       "correctRaw": "C",
-      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Amazon EC2 Auto Scaling supports scheduled scaling, which allows organizations to adjust instance capacity in advance of predictable changes in application demand. Option C is correct because the company experiences recurring traffic increases beginning on Monday morning and continuing until Wednesday evening.A scheduled scaling action can increase the Auto Scaling group ' s desired capacity before the Monday traffic surge. Another scheduled action can reduce capacity after Wednesday evening, preventing unnecessary compute expenditure during quieter periods. Scheduled actions can be configured to recur weekly and use a specified time zone, making them appropriate for predictable publishing schedules. Options A, B, and D are primarily metric-based scaling approaches. Although these can respond to traffic increases, they do not directly use the known release schedule. Scheduled scaling provides proactive capacity management and predictable performance during anticipated traffic peaks.AWS Reference: Scheduled Scaling for Amazon EC2 Auto Scaling .",
+      "explanation": "Correct Answer: C\n \n Vote an answer\n \n \n Amazon EC2 Auto Scaling supports scheduled scaling, which allows organizations to adjust instance capacity in advance of predictable changes in application demand. Option C is correct because the company experiences recurring traffic increases beginning on Monday morning and continuing until Wednesday evening. A scheduled scaling action can increase the Auto Scaling group ' s desired capacity before the Monday traffic surge. Another scheduled action can reduce capacity after Wednesday evening, preventing unnecessary compute expenditure during quieter periods. Scheduled actions can be configured to recur weekly and use a specified time zone, making them appropriate for predictable publishing schedules. Options A, B, and D are primarily metric-based scaling approaches. Although these can respond to traffic increases, they do not directly use the known release schedule. Scheduled scaling provides proactive capacity management and predictable performance during anticipated traffic peaks.AWS Reference: Scheduled Scaling for Amazon EC2 Auto Scaling .",
       "images": [],
       "expImages": [],
       "selects": [],
@@ -16652,7 +16652,7 @@
       "id": 432,
       "md5": "d76ec9cad0ff188a7a5d85e458c22e79",
       "examVersion": null,
-      "question": "A company hosts a web application on Amazon EC2 instances behind an Application Load Balancer ALB. The company uses Amazon Route 53 to route traffic. The company also has a static website that is configured in an Amazon S3 bucket.A solutions architect must use the static website as a backup to the web application. The failover to the static website must be fully automated. Which combination of actions will meet these requirements? Select TWO.",
+      "question": "A company hosts a web application on Amazon EC2 instances behind an Application Load Balancer ALB. The company uses Amazon Route 53 to route traffic. The company also has a static website that is configured in an Amazon S3 bucket. A solutions architect must use the static website as a backup to the web application. The failover to the static website must be fully automated. Which combination of actions will meet these requirements? Select TWO.",
       "options": [
         {
           "value": "A",
@@ -16930,7 +16930,7 @@
       "id": 439,
       "md5": "1d74bff97088a700c82c6d91379f73f4",
       "examVersion": null,
-      "question": "A company is building a new furniture inventory application. The company has deployed the application on a fleet of Amazon EC2 instances across multiple Availability Zones. The EC2 instances run behind an Application Load Balancer (ALB) in their VPC.A solutions architect has observed that incoming traffic seems to favor one EC2 instance, resulting in latency for some requests. What should the solutions architect do to resolve this issue?",
+      "question": "A company is building a new furniture inventory application. The company has deployed the application on a fleet of Amazon EC2 instances across multiple Availability Zones. The EC2 instances run behind an Application Load Balancer (ALB) in their VPC. A solutions architect has observed that incoming traffic seems to favor one EC2 instance, resulting in latency for some requests. What should the solutions architect do to resolve this issue?",
       "options": [
         {
           "value": "A",
@@ -17234,7 +17234,7 @@
       "id": 447,
       "md5": "7253e7e8feab8f7b329ae8c4133a885b",
       "examVersion": null,
-      "question": "A company operates a food delivery service. Because of recent growth, the company ' s order processing system is experiencing scaling problems during peak traffic hours. The current architecture includes Amazon EC2 instances in an Auto Scaling group that collect orders from an application. A second group of EC2 instances in an Auto Scaling group fulfills the orders. The order collection process occurs quickly, but the order fulfillment process can take longer. Data must not be lost because of a scaling event.A solutions architect must ensure that the order collection process and the order fulfillment process can both scale adequately during peak traffic hours. Which solution will meet these requirements?",
+      "question": "A company operates a food delivery service. Because of recent growth, the company ' s order processing system is experiencing scaling problems during peak traffic hours. The current architecture includes Amazon EC2 instances in an Auto Scaling group that collect orders from an application. A second group of EC2 instances in an Auto Scaling group fulfills the orders. The order collection process occurs quickly, but the order fulfillment process can take longer. Data must not be lost because of a scaling event. A solutions architect must ensure that the order collection process and the order fulfillment process can both scale adequately during peak traffic hours. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -17272,7 +17272,7 @@
       "id": 448,
       "md5": "5957c2a1a519df1fb9968c90533f27f7",
       "examVersion": null,
-      "question": "A company is developing a SaaS solution for customers. The solution runs on Amazon EC2 instances that have Amazon Elastic Block Store (Amazon EBS) volumes attached. Within the SaaS application, customers can request how much storage they need. The application needs to allocate the amount of block storage each customer requests.A solutions architect must design an operationally efficient solution that meets the storage scaling requirement. Which solution will meet these requirements MOST cost-effectively?",
+      "question": "A company is developing a SaaS solution for customers. The solution runs on Amazon EC2 instances that have Amazon Elastic Block Store (Amazon EBS) volumes attached. Within the SaaS application, customers can request how much storage they need. The application needs to allocate the amount of block storage each customer requests. A solutions architect must design an operationally efficient solution that meets the storage scaling requirement. Which solution will meet these requirements MOST cost-effectively?",
       "options": [
         {
           "value": "A",
@@ -18214,7 +18214,7 @@
       "id": 472,
       "md5": "f1d6349276148cb41806f390814f621b",
       "examVersion": null,
-      "question": "A software company needs to upgrade a critical web application. The application is hosted in a public subnet. The EC2 instance runs a MySQL database. The application ' s DNS records are published in an Amazon Route 53 zone.A solutions architect must reconfigure the application to be scalable and highly available. The solutions architect must also reduce MySQL read latency. Which combination of solutions will meet these requirements? (Select TWO.)",
+      "question": "A software company needs to upgrade a critical web application. The application is hosted in a public subnet. The EC2 instance runs a MySQL database. The application ' s DNS records are published in an Amazon Route 53 zone. A solutions architect must reconfigure the application to be scalable and highly available. The solutions architect must also reduce MySQL read latency. Which combination of solutions will meet these requirements? (Select TWO.)",
       "options": [
         {
           "value": "A",
@@ -18682,7 +18682,7 @@
       "id": 484,
       "md5": "8e22b149003eaac80a7b10c64043aecc",
       "examVersion": null,
-      "question": "A company uses a general-purpose instance class Amazon RDS for MySQL DB instance in a Multi-AZ configuration. The finance team runs SQL queries to generate reports. Customers experience performance issues during report generation.A solutions architect needs to minimize the effect of the reporting job on the DB instance. Which solution will meet these requirements?",
+      "question": "A company uses a general-purpose instance class Amazon RDS for MySQL DB instance in a Multi-AZ configuration. The finance team runs SQL queries to generate reports. Customers experience performance issues during report generation. A solutions architect needs to minimize the effect of the reporting job on the DB instance. Which solution will meet these requirements?",
       "options": [
         {
           "value": "A",
@@ -18796,7 +18796,7 @@
       "id": 487,
       "md5": "0805050e2efb832a8c5e5996c92bd390",
       "examVersion": null,
-      "question": "A company uses an Amazon CloudFront distribution to serve thousands of media files to users. The CloudFront distribution uses a private Amazon S3 bucket as an origin.A solutions architect must prevent users in specific countries from accessing the company ' s files. Which solution will meet these requirements in the MOST operationally-efficient way?",
+      "question": "A company uses an Amazon CloudFront distribution to serve thousands of media files to users. The CloudFront distribution uses a private Amazon S3 bucket as an origin. A solutions architect must prevent users in specific countries from accessing the company ' s files. Which solution will meet these requirements in the MOST operationally-efficient way?",
       "options": [
         {
           "value": "A",

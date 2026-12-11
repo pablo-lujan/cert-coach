@@ -60,11 +60,14 @@ const EXT = /^(csv|json|pbix|pbip|xlsx?|txt|html?|sql|py|ipynb|md|zip|parquet|de
 // are Capitalised with no internal capital, so the shape test alone cannot tell
 // them from a sentence, and this list is the only thing that can.
 const FN_NAMESPACE = /^(Table|List|Text|Record|Value|Date|DateTime|DateTimeZone|Time|Duration|Number|Splitter|QuoteStyle|Excel|Geography|Json|Binary|Function|Type|Uri|Lines|Character|Replacer|Comparer|Combiner|Access|Expression|Error|Power|PowerPlatform|PowerApps|PowerAutomate|Column|Row|Array|Object|String|Math|Logical|Lines)$/;
+// …unless the word after the dot opens a sentence: `Sales and Date.The Sales table`
+// is a missing space, not the `Date.` namespace.
+const SENTENCE_OPENER = /^(The|This|You|These|A|An|Which|What|All|Each|If|In|It|To|For|When|After|Before|Then|Users|Company)$/;
 // A string that carries code is not prose: `dbo.Trips`, `e.Employee` and
 // `Dimension.Employee` are qualified names, and re-spacing them rewrites the
 // question. When a string contains code we leave its periods alone entirely —
 // a prose sentence glued to the code is a smaller defect than a broken query.
-const CODE_CONTEXT = /\b(SELECT|INSERT|UPDATE|DELETE|FROM|JOIN|WHERE|GROUP BY|ORDER BY|OUTER APPLY|CROSS APPLY|dbo\.|spark\.)|df\s*=|=\s*\w+\.\w+\(/i;
+const CODE_CONTEXT = /\b(SELECT|FROM|JOIN|WHERE|GROUP BY|ORDER BY|OUTER APPLY|CROSS APPLY)\s+[A-Za-z\[]|\bdbo\.|\bspark\.|\bdf\s*=/;
 
 export function splitSentenceBoundaries(s) {
   let text = String(s || "");
@@ -87,7 +90,18 @@ export function splitSentenceBoundaries(s) {
     if (/[A-Z]/.test(nextWord.slice(1))) return m;
     const prevWord = (full.slice(0, offset + 1).match(/[A-Za-z0-9_]+$/) || [''])[0];
     if (/[a-z][A-Z]/.test(prevWord)) return m;
-    if (FN_NAMESPACE.test(prevWord)) return m; // Table.Max, List.Select, Text.EndsWith
+    if (FN_NAMESPACE.test(prevWord) && !SENTENCE_OPENER.test(nextWord)) return m; // Table.Max
+    return `${m} `;
+  });
+  // `Region.A solutions architect` — a one-letter sentence opener. The rule above
+  // cannot see it: it requires `Upper+lower` immediately after the stop, and here
+  // the next word is the single letter `A` (or `I`) followed by a space.
+  text = text.replace(/([A-Za-z0-9)\]])[.!?](?=(?:A|I)\s+[A-Za-z])/g, (m, head, offset, full) => {
+    if (keepPeriods) return m;
+    // `U.S.A remain` is an abbreviation chain, not a sentence break: a single
+    // capital letter before the stop is initials, never the end of a word.
+    const before = (full.slice(0, offset + 1).match(/[A-Za-z0-9]+$/) || [''])[0];
+    if (/^[A-Z]$/.test(before)) return m;
     return `${m} `;
   });
   // `:`/`,`/`;` glued to the next sentence (`following:In`, `Policy:Which`).

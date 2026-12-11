@@ -1,15 +1,15 @@
 {
  "deterministic": {
-  "stems": 0,
-  "options": 114,
-  "explanations": 17
+  "stems": 37,
+  "options": 0,
+  "explanations": 0
  },
  "raw_files": 1,
  "residue": [
   {
    "id": "q_027e857d458defc1a48a24129a7cd134",
    "families": [
-    "camel"
+    "missing_stop"
    ],
    "glued": []
   },
@@ -23,13 +23,6 @@
   {
    "id": "q_666b99c49c6eb4628185bf0a8e49d2bd",
    "families": [
-    "camel"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_2be34de81e4cfc355b9dca710a6bb09b",
-   "families": [
     "missing_stop"
    ],
    "glued": []
@@ -37,93 +30,30 @@
   {
    "id": "q_3bafdb4c1443eff765bb8e3e6a0cd008",
    "families": [
-    "camel"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_afcfc65e888047efc64e0ce030cd9a27",
-   "families": [
     "missing_stop"
    ],
    "glued": []
   },
   {
-   "id": "q_3e455f22eb4206c2d5c2a9d0ea0f7c4a",
-   "families": [
-    "camel"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_1dc775b0764e254983aaa355fc5317c0",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_e3c4b7af26dc2f16d90a860b41780559",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_ec00725c5f5a7cf13e108f3f87ed3c23",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_2159d3340ab3287b3298a7a335c36345",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_bee652b81455d9395903cd28d27f40c2",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_ebcd30ad8830dbcc07e25ef3ab164ec3",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_d01a7eb4d70bc83965f473b6dbda09e7",
+   "id": "q_1d7015864c64bb2f1d4f375159fd52ac",
    "families": [
     "glued_punct"
    ],
    "glued": [
-    "to:Retain"
+    "PostgreSQL.Set"
    ]
+  },
+  {
+   "id": "q_3e455f22eb4206c2d5c2a9d0ea0f7c4a",
+   "families": [
+    "missing_stop"
+   ],
+   "glued": []
   },
   {
    "id": "q_2b34bd0dc489eb665e618345ac012f54",
    "families": [
     "camel"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_3af518180bef3a94b625befc14cb2046",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_3ae53137bd16e612cfd5a2da7f308ec8",
-   "families": [
-    "missing_stop"
    ],
    "glued": []
   },
@@ -147,34 +77,22 @@
     "glued_punct"
    ],
    "glued": [
-    "3:Get",
-    "3:List"
+    "S3:Get",
+    "S3:List"
    ]
   },
   {
-   "id": "q_6eed356df7255348d4963988b8a80ee3",
+   "id": "q_1338cbccc4b965c560a71b4317f64165",
    "families": [
-    "missing_stop"
+    "glued_punct"
    ],
-   "glued": []
-  },
-  {
-   "id": "q_77d81c377f2b86183017588eb2ae2126",
-   "families": [
-    "missing_stop"
-   ],
-   "glued": []
-  },
-  {
-   "id": "q_64dc499a832a746e60839495d9269380",
-   "families": [
-    "camel"
-   ],
-   "glued": []
+   "glued": [
+    "MySQL.Configure"
+   ]
   }
  ],
- "deterministic_at": "2026-12-11T01:30:11.254Z",
- "resolver": "engine/tools/dump-repair/msi_repair_scan.mjs",
+ "deterministic_at": "2026-12-11T13:55:07.294Z",
+ "resolver": "engine/tools/dump-repair/repair_scan_text.mjs",
  "cert": "SAAC03",
  "model": "qwen3.5:9b-64k",
  "applied_at": "2026-12-11T01:34:21.216Z",
@@ -835,5 +753,46 @@
   }
  ],
  "refused_total": 3,
- "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)"
+ "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)",
+ "manual": [
+  {
+   "id": "q_97f113f5f3194433c53ff6cd24391f97",
+   "field": "stem",
+   "from": "The architecturemust be able to handle",
+   "to": "The architecture must be able to handle",
+   "why": "fused word: architecture + must",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_734b0d374152360c9441b703776c43f5",
+   "field": "stem",
+   "from": "migrate the frontendcomponent to AWS",
+   "to": "migrate the frontend component to AWS",
+   "why": "fused word: frontend + component",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_ee55a3038b677b0e28d89e77966e0ab5",
+   "field": "stem",
+   "from": "The load on the webservers recently increased",
+   "to": "The load on the web servers recently increased",
+   "why": "fused word: web + servers",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_f0aa67af5a27d73222cf33419f7552b8",
+   "field": "option:A",
+   "from": "allow inbound traf-fic only",
+   "to": "allow inbound traffic only",
+   "why": "line-break hyphen: traf-fic -> traffic",
+   "origen": "ai",
+   "state": "in bank"
+  }
+ ],
+ "manual_raw_strings": 5,
+ "manual_at": "2026-12-11T13:53:27.373Z",
+ "manual_resolver": "engine/tools/dump-repair/apply_manual_repairs.mjs"
 }

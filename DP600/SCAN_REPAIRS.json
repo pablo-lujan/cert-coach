@@ -1,11 +1,27 @@
 {
  "deterministic": {
-  "stems": 1,
+  "stems": 4,
   "options": 0,
-  "explanations": 0
+  "explanations": 1
  },
  "raw_files": 0,
  "residue": [
+  {
+   "id": "q_a1faf58ca05fe9692341548685f5e943",
+   "families": [
+    "glued_punct"
+   ],
+   "glued": [
+    "C.Customer",
+    "C.Customer",
+    "C.Company",
+    "SR.Sales",
+    "A.State",
+    "A.Country",
+    "A.Postal",
+    "SalesLT.Customer"
+   ]
+  },
   {
    "id": "q_e1a39c1b3bd56d287fb4ac9d3f3695cd",
    "families": [
@@ -40,15 +56,6 @@
    "glued": []
   },
   {
-   "id": "q_1b350b2694bcf09a96f36d8d9fcafc26",
-   "families": [
-    "glued_punct"
-   ],
-   "glued": [
-    "dbo.Sign"
-   ]
-  },
-  {
    "id": "q_535adaac30a422b43d7f5228bd0cf479",
    "families": [
     "camel"
@@ -58,18 +65,17 @@
   {
    "id": "q_0aeab883fecc9d19873ddb4dd8ba1a69",
    "families": [
-    "glued_punct",
     "missing_stop"
    ],
+   "glued": []
+  },
+  {
+   "id": "q_537d8200bf3555dd87f7d57cf119eca7",
+   "families": [
+    "glued_punct"
+   ],
    "glued": [
-    "able.Max",
-    "able.Max",
-    "able.Range",
-    "able.Profile",
-    "able.Profile",
-    "able.Profile",
-    "able.Max",
-    "able.Max"
+    "NOTE:Each"
    ]
   },
   {
@@ -78,9 +84,9 @@
     "glued_punct"
    ],
    "glued": [
-    "akehouse1.Research",
+    "Lakehouse1.Research",
     "productline1.Research",
-    "akehouse1.Research",
+    "Lakehouse1.Research",
     "productline1.Research"
    ]
   },
@@ -126,9 +132,7 @@
    ],
    "glued": [
     "e.Employee",
-    "gdr.Employee",
-    "imension.Employee",
-    "imension.Get"
+    "gdr.Employee"
    ]
   },
   {
@@ -146,14 +150,21 @@
    "glued": []
   },
   {
+   "id": "q_838717eee5bef92a223abf6f5dbff572",
+   "families": [
+    "glued_punct"
+   ],
+   "glued": [
+    "NOTE:Each"
+   ]
+  },
+  {
    "id": "q_6f06ea4ef6b03f8c92524cdbe881b985",
    "families": [
     "glued_punct",
     "camel"
    ],
    "glued": [
-    "dbo.Trips",
-    "dbo.Date",
     "d.Date"
    ]
   },
@@ -174,6 +185,22 @@
    ]
   },
   {
+   "id": "q_54952c00b4c7e3b7424eea00a60439a6",
+   "families": [
+    "glued_punct"
+   ],
+   "glued": [
+    "SO.Modified",
+    "SO.Order",
+    "P.Product",
+    "SO.Product",
+    "SO.Modified",
+    "SO.Modified",
+    "SO.Modified",
+    "SO.Modified"
+   ]
+  },
+  {
    "id": "q_fdfea99610d37edf65860f8af4bfd95e",
    "families": [
     "camel"
@@ -188,7 +215,7 @@
    "glued": []
   }
  ],
- "deterministic_at": "2026-12-11T12:54:42.024Z",
+ "deterministic_at": "2026-12-11T13:55:07.544Z",
  "resolver": "engine/tools/dump-repair/repair_scan_text.mjs",
  "cert": "DP600",
  "model": "qwen3.5:9b-64k",
@@ -878,5 +905,46 @@
   }
  ],
  "refused_total": 84,
- "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)"
+ "raw_replay": "not replayed by the model half — the deterministic pass owns the raw dumps (log 201)",
+ "manual": [
+  {
+   "id": "q_097c9048da8424a6d013ec9a4d4ecb4a",
+   "field": "stem",
+   "from": "Heasure1 will use the following DAX formula",
+   "to": "Measure1 will use the following DAX formula",
+   "why": "OCR: Heasure1 -> Measure1",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_2251c61d6ce773a8d5ba5e992dbeead1",
+   "field": "stem",
+   "from": "create a sematic model",
+   "to": "create a semantic model",
+   "why": "OCR: sematic -> semantic",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_d1d95bdb00a8edb5c20f07748e50b170",
+   "field": "option:D",
+   "from": "column m thedestination lakehouse",
+   "to": "column in the destination lakehouse",
+   "why": "OCR: m -> in, fused the+destination",
+   "origen": "ai",
+   "state": "in bank"
+  },
+  {
+   "id": "q_73c5b2a91200bb9a830c39f2b05b11e7",
+   "field": "stem",
+   "from": "eventhouse named Eventhousel",
+   "to": "eventhouse named Eventhouse1",
+   "why": "OCR: Eventhousel -> Eventhouse1",
+   "origen": "ai",
+   "state": "in bank"
+  }
+ ],
+ "manual_raw_strings": 0,
+ "manual_at": "2026-12-11T13:53:27.449Z",
+ "manual_resolver": "engine/tools/dump-repair/apply_manual_repairs.mjs"
 }
