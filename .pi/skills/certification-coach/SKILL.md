@@ -293,6 +293,10 @@ and never widen one stage to cover the next:
 
 Rules that came from doing it wrong:
 
+- **Prove a text rule with an invariant on the whole corpus, not on a sample.** A sentence-split
+  rule must never change how many `.` a bank contains, so `count('.')` before and after is the check
+  (SAP-C03 19464, PL-300 8063, …). That is how a replacement that dropped the stop — or wrote its own
+  match offset into the question (`Zones` → `Zones42`) — was caught before it was committed.
 - **A hand entry is a phrase, not a token.** `lor`, `lo`, `pan`, `thai` also occur inside legitimate
   words (`Taylor`, `sailor`), so a bare-token `from` replaces letters it was never meant to touch.
   Anchor it (`"Amazon RDS lor PostgreSQL"` → `"Amazon RDS for PostgreSQL"`) and let the tool refuse a
