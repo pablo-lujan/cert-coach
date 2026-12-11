@@ -293,6 +293,13 @@ and never widen one stage to cover the next:
 
 Rules that came from doing it wrong:
 
+- **A hand entry is a phrase, not a token.** `lor`, `lo`, `pan`, `thai` also occur inside legitimate
+  words (`Taylor`, `sailor`), so a bare-token `from` replaces letters it was never meant to touch.
+  Anchor it (`"Amazon RDS lor PostgreSQL"` → `"Amazon RDS for PostgreSQL"`) and let the tool refuse a
+  `from` that is not unique in its field.
+- **Prove the repair by re-scanning, not by the tool's count.** After `--apply`, search the bank for the
+  damaged tokens themselves (`duster`, `thai`, `fiverequests`, `storagel`); "21 entries applied" is the
+  tool's self-report and has been wrong before.
 - **Measure the damage before repairing it.** A dictionary score called 722 SAP-C03 items broken and
   was mostly counting AWS jargon (`PrivateLink`, `Firehose`) as damage.
 - **A residue count is not a damage count.** The detectors fire on legitimate identifiers
