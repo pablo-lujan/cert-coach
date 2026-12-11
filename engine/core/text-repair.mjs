@@ -55,6 +55,16 @@ export function splitTableCells(s) {
  */
 const MASK = [/https?:\/\/[^\s)"]+/g, /www\.[^\s)"]+/g, /[\w.+-]+@[\w.-]+/g];
 const EXT = /^(csv|json|pbix|pbip|xlsx?|txt|html?|sql|py|ipynb|md|zip|parquet|delta|tmdl|csvx|docx?|pptx?|png|jpe?g|gif|svg|pdf)$/i;
+// Power Query M / DAX namespaces. `Table.Max`, `List.Select`, `Text.EndsWith` are
+// function names, not two sentences — splitting them rewrites the question. They
+// are Capitalised with no internal capital, so the shape test alone cannot tell
+// them from a sentence, and this list is the only thing that can.
+const FN_NAMESPACE = /^(Table|List|Text|Record|Value|Date|DateTime|DateTimeZone|Time|Duration|Number|Splitter|QuoteStyle|Excel|Geography|Json|Binary|Function|Type|Uri|Lines|Character|Replacer|Comparer|Combiner|Access|Expression|Error|Power|PowerPlatform|PowerApps|PowerAutomate|Column|Row|Array|Object|String|Math|Logical|Lines)$/;
+// A string that carries code is not prose: `dbo.Trips`, `e.Employee` and
+// `Dimension.Employee` are qualified names, and re-spacing them rewrites the
+// question. When a string contains code we leave its periods alone entirely —
+// a prose sentence glued to the code is a smaller defect than a broken query.
+const CODE_CONTEXT = /\b(SELECT|INSERT|UPDATE|DELETE|FROM|JOIN|WHERE|GROUP BY|ORDER BY|OUTER APPLY|CROSS APPLY|dbo\.|spark\.)|df\s*=|=\s*\w+\.\w+\(/i;
 
 export function splitSentenceBoundaries(s) {
   let text = String(s || "");
@@ -68,13 +78,16 @@ export function splitSentenceBoundaries(s) {
   // `.`/`?`/`!` before a new sentence
   // The preceding character may be UPPERCASE too: `SQL.Which` ends an acronym.
   // `AWS.S3` / `U.S.A` still survive because what FOLLOWS must be `Upper+lower`.
+  const keepPeriods = CODE_CONTEXT.test(text);
   text = text.replace(/([A-Za-z0-9)\]])[.!?](?=[A-Z][a-z])/g, (m, _at, offset, full) => {
+    if (keepPeriods) return m; // code, not prose
     // An identifier, not a sentence: `CodeDeployDefault.OneAtATime` carries an
     // internal capital in the second half and an internal capital in the first.
     const nextWord = (full.slice(offset + m.length).match(/^[A-Za-z]+/) || [''])[0];
     if (/[A-Z]/.test(nextWord.slice(1))) return m;
     const prevWord = (full.slice(0, offset + 1).match(/[A-Za-z0-9_]+$/) || [''])[0];
     if (/[a-z][A-Z]/.test(prevWord)) return m;
+    if (FN_NAMESPACE.test(prevWord)) return m; // Table.Max, List.Select, Text.EndsWith
     return `${m} `;
   });
   // `:`/`,`/`;` glued to the next sentence (`following:In`, `Policy:Which`).
@@ -106,7 +119,8 @@ const OCR_SUBS = [
   [/ji/g, "n"], // …if the corpus spells it without the underscore
   [/!/g, "1"], // Workspace! -> Workspace1        ("1" misread as "!")
   [/1/g, "t"], // tha1 -> that
-  [/1/g, "l"], // rare: 1 used for l
+  [/1(?=.)/g, "l"], // rare: 1 used for l — never a trailing digit, or `storage1`
+  // would become `storagel` and rewrite an entity name
   [/l(?=[A-Z])/g, "I"], // CustomerlD -> CustomerID
 ];
 

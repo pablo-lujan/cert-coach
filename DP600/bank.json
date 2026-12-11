@@ -461,7 +461,7 @@
     "classification_overridden": false,
     "type": "interactive",
     "gradeable": false,
-    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named user1@fabrikam.com. You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user! @fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
+    "stem": "You have a Microsoft Entra tenant named contoso.com and an external user named user1@fabrikam.com. You have a Fabric workspace named Workspace1 that contains a semantic model named Model1 and a report named Report 1. User1@fabrikam.com has access to Report1. You enable read-write on the XML for Analysis (XMLA) endpoint to provide advanced semantic modeling by using DAX Studio. You need to provide user1 @fabrikam.com with a URL that will enable connectivity by using DAX Studio. How should you complete the URL? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.",
     "options": [],
     "answer": [],
     "explanation": "",
@@ -3733,13 +3733,13 @@
     "classification_overridden": false,
     "type": "dropdown",
     "gradeable": true,
-    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storagel. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storagel in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
+    "stem": "You have a Fabric workspace named Workspace1 and an Azure Data Lake Storage Gen2 account named storage1. Workspace1 contains a lakehouse named Lakehouse1. You need to create a shortcut to storage1 in Lakehouse1. Which connection and endpoint should you specify? To answer, select the appropriate options in the answer area. NOTE: Each correct selection is worth one point.\n\nConnection: [1]\nEndpoint: [2]",
     "options": [],
     "answer": [
       "abfss",
       "dfs"
     ],
-    "explanation": "Answer: Blank 1 = \"abfss\"; Blank 2 = \"dfs\"\nThe tell: \"create a shortcut to storagel in Lakehouse1\" implies that the connection must support secure access to Azure Data Lake Storage Gen2 via the abfss protocol and the dfs endpoint for Data Lake File System capabilities.\nWhy the others are wrong:\nabfs — This is the non-secure version of the Azure Blob File System, which does not meet the security requirements for accessing Azure Data Lake Storage Gen2 in a lakehouse context.\nhttps — This protocol is used for general web traffic and is not the specific connection string required for accessing Azure Data Lake Storage Gen2 within a lakehouse.\nblob — This endpoint refers to Azure Blob Storage rather than the Data Lake File System, which is necessary for lakehouse operations on Azure Data Lake Storage Gen2.\nfile — This endpoint refers to local or network file systems and does not correspond to the Azure Data Lake Storage Gen2 interface required here.\nRule to remember: When connecting to Azure Data Lake Storage Gen2 from a Fabric lakehouse, always use the abfss connection string with the dfs endpoint to ensure secure and compatible access.",
+    "explanation": "Answer: Blank 1 = \"abfss\"; Blank 2 = \"dfs\"\nThe tell: \"create a shortcut to storage1 in Lakehouse1\" implies that the connection must support secure access to Azure Data Lake Storage Gen2 via the abfss protocol and the dfs endpoint for Data Lake File System capabilities.\nWhy the others are wrong:\nabfs — This is the non-secure version of the Azure Blob File System, which does not meet the security requirements for accessing Azure Data Lake Storage Gen2 in a lakehouse context.\nhttps — This protocol is used for general web traffic and is not the specific connection string required for accessing Azure Data Lake Storage Gen2 within a lakehouse.\nblob — This endpoint refers to Azure Blob Storage rather than the Data Lake File System, which is necessary for lakehouse operations on Azure Data Lake Storage Gen2.\nfile — This endpoint refers to local or network file systems and does not correspond to the Azure Data Lake Storage Gen2 interface required here.\nRule to remember: When connecting to Azure Data Lake Storage Gen2 from a Fabric lakehouse, always use the abfss connection string with the dfs endpoint to ensure secure and compatible access.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_402_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_404_9cb65f6c51edfe3b.jpg",
@@ -5321,7 +5321,7 @@
       "CREATE TABLE dbo.POSCustomers AS SELECT",
       "FROM lakehouse1.dbo.customer"
     ],
-    "explanation": "Answer: Blank 1 = \"CREATE TABLE dbo.POSCustomers AS SELECT\"; Blank 2 = \"FROM lakehouse1.dbo.customer\"\n\nThe tell: The stem requires creating a new table by querying an existing one, which implies using the CREATE TABLE ... AS SELECT syntax to define the structure and populate it with data.\nWhy the others are wrong:\nCREATE TABLE dbo.POSCustomers — This option is incomplete because it lacks the AS SELECT clause required to define the table's contents via a query.\nCREATE TABLE dbo.POSCustomers AS CLONE OF — This syntax is incorrect for copying data from a lakehouse table into a warehouse table in this context.\nFROM dbo. Customer — This option fails to specify the correct database and schema (lakehouse1.dbo) needed to access the source table within the Fabric tenant structure.\nFROM dbo.POSCustomers — This option references the target table being created rather than the source data, which would result in a circular dependency or error.\nRule to remember: When creating a warehouse table from a lakehouse query, always use the fully qualified name (database.schema.table) for the source and the CTAS syntax for the target.",
+    "explanation": "Answer: Blank 1 = \"CREATE TABLE dbo.POSCustomers AS SELECT\"; Blank 2 = \"FROM lakehouse1.dbo.customer\"\n\nThe tell: The stem requires creating a new table by querying an existing one, which implies using the CREATE TABLE ... AS SELECT syntax to define the structure and populate it with data.\nWhy the others are wrong:\nCREATE TABLE dbo.POSCustomers — This option is incomplete because it lacks the AS SELECT clause required to define the table's contents via a query.\nCREATE TABLE dbo.POSCustomers AS CLONE OF — This syntax is incorrect for copying data from a lakehouse table into a warehouse table in this context.\nFROM dbo.Customer — This option fails to specify the correct database and schema (lakehouse1.dbo) needed to access the source table within the Fabric tenant structure.\nFROM dbo.POSCustomers — This option references the target table being created rather than the source data, which would result in a circular dependency or error.\nRule to remember: When creating a warehouse table from a lakehouse query, always use the fully qualified name (database.schema.table) for the source and the CTAS syntax for the target.",
     "assets": [
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_239_9cb65f6c51edfe3b.jpg",
       "https://i0.wp.com/www.freecram.com/uploads/imgs/DP-600 V17.65/img_240_9cb65f6c51edfe3b.jpg",
@@ -5415,7 +5415,7 @@
     "classification_overridden": true,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Microsoft Power Bl semantic model that contains a table named Date. Date contains a contiguous daily column named Date(Date) and a measure named (Sales). You create a measure named Sales yoy Growth X that calculates year-over-year growth by comparing current period sales to sales from the same period last year by using Calculate < (Sales], parauelperioo( ' Date '[Date], -12, MOrfTH)). The measure repeats the same sales calculation multiple times. You need to rewrite the measure to ensure that the sales calculation is evaluated only once per query, while keeping the numeric results the same. Which DAX measure should you use?",
+    "stem": "You have a Microsoft Power Bl semantic model that contains a table named Date.Date contains a contiguous daily column named Date(Date) and a measure named (Sales). You create a measure named Sales yoy Growth X that calculates year-over-year growth by comparing current period sales to sales from the same period last year by using Calculate < (Sales], parauelperioo( ' Date '[Date], -12, MOrfTH)). The measure repeats the same sales calculation multiple times. You need to rewrite the measure to ensure that the sales calculation is evaluated only once per query, while keeping the numeric results the same. Which DAX measure should you use?",
     "options": [
       {
         "value": "A",
@@ -5636,7 +5636,7 @@
     "classification_overridden": false,
     "type": "mcq",
     "gradeable": true,
-    "stem": "You have a Microsoft Power Bl semantic model that contains a single table named Orders. Orders contains the following columns:* Product Name* Order Date* QuantityYou have a Power Bl report that contains a page named Inventory. Inventory contains a slicer for the Product Name column and a clustered column chart that shows Quantity by Order Date. You need to ensure that users can select whether to display Quantity by Product Name or Quantity by Order Date in the chart. The solution must minimize development effort. What should you create?",
+    "stem": "You have a Microsoft Power Bl semantic model that contains a single table named Orders. Orders contains the following columns:* Product Name* Order Date* QuantityYou have a Power Bl report that contains a page named Inventory. Inventory contains a slicer for the Product Name column and a clustered column chart that shows Quantity by Order Date.You need to ensure that users can select whether to display Quantity by Product Name or Quantity by Order Date in the chart. The solution must minimize development effort. What should you create?",
     "options": [
       {
         "value": "A",
@@ -7639,7 +7639,7 @@
     "classification_overridden": false,
     "type": "multi",
     "gradeable": true,
-    "stem": "Your company has a finance department. You have a Fabric tenant, an Azure Storage account named storagel, and a Microsoft Entra group named Groupl. Groupl contains the users in the finance department. You need to create a new workspace named Workspacel in the tenant. The solution must meet the following requirements:* Ensure that the finance department users can create and edit items in Workspace \" !.* Ensure that Workspacel can securely access storagel to read and write data.* Ensure that you are the only admin of Workspacel.* Minimize administrative effort. You create Workspacel. Which two actions should you perform next? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
+    "stem": "Your company has a finance department. You have a Fabric tenant, an Azure Storage account named storage1, and a Microsoft Entra group named Groupl. Groupl contains the users in the finance department. You need to create a new workspace named Workspacel in the tenant. The solution must meet the following requirements:* Ensure that the finance department users can create and edit items in Workspace \" !.* Ensure that Workspacel can securely access storage1 to read and write data.* Ensure that you are the only admin of Workspacel.* Minimize administrative effort. You create Workspacel. Which two actions should you perform next? Each correct answer presents part of the solution. NOTE: Each correct selection is worth one point.",
     "options": [
       {
         "value": "A",
@@ -7662,7 +7662,7 @@
       "A",
       "D"
     ],
-    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\nThe tell: \"finance department users can create and edit items ... securely access storagel ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\nWhy the others are wrong:\n(B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n(C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
+    "explanation": "Answers: (A) Assign the Contributor role to Group1. ; (D) Create a workspace identity.\nThe tell: \"finance department users can create and edit items ... securely access storage1 ... minimize administrative effort\" → group-level Contributor grants create/edit with least effort, and a workspace identity gives the workspace a managed identity to reach Azure Storage.\nWhy the others are wrong:\n(B) Per-user roles — assigning Contributor to each user duplicates effort; group assignment is the minimal-administration path.\n(C) Self-admin — the workspace creator is already admin, so reassigning Admin to yourself is redundant.\nRule to remember: Grant workspace roles to Microsoft Entra groups (not individuals) for least effort, and use a workspace identity for Fabric-to-Azure-Storage access without credentials.",
     "assets": [],
     "flags": [
       "multi_select",

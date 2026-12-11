@@ -90,3 +90,21 @@ test("sentences: IAM actions and ARNs are never split", () => {
     assert.equal(splitSentenceBoundaries(t), t, `${t} must not change`);
   }
 });
+
+test("sentences: Power Query / DAX function names are never split", () => {
+  // `Table.Max` is a function, not the end of a sentence. Splitting it rewrote
+  // 6 DP-600 options and 2 PL-300 explanations before this guard existed.
+  for (const t of ["= Table.Max(Source, \"units\")", "List.Select and Text.EndsWith", "CodeDeployDefault.OneAtATime"]) {
+    assert.equal(splitSentenceBoundaries(t), t, `${t} must not change`);
+  }
+  assert.equal(splitSentenceBoundaries("SQL.Which option"), "SQL. Which option");
+});
+
+test("OCR: a trailing digit on a resource name is never turned into a letter", () => {
+  // `storage1` became `storagel` in DP-600, because another damaged item had
+  // polluted the corpus with that spelling. A digit AFTER the letters is an
+  // entity name in every Microsoft exam; only a digit INSIDE the word is damage.
+  const r = repairer(["storagel", "storage1", "tha1", "that"]);
+  assert.equal(r.one("storage1"), "storage1");
+  assert.equal(r.one("tha1"), "that");
+});
