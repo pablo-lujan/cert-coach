@@ -78,10 +78,11 @@ Load the extension: `pi --extension ./.pi/extensions/cert-coach.ts`.
 | `DATABRICKSDA` | Databricks Certified Data Analyst Associate | 173 | 98 | **98** | 50 | 25 | 36 | 1:1 |
 | `DP600` | Microsoft Certified: Fabric Analytics Engineer Associate | 132 | 111 | **125** | 0 | 7 | 38 | 1:1 |
 | `DP700` | Microsoft Certified: Fabric Data Engineer Associate | 207 | 97 | **97** | 81 | 29 | 10 | 1:1 |
+| `MLAC02` | AWS Certified Machine Learning Engineer - Associate | 0 | 0 | **0** | 0 | 0 | 20 | 1:1 |
 | `PL300` | Microsoft Certified: Power BI Data Analyst Associate | 592 | 434 | **283** | 152 | 157 | 27 | 1:1 |
 | `SAAC03` | AWS Certified Solutions Architect – Associate | 490 | 487 | **487** | 0 | 3 | 14 | 1:1 |
 | `SAPC03` | AWS Certified Solutions Architect – Professional | 862 | 851 | **851** | 0 | 11 | 21 | 1:1 |
-| **total** | 8 workspaces | 2979 | 2595 | **2458** | 283 | 238 | 186 | |
+| **total** | 9 workspaces | 2979 | 2595 | **2458** | 283 | 238 | 206 | |
 <!-- STATUS:END -->
 
 The table above is **generated** from `bank.json`/`dag.json`/`cert_meta.json` — if it disagrees with

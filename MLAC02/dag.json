@@ -1,0 +1,321 @@
+{
+  "nodes": [
+    {
+      "id": "data_collect_store",
+      "domain": "data_prep",
+      "title": "Collect and store data for ML and AI",
+      "type": "unconditional_truth",
+      "deps": [],
+      "summary": "Getting data in and keeping it where the model can read it: which source service to pull from, which storage service and format fit the access pattern, and how streaming data arrives. The exam decides here on cost, performance, structure and compliance — not on habit.",
+      "anchor": "data_collect_store",
+      "keywords": [
+        "amazon s3", " s3 ", "ebs", "efs", "fsx", "amazon rds", "dynamodb", "opensearch service",
+        "kinesis", "apache flink", "kafka", "msk", "firehose", "streaming ingest",
+        "parquet", "recordio", "orc", "avro", "json", "csv", "data format",
+        "transfer acceleration", "provisioned iops", "storage class", "s3 lifecycle",
+        "data residency", "compliance", "ingest", "data source", "feature store",
+        "glue crawler", "data catalog", "capacity", "scalab"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html"
+    },
+    {
+      "id": "data_transform_features",
+      "domain": "data_prep",
+      "title": "Transform data and engineer features",
+      "type": "derived",
+      "deps": ["data_collect_store"],
+      "summary": "Turning raw records into model-ready features: cleaning, scaling, encoding and splitting, done with Glue, Glue DataBrew, Spark on Amazon EMR or SageMaker Data Wrangler, with features held and served from SageMaker Feature Store. Streaming transforms use Lambda or Spark.",
+      "anchor": "data_transform_features",
+      "keywords": [
+        "data wrangler", "glue databrew", "databrew", "aws glue", "glue job", "spark", "emr",
+        "feature engineering", "feature store", "online store", "offline store",
+        "one-hot", "label encoding", "binary encoding", "tokeniz", "normaliz", "standardiz",
+        "scaling", "binning", "log transformation", "imput", "outlier", "deduplicat",
+        "transform", "preprocess", "pre-process", "lambda transform", "sagemaker processing"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
+    },
+    {
+      "id": "data_embeddings_rag_prep",
+      "domain": "data_prep",
+      "title": "Embeddings and preparing documents for RAG",
+      "type": "derived",
+      "deps": ["data_transform_features"],
+      "summary": "The AI-specific half of data preparation: turning text and images into embeddings, and splitting source documents into chunks with metadata so a retrieval system can find them. Chunking strategy and metadata quality decide retrieval quality before any model is chosen.",
+      "anchor": "data_embeddings_rag_prep",
+      "keywords": [
+        "embedding", "embedding model", "vector", "chunk", "chunking", "metadata extraction",
+        "rag", "retrieval augmented", "knowledge base", "document index", "titan embeddings",
+        "semantic", "pre-training", "continuous pre-training", "distillation", "fine-tun",
+        "mask", "redact", "anonymiz", "pii", "tokeniz", "augmentation"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    },
+    {
+      "id": "vector_stores",
+      "domain": "data_prep",
+      "title": "Vector databases and indexes",
+      "type": "derived",
+      "deps": ["data_collect_store"],
+      "summary": "Where embeddings live and how they are searched: Amazon OpenSearch Service, Amazon RDS with pgvector, or object storage, chosen on scale, latency and cost. The exam tests matching the vector store to the retrieval requirement, not naming a favourite.",
+      "anchor": "vector_stores",
+      "keywords": [
+        "vector database", "vector store", "vector index", "pgvector", "aurora", "rds postgres",
+        "opensearch", "knn", "nearest neighbor", "hnsw", "similarity search",
+        "bedrock knowledge base", "scalable vector", "dimension", "index"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/vector-search.html"
+    },
+    {
+      "id": "data_validate_bias",
+      "domain": "data_prep",
+      "title": "Validate data quality and manage bias",
+      "type": "derived",
+      "deps": ["data_transform_features"],
+      "summary": "Proving the data is fit to train on, and correcting the ways it is not: quality rules, labelling and annotation, class imbalance, and the bias metrics that apply to numeric, text and image data. For AI training data this includes prompt-response pair validation and content safety screening.",
+      "anchor": "data_validate_bias",
+      "keywords": [
+        "data quality", "glue data quality", "databrew", "ground truth", "labeling", "labelling",
+        "mechanical turk", "annotat", "class imbalance", "bias", "clarify", "fairness",
+        "selection bias", "measurement bias", "dpl", "difference in proportions",
+        "synthetic data", "resampl", "shuffl", "augmentation", "prompt-response", "content safety"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+    },
+    {
+      "id": "modeling_approach",
+      "domain": "model_dev",
+      "title": "Choose a modeling approach",
+      "type": "derived",
+      "deps": ["data_validate_bias"],
+      "summary": "Deciding what kind of model the problem needs before training anything: a managed AI service, a pre-trained foundation model, a SageMaker built-in algorithm, or a custom model. The trade is interpretability, latency, domain fit and cost against the effort of building.",
+      "anchor": "modeling_approach",
+      "keywords": [
+        "model selection", "algorithm", "built-in algorithm", "foundation model", " fm ",
+        "genai", "generative ai", "interpretab", "tradeoff", "jumpstart", "solution template",
+        "textract", "rekognition", "comprehend", "transcribe", "polly", "forecast",
+        "supervised", "unsupervised", "regression", "classification", "clustering",
+        "xgboost", "linear learner", "blazingtext", "deepar", "managed service"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html"
+    },
+    {
+      "id": "foundation_models_bedrock",
+      "domain": "model_dev",
+      "title": "Foundation models and Amazon Bedrock",
+      "type": "derived",
+      "deps": ["modeling_approach"],
+      "summary": "Choosing a foundation model from Amazon Bedrock and deciding how far to customize it: prompt engineering, retrieval augmentation, fine-tuning or continued pre-training. The exam asks which customisation level fits the requirement and the budget.",
+      "anchor": "foundation_models_bedrock",
+      "keywords": [
+        "bedrock", "foundation model", " fm ", "llm", "large language model", "claude", "titan",
+        "nova", "llama", "prompt engineering", "prompt management", "fine-tun", "custom model",
+        "customization", "provisioned throughput", "on-demand throughput", "model access",
+        "temperature", "top-p", "tokens", "context window"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+    },
+    {
+      "id": "rag_patterns",
+      "domain": "model_dev",
+      "title": "Retrieval Augmented Generation patterns",
+      "type": "derived",
+      "deps": ["foundation_models_bedrock", "data_embeddings_rag_prep"],
+      "summary": "Grounding a foundation model in your own content: retrieve relevant chunks, then generate. The exam distinguishes the RAG architecture patterns and when each is appropriate, and asks how retrieval is optimised and monitored.",
+      "anchor": "rag_patterns",
+      "keywords": [
+        "rag", "retrieval augmented", "knowledge base", "retriev", "rerank", "reranking",
+        "hybrid search", "grounding", "citation", "chunk", "top-k", "vector search",
+        "guardrail", "hallucinat", "context"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    },
+    {
+      "id": "train_finetune",
+      "domain": "model_dev",
+      "title": "Train and fine-tune models",
+      "type": "derived",
+      "deps": ["modeling_approach"],
+      "summary": "Running the training job: SageMaker built-in algorithms or script mode with a supported framework, the hyperparameters that steer it, and the techniques that cut time or size. Overfitting, underfitting and catastrophic forgetting are prevented here, not discovered later.",
+      "anchor": "train_finetune",
+      "keywords": [
+        "training job", "sagemaker", "script mode", "estimator", "tensorflow", "pytorch",
+        "batch size", "epoch", "steps", "distributed training", "early stopping", "spot training",
+        "regulariz", "dropout", "weight decay", "overfit", "underfit", "catastrophic forgetting",
+        "ensemble", "stacking", "boosting", "pruning", "model size", "checkpoint"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+    },
+    {
+      "id": "hyperparameter_tuning",
+      "domain": "model_dev",
+      "title": "Hyperparameter tuning",
+      "type": "derived",
+      "deps": ["train_finetune"],
+      "summary": "Searching the hyperparameter space instead of guessing: random search versus Bayesian optimisation, and how SageMaker automatic model tuning runs the trials. The exam asks which strategy fits a budget and a search space.",
+      "anchor": "hyperparameter_tuning",
+      "keywords": [
+        "hyperparameter", "tuning", "automatic model tuning", "amt", "random search",
+        "bayesian", "grid search", "objective metric", "tuning job", "search space",
+        "hyperband", "early stopping", "best training job"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html"
+    },
+    {
+      "id": "evaluate_models",
+      "domain": "model_dev",
+      "title": "Evaluate model performance",
+      "type": "derived",
+      "deps": ["train_finetune"],
+      "summary": "Measuring whether the model is good, and explaining why: the metrics for a given problem (F1, precision, recall, RMSE, ROC/AUC), baselines, overfitting detection and convergence debugging, plus the tools that expose how a model reached an output.",
+      "anchor": "evaluate_models",
+      "keywords": [
+        "evaluation", "metric", "confusion matrix", "f1", "precision", "recall", "accuracy",
+        "rmse", "roc", "auc", "baseline", "shadow variant", "model debugger", "clarify",
+        "explainab", "convergence", "drift detection", "mlflow", "experiment", "reproducib"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html"
+    },
+    {
+      "id": "genai_evaluation",
+      "domain": "model_dev",
+      "title": "Evaluate generative AI and RAG systems",
+      "type": "derived",
+      "deps": ["evaluate_models"],
+      "summary": "Evaluating systems where there is no single right answer: NLP metrics such as BLEU, ROUGE and BERTScore, semantic similarity, human-in-the-loop review, and LLM-as-a-judge. For RAG the retrieval itself is measured, not only the generated text.",
+      "anchor": "genai_evaluation",
+      "keywords": [
+        "bleu", "rouge", "bertscore", "semantic similarity", "llm-as-a-judge", "human evaluation",
+        "human-in-the-loop", "bedrock evaluation", "model evaluation", "faithfulness",
+        "relevance", "retrieval accuracy", "prompt testing", "quality assessment", "content quality"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+    },
+    {
+      "id": "deployment_infra",
+      "domain": "deploy_orchestrate",
+      "title": "Choose deployment infrastructure and inference options",
+      "type": "derived",
+      "deps": ["evaluate_models"],
+      "summary": "Serving the model: real-time, serverless, asynchronous or batch endpoints, the compute that backs them, and the deployment strategy (versioning, rollback, canary, blue/green). The exam weighs latency, throughput, cost and the model type against the endpoint option.",
+      "anchor": "deployment_infra",
+      "keywords": [
+        "endpoint", "real-time inference", "batch transform", "asynchronous inference",
+        "serverless inference", "inference", "container", "byoc", "ecr", "inference component",
+        "multi-model", "multi-container", "deployment strateg", "canary", "blue/green",
+        "rollback", "versioning", "gpu", "instance type", "latency", "throughput"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html"
+    },
+    {
+      "id": "fm_agents_deploy",
+      "domain": "deploy_orchestrate",
+      "title": "Deploy foundation models and agents",
+      "type": "derived",
+      "deps": ["deployment_infra", "foundation_models_bedrock"],
+      "summary": "Operationalising generative AI: hosting a foundation model with the right throughput, importing a custom model, and deploying agents that call tools. Agents add state, communication protocols and failure modes that a plain endpoint does not have.",
+      "anchor": "fm_agents_deploy",
+      "keywords": [
+        "bedrock agent", "agent", "agentic", "tool use", "action group", "orchestration",
+        "custom model import", "provisioned throughput", "model hosting", "guardrail",
+        "agentcore", "multi-agent", "workflow", "state management", "protocol"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+    },
+    {
+      "id": "provision_resources",
+      "domain": "deploy_orchestrate",
+      "title": "Provision and configure resources",
+      "type": "derived",
+      "deps": ["deployment_infra"],
+      "summary": "Standing the infrastructure up repeatably: infrastructure as code, containers, endpoints inside a VPC, programmatic deployment, and auto scaling driven by the right metric. For AI workloads this includes GPU capacity and knowledge-base storage.",
+      "anchor": "provision_resources",
+      "keywords": [
+        "cloudformation", "cdk", "infrastructure as code", "iac", "terraform", "provision",
+        "auto scaling", "autoscaling", "scaling polic", "vpc", "subnet", "security group",
+        "private endpoint", "sagemaker sdk", "boto3", "aws cli", "container", "docker",
+        "on-demand", "spot", "provisioned", "quota", "knowledge base", "gpu"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html"
+    },
+    {
+      "id": "cicd_orchestration",
+      "domain": "deploy_orchestrate",
+      "title": "CI/CD and automated orchestration",
+      "type": "derived",
+      "deps": ["provision_resources"],
+      "summary": "Automating the pipeline end to end: SageMaker Pipelines and Step Functions to orchestrate, CodePipeline/CodeBuild/CodeDeploy to build and ship, and a model registry to make versions auditable. The exam asks which service automates which stage.",
+      "anchor": "cicd_orchestration",
+      "keywords": [
+        "codepipeline", "codebuild", "codedeploy", "codecommit", "codeconnections",
+        "sagemaker pipelines", "step functions", "eventbridge", "orchestrat", "ci/cd",
+        "mlops", "model registry", "pipeline", "retrain", "automated test", "unit test",
+        "integration test", "prompt management", "deployment pipeline"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+    },
+    {
+      "id": "monitor_inference",
+      "domain": "operate_secure",
+      "title": "Monitor model inference and detect drift",
+      "type": "derived",
+      "deps": ["deployment_infra"],
+      "summary": "Watching a live model: data quality and model quality drift, distribution change, and A/B comparison of variants. For generative AI this extends to token-level observability and agent behaviour — coordination failures, truncated streaming and tool failures.",
+      "anchor": "monitor_inference",
+      "keywords": [
+        "model monitor", "data drift", "model drift", "concept drift", "drift detection",
+        "monitoring schedule", "baseline", "cloudwatch", "observability", "a/b test",
+        "shadow", "data quality monitor", "model quality", "ground truth", "anomal",
+        "generative ai observability", "agent performance"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+    },
+    {
+      "id": "cost_performance",
+      "domain": "operate_secure",
+      "title": "Optimize cost and performance",
+      "type": "derived",
+      "deps": ["provision_resources"],
+      "summary": "Making the running system cheaper without making it worse: rightsizing instance families, choosing purchasing options, tracking spend, and — for AI — watching token usage, embedding computation and vector storage. Inference Recommender exists to answer the instance question with data.",
+      "anchor": "cost_performance",
+      "keywords": [
+        "cost explorer", "budgets", "trusted advisor", "cost allocation", "tagging",
+        "savings plan", "reserved instance", "spot instance", "rightsiz", "instance famil",
+        "compute optimizer", "inference recommender", "cost quota", "token usage",
+        "latency", "performance metric", "dashboards", "x-ray"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
+    },
+    {
+      "id": "security_iam_vpc",
+      "domain": "operate_secure",
+      "title": "Secure ML and AI workloads",
+      "type": "derived",
+      "deps": ["deployment_infra"],
+      "summary": "Who may touch the model and the data: least-privilege IAM roles and policies, network isolation with VPCs, subnets and security groups, and the audit trail from CloudTrail and AWS Config. Pipeline images are scanned for vulnerabilities before they ship.",
+      "anchor": "security_iam_vpc",
+      "keywords": [
+        "iam", "role", "policy", "least privilege", "kms", "encryption", "secrets manager",
+        "vpc", "security group", "private link", "privatelink", "cloudtrail", "aws config",
+        "inspector", "codeguru", "audit", "logging", "compliance", "credential",
+        "service role", "bucket policy", "network isolation"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html"
+    },
+    {
+      "id": "responsible_ai_guardrails",
+      "domain": "operate_secure",
+      "title": "Responsible AI safeguards and guardrails",
+      "type": "derived",
+      "deps": ["security_iam_vpc", "fm_agents_deploy"],
+      "summary": "Keeping the AI system inside policy: filtering harmful input and output, protecting sensitive data, and applying responsible-AI controls across both traditional ML and generative AI. Guardrails sit in front of the model, not inside it.",
+      "anchor": "responsible_ai_guardrails",
+      "keywords": [
+        "guardrail", "bedrock guardrail", "responsible ai", "content filter", "pii",
+        "sensitive data", "harmful", "denied topic", "word filter", "grounding",
+        "contextual grounding", "safeguard", "moderation", "anonymiz", "redact"
+      ],
+      "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+    }
+  ]
+}

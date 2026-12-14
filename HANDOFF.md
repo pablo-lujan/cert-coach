@@ -6,10 +6,11 @@
 - The binding rules live in **`AGENTS.md`** ("Non-negotiables"). This file links to them instead of copying them.
 - The folder-by-folder architecture audit lives in **`docs/ARCHITECTURE_AUDIT.md`**.
 
-Last verified: **2026-12-14** · **8 workspaces**, all `validate` PASS · **265 unit tests** ·
-steward `--fast` **1 finding, pre-existing at HEAD** (`docs/SCRIPTS.md` stale — a generated
-count-only diff, `node engine/scripts/scripts_index.mjs`) · `npm run audit` REVIEW OK ·
-8 coach exports built · `cert-coach-web@0.1.2` on npm (code only).
+Last verified: **2026-12-14** · **9 workspaces** — eight `validate` PASS, **MLAC02 scaffolded (empty
+bank, `validate` FAIL by design)** · **265 unit tests** ·
+steward `--fast` **0 findings** · `npm run audit` **REVIEW FAILED — DP600 only, pre-existing**
+(19 answers outside the options; 18 gradeable items with <2 options) ·
+9 coach exports built · `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\10_projects\certs` (moved 2026-11-16 from `C:\palujan\files\projects\10_projects\cert-coach`).
 
 ---
@@ -401,4 +402,10 @@ CHANGELOG.md            append-only session log (was HANDOFF Part 2)
   `Stop-Process -Id <pid>`. Other certs are unaffected.
   **2026-11-16 18:19: no lock exists any more** (`cert_state.py lock` → none under the workspace), so
   AWSCORE's `cert_ask` is free. Check the lock, never this paragraph.
+- **MLAC02 (MLA-C02) is scaffolded, not studiable (2026-12-14, log 203).** A ninth workspace built on
+  request — the official MLA-C02 blueprint (four areas 28/24/24/24), a 20-node DAG, generated theory and
+  priming, and `dist/MLAC02-coach.html` (Map + Priming + Theory, **0 questions**). MLA-C01 English was
+  retired 2026-09-28; MLA-C02 is the live exam (beta, English only). The blocker is the **dump** — the one
+  step only the owner can run (`engine/freecram-extractor.js` → `MLAC02/raw/`). Until then `validate` fails
+  on four "no questions" errors, on purpose.
 
