@@ -6,9 +6,10 @@
 - The binding rules live in **`AGENTS.md`** ("Non-negotiables"). This file links to them instead of copying them.
 - The folder-by-folder architecture audit lives in **`docs/ARCHITECTURE_AUDIT.md`**.
 
-Last verified: **2026-12-11** · **8 workspaces**, all `validate` PASS · **259 unit tests** ·
-steward 0 regressions (76 accepted) · `npm run audit` REVIEW OK · 8 coach exports built ·
-`cert-coach-web@0.1.2` on npm (code only).
+Last verified: **2026-12-14** · **8 workspaces**, all `validate` PASS · **265 unit tests** ·
+steward `--fast` **1 finding, pre-existing at HEAD** (`docs/SCRIPTS.md` stale — a generated
+count-only diff, `node engine/scripts/scripts_index.mjs`) · `npm run audit` REVIEW OK ·
+8 coach exports built · `cert-coach-web@0.1.2` on npm (code only).
 Workspace: `C:\palujan\10_projects\certs` (moved 2026-11-16 from `C:\palujan\files\projects\10_projects\cert-coach`).
 
 ---
@@ -81,12 +82,20 @@ DP-700 still have a verification queue (see §7).
   `pve`: the console on :8920 (unit `cert-coach-web@<CERT>`, one cert at a time), Chrome + Playwright,
   node 22; **`certs.pablolujan.com` is live** through the tunnel `certs` (log 165). See
   `deploy/certs-lxc/README.md`.
+- **The box's ownership is the fragile part, and it has now broken the console twice (2026-12-14, log 202)**
+  — anything under `/opt/cert-coach` left owned by `1001:1002` (the hub's uid, which does not exist in
+  the container) is read-only to the service user `cert` = `999:991`, so the console cannot create its
+  lock, arm a probe sheet, or save a graded answer. The sync recipe carries the `chown` that fixes it;
+  `zt-pkg/bin/cert-coach-publish.sh` did not, and is the reason it came back. Its timer
+  (`cert-coach-publish.timer`, every 15 min) is **disabled** while its direction is decided: it carries
+  hub→box state, and since 2026-12-10 the box is where the state is born. Undo:
+  `systemctl --user enable --now cert-coach-publish.timer`.
 - **The AWSCORE console is public through a Cloudflare quick tunnel (log 173)** — unit
   `cert-coach-tunnel.service` (user scope, enabled, `Restart=always`) runs
   `cloudflared tunnel --url http://192.168.1.27:8920` because the console binds that LAN address, not
   loopback. The URL is a `*.trycloudflare.com` name printed into
   `~/.hermes/profiles/coach/cache/scratch/cc-tunnel.log` and **changes on every restart**;
-  `Ω/00.llm/bin/cert-coach-url.sh` prints the current one with the token. No Cloudflare API token or
+  `zt-pkg/bin/cert-coach-url.sh` prints the current one with the token. No Cloudflare API token or
   `cert.pem` exists on any node, so a permanent hostname (`certs`-style) still needs one dashboard
   step. Edge check: `401` without the token, `200` with it, `cf-ray … MAD`.
 - **Direction (owner, 2026-11-25): the standalone distribution is the preferred surface** — *"i like it

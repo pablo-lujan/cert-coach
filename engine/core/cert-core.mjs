@@ -70,6 +70,21 @@ export function writeJsonAtomic(p, v) {
   try {
     fs.writeFileSync(tmp, payload, "utf8");
   } catch (e) {
+    // The temp file sits in the target's own directory, so EACCES/EPERM here is a
+    // *directory* permission problem — the target file itself can still be writable
+    // (a deploy can hand the file to the writer without handing it the directory).
+    // Measured on the public console 2026-12-14: a sync restored a foreign owner on
+    // `.cert-coach/state`, the temp file could not be created, and the whole save died
+    // — an answered question lost, not a slow write. Atomicity is the preference;
+    // keeping the answer is the requirement.
+    if (e && (e.code === "EACCES" || e.code === "EPERM")) {
+      try {
+        fs.writeFileSync(p, payload, "utf8");
+        return;
+      } catch {
+        /* the file is unwritable too: fall through and report the directory attempt */
+      }
+    }
     throw e;
   }
   const retryable = new Set(["EPERM", "EBUSY", "EACCES", "ENOENT"]);

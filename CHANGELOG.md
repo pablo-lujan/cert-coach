@@ -1,6 +1,6 @@
 # Changelog — append-only session log
 
-Newest last. Add `### 196.` on the next change.
+Newest last. Add `### 203.` on the next change.
 
 ### 1. **Generated-question review** — done (2026-10-26): all 16 authored gap questions (12 DP600 + 4 PL300) human spot-checked and confirmed. Each item's ledger now carries `reviewed_by: "human"` + `reviewed_at` (survives re-ingest). Mark future batches with `node engine/scripts/mark_reviewed.mjs <CERT> --from-generated`.
 
@@ -1952,3 +1952,49 @@ take, and four workspaces nobody had run the pass on. All three are settled.
   pass, not scan damage, and each one needs its own judgement.
 
 Gates: `npm test` **259/259**, steward `--fast` **0 findings**, `validate` PASS on all eight workspaces.
+
+### 202. **The console could not save: a foreign uid on its state, and the transport that kept re-imposing it** (2026-12-14)
+
+Reported as a bare error — `EACCES: permission denied, open '/opt/cert-coach/.cert-coach/state/SAPC03.json.85.952b3daa.tmp'`.
+Pid `85` is the live console on CT 202, so this was the running service refusing to save, not a stray
+script. It was the **second** occurrence of a failure already recorded on 2026-12-08, which is what made
+it worth chasing to the cause instead of chowning the tree again.
+
+- **Measured cause.** `/opt/cert-coach/.cert-coach/` and `state/` were owned by `1001:1002` — a uid with
+  no account in the container — while `cert-coach-web@<CERT>` runs as `cert` = `999:991`. Mode `775`
+  gives that user read-and-traverse on the directory and nothing more, so creating the temp file (and
+  renaming over the target) was impossible. The blast radius was wider than the probe sheet that
+  reported it: `items.json` and **all eight** `progress.json` were `664 1001:1002`, so the console could
+  not have saved a *graded answer* either — every path a study session writes was read-only to it.
+- **Same failure, second time.** The 2026-12-08 incident (`frentes`, node-manager) was this exact uid on
+  `.cert-coach` alone: the service could not create its lock, looped **2 100 restarts**, and
+  `certs.pablolujan.com` answered 502. That repair chowned the tree; nothing removed the cause.
+- **Cause, identified rather than inferred.** `zt-pkg/bin/cert-coach-publish.sh` tars the study state on
+  pi-vault **as `1001:1002`** and unpacks it inside CT 202 **as root**, with no `chown` of its own — and
+  it carries `./.cert-coach`, which it `rm -rf`s first, so the box's own console state was replaced by
+  the hub's copy, ownership included. Evidence: the box's `.cert-coach` files carry the hub's mtimes and
+  byte-identical content, and `.publish-backup/20261213T003246.tgz` dates the last full publish.
+- **Repair, proved, no restart needed** (permissions are checked per syscall):
+  `chown -R cert:cert /opt/cert-coach`; then **as `cert`** the failing syscall replayed on the exact path
+  pattern → `O_CREAT + unlink ok`; `test -w` on `items.json`, `SAPC03/progress.json` and
+  `.cert-coach/state` → all **WRITABLE** (all **BLOCKED** before); service `active`, `NRestarts=0`,
+  nothing left behind.
+- **The transport is stopped while its direction is decided:** `systemctl --user disable --now
+  cert-coach-publish.timer` (undo: `enable --now`). It fired every 15 min and was a **no-op only while the
+  two sides matched** (`already level (ee9fc903a1cd)`); the first time a session on the box advanced
+  `progress.json`, the signature would have differed and it would have overwritten the box's *newer*
+  state with the hub's older copy — through the same `rm -f` + `rm -rf` that broke the ownership. Its
+  premise, "the hub is where I study", is the one the 2026-12-10 console move inverted; that question was
+  asked then and never answered. The script now carries the `chown` so re-enabling it cannot re-break the
+  box, and `deploy/certs-lxc/README.md` says why the trailing `chown` on the sync recipe is the whole line.
+- **Hardening in the product.** `writeJsonAtomic` now falls back to writing the target directly when the
+  temp file cannot be created with `EACCES`/`EPERM`. The temp file lives in the target's own directory, so
+  that error means the *directory* is unwritable while the file itself may not be — atomicity is the
+  preference, keeping the graded answer is the requirement. Proven before → after: the new test fails
+  against HEAD's writer (`33/34`, `not ok 33`) and passes with the patch (`34/34`); a second test pins that
+  it still throws when neither is writable. Both skip under root, which ignores the mode bits.
+
+Gates: `npm test` **265/265**. Steward `--fast` reports **1 pre-existing regression**, not from this
+change: `docs/SCRIPTS.md` is stale at HEAD (reproduced in a pristine `git archive` of HEAD) — a
+count-only diff in a generated file, fixed by `node engine/scripts/scripts_index.mjs`. Left for whoever
+owns the scan-repair work rather than swept into this commit.

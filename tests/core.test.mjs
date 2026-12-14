@@ -616,3 +616,44 @@ test("coverage ignores items the learner can never be asked", () => {
   assert.equal(r.coverage, 1, `2 of 2 answerable items were seen, got ${r.coverage}`);
   assert.notEqual(r.examUnlocked, false, "the gate must not be blocked by unpractisable items");
 });
+
+// A directory the process cannot write is a real production state, not a hypothetical:
+// on 2026-12-14 the public console's `.cert-coach/state` was owned by a uid the service
+// user could not write, the atomic write's temp file could not be created, and the whole
+// save died — the learner's probe sheet never armed. Root ignores the mode bits, so these
+// two only run where the condition can actually be built.
+const asRoot = typeof process.getuid === "function" && process.getuid() === 0;
+
+test("writeJsonAtomic keeps the write when the directory is unwritable but the file is not", { skip: asRoot }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cert-atomic-"));
+  const p = path.join(dir, "progress.json");
+  fs.writeFileSync(p, '{\n  "old": true\n}\n');
+  fs.chmodSync(dir, 0o555); // no new file can be created here; the file itself stays writable
+  try {
+    core.writeJsonAtomic(p, { old: false, saved: true });
+    assert.deepEqual(JSON.parse(fs.readFileSync(p, "utf8")), { old: false, saved: true });
+    assert.equal(
+      fs.readdirSync(dir).filter((f) => f.endsWith(".tmp")).length,
+      0,
+      "a failed temp write must not leave a .tmp behind"
+    );
+  } finally {
+    fs.chmodSync(dir, 0o755);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("writeJsonAtomic still throws when neither the directory nor the file can be written", { skip: asRoot }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cert-atomic-ro-"));
+  const p = path.join(dir, "progress.json");
+  fs.writeFileSync(p, '{\n  "kept": true\n}\n');
+  fs.chmodSync(p, 0o444);
+  fs.chmodSync(dir, 0o555);
+  try {
+    assert.throws(() => core.writeJsonAtomic(p, { kept: false }), /EACCES|EPERM/);
+    assert.deepEqual(JSON.parse(fs.readFileSync(p, "utf8")), { kept: true }, "the old content is untouched");
+  } finally {
+    fs.chmodSync(dir, 0o755);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

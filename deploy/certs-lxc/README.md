@@ -48,6 +48,25 @@ tar czf /tmp/cc.tgz --exclude=raw --exclude=research --exclude=node_modules --ex
 scp /tmp/cc.tgz pve:/tmp/ && ssh pve 'pct push 202 /tmp/cc.tgz /tmp/cc.tgz && pct exec 202 -- bash -c "tar xzf /tmp/cc.tgz -C /opt/cert-coach && rm /tmp/cc.tgz && chown -R cert:cert /opt/cert-coach"'
 ```
 
+**The trailing `chown` is not optional — it is the whole line.** `tar` carries the *creating*
+user's numeric uid/gid, and the tarball is made on `pi-vault` as `1001:1002`; extracted as root
+inside CT 202, every file comes out owned by a uid **that does not exist there**. The unit runs as
+`cert` = `999:991`, so anything left at `1001:1002` is read-only to the console. Measured twice:
+
+- **2026-12-08** — `/opt/cert-coach/.cert-coach/` at `1001:1002` → the service could not create its
+  lock and looped **2 100 restarts**; `certs.pablolujan.com` was a 502.
+- **2026-12-14** — a state sync through `Ω/…/cert-coach-publish.sh` (which had **no** chown of its
+  own) restored `1001:1002` on `.cert-coach/state`, `items.json` and all eight `progress.json` →
+  the probe sheet died on `EACCES … SAPC03.json.85.952b3daa.tmp`, and grading would have failed the
+  same way, because the console could not write `progress.json` either.
+
+One command is the whole repair, and it needs no restart (permissions are checked per syscall):
+
+```bash
+ssh pve 'pct exec 202 -- chown -R cert:cert /opt/cert-coach'
+ssh pve 'pct exec 202 -- su -s /bin/bash cert -c "for p in /opt/cert-coach/items.json /opt/cert-coach/SAPC03/progress.json /opt/cert-coach/.cert-coach/state; do [ -w \"\$p\" ] && echo WRITABLE \$p || echo BLOCKED \$p; done"'
+```
+
 ## The nightly browser-spec run
 
 The specs rot silently between sessions, so they run themselves. `cert-coach-e2e.timer`
