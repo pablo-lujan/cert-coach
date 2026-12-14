@@ -1979,6 +1979,15 @@ it worth chasing to the cause instead of chowning the tree again.
   pattern → `O_CREAT + unlink ok`; `test -w` on `items.json`, `SAPC03/progress.json` and
   `.cert-coach/state` → all **WRITABLE** (all **BLOCKED** before); service `active`, `NRestarts=0`,
   nothing left behind.
+- **And then the real request, live, not just the syscall**: `POST /api/probe/start` against the running
+  console → **HTTP 202**, `phase=probe_sheet`, **20 questions**, and the state file it could not write
+  rewritten (374 → 45 205 bytes, `cert:cert`, no `.tmp` left). `POST /api/stop` returned it to idle, and
+  `progress.json` hashed **byte-identical** before and after (`486e92c4…`) — the probe is disposable page
+  state, so the proof cost nothing. The three `EACCES` lines in the journal are all from **before** the
+  repair (09:24:04, 09:24:57, 09:25:05); none since.
+- **What the failure cost, and what it did not**: nothing was corrupted, because the atomic write fails at
+  the temp file *before* it touches the target — the old state survived intact. What it did cost is the
+  work itself: the probe sheet never armed, so the console still reads Probe 5/20 from 2026-11-26.
 - **The transport is stopped while its direction is decided:** `systemctl --user disable --now
   cert-coach-publish.timer` (undo: `enable --now`). It fired every 15 min and was a **no-op only while the
   two sides matched** (`already level (ee9fc903a1cd)`); the first time a session on the box advanced
