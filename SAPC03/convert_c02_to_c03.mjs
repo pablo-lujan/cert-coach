@@ -177,12 +177,12 @@ const meta = {
     question_count: 75,
     scored_question_count: 65,
     unscored_question_count: 10,
-    passing_score: 720,
+    passing_score: 750,
     score_scale: 1000,
     cost_usd: 300,
     validity_years: 3,
     formats: ["multiple-choice", "multiple-response"],
-    notes: "180 minutes, 75 delivered (65 scored + 10 unscored, unidentified). Pass 720/1000 (SAP-C02 was 750). Compensatory scoring; no penalty for guessing; unanswered = incorrect. Multiple choice = 1 of 4; multiple response = 2+ of 5+, all required.",
+    notes: "180 minutes, 75 delivered (65 scored + 10 unscored, unidentified). Pass 750/1000 (AWS raised it from 720 in late 2026). Compensatory scoring; no penalty for guessing; unanswered = incorrect. Multiple choice = 1 of 4; multiple response = 2+ of 5+, all required.",
   },
   lifecycle: {
     current_version: "SAP-C03",
@@ -191,7 +191,7 @@ const meta = {
     previous_last_test_day: "2026-11-16",
     source: "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
     checked: now,
-    note: "Owner chose SAP-C03. C02 retires 2026-11-16. C03 restructures to five domains and lowers the pass mark to 720.",
+    note: "Owner chose SAP-C03. C02 retires 2026-11-16. C03 restructures to five domains. The pass mark moved from 720 to 750 in late 2026; do not regenerate the old number.",
   },
   readiness: { minAccuracy: 0.85, minCoverage: 0.5 },
   domains: DOMAINS,
@@ -247,7 +247,7 @@ for (const q of bank) {
 
 // ── theory.md scaffold ───────────────────────────────────────────────────────
 let theory = `# AWS Certified Solutions Architect – Professional (SAP-C03)\n\n`;
-theory += `Blueprint verified ${now} against the official SAP-C03 exam guide. Five domains: 25 / 25 / 15 / 15 / 20. Pass 720/1000.\n\n`;
+theory += `Blueprint verified ${now} against the official SAP-C03 exam guide. Five domains: 25 / 25 / 15 / 15 / 20. Pass 750/1000.\n\n`;
 theory += `> Scaffold: task summaries below are one-liners. Deep theory per task is a follow-up research pass.\n\n`;
 for (const d of DOMAINS) {
   theory += `## ${d.name} (${Math.round(d.weight_min * 100)}%)\n\n`;
@@ -277,7 +277,7 @@ fs.writeFileSync(`${ROOT}/bank.json`, JSON.stringify(bank, null, 2) + "\n");
 fs.writeFileSync(`${ROOT}/theory.md`, theory);
 fs.writeFileSync(`${ROOT}/progress.json`, JSON.stringify(progress, null, 2) + "\n");
 
-console.log("cert_meta: 5 domains, pass 720");
+console.log("cert_meta: 5 domains, pass 750");
 console.log("dag:      ", dagNodes.length, "task nodes");
 console.log("bank:      remapped", remapped, "| unmapped", unmapped, "| total", bank.length);
 console.log("theory:    scaffold written");

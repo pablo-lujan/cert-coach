@@ -1,6 +1,6 @@
 # Using the Udemy course for SAP-C03 — extraction, integration, and the protocol
 
-**Written:** 2026-11-16 · **Exam:** SAP-C03, 180 min, 65 scored questions, pass 720/1000 · **Sit:** Dec 10–12
+**Written:** 2026-11-16 (pass mark corrected 2026-12-28: AWS raised 720 → 750) · **Exam:** SAP-C03, 180 min, 65 scored questions, pass 750/1000 · **Sit:** Dec 10–12
 **Course:** *Ultimate AWS Certified Solutions Architect Professional 2026* (Udemy Business, licence via
 `nter.udemy.com`), 19 sections · 220 items · **198 video lectures · 59,049 s = 16.4 h of video**.
 

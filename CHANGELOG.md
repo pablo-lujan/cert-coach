@@ -2019,3 +2019,12 @@ owns the scan-repair work rather than swept into this commit.
 - **Pre-existing, not from this change:** `npm run audit` still reports **DP600 hard defects** (19 answers outside the options; 18 gradeable items with <2 options) in the committed bank. Flagged, deliberately not touched here — different cert, different work.
 - **Files:** `MLAC02/{cert_meta,dag,bank,progress}.json`, `MLAC02/{theory,priming,CONTEXT,GLOSSARY}.md`, `AGENTS.md`, `docs/SCRIPTS.md`, this entry.
 
+
+### 204. **SAP-C03 pass mark: AWS raised 720 → 750, and the workspace said 720** — done (2026-12-28).
+
+- **Owner's ask, verbatim:** *"the 720 I can't know if changed so reverify"*.
+- **The finding:** the live exam guide now says *"The minimum passing score is 750."* This is a change, not a repo error: the guide's wayback snapshots of 2026-11-04 and 2026-11-09 say **720**, and the digest changes between 2026-11-09 and 2026-12-07, whose snapshot already says **750**. The workspace was correct on the day it was written and went stale afterwards.
+- **Corrected:** `SAPC03/cert_meta.json` (`passing_score: 750`, `verified_at` 2026-12-28, `research.official_checked`, the two `notes` strings), `SAPC03/theory.md` header, `AGENTS.md` SAPC03 bullet, `SAPC03/UDEMY-PLAN.md` header, `SAPC03/convert_c02_to_c03.mjs` (five literals — it would regenerate 720 if rerun). Appended the measurement to `SAPC03/study_log.md`.
+- **Not changed:** the historical 2026-12-10 probe entry in `study_log.md`, which records what the target was on that day. Append-only log.
+- **Also found, unfixed here:** 180 minutes is stated on the exam page and in `cert_meta`, but the guide page itself does not state it — the duration is sourced from the certification page, not the guide. Recorded in the plan document for the method work.
+- **Files:** `SAPC03/{cert_meta.json,theory.md,UDEMY-PLAN.md,convert_c02_to_c03.mjs,study_log.md}`, `AGENTS.md`, this entry.
