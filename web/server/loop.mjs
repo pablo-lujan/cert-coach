@@ -1053,6 +1053,76 @@ export class StudyLoop extends EventEmitter {
     return out;
   }
 
+  /* ── prediction before teaching ─────────────────────────────────────────────
+   * The loop owns state, so the predict flow is a loop method: pose one item
+   * before the step is taught, record the pick without boxing, then hand back
+   * the teaching card that resolves it.
+   */
+  async predictStart({ node, step } = {}) {
+    const c = this._load();
+    const pick = core.predictItem(c, { node, step });
+    if (!pick || !pick.q) {
+      const state = st.armIdle({ root: this.root, cert: c.code, meta: { note: "No item to predict on for this step yet." } });
+      this.last = "predict: no item";
+      this._emit(state);
+      return state;
+    }
+    const card = core.toCard(c, pick.q);
+    const state = st.armPredict({
+      root: this.root,
+      cert: c.code,
+      runId: this.runId,
+      q: card,
+      predict: { node: pick.node, title: pick.nodeTitle, step: pick.step, stepCount: pick.stepCount, claim: pick.claim, check: pick.check },
+      meta: { note: "predict before teaching — recorded, not boxed" },
+    });
+    this.last = `predict ${pick.q.id}`;
+    st.appendStatus(this.root, c.code, `predict ${pick.q.id} · step ${pick.step + 1}/${pick.stepCount} · ${pick.node}`);
+    this._emit(state);
+    return state;
+  }
+
+  predictSubmit(params = {}) {
+    return this._submitChain.then(async () => {
+      const c = this._load();
+      const prev = st.readState(this.root, c.code);
+      if (!prev || prev.phase !== "predict" || !prev.q?.id) throw new CoreError("INVALID_STATE", "No prediction is open.");
+      const q = this._findQuestion(c, prev.q.id);
+      if (!q) throw new CoreError("INVALID_ANSWER", "The predicted question is no longer in the bank.");
+      const selected = Array.isArray(params.selected)
+        ? params.selected.map(String)
+        : params.selected != null
+          ? [String(params.selected)]
+          : [];
+      const res = core.recordPrediction(c, q, {
+        selected,
+        confidence: params.confidence,
+        seconds: params.seconds,
+        dontKnow: params.dontKnow === true,
+        step: prev.predict?.step,
+      });
+      const node = String(prev.predict?.node || q.node || "");
+      this.drillNode = node || null;
+      this.taughtNodes.add(node);
+      const teachState = st.armTeach({
+        root: this.root,
+        cert: c.code,
+        teach: {
+          ...core.teachingCard(c, node, "the step that resolves your prediction"),
+          step: prev.predict?.step ?? 0,
+          stepCount: prev.predict?.stepCount ?? 0,
+          claim: prev.predict?.claim || "",
+          prediction: res,
+        },
+        meta: { node, note: "the teaching step that resolves your prediction" },
+      });
+      this.last = `predict resolved ${q.id}`;
+      st.appendStatus(this.root, c.code, `prediction ${res.correct ? "HIT" : "MISS"} ${q.id} · not boxed`);
+      this._emit(teachState);
+      return teachState;
+    });
+  }
+
   async _gradeAndFeedback(state, q, sub) {
     const c = this._load();
     let g;

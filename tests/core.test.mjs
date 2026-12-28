@@ -657,3 +657,68 @@ test("writeJsonAtomic still throws when neither the directory nor the file can b
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ── prediction before teaching ───────────────────────────────────────────────
+
+/** A workspace where one node has a step with a check and one node has none. */
+function makePredictWorkspace() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cert-predict-"));
+  const dir = path.join(root, "DP600");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "cert_meta.json"), JSON.stringify({
+    schema: 2,
+    code: "DP-600",
+    folder: "DP600",
+    title: "Predict Test",
+    study_guide_url: "https://learn.microsoft.com/example",
+    verified_at: "2026-01-01",
+    exam: { minutes: 100, passing_score: 700, score_scale: 1000 },
+    domains: [{ id: "d1", name: "Domain 1", weight_min: 1, weight_max: 1, skills: [], source: "https://learn.microsoft.com/example" }],
+  }));
+  fs.writeFileSync(path.join(dir, "dag.json"), JSON.stringify({
+    schema: 2,
+    nodes: [
+      { id: "with_step", title: "With Step", domain: "d1", role: "task", type: "derived", deps: ["root", "no_step"], anchor: "with_step", steps: [{ id: "s1", claim: "the step claim", check: "q_check" }] },
+      { id: "no_step", title: "No Step", domain: "d1", role: "task", type: "derived", deps: ["root"], anchor: "no_step", steps: [] },
+      { id: "root", title: "Root", domain: "d1", role: "root", type: "unconditional_truth", deps: [], anchor: "root", steps: [] },
+    ],
+  }));
+  fs.writeFileSync(path.join(dir, "theory.md"), ["# Theory", "", "### with_step", "With Step body.", "", "### no_step", "No Step body.", ""].join("\n"));
+  const opts = [{ value: "A", text: "A" }, { value: "B", text: "B" }];
+  const q = (id, node, ans) => ({ id, domain: "d1", node, gradeable: true, type: "mcq", stem: "s", options: opts, answer: [ans], explanation: "e", verification: { status: "confirmed", source_url: "https://learn.microsoft.com/example" } });
+  fs.writeFileSync(path.join(dir, "bank.json"), JSON.stringify([q("q_node", "with_step", "A"), q("q_check", "with_step", "B"), q("q_free", "no_step", "A")]));
+  fs.writeFileSync(path.join(dir, "progress.json"), JSON.stringify({ schema: 2, cert: "DP-600", items: {}, sessions: [], readiness: null }));
+  return { root };
+}
+
+test("predictItem resolves the step's check, and falls back to a node item", () => {
+  const { root } = makePredictWorkspace();
+  const c = loadCert(root, "DP600");
+  const withStep = core.predictItem(c, { node: "with_step", step: 0 });
+  assert.equal(withStep.q.id, "q_check", "predicts on the step's authored check");
+  assert.equal(withStep.claim, "the step claim");
+  assert.equal(withStep.stepCount, 1);
+  const noStep = core.predictItem(c, { node: "no_step", step: 0 });
+  assert.equal(noStep.q.id, "q_free", "falls back to a not-yet-seen node item");
+  assert.equal(core.predictItem(c, { node: "missing", step: 0 }), null, "unknown node resolves to null");
+});
+
+test("a prediction is recorded and leaves the Leitner state and readiness untouched", () => {
+  const { root } = makePredictWorkspace();
+  const c = loadCert(root, "DP600");
+  const check = c.bank.find((x) => x.id === "q_check");
+  const res = core.recordPrediction(c, check, { selected: ["A"], confidence: 2, seconds: 4, step: 0 });
+  assert.equal(res.correct, false, "picked A, the key is B");
+  assert.equal(res.boxed, false);
+  assert.deepEqual(res.answer, ["B"]);
+  assert.equal(c.progress.predicts.length, 1, "the prediction is recorded");
+  assert.equal(c.progress.predicts[0].question, "q_check");
+  assert.equal(c.progress.predicts[0].step, 0);
+  // Not boxed: no Leitner item was created, so no attempt, box or due date.
+  assert.equal(c.progress.items.q_check, undefined, "no Leitner entry is created");
+  assert.equal(c.progress.readiness, null, "readiness is not recomputed");
+  // It survives a reload, and the box is still untouched.
+  const again = loadCert(root, "DP600");
+  assert.equal(again.progress.predicts.length, 1, "the prediction survives a restart");
+  assert.equal(again.progress.items.q_check, undefined, "still unboxed after a restart");
+});

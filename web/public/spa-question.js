@@ -63,9 +63,12 @@ export function toggleOption(value) {
 }
 
 export function updateSelectionUI() {
+  const phase = store.state?.phase;
+  const predicting = phase === "predict";
+  const active = phase === "question" || predicting;
   if (isInteractive(store.state?.q?.type)) {
-    el.submit.disabled = !(store.state?.phase === "question" && isInteractiveComplete(el.options, store.state.q));
-    el.submit.textContent = "Submit answer";
+    el.submit.disabled = !(active && isInteractiveComplete(el.options, store.state.q));
+    el.submit.textContent = predicting ? "Record prediction" : "Submit answer";
     return;
   }
   const multi = isMultiSelect(store.state);
@@ -77,8 +80,8 @@ export function updateSelectionUI() {
   for (const b of el.confidenceButtons.querySelectorAll("button")) {
     b.classList.toggle("active", Number(b.dataset.confidence) === store.confidence);
   }
-  el.submit.disabled = !(store.state?.phase === "question" && store.selected.size > 0);
-  el.submit.textContent = multi ? "Submit selection" : "Submit answer";
+  el.submit.disabled = !(active && store.selected.size > 0);
+  el.submit.textContent = predicting ? "Record prediction" : multi ? "Submit selection" : "Submit answer";
 }
 
 function startTimer(key) {
@@ -178,12 +181,31 @@ function renderTeach(s) {
   el.teachTitle.textContent = t.title || t.node || "Teach";
   el.teachSummary.textContent = t.summary || "";
   el.teachTitle.classList.remove("stem-long", "stem-xlong");
+  // Prediction-before-teaching: the step opens by resolving what the learner
+  // just predicted, by name, before the theory is read.
+  let section = t.section || "";
+  if (t.prediction) {
+    const p = t.prediction;
+    const you = (p.selected || []).join(", ") || "(nothing)";
+    const ans = (p.answer || []).join(", ") || "?";
+    const verdict = p.correct ? "your prediction was right" : `the answer is ${ans}`;
+    const claim = t.claim ? `**The step:** ${t.claim}\n\n` : "";
+    section = `**You predicted ${you} — ${verdict}.**\n\n${claim}` + section;
+  }
   el.teachSection.replaceChildren();
-  renderMarkdownInto(el.teachSection, t.section || "");
+  renderMarkdownInto(el.teachSection, section);
   const doc = safeHttpUrl(t.docUrl || "");
   el.teachDoc.hidden = !doc;
   el.teachDoc.href = doc || "#";
   el.teachDoc.textContent = doc || "";
+}
+
+/** The predict card: the question UI, but the pick is a measurement, not a score. */
+function renderPredict(s) {
+  renderQuestion(s, false);
+  setPhase("predict");
+  if (el.qHint) el.qHint.textContent = "Predict before teaching — answer from what you know now; this is recorded, not scored.";
+  el.submit.textContent = "Record prediction";
 }
 
 function renderMock(s) {
@@ -257,6 +279,7 @@ export function renderState(s) {
   el.readiness.textContent = s.meta?.readiness ? `readiness ${s.meta.readiness}` : "";
   const card = phaseCard(s.phase);
   if (card === "question") renderQuestion(s, s.phase === "submitted");
+  else if (card === "predict") renderPredict(s);
   else if (card === "feedback") renderFeedback(s);
   else if (card === "teach") renderTeach(s);
   else if (card === "mock") renderMock(s);

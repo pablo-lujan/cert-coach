@@ -99,6 +99,7 @@ export function mockSummary(m = {}) {
 /** Which card a server phase maps to (`loading` means nothing to show yet). */
 export function phaseCard(phase) {
   if (phase === "question" || phase === "submitted") return "question";
+  if (phase === "predict") return "predict";
   if (phase === "feedback") return "feedback";
   if (phase === "teach") return "teach";
   if (phase === "mock_summary") return "mock";

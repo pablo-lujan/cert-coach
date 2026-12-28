@@ -89,6 +89,26 @@ export function armTeach({ root, cert, teach, meta }) {
   });
 }
 
+/**
+ * Prediction-before-teaching: the learner sees one item before the step is
+ * taught, so their prediction is on record when the teaching resolves it. The
+ * card carries no verdict styling; the resolution arrives with the teach card
+ * that follows.
+ */
+export function armPredict({ root, cert, runId, q, predict, mode = "predict", meta = {} }) {
+  return writeState(root, cert, {
+    runId,
+    phase: "predict",
+    mode,
+    q,
+    predict: predict || {},
+    feedback: null,
+    submitted: null,
+    teach: null,
+    meta,
+  });
+}
+
 export function armExamIntro({ root, cert, exam, meta }) {
   return writeState(root, cert, {
     phase: "exam_intro",

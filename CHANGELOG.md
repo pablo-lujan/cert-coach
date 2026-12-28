@@ -2039,3 +2039,13 @@ owns the scan-repair work rather than swept into this commit.
 - **Verified:** text sweep for every fixed token → **0 remaining**; structural fields vs `HEAD` → **0 moved, 862 items unchanged** (only `stem`, `options[].text`, `explanation` touched); `node engine/scripts/validate.mjs SAPC03` → **PASS**; `npm test` → **265/265**.
 - **Consequence for the serving pool:** after repair the servable pool is the whole in-house bank (851 verified gradeable items); the "129" was a stale figure, not a filter. The gate decision is recorded in `docs/plan-2026-12-28/11`.
 - **Files:** `SAPC03/{bank.json,MANUAL_REPAIRS.json,SCAN_REPAIRS.json,raw/SAPC02_continuing_items.json,raw/SAPC03_questions.json}`, this entry.
+
+### 206. **SAP-C03: prediction-before-teaching — a pick recorded, never boxed** — done (2026-12-28)
+
+- **The method's first move** (docs/plan-2026-12-28/10 §2): pose one item whose answer is the next step's claim *before* the step is taught, and let the teaching resolve it. It is a measurement of prior belief, not an attempt — it never scores.
+- **Core** (`engine/core/cert-core.mjs`): `predictItem()` (the step's authored check, else a not-yet-seen item on the node) and `recordPrediction()` (appends to `progress.predicts[]` and `study_log.md`; leaves `items[]`, the Leitner boxes, due dates and readiness untouched).
+- **Loop + server**: `StudyLoop.predictStart` / `predictSubmit`, `armPredict` (page phase `predict`), routes `POST /api/predict` and `POST /api/predict/answer`.
+- **Console**: a `predict` card (the question UI with no verdict styling and a "Record prediction" button), the resolution rendered above the theory section on the teach card that follows, and a **"Predict this node"** button beside "Drill this node" in the Theory view.
+- **Step checks seeded** for the five roots and the eight high-weight nodes (**13 of 26** nodes) so the card is live; any other step falls back to a node item until a check is authored.
+- **Verified:** `npm test` **269/269** — three new tests: `predictItem`/`recordPrediction` at the core (asserting no Leitner entry and no readiness change, surviving a restart), a loop predict→teach test, and an HTTP test through the real server. `validate SAPC03` PASS; `steward --fast` 0 findings.
+- **Files:** `engine/core/cert-core.mjs`, `web/server/{loop,http,page-state}.mjs`, `web/public/{app,spa-question,spa-store,spa-views}.js`, `SAPC03/dag.json`, `tests/{core,server}.test.mjs`, this entry.

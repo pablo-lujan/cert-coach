@@ -800,6 +800,72 @@ export function appendStudyLog(c, line) {
   fs.appendFileSync(p, line + "\n", "utf8");
 }
 
+/* ── prediction before teaching ───────────────────────────────────────────────
+ * The theory's first move: pose one item whose answer IS the next step's claim,
+ * before the step is taught, and let the teaching resolve the prediction. A
+ * prediction is a MEASUREMENT of prior belief, not an attempt: it never touches
+ * the Leitner boxes, the item's accuracy, its due date or readiness. It is
+ * recorded in progress.predicts[] and in study_log.md, and nothing else.
+ */
+
+/** Resolve the item to predict on: the step's authored check, else a node item. */
+export function predictItem(c, { node, step } = {}) {
+  const n = findDagNode(c.dag.nodes, node);
+  if (!n) return null;
+  const steps = Array.isArray(n.steps) ? n.steps : [];
+  const idx = Math.max(0, Math.min(Math.max(steps.length - 1, 0), Number(step) || 0));
+  const s = steps[idx] || null;
+  let q = s?.check ? c.bank.find((x) => x.id === s.check) || null : null;
+  if (!q) {
+    // Checks are authored over time. Until this step has one, predict on any
+    // verified, gradeable, not-yet-seen item mapped to the node.
+    const pool = c.bank.filter((x) => x.gradeable && isVerified(x) && x.node === node);
+    q = pool.find((x) => !(c.progress.items?.[x.id]?.attempts > 0)) || pool[0] || null;
+  }
+  return { node, nodeTitle: n.title || node, step: idx, stepCount: steps.length, claim: s?.claim || "", check: s?.check || null, q };
+}
+
+/**
+ * Record a prediction without grading into the study state. Returns the
+ * resolution the teaching step will show the learner.
+ */
+export function recordPrediction(c, q, opts = {}) {
+  const ev = opts.dontKnow
+    ? { correct: false, answer: [...(q.answer || [])], selected: [], explanation: q.explanation || "", source: q.verification?.source_url }
+    : evaluateAnswer(q, opts.selected);
+  const now = nowIso();
+  const confidence = Number.isFinite(opts.confidence) ? Number(opts.confidence) : null;
+  const seconds = Number.isFinite(opts.seconds) ? Math.max(0, Number(opts.seconds)) : null;
+  const rec = {
+    at: now,
+    node: q.node,
+    step: Number.isFinite(opts.step) ? Number(opts.step) : null,
+    question: q.id,
+    selected: ev.selected,
+    correct: ev.correct,
+    confidence,
+    seconds,
+  };
+  c.progress.predicts ??= [];
+  c.progress.predicts.push(rec);
+  if (c.progress.predicts.length > 2000) c.progress.predicts = c.progress.predicts.slice(-2000);
+  saveProgress(c);
+  const conf = confidence ? `c${confidence}` : "c?";
+  appendStudyLog(
+    c,
+    `- ${now} | predict | ${q.id} | ${q.domain}/${q.node || "?"} | ${ev.correct ? "HIT" : "MISS"} | ${conf} | ${seconds ?? "?"}s | not boxed`
+  );
+  return {
+    correct: ev.correct,
+    answer: ev.answer,
+    selected: ev.selected,
+    explanation: ev.explanation,
+    source: ev.source,
+    step: rec.step,
+    boxed: false,
+  };
+}
+
 /** Plain-English labels for the question header: the learner does not want to see node/domain
  *  codes ("p0_2", "building_blocks"). Titles come from dag.json + cert_meta, never invented. */
 function nodeTitleOf(c, id) {

@@ -13,7 +13,7 @@
     {
      "id": "s1",
      "claim": "Decoupling is the default: a producer never depends on a consumer being alive; queues, topics and streams carry the message.",
-     "check": null
+     "check": "q_28ba8c30b0ec63d405f0fdb76cef0168"
     },
     {
      "id": "s2",
@@ -112,7 +112,7 @@
     {
      "id": "s1",
      "claim": "Choose the link by need: dedicated private bandwidth (Direct Connect), encrypted traffic over the internet (Site-to-Site VPN), or both for resilience.",
-     "check": null
+     "check": "q_c6123ca03f6d8c46ea7d1c119411af50"
     },
     {
      "id": "s2",
@@ -164,7 +164,7 @@
     {
      "id": "s1",
      "claim": "A subnet is public or private by its route table, not by its name.",
-     "check": null
+     "check": "q_540a90d1b2dff6d308d5b93b0b9dca20"
     },
     {
      "id": "s2",
@@ -218,7 +218,7 @@
     {
      "id": "s1",
      "claim": "Pick the store by the access pattern and the consistency the data needs, not by familiarity.",
-     "check": null
+     "check": "q_598782de9a8ab996ffa632fe6d6b2d20"
     },
     {
      "id": "s2",
@@ -282,7 +282,7 @@
     {
      "id": "s1",
      "claim": "An action is allowed only where identity policy, resource policy, permission boundary and session policy all agree; any explicit deny wins.",
-     "check": null
+     "check": "q_de20158b106d40c8f16eb1b3a837a7ab"
     },
     {
      "id": "s2",
@@ -336,7 +336,7 @@
     {
      "id": "s1",
      "claim": "Encrypt data at rest and in transit; the key's own policy is part of the permission boundary.",
-     "check": null
+     "check": "q_c059d17fe6bc831a993114785738ee73"
     },
     {
      "id": "s2",
@@ -389,7 +389,7 @@
     {
      "id": "s1",
      "claim": "An organization is one place to apply policy; a new account inherits it rather than repeating it.",
-     "check": null
+     "check": "q_f4af40166f14abb73f1e81a59ab4b359"
     },
     {
      "id": "s2",
@@ -711,7 +711,7 @@
     {
      "id": "s1",
      "claim": "Infrastructure is declared in a template and reconciled by a tool, so the same input produces the same result.",
-     "check": null
+     "check": "q_b2af0995322f011dd19fbe2c2d815a35"
     },
     {
      "id": "s2",
@@ -844,7 +844,13 @@
    "title": "Effective permission = SCP ∩ IAM ∩ boundary ∩ session",
    "type": "unconditional_truth",
    "deps": [],
-   "steps": [],
+   "steps": [
+    {
+     "id": "s1",
+     "claim": "The permission that actually applies to a request is the intersection of the organization service control policy, the identity policy, the permission boundary and the session policy. Service control policies only subtract; they never grant or perform an action.",
+     "check": "q_f39821a27eb3a1dc4bba5324b78f802e"
+    }
+   ],
    "summary": "The permission that actually applies to a request is the intersection of the organization service control policy, the identity policy, the permission boundary and the session policy. Service control policies only subtract; they never grant or perform an action.",
    "anchor": "root_effective_permission"
   },
@@ -855,7 +861,13 @@
    "title": "Placement is decided by where the data must physically be and who manages the metal",
    "type": "unconditional_truth",
    "deps": [],
-   "steps": [],
+   "steps": [
+    {
+     "id": "s1",
+     "claim": "Where a workload runs, and where its data lives, follows two facts: the physical or regulatory location the data must stay in, and who owns the hardware underneath. Everything else — latency, cost, service choice — is negotiated around those two.",
+     "check": "q_990f94bb1508eec5befb2c5d75727eda"
+    }
+   ],
    "summary": "Where a workload runs, and where its data lives, follows two facts: the physical or regulatory location the data must stay in, and who owns the hardware underneath. Everything else — latency, cost, service choice — is negotiated around those two.",
    "anchor": "root_placement"
   },
@@ -866,7 +878,13 @@
    "title": "A cache is chosen by API compatibility first, latency second",
    "type": "unconditional_truth",
    "deps": [],
-   "steps": [],
+   "steps": [
+    {
+     "id": "s1",
+     "claim": "When a cache is introduced, the deciding question is whether it speaks the API the client already uses (Redis, Memcached, a relational engine). Latency and cost are tuned only after the protocol matches.",
+     "check": "q_36e7df299fcc6e3a7eb11513d51ba556"
+    }
+   ],
    "summary": "When a cache is introduced, the deciding question is whether it speaks the API the client already uses (Redis, Memcached, a relational engine). Latency and cost are tuned only after the protocol matches.",
    "anchor": "root_cache_choice"
   },
@@ -877,7 +895,13 @@
    "title": "Governance scales by policy at the org root, never by repetition per account",
    "type": "unconditional_truth",
    "deps": [],
-   "steps": [],
+   "steps": [
+    {
+     "id": "s1",
+     "claim": "A rule that must hold everywhere is written once, at the organization root, and inherited. Repeating it account by account does not scale and drifts the moment one account is missed.",
+     "check": "q_d95c2b5dd796d3458b95c0f82212f953"
+    }
+   ],
    "summary": "A rule that must hold everywhere is written once, at the organization root, and inherited. Repeating it account by account does not scale and drifts the moment one account is missed.",
    "anchor": "root_governance_policy"
   },
@@ -888,7 +912,13 @@
    "title": "Agent identity is delegation with consent, not secret storage",
    "type": "unconditional_truth",
    "deps": [],
-   "steps": [],
+   "steps": [
+    {
+     "id": "s1",
+     "claim": "A workload acting on a user's behalf holds a delegated, scoped and revocable identity. Storing a long-lived secret to act as a human or a service is the failure mode, not the pattern.",
+     "check": "q_122e2cab1606a8cb290bb4b890bfce6d"
+    }
+   ],
    "summary": "A workload acting on a user's behalf holds a delegated, scoped and revocable identity. Storing a long-lived secret to act as a human or a service is the failure mode, not the pattern.",
    "anchor": "root_agent_identity"
   }

@@ -751,6 +751,16 @@ export function createStudyServer({ root, loop, token = "", chat = null, runtime
             state,
           });
         }
+        if (method === "POST" && url.pathname === "/api/predict") {
+          const body = await readBody(req);
+          const state = await loop.predictStart({ node: body.node, step: body.step });
+          return sendJson(res, state.phase === "predict" ? 202 : 200, { ok: true, runId: loop.runId, phase: state.phase, state });
+        }
+        if (method === "POST" && url.pathname === "/api/predict/answer") {
+          const body = await readBody(req);
+          const state = await loop.predictSubmit(body);
+          return sendJson(res, 202, { ok: true, runId: loop.runId, phase: state.phase, state });
+        }
         if (method === "POST" && url.pathname === "/api/probe/start") {
           const body = await readBody(req);
           const state = await loop.probeSheetStart({ size: body.size });

@@ -114,7 +114,9 @@ async function startPractice(mode = "practice", opts = {}) {
 
 async function submitAnswer() {
   const q = store.state?.q;
-  if (!store.state || store.state.phase !== "question" || !q) return;
+  if (!store.state || !q) return;
+  if (store.state.phase === "predict") return submitPrediction();
+  if (store.state.phase !== "question") return;
   const interactive = isInteractive(q.type);
   if (!interactive && !store.selected.size) return;
   if (interactive && !isInteractiveComplete(el.options, q)) return;
@@ -142,6 +144,42 @@ async function nextQuestion() {
   if (!store.state || !["feedback", "teach"].includes(store.state.phase)) return;
   try {
     const data = await api("/api/next", { runId: store.state.runId, rev: store.state.rev });
+    renderState(data.state || await api("/api/state"));
+  } catch (e) {
+    showNotice(e.message);
+    try { await refresh(); } catch { /* keep notice */ }
+  }
+}
+
+// Prediction-before-teaching. The prediction is recorded, not scored, so this is
+// a separate call from submitAnswer — it never touches the Leitner state.
+async function submitPrediction() {
+  const q = store.state?.q;
+  if (!q) return;
+  const interactive = isInteractive(q.type);
+  if (!interactive && !store.selected.size) return;
+  if (interactive && !isInteractiveComplete(el.options, q)) return;
+  el.submit.disabled = true;
+  try {
+    const seconds = Math.max(1, Math.round((Date.now() - store.startedAt) / 1000));
+    const data = await api("/api/predict/answer", {
+      selected: interactive ? collectInteractive(el.options, q) : [...store.selected],
+      confidence: store.confidence,
+      seconds,
+    });
+    renderState(data.state || await api("/api/state"));
+  } catch (e) {
+    showNotice(e.message);
+    try { await refresh(); } catch { /* keep notice */ }
+  }
+}
+
+/** Pose one item for this node's step, before the step is taught. */
+async function startPredict(node) {
+  if (!node) return;
+  try {
+    const data = await api("/api/predict", { node, step: 0 });
+    setView("study");
     renderState(data.state || await api("/api/state"));
   } catch (e) {
     showNotice(e.message);
@@ -360,6 +398,12 @@ el.teachNext.addEventListener("click", nextQuestion);
 // on one node; the view code dispatches, this file owns the fetch calls.
 window.addEventListener("coach:drill", (e) => {
   void startPractice("practice", { node: e.detail?.node });
+});
+
+// Prediction-before-teaching: the Theory view poses one item for a step before
+// the step is taught, so the learner's prior belief is on record when it lands.
+window.addEventListener("coach:predict", (e) => {
+  void startPredict(e.detail?.node);
 });
 
 el.certSelect.addEventListener("change", async () => {

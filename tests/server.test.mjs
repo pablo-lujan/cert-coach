@@ -60,6 +60,25 @@ test("loop: start -> question -> submit -> feedback -> next", async () => {
   loop.stop();
 });
 
+test("loop: predict -> resolve -> teach, and the predicted item is left unboxed", async () => {
+  const { root } = makeWorkspace();
+  const loop = loopFor(root);
+  const pred = await loop.predictStart({ node: "n1", step: 0 });
+  assert.equal(pred.phase, "predict");
+  assert.ok(pred.q.id, "a node without steps predicts on one of its own items");
+  assert.equal("answer" in pred.q, false, "the predict card never carries the key");
+
+  const teach = await loop.predictSubmit({ selected: ["A"], confidence: 2, seconds: 3 });
+  assert.equal(teach.phase, "teach", "the teaching step follows the prediction");
+  assert.equal(teach.teach.prediction.boxed, false);
+  assert.equal(typeof teach.teach.prediction.correct, "boolean");
+
+  const c = core.loadCert(root, "DP600");
+  assert.equal(c.progress.predicts.length, 1, "the prediction is recorded in progress");
+  assert.equal(c.progress.items[pred.q.id], undefined, "the predicted item is NOT boxed");
+  loop.stop();
+});
+
 test("submit is serialized: two concurrent answers commit exactly once", async () => {
   const { root, bank } = makeWorkspace();
   const loop = loopFor(root);
@@ -374,6 +393,38 @@ test("HTTP: create a new cert workspace scaffolds raw only — no per-cert extra
       body: JSON.stringify({ cert: "" }),
     });
     assert.equal(bad.status, 400);
+  } finally {
+    await api.close();
+  }
+});
+
+test("HTTP: /api/predict serves a card and /api/predict/answer resolves it unboxed", async () => {
+  const { root } = makeWorkspace();
+  const loop = loopFor(root, { teachGate: false });
+  const api = createStudyServer({ root, loop });
+  const addr = await api.listen(0);
+  const base = addr.url;
+  try {
+    const pred = await (await fetch(base + "api/predict", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ node: "n1", step: 0 }),
+    })).json();
+    assert.equal(pred.phase, "predict");
+    assert.ok(pred.state.q.id);
+    assert.equal("answer" in pred.state.q, false, "the card never carries the key");
+
+    const resolved = await (await fetch(base + "api/predict/answer", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ selected: ["A"], confidence: 2, seconds: 3 }),
+    })).json();
+    assert.equal(resolved.phase, "teach", "the teaching step follows the prediction");
+    assert.equal(resolved.state.teach.prediction.boxed, false);
+
+    const c = core.loadCert(root, "DP600");
+    assert.equal(c.progress.predicts.length, 1, "the prediction is recorded");
+    assert.equal(c.progress.items[pred.state.q.id], undefined, "the item is not boxed");
   } finally {
     await api.close();
   }

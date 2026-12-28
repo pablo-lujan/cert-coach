@@ -433,7 +433,14 @@ export async function selectTheory(node) {
     drill.addEventListener("click", () => {
       window.dispatchEvent(new CustomEvent("coach:drill", { detail: { node } }));
     });
-    actions.append(drill);
+    const predict = document.createElement("button");
+    predict.type = "button";
+    predict.textContent = "Predict this node";
+    predict.title = "Answer one question before the topic is taught — your prediction is recorded, not scored.";
+    predict.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("coach:predict", { detail: { node } }));
+    });
+    actions.append(drill, predict);
     el.theoryBody.append(actions);
 
     const body = document.createElement("div");
