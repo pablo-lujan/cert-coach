@@ -12976,7 +12976,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company runs a highly available data collection application on Amazon EC2 in the eu-north-1 Region. The application collects data from end-user devices and writes records to an Amazon Kinesis data stream and a set of AWS Lambda functions that process the records .The company persists the output of the record processing to an Amazon S3 bucket in eu-north-1. The company uses the data in the S3 bucket as a data source for Amazon Athena.",
+  "stem": "A company runs a highly available data collection application on Amazon EC2 in the eu-north-1 Region. The application collects data from end-user devices and writes records to an Amazon Kinesis data stream and a set of AWS Lambda functions that process the records. The company persists the output of the record processing to an Amazon S3 bucket in eu-north-1. The company uses the data in the S3 bucket as a data source for Amazon Athena.",
   "options": [
    {
     "value": "A",
@@ -13979,7 +13979,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company runs an ecommerce web application on AWS. The web application is hosted as a static website on Amazon S3 with Amazon CloudFront for content delivery. An Amazon API Gateway API invokes AWS Lambda functions to handle user requests and order processing for the web application The Lambda functions store data in an Amazon ROS for MySQL DB cluster that uses On-Demand instances. The DB cluster usage has been consistent in the past 12 months. Recently, the website has experienced SQL injection and web exploit attempts. Customers also report that order processing time has increased during periods of peak usage. During these periods, the Lambda functions often have cold starts. As the company grows, the company needs to ensure scalability and low-latency access during traffic peaks. The company also must optimize the database costs and add protection against the SQL injection and web exploit attempts. Which solution will meet these requirements?",
+  "stem": "A company runs an ecommerce web application on AWS. The web application is hosted as a static website on Amazon S3 with Amazon CloudFront for content delivery. An Amazon API Gateway API invokes AWS Lambda functions to handle user requests and order processing for the web application The Lambda functions store data in an Amazon RDS for MySQL DB cluster that uses On-Demand instances. The DB cluster usage has been consistent in the past 12 months. Recently, the website has experienced SQL injection and web exploit attempts. Customers also report that order processing time has increased during periods of peak usage. During these periods, the Lambda functions often have cold starts. As the company grows, the company needs to ensure scalability and low-latency access during traffic peaks. The company also must optimize the database costs and add protection against the SQL injection and web exploit attempts. Which solution will meet these requirements?",
   "options": [
    {
     "value": "A",
@@ -18545,11 +18545,11 @@
    },
    {
     "value": "C",
-    "text": "Use AWS Cloud Formation StackSets to create a new IAM policy. In each AWS account that allows the s3:CreateAccessPoint action only if the s3:AccessPointNetwofkOngm condition key evaluates to VPC."
+    "text": "Use AWS Cloud Formation StackSets to create a new IAM policy. In each AWS account that allows the s3:CreateAccessPoint action only if the s3:AccessPointNetworkOrigin condition key evaluates to VPC."
    },
    {
     "value": "D",
-    "text": "Set the S3 bucket policy to deny the s3:CreateAccessPoint action unless the s3:AccessPointNetworkOngin condition key evaluates to VPC."
+    "text": "Set the S3 bucket policy to deny the s3:CreateAccessPoint action unless the s3:AccessPointNetworkOrigin condition key evaluates to VPC."
    }
   ],
   "answer": [
@@ -31570,7 +31570,7 @@
   "classification_overridden": false,
   "type": "multi",
   "gradeable": true,
-  "stem": "A company is running a three-tier web application in an on-premises data center. The frontend is served by an Apache web server, the middle tier is a monolithic Java application, and the storage tier is a PostgreSOL database. During a recent marketing promotion, customers could not place orders through the application because the application crashed An analysis showed that all three tiers were overloaded. The application became unresponsive, and the database reached its capacity limit because of read operations. The company already has several similar promotions scheduled in the near future. A solutions architect must develop a plan for migration to AWS to resolve these issues. The solution must maximize scalability and must minimize operational effort. Which combination of steps will meet these requirements? (Choose three.)",
+  "stem": "A company is running a three-tier web application in an on-premises data center. The frontend is served by an Apache web server, the middle tier is a monolithic Java application, and the storage tier is a PostgreSQL database. During a recent marketing promotion, customers could not place orders through the application because the application crashed An analysis showed that all three tiers were overloaded. The application became unresponsive, and the database reached its capacity limit because of read operations. The company already has several similar promotions scheduled in the near future. A solutions architect must develop a plan for migration to AWS to resolve these issues. The solution must maximize scalability and must minimize operational effort. Which combination of steps will meet these requirements? (Choose three.)",
   "options": [
    {
     "value": "A",
@@ -36555,17 +36555,17 @@
    },
    {
     "value": "B",
-    "text": "Create an Amazon ROS database with a read replica. Configure the application to point writes to the writer endpoint. Configure the application to point reads to the reader endpoint."
+    "text": "Create an Amazon RDS database with a read replica. Configure the application to point writes to the writer endpoint. Configure the application to point reads to the reader endpoint."
    },
    {
     "value": "C",
-    "text": "Create an Amazon MemoryDB for Redis cluster in Muit-AZ mode. Configure the application to interact with the primary node."
+    "text": "Create an Amazon MemoryDB for Redis cluster in Multi-AZ mode. Configure the application to interact with the primary node."
    }
   ],
   "answer": [
    "C"
   ],
-  "explanation": "Answer: (C) Create an Amazon MemoryDB for Redis cluster in Multi-AZ mode. Configure the application to interact with the primary node.\nThe tell: \"microsecond reads and single-digit-millisecond write latencies\" plus \"data can persist for further analytical processing\" → MemoryDB is a durable in-memory database whose Multi-AZ transaction log keeps data across failover, and Multi-AZ mode promotes a replica in well under a minute so writes resume quickly.\nWhy the others are wrong:\n(A) Redis on EC2 with S3 backups — you build and operate replication and failover yourself, and the S3 backup is a snapshot, not durability.\n(B) RDS read replica — a disk-based relational engine cannot deliver microsecond reads, whatever the replica count.\nNote: option B reads \"Amazon ROS\" in the source; the intended service name is Amazon RDS.\nRule to remember: MemoryDB is durable Redis (Multi-AZ log, data survives failover); ElastiCache or Redis on EC2 is a cache whose data can be lost.",
+  "explanation": "Answer: (C) Create an Amazon MemoryDB for Redis cluster in Multi-AZ mode. Configure the application to interact with the primary node.\nThe tell: \"microsecond reads and single-digit-millisecond write latencies\" plus \"data can persist for further analytical processing\" → MemoryDB is a durable in-memory database whose Multi-AZ transaction log keeps data across failover, and Multi-AZ mode promotes a replica in well under a minute so writes resume quickly.\nWhy the others are wrong:\n(A) Redis on EC2 with S3 backups — you build and operate replication and failover yourself, and the S3 backup is a snapshot, not durability.\n(B) RDS read replica — a disk-based relational engine cannot deliver microsecond reads, whatever the replica count.\nNote: option B's service name is garbled in the source; the intended service name is Amazon RDS.\nRule to remember: MemoryDB is durable Redis (Multi-AZ log, data survives failover); ElastiCache or Redis on EC2 is a cache whose data can be lost.",
   "assets": [],
   "flags": [
    "explanation_noise",
@@ -36811,7 +36811,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company that has multiple AWS accounts is using AWS Organizations. The company's AWS accounts host VPCs, Amazon EC2 instances, and containers. The company's compliance team has deployed a security tool in each VPC where the company has deployments. The security tools run on EC2 instances and send information to the AWS account that is dedicated for the compliance team. The company has tagged all the compliance-related resources with a key of \"costCenter\" and a value of \"compliance\".The company wants to identify the cost of the security tools that are running on the EC2 instances so that the company can charge the compliance team's AWS account. The cost calculation must be as accurate as possible. What should a solutions architect do to meet these requirements?",
+  "stem": "A company that has multiple AWS accounts is using AWS Organizations. The company's AWS accounts host VPCs, Amazon EC2 instances, and containers. The company's compliance team has deployed a security tool in each VPC where the company has deployments. The security tools run on EC2 instances and send information to the AWS account that is dedicated for the compliance team. The company has tagged all the compliance-related resources with a key of \"costCenter\" and a value of \"compliance\". The company wants to identify the cost of the security tools that are running on the EC2 instances so that the company can charge the compliance team's AWS account. The cost calculation must be as accurate as possible. What should a solutions architect do to meet these requirements?",
   "options": [
    {
     "value": "A",
@@ -38439,7 +38439,7 @@
    },
    {
     "value": "C",
-    "text": "Create an IAM role that grants Amazon CloudWatch Logs the permission to add data to the Amazon Kinesis data stream. Create a trust policy. Specify thetrust policy in the IAM role. In each member account, create a subscription filter for each log group to send data to the Kinesis data stream."
+    "text": "Create an IAM role that grants Amazon CloudWatch Logs the permission to add data to the Amazon Kinesis data stream. Create a trust policy. Specify the trust policy in the IAM role. In each member account, create a subscription filter for each log group to send data to the Kinesis data stream."
    },
    {
     "value": "D",
@@ -38459,7 +38459,7 @@
    "C",
    "E"
   ],
-  "explanation": "Answer: (A) Create a destination Amazon Kinesis data stream in the central logging account.; (C) Create an IAM role that grants Amazon CloudWatch Logs the permission to add data to the Amazon Kinesis data stream. Create a trust policy. Specify thetrust policy in the IAM role. In each member account, create a subscription filter for each log group to send data to the Kinesis data stream.; (E) Create an AWS Lambda function. Program the Lambda function to normalize the logs in the central logging account and to write the logs to the security tool.\nThe tell: \"Less logging will occur outside normal business hours than during normal business hours\" → implies a need for high throughput that scales with load, which Kinesis provides better than SQS for real-time log streaming.\nWhy the others are wrong:\n  (B) — CORRECT\n  (D) — CORRECT\n  (F) — duplicates work and does not centralize processing in the designated account",
+  "explanation": "Answer: (A) Create a destination Amazon Kinesis data stream in the central logging account.; (C) Create an IAM role that grants Amazon CloudWatch Logs the permission to add data to the Amazon Kinesis data stream. Create a trust policy. Specify the trust policy in the IAM role. In each member account, create a subscription filter for each log group to send data to the Kinesis data stream.; (E) Create an AWS Lambda function. Program the Lambda function to normalize the logs in the central logging account and to write the logs to the security tool.\nThe tell: \"Less logging will occur outside normal business hours than during normal business hours\" → implies a need for high throughput that scales with load, which Kinesis provides better than SQS for real-time log streaming.\nWhy the others are wrong:\n  (B) — CORRECT\n  (D) — CORRECT\n  (F) — duplicates work and does not centralize processing in the designated account",
   "assets": [],
   "flags": [
    "multi_select",
@@ -45702,7 +45702,7 @@
    },
    {
     "value": "B",
-    "text": "Configure AWS IAM Identity Center (AWS Single Sign-On) to integrate with the on-premises Active Directory by using the AWS Directory Service for MicrosoftActive Directory AD Connector. Configure permission sets against user groups for access to AWS Systems Manager. Use Systems Manager Fleet Manager toaccess the target instances through RDP."
+    "text": "Configure AWS IAM Identity Center (AWS Single Sign-On) to integrate with the on-premises Active Directory by using the AWS Directory Service for MicrosoftActive Directory AD Connector. Configure permission sets against user groups for access to AWS Systems Manager. Use Systems Manager Fleet Manager to access the target instances through RDP."
    },
    {
     "value": "C",
@@ -46125,7 +46125,7 @@
    },
    {
     "value": "D",
-    "text": "Deploy an Amazon FSx for OpenZFS file system in both the production Region and the DR Region. Create an AWS DataSync scheduled task to replicate thedata from the production file system to the DR file system every 10 minutes."
+    "text": "Deploy an Amazon FSx for OpenZFS file system in both the production Region and the DR Region. Create an AWS DataSync scheduled task to replicate the data from the production file system to the DR file system every 10 minutes."
    }
   ],
   "answer": [
@@ -47366,7 +47366,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company that has multiple AWS accounts is using AWS Organizations. The company's AWS accounts host VPCs, Amazon EC2 instances, and containers. The company's compliance team has deployed a security tool in each VPC where the company has deployments. The security tools run on EC2 instances and send information to the AWS account that is dedicated for the compliance team. The company has tagged all the compliance-related resources with a key of \"costCenter\" and a value of \"compliance\".The company wants to identify the cost of the security tools that are running on the EC2 instances so that the company can charge the compliance team's AWS account. The cost calculation must be as accurate as possible. What should a solutions architect do to meet these requirements?",
+  "stem": "A company that has multiple AWS accounts is using AWS Organizations. The company's AWS accounts host VPCs, Amazon EC2 instances, and containers. The company's compliance team has deployed a security tool in each VPC where the company has deployments. The security tools run on EC2 instances and send information to the AWS account that is dedicated for the compliance team. The company has tagged all the compliance-related resources with a key of \"costCenter\" and a value of \"compliance\". The company wants to identify the cost of the security tools that are running on the EC2 instances so that the company can charge the compliance team's AWS account. The cost calculation must be as accurate as possible. What should a solutions architect do to meet these requirements?",
   "options": [
    {
     "value": "A",
@@ -47508,7 +47508,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company migrated to AWS and uses AWS Business Support. The company wants to monitor thecost- effectiveness of Amazon EC2 instances. The EC2 instances have tags for department, business unit, and environment. Development EC2 instances have high cost but low utilization. The company needs to detect and stop any underutilized development EC2 instances. Instances are underutilized if they had 10% or less average CPU utilization and 5 MB or less network I/O for at least 4 of the past 14 days. Which solution will meet these requirements with the LEAST operational overhead?",
+  "stem": "A company migrated to AWS and uses AWS Business Support. The company wants to monitor the cost-effectiveness of Amazon EC2 instances. The EC2 instances have tags for department, business unit, and environment. Development EC2 instances have high cost but low utilization. The company needs to detect and stop any underutilized development EC2 instances. Instances are underutilized if they had 10% or less average CPU utilization and 5 MB or less network I/O for at least 4 of the past 14 days. Which solution will meet these requirements with the LEAST operational overhead?",
   "options": [
    {
     "value": "A",
@@ -48309,7 +48309,7 @@
    },
    {
     "value": "C",
-    "text": "Create a Lambda function alias for each customer. Include a concurrency limit with an appropriate request quota. Create a Lambda function URL for each function alias. Share the Lambda function URL for each alias with therelevant customer."
+    "text": "Create a Lambda function alias for each customer. Include a concurrency limit with an appropriate request quota. Create a Lambda function URL for each function alias. Share the Lambda function URL for each alias with the relevant customer."
    },
    {
     "value": "D",
@@ -50758,11 +50758,11 @@
   "options": [
    {
     "value": "A",
-    "text": "Set the S3 access point resource policy to deny the s3 CreateAccessPoint action unless the s3:AccessPointNetworkOngm condition key evaluates to VPC."
+    "text": "Set the S3 access point resource policy to deny the s3 CreateAccessPoint action unless the s3:AccessPointNetworkOrigin condition key evaluates to VPC."
    },
    {
     "value": "B",
-    "text": "Create an SCP at the root level in the organization to deny the s3 CreateAccessPoint action unless the s3 AccessPomtNetworkOngin condition key evaluates to VPC."
+    "text": "Create an SCP at the root level in the organization to deny the s3 CreateAccessPoint action unless the s3:AccessPointNetworkOrigin condition key evaluates to VPC."
    },
    {
     "value": "C",
@@ -50770,13 +50770,13 @@
    },
    {
     "value": "D",
-    "text": "Set the S3 bucket policy to deny the s3: CreateAccessPoint action unless the s3AccessPointNetworkOrigin condition key evaluates to VPC."
+    "text": "Set the S3 bucket policy to deny the s3: CreateAccessPoint action unless the s3:AccessPointNetworkOrigin condition key evaluates to VPC."
    }
   ],
   "answer": [
    "B"
   ],
-  "explanation": "Answer: (B) Create an SCP at the root level in the organization to deny the s3 CreateAccessPoint action unless the s3 AccessPomtNetworkOngin condition key evaluates to VPC.\nThe tell: \"manages hundreds of AWS accounts centrally\" → implies a single policy applied across all current and future accounts is needed for operational efficiency.\nWhy the others are wrong:\n  (A) resource policy — cannot control the creation action itself.\n  (C) StackSets — requires ongoing maintenance in hundreds of accounts and can be overridden by local admins.\n  (D) bucket policy — does not govern actions taken on other accounts or the access point service level.\nRule to remember: Use SCPs at the organization root for centralized enforcement across many accounts.",
+  "explanation": "Answer: (B) Create an SCP at the root level in the organization to deny the s3 CreateAccessPoint action unless the s3:AccessPointNetworkOrigin condition key evaluates to VPC.\nThe tell: \"manages hundreds of AWS accounts centrally\" → implies a single policy applied across all current and future accounts is needed for operational efficiency.\nWhy the others are wrong:\n  (A) resource policy — cannot control the creation action itself.\n  (C) StackSets — requires ongoing maintenance in hundreds of accounts and can be overridden by local admins.\n  (D) bucket policy — does not govern actions taken on other accounts or the access point service level.\nRule to remember: Use SCPs at the organization root for centralized enforcement across many accounts.",
   "assets": [],
   "flags": [
    "explanation_noise",
@@ -50820,7 +50820,7 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A company is running a large containerized workload in the AWS Cloud using Amazon ECS. The development team recently started usingAWS Fargateinstead of EC2 in the ECS cluster. The company is worried about reaching themaximum number of ECS tasksallowed in the account. A solutions architect must implement a solution that notifies the development team when Fargate usage reaches80% of the quota. What should the architect do?",
+  "stem": "A company is running a large containerized workload in the AWS Cloud using Amazon ECS. The development team recently started usingAWS Fargateinstead of EC2 in the ECS cluster. The company is worried about reaching the maximum number of ECS tasks allowed in the account. A solutions architect must implement a solution that notifies the development team when Fargate usage reaches80% of the quota. What should the architect do?",
   "options": [
    {
     "value": "A",
@@ -52813,19 +52813,19 @@
   "classification_overridden": false,
   "type": "mcq",
   "gradeable": true,
-  "stem": "A live-events company is designing a scaling solution for its ticket application on AWS. The application has high peaks of utilization during sale events. Each sale event is a one-time event that is scheduled. The application runs on Amazon EC2 instances that are in an Auto Scaling group. The application uses PostgreSOL for the database layer. The company needs a scaling solution to maximize availability during the sale events. Which solution will meet these requirements?",
+  "stem": "A live-events company is designing a scaling solution for its ticket application on AWS. The application has high peaks of utilization during sale events. Each sale event is a one-time event that is scheduled. The application runs on Amazon EC2 instances that are in an Auto Scaling group. The application uses PostgreSQL for the database layer. The company needs a scaling solution to maximize availability during the sale events. Which solution will meet these requirements?",
   "options": [
    {
     "value": "A",
-    "text": "Use a predictive scaling policy for the EC2 instances. Host the database on an Amazon Aurora PostgreSOL Serverless v2 Multi-AZ DB instance with automatically scaling read replicas. Create an AWS Step Functions state machine to run parallel AWS Lambda functions to pre-warm the database before a sale event. Create an Amazon EventBridge rule to invoke the state machine."
+    "text": "Use a predictive scaling policy for the EC2 instances. Host the database on an Amazon Aurora PostgreSQL Serverless v2 Multi-AZ DB instance with automatically scaling read replicas. Create an AWS Step Functions state machine to run parallel AWS Lambda functions to pre-warm the database before a sale event. Create an Amazon EventBridge rule to invoke the state machine."
    },
    {
     "value": "B",
-    "text": "Use a scheduled scaling policy for the EC2 instances. Host the database on an Amazcyl ROS for PostgreSQL Multi-AZ DB instance with automatically scaling read replicas. Create an Amazon EventBridge rule that invokes an AWS Lambda function to create a larger read replica before a sale event. Fail over to the larger read replica. Create another EventBridge rule that invokes another Lambda function to scale down the read replica after the sale event."
+    "text": "Use a scheduled scaling policy for the EC2 instances. Host the database on an Amazon RDS for PostgreSQL Multi-AZ DB instance with automatically scaling read replicas. Create an Amazon EventBridge rule that invokes an AWS Lambda function to create a larger read replica before a sale event. Fail over to the larger read replica. Create another EventBridge rule that invokes another Lambda function to scale down the read replica after the sale event."
    },
    {
     "value": "C",
-    "text": "Use a predictive scaling policy for the EC2 instances. Host the database on an Amazon RDS for PostgreSOL Multi-AZ DB instance with automatically scaling read replica. Create an AWS Step Functions state machine to run parallel AWS Lambda functions to pre-warm the database before a saleevent. Create an Amazon EventBridge rule to invoke the state machine."
+    "text": "Use a predictive scaling policy for the EC2 instances. Host the database on an Amazon RDS for PostgreSQL Multi-AZ DB instance with automatically scaling read replica. Create an AWS Step Functions state machine to run parallel AWS Lambda functions to pre-warm the database before a sale event. Create an Amazon EventBridge rule to invoke the state machine."
    },
    {
     "value": "D",
@@ -53479,7 +53479,7 @@
    },
    {
     "value": "B",
-    "text": "Create an AWS Site-to-Site VPN connection between the third-party SaaS application and thecompany VPC. Configure network ACLs to limit access across the VPN tunnels."
+    "text": "Create an AWS Site-to-Site VPN connection between the third-party SaaS application and the company VPC. Configure network ACLs to limit access across the VPN tunnels."
    },
    {
     "value": "C",
@@ -54607,7 +54607,7 @@
   "options": [
    {
     "value": "A",
-    "text": "Associate the private hosted zone to all the VPCs. Create a Route 53 inbound resolver in theshared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver."
+    "text": "Associate the private hosted zone to all the VPCs. Create a Route 53 inbound resolver in the shared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver."
    },
    {
     "value": "B",
@@ -54625,7 +54625,7 @@
   "answer": [
    "A"
   ],
-  "explanation": "Answer: (A) Associate the private hosted zone to all the VPCs. Create a Route 53 inbound resolver in theshared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver.\nThe tell: \"HIGHEST performance\" → implies associating the private hosted zone directly to every VPC ensures local resolution without extra hops, while an inbound resolver handles external queries efficiently.\nWhy the others are wrong:\n  (B) EC2 forwarder — managed Route 53 resolvers offer better scalability and availability than self-managed EC2 instances.\n  (C) outbound resolver — outbound resolvers are used for AWS to resolve on-premises domains, not for on-premises systems resolving AWS domains.\n  (D) single VPC attach — attaching only the shared services VPC breaks connectivity for other VPCs that cannot reach the inbound resolver directly.\nRule to remember: For hybrid DNS with high performance, associate private hosted zones to all VPCs and use Route 53 Resolver endpoints for cross-network forwarding.",
+  "explanation": "Answer: (A) Associate the private hosted zone to all the VPCs. Create a Route 53 inbound resolver in the shared services VPC. Attach all VPCs to the transit gateway and create forwarding rules in the on-premises DNS server for cloud.example.com that point to the inbound resolver.\nThe tell: \"HIGHEST performance\" → implies associating the private hosted zone directly to every VPC ensures local resolution without extra hops, while an inbound resolver handles external queries efficiently.\nWhy the others are wrong:\n  (B) EC2 forwarder — managed Route 53 resolvers offer better scalability and availability than self-managed EC2 instances.\n  (C) outbound resolver — outbound resolvers are used for AWS to resolve on-premises domains, not for on-premises systems resolving AWS domains.\n  (D) single VPC attach — attaching only the shared services VPC breaks connectivity for other VPCs that cannot reach the inbound resolver directly.\nRule to remember: For hybrid DNS with high performance, associate private hosted zones to all VPCs and use Route 53 Resolver endpoints for cross-network forwarding.",
   "assets": [],
   "flags": [
    "explanation_noise"
@@ -56636,25 +56636,25 @@
   "options": [
    {
     "value": "A",
-    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create an AWS Lambda function to perform the following actions: take asnapshot of the ROS DB instance. copy the snapshot to the separate Region. create a new RDS DB instance frorn the snapshot, and update Route53 toroute traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
+    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create an AWS Lambda function to perform the following actions: take a snapshot of the RDS DB instance. Copy the snapshot to the separate Region. create a new RDS DB instance from the snapshot, and update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
    },
    {
     "value": "B",
-    "text": "Create an AWS Lambda function that creates a second ECS cluster and ECS service in the separate Region. Configure the Lambda function to perform thefollowing actions: take a snapshot of thQRDS DB instance, copy the snapshot to the separate Region. create a new RDS DB instance from the snapshot.and update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
+    "text": "Create an AWS Lambda function that creates a second ECS cluster and ECS service in the separate Region. Configure the Lambda function to perform the following actions: take a snapshot of the RDS DB instance, copy the snapshot to the separate Region. create a new RDS DB instance from the snapshot and update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
    },
    {
     "value": "C",
-    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create a cross-Region read replica of the RDS DB instance in theseparate Region. Create an AWS Lambda function to prornote the read replica to the primary database. Configure the Lambda function to update Route 53to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
+    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create a cross-Region read replica of the RDS DB instance in the separate Region. Create an AWS Lambda function to promote the read replica to the primary database. Configure the Lambda function to update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
    },
    {
     "value": "D",
-    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Take a snapshot of the ROS DB instance. Convert the snapshot to anAmazon DynamoDB global table. Create an AWS Lambda function to update Route 53 to route traffic to the second ECS cluster Update the EventBridgerule to add a target that will invoke the Lambda function."
+    "text": "Set up a second ECS cluster and ECS service on Fargate in the separate Region. Take a snapshot of the RDS DB instance. Convert the snapshot to an Amazon DynamoDB global table. Create an AWS Lambda function to update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function."
    }
   ],
   "answer": [
    "C"
   ],
-  "explanation": "Answer: (C) Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create a cross-Region read replica of the RDS DB instance in theseparate Region. Create an AWS Lambda function to prornote the read replica to the primary database. Configure the Lambda function to update Route 53to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function.\nThe tell: \"minimize the time that is necessary to recover from a failure\" → implies using asynchronous cross-Region read replicas for near-instant failover via promotion, whereas copying snapshots takes significantly longer due to data transfer and restoration times.\nWhy the others are wrong:\n  (A) Snapshot copy — restoring from a copied snapshot introduces unacceptable latency during regional outages.\n  (B) Snapshot copy — creating resources inside a Lambda function adds unnecessary complexity and delay compared to pre-provisioned replicas.\n  (D) DynamoDB conversion — converting an RDS snapshot to a global table is irrelevant for MySQL workloads and does not solve the recovery time requirement.\nRule to remember: For minimal RTO in cross-Region DR, use asynchronous read replicas instead of manual snapshot restoration.",
+  "explanation": "Answer: (C) Set up a second ECS cluster and ECS service on Fargate in the separate Region. Create a cross-Region read replica of the RDS DB instance in the separate Region. Create an AWS Lambda function to promote the read replica to the primary database. Configure the Lambda function to update Route 53 to route traffic to the second ECS cluster. Update the EventBridge rule to add a target that will invoke the Lambda function.\nThe tell: \"minimize the time that is necessary to recover from a failure\" → implies using asynchronous cross-Region read replicas for near-instant failover via promotion, whereas copying snapshots takes significantly longer due to data transfer and restoration times.\nWhy the others are wrong:\n  (A) Snapshot copy — restoring from a copied snapshot introduces unacceptable latency during regional outages.\n  (B) Snapshot copy — creating resources inside a Lambda function adds unnecessary complexity and delay compared to pre-provisioned replicas.\n  (D) DynamoDB conversion — converting an RDS snapshot to a global table is irrelevant for MySQL workloads and does not solve the recovery time requirement.\nRule to remember: For minimal RTO in cross-Region DR, use asynchronous read replicas instead of manual snapshot restoration.",
   "assets": [],
   "flags": [
    "explanation_noise"

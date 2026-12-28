@@ -78,6 +78,26 @@ false-positive score and a stale flag. The sound serving pool is **≈838**. The
 and worth building; the *number* it divides by needs the owner's call (see document 11 §6 and the chat
 report). Nothing has been wired to the gate yet.
 
+### 4b. The repair pass, and its outcome (2026-12-28)
+
+The owner's instruction was to repair and inspect first, then gate on the repaired pool. Done:
+
+- **Inspected the 729 flagged items:** all read in clean house style; the `explanation_noise` flag is
+  stale (0 of 851 stored explanations still contain the marker it records). Nothing to repair there.
+- **Found the real damage class:** OCR glue and ligature that neither `detectScanDamage` nor a dictionary
+  score catches — `ROS`→RDS, `Muit-AZ`→Multi-AZ, `Amazcyl`→Amazon, `PostgreSOL`→PostgreSQL, `frorn`→from,
+  `prornote`→promote, `theseparate`/`thefollowing`/`thecost-`/`thecompany`/`theshared`/`therelevant`/`themaximum`,
+  `thQRDS`→the RDS, `AccessPointNetworkOngin`→`AccessPointNetworkOrigin`, `asnapshot`/`anAmazon`/`saleevent`/
+  `EventBridgerule`/`toroute`/`toaccess`, `"compliance".The`.
+- **Repaired 44 tokens** across 14 items, by hand through `apply_manual_repairs.mjs` (`origen: ai`), the raw
+  dumps fixed alongside so a re-`ingest` reproduces it.
+- **Verified:** 0 fixed tokens remain; 0 structural fields moved (862 items unchanged); `validate` PASS;
+  `npm test` 265/265.
+- **The repaired pool:** with the damage gone, the servable pool is the whole in-house bank — **851 verified
+  gradeable items**. The "129" was a stale figure, not a filter. The gate decision therefore reduces to
+  *"80 % of the verified bank"* (≈681 items seen), which is what the product already does; the change, when
+  built, is to *label* it honestly (show `pool.verified` / `pool.servable`) rather than to shrink the pool.
+
 ## 5. What the build changes (the day-0/1 package)
 
 - `SAPC03/dag.json` → schema 2: five `role: "root"` nodes, 21 task nodes with `role: "task"`, at least one
