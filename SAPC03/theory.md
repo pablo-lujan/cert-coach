@@ -4,7 +4,7 @@
 > Deep theory reference, authored from official AWS documentation and verified 2026-11-09. The `###` headings are the anchors the coach teaches into; they match `dag.json` one-to-one. Every section states an unconditional truth, the decision rules that pick a service, the traps, and its source.
 
 - **Exam guide:** [SAP-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html) (verified 2026-11-04)
-- **Exam:** 180 minutes · 75 questions delivered (65 scored + 10 unscored) · pass 720/1000 · multiple-choice, multiple-response
+- **Exam:** 180 minutes · 75 questions delivered (65 scored + 10 unscored) · pass **750**/1000 (AWS raised it from 720 between 2026-11-09 and 2026-12-07; verified 2026-12-28) · multiple-choice, multiple-response
 - **Domains:** Architecture Design and Implementation Built for the Cloud 25% · Security 25% · Cost-Optimized Architecture Design 15% · Resilience 15% · Operational Excellence and Automation 20%
 - **Bank:** 111 items — every answer confirmed against an official page; no unverified item is gradeable.
 
@@ -396,3 +396,46 @@ Source: [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatc
 **Traps:** (1) dynamic scaling is reactive — only predictive scaling adds capacity in advance; (2) retry without jitter causes the thundering herd.
 
 Source: [AWS Systems Manager Automation](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html)
+
+---
+
+## Foundations — the five roots (unconditional truths)
+
+Every task node above hangs from one or more of these five axioms. They are taught first, one reasoning step at a time, and each is checked before anything is built on it. They are the owner's own words from `STUDY_PATH.md` and are typed as unconditional truths in `dag.json` (`role: "root"`).
+
+### root_effective_permission
+**Unconditional truth:** The permission that actually applies to a request is the intersection of the organization service control policy, the identity policy, the permission boundary and the session policy. Service control policies only subtract; they never grant or perform an action.
+
+- An explicit **Deny** at any layer wins outright.
+- To prove a request is allowed, every layer must allow it; to prove it is denied, one layer refusing is enough.
+- Collapses: `identity_security`, `encryption_kms`, `multiaccount_governance`.
+
+Source: composed from the domain sections above; no single AWS page states the intersection.
+
+### root_placement
+**Unconditional truth:** Where a workload runs, and where its data lives, follows two facts — the physical or regulatory location the data must stay in, and who owns the hardware underneath. Latency, cost and service choice are negotiated around those two.
+
+- Collapses: `network_arch`, `hybrid_integration`, `migration_strategies`, `disaster_recovery`, `network_cost`, `arch_cloud_design`.
+
+Source: composed from the domain sections above; no single AWS page states it.
+
+### root_cache_choice
+**Unconditional truth:** When a cache is introduced, the deciding question is whether it speaks the API the client already uses (Redis, Memcached, a relational engine). Latency and cost are tuned only after the protocol matches.
+
+- Collapses: `data_storage_db`, `storage_db_cost`.
+
+Source: composed from the domain sections above; no single AWS page states it.
+
+### root_governance_policy
+**Unconditional truth:** A rule that must hold everywhere is written once, at the organization root, and inherited. Repeating it account by account does not scale and drifts the moment one account is missed.
+
+- Collapses: `multiaccount_governance`, `cost_allocation`, `business_continuity`, `iac`, `pricing_models`, `compliance`, `observability`.
+
+Source: composed from the domain sections above; no single AWS page states it.
+
+### root_agent_identity
+**Unconditional truth:** A workload acting on a user's behalf holds a delegated, scoped and revocable identity. Storing a long-lived secret to act as a human or a service is the failure mode, not the pattern.
+
+- Collapses: `responsible_ai`, `ai_ml_integration`, `identity_security`.
+
+Source: composed from the domain sections above; no single AWS page states it.

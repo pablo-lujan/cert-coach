@@ -105,6 +105,18 @@ for (const n of dag.nodes || []) {
     if (!nodes.has(d)) err(`node ${n.id}: missing dependency ${d}`);
   }
 }
+// schema 2 makes the graph typed: roots are marked, and every non-root node must
+// depend on something so it can reach a root. Only applied when the DAG declares
+// schema >= 2, so the flat legacy workspaces are unaffected.
+if ((dag.schema || 0) >= 2) {
+  const roots = (dag.nodes || []).filter((n) => n.role === "root");
+  if (!roots.length) warn("dag schema 2 but no node has role=root");
+  for (const n of dag.nodes || []) {
+    if (n.role && n.role !== "root" && !(n.deps || []).length) err(`node ${n.id}: role=${n.role} but no deps (a non-root node must reach a root)`);
+    if (n.role === "root" && (n.deps || []).length) err(`node ${n.id}: role=root but has deps`);
+    if (n.role === "root" && n.type !== "unconditional_truth") warn(`node ${n.id}: root but type=${n.type}, expected unconditional_truth`);
+  }
+}
 // cycle detection
 const WHITE = 0, GRAY = 1, BLACK = 2;
 const color = new Map([...nodes.keys()].map((k) => [k, WHITE]));
@@ -212,6 +224,20 @@ for (const q of bank) {
   if (q.duplicate_of) warn(`${q.id}: duplicate stem of ${q.duplicate_of}`);
 }
 
+// ── teaching steps ────────────────────────────────────────────────────────────
+// Each step's check is `null` (unauthored) or the id of a bank item that verifies
+// the step. A check that points nowhere is a claim with no way to test it.
+for (const n of dag.nodes || []) {
+  const seen = new Set();
+  for (const s of n.steps || []) {
+    if (!s.id) err(`node ${n.id}: a step has no id`);
+    else if (seen.has(s.id)) err(`node ${n.id}: duplicate step id ${s.id}`);
+    else seen.add(s.id);
+    if (!s.claim) warn(`node ${n.id} step ${s.id}: no claim`);
+    if (s.check && !ids.has(s.check)) err(`node ${n.id} step ${s.id}: check ${s.check} is not a bank item`);
+  }
+}
+
 // coverage vs blueprint
 for (const dom of meta.domains || []) {
   const d = byDomain.get(dom.id);
@@ -221,7 +247,7 @@ for (const dom of meta.domains || []) {
   if (share < dom.weight_min * 0.75) warn(`domain ${dom.id}: ${(share * 100).toFixed(1)}% of bank vs blueprint ${(dom.weight_min * 100).toFixed(0)}-${(dom.weight_max * 100).toFixed(0)}% (under-covered)`);
   if (share > dom.weight_max * 1.25) warn(`domain ${dom.id}: ${(share * 100).toFixed(1)}% of bank vs blueprint ${(dom.weight_min * 100).toFixed(0)}-${(dom.weight_max * 100).toFixed(0)}% (over-covered)`);
 }
-for (const n of dag.nodes || []) if (!nodeUse.get(n.id)) warn(`node ${n.id}: no questions mapped`);
+for (const n of dag.nodes || []) if (n.role !== "root" && !nodeUse.get(n.id)) warn(`node ${n.id}: no questions mapped`);
 if (vconf.medium + vconf.low > 0) {
   warn(`${vconf.medium + vconf.low} verified item(s) have medium/low confidence — run a targeted docs pass`);
 }
