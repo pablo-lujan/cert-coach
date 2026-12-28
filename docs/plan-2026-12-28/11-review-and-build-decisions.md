@@ -75,8 +75,8 @@ against the workspace, that number does not survive:
 **Consequence for the owner's decision.** "80 % of the ~129 clean items" cannot be built honestly: no
 sound, reproducible detector in the repo yields 129, and the two figures near it are a disowned
 false-positive score and a stale flag. The sound serving pool is **≈838**. The gate mechanism is sound
-and worth building; the *number* it divides by needs the owner's call (see document 11 §6 and the chat
-report). Nothing has been wired to the gate yet.
+and worth building; the *number* it divides by needed the owner's call — **decided 2026-12-28: the pool
+is the repaired bank, the 851 verified gradeable items** (see §4b).
 
 ### 4b. The repair pass, and its outcome (2026-12-28)
 
