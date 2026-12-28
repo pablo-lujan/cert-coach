@@ -56,7 +56,10 @@ function renderOptions(q, readOnly) {
 }
 
 export function toggleOption(value) {
-  if (!store.state || store.state.phase !== "question" || !store.state.q) return;
+  // A prediction is posed with the same question UI, so a click must select in
+  // the predict phase too — otherwise "Record prediction" can never enable.
+  const phase = store.state?.phase;
+  if (!store.state || !store.state.q || (phase !== "question" && phase !== "predict")) return;
   if (isInteractive(store.state.q.type)) return;
   store.selected = toggleSelection(store.selected, value, isMultiSelect(store.state));
   updateSelectionUI();
@@ -94,7 +97,8 @@ function startTimer(key) {
     store.selected = new Set();
   }
   const tick = () => {
-    if (!store.state || store.state.phase !== "question") return;
+    const phase = store.state?.phase;
+    if (!store.state || (phase !== "question" && phase !== "predict")) return;
     el.timer.textContent = timerLabel({
       deadline: Number(store.state.meta?.mock?.deadline) || 0,
       startedAt: store.startedAt,

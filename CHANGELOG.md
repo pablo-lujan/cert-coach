@@ -2049,3 +2049,13 @@ owns the scan-repair work rather than swept into this commit.
 - **Step checks seeded** for the five roots and the eight high-weight nodes (**13 of 26** nodes) so the card is live; any other step falls back to a node item until a check is authored.
 - **Verified:** `npm test` **269/269** — three new tests: `predictItem`/`recordPrediction` at the core (asserting no Leitner entry and no readiness change, surviving a restart), a loop predict→teach test, and an HTTP test through the real server. `validate SAPC03` PASS; `steward --fast` 0 findings.
 - **Files:** `engine/core/cert-core.mjs`, `web/server/{loop,http,page-state}.mjs`, `web/public/{app,spa-question,spa-store,spa-views}.js`, `SAPC03/dag.json`, `tests/{core,server}.test.mjs`, this entry.
+
+### 207. **The predict card could not be answered — a question-only guard the predict phase inherited** — done (2026-12-28)
+
+- **Owner's report, verbatim:** *"i can click on Predict this node but inside Record prediction is greyed out and unclickable"*.
+- **Cause:** `toggleOption` in `web/public/spa-question.js` returned early unless `store.state.phase === "question"`. The predict card reuses the question UI, so in the `predict` phase a click on an option was swallowed, nothing was ever selected, and `updateSelectionUI` kept **Record prediction** disabled. A guard written for one phase, inherited by another.
+- **Fix:** `toggleOption` (and the elapsed-timer tick) now accept `question` **or** `predict`.
+- **Guarded end to end, not by inspection:** the new `tests/spa-predict.test.mjs` boots the **real console SPA in jsdom** against a real server, opens a topic's theory, presses *Predict*, asserts the button starts **disabled**, clicks an option, asserts it becomes **enabled**, submits, and asserts the teaching step renders *"You predicted …"*. Confirmed it **fails with the old guard** and passes with the fix.
+- **A hazard found while proving it:** a failing SPA-boot test **hangs** `node --test` — the SPA's ticking timer is never cleared on the failure path. The new test clears it in `finally`, so it fails fast.
+- **Verified:** `npm test` **270/270**; deployed to the console on CT 202 (service active, the served `spa-question.js` carries the guard, `/console` answers 200 with the key).
+- **Files:** `web/public/spa-question.js`, `tests/spa-predict.test.mjs` (new), `package.json`, this entry.
