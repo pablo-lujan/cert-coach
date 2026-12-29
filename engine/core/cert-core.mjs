@@ -817,10 +817,19 @@ export function predictItem(c, { node, step } = {}) {
   const s = steps[idx] || null;
   let q = s?.check ? c.bank.find((x) => x.id === s.check) || null : null;
   if (!q) {
-    // Checks are authored over time. Until this step has one, predict on any
-    // verified, gradeable, not-yet-seen item mapped to the node.
+    // Steps are walked in order, and a prediction is never boxed — so `attempts`
+    // can never tell one step from the next. Advancing by the step's index is
+    // what makes step 2 pose a different question from step 1. Items another
+    // step already claims are skipped, and unseen items come first.
     const pool = c.bank.filter((x) => x.gradeable && isVerified(x) && x.node === node);
-    q = pool.find((x) => !(c.progress.items?.[x.id]?.attempts > 0)) || pool[0] || null;
+    const claimed = new Set(steps.map((st) => st.check).filter(Boolean));
+    const free = pool.filter((x) => !claimed.has(x.id));
+    const seen = (x) => (c.progress.items?.[x.id]?.attempts || 0) > 0;
+    const ordered = [...free.filter((x) => !seen(x)), ...free.filter(seen)];
+    const list = ordered.length ? ordered : pool;
+    let k = 0;
+    for (let i = 0; i < idx; i++) if (!steps[i]?.check) k += 1;
+    q = list[k % list.length] || null;
   }
   return { node, nodeTitle: n.title || node, step: idx, stepCount: steps.length, claim: s?.claim || "", check: s?.check || null, q };
 }

@@ -2075,3 +2075,11 @@ owns the scan-repair work rather than swept into this commit.
 - **Fix:** after a step resolves, the card offers **Next step (N of M)** for the next one, and on the last step **Drill this node**. `startPredict(node, step)` walks them; `renderPredictResult` states which step it is and shows the step's claim.
 - **Verified:** `tests/spa-predict.test.mjs` drives a two-step topic end to end — asserts *"step 1 of 2"*, records, asserts a *"Next step (2 of 2)"* offer, clicks it, asserts *"step 2 of 2"*, records, asserts the final offer is *"Drill this node"*. `npm test` **270/270**. Deployed to the console on CT 202.
 - **Files:** `web/public/{app.js,spa-views.js}`, `tests/spa-predict.test.mjs`, this entry.
+
+### 210. **Every predict step posed the same question — the fallback could not tell the steps apart** — done (2026-12-29)
+
+- **Owner's report, verbatim:** *"Design architectures built for the cloud, now i can go from step 1 to 3 but they where the same"*.
+- **Cause:** only step 1 of each topic has an authored check; steps 2 and 3 fell back to *"the first not-yet-seen item on the node"*. A prediction is **never boxed**, so `attempts` stays 0 for it — the same item was therefore "not yet seen" at every step and got re-posed. The fallback had no way to distinguish two steps.
+- **Fix:** the fallback advances by the **step's index** instead of by `attempts`, skipping any item another step already claims and keeping unseen items first (`predictItem` in `engine/core/cert-core.mjs`).
+- **Verified:** `tests/spa-predict.test.mjs` asserts step 2's stem **differs** from step 1's — confirmed it fails with the old selection and passes with the fix. `npm test` **270/270**. Deployed to the console on CT 202.
+- **Files:** `engine/core/cert-core.mjs`, `tests/spa-predict.test.mjs`, this entry.

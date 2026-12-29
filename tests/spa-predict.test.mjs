@@ -91,6 +91,9 @@ test("console: Predict this node walks every step, in place, without spinning th
     const stepButton = () => [...doc.querySelectorAll("#theory-predict button")].find((b) => /next step|drill this node/i.test(b.textContent));
     assert.ok(record(), "the card offers Record prediction");
     assert.equal(record().disabled, true, "nothing is selected yet, so it is disabled");
+    const stemOf = () => doc.querySelector("#theory-predict .stem")?.textContent || "";
+    const step1Stem = stemOf();
+    assert.ok(step1Stem, "step 1 poses a question");
 
     // Step 1 — the click that used to be swallowed.
     const option = doc.querySelector("#theory-predict .option");
@@ -110,6 +113,7 @@ test("console: Predict this node walks every step, in place, without spinning th
     click(stepButton());
     assert.ok(await waitFor(() => doc.querySelector("#theory-predict .option")), "step 2 poses its own question");
     assert.match(doc.getElementById("theory-predict").textContent, /step 2 of 2/i, "the card moved to step 2");
+    assert.notEqual(stemOf(), step1Stem, "step 2 asks a DIFFERENT question than step 1");
     click(doc.querySelector("#theory-predict .option"));
     click(record());
     assert.ok(await waitFor(() => stepButton()), "the last step offers its hand-off");
