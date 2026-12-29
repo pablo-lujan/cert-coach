@@ -10,6 +10,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { theoryBlocks } from "../core/cert-core.mjs";
 
 const root = process.cwd();
 const cert = (process.argv[2] || "").toUpperCase();
@@ -235,6 +236,13 @@ for (const n of dag.nodes || []) {
     else seen.add(s.id);
     if (!s.claim) warn(`node ${n.id} step ${s.id}: no claim`);
     if (s.check && !ids.has(s.check)) err(`node ${n.id} step ${s.id}: check ${s.check} is not a bank item`);
+    // A step's prose is drawn from the topic's own theory blocks; an index that
+    // points past the section would silently teach the wrong paragraph.
+    if (Array.isArray(s.covers)) {
+      const blocks = theoryBlocks({ dir }, n.anchor || n.id);
+      if (!s.covers.length) err(`node ${n.id} step ${s.id}: covers is empty`);
+      for (const i of s.covers) if (!Number.isInteger(i) || i < 0 || i >= blocks.length) err(`node ${n.id} step ${s.id}: cover ${i} is outside the topic's ${blocks.length} theory blocks`);
+    }
   }
 }
 

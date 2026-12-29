@@ -2092,3 +2092,12 @@ owns the scan-repair work rather than swept into this commit.
 - **Guarded:** `tests/core.test.mjs` now asserts step 2 resolves to **its own** check, not step 1's; the validator still refuses a `steps[].check` that is not a bank id.
 - **Verified:** `validate SAPC03` **PASS**; `npm test` **270/270**; deployed to the console on CT 202 (**29 checks** on the box).
 - **Files:** `SAPC03/dag.json`, `tests/core.test.mjs`, this entry.
+
+### 212. **A step now teaches its own paragraph, not the whole topic** — done (2026-12-29)
+
+- **Owner's ask, verbatim:** *"show each step's own paragraph under the card, instead of the whole topic section at once"*.
+- **What it does:** when a step's prediction resolves, the card carries that step's paragraph — drawn from the topic's own verified section, **partitioned per step**, nothing newly written. The full topic section is collapsed while the walk is on; a **Show the whole topic** button brings it back, and hides it again.
+- **How the partition is stored:** each step carries `covers` — indices into the topic's theory blocks. `theoryBlocks()` (cert-core) splits the section one block per bullet/paragraph; `stepTheory()` joins the blocks a step covers, and falls back to the whole section (flagged) when a step has none. Authored for all 24 steps of the eight high-weight topics.
+- **Guarded:** `validate.mjs` refuses a `covers` index outside the topic's block count (proved: *"cover 999 is outside the topic's 6 theory blocks"*) or an empty `covers`; `tests/spa-predict.test.mjs` asserts step 1 teaches block 1 and **not** block 2, step 2 teaches block 2, and that the collapse/reveal toggle works.
+- **Verified:** `validate` PASS on all eight workspaces; `npm test` **270/270**; deployed to the console on CT 202 (24 steps with covers).
+- **Files:** `engine/core/cert-core.mjs`, `engine/scripts/validate.mjs`, `web/server/loop.mjs`, `web/public/{spa-views.js,app.js,styles.css}`, `SAPC03/dag.json`, `tests/spa-predict.test.mjs`, this entry.

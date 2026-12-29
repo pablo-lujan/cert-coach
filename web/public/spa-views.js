@@ -420,6 +420,9 @@ export function renderPredictCard(state, onRecord) {
   const p = state?.predict || {};
   box.hidden = false;
   box.replaceChildren();
+  // While a step is being predicted, the topic below shows the STEP's paragraph,
+  // not the whole section at once (docs/plan-2026-12-28/10 §2).
+  if (el.theoryBody) el.theoryBody.classList.add("predicting");
 
   const head = document.createElement("p");
   head.className = "muted";
@@ -507,17 +510,43 @@ export function renderPredictResult(prediction, opts = {}) {
     c.textContent = `The step: ${claim}`;
     box.append(c);
   }
+
+  // The step's OWN paragraph — the topic's own text, partitioned per step — so a
+  // step teaches its part instead of the whole section at once.
+  const theory = opts.theory || null;
+  if (theory?.prose) {
+    const wrap = document.createElement("div");
+    wrap.className = "predict-step-theory";
+    renderMarkdownInto(wrap, theory.prose);
+    box.append(wrap);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
   if (next) {
-    const actions = document.createElement("div");
-    actions.className = "actions";
     const b = document.createElement("button");
     b.type = "button";
     b.className = "primary";
     b.textContent = next.label;
     b.addEventListener("click", () => next.run());
     actions.append(b);
-    box.append(actions);
   }
+  // The step's paragraph replaces the full topic while the walk is on; this
+  // reveals the whole section again whenever the learner wants it.
+  if (el.theoryBody && theory?.prose) {
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    const label = () => {
+      toggle.textContent = el.theoryBody.classList.contains("predicting") ? "Show the whole topic" : "Hide the whole topic";
+    };
+    toggle.addEventListener("click", () => {
+      el.theoryBody.classList.toggle("predicting");
+      label();
+    });
+    label();
+    actions.append(toggle);
+  }
+  if (actions.childElementCount) box.append(actions);
 }
 
 export async function selectTheory(node) {
@@ -526,6 +555,7 @@ export async function selectTheory(node) {
   // A prediction belongs to the topic it was posed on; leaving that topic clears it.
   el.theoryPredict.hidden = true;
   el.theoryPredict.replaceChildren();
+  el.theoryBody.classList.remove("predicting");
   el.theoryBody.textContent = "Loading...";
   try {
     const t = await api("/api/theory?node=" + encodeURIComponent(node));
@@ -559,6 +589,7 @@ export async function selectTheory(node) {
     el.theoryBody.append(actions);
 
     const body = document.createElement("div");
+    body.className = "theory-section";
     renderMarkdownInto(body, t.section || "No theory section yet.");
     el.theoryBody.append(body);
     const doc = safeHttpUrl(t.docUrl || "");

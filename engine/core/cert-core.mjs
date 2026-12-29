@@ -831,7 +831,7 @@ export function predictItem(c, { node, step } = {}) {
     for (let i = 0; i < idx; i++) if (!steps[i]?.check) k += 1;
     q = list[k % list.length] || null;
   }
-  return { node, nodeTitle: n.title || node, step: idx, stepCount: steps.length, claim: s?.claim || "", check: s?.check || null, q };
+  return { node, nodeTitle: n.title || node, step: idx, stepCount: steps.length, claim: s?.claim || "", check: s?.check || null, q, theory: stepTheory(c, node, idx) };
 }
 
 /**
@@ -982,6 +982,41 @@ export function theorySection(c, anchor) {
   } catch {
     return "";
   }
+}
+
+/**
+ * A topic's section split into blocks: one per bullet, one per paragraph. This
+ * is what a step's prose is drawn from — see stepTheory below.
+ */
+export function theoryBlocks(c, anchor) {
+  const paras = String(theorySection(c, anchor) || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const out = [];
+  for (const p of paras) {
+    const lines = p.split(/\n/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length > 1 && lines.every((l) => /^[-*]\s+/.test(l))) for (const l of lines) out.push(l.replace(/^[-*]\s+/, ""));
+    else out.push(p.replace(/\n/g, " "));
+  }
+  return out;
+}
+
+/**
+ * The teaching paragraph for ONE step: the topic's own section blocks, the ones
+ * the DAG assigns to that step (`steps[].covers`). Nothing new is written here —
+ * the topic's text is partitioned, so a step teaches its own part instead of the
+ * whole section at once (docs/plan-2026-12-28/10 §2). When a step has no
+ * assignment, it falls back to the whole section and says so (`whole: true`).
+ */
+export function stepTheory(c, node, step) {
+  const n = findDagNode(c.dag.nodes, node);
+  const blocks = theoryBlocks(c, n?.anchor || node);
+  const steps = Array.isArray(n?.steps) ? n.steps : [];
+  const idx = Math.max(0, Math.min(Math.max(steps.length - 1, 0), Number(step) || 0));
+  const covers = steps[idx]?.covers;
+  if (Array.isArray(covers) && covers.length) {
+    const picked = covers.map((i) => blocks[i]).filter(Boolean);
+    if (picked.length) return { prose: picked.join("\n\n"), whole: false };
+  }
+  return { prose: blocks.join("\n\n"), whole: true };
 }
 
 export function teachingCard(c, nodeId, reason) {

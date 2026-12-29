@@ -1073,7 +1073,7 @@ export class StudyLoop extends EventEmitter {
       cert: c.code,
       runId: this.runId,
       q: card,
-      predict: { node: pick.node, title: pick.nodeTitle, step: pick.step, stepCount: pick.stepCount, claim: pick.claim, check: pick.check },
+      predict: { node: pick.node, title: pick.nodeTitle, step: pick.step, stepCount: pick.stepCount, claim: pick.claim, check: pick.check, theory: pick.theory },
       meta: { note: "predict before teaching — recorded, not boxed" },
     });
     this.last = `predict ${pick.q.id}`;
@@ -1112,6 +1112,7 @@ export class StudyLoop extends EventEmitter {
           step: prev.predict?.step ?? 0,
           stepCount: prev.predict?.stepCount ?? 0,
           claim: prev.predict?.claim || "",
+          theory: prev.predict?.theory || core.stepTheory(c, node, prev.predict?.step ?? 0),
           prediction: res,
         },
         meta: { node, note: "the teaching step that resolves your prediction" },

@@ -205,7 +205,7 @@ async function recordPrediction(node, step, selected) {
     const next = last
       ? { label: "Drill this node", run: () => window.dispatchEvent(new CustomEvent("coach:drill", { detail: { node } })) }
       : { label: `Next step (${idx + 2} of ${count})`, run: () => startPredict(node, idx + 1) };
-    renderPredictResult(t.prediction, { step: idx, stepCount: count, claim: t.claim || "", next });
+    renderPredictResult(t.prediction, { step: idx, stepCount: count, claim: t.claim || "", theory: t.theory || null, next });
   } catch (e) {
     showNotice(e.message);
   }

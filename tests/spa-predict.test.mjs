@@ -30,13 +30,23 @@ async function waitFor(fn, ms = 2000) {
 
 test("console: Predict this node walks every step, in place, without spinning the boxes", async () => {
   const { root } = makeWorkspace();
-  // A topic with two steps, so the card must offer the second one after the first.
+  // A topic with two steps, each owning its own block of the topic's prose, so
+  // the card must offer the second step AND teach the second block.
   const dagPath = path.join(root, "DP600", "dag.json");
   const dag = JSON.parse(fs.readFileSync(dagPath, "utf8"));
   dag.nodes = dag.nodes.map((n) =>
-    n.id === "n1" ? { ...n, steps: [{ id: "s1", claim: "claim one", check: null }, { id: "s2", claim: "claim two", check: null }] } : n
+    n.id === "n1"
+      ? {
+          ...n,
+          steps: [
+            { id: "s1", claim: "claim one", check: null, covers: [0] },
+            { id: "s2", claim: "claim two", check: null, covers: [1] },
+          ],
+        }
+      : n
   );
   fs.writeFileSync(dagPath, JSON.stringify(dag));
+  fs.writeFileSync(path.join(root, "DP600", "theory.md"), "### n1\n\nFIRSTBLOCK the opening of the topic.\n\nSECONDBLOCK the closing of the topic.\n");
   const loop = new StudyLoop({ root, cert: "DP600", mode: "practice", answerTimeoutMs: 60_000, nextTimeoutMs: 60_000, teachGate: false });
   const api = createStudyServer({ root, loop, token: "predict-token" });
   const addr = await api.listen(0);
@@ -106,6 +116,22 @@ test("console: Predict this node walks every step, in place, without spinning th
     click(record());
     assert.ok(await waitFor(() => /You predicted/i.test(doc.getElementById("theory-predict").textContent)), "the prediction is resolved");
     assert.equal(shown("theory-view"), true, "still on the topic after recording");
+
+    // The step's OWN paragraph — the topic's prose, partitioned — and the whole
+    // topic section collapsed while the walk is on.
+    const stepTheory = () => doc.querySelector("#theory-predict .predict-step-theory");
+    const theoryBody = () => doc.getElementById("theory-body");
+    assert.ok(await waitFor(() => stepTheory()), "the step's paragraph shows under the card");
+    assert.match(stepTheory().textContent, /FIRSTBLOCK/, "step 1 teaches ITS block");
+    assert.doesNotMatch(stepTheory().textContent, /SECONDBLOCK/, "and not step 2's block");
+    assert.equal(theoryBody().classList.contains("predicting"), true, "the whole topic is collapsed while walking");
+    const toggle = () => [...doc.querySelectorAll("#theory-predict button")].find((b) => /whole topic/i.test(b.textContent));
+    assert.ok(toggle(), "there is a way back to the whole topic");
+    click(toggle());
+    assert.equal(theoryBody().classList.contains("predicting"), false, "the toggle restores the whole topic");
+    click(toggle());
+    assert.equal(theoryBody().classList.contains("predicting"), true, "and collapses it again");
+
     assert.ok(await waitFor(() => stepButton()), "the card offers the next step");
     assert.match(stepButton().textContent, /next step \(2 of 2\)/i, "the offer names step 2");
 
@@ -118,6 +144,7 @@ test("console: Predict this node walks every step, in place, without spinning th
     click(record());
     assert.ok(await waitFor(() => stepButton()), "the last step offers its hand-off");
     assert.match(stepButton().textContent, /drill this node/i, "after the last step the offer is the drill");
+    assert.match(stepTheory().textContent, /SECONDBLOCK/, "step 2 teaches ITS OWN block of the topic");
   } finally {
     // The SPA starts a ticking timer on the global setInterval; a FAILING run
     // never reaches stopTimer, so clear it here or node --test hangs instead of
