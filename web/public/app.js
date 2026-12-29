@@ -177,23 +177,35 @@ async function submitPrediction() {
 /**
  * Prediction-before-teaching: pose one item for this node's step and draw it
  * ABOVE the theory panel, so the learner stays in the topic they are reading
- * (docs/plan-2026-12-28/10 §2). It never navigates away.
+ * (docs/plan-2026-12-28/10 §2). It walks the steps one at a time and never
+ * navigates away.
  */
-async function startPredict(node) {
+async function startPredict(node, step = 0) {
   if (!node) return;
   try {
-    const data = await api("/api/predict", { node, step: 0 });
-    if (data.phase === "predict") renderPredictCard(data.state, recordPrediction);
+    const data = await api("/api/predict", { node, step });
+    if (data.phase === "predict") renderPredictCard(data.state, (selected) => recordPrediction(node, step, selected));
     else showNotice(data.state?.meta?.note || "There is nothing to predict on for this topic yet.");
   } catch (e) {
     showNotice(e.message);
   }
 }
 
-async function recordPrediction(selected) {
+/**
+ * Record one step's prediction, then offer the next step. A node with three
+ * steps poses three predictions; the last step hands off to a drill.
+ */
+async function recordPrediction(node, step, selected) {
   try {
     const data = await api("/api/predict/answer", { selected, seconds: 0 });
-    renderPredictResult(data.state?.teach?.prediction);
+    const t = data.state?.teach || {};
+    const idx = Number(step) || 0;
+    const count = Number(t.stepCount) || 0;
+    const last = idx + 1 >= (count || 1);
+    const next = last
+      ? { label: "Drill this node", run: () => window.dispatchEvent(new CustomEvent("coach:drill", { detail: { node } })) }
+      : { label: `Next step (${idx + 2} of ${count})`, run: () => startPredict(node, idx + 1) };
+    renderPredictResult(t.prediction, { step: idx, stepCount: count, claim: t.claim || "", next });
   } catch (e) {
     showNotice(e.message);
   }

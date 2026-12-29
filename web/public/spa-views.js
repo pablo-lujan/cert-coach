@@ -476,19 +476,48 @@ export function renderPredictCard(state, onRecord) {
   box.append(actions);
 }
 
-/** The teaching step's own opening: resolve the prediction, by name. */
-export function renderPredictResult(prediction) {
+/** The teaching step's own opening: resolve the prediction, then offer the next step. */
+export function renderPredictResult(prediction, opts = {}) {
   const box = el.theoryPredict;
   if (!box) return;
   const p = prediction || {};
-  const you = (p.selected || []).join(", ") || "(nothing)";
-  const ans = (p.answer || []).join(", ") || "?";
+  const step = Number(opts.step) || 0;
+  const stepCount = Number(opts.stepCount) || 0;
+  const claim = String(opts.claim || "");
+  const next = opts.next || null;
   box.hidden = false;
   box.replaceChildren();
+
+  if (stepCount > 1) {
+    const head = document.createElement("p");
+    head.className = "muted";
+    head.textContent = `Step ${step + 1} of ${stepCount}`;
+    box.append(head);
+  }
   const line = document.createElement("p");
   line.className = "predict-result";
+  const you = (p.selected || []).join(", ") || "(nothing)";
+  const ans = (p.answer || []).join(", ") || "?";
   line.textContent = p.correct ? `You predicted ${you} — correct.` : `You predicted ${you} — the answer is ${ans}.`;
   box.append(line);
+
+  if (claim) {
+    const c = document.createElement("p");
+    c.className = "muted";
+    c.textContent = `The step: ${claim}`;
+    box.append(c);
+  }
+  if (next) {
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "primary";
+    b.textContent = next.label;
+    b.addEventListener("click", () => next.run());
+    actions.append(b);
+    box.append(actions);
+  }
 }
 
 export async function selectTheory(node) {

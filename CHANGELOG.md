@@ -2067,3 +2067,11 @@ owns the scan-repair work rather than swept into this commit.
 - **Fix:** the predict card is now drawn **above the theory panel, inside the Theory view, in place** — it never navigates. Choosing an option enables **Record prediction**; recording replaces the card with the resolution and the theory stays below. Added a `#theory-predict` container plus `renderPredictCard` / `renderPredictResult` in `web/public/spa-views.js`; `startPredict` no longer calls `setView("study")`.
 - **Verified end to end:** `tests/spa-predict.test.mjs` now asserts the card appears in the Theory view **without navigation**, that choosing an option enables the button, and that the resolution appears in place; `npm test` **270/270**. Deployed to the console on CT 202 (container served, `startPredict` has no navigation).
 - **Files:** `web/public/{index.html,app.js,spa-views.js,spa-dom.js,styles.css}`, `tests/spa-predict.test.mjs`, this entry.
+
+### 209. **The predict card promised "step 1 of 3" and then stopped — it now walks every step** — done (2026-12-29)
+
+- **Owner's report, verbatim:** *"Predict before teaching — step 1 of 3 … i predict one and closes, arent there 3 steps?"*
+- **Cause:** the card labelled itself "step N of M" (M from the node's authored steps — three for the eight high-weight topics) but only ever posed step 1 and resolved; there was no path to steps 2 and 3.
+- **Fix:** after a step resolves, the card offers **Next step (N of M)** for the next one, and on the last step **Drill this node**. `startPredict(node, step)` walks them; `renderPredictResult` states which step it is and shows the step's claim.
+- **Verified:** `tests/spa-predict.test.mjs` drives a two-step topic end to end — asserts *"step 1 of 2"*, records, asserts a *"Next step (2 of 2)"* offer, clicks it, asserts *"step 2 of 2"*, records, asserts the final offer is *"Drill this node"*. `npm test` **270/270**. Deployed to the console on CT 202.
+- **Files:** `web/public/{app.js,spa-views.js}`, `tests/spa-predict.test.mjs`, this entry.

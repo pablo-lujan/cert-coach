@@ -28,10 +28,15 @@ async function waitFor(fn, ms = 2000) {
   }
 }
 
-test("console: Predict this node selects, records, and the teaching step resolves it", async () => {
+test("console: Predict this node walks every step, in place, without spinning the boxes", async () => {
   const { root } = makeWorkspace();
-  // A node the predict flow can pose an item for (no step check yet -> the flow
-  // falls back to the node's own item, which is the behaviour we want to cover).
+  // A topic with two steps, so the card must offer the second one after the first.
+  const dagPath = path.join(root, "DP600", "dag.json");
+  const dag = JSON.parse(fs.readFileSync(dagPath, "utf8"));
+  dag.nodes = dag.nodes.map((n) =>
+    n.id === "n1" ? { ...n, steps: [{ id: "s1", claim: "claim one", check: null }, { id: "s2", claim: "claim two", check: null }] } : n
+  );
+  fs.writeFileSync(dagPath, JSON.stringify(dag));
   const loop = new StudyLoop({ root, cert: "DP600", mode: "practice", answerTimeoutMs: 60_000, nextTimeoutMs: 60_000, teachGate: false });
   const api = createStudyServer({ root, loop, token: "predict-token" });
   const addr = await api.listen(0);
@@ -80,22 +85,35 @@ test("console: Predict this node selects, records, and the teaching step resolve
     click(predictBtn);
     assert.ok(await waitFor(() => shown("theory-predict")), "the predict card appears above the theory");
     assert.equal(shown("theory-view"), true, "the learner is NOT navigated away from the topic");
+    assert.match(doc.getElementById("theory-predict").textContent, /step 1 of 2/i, "the card states which step it is");
 
     const record = () => [...doc.querySelectorAll("#theory-predict button")].find((b) => /record prediction/i.test(b.textContent));
+    const stepButton = () => [...doc.querySelectorAll("#theory-predict button")].find((b) => /next step|drill this node/i.test(b.textContent));
     assert.ok(record(), "the card offers Record prediction");
     assert.equal(record().disabled, true, "nothing is selected yet, so it is disabled");
 
-    // Choose an option — this is the click that used to be swallowed.
+    // Step 1 — the click that used to be swallowed.
     const option = doc.querySelector("#theory-predict .option");
     assert.ok(option, "the card renders options");
     click(option);
     assert.equal(record().disabled, false, "choosing an option enables Record prediction");
     assert.ok(option.classList.contains("selected"), "the chosen option reads as selected");
 
-    // Record it: the resolution appears in place; still on the topic.
+    // Record step 1: resolved in place, and the NEXT step is offered.
     click(record());
     assert.ok(await waitFor(() => /You predicted/i.test(doc.getElementById("theory-predict").textContent)), "the prediction is resolved");
     assert.equal(shown("theory-view"), true, "still on the topic after recording");
+    assert.ok(await waitFor(() => stepButton()), "the card offers the next step");
+    assert.match(stepButton().textContent, /next step \(2 of 2\)/i, "the offer names step 2");
+
+    // Step 2 — the walk continues, and the last step hands off to a drill.
+    click(stepButton());
+    assert.ok(await waitFor(() => doc.querySelector("#theory-predict .option")), "step 2 poses its own question");
+    assert.match(doc.getElementById("theory-predict").textContent, /step 2 of 2/i, "the card moved to step 2");
+    click(doc.querySelector("#theory-predict .option"));
+    click(record());
+    assert.ok(await waitFor(() => stepButton()), "the last step offers its hand-off");
+    assert.match(stepButton().textContent, /drill this node/i, "after the last step the offer is the drill");
   } finally {
     // The SPA starts a ticking timer on the global setInterval; a FAILING run
     // never reaches stopTimer, so clear it here or node --test hangs instead of
