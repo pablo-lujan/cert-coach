@@ -408,9 +408,95 @@ export async function loadTheory() {
   }
 }
 
+/**
+ * Prediction-before-teaching, drawn as ONE card ABOVE the theory panel so the
+ * learner stays in the topic they are reading (docs/plan-2026-12-28/10 §2). The
+ * pick is recorded, never scored, so the card carries no verdict styling.
+ */
+export function renderPredictCard(state, onRecord) {
+  const box = el.theoryPredict;
+  if (!box) return;
+  const q = state?.q || {};
+  const p = state?.predict || {};
+  box.hidden = false;
+  box.replaceChildren();
+
+  const head = document.createElement("p");
+  head.className = "muted";
+  head.textContent = `Predict before teaching — step ${(p.step || 0) + 1} of ${p.stepCount || 1}. Answer from what you know now; this is recorded, not scored.`;
+  box.append(head);
+
+  const stem = document.createElement("p");
+  stem.className = "stem";
+  stem.textContent = q.stem || "";
+  box.append(stem);
+
+  const picked = new Set();
+  const multi = q.multi === true;
+  const options = document.createElement("div");
+  options.className = "options";
+  const record = document.createElement("button");
+  record.type = "button";
+  record.className = "primary";
+  record.textContent = "Record prediction";
+  record.disabled = true;
+
+  for (const o of q.options || []) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option";
+    b.dataset.value = String(o.value);
+    const k = document.createElement("span");
+    k.className = "key";
+    k.textContent = o.value;
+    const t = document.createElement("span");
+    t.textContent = o.text || "(image option)";
+    b.append(k, t);
+    b.addEventListener("click", () => {
+      if (multi) {
+        if (picked.has(o.value)) picked.delete(o.value);
+        else picked.add(o.value);
+      } else {
+        picked.clear();
+        picked.add(o.value);
+      }
+      for (const x of options.querySelectorAll(".option")) x.classList.toggle("selected", picked.has(x.dataset.value));
+      record.disabled = picked.size === 0;
+    });
+    options.append(b);
+  }
+  box.append(options);
+
+  record.addEventListener("click", () => {
+    if (picked.size) void onRecord([...picked]);
+  });
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  actions.append(record);
+  box.append(actions);
+}
+
+/** The teaching step's own opening: resolve the prediction, by name. */
+export function renderPredictResult(prediction) {
+  const box = el.theoryPredict;
+  if (!box) return;
+  const p = prediction || {};
+  const you = (p.selected || []).join(", ") || "(nothing)";
+  const ans = (p.answer || []).join(", ") || "?";
+  box.hidden = false;
+  box.replaceChildren();
+  const line = document.createElement("p");
+  line.className = "predict-result";
+  line.textContent = p.correct ? `You predicted ${you} — correct.` : `You predicted ${you} — the answer is ${ans}.`;
+  box.append(line);
+}
+
 export async function selectTheory(node) {
   store.activeTheoryNode = node;
   for (const b of el.theoryNodes.querySelectorAll("button")) b.classList.toggle("active", b.dataset.node === node);
+  // A prediction belongs to the topic it was posed on; leaving that topic clears it.
+  el.theoryPredict.hidden = true;
+  el.theoryPredict.replaceChildren();
   el.theoryBody.textContent = "Loading...";
   try {
     const t = await api("/api/theory?node=" + encodeURIComponent(node));

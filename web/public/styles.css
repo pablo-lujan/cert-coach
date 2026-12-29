@@ -275,6 +275,10 @@ a.cert-new { text-decoration: none; display: inline-flex; align-items: center; g
 .exhibit img { display: block; max-width: 100%; height: auto; margin: 0 auto; cursor: zoom-in; }
 .exhibit figcaption { padding: 7px 11px; color: var(--ink-3); font-size: 11px; border-top: 1px solid var(--rule); }
 .options { display: grid; gap: 8px; margin: 16px 0; }
+/* Prediction-before-teaching: one card above the theory panel, no verdict styling. */
+.predict-inline { border-left: 3px solid var(--accent, #4a6fa5); background: var(--surface-2); border-radius: 0 11px 11px 0; padding: 12px 14px; margin: 0 0 16px; }
+.predict-inline .options { margin: 12px 0; }
+.predict-result { font-weight: 600; margin: 0; }
 .options .option { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 12px 13px; border: 1px solid var(--rule); border-radius: 11px; background: var(--surface); color: var(--ink); font: 14px/1.45 var(--font-sans); cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
 .options .option:hover { border-color: var(--rule-2); background: var(--surface-2); }
 .options .option.selected { border-color: var(--cobalt); background: var(--cobalt-soft); box-shadow: inset 3px 0 0 var(--cobalt); }

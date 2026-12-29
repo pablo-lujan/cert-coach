@@ -2059,3 +2059,11 @@ owns the scan-repair work rather than swept into this commit.
 - **A hazard found while proving it:** a failing SPA-boot test **hangs** `node --test` — the SPA's ticking timer is never cleared on the failure path. The new test clears it in `finally`, so it fails fast.
 - **Verified:** `npm test` **270/270**; deployed to the console on CT 202 (service active, the served `spa-question.js` carries the guard, `/console` answers 200 with the key).
 - **Files:** `web/public/spa-question.js`, `tests/spa-predict.test.mjs` (new), `package.json`, this entry.
+
+### 208. **The prediction bounced the learner out of the topic — it now sits above the theory panel** — done (2026-12-28)
+
+- **Owner's report, verbatim:** *"pressing the record prediction changes me of page and sends me to drill this node"*.
+- **Cause:** the predict flow navigated to the Study view and ended on the teach card, whose only onward button is labelled *"Drill this node"*. The prediction itself worked — the card read *"You predicted B — your prediction was right."* — but it **left the topic** the learner was reading. Document 10 §2 specified the console form: *"one card above the theory panel"*.
+- **Fix:** the predict card is now drawn **above the theory panel, inside the Theory view, in place** — it never navigates. Choosing an option enables **Record prediction**; recording replaces the card with the resolution and the theory stays below. Added a `#theory-predict` container plus `renderPredictCard` / `renderPredictResult` in `web/public/spa-views.js`; `startPredict` no longer calls `setView("study")`.
+- **Verified end to end:** `tests/spa-predict.test.mjs` now asserts the card appears in the Theory view **without navigation**, that choosing an option enables the button, and that the resolution appears in place; `npm test` **270/270**. Deployed to the console on CT 202 (container served, `startPredict` has no navigation).
+- **Files:** `web/public/{index.html,app.js,spa-views.js,spa-dom.js,styles.css}`, `tests/spa-predict.test.mjs`, this entry.

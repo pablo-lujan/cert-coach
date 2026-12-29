@@ -10,7 +10,7 @@ import { only, setConnection, showNotice, appendStatus } from "./spa-ui.js";
 import { renderState as renderStudyState, toggleOption, updateSelectionUI } from "./spa-question.js";
 import { renderExamState, examToggleOption } from "./spa-exam.js";
 import { isInteractive, collectInteractive, isInteractiveComplete } from "./spa-interactive.js";
-import { setView, loadProbe } from "./spa-views.js";
+import { setView, loadProbe, renderPredictCard, renderPredictResult } from "./spa-views.js";
 import { handleChatEvent, renderChatHistory, sendChat, abortChat, syncChatControls } from "./spa-chat.js";
 
 /**
@@ -174,16 +174,28 @@ async function submitPrediction() {
   }
 }
 
-/** Pose one item for this node's step, before the step is taught. */
+/**
+ * Prediction-before-teaching: pose one item for this node's step and draw it
+ * ABOVE the theory panel, so the learner stays in the topic they are reading
+ * (docs/plan-2026-12-28/10 §2). It never navigates away.
+ */
 async function startPredict(node) {
   if (!node) return;
   try {
     const data = await api("/api/predict", { node, step: 0 });
-    setView("study");
-    renderState(data.state || await api("/api/state"));
+    if (data.phase === "predict") renderPredictCard(data.state, recordPrediction);
+    else showNotice(data.state?.meta?.note || "There is nothing to predict on for this topic yet.");
   } catch (e) {
     showNotice(e.message);
-    try { await refresh(); } catch { /* keep notice */ }
+  }
+}
+
+async function recordPrediction(selected) {
+  try {
+    const data = await api("/api/predict/answer", { selected, seconds: 0 });
+    renderPredictResult(data.state?.teach?.prediction);
+  } catch (e) {
+    showNotice(e.message);
   }
 }
 

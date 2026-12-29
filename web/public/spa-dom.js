@@ -84,6 +84,7 @@ export const el = {
   dashboardMeta: $("dashboard-meta"),
   theoryNodes: $("theory-nodes"),
   theoryBody: $("theory-body"),
+  theoryPredict: $("theory-predict"),
   logsBody: $("logs-body"),
   examView: $("exam-view"),
   examIntro: $("exam-intro"),

@@ -76,24 +76,26 @@ test("console: Predict this node selects, records, and the teaching step resolve
     })();
     assert.ok(predictBtn, "the theory view offers a Predict button");
 
-    // Predict: the question card appears, and the button starts disabled.
+    // Predict draws a card ABOVE the theory panel and stays in the Theory view.
     click(predictBtn);
-    assert.ok(await waitFor(() => shown("question-card")), "Predict opens the question card");
-    const submit = doc.getElementById("submit");
-    assert.equal(submit.textContent, "Record prediction", "the button is relabelled");
-    assert.equal(submit.disabled, true, "nothing is selected yet, so it is disabled");
+    assert.ok(await waitFor(() => shown("theory-predict")), "the predict card appears above the theory");
+    assert.equal(shown("theory-view"), true, "the learner is NOT navigated away from the topic");
+
+    const record = () => [...doc.querySelectorAll("#theory-predict button")].find((b) => /record prediction/i.test(b.textContent));
+    assert.ok(record(), "the card offers Record prediction");
+    assert.equal(record().disabled, true, "nothing is selected yet, so it is disabled");
 
     // Choose an option — this is the click that used to be swallowed.
-    const option = doc.querySelector("#options .option");
+    const option = doc.querySelector("#theory-predict .option");
     assert.ok(option, "the card renders options");
     click(option);
-    assert.equal(submit.disabled, false, "choosing an option enables Record prediction");
+    assert.equal(record().disabled, false, "choosing an option enables Record prediction");
     assert.ok(option.classList.contains("selected"), "the chosen option reads as selected");
 
-    // Record it: the teaching step follows and resolves the prediction by name.
-    click(submit);
-    assert.ok(await waitFor(() => shown("teach-card")), "the teaching step follows the prediction");
-    assert.match(doc.getElementById("teach-section").textContent, /You predicted/i, "the step resolves the prediction");
+    // Record it: the resolution appears in place; still on the topic.
+    click(record());
+    assert.ok(await waitFor(() => /You predicted/i.test(doc.getElementById("theory-predict").textContent)), "the prediction is resolved");
+    assert.equal(shown("theory-view"), true, "still on the topic after recording");
   } finally {
     // The SPA starts a ticking timer on the global setInterval; a FAILING run
     // never reaches stopTimer, so clear it here or node --test hangs instead of
