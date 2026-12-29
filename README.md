@@ -268,8 +268,10 @@ Console behaviour you should expect:
 
 - **It opens on a question.** If the loop is idle at bootstrap, practice starts immediately; the
   idle menu is reachable mid-session by stopping the loop.
-- **The Exam tab is gated at 80% coverage** (`plan.examUnlocked`; `CERT_COACH_EXAM_GATE=off` for
-  tests). A rehearsal score taken on an unseen bank is noise.
+- **The Exam tab is gated at 80% of the servable pool** — the items that are gradeable **and**
+  verified (`plan.examUnlocked`, `plan.examGate.{seen,of}`, `plan.pool`; `CERT_COACH_EXAM_GATE=off`
+  for tests). A rehearsal score taken on an unseen bank is noise, and coverage counted over
+  questions the console will never serve is a promise that cannot arrive.
 - **The Path view shows retention**, not just readiness: the share of answers that were still
   correct when the question came back after 3+ days.
 

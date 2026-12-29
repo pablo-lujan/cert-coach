@@ -285,8 +285,13 @@ function planSnapshot(root, loop) {
     return row;
   });
   const gradeable = c.bank.filter((q) => q.gradeable);
-  const seenQuestions = gradeable.filter((q) => (items[q.id]?.attempts || 0) > 0).length;
-  const coverage = gradeable.length ? seenQuestions / gradeable.length : 0;
+  // The pool the console can actually put in front of the learner: gradeable AND
+  // verified. Coverage and the exam gate are measured against THIS — a question
+  // whose answer is not confirmed is never served, so counting it would promise
+  // coverage that can never arrive (PL300 carries 151 such items).
+  const servable = gradeable.filter(isVerified);
+  const seenQuestions = servable.filter((q) => (items[q.id]?.attempts || 0) > 0).length;
+  const coverage = servable.length ? seenQuestions / servable.length : 0;
   const due = Object.values(items).filter((it) => it.due && Date.parse(it.due) <= Date.now()).length;
   const weakNodes = nodeRows
     .filter((n) => n.seen > 0 && (n.status === "gap" || (n.accuracy != null && n.accuracy < 0.7)))
@@ -356,18 +361,27 @@ function planSnapshot(root, loop) {
   ];
   return {
     target,
-    criteria: "Ready = weighted readiness ≥ 85% and gradeable-question coverage ≥ 80%. Domain/node detail is shown below so an aggregate cannot hide a gap.",
+    criteria: "Ready = weighted readiness ≥ 85% and servable-question coverage ≥ 80% — the servable pool is the items that are gradeable AND verified. Domain/node detail is shown below so an aggregate cannot hide a gap.",
     phase,
     ready,
     why,
     next,
     steps,
-    unseen: gradeable.length - seenQuestions,
+    unseen: servable.length - seenQuestions,
     seenQuestions,
     probeSize,
     probeDone,
     due,
     coverage: Number(coverage.toFixed(4)),
+    // The honest denominator, stated: what the bank holds, what can be graded,
+    // what can be SERVED, and what still waits for a documented check.
+    pool: {
+      total: c.bank.length,
+      gradeable: gradeable.length,
+      servable: servable.length,
+      verified: c.bank.filter(isVerified).length,
+      pending: c.bank.filter((q) => q.verification?.status === "pending").length,
+    },
     readiness,
     domains: domainRows,
     nodes: nodeRows,
@@ -382,7 +396,7 @@ function planSnapshot(root, loop) {
     // has been seen produces a meaningless score. Gated until coverage >= 80%.
     // CERT_COACH_EXAM_GATE=off is the test/ops override.
     examUnlocked: examGateOpen(coverage),
-    examGate: { need: 0.8, coverage: Number(coverage.toFixed(4)), override: process.env.CERT_COACH_EXAM_GATE === "off" },
+    examGate: { need: 0.8, coverage: Number(coverage.toFixed(4)), seen: seenQuestions, of: servable.length, override: process.env.CERT_COACH_EXAM_GATE === "off" },
   };
 }
 

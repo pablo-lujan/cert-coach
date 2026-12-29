@@ -2101,3 +2101,12 @@ owns the scan-repair work rather than swept into this commit.
 - **Guarded:** `validate.mjs` refuses a `covers` index outside the topic's block count (proved: *"cover 999 is outside the topic's 6 theory blocks"*) or an empty `covers`; `tests/spa-predict.test.mjs` asserts step 1 teaches block 1 and **not** block 2, step 2 teaches block 2, and that the collapse/reveal toggle works.
 - **Verified:** `validate` PASS on all eight workspaces; `npm test` **270/270**; deployed to the console on CT 202 (24 steps with covers).
 - **Files:** `engine/core/cert-core.mjs`, `engine/scripts/validate.mjs`, `web/server/loop.mjs`, `web/public/{spa-views.js,app.js,styles.css}`, `SAPC03/dag.json`, `tests/spa-predict.test.mjs`, this entry.
+
+### 213. **The gate counted questions the console can never serve — PL300's Test tab could never unlock** — done (2026-12-29)
+
+- **Owner's ask, verbatim:** *"the honest gate label"*.
+- **The defect found while doing it:** coverage and the exam gate were divided by **every gradeable item**. An item whose answer is not verified is never served, so on PL300 — **151 of its 434 gradeable items are unverified** — coverage could never exceed **65.2 %**, and the Test tab (80 %) was **permanently locked**. The other seven workspaces were unaffected (gradeable == servable there).
+- **Fix:** coverage and the gate count the **servable pool** — gradeable **and** verified. `plan.pool` states the four numbers (`total`, `gradeable`, `servable`, `verified`, `pending`); `plan.examGate` carries `{need, seen, of, coverage}`; the criteria line says *servable-question coverage*.
+- **The label says it:** the locked tab reads *"Locked until 80% of the 851 servable questions are seen — 5 of 851 so far (1%)"*, the refusal notice names the same numbers, and the Plan view shows *"Pool: 851 servable of 862 questions — 851 verified, 851 gradeable, 0 awaiting a documented check."*
+- **Verified:** a new server test pushes a gradeable-but-pending item and asserts it is **not** servable, **is** counted pending, and that `examGate.of === pool.servable`; `npm test` **271/271**; `validate` PASS; the live box returns `pool {total 862, gradeable 851, servable 851, verified 851, pending 0}` and `gate {need 0.8, seen 5, of 851}`.
+- **Files:** `web/server/http.mjs`, `web/public/{app.js,spa-views.js}`, `tests/server.test.mjs`, `AGENTS.md`, `README.md`, this entry.

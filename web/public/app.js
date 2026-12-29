@@ -44,11 +44,21 @@ async function refresh() {
  */
 function applyExamGate(plan) {
   const unlocked = plan?.examUnlocked !== false;
-  const pct = Math.round((plan?.examGate?.coverage ?? plan?.coverage ?? 0) * 100);
+  const gate = plan?.examGate || {};
+  const seen = Number(gate.seen ?? 0);
+  const of = Number(gate.of ?? 0);
+  const pct = Math.round((gate.coverage ?? plan?.coverage ?? 0) * 100);
   store.examUnlocked = unlocked;
+  store.examGate = gate;
   for (const b of document.querySelectorAll('button[data-tab="exam"]')) {
     b.hidden = !unlocked;
-    b.title = unlocked ? "Timed rehearsal test" : `Locked until 80% of the bank is seen (${pct}% so far)`;
+    // The honest label: the gate counts the pool the console can actually serve
+    // — gradeable AND verified — and says how much of it you have seen.
+    b.title = unlocked
+      ? "Timed rehearsal test"
+      : of
+        ? `Locked until 80% of the ${of} servable questions are seen — ${seen} of ${of} so far (${pct}%)`
+        : "Locked until 80% of the servable pool is seen";
   }
   return pct;
 }
@@ -502,7 +512,7 @@ for (const nav of [el.nav, el.sideNav]) {
       return;
     }
     if (b.dataset.tab === "exam" && store.examUnlocked === false) {
-      showNotice("The test unlocks at 80% coverage — see the Map for how much of the bank you have seen.");
+      showNotice(`The test unlocks at 80% of the servable pool — ${store.examGate?.seen ?? 0} of ${store.examGate?.of ?? 0} so far. The Map shows the pool and what is still pending.`);
       return;
     }
     setView(b.dataset.tab);

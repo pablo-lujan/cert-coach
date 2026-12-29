@@ -429,3 +429,44 @@ test("HTTP: /api/predict serves a card and /api/predict/answer resolves it unbox
     await api.close();
   }
 });
+
+test("plan: coverage and the exam gate count the SERVABLE pool, not the whole bank", async () => {
+  const { root, bank } = makeWorkspace();
+  // One gradeable item whose answer is NOT verified. The console never serves it,
+  // so it must not sit in the denominator — this is the PL300 shape, where 151
+  // gradeable items are unverified.
+  bank.push({
+    id: "q_unverified",
+    domain: "d1",
+    node: "n1",
+    gradeable: true,
+    type: "mcq",
+    stem: "An unverified gradeable item?",
+    options: [
+      { value: "A", text: "Option A" },
+      { value: "B", text: "Option B" },
+    ],
+    answer: ["A"],
+    explanation: "Because A.",
+    verification: { status: "pending", source_url: "https://learn.microsoft.com/example" },
+  });
+  fs.writeFileSync(path.join(root, "DP600", "bank.json"), JSON.stringify(bank));
+  const loop = loopFor(root, { teachGate: false });
+  const api = createStudyServer({ root, loop });
+  const addr = await api.listen(0);
+  try {
+    const status = await (await fetch(addr.url + "api/status")).json();
+    const plan = status.plan;
+    assert.ok(plan.pool, "the status carries the pool breakdown");
+    assert.equal(plan.pool.total, bank.length);
+    assert.equal(plan.pool.gradeable, bank.length, "the unverified item is still gradeable");
+    assert.equal(plan.pool.servable, bank.length - 1, "but it is NOT servable");
+    assert.equal(plan.pool.pending, 1, "and it is counted as awaiting a documented check");
+    assert.equal(plan.examGate.of, plan.pool.servable, "the gate counts the servable pool");
+    assert.equal(plan.examGate.seen, 0);
+    assert.equal(plan.coverage, 0);
+    assert.equal(plan.criteria.includes("servable-question coverage"), true, "the criteria states the honest denominator");
+  } finally {
+    await api.close();
+  }
+});

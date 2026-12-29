@@ -95,10 +95,18 @@ export async function loadMap() {
     grid.append(
       stat("Readiness", pct(p.readiness?.value)),
       stat("Coverage", pct(p.coverage)),
-      stat("Seen", String(p.seenQuestions ?? 0)),
+      stat("Seen / servable", `${p.seenQuestions ?? 0} / ${p.pool?.servable ?? p.seenQuestions ?? 0}`),
       stat("Due now", String(p.due ?? 0))
     );
     el.pathRoute.append(grid);
+    if (p.pool) {
+      // The honest denominator, on the screen: coverage and the exam gate count
+      // the SERVABLE pool, never the whole bank.
+      const line = document.createElement("p");
+      line.className = "muted";
+      line.textContent = `Pool: ${p.pool.servable} servable of ${p.pool.total} questions — ${p.pool.verified} verified, ${p.pool.gradeable} gradeable, ${p.pool.pending} awaiting a documented check.`;
+      el.pathRoute.append(line);
+    }
     if (p.probeRuns?.length) {
       const runs = document.createElement("p");
       runs.className = "muted";
