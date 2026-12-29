@@ -678,7 +678,7 @@ function makePredictWorkspace() {
   fs.writeFileSync(path.join(dir, "dag.json"), JSON.stringify({
     schema: 2,
     nodes: [
-      { id: "with_step", title: "With Step", domain: "d1", role: "task", type: "derived", deps: ["root", "no_step"], anchor: "with_step", steps: [{ id: "s1", claim: "the step claim", check: "q_check" }] },
+      { id: "with_step", title: "With Step", domain: "d1", role: "task", type: "derived", deps: ["root", "no_step"], anchor: "with_step", steps: [{ id: "s1", claim: "the step claim", check: "q_check" }, { id: "s2", claim: "second claim", check: "q_node" }] },
       { id: "no_step", title: "No Step", domain: "d1", role: "task", type: "derived", deps: ["root"], anchor: "no_step", steps: [] },
       { id: "root", title: "Root", domain: "d1", role: "root", type: "unconditional_truth", deps: [], anchor: "root", steps: [] },
     ],
@@ -695,9 +695,12 @@ test("predictItem resolves the step's check, and falls back to a node item", () 
   const { root } = makePredictWorkspace();
   const c = loadCert(root, "DP600");
   const withStep = core.predictItem(c, { node: "with_step", step: 0 });
-  assert.equal(withStep.q.id, "q_check", "predicts on the step's authored check");
+  assert.equal(withStep.q.id, "q_check", "step 1 uses its own authored check");
   assert.equal(withStep.claim, "the step claim");
-  assert.equal(withStep.stepCount, 1);
+  assert.equal(withStep.stepCount, 2);
+  const step2 = core.predictItem(c, { node: "with_step", step: 1 });
+  assert.equal(step2.q.id, "q_node", "step 2 uses ITS OWN check, not step 1's");
+  assert.equal(step2.claim, "second claim");
   const noStep = core.predictItem(c, { node: "no_step", step: 0 });
   assert.equal(noStep.q.id, "q_free", "falls back to a not-yet-seen node item");
   assert.equal(core.predictItem(c, { node: "missing", step: 0 }), null, "unknown node resolves to null");

@@ -13,17 +13,17 @@
     {
      "id": "s1",
      "claim": "Decoupling is the default: a producer never depends on a consumer being alive; queues, topics and streams carry the message.",
-     "check": "q_28ba8c30b0ec63d405f0fdb76cef0168"
+     "check": "q_a4019e8642d98c6f1527af97ce684959"
     },
     {
      "id": "s2",
      "claim": "State lives outside compute, so any instance can serve any request; state on the instance is the anti-pattern.",
-     "check": null
+     "check": "q_ad641156cecec8c5de735b2c5d2ec4b7"
     },
     {
      "id": "s3",
      "claim": "Serverless fits spiky, event-driven work; a long-running or stateful process belongs on containers or instances.",
-     "check": null
+     "check": "q_370bb4e534de27754e6611ef752bfe24"
     }
    ],
    "summary": "Event-driven messaging (idempotency, ordering), stateless apps with externalized state, serverless pipelines, Step Functions, container orchestration, service mesh, auto scaling, ingress, edge, and multi-tenant isolation.",
@@ -112,17 +112,17 @@
     {
      "id": "s1",
      "claim": "Choose the link by need: dedicated private bandwidth (Direct Connect), encrypted traffic over the internet (Site-to-Site VPN), or both for resilience.",
-     "check": "q_c6123ca03f6d8c46ea7d1c119411af50"
+     "check": "q_322fdf8222d0e03f300f4647735389a9"
     },
     {
      "id": "s2",
      "claim": "A Direct Connect does not encrypt by itself; pair it with a VPN when traffic must be private end to end.",
-     "check": null
+     "check": "q_24b948d89839115adcc5f725a57135c6"
     },
     {
      "id": "s3",
      "claim": "Transit Gateway is a hub router for many VPCs and on-premises networks; VPC peering is one-to-one and not transitive.",
-     "check": null
+     "check": "q_5418c4bf00bc5dd84545f7eb06ca3c45"
     }
    ],
    "summary": "Direct Connect/VPN/TGW redundancy, DataSync/Storage Gateway/TF sync, legacy integration via API GW/Lambda/MQ, hybrid DNS (Route 53 Resolver), and EKS/ECS Anywhere, Outposts, Local Zones.",
@@ -164,17 +164,17 @@
     {
      "id": "s1",
      "claim": "A subnet is public or private by its route table, not by its name.",
-     "check": "q_540a90d1b2dff6d308d5b93b0b9dca20"
+     "check": "q_6982616c42819de4106b05ec5831e3bd"
     },
     {
      "id": "s2",
      "claim": "A NAT gateway gives private subnets outbound-only access and is not reachable from a peered VPC.",
-     "check": null
+     "check": "q_a0bed7f03a406fe4042941a29950a124"
     },
     {
      "id": "s3",
      "claim": "Reachability is decided by the route table, then the security group, then the network ACL, in that order.",
-     "check": null
+     "check": "q_4e3b4a632510d262ca73ebeb7d6fb856"
     }
    ],
    "summary": "Multi-VPC and PrivateLink connectivity, subnet/IPAM segmentation, Network Firewall/WAF/GWLB/SGs/NACLs, IPv6 dual-stack, and Route 53 + Global Accelerator routing.",
@@ -218,17 +218,17 @@
     {
      "id": "s1",
      "claim": "Pick the store by the access pattern and the consistency the data needs, not by familiarity.",
-     "check": "q_598782de9a8ab996ffa632fe6d6b2d20"
+     "check": "q_5ac27a59219737bea91bd1d3e25514e9"
     },
     {
      "id": "s2",
      "claim": "Relational for joins and transactions; key-value or document for scale at a known key; object storage for bytes.",
-     "check": null
+     "check": "q_bb87a63881e510fbabcf3aebfe81124c"
     },
     {
      "id": "s3",
      "claim": "Choose a cache by API compatibility first, then by latency.",
-     "check": null
+     "check": "q_2b5e863faf41e0bef9d4ebb63d9af575"
     }
    ],
    "summary": "Data lake/lakehouse (S3, Lake Formation, Redshift Spectrum, Iceberg), EMR/MSK/AppFlow analytics, RDS/Aurora/DynamoDB/Redshift selection, HA scaling, S3/EBS/EFS/FSx, and ElastiCache/DAX caching.",
@@ -282,17 +282,17 @@
     {
      "id": "s1",
      "claim": "An action is allowed only where identity policy, resource policy, permission boundary and session policy all agree; any explicit deny wins.",
-     "check": "q_de20158b106d40c8f16eb1b3a837a7ab"
+     "check": "q_1fab99f6756ac172f8efc5b3fa21f446"
     },
     {
      "id": "s2",
      "claim": "Prefer a role that issues scoped, expiring temporary credentials over long-lived access keys.",
-     "check": null
+     "check": "q_51f1b2cc2a4b9ed789ff2f77f92f963b"
     },
     {
      "id": "s3",
      "claim": "Federation and an identity provider replace per-human IAM users when people sign in.",
-     "check": null
+     "check": "q_9cdacb9e6770456ff3f3ce5c3fb55044"
     }
    ],
    "summary": "Identity Center/SAML/OIDC/SCIM federation, Cognito, least-privilege cross-account IAM, data perimeters (Access Analyzer, Verified Access), and IAM Roles Anywhere.",
@@ -336,17 +336,17 @@
     {
      "id": "s1",
      "claim": "Encrypt data at rest and in transit; the key's own policy is part of the permission boundary.",
-     "check": "q_c059d17fe6bc831a993114785738ee73"
+     "check": "q_62f17ea07ade0ddddcc30c6c8cb3a950"
     },
     {
      "id": "s2",
      "claim": "Customer-managed keys buy rotation and a full audit trail; AWS-managed keys are simpler and shared.",
-     "check": null
+     "check": "q_bdba208b1defad68df43026409a9059e"
     },
     {
      "id": "s3",
      "claim": "Both the key policy and the caller's IAM must allow a principal before a key operation succeeds.",
-     "check": null
+     "check": "q_aa4ea4f2a3d6a972c6a1ec8616141764"
     }
    ],
    "summary": "KMS CMKs and rotation, TLS/ACM/Private CA, CloudHSM, and post-quantum cryptography (ML-DSA, ML-KEM).",
@@ -389,17 +389,17 @@
     {
      "id": "s1",
      "claim": "An organization is one place to apply policy; a new account inherits it rather than repeating it.",
-     "check": "q_f4af40166f14abb73f1e81a59ab4b359"
+     "check": "q_c0753c844c8504719575fd341125129c"
     },
     {
      "id": "s2",
      "claim": "A service control policy sets the maximum permission; it never grants one.",
-     "check": null
+     "check": "q_68108954396636c4327b1ae811eae05d"
     },
     {
      "id": "s3",
      "claim": "Scale by policy at the organization root, never by editing each account.",
-     "check": null
+     "check": "q_76b7f6c79de2759a70b0739845d5d4af"
     }
    ],
    "summary": "Organizations/OU/Control Tower/Account Factory, CloudTrail/Config/GuardDuty/Security Lake, RAM sharing, SCPs/RCPs, Config rules, and Inspector/SSM Patch Manager.",
@@ -711,17 +711,17 @@
     {
      "id": "s1",
      "claim": "Infrastructure is declared in a template and reconciled by a tool, so the same input produces the same result.",
-     "check": "q_b2af0995322f011dd19fbe2c2d815a35"
+     "check": "q_3467b97ce19c41a854bb9e89411c19e5"
     },
     {
      "id": "s2",
      "claim": "An existing resource is imported under the template, not recreated.",
-     "check": null
+     "check": "q_d066330d184ba45745688025d9b6b71e"
     },
     {
      "id": "s3",
      "claim": "Change is applied through the pipeline, never by hand, so drift stays visible.",
-     "check": null
+     "check": "q_0092122ff74eb4a3dfbb90ac13d15d48"
     }
    ],
    "summary": "CloudFormation + CDK, policy as code (Hooks, aspects, Config rules, SCPs), Secrets Manager/Parameter Store, and StackSets for multi-account/Region.",

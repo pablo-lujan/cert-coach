@@ -2083,3 +2083,12 @@ owns the scan-repair work rather than swept into this commit.
 - **Fix:** the fallback advances by the **step's index** instead of by `attempts`, skipping any item another step already claims and keeping unseen items first (`predictItem` in `engine/core/cert-core.mjs`).
 - **Verified:** `tests/spa-predict.test.mjs` asserts step 2's stem **differs** from step 1's — confirmed it fails with the old selection and passes with the fix. `npm test` **270/270**. Deployed to the console on CT 202.
 - **Files:** `engine/core/cert-core.mjs`, `tests/spa-predict.test.mjs`, this entry.
+
+### 211. **SAP-C03: a check for every teaching step — 29 of 29** — done (2026-12-29)
+
+- **Owner's ask, verbatim:** *"Author the per-step checks"*.
+- **What it does:** every teaching step of the 13 topics that carry steps now names the bank item that tests **that step's own claim**, so a prediction is graded against its step instead of falling back to a topic item in order. The eight high-weight topics have three steps each, the five foundations one — **29 steps, 29 checks**.
+- **How they were chosen:** each step's claim was matched to the topic's verified, gradeable items by a rarity-weighted keyword overlap, one distinct item per step (`origen: ai`, first pass). Landed exactly where it matters — *multi-account governance* step 2 → the SCP question; *identity* step 3 → the SAML federation item; *infrastructure as code* step 2 → the import-into-a-stack item.
+- **Guarded:** `tests/core.test.mjs` now asserts step 2 resolves to **its own** check, not step 1's; the validator still refuses a `steps[].check` that is not a bank id.
+- **Verified:** `validate SAPC03` **PASS**; `npm test` **270/270**; deployed to the console on CT 202 (**29 checks** on the box).
+- **Files:** `SAPC03/dag.json`, `tests/core.test.mjs`, this entry.
